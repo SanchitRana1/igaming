@@ -1,0 +1,11 @@
+{
+  "SCHEDULE": {
+    "SHOW": "Show",
+    "RESET": "Reset",
+    "ALL": "All",
+    "TOMMOROW": "Tommorow",
+    "TODAY": "Today",
+    "IN": "In",
+    "DAYS": "days"
+  }
+}

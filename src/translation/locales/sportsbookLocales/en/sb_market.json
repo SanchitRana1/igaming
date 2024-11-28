@@ -1,0 +1,16 @@
+{
+  "MARKET": {
+    "FOOTBALL": "Football",
+    "POPULAR": "Popular",
+    "ARGENTINA": "Argentina",
+    "PROFESIONALLEAGUE": "Professional league",
+    "ARGENTINECUP": "Argentine Cup",
+    "DOUBLECHANCE": "Double Chance",
+    "DRAWNOBET": "Draw no Bet",
+    "TOTAL": "Total",
+    "COPY_MARKET_ID":"Copy market id",
+    "FAILED_COPY_MARKET_ID":"Failed to copy market id",
+    "PERMISSION_NOT_GRANTED":"Clipboard permissions are not granted",
+    "Details":"Details"
+  }
+}

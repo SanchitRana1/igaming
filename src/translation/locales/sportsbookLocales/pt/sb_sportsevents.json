@@ -1,0 +1,32 @@
+{
+  "SPORTSEVENTS": {
+    "FOOTBALL": "FUTEBOL",
+    "BASKETBALL": "Basquete",
+    "TENNIS": "Tennis",
+    "CAREERS": "CARREIRAS",
+    "COMBAT": "COMBATE",
+    "GOLF": "Golf",
+    "AMERICANFOOTBALL": "Futebol Americano",
+    "ICEHOCKEY": "Hockey no gelo",
+    "BASEBALL": "Beisebol",
+    "HANDBALL": "Handball",
+    "NO MATCHES FOR TODAY": "Sem partidas para hoje",
+    "MATCHES_NOT_AVAILABLE": "OS JOGOS NÃO ESTÃO DISPONÍVEIS",
+    "NO_RESULTS": "SEM RESULTADOS",
+    "UPCOMING": "Por vir",
+    "LIVE": "Ao vivo",
+    "LIVE_MATCHES_NOT_AVAILABLE": "Partidas ao vivo não disponíveis",
+    "MARKETS_NOT_AVAILABLE": "Mercados não disponíveis",
+    "SELECT_COUNTRY": "Selecione o pais",
+    "SELECT_TOURNAMENT": "Seleccionar torneo",
+    "SEARCH": "Procurar",
+    "CLOSE": "Fechar",
+    "RED_CARDS":"cartões vermelhos",
+    "YELLOW_CARDS":"cartões amarelos",
+    "YELLOW_RED_CARDS":"cartões vermelhos amarelos",
+    "CORNERS":"Corners",
+    "WATCH_LIVE_STREAM":"veja transmissão",
+    "SEARCH_YOUR_EVENT":"pesquise seu evento"
+
+  }
+}

@@ -1,0 +1,29 @@
+
+.chat-wrap {
+    z-index: 51;
+    background-color: var(--sidebar-bg);
+    font-weight: 800;
+    width: var(--chatDrawerWidth);
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    transition: 0.4s;
+    padding: 0rem;
+    iframe {
+        height: 100vh;
+        width: 100%;
+    }
+
+    @media (max-width: 1199px) {
+        width: fit-content;
+        iframe {
+            height: 92vh;
+            width: 100%;
+        }
+    }
+}
+
+.chat-wrap.chat-close{
+    display: none;
+}

@@ -1,0 +1,11 @@
+{
+  "SCHEDULE": {
+    "SHOW": "Buscar",
+    "RESET": "Reiniciar",
+    "ALL": "Todos",
+    "TOMMOROW": "Mañana",
+    "TODAY": "Hoy",
+    "IN": "En",
+    "DAYS": "dias"
+  }
+}

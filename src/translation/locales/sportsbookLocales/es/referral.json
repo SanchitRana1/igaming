@@ -1,0 +1,14 @@
+{
+  "REFERRAL": {
+    "REFERRAL": "REMISIÓN",
+    "REFER_FRIENDS_1": "Recomienda a tus amigos",
+    "REFER_FRIENDS_2": "Ganar",
+    "REFER_FRIENDS_3": "cada",
+    "TOTAL_REWARDS": "Recompensas totales",
+    "REFER_EARN_BONUS_1": "Recomiende y gane bonos por cada referencia",
+    "REFER_EARN_BONUS_2": "Si refiere este código a cualquier usuario y registro de usuario con su código de referencia, obtendrá una bonificación del 100% en su cuenta.",
+    "CLICK_COPY": "Haga clic para copiar",
+    "COPY_REFERRAL_CODE": "Copiar código de referencia",
+    "REFERRAL_CODE_COPIED": "Código de referencia copiado al portapapeles"
+  }
+}

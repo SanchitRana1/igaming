@@ -1,0 +1,30 @@
+This doc will help you to install sports book into your application with bet balancer as data provider
+
+1) Copy and paste SportsBook/BetBalancer folder in your react project
+
+2) Install required Dependencies:
+
+3) Add server url as 'REACT_APP_SPORTS_BOOK_SERVER' in your .env file
+
+4) Import all slices/reducer from sportbook/BetBalancer/Store/slice/index.js into your combine reducer and destructure (..SBreducer)
+
+    Note: SB appended on every reducer and other places are denoting Sports Book to ignore naming conflict with your reducers.
+
+
+5) Some utility action like exchange to sportbook toggler function are available just called those from header/side-bar of website.
+
+6) Add redux-persist for betslip data to store in localstorage (pass whitelist:['SBbetslip'] in persistConfig).
+    for more info follow: https://medium.com/@sisongqolosi/redux-persist-with-react-native-using-redux-toolkit-2908cbb9c870
+
+7) Add getAuthToken() function which will return auth token.
+
+8) Import and destructure translation object in i18next locale json.
+
+
+
+
+
+
+
+
+in file useBetslip use your user preference instead const { user } = useSelector((state) => state.user);

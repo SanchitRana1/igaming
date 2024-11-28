@@ -1,0 +1,27 @@
+{
+  "LOBBY": {
+    "NO_GAMES_MSG": "Nenhum jogo encontrado",
+    "LOAD_MORE_GAMES": "Carregue mais jogos",
+    "BANNER_MSG_1": "Recarregue o bônus para",
+    "BANNER_MSG_2": "Cada depósito",
+    "BANNER_MSG_3": "aumentará qualquer depósito!",
+    "SEARCH": "Procurar jogos",
+    "SEARCH_GAMES": "Pesquisar jogos",
+    "PROVIDERS": "Provedores",
+    "CATEGORIES": "Categorias",
+    "SEARCH_ALL_GAMES": "Pesquise jogos por provedores, categorias, tags ou nome.",
+    "NO_FILTER_SELECTED_MSG": "Selecione um ou mais filtros para procurar jogos",
+    "NO_RESULTS_FOUND": "Nenhum resultado encontrado",
+    "ADD_TO_FAVORITES": "Adicionar a Favoritos",
+    "ADDED_TO_FAVORITES": "Adicionado aos favoritos",
+    "GAME_ADDED_TO_FAV": "Jogo adicionado aos favoritos",
+    "GAME_REMOVED_FROM_FAV": "Jogo removido dos favoritos",
+    "CONTACT_US": "Contacte-nos",
+    "LOBBY": "Lobby",
+    "PROVIDER": "Provedor",
+    "PROVIDERS_NOT_FOUND": "Provedores não encontrados",
+    "CHAT_SUPPORT": "Suporte por bate-papo",
+    "TOP_GAMES": "Principais jogos",
+    "YOU_HAVE_SEEN_IT_ALL": "Yay! Você viu tudo"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "MARKET": {
+    "FOOTBALL": "fútbol americano",
+    "PROFESIONALLEAGUE": "liga profesional",
+    "POPULAR": "Popular",
+    "ARGENTINA": "Argentina",
+    "ARGENTINECUP": " Copa Argentina",
+    "DOUBLECHANCE": "Doble oportunidad",
+    "DRAWNOBET": "Empate sin apuesta",
+    "TOTAL": "Total",
+     "COPY_MARKET_ID":"Copiar ID de mercado",
+    "FAILED_COPY_MARKET_ID":"No se pudo copiar la identificación del mercado",
+    "PERMISSION_NOT_GRANTED":"No se conceden permisos del portapapeles",
+    "Details":"Detalle"
+
+  }
+}

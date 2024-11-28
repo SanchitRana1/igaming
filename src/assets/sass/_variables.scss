@@ -1,0 +1,180 @@
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --lightkGray: #a4a4a4;
+  --gray: #879096;
+  --light-gray: rgba(130, 154, 181, 1);
+  --theme-dark: rgb(26, 29, 41);
+  --theme-secondary: #2c4158;
+  --theme-border: #25394f;
+  --theme-border2: rgba(0, 0, 0, 0.35);
+  --secondry-border: rgb(255, 232, 26);
+  --button-text: rgb(20, 23, 34);
+  --primaryBtn: linear-gradient(to right,
+      rgba(20, 32, 46, 1) 0%,
+      rgba(33, 50, 68, 1) 100%);
+  --primaryBtnHover: linear-gradient(to right,
+      rgba(33, 50, 68, 1) 0%,
+      rgba(20, 32, 46, 1) 100%);
+  --secondaryBtn: rgb(255, 232, 26);
+  --secondaryRadialBtn: rgb(255, 232, 26);
+  --secondaryBtnBorder: rgb(255, 232, 26);
+  // --authTabActiveBorder: #21a8f7;
+  // --placeBetBase: #0373b5;
+  --authTabActiveBtnBg: #303f50;
+  --authTabBtn: #202f3f;
+  --authTabBtnText: #8a90a2;
+  --authSocailColor: #344051;
+  --authSocailTextColor: rgb(177, 182, 198);
+  --inputbg: #121c27;
+  --inputBorder: #223244;
+  --weekBg: #1b2a39;
+  --themeCardTopGradient: linear-gradient(180deg,
+      rgba(68, 94, 122, 1) 0%,
+      rgba(37, 57, 79, 0) 100%);
+  --themeCard: linear-gradient(180deg, #213143 0%, #162331 100%);
+  --sidebarMenuBg: linear-gradient(180deg, #162331 0%, #1f3246 100%);
+  --liveMatchCountBg: linear-gradient(180deg, #273a4d 0%, #1a2835 100%);
+  --liveMatchCountBorder: rgba(255, 255, 255, 0.04);
+  --liveGreen: #72f238;
+  --profitBg: #2a3c2f;
+  --headingLink: rgb(255, 176, 24);
+  // --sidebarHover: #75cdff;
+  --slider-btnBorder: #24364a;
+  --loss: #ff3636;
+  --darkGray: #1a1d29;
+  --table-fade: linear-gradient(to bottom,
+      rgba(30, 87, 153, 0.01) 0%,
+      rgba(15, 25, 35, 1) 100%);
+  --nft-badge: #223345;
+  --footerBorder: #323b45;
+  --footerBg: #142230;
+  --selectBg: rgba(49, 58, 66, 0.5);
+  --footerLinking: #0f1b26;
+  --socialLinksBg: #1e2d3d;
+  --overlayBg: rgb(23 37 54 / 91%);
+  --authPrimryBtn: radial-gradient(90.91% 90.91% at 50% 9.09%,
+      #1b2a3c 0%,
+      #131f2d 100%);
+  --providerCard: linear-gradient(223deg, #162331 0%, #111d28 100%);
+  --profileMenuTop: #1e2f41;
+  --profileMenuBorder: #293c51;
+  --profileHover: #111c27;
+  --profileCard: #182533;
+  --profileCardBorder: rgba(255, 174, 24, 0.281);
+  // --statusColorOne: #be6bff;
+  --profileSocialBg: #1d2b3b;
+  --profileOutlineBtn: #080e14;
+  --cryptoText: #90b4d9;
+  // --sidebarBtnGradient: linear-gradient(90deg, #0096ff -1.3%, #48bdff 99.93%);
+  --text-shadow: rgb(255, 93, 0) 0px 0px 8px;
+  --text-color: rgb(255, 255, 193);
+  --search-icon--color: rgb(94, 98, 111);
+  --input-shadow: rgb(255, 252, 57) 0px 0px 1px inset,
+    rgb(255, 93, 0) 0px 0px 4px;
+  --active-bg: rgb(26, 29, 41);
+  --sidebar-bg: rgb(31, 35, 48);
+  --drop-shadow: drop-shadow(rgb(255, 93, 0) 0px 0px 6px);
+
+  --button-danger: rgb(255, 73, 73);
+
+  --mediumGrey: #7c7c7c;
+  --shipGray: #3c3c3c;
+  --table-gray: #272727;
+  --primaryDark: #0f212e;
+  --secondaryDark: #0f212e;
+  --dark: #1c1e22;
+  --lightDark: #31343a;
+
+  --skeleton-base-color: #0f212e;
+  --skeleton-shine-color: #004e5c59;
+
+  --gradientHover: linear-gradient(270deg,
+      rgba(7, 214, 241, 0.735) 0%,
+      rgba(167, 36, 200, 0.216) 100%);
+  --darkSlate: #1a2c38;
+  --lightSlate: #081f30;
+  --aquaBlue: #0387c3; // #016C92;
+  --darkAqua: #0378ad;
+  --denim: #3e7083;
+  --red: #ff0000;
+  --green: #00e701;
+  --hoverGreen: #1fff20;
+  --blackCat: #3f3f41;
+  --cinder: #0a1924;
+  --casal: #305167;
+  --darkBlue: #0f181f;
+
+  --gradientText: linear-gradient(165deg, #07d4f1, #0177fc);
+  --blurGradient: linear-gradient(90deg, transparent, #0f181f);
+  --modalBG: #0f212e;
+  --modalInputBG: #222126;
+  --modalInputFocus: linear-gradient(270deg, #aea127 0%, #016c92 100%);
+  --inputBG: #0f181f;
+  --inputText: #276895;
+  --blueGrey: #b1bad3;
+  --inputFocusBG: #0f181f;
+  --inputFocusText: #8f8f8f;
+  --login-input-label: #9d9d9d;
+  --borderLight: rgba(157, 157, 157, 0.4);
+  --borderMuted: #213743;
+  --blackOpacity50: rgba(0, 0, 0, 0.5);
+  --blackOpacity35: rgba(0, 0, 0, 0.35);
+  --orange: #dc3545;
+  --orangeHover: #ca2233;
+  --gameBg: #091117;
+  --activeBlue: #006b92;
+  --btnBgGrey: #2f4553;
+  --btnBgGreyHover: #3d5564;
+  --muted: #b1bad3;
+  --hoverBg: rgba(203, 215, 255, 0.075);
+
+  --shadows-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+  --shadows-md: 0 4px 6px -1px rgba(27, 23, 23, 0.2),
+    0 2px 4px -1px rgba(0, 0, 0, 0.12);
+  --shadows-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.2),
+    0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  --shadows-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.2),
+    0 10px 10px -5px rgba(0, 0, 0, 0.08);
+  --shadows-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+
+  --casino-filter-btn: rgba(203, 215, 255, 0.03);
+  --casino-input: rgba(15, 17, 26, 0.55);
+
+  // betslip color variables start here
+  --betSlipLeftBg: #2B2E3B;
+  --betSlipCloseBg: rgba(255, 255, 255, 0.1);
+  --oddsValueBg: rgb(43, 46, 59);
+  --liabilityColor: rgb(245 52 63);
+  --profitColor: rgb(52 199 89);
+  --payoutColor: rgb(124 130 132);
+
+
+  // sportsBook variable start here
+  --topNavigationBg: #2b2e3b;
+  --extraMarketSportsBg: #171924;
+  --sportsButtonBg: rgb(33, 37, 50);
+  --button-shadow: rgba(255, 176, 25, 0.4) 0px 0px 10px,
+    rgba(255, 255, 255, 0.2) 0px 1px 0px inset,
+    rgba(0, 0, 0, 0.15) 0px -3px 0px inset, rgb(255, 135, 25) 0px 0px 15px inset;
+  --boxViewBg: #212532;
+  --oddsParentBg: #2b2e3b;
+  --backOddsBg: rgb(143 210 237);
+  --layOddsBg: rgb(251 175 179);
+  --textMaskBg: linear-gradient(90deg, rgb(0, 0, 0) 80%, rgba(0, 0, 0, 0) 100%);
+  --sportsBookBodyBg: rgb(23, 25, 36);
+
+  --pending: #ff9;
+  --won: #23b14c;
+  --loss: #ff2a04;
+  --caseOut: #ffa500;
+
+  // @media variables
+  --mobile: 575px;
+  --small: 600px;
+  --medium: 991px;
+  --large: 1200px;
+  --extraLarge: 1536px;
+
+  --chatDrawerWidth: 380px;
+}

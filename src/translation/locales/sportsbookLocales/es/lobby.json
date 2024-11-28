@@ -1,0 +1,32 @@
+{
+  "LOBBY": {
+    "NO_GAMES_MSG": "No se han encontrado juegos",
+    "LOAD_MORE_GAMES": "Cargar más juegos",
+    "BANNER_MSG_1": "Bono de recarga para",
+    "BANNER_MSG_2": "Cada Depósito",
+    "BANNER_MSG_3": "¡aumentará cualquier depósito!",
+    "SEARCH": "Buscar juegos",
+    "SEARCH_GAMES": "Buscar juegos",
+    "PROVIDERS": "Proveedores",
+    "CATEGORIES": "Categorías",
+    "SEARCH_ALL_GAMES": "Busque juegos por proveedores, categorías, etiquetas o nombre.",
+    "NO_FILTER_SELECTED_MSG": "Selecciona uno o más filtros para buscar juegos.",
+    "NO_RESULTS_FOUND": "No se encontraron resultados",
+    "LOGIN_TO_CONTINUE": "Por favor inicie sesión para continuar",
+    "CONNECT_INTERNET": "Por favor conectarse a Internet",
+    "BET_PLACED": "Apuesta realizada con éxito",
+    "INSUFFICIENT_FUNDS": "Fondos insuficientes",
+    "ADD_TO_FAVORITES": "Agregar a Favoritos",
+    "ADDED_TO_FAVORITES": "Añadido a favoritos",
+    "GAME_ADDED_TO_FAV": "Juego añadido a favoritos",
+    "GAME_REMOVED_FROM_FAV": "Juego eliminado de favoritos",
+    "CONTACT_US": "Contacta con nosotros",
+    "LOBBY": "Lobby",
+    "PROVIDER": "Provedores",
+    "PROVIDERS_NOT_FOUND": "Proveedores no encontrados",
+    "CHAT_SUPPORT": "Soporte por chat",
+    "TOP_GAMES": "Los mejores juegos",
+    "YOU_HAVE_SEEN_IT_ALL": "¡Hurra! Lo has visto todo",
+    "Deposited": "Sumo Deponita sukcese"
+  }
+}

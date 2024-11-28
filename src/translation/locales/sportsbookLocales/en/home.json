@@ -1,0 +1,11 @@
+{
+  "HOME": {
+    "PLAY": "PLAY",
+    "INSTALL_METAMASK_MSG": "Please install the metamask extension",
+    "NO_FAQ": "No FAQ Found",
+    "CASINO_MAINTENANCE": "Casino is currently down for Maintenance",
+    "SPORTSBOOK_MAINTENANCE": "Sports is currently down for Maintenance",
+    "BACK_SHORTLY": "We will be back Shortly",
+    "MAINTENANCE": "We're currently down for maintenance"
+  }
+}

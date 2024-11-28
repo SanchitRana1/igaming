@@ -1,0 +1,123 @@
+.explore-section {
+  padding-bottom: 1.825rem;
+  margin-top: 1rem;
+
+  .explore-detail {
+    gap: 0.25rem;
+    @media screen and (max-width: 768px) {
+      justify-content: center !important;
+    }
+  }
+
+  .explore-content {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    border-radius: 8px;
+    height: 100%;
+    background: var(--casino-filter-btn);
+    transition: transform 0.15s ease-out 0s;
+    width: 100%;
+    max-width: calc(100% / 3 - 0.5rem);
+    min-width: 252px;
+
+    @media screen and (max-width: 768px) {
+      width: calc(100% / 2 - 0.5rem);
+      padding: 13px 13px;
+    }
+   
+    @media screen and (max-width: 800px) {
+      // width: calc(100% / 1 - 0.5rem);
+      min-width: 100%;
+    }
+
+    ul {
+      li {
+        width: 35px;
+        height: 35px;
+        @media screen and (max-width: 1099px) {
+          &:nth-last-child(-n + 2){
+            display: none;
+          }
+        }
+        @media screen and (max-width: 768px) {
+          width: 25px;
+          height: 25px;
+          &:nth-last-child(-n + 2){
+            display: block;
+          }
+        }
+        img {
+          width: 100%;
+          border-radius: 5px;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+      padding-top: 8px;
+      color: rgb(177, 182, 198);
+    }
+
+    .heading-icon {
+      svg {
+        text-shadow: var(--text-shadow);
+        filter: var(--drop-shadow);
+        color: var(--text-color);
+        path {
+          fill: var(--text-color);
+        }
+      }
+    }
+    span {
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #fff;
+    }
+  }
+
+  h4 {
+    img {
+      width: 14px;
+    }
+  }
+}
+
+.image-section {
+  a{
+    &:hover {
+      text-decoration: underline;
+      color: var(--headingLink);
+    }
+  }
+}
+
+
+.sports-book-icon {
+  ul {
+    li {
+      img {
+        width: 25px !important;
+        object-fit: contain !important;
+      }
+    }
+  }
+}
+
+
+.casino-image-icons {
+  ul {
+    li {
+      img {
+        width: 30px !important;
+        object-fit: contain !important;
+        height: 30px !important;
+      }
+    }
+  }
+}

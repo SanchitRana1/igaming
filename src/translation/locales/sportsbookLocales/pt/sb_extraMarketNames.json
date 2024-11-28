@@ -1,0 +1,16 @@
+{
+  "SB_EXTRA_MARKET_NAMES": {
+    "ALL": "Todos",
+    "MAIN_MARKETS": "Principais mercados",
+    "TOTALS": "Totais",
+    "1ST_HALF": "1 ª metade",
+    "2ND_HALF": "2ª metade",
+    "SCORE": "Pontuação",
+    "CORNERS": "Cantos",
+    "HOME_TEAM": "Equipe da casa",
+    "AWAY_TEAM": "Time visitante",
+    "ALL_PERIODS": "Todos os períodos",
+    "RESULTS": "Resultados",
+    "HOME/AWAY": "Casa / fora"
+  }
+}

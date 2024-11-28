@@ -1,0 +1,14 @@
+@mixin button {
+	text-transform: unset !important;
+	padding: 0.25rem 0.625rem;
+	background: var(--socialLinksBg);
+	border-color: var(--socialLinksBg);
+	min-height: 40px;
+	border-radius: 8px;
+	align-items: center;
+	display: flex;
+	color: var(--white);
+	font-size: 0.74rem;
+	font-weight: bold;
+	cursor: pointer;
+}

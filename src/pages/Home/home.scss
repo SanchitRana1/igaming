@@ -1,0 +1,671 @@
+@import '../../assets/sass/_variables';
+
+.theme-card-wrap {
+	.theme-card {
+		background: var(--themeCard);
+		padding: 0.625rem;
+		border-radius: 0.938rem;
+	}
+}
+
+// .live-wins{
+//     margin-bottom: 1.875rem;
+//     .live-card{
+//         text-align: center;
+//         margin: 0 0.313rem;
+//         p{
+//             font-size: 0.75rem;
+//             font-weight: 500;
+//             line-height: 1.125rem;
+//             color: var(--white);
+//             margin: 0.313rem  0 0;
+//         }
+//         span{
+//             color: var(--liveGreen);
+//             font-size: 0.813rem;
+//             font-weight: 400;
+//             line-height: 1.125rem;
+//             display: block;
+//         }
+//         .live-img{
+//           height: 66px;
+//           width: 66px;
+//           overflow: hidden;
+//           & img{
+//             object-fit: cover;
+//             height: 100%;
+//             width: 100%;
+//           }
+
+//         }
+//     }
+//     .live-card-wrap{
+//       overflow-x: hidden;
+//       white-space: nowrap;
+//     }
+// }
+.clutch-ecosystem-section {
+	padding-bottom: 1.875rem;
+
+	.clutch-ecosystem-card {
+		position: relative;
+		transition: 0.15s ease-out 0s;
+		overflow: hidden;
+		border-radius: 8px;
+		padding: 0 0.5rem;
+		height: 238px;
+
+		cursor: pointer;
+
+		& > img {
+			height: 100%;
+			width: 100%;
+			// object-fit: cover;
+		}
+
+		.clutch-ecosystem-card-content {
+			position: absolute;
+			transform: translate(-50%, -50%);
+			left: 50%;
+			top: 50%;
+			width: 100%;
+		}
+
+		.game-icon {
+			margin: 0 auto 1.25rem;
+		}
+
+		h4 {
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: var(--white);
+			// font-family: 'Teko', sans-serif;
+		}
+
+		P {
+			font-size: 0.75rem;
+			font-weight: 500;
+			line-height: 1.063rem;
+			color: var(--white);
+		}
+
+		.btn-secondary {
+			min-width: 100px;
+			min-height: 35px;
+			border-radius: 8px;
+			font-size: 0.875rem;
+			line-height: 1.125rem;
+			font-weight: 500;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 0 auto;
+
+			img {
+				margin: 0 0.313rem 0 0;
+			}
+		}
+
+		.live-icon {
+			position: absolute;
+			right: 0.8rem;
+			top: 0.313rem;
+		}
+
+		&:hover {
+			transform: translateY(-8px);
+		}
+	}
+
+	.slick-track {
+		padding: 0.625rem 0 0;
+	}
+}
+
+// .golabl-casino-section{
+//     padding-bottom: 1rem;
+//     .theme-card-wrap{
+//       margin: 0.625rem 0;
+//       .theme-card{
+//         transition: transform 0.15s ease-out 0s;
+//           .casino-img-wrap{
+//             width: 100%;
+//             padding-bottom: 136%;
+//             position: relative;
+//             border-radius: 0.625rem;
+//             cursor: pointer;
+//             img{
+//               position: absolute;
+//               top: 0px;
+//               left: 0px;
+//               width: 100%;
+//               height: 100%;
+//               border-radius: 0.625rem;
+//               cursor: pointer;
+//             }
+//             .card-overlay{
+//               position: absolute;
+//               background: var(--overlayBg);
+//               height: 100%;
+//               width: 100%;
+//               display: none;
+//               flex-direction: column;
+//               justify-content: center;
+//               align-items: center;
+//               border-radius: 0.625rem;
+//               color: var(--white);
+//               transition: transform 0.15s ease-out 0s;
+//               h4{
+//                 font-size: 0.875rem;
+//                 margin: 0;
+//                 text-transform: uppercase;
+//                 font-family: "Teko", sans-serif;
+//                 font-weight: 700;
+//                 margin-bottom: 0.313rem;
+//               }
+//               p{
+//                 font-size: 0.75rem;
+//                 margin: 0;
+//                 font-weight: 400;
+//                 margin-bottom: 0.313rem;
+//               }
+//             }
+//           }
+
+//         &:hover{
+//           transform: translateY(-8px);
+//           & .card-overlay{
+//             display: flex;
+//           }
+//         }
+//       }
+//     }
+// }
+.home-sports-section {
+	padding-bottom: 1.875rem;
+
+	.theme-card-wrap {
+		transition: transform 0.15s ease-out 0s;
+
+		&:hover {
+			transform: translateY(-8px);
+		}
+	}
+
+	.slick-track {
+		padding: 0.625rem 0 0;
+	}
+
+	.theme-card {
+		text-align: center;
+		min-height: 156px;
+		cursor: pointer;
+
+		h4 {
+			color: var(--white);
+			font-weight: 700;
+			font-family: 'Teko', sans-serif;
+			font-size: 1.125rem;
+			line-height: 1.25rem;
+		}
+
+		& svg {
+			margin: 1.5rem auto;
+			height: 36px !important;
+			width: 36px !important;
+		}
+
+		.live-game-icon {
+			margin: 1.5rem auto;
+		}
+	}
+
+	.live-match-count-wrap {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.live-match-count {
+		background: var(--liveMatchCountBg);
+		box-shadow: 0px 2px 5px 0px rgba(9, 27, 45, 0.47);
+		border-radius: 22px;
+		border: 1px solid var(--liveMatchCountBorder);
+		padding: 0 1rem;
+		min-height: 24px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin: 1rem auto 0;
+		color: var(--white);
+		position: absolute;
+		bottom: 1.5rem;
+
+		.live-dot {
+			background: var(--liveGreen);
+			height: 8px;
+			width: 8px;
+			border-radius: 100%;
+			display: block;
+			margin-right: 0.313rem;
+		}
+
+		p {
+			font-size: 0.875rem;
+			font-weight: 500;
+		}
+	}
+}
+
+.crypto-section {
+	padding-bottom: 1.875rem;
+
+	.theme-card-wrap {
+		transition: transform 0.15s ease-out 0s;
+		cursor: pointer;
+
+		.theme-card {
+			overflow: hidden;
+			min-height: 235px;
+			position: relative;
+
+			.trade-header {
+				padding: 0 0.625rem;
+
+				p {
+					font-size: 0.875rem;
+					color: var(--authSocailTextColor);
+					font-weight: 600;
+					margin: 0;
+				}
+
+				.tarde-logo {
+					margin-right: 0.313rem;
+				}
+			}
+
+			.trade-card-content {
+				padding: 0 0.625rem;
+
+				h4 {
+					font-weight: 500;
+					margin: 0;
+				}
+			}
+
+			h4 {
+				color: var(--white);
+				font-size: 0.874rem;
+				font-weight: 700;
+				margin: 0;
+			}
+
+			.tarde-graph-wrap {
+				position: absolute;
+				bottom: 0;
+				width: 100%;
+
+				img {
+					width: 100%;
+					height: 100%;
+				}
+
+				.tarde-graph-text {
+					position: absolute;
+					left: 50%;
+					transform: translate(-50%, -50%);
+					bottom: 0.625rem;
+					width: 100%;
+
+					p {
+						color: var(--white);
+						font-size: 0.75rem;
+						font-weight: 400;
+						text-align: center;
+						padding: 0 0.313rem;
+					}
+				}
+			}
+		}
+
+		&:hover {
+			transform: translateY(-8px);
+		}
+	}
+
+	.loss-value {
+		color: var(--loss);
+		font-size: 0.875rem;
+		font-weight: 700;
+		margin: 0;
+
+		img {
+			margin-right: 0.313rem;
+		}
+	}
+
+	.profit-value {
+		color: var(--liveGreen);
+		font-size: 0.875rem;
+		font-weight: 700;
+		margin: 0;
+
+		img {
+			margin-right: 0.313rem;
+		}
+	}
+
+	.tarde-graph-text {
+		h4 {
+			font-weight: 300;
+			font-size: 0.75rem;
+		}
+
+		p {
+			font-weight: 400;
+			line-height: 0.75rem;
+		}
+	}
+
+	.slick-track {
+		padding: 0.625rem 0 0;
+	}
+}
+
+.clutch-section {
+	padding-bottom: 1.875rem;
+
+	.clutch-header {
+		display: flex;
+		align-items: center;
+
+		img {
+			margin-right: 0.615rem;
+		}
+
+		h4 {
+			font-size: 1rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			color: var(--white);
+		}
+	}
+
+	.slick-track {
+		padding: 0.625rem 0 0;
+	}
+
+	.theme-card-wrap {
+		cursor: pointer;
+		transition: transform 0.15s ease-out 0s;
+
+		.theme-card {
+			padding: 1.5rem;
+
+			@media (max-width: 767px) {
+				padding: 1rem 0.625rem;
+			}
+
+			p {
+				color: var(--authTabBtnText);
+				font-size: 0.75rem;
+				font-weight: 400;
+				padding-top: 0.625rem;
+				line-height: 1rem;
+
+				@media (max-width: 767px) {
+					padding-top: 0.313rem;
+				}
+			}
+
+			.clutch-card-content {
+				padding: 1rem 0 0;
+
+				h4 {
+					color: var(--white);
+					font-size: 0.813rem;
+					font-weight: 500;
+					line-height: 1rem;
+
+					a {
+						color: var(--authSocailTextColor);
+						font-size: 0.813rem;
+						font-weight: 400;
+					}
+				}
+
+				.clutch-card-content-left {
+					img {
+						margin-right: 0.625rem;
+					}
+				}
+
+				.btn-secondary {
+					font-size: 0.75rem;
+					min-height: 30px;
+					min-width: 95px;
+				}
+			}
+		}
+
+		&:hover {
+			transform: translateY(-8px);
+		}
+	}
+}
+
+.poker-section {
+	padding-bottom: 1.875rem;
+
+	.theme-card-wrap {
+		cursor: pointer;
+		transition: transform 0.15s ease-out 0s;
+
+		.theme-card {
+			position: relative;
+			min-height: 200px;
+
+			&:before {
+				position: absolute;
+				content: '';
+				background: url('../../../public/assets/images/homePage/poker-overlay.png');
+				height: 100%;
+				width: 100%;
+				top: 0;
+				left: 0;
+				background-repeat: no-repeat;
+				background-size: cover;
+			}
+
+			h4 {
+				color: var(--white);
+				font-weight: 700;
+				font-family: 'Teko', sans-serif;
+				font-size: 1.2rem;
+				line-height: 1.8rem;
+				text-align: center;
+				margin: 0;
+
+				@media (min-width: 992px) and (max-width: 1199px) {
+					font-size: 1.2rem;
+				}
+			}
+
+			p {
+				text-align: center;
+				color: var(--authTabBtnText);
+				font-size: 0.75rem;
+				margin: 0;
+			}
+
+			.poker-card-content {
+				position: relative;
+
+				.poker-icon {
+					height: 120px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+				}
+
+				img {
+					margin: 0 auto;
+				}
+			}
+		}
+
+		&:hover {
+			transform: translateY(-8px);
+		}
+	}
+
+	.slick-track {
+		padding: 0.625rem 0 0;
+	}
+}
+
+.nft-section {
+	padding-bottom: 1.875rem;
+
+	.theme-card-wrap {
+		cursor: pointer;
+		transition: transform 0.15s ease-out 0s;
+
+		.theme-card {
+			.nft-img-wrap {
+				position: relative;
+				overflow: hidden;
+				border-radius: 8px;
+
+				img {
+					width: 100%;
+				}
+
+				.nft-badge {
+					position: absolute;
+					padding: 0 0.313rem;
+					border-radius: 27px;
+					background: var(--nft-badge);
+					min-height: 26px;
+					min-width: 40px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					color: var(--white);
+					font-size: 0.625rem;
+					font-weight: 600;
+					left: 0.313rem;
+					top: 0.313rem;
+				}
+			}
+
+			.nft-content-wrap {
+				padding: 0.313rem 0;
+
+				.nft-content-left {
+					h4 {
+						color: var(--white);
+						font-size: 1rem;
+						font-weight: 600;
+					}
+
+					p {
+						color: var(--authTabBtnText);
+						margin: 0;
+						font-size: 0.875rem;
+					}
+				}
+
+				.nft-content-right {
+					span {
+						color: var(--authTabBtnText);
+						font-size: 0.75rem;
+					}
+				}
+			}
+		}
+
+		&:hover {
+			transform: translateY(-8px);
+		}
+	}
+
+	.slick-track {
+		padding: 0.625rem 0 0;
+	}
+}
+
+.crypto-won-section {
+	padding-bottom: 1.875rem;
+
+	.payment-options {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		left: 50%;
+		top: 50%;
+
+		@media (max-width: 767px) {
+			position: static;
+			transform: none;
+			display: flex;
+			justify-content: center;
+		}
+
+		a {
+			padding: 0 0.625rem;
+			display: inline-block;
+
+			@media (max-width: 767px) {
+				padding: 0.313rem;
+			}
+
+			img {
+				@media (max-width: 767px) {
+					width: 40px;
+				}
+			}
+		}
+	}
+
+	h3 {
+		color: var(--white);
+		font-size: 1.375rem;
+		line-height: 1.5rem;
+		font-weight: 700;
+
+		@media (max-width: 767px) {
+			padding-bottom: 1rem;
+			font-size: 1rem;
+		}
+	}
+
+	.theme-card {
+		padding: 1rem 2rem;
+		position: relative;
+
+		@media (max-width: 767px) {
+			text-align: center;
+			padding: 1rem;
+		}
+	}
+
+	// .payment-options{
+	//     position: absolute;
+	//     transform: translate(-50%, -50%);
+	//     left: 50%;
+	//     top:50%;
+	//     @media(max-width:767px){
+	//        position: static;
+	//        transform: none;
+	//     }
+	// }
+	.btn-secondary {
+		@media (max-width: 767px) {
+			width: auto;
+			min-width: 100px;
+			min-height: 40px;
+			font-size: 0.75rem;
+			margin-top: 0.625rem;
+		}
+	}
+}

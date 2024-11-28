@@ -1,0 +1,26 @@
+{
+  "SUPPORT_MODAL": {
+    "CREATE_NEW": "New queries",
+    "MY_TICKETS": "My queries",
+    "SEND": "Send Queries",
+    "TICKETNAME_LABEL": "Query Title",
+    "TICKETMESSAGE_LABEL": "Description of the problem",
+    "MESSAGE": "Message",
+    "EMPTY_MESSAGE": "Message is empty",
+    "EMPTY_SUBJECT": "Subject is empty",
+    "TICKETS_NOT_FOUND": "Tickets not found",
+    "SUBJECT_CREATED": "Subject created",
+    "SUBJECT_NOT_CREATED": "Subject not created",
+    "MESSAGE_SENT": "Message sent",
+    "MESSAGE_NOT_SENT": "Message not sent",
+    "UPLOAD_IMAGE": "Upload Image",
+    "CHANGE_IMAGE": "Change Image",
+    "TITLE_DETAILS": "For a more agile and precise follow up of your inconvenience, we ask you to provide a <b>brief description</b> of your problem in a few words. For example: “Issues opening slots”, “ Mybalance has not been credited”, etc.",
+    "TITLE_DISCRIPTION": "Here you can be <b> as descriptive as possible</b>. A better and more detailed description of theproblem will allow us to advance quicker with regards to a resolution. By clicking on the clip inside the description box, you can also <b> attach screenshots or photos </b>of the problem or the system error it throws.",
+    "QUERYSENT_DETAILS": "Your query was sent successfully. A support person will contact you soon to resolve the issue.You can see the status of the queries you made by visiting “<b>My queries</b>”",
+    "GOTO_MY_QUERY": "Go to my query",
+    "SEND_NEW_QUERY": "Send New Query",
+    "CUSTOMER_SERVICE": "Customer Service",
+    "CONVERSATION_ENDED_MESSAGE": "The conversation has ended. If you need to get in touch again, just open a new chat. Thank you!"
+  }
+}

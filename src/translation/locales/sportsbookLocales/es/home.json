@@ -1,0 +1,11 @@
+{
+  "HOME": {
+    "PLAY": "JUGAR",
+    "INSTALL_METAMASK_MSG": "Instale la extensión de MetaMask",
+    "NO_FAQ": "No se encontraron preguntas frecuentes",
+    "CASINO_MAINTENANCE": "El casino está actualmente inactivo por mantenimiento",
+    "SPORTSBOOK_MAINTENANCE": "Deportivas se encuentra en mantenimiento",
+    "BACK_SHORTLY": "Volveremos pronto",
+    "MAINTENANCE": "Actualmente estamos inactivos por mantenimiento."
+  }
+}
