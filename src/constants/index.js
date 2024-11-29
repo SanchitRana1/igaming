@@ -59,6 +59,8 @@ export const LOADER_HANDLER_TYPES = Object.freeze({
 export const ROUTE_PATHS = Object.freeze({
   HOME: '/',
   LOGIN: '/login',
+  SIGNIN: '/signin',
+  USERSIGNUP: '/usersignup',
   METAMASKSIGNUP: '/metamask',
   SIGNUP: '/signup',
   NOTIFICATION: '/notification',

@@ -11,6 +11,8 @@ import ProviderPage from '../pages/Casino/components/provider/index';
 const Profile = lazy(() => import('pages/Profile'));
 const ForgetPassword = lazy(() => import('pages/ForgetPassword'));
 const VerifyEmail = lazy(() => import('pages/VerifyEmail'));
+const Signin = lazy(()=> import('pages/Signin'));
+const Signup = lazy(()=> import('pages/UserSignup'))
 const Home = lazy(() => import('pages/Home'));
 const Notification = lazy(() => import('pages/Notifications'));
 const Casino = lazy(() => import('pages/Casino'));
@@ -57,10 +59,11 @@ const routesList = [
     showFooter: true,
   },
   {
-    path: ROUTE_PATHS.LOGIN,
-    showHeader: true,
+    path: ROUTE_PATHS.SIGNIN,
+    component: Signin,
+    showHeader: false,
     showFooter: true,
-    component: Home,
+    // component: Home,
   },
   {
     path: ROUTE_PATHS.METAMASKSIGNUP,
@@ -69,10 +72,11 @@ const routesList = [
     component: Home,
   },
   {
-    path: ROUTE_PATHS.SIGNUP,
+    path: ROUTE_PATHS.USERSIGNUP,
+    component: Signup,
     showHeader: true,
     showFooter: true,
-    component: Home,
+    // component: Home,
   },
   {
     path: ROUTE_PATHS.LOYALTY_BONUS_PAGE,
