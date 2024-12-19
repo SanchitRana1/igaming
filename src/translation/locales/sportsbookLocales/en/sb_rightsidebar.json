@@ -11,9 +11,9 @@
     "SIGNIN": "Sign In",
     "TOTALODDS": "Total odds",
     "POSSIBLEWIN": "Possible win",
-    "MULTIBET_LIMIT_ERROR": "Stake must be greater then CA$ 0",
+    "MULTIBET_LIMIT_ERROR": "Stake must be greater then $ 0",
     "MULTIBET_LOGIN_ERROR": "please Login",
-    "SINGLEBET_LIMIT_ERROR": "Stake must be greater then CA$ 0",
+    "SINGLEBET_LIMIT_ERROR": "Stake must be greater then $ 0",
     "SINGLEBET_LOGIN_ERROR": "please Login",
     "QUICK_BET": "Quick Bet",
     "NO_ACTIVE_BETS": "No Active Bets",
@@ -38,7 +38,7 @@
     "GO_TO_EVENT": "Go to Event",
     "BET_SUSPENDED_1": "Selected Bet On Match",
     "BET_SUSPENDED_2": "Selected bet has been suspended",
-    "MAXIMUM_BET_AMOUNT_LIMIT_EXCEED": "Max bet limit exceeded! CA$ ",
-    "MAXIMUM_WIN_AMOUNT_LIMIT_EXCEED": "Max Win limit exceeded! CA$ "
+    "MAXIMUM_BET_AMOUNT_LIMIT_EXCEED": "Max bet limit exceeded! $ ",
+    "MAXIMUM_WIN_AMOUNT_LIMIT_EXCEED": "Max Win limit exceeded! $ "
   }
 }

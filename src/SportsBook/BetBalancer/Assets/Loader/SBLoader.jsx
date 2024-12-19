@@ -7,7 +7,8 @@ const SBLoader = () => (
 		<div className="loader-parent-SB">
 			<div className="full-body-loader-SB">
 				{/* <ContentLoaderIcon /> */}
-				<img src="\images\z50logo.png" alt="ContentLoaderIcon" />
+				{/* logo here */}
+				<img className='loader-img' src="/images/betskilogo.png" alt="ContentLoaderIcon" /> 
 				<span>LOADING...</span>
 			</div>
 		</div>

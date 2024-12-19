@@ -28,7 +28,12 @@ export const HeaderContainer = styled.div`
 		.header-content {
 			flex-grow: 1;
 			// border-bottom : 2px solid red;
-		}				
+		}
+		
+		.logo-img {
+			max-height: 45px;
+			width: auto;
+	  }
 
 		.default-btn {
 			background: var(--socialLinksBg);
@@ -82,8 +87,8 @@ export const HeaderContainer = styled.div`
 				flex-grow: 1;
 			.brand-logo-size {
 				// width: 6.5rem;
-				// width: auto;
-				// height: 3.5rem;
+				width: auto;
+				height: 45px;
 			}
 
 			svg {

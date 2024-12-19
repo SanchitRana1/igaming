@@ -132,7 +132,7 @@ const MultiBet = ({ handleRemoveBet }) => {
               <Typography>{t("SB_RIGHT_SIDEBAR.POTENTIAL WIN")}</Typography>
             </Grid>
             <Grid className={classes.betWinRight}>
-              <Typography>CA$ {formattedAmount}</Typography>
+              <Typography>$ {formattedAmount}</Typography>
             </Grid>
           </Grid>
         )}

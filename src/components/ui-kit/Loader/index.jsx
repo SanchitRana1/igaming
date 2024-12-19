@@ -22,8 +22,8 @@ useEffect(()=>{
    className ={`${isMobile ? "d-flex justify-content-center justify-content-sm-center align-items-center mt-2 mb-2" : "d-flex justify-content-center justify-content-sm-center align-items-center mt-2 mb-2"}`}
     style={props.style}
 >
-					<img src="\images\z50logo.png" width={100} height={100} alt="ContentLoaderIcon" />
-					{/* <div className='spinner-border text-light mt-2 mb-2' role='status' /> */}
+	{/* logo here */}
+					<img src="/images/betskilogo.png" width={100} height={100} alt="ContentLoaderIcon" />
 				</div>
 			);
 		case LOADER_HANDLER_TYPES.page:
@@ -31,7 +31,8 @@ useEffect(()=>{
 				<div
 					className="d-flex justify-content-center mt-2 mb-2"
 				>
-					<img src="\images\z50logo.png" width={100} height={100} alt="ContentLoaderIcon" />
+					{/* logo here */}
+					<img src="/images/betskilogo.png" width={100} height={100} alt="ContentLoaderIcon" />
 				</div>
 			);
 		case LOADER_HANDLER_TYPES.table:

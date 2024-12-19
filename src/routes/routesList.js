@@ -12,28 +12,15 @@ const Profile = lazy(() => import('pages/Profile'));
 const ForgetPassword = lazy(() => import('pages/ForgetPassword'));
 const VerifyEmail = lazy(() => import('pages/VerifyEmail'));
 const Home = lazy(() => import('pages/Home'));
-const Notification = lazy(() => import('pages/Notifications'));
 const Casino = lazy(() => import('pages/Casino'));
-const Promotions = lazy(() => import('pages/Promotions/index'));
 // const Tournament = lazy(() => import('pages/Tournament/index'));
-// const Cms = lazy(() => import('pages/Cms/index'));
 const GameContainer = lazy(() => import('pages/GameContainer/index'));
-const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
-const PromotionsPage = lazy(
-  () => import('pages/Promotions/components/PromotionsPage')
-);
 const ViewAllPage = lazy(() => import('pages/Casino/ViewAllPage/index'));
 // const TournamentsPage = lazy(
 //   () => import('pages/Tournament/Components/TournamentsPage')
 // );
 const ComingSoonPage = lazy(() => import('components/layout/ComingSoon'));
 const SportBookIframe = lazy(() => import('pages/SportBookIframe'));
-const CreateDispute = lazy(
-  () => import('pages/Profile/DisputeResolution/Components/CreateDispute')
-);
-const DisputeResolutionDetail = lazy(
-  () => import('pages/Profile/DisputeResolution/Components/index')
-);
 const routesList = [
   {
     path: ROUTE_PATHS.HOME,
@@ -45,13 +32,6 @@ const routesList = [
   {
     path: ROUTE_PATHS.CMS,
     component: CmsPage,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
-  },
-  {
-    path: ROUTE_PATHS.NOTIFICATION,
-    component: Notification,
     isPrivate: false,
     showHeader: true,
     showFooter: true,
@@ -74,14 +54,6 @@ const routesList = [
     showFooter: true,
     component: Home,
   },
-  {
-    path: ROUTE_PATHS.LOYALTY_BONUS_PAGE,
-    component: LoyaltyBonus,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
-  },
-
   {
     path: ROUTE_PATHS.CASINO_PLAYGAME,
     component: GameContainer,
@@ -123,20 +95,6 @@ const routesList = [
     showFooter: true,
   },
   {
-    path: ROUTE_PATHS.PROMOTION,
-    component: Promotions,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
-  },
-  {
-    path: ROUTE_PATHS.PROMOTIONS_PAGE_ID,
-    component: PromotionsPage,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
-  },
-  {
     path: ROUTE_PATHS.VIEW_ALL_PAGE,
     component: ViewAllPage,
     isPrivate: false,
@@ -163,21 +121,13 @@ const routesList = [
       ROUTE_PATHS.PROFILE,
       ROUTE_PATHS.BALANCE,
       ROUTE_PATHS.DEPOSIT,
-      ROUTE_PATHS.DEPOSITAMOUNT,
       ROUTE_PATHS.WITHDRAWAMOUNT,
-      ROUTE_PATHS.CREATE_DISPUTE,
-      ROUTE_PATHS.DETAILS_DISPUTE,
-      ROUTE_PATHS.DISPUTE_RESOLUTION,
-      ROUTE_PATHS.WITHDRAWALS,
       ROUTE_PATHS.CASINO_BET,
       ROUTE_PATHS.SPORTS_BET,
-      ROUTE_PATHS.LOYALTY,
-      ROUTE_PATHS.REFERRALS,
       ROUTE_PATHS.SETTINGS,
       ROUTE_PATHS.TRANSACTIONS,
       ROUTE_PATHS.VERIFICATION,
       ROUTE_PATHS.LIMITS,
-      ROUTE_PATHS.MY_BONUSES,
       ROUTE_PATHS.CASINO_LIMITS,
       ROUTE_PATHS.SPORTS_LIMITS
     ],
@@ -186,13 +136,6 @@ const routesList = [
     showHeader: true,
     showFooter: true,
   },
-  // {
-  //   path: ROUTE_PATHS.CMS,
-  //   component: Cms,
-  //   isPrivate: false,
-  //   showHeader: true,
-  //   showFooter: true,
-  // },
   {
     path: ROUTE_PATHS.COMINGSOON,
     component: ComingSoonPage,
@@ -204,21 +147,6 @@ const routesList = [
     path: ROUTE_PATHS.SPORTBOOK,
     component: SportBookIframe,
     module: 'sportsbook',
-    isPrivate: false,
-    showHeader: true,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.CREATE_DISPUTE,
-    component: CreateDispute,
-    module: 'casino',
-    isPrivate: false,
-    showHeader: true,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.DETAILS_DISPUTE,
-    component: DisputeResolutionDetail,
     isPrivate: false,
     showHeader: true,
     showFooter: false,

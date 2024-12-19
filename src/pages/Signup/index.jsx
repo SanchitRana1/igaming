@@ -283,10 +283,11 @@ const Signup = () => {
                   <div className="auth-logo">
                     <img
                       className="brand-logo-size"
+                      style={{maxHeight:'45px', maxWidth:'auto'}}
                       src={
                         settingData?.siteInformation?.logo
                           ? settingData.siteInformation.logo
-                          : '/images/z50logo.png'
+                          : '/images/betskilogo.png'  // logo here
                       }
                       alt="Brand Logo"
                     />

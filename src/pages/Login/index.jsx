@@ -20,7 +20,6 @@ import { LOADER_HANDLER_TYPES, ROUTE_PATHS } from 'constants/index.js';
 import InputField from 'components/molecules/Input/InputField';
 import Button from 'components/molecules/Button/index';
 import {
-  getAllTournament,
   getTournamentTransactionsDetails,
 } from 'redux-thunk/thunk/tournament.thunk';
 import { Close } from "@mui/icons-material/index";
@@ -156,10 +155,11 @@ const Login = () => {
                   <div className="auth-logo">
                     <img
                       className="brand-logo-size"
+                      style={{maxHeight:'45px', maxWidth:'auto'}}
                       src={
                         settingData?.siteInformation?.logo
                           ? settingData.siteInformation.logo
-                          : '/images/z50logo.png'
+                          : '/images/betskilogo.png' // logo here
                       }
                       alt="Brand Logo"
                     />

@@ -160,7 +160,7 @@ console.log("toggle",toggle)
   };
 
   useEffect(() => {
-    document.title = 'Online Sportsbook | Sports Betting | Z50';
+    document.title = 'Online Sportsbook | Sports Betting | betski';
   }, [])
 
   useEffect(() => {

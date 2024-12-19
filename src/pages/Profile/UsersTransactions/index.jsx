@@ -434,7 +434,7 @@ const UsersTransactionsRow = ({ data }) => {
       <td className="text-center">
         <div className="text-box">
           <span className="text">
-            {data?.amount ? `CA$ ${parseFloat(data.amount).toFixed(2)}` : '-'}
+            {data?.amount ? `$ ${parseFloat(data.amount).toFixed(2)}` : '-'}
 
           </span>
         </div>

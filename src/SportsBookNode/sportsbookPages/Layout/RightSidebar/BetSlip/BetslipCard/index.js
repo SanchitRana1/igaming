@@ -306,7 +306,7 @@ const BetSlipCard = ({
                   {t("SB_RIGHT_SIDEBAR.POTENTIAL WIN")}
                 </Typography>
                 <Typography>
-                  <span>CA$ {formattedAmount}</span>
+                  <span>$ {formattedAmount}</span>
                 </Typography>
               </>
             )}

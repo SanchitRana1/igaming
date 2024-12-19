@@ -37,6 +37,11 @@ header {
         width: calc(100% - var(--chatDrawerWidth))
     }
 
+	.logo-img {
+		max-height: 45px;
+		width: auto;
+	  }
+
 	.brand-logo {
 		.brand-logo-size {
 			// width: 6.5rem;

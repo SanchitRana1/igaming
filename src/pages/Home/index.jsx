@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import './home.scss';
 import { useSelector } from 'react-redux';
 
@@ -11,19 +11,18 @@ const Home = () => {
   const { settingData } = useSelector((state) => state.general);
 
   useEffect(() => {
-    document.title = 'Z50 | Online Casino & Sports Betting';
+    document.title = 'betski | Online Casino & Sports Betting';
   }, [])
 
   return (
     <div className='main-layout-spacing' >
       <BannerSection
         bannerLogo={
-          <img
-            width="145px"
+          <img className='banner-logo'
             src={
               settingData?.siteInformation?.logo
                 ? settingData.siteInformation.logo
-                : '/images/z50logo.png'
+                : '/images/betskilogo.png' // logo here
             }
             alt="Brand Logo"
           />

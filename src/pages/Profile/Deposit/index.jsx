@@ -108,7 +108,7 @@ Interac®
 
       </Grid>
       <div style={{ fontSize: '13px', color: 'grey' }}>Deposits through Interac are only intended for personal use. You must use a bank account in your personal name. Attempting to deposit through another bank account not in your name can lead to Interac deposits being revoked.</div>
-      <div style={{ fontSize: '13px', color: 'grey', marginTop: '10px' }}>Minimum : CA$ 5 | Maximum : CA$ 3,000</div>
+      <div style={{ fontSize: '13px', color: 'grey', marginTop: '10px' }}>Minimum : $ 5 | Maximum : $ 3,000</div>
       <Formik
         enableReinitialize
         initialValues={{ amount: 0 }}

@@ -98,7 +98,7 @@ const Casino = () => {
   };
 
   useEffect(() => {
-    document.title = 'Online Casino | Blackjack, Roulette & Slots | Z50';
+    document.title = 'Online Casino | Blackjack, Roulette & Slots | betski';
   }, [])
 
   const handleFavouriteGame = (game) => {

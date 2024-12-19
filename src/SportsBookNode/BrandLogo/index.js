@@ -2,7 +2,7 @@ import React from "react";
 
 const BrandLogo = ({ height, width }) => (
     <img
-      src="/images/z50logo.png"
+      src="/images/betskilogo.png"  // logo here
       alt="Brand Logo"
       className="brand-logo"
       height={height}

@@ -20,8 +20,8 @@ const initialState = {
     casinoProviders: 'Provider',
     homeAbout: 'About',
     footerAboutSite:
-      'Z50 is an end-to-end IT solutions provider boasting 8+ years of experience in the industry and backed by an exceptionally talented team of 350+ developers. We cover comprehensive iGaming software development solutions including but not limited to sports betting, online casinos, game development, live dealer casinos, fantasy sports and much more. Building an iGaming platform from scratch or customising it in accordance with your specific requirements, we have got you all covered !! Our team has left no stone unturned to stay updated with the latest technologies, tools and trends of the industry so that we can deliver you the most innovative solution within the quickest possible time. We have successfully delivered various projects to our different clients based in varying geographical locations. Shaking hands with some of the major third-party providers in the industry has strengthened us as a team and these partnerships have resulted in fruitful outcomes through successful launchings of solutions.',
-    footerRightsReserved: 'Z50. All Rights Reserved',
+      'betski is an end-to-end IT solutions provider boasting 8+ years of experience in the industry and backed by an exceptionally talented team of 350+ developers. We cover comprehensive iGaming software development solutions including but not limited to sports betting, online casinos, game development, live dealer casinos, fantasy sports and much more. Building an iGaming platform from scratch or customising it in accordance with your specific requirements, we have got you all covered !! Our team has left no stone unturned to stay updated with the latest technologies, tools and trends of the industry so that we can deliver you the most innovative solution within the quickest possible time. We have successfully delivered various projects to our different clients based in varying geographical locations. Shaking hands with some of the major third-party providers in the industry has strengthened us as a team and these partnerships have resulted in fruitful outcomes through successful launchings of solutions.',
+    footerRightsReserved: 'betski. All Rights Reserved',
     footerCategory: 'Category',
     footerSupport: 'Support',
     footerOther: 'Other Links',
@@ -107,29 +107,29 @@ const initialState = {
     signupCreateAnAccount: 'Create an Account',
     signupLastName: 'Last Name',
     cashbackBannerBtn: 'Get Your Reward',
-    cashbackBannerHeading: 'Z50 Money Back Mansion',
+    cashbackBannerHeading: 'betski Money Back Mansion',
     cashbackBannerDesc: 'Your loyalty deserves a reward!',
     cashbackHeadingOne:
-      'Discover the Z50 Cashback Advantage: Simple, Rewarding, & Effortless',
+      'Discover the betski Cashback Advantage: Simple, Rewarding, & Effortless',
     cashbackHeadingOneDesc:
-      "At Z50, we understand that simplicity and transparency are key to rewarding our players. That's why we've created a hassle-free, straightforward cashback program that puts money back in your pocket without making you jump through hoops.",
-    cashbackHeadingTwo: 'The Z50 Cashback Difference',
+      "At betski, we understand that simplicity and transparency are key to rewarding our players. That's why we've created a hassle-free, straightforward cashback program that puts money back in your pocket without making you jump through hoops.",
+    cashbackHeadingTwo: 'The betski Cashback Difference',
     cashbackHeadingTwoDesc:
-      "Our cashback offer is designed with real players in mind. No more wading through pages of complex terms and conditions. With Z50, you 're automatically enrolled in our cashback program when you deposit and play your favorite games. If you lose your balance, don't worry! You'll receive cashback the next day, based on your loyalty level and engagement. As you accumulate loyalty points and progress through our 10 loyalty levels, your daily cashback percentage increases, allowing you to earn up to 15% cashback daily. Best of all, the cashback is automatically credited to your account, making it a truly seamless experience.",
+      "Our cashback offer is designed with real players in mind. No more wading through pages of complex terms and conditions. With betski, you 're automatically enrolled in our cashback program when you deposit and play your favorite games. If you lose your balance, don't worry! You'll receive cashback the next day, based on your loyalty level and engagement. As you accumulate loyalty points and progress through our 10 loyalty levels, your daily cashback percentage increases, allowing you to earn up to 15% cashback daily. Best of all, the cashback is automatically credited to your account, making it a truly seamless experience.",
     cashbackHeadingThree: 'Claiming Your Cashback Has Never Been Easier',
     cashbackHeadingThreeDesc:
-      "With Z50, you don't need to do anything to claim your cashback. Simply deposit, play, and enjoy your favorite games. Your cashback on any losses will be automatically credited to your account the following morning. You can check your cashback progress in your profile overview at any time.",
+      "With betski, you don't need to do anything to claim your cashback. Simply deposit, play, and enjoy your favorite games. Your cashback on any losses will be automatically credited to your account the following morning. You can check your cashback progress in your profile overview at any time.",
     cashbackHeadingFour: 'Cashback Limits and Maximum Cash Out',
     cashbackHeadingFourDesc:
       'The daily cashback program has minimum and maximum cash-out limits based on your loyalty level. Amounts exceeding the maximum cashable limit will be automatically removed from your wallet. The minimum cashback awarded is €0.5, while the maximum daily cashback is €1000.',
     cashbackTestimonialHeading: 'Tailored Cashback for Levels 2-10',
     cashbackTestimonialDesc:
-      "Our cashback program is available for players at loyalty level 2 and above, ensuring that every valued Z50 player enjoys the benefits of cashback rewards. Here's a quick look at the cashback percentages and wagering requirements based on your loyalty level.",
+      "Our cashback program is available for players at loyalty level 2 and above, ensuring that every valued betski player enjoys the benefits of cashback rewards. Here's a quick look at the cashback percentages and wagering requirements based on your loyalty level.",
     cashbackTableDesc:
       "Here's a quick look at the cashback percentages and wagering requirements based on your loyalty level. The total cashable amount from cashback is also determined by your loyalty level, as shown in the table below.",
     cashbackTableHeading: 'Cashback and Wagering Requirements by Loyalty Level',
     cashbackFooterDesc:
-      'Experience the simplicity and rewards of the Z50 cashback program today, and let us show you how effortless earning cashback can be.',
+      'Experience the simplicity and rewards of the betski cashback program today, and let us show you how effortless earning cashback can be.',
     headerCashback: 'Cashback',
     cashbackTableHeaderOne: 'Loyalty Level',
     cashbackTableHeaderTwo: 'Cashback Percentage',
@@ -138,9 +138,9 @@ const initialState = {
     loyaltyBannerBtn: 'Check Progress',
     loyaltyBannerHeading: 'You Deserve Our Brand-New Loyalty',
     loyaltyBannerDesc: '100% Welcome Bonus Upto $200',
-    loyaltyHeadingOne: 'You are Always Rewarded at Z50',
+    loyaltyHeadingOne: 'You are Always Rewarded at betski',
     loyaltyHeadingOneDesc:
-      "At Z50, we take loyalty to a whole new level of excitement, showering you with rewards at every twist and turn! Our thrilling loyalty program gives you points for each daring bet you place at our casino. These points propel you through our dazzling loyalty tiers, unlocking an array of incredible benefits that rain down upon you daily, weekly, and monthly. Now, let's dive into the exhilarating details of how it all works! Z50 is thrilled to present our captivating loyalty program, featuring 10 unique levels that offer an array of enticing benefits for our cherished players. Here's a quick guide to help you understand and navigate your way to even greater rewards:",
+      "At betski, we take loyalty to a whole new level of excitement, showering you with rewards at every twist and turn! Our thrilling loyalty program gives you points for each daring bet you place at our casino. These points propel you through our dazzling loyalty tiers, unlocking an array of incredible benefits that rain down upon you daily, weekly, and monthly. Now, let's dive into the exhilarating details of how it all works! betski is thrilled to present our captivating loyalty program, featuring 10 unique levels that offer an array of enticing benefits for our cherished players. Here's a quick guide to help you understand and navigate your way to even greater rewards:",
     loyaltySubHeadOne: 'Earning Loyalty Points',
     loyaltySubHeadOneDesc:
       "For every €10 in cash bets placed at our casino, you'll earn 1 loyalty point. As soon as you earn points by placing bets on any of our exciting games, you'll be assigned to one of our 10 loyalty levels. Each level is designed to reward you with increasingly enticing benefits as you progress.",
@@ -159,14 +159,14 @@ const initialState = {
     loyaltyTableHeaderSix: null,
     loyaltyTableHeaderSeven: null,
     loyaltyTableDesc:
-      "Embark on this thrilling adventure through Z50' loyalty levels and experience the exciting rewards waiting for you at every turn!",
+      "Embark on this thrilling adventure through betski' loyalty levels and experience the exciting rewards waiting for you at every turn!",
     loyaltyHeadingTwo:
-      'Unlock the Ultimate Gaming Experience: Z50 VIP Program',
+      'Unlock the Ultimate Gaming Experience: betski VIP Program',
     loyaltyHeadingTwoDesc:
-      "Once you reach Level 6 in our loyalty program, you'll unlock a world of exclusive privileges as a member of the prestigious Z50 VIP Program. This elite club is designed to offer a superior gaming experience and pamper you with exceptional perks and benefits, including in examples below.",
-    loyaltyHeadingThree: 'You are Always Rewarded at Z50',
+      "Once you reach Level 6 in our loyalty program, you'll unlock a world of exclusive privileges as a member of the prestigious betski VIP Program. This elite club is designed to offer a superior gaming experience and pamper you with exceptional perks and benefits, including in examples below.",
+    loyaltyHeadingThree: 'You are Always Rewarded at betski',
     loyaltyHeadingThreeDesc:
-      'Experience the ultimate gaming luxury as a member of the Z50 VIP Program. Embrace the thrill of climbing through our rewarding loyalty levels and unlock a world of indulgence, excitement, and unparalleled service that awaits you at the pinnacle of online gaming.',
+      'Experience the ultimate gaming luxury as a member of the betski VIP Program. Embrace the thrill of climbing through our rewarding loyalty levels and unlock a world of indulgence, excitement, and unparalleled service that awaits you at the pinnacle of online gaming.',
     loyaltySubHeadFour: 'Higher Deposit and Withdrawal Limits',
     loyaltySubHeadFourDesc:
       'Enjoy the flexibility of increased deposit and withdrawal limits as a VIP member.',
@@ -191,7 +191,7 @@ const initialState = {
     loyaltySubHeadEleven: 'Luxury Gifts',
     loyaltySubHeadElevenDesc:
       'Indulge in an exquisite selection of luxury gifts handpicked to reward our most valued players.',
-    loyaltyTestimonialHeadOne: 'AT Z50 GAMING WE MAKE SURE THAT',
+    loyaltyTestimonialHeadOne: 'AT betski GAMING WE MAKE SURE THAT',
     loyaltyTestimonialHeadTwo: 'Every Spin Counts',
     loyaltyTestimonialDesc:
       "Every spin you take at the slots ain't just for fun, but also gets you closer to some seriously sweet rewards! Rack up those spins, and watch as the prizes and Cashbacks get bigger and better. It's a win-win, making your time at the casino a total blast, while you rake in those perks. So, spin away and let the good times roll!",

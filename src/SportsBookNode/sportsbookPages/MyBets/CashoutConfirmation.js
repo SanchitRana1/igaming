@@ -52,7 +52,7 @@ export default function CashOutModelContent({
       <Typography>{t("MYBETS.ARE YOU SURE YOU WANT TO CASHOUT")}?</Typography>
       <Typography>
         {t("MYBETS.AMOUNT")} -
-       CA$ {cashoutAmt ? formattedAmount : 0}
+       $ {cashoutAmt ? formattedAmount : 0}
       </Typography>
       <Grid className={classes.quickModalBtn}>
         <Button

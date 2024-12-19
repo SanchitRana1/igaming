@@ -120,7 +120,7 @@ const WithdrawAmount = () => {
           )}
         </div>
 
-        <div style={{ fontSize: '13px', color: 'grey', marginTop: '10px' }}>Minimum : CA$ 5 | Maximum : CA$ 3,000</div>
+        <div style={{ fontSize: '13px', color: 'grey', marginTop: '10px' }}>Minimum : $ 5 | Maximum : $ 3,000</div>
         <Formik
           enableReinitialize
           initialValues={{ amount: 0, email: '' }}

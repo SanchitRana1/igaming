@@ -834,8 +834,8 @@ export const EN = {
   emailPlaceholder: 'youremail@domain.com',
   removeFromFavourite: 'Remove from favorites',
   addToFavourite: 'Add to favorites',
-  footerAboutSite: `Copyright © 2024 http://Z50.com is owned and operated by HNA Gaming N.V., a company registered and established under the laws of Curacao. HNA Gaming N.V. is licensed and regulated by Antillephone N.V. (license no. 8048/JAZ2023-005). HNA Gaming N.V.’s registration number is 162383, and its registered address is Schottegatweg Oost 10 Unit 1- 9, Bon Bini Business Center, Curaçao. Z50 Ltd. is a subsidiary of HNA Gaming N.V., acting as an agent on behalf of HNA Gaming N.V., registered in Cyprus with registered address 34A Pireos Street, Strovolos, 2023 Nicosia, Cyprus and registration number ΗΕ 436088. All payments are made via Z50. It is the player’s sole responsibility to inquire about the existing laws and regulations of the given jurisdiction for online gambling.`,
-  footerRightsReserved: `${new Date().getFullYear()} Z50. All Rights Reserved`,
+  footerAboutSite: `Copyright © 2024 http://betski.com is owned and operated by HNA Gaming N.V., a company registered and established under the laws of Curacao. HNA Gaming N.V. is licensed and regulated by Antillephone N.V. (license no. 8048/JAZ2023-005). HNA Gaming N.V.’s registration number is 162383, and its registered address is Schottegatweg Oost 10 Unit 1- 9, Bon Bini Business Center, Curaçao. betski Ltd. is a subsidiary of HNA Gaming N.V., acting as an agent on behalf of HNA Gaming N.V., registered in Cyprus with registered address 34A Pireos Street, Strovolos, 2023 Nicosia, Cyprus and registration number ΗΕ 436088. All payments are made via betski. It is the player’s sole responsibility to inquire about the existing laws and regulations of the given jurisdiction for online gambling.`,
+  footerRightsReserved: `${new Date().getFullYear()} betski. All Rights Reserved`,
   signupFirstName: 'First Name',
   signupAddress: 'Address',
   signupCity: 'City',
@@ -1070,9 +1070,9 @@ export const EN = {
   pointsToReach: 'points to reach ',
   loyaltyBannerHeading: 'You Deserve Our Brand-New Loyalty',
   loyaltyBannerDesc: '100% Welcome Bonus Upto $200',
-  loyaltyHeadingOne: 'You are Always Rewarded at Z50',
+  loyaltyHeadingOne: 'You are Always Rewarded at betski',
   loyaltyHeadingOneDesc:
-    "At Z50, we take loyalty to a whole new level of excitement, showering you with rewards at every twist and turn! Our thrilling loyalty program gives you points for each daring bet you place at our casino. These points propel you through our dazzling loyalty tiers, unlocking an array of incredible benefits that rain down upon you daily, weekly, and monthly. Now, let's dive into the exhilarating details of how it all works! Z50 is thrilled to present our captivating loyalty program, featuring 10 unique levels that offer an array of enticing benefits for our cherished Users. Here's a quick guide to help you understand and navigate your way to even greater rewards:",
+    "At betski, we take loyalty to a whole new level of excitement, showering you with rewards at every twist and turn! Our thrilling loyalty program gives you points for each daring bet you place at our casino. These points propel you through our dazzling loyalty tiers, unlocking an array of incredible benefits that rain down upon you daily, weekly, and monthly. Now, let's dive into the exhilarating details of how it all works! betski is thrilled to present our captivating loyalty program, featuring 10 unique levels that offer an array of enticing benefits for our cherished Users. Here's a quick guide to help you understand and navigate your way to even greater rewards:",
   loyaltySubHeadOne: 'Earning Loyalty Points',
   loyaltySubHeadOneDesc:
     "For every €10 in cash bets placed at our casino, you'll earn 1 loyalty point. As soon as you earn points by placing bets on any of our exciting games, you'll be assigned to one of our 10 loyalty levels. Each level is designed to reward you with increasingly enticing benefits as you progress.",
@@ -1082,7 +1082,7 @@ export const EN = {
   loyaltySubHeadThree: 'Level up, get rewarded ',
   loyaltySubHeadThreeDesc:
     'Elevate your gaming experience by progressing through our enticing reward tiers, where each level up unlocks an exhilarating array of free spins to maximize your chances of winning. As you climb higher, delight in the satisfaction of receiving instant cash rewards, a testament to your dedication and skill. Additionally, relish the benefits of our increasingly generous cashback offers, designed to make your journey even more rewarding, providing a safety net for your bets and an incentive to keep pushing forward.',
-  loyaltyTestimonialHeadOne: 'AT Z50 CASINO WE MAKE SURE THAT',
+  loyaltyTestimonialHeadOne: 'AT betski CASINO WE MAKE SURE THAT',
   loyaltyTestimonialHeadTwo: 'Every Spin Counts',
   loyaltyTestimonialDesc:
     "Every spin you take at the slots ain't just for fun, but also gets you closer to some seriously sweet rewards! Rack up those spins, and watch as the prizes and Cashbacks get bigger and better. It's a win-win, making your time at the casino a total blast, while you rake in those perks. So, spin away and let the good times roll!",
@@ -1091,9 +1091,9 @@ export const EN = {
   loyaltyCashback: 'Cashback',
   loyaltyBannerBtn: 'Check Progress',
   loyaltyHeadingTwo:
-    'Unlock the Ultimate Gaming Experience: Z50 VIP Program',
+    'Unlock the Ultimate Gaming Experience: betski VIP Program',
   loyaltyHeadingTwoDesc:
-    "Once you reach Level 6 in our loyalty program, you'll unlock a world of exclusive privileges as a member of the prestigious Z50 VIP Program. This elite club is designed to offer a superior gaming experience and pamper you with exceptional perks and benefits, including in examples below.",
+    "Once you reach Level 6 in our loyalty program, you'll unlock a world of exclusive privileges as a member of the prestigious betski VIP Program. This elite club is designed to offer a superior gaming experience and pamper you with exceptional perks and benefits, including in examples below.",
   loyaltySubHeadFour: 'Higher Deposit and Withdrawal Limits',
   loyaltySubHeadFourDesc:
     'Enjoy the flexibility of increased deposit and withdrawal limits as a VIP member.',
@@ -1178,7 +1178,7 @@ export const EN = {
   selfExclusionInfo:
     'You are about to block the access to your account for a preset period of time. Please know that once you use the option, you will not be able to log in to your account to change the block period. If you would like to choose a different block period or extend the existing one, please contact us via Live Support.',
   selfExclusionLimitInfo:
-    'Once activated, you will no longer be able to play at Z50 Casino, nor you will have access to your account.',
+    'Once activated, you will no longer be able to play at betski Casino, nor you will have access to your account.',
   sessionInfo:
     'Once activated, this will alert you after you have been logged in for a specific amount of time.',
   wagerLimitInfo:

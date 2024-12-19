@@ -1,6 +1,6 @@
 export const currencyCodeList = {
   USD: '$',
-  CAD: 'CA$',
+  CAD: '$',
   EUR: '€',
   AED: 'AED',
   AFN: 'Af',

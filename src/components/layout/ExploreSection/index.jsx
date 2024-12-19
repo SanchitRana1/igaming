@@ -27,7 +27,7 @@ const ExploreSection = () => (
   <section className="explore-section">
     <div className="inner-heading">
       <h4>
-        <img src={webIcon} alt="webIcon" /> EXPLORE Z50
+        <img src={webIcon} alt="webIcon" /> EXPLORE betski
       </h4>
     </div>
 
@@ -40,7 +40,7 @@ const ExploreSection = () => (
           <span>Casino</span>
         </div>
         <p>
-          Discover Z50 exclusive games as well as 10,000+ classic casino games.
+          Discover betski exclusive games as well as 10,000+ classic casino games.
         </p>
 
       

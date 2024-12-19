@@ -387,7 +387,7 @@ const Mybets = () => {
                                 {t("SUBHEADER.AMOUNT")}
                               </Typography>
                               <Typography className="myBetValue" variant="h4">
-                                CA$ {formattedAmount(betSlipDetails?.stake)}
+                                $ {formattedAmount(betSlipDetails?.stake)}
                                 {/* {parseFloat(betSlipDetails?.stake)?.toFixed(2)} */}
                               </Typography>
                             </Grid>
@@ -400,7 +400,7 @@ const Mybets = () => {
                               <Typography className="myBetValue" variant="h4">
                               {betSlipDetails?.possibleWinAmount &&
                                   betSlipDetails?.settlementStatus ===
-                                  settlementStatus.InGame &&    "CA$"} {betSlipDetails?.possibleWinAmount &&
+                                  settlementStatus.InGame &&    "$"} {betSlipDetails?.possibleWinAmount &&
                                   betSlipDetails?.settlementStatus ===
                                   settlementStatus.InGame
                                   ?
@@ -433,7 +433,7 @@ const Mybets = () => {
   (betSlipDetails?.settlementStatus === settlementStatus?.Won ||
    betSlipDetails?.settlementStatus === settlementStatus?.HalfLost ||
    betSlipDetails?.settlementStatus === settlementStatus?.HalfWon) 
-  ? "CA$" 
+  ? "$" 
   : null
 }{betSlipDetails?.settlementStatus ===
                                   settlementStatus?.cashout

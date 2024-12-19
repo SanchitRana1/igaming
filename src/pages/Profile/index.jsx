@@ -2,8 +2,6 @@ import React from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-// import { userLogout } from 'redux-thunk/thunk/auth.thunk';
-// import { setUserBonus } from 'redux-thunk/redux/slices/bonus.slice';
 import { LogoutProfileIcon } from 'components/ui-kit/Icons/iconComponents/LogoutProfileIcon';
 import './profile.scss';
 import { profileSidebarOptions } from 'constants/profile';
@@ -19,8 +17,6 @@ const Profile = () => {
     if (window?.sbIframe) window?.sbIframe?.killIframeSession();
     dispatch(logoutStart());
     navigate('/');
-    // localStorage.clear();
-    // dispatch(setUserBonus([]));
   };
 
   return (

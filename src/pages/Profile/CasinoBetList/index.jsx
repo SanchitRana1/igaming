@@ -373,7 +373,7 @@ const CasinoBetList = () => {
                         <td className="text-center">
                           <div className="text-box justify-content-end">
                             <span className="text text-uppercase">
-                          {data?.amount ? `CA$ ${parseFloat(data?.amount).toFixed(2)}` : '-'}
+                          {data?.amount ? `$ ${parseFloat(data?.amount).toFixed(2)}` : '-'}
                             </span>
                             <span className="icon" />
                           </div>
@@ -389,7 +389,7 @@ const CasinoBetList = () => {
                         <td className="text-center">
                           <div className="text-box justify-content-end">
                             <span className="text text-capitalize">
-                            CA$ {data?.beforeBalance ? `${parseFloat(data?.beforeBalance).toFixed(2)}` : '-'}
+                            $ {data?.beforeBalance ? `${parseFloat(data?.beforeBalance).toFixed(2)}` : '-'}
                             </span>
                           </div>
                         </td>

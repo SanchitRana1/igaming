@@ -10,6 +10,11 @@ export const LoaderContainer = styled.div`
 		justify-content: center;
 		align-items: center;
 
+		.loader-img {
+			max-height: '45px';
+			max-width: 'auto';
+		}
+
 		.full-body-loader-SB {
 			flex-direction: column;
 			position: relative;

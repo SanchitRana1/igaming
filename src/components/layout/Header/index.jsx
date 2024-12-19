@@ -33,11 +33,6 @@ import CustomModal from 'components/ui-kit/Modal/index';
 import moment from 'moment';
 // import useWebSocket from 'socket/hooks/useWebSocket';
 import config from 'config/app.config';
-import {
-  setReadMessage,
-  setShowNotificationPopup,
-} from 'redux-thunk/redux/slices/notification.slice';
-import Notification from 'pages/Notifications/index';
 import { AccountCircle } from "@mui/icons-material/index";
 import useWebSocket from 'socket/hooks/useWebSocket';
 import { getCasinoProvidersStart } from '../../../redux-saga/redux/casino/index';
@@ -143,9 +138,6 @@ const Header = () => {
     event.stopPropagation();
     setAnchorElAccount(null);
   };
-  const handleReadMessage = (id) => {
-    dispatch(setReadMessage(id));
-  };
 
   useEffect(() => {
     window.addEventListener('error', (e) => {
@@ -186,9 +178,7 @@ const Header = () => {
       dispatch(setShowUserSignupPopup(true));
     } else if (window.location.pathname === ROUTE_PATHS.LOGIN) {
       dispatch(setUserLoginPopup(true));
-    } else if (window.location.pathname === ROUTE_PATHS.NOTIFICATION) {
-      dispatch(setShowNotificationPopup(true));
-    }
+    } 
   }, []);
 
   useEffect(() => {
@@ -233,13 +223,11 @@ const Header = () => {
         >
           <div onClick={() => navigate("/")} className='cursor-pointer'>
             <img
-              className="brand-logo-size"
-              height={100}
-              width={100}
+              className="logo-img" 
               src={
                 settingData?.siteInformation?.logo
                   ? settingData.siteInformation.logo
-                  : '/images/z50logo.png'
+                  : '/images/betskilogo.png'
               }
               alt="Brand Logo"
 
@@ -252,8 +240,7 @@ const Header = () => {
                 <Grid className="account-btn-wrap">
                   <Grid className="wallet-dropdown">
                     <Typography style={{ color: 'white', fontWeight: 'bold', background: "var(--socialLinksBg)", padding: ".5rem", borderRadius: "4px", fontSize: "14px" }}>
-                      {/* CA$ {userInfo?.Wallet?.amount || 0} */}
-                      CA$  {formattedAmount || 0}
+                      $  {formattedAmount || 0}
                     </Typography>
                   </Grid>
                 </Grid>
@@ -428,13 +415,6 @@ const Header = () => {
       {showUserLoginPopup && (
         <Login />
       )}
-      <Notification
-        setOpenNotification={setOpenNotification}
-        handleClickNotification={handleClickNotification}
-        handleCloseNotification={handleCloseNotification}
-        openNotification={openNotification}
-        handleReadMessage={handleReadMessage}
-      />
 
       {showReserMailPopup && (
         <Popup

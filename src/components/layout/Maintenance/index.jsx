@@ -6,7 +6,7 @@ const MaintenanceMode = () => (
   <MaintenanceModeContainer>
     <div className="mainen-mode-wrap ">
       <div className="logo-wrap profile-card-wrap">
-        <img className="logo" src="/images/z50logo.png" alt="Company Logo" />
+        <img className="logo" src="" alt="Company Logo" />
       </div>
       <h6>Site Under Maintenance</h6>
       <p style={{ text: 'bold', fontSize: '15px' }}>
@@ -20,11 +20,11 @@ const MaintenanceMode = () => (
         For any urgent matters, please contact us:
       </p>
       <p className="contact">
-        Email: support@z50.com
+        Email: support@betski.com
         <br />
       </p>
       <div className="footer">
-        &copy; {new Date().getFullYear()} Z50. All Rights Reserved
+        &copy; {new Date().getFullYear()} betski. All Rights Reserved
       </div>
     </div>
   </MaintenanceModeContainer>

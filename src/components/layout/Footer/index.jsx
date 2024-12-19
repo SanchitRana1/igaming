@@ -45,23 +45,6 @@ const Footer = () => {
   const { t } = useTranslation();
 
   useEffect(() => {
-    const script = document.createElement('script');
-    script.src = "https://d7bc5d42-996f-4b66-a3ff-b941d5619c60.snippet.anjouangaming.org/anj-seal.js";
-    script.async = true;
-    script.type = "text/javascript"
-    document.body.appendChild(script);
-    script.onload = () => {
-      if (window.anj_d7bc5d42_996f_4b66_a3ff_b941d5619c60) {
-        window.anj_d7bc5d42_996f_4b66_a3ff_b941d5619c60.init();
-      }
-    };
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
-
-  useEffect(() => {
     dispatch(getCmsDataStart());
   }, []);
 
@@ -127,7 +110,7 @@ const Footer = () => {
                   <img
                     height={100}
                     width={100}
-                    src={setting?.logo ? setting.logo : '/images/z50logo.png'}
+                    src={setting?.logo ? setting.logo : ''}
                     alt="footer logo"
                   />
                 </div>
@@ -310,10 +293,8 @@ const Footer = () => {
       <div className="content-wrapper container-lg custom-spacer">
         <div className="footer-bottom align-items-center justify-content-between">
           <div>
-            <img
-              height={100}
-              width={100}
-              src={setting?.logo ? setting.logo : '/images/z50logo.png'}
+            <img className='logo-img'
+              src={setting?.logo ? setting.logo : '/images/betskilogo.png'}
               alt="footer logo"
             />
           </div>
@@ -330,71 +311,17 @@ const Footer = () => {
           </div> */}
           {/* <div>
             <p>
-              Support support@Z50.ca | Partners partner@Z50.ca | Media media@Z50.ca{' '}
+              Support support@betski.ca | Partners partner@betski.ca | Media media@betski.ca{' '}
             </p>
           </div> */}
-          <div>
-            <div id="anj-d7bc5d42-996f-4b66-a3ff-b941d5619c60" data-anj-seal-id="d7bc5d42-996f-4b66-a3ff-b941d5619c60"
-              data-anj-image-size="128" data-anj-image-type="basic-small" style={{ width: 50, margin: 'auto' }} />
-            {/* <img
-              src={footerBottomImage}
-              // className='footer-png'
-              width={50}
-              height={50}
-              alt="GC"
-            /> */}
-          </div>
         </div>
 
         <div className="language-wrap">
           {/* <div className="copyright-section d-flex align-items-center justify-content-center">
             <p className="m-0"> ©{t('footerRightsReserved')} </p>
           </div> */}
-          {/* <div className='dropdown'>
-            <button
-              className='btn btn-secondary dropdown-toggle shadow-none'
-              type='button'
-              id='dropdownMenuButton1'
-              data-bs-toggle='dropdown'
-              aria-expanded='false'
-            >
-              <img src='/assets/images/homePage/earth.png' alt='Language' />
-              English
-            </button>
-            <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
-              <li>
-                <a className='dropdown-item' href='#'>
-                  Action
-                </a>
-              </li>
-              <li>
-                <a className='dropdown-item' href='#'>
-                  Another action
-                </a>
-              </li>
-              <li>
-                <a className='dropdown-item' href='#'>
-                  Something else here
-                </a>
-              </li>
-            </ul>
-          </div> */}
         </div>
       </div>
-      {/* <div className="footer-bottom-linking d-md-flex justify-content-center align-items-center">
-        <p className="m-0">
-          Support
-          <NavLink to="#">{setting?.supportEmail}</NavLink>
-        </p>
-        <p className='m-0'>
-          Partners
-          <NavLink to='#'>partners@ARC.app</NavLink>
-        </p>
-        <p className='m-0'>
-          Legal
-          <NavLink to='#'>legal@ARC.app</NavLink>
-        </p>
-      </div> */}
     </footer>
   );
 };
