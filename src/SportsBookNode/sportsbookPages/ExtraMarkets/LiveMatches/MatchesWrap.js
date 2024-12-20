@@ -12,10 +12,10 @@ import {
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 
-import useStyles from "../ExtraMarkets.styles";
-import LiveMatches from "./LiveMatches.js";
 import Loader from "components/ui-kit/Loader/index";
 import { LOADER_HANDLER_TYPES } from "constants/index";
+import useStyles from "../ExtraMarkets.styles";
+import LiveMatches from "./LiveMatches.js";
 
 const MatchesWrap = ({ selectedSport, fetchLiveMatches }) => {
   const { t } = useTranslation();

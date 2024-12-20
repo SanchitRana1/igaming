@@ -20,6 +20,7 @@ import BasicStep from './SignupWizard/BasicStep';
 import { userSigninSchema } from './schema';
 import { getUserRegistrationFieldStart, getUserSignUpStart, setShowUserSignupPopup } from '../../redux-saga/redux/signup/index';
 import axiosClient from '../../redux-saga/services/index';
+import './signup.scss'
 
 const Signup = () => {
   const formik = useRef();
@@ -28,8 +29,10 @@ const Signup = () => {
   const { t, i18n } = useTranslation();
   const [isFinalStep, setIsFinalStep] = useState(false);
   const [isCheckLoading, setIsCheckLoading] = useState(false);
+  const [captchaError, setCaptchaError] = useState('');
   const [isPassValid, setIsPassValid] = useState(false);
   const [isSignupLoading, setIsSignupLoading] = useState(false);
+  const recaptcha = useRef();
   const [acceptConditions, setAcceptConditions] = useState({
     privacyPolicy: false,
     termsAndConditions: true,
@@ -186,7 +189,12 @@ const Signup = () => {
     // );
   };
   const handleSubmitValidate = (formValues) => {
+    const captcha = recaptcha.current.getValue();
     if (!isFinalStep) {
+      return
+    }
+    if (captchaError || !captcha) {
+      toast('Please verify the reCAPTCHA!', 'error');
       return
     }
     setIsSignupLoading(true);
@@ -225,6 +233,7 @@ const Signup = () => {
     initialState.newsLetter = acceptConditions.newsLetter.toString();
     initialState.sms = acceptConditions.sms.toString();
     initialState.password = encryptedPass;
+    initialState.captcha = captcha
     if (initialState.confirmPassword) {
       initialState.confirmPassword = encryptedPass;
     }
@@ -387,6 +396,7 @@ const Signup = () => {
                               acceptConditions={acceptConditions}
                               setAcceptConditions={setAcceptConditions}
                               isCheckLoading={isCheckLoading}
+                              recaptcha={recaptcha}
                             />
                           )}
                           {isFinalStep && (
@@ -403,6 +413,8 @@ const Signup = () => {
                               setFieldTouched={setFieldTouched}
                               setIsPassValid={setIsPassValid}
                               isSignupLoading={isSignupLoading}
+                              captchaError={captchaError}
+                              setCaptchaError={setCaptchaError}
                             />
                           )}
                         </Form>

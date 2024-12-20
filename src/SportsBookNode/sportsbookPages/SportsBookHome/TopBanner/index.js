@@ -268,8 +268,7 @@ const TopBanner = () => {
 
 
       {((sbBannersLoading && !banners?.length && !imageLoaded)  ||   !imageLoaded) && <Grid className={classes.skeletonWrap}>
-{  Array.from({ length: SekeltonNum }).map((item, i) => {
-              return (
+{  Array.from({ length: SekeltonNum }).map((item, i) => (
                 <Skeleton
                   variant="rounded"
                   className={classes.skeletonBanner}
@@ -284,8 +283,7 @@ const TopBanner = () => {
                   style={{ opacity: '0' }}
                 />}
                 </Skeleton>
-              );
-            })}            
+              ))}            
             </Grid>}
 
 

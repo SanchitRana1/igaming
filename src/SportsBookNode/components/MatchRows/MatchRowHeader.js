@@ -1,9 +1,9 @@
 import React from 'react'
 import { Grid, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { flagsData } from 'SportsBookNode/utils/common/flags';
 import useStyles from "./MatchRows.style";
 import LocationFlag from '../LocationFlag/index';
-import { flagsData } from 'SportsBookNode/utils/common/flags';
 
 const MatchRowHeader = ({
     match,

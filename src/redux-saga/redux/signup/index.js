@@ -18,7 +18,8 @@ const initialState = {
         currencyCode: 0,
         confirmPassword: 2,
         preferredLanguage: 0,
-        referralCode: 2,	
+        referralCode: 2,
+        captcha: 1	
     },
     regFields : null,
     signupLoading:false,

@@ -34,8 +34,8 @@ const config = {
   prematchPartialDevent:
     process.env.REACT_APP_DYNAMO_PREMATCH_PARTIAL_DEVENT || "TABLE",
   finishedEvent: process.env.REACT_APP_DYNAMO_FINISHED_EVENT || "TABLE",
-  showCopyMarketId : process.env.REACT_APP_COPY_MARKET_ID_ENABLED
-
+  showCopyMarketId : process.env.REACT_APP_COPY_MARKET_ID_ENABLED,
+  captchaKey: process.env.REACT_APP_CAPTCHA_KEY
 };
 
 export default config;

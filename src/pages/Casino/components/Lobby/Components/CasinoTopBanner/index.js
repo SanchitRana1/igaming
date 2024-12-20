@@ -239,7 +239,7 @@ const CasinoTopBanner = () => {
          } 
 
 
-{/*< ----------------------------------static Banner are commented ---------------------------------------->*/}
+{/* < ----------------------------------static Banner are commented ----------------------------------------> */}
 
        {/* { banners?.length === 0 && !loading && <Grid className={classes.sportsBanner}>
           <Slider {...settings}>
@@ -257,7 +257,7 @@ const CasinoTopBanner = () => {
         </Grid >} */}
 
 
-{/*< ----------------------------------static Banner are commented ---------------------------------------->*/}
+{/* < ----------------------------------static Banner are commented ----------------------------------------> */}
 
       <Grid className={classes.skeletonWrap}>
 {((loading && !banners?.length && !imageLoaded ) || !imageLoaded) &&  Array.from({ length : SekeltonNum }).map((item, i) => (
