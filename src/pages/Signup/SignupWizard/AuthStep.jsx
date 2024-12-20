@@ -13,7 +13,6 @@ import InputField from 'components/molecules/Input/InputField';
 import Button from 'components/molecules/Button/index';
 import { CircularProgress } from '@mui/material';
 import ErrorMessage from 'components/layout/ErrorMessage/index';
-import ReCAPTCHA from 'react-google-recaptcha';
 // import { setShowUserSignupPopup } from '../../../redux-saga/redux/signup/index';
 
 const AuthStep = (props) => {
@@ -29,19 +28,12 @@ const AuthStep = (props) => {
 		// acceptConditions,
 		isRequired,
 		isCheckLoading,
-		captchaError,
-		setCaptchaError,
-		recaptcha
 	} = props;
 	// const { languageData } = useSelector(state => state?.language)
 
 	const { regFields } = useSelector((state) => state.sportbook.signup);
 	const { t } = useTranslation();
-	
 
-	const handleCaptchaOnChange = (value) => {
-		setCaptchaError((current) => ({ ...current, captcha: value ? '' : captchaError }));
-	  };
 	// const navigate = useNavigate()
 	// const dispatch = useDispatch()
 	// const acceptAllAction = () => {
@@ -247,24 +239,6 @@ const AuthStep = (props) => {
 							</div>
 						)}
 					</div>
-					{regFields?.captcha !== 0 && (
-						<div className="form-group captcha-wrapper">
-							<ReCAPTCHA
-								onChange={handleCaptchaOnChange}
-								theme="dark"
-								sitekey="6LdZOhIqAAAAABtaY4qhD8KsycgWSR9DwFY-ppZV"
-								ref={recaptcha}
-							/>
-							<div
-								style={{
-									minHeight: '14px',
-									position: 'relative',
-								}}
-							>
-								{captchaError ? <span>{captchaError}</span> : null}
-							</div>
-						</div>
-					)}
 					<div className="terms-n-condition" style={{ color: 'white' }}>
 						{/* <div className="d-flex align-items-center">
               <Radio

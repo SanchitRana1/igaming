@@ -41,6 +41,7 @@ const Signup = () => {
   });
 
   const dispatch = useDispatch();
+  
   const InitialStepHandler = async (form) => {
     setIsCheckLoading(false);
     if (isFinalStep) {
@@ -52,7 +53,7 @@ const Signup = () => {
       openErrorToaster({ message: `${t('pleaseAccept')} ${t('acceptPrivacyPolicy')} ${t('beforeNextStep')}` });
       return
     }
-
+  
     setIsCheckLoading(true)
     if (regFields?.email !== 0 || regFields?.username !== 0 || regFields?.referralCode !== 0) {
       try {
@@ -190,14 +191,15 @@ const Signup = () => {
   };
   const handleSubmitValidate = (formValues) => {
     const captcha = recaptcha.current.getValue();
-    if (!isFinalStep) {
-      return
-    }
+
     if (captchaError || !captcha) {
-      toast('Please verify the reCAPTCHA!', 'error');
+      openErrorToaster({ message: 'Please verify the reCAPTCHA!' });
       return
     }
     setIsSignupLoading(true);
+    if (!isFinalStep) {
+      return
+    }
     // eslint-disable-next-line no-restricted-syntax
     for (const k in initialState) {
       if (k === 'newsLetter') {
@@ -397,6 +399,7 @@ const Signup = () => {
                               setAcceptConditions={setAcceptConditions}
                               isCheckLoading={isCheckLoading}
                               recaptcha={recaptcha}
+                              setCaptchaError={setCaptchaError}
                             />
                           )}
                           {isFinalStep && (
@@ -415,6 +418,7 @@ const Signup = () => {
                               isSignupLoading={isSignupLoading}
                               captchaError={captchaError}
                               setCaptchaError={setCaptchaError}
+                              recaptcha={recaptcha}
                             />
                           )}
                         </Form>
