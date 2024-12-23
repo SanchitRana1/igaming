@@ -14,6 +14,7 @@ import { DesktopDatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
 import ReCAPTCHA from 'react-google-recaptcha';
+import config from 'config/app.config';
 
 const BasicStep = (props) => {
 	const { i18n } = useTranslation();
@@ -488,7 +489,7 @@ const BasicStep = (props) => {
 								<ReCAPTCHA
 									onChange={handleCaptchaOnChange}
 									theme="dark"
-									sitekey="6LcdH6EqAAAAAGgVoJ9a1WNnqZctBHHGAYrwxNYf"
+									sitekey={config.captchaKey}
 									ref={recaptcha}
 								/>
 								<div
