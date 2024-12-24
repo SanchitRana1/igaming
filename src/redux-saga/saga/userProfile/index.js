@@ -1,6 +1,55 @@
 import { put, takeEvery } from "redux-saga/effects";
 
-import { getDocumentInfoStart, getDocumentInfoSuccess, getDocumentInfoFailure, uploadDocumentFailure, uploadDocumentStart, updateUserProfileStart, updateUserProfileSuccess, updateUserProfileFailure, verifyEmailStart, verifyEmailSuccess, verifyEmailFailure, getCountryStart, getCountryFailure, getCountrySuccess, getAddressStart, getAdressSuccess, getAdressFailure, updateAddressStart, updateAddressSuccess, updateAddressFailure, getUserTransactionStart, getUserTransactionSuccess, getUserTransactionFailure, getDocumentLableStart, getDocumentLableSuccess, getDocumentLableFailure, getGamblimingLimitStart, getGamblingLimitSuccess, getGamblingLimitFailure, getUpdateLimitFailure, getUpdateLimitSuccess, getUpdateLimitStart, getUpdateSelfExecuionStart, getUpdateSelfExecutionSuccess, getUpdateSelfExecuionFailure, getUpdateSessionStart, getUpdateSessionSuccess, getUpdateSessionFailure, uploadDocumentSuccess } from "../../redux/userProfile/index";
+import { 
+  getDocumentInfoStart, 
+  getDocumentInfoSuccess, 
+  getDocumentInfoFailure, 
+  uploadDocumentFailure, 
+  uploadDocumentStart, 
+  updateUserProfileStart, 
+  updateUserProfileSuccess, 
+  updateUserProfileFailure, 
+  verifyEmailStart, 
+  verifyEmailSuccess, 
+  verifyEmailFailure, 
+  getCountryStart, 
+  getCountryFailure, 
+  getCountrySuccess, 
+  getAddressStart, 
+  getAdressSuccess, 
+  getAdressFailure, 
+  updateAddressStart, 
+  updateAddressSuccess, 
+  updateAddressFailure, 
+  getUserTransactionStart, 
+  getUserTransactionSuccess, 
+  getUserTransactionFailure, 
+  getDocumentLableStart, 
+  getDocumentLableSuccess, 
+  getDocumentLableFailure, 
+  getGamblimingLimitStart, 
+  getGamblingLimitSuccess, 
+  getGamblingLimitFailure, 
+  getUpdateLimitFailure, 
+  getUpdateLimitSuccess, 
+  getUpdateLimitStart, 
+  getUpdateSelfExecuionStart, 
+  getUpdateSelfExecutionSuccess, 
+  getUpdateSelfExecuionFailure, 
+  getUpdateSessionStart, 
+  getUpdateSessionSuccess, 
+  getUpdateSessionFailure, 
+  uploadDocumentSuccess,
+  userProfilePictureUploadStart, 
+  userProfilePictureUploadSuccess,
+  userProfilePictureUploadFail,
+  userProfilePictureRemoveStart,
+  userProfilePictureRemoveSuccess,
+  userProfilePictureRemoveFail,
+  getUserProfileImageStart,
+  getUserProfileImageSuccess,
+  getUserProfileImageFail,
+} from "../../redux/userProfile/index";
 import { openErrorToaster, openSuccessToaster } from '../../../helpers/toaster.helpers';
 import UserProfileService from "../../services/userProfile/index";
 
@@ -243,6 +292,63 @@ function* updateSessionWorker (action) {
   }
 }
 
+function* updateProfilePicworker (action) {
+  try{
+    const response = yield UserProfileService.updateProfilePicService(action?.payload)
+    const {data ,error} = response;
+    console.log(data);
+    if(data) {
+      yield put(userProfilePictureUploadSuccess(data))
+      openSuccessToaster({ message: data?.message || "Profile Picture updated successfully"});
+    }
+    if(error) {
+      yield put(userProfilePictureUploadFail(error))
+      openErrorToaster({ message: error });
+    }
+  }
+  catch(error) {
+    yield put(userProfilePictureUploadFail(error))
+    openErrorToaster({ message: error });
+  }
+}
+
+function* removeProfilePicWorker (action) {
+  try{
+    const response = yield UserProfileService.removeProfilePicService(action?.payload)
+    const { data, error } = response;
+    if(data) {
+      yield put(userProfilePictureRemoveSuccess(data));
+      openSuccessToaster({ message: data?.message || "Profile Deleted Successfully"})
+    }
+    if(error) {
+      yield put(userProfilePictureRemoveFail(error))
+      openErrorToaster({ message: error });
+    }
+  }
+  catch(error) {
+    yield put(userProfilePictureRemoveFail(error))
+    openErrorToaster({ message: error });
+  }
+}
+
+function* getUserProfileImageWorker(action) {
+  try{
+    const response = yield UserProfileService.getProfileImageService(action?.payload)
+    const { data, error } = response;
+    if(data) {
+      yield put(getUserProfileImageSuccess(data));
+    }
+    if(error){
+      yield put(getUserProfileImageFail(error));
+      openErrorToaster({ message: error || "Image not fetched" });
+    }
+  }
+  catch(error) {
+    yield put(getUserProfileImageFail(error));
+    openErrorToaster({ message: error || "Image not fetched" });
+  }
+}
+
 
 
 function* userProfileWatcher () {
@@ -259,6 +365,9 @@ function* userProfileWatcher () {
   yield takeEvery(getUpdateLimitStart.type, updateLimitWorker)
   yield takeEvery(getUpdateSelfExecuionStart.type, updateSelfExecutionWorker)
   yield takeEvery(getUpdateSessionStart.type, updateSessionWorker)
+  yield takeEvery(userProfilePictureUploadStart.type, updateProfilePicworker)
+  yield takeEvery(userProfilePictureRemoveStart.type, removeProfilePicWorker)
+  yield takeEvery(getUserProfileImageStart.type, getUserProfileImageWorker)
 }
 
 
