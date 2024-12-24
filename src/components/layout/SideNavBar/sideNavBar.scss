@@ -504,7 +504,7 @@ span.menu-text {
     }
     
     .activesidebar {
-      color: #ffd200;
+      color: var(--lightGreen);
       align-items: center;
       align-items: center !important;
     }
@@ -520,7 +520,7 @@ span.menu-text {
     
 
     & .activeclass {
-      color: #ffd200;
+      color: var(--lightGreen);
       align-items: center;
       align-items: center !important;
       display: flex;
@@ -567,19 +567,19 @@ span.menu-text {
       & .all-sport {
         background-color: #000;
         &:hover {
-         color: #ffd200;
+         color: var(--lightGreen);
         }
       }
       
       & .selected-all-sport {
         background-color: #000;
-        color: #ffd200;
+        color: var(--lightGreen);
         &:hover {
-         color: #ffd200;
+         color: var(--lightGreen);
         }
         & svg {
           path {
-            fill: #ffd200;
+            fill: var(--lightGreen);
           }
         }
       }
@@ -612,14 +612,14 @@ span.menu-text {
           }
 
           &.active {
-            color: #ffd200;
+            color: var(--lightGreen);
             text-shadow: var(--text-shadow) 0px 0px 8px;
-            background: #000 !important;
+            background: var(--black) !important;
             border-color: transparent;
 
             & svg {
               path {
-                fill:  #ffd200;
+                fill:  var(--lightGreen);
               }
             }
           }
@@ -753,6 +753,7 @@ span.menu-text {
     background-position: top left;
     position: relative;
     border: none;
+    color: var(--white);
 
     &.active {
       span {
@@ -774,7 +775,6 @@ span.menu-text {
       top: 0;
       left: 0;
       position: absolute;
-      border-radius: 0.4rem;
     }
   }
 

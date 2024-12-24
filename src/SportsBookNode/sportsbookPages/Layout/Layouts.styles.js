@@ -5,20 +5,20 @@ export default makeStyles((theme) => ({
     // background: theme?.palette?.primaryBG?.[400],
     borderRadius: "10px",
     overflow: "hidden",
-    "& .MuiTypography-root":{
-      fontWeight:"500",
+    "& .MuiTypography-root": {
+      fontWeight: "500",
       color: '#fff ',
-      fontSize:"0.875rem",
-      fontFamily:"unset !important",
+      fontSize: "0.875rem",
+      fontFamily: "unset !important",
       // paddingLeft:"10px",
-     
+
     },
     "& .MuiSvgIcon-root": {
-      color: theme?.palette?.secondaryText?.[100]
+      color: 'var(--lightGreen)',
     },
     "& .MuiPaper-root": {
       background: '#121418',
-      paddingTop:"6px"
+      paddingTop: "6px"
     },
     "& .MuiPaper-root::before": {
       height: "0px"
@@ -28,8 +28,8 @@ export default makeStyles((theme) => ({
       height: "47px !important",
       maxHeight: "47px !important",
       padding: "0 0rem !important",
-      background:"#000",
-      borderRadius:"8px"
+      background: "#000",
+      borderRadius: "8px"
     }
   },
   accordianSummary: {
@@ -43,14 +43,14 @@ export default makeStyles((theme) => ({
   sportsBookWrap: {
     display: "flex",
     width: "100%",
-    maxWidth:"100%",
+    maxWidth: "100%",
     // maxWidth: "calc(100% - 240px)",
     margin: "0 0 0 auto",
     justifyContent: "space-between",
     padding: "0 1.5rem",
     marginBottom: "1.875rem",
     marginTop: "4rem",
-    background:"#080808",
+    background: "#080808",
     // overflowY: "scroll",
     // height: "100vh",
     overflowX: "hidden",
@@ -62,7 +62,7 @@ export default makeStyles((theme) => ({
 
       maxWidth: "100% !important",
       width: "100%",
-      
+
     },
     [theme.breakpoints.down("sm")]: {
       maxWidth: "100% !important",
@@ -87,14 +87,14 @@ export default makeStyles((theme) => ({
     }
   },
   slectedSidebarCard: {
-    color: `${theme?.palette?.secondaryText?.[100]} !important`
+    color: `var(--lightGreen) !important`
   },
   sportsSidebarCard: {
     overflow: "auto",
     height: "100%",
     borderRadius: "10px",
-    "& img":{
-      width:"18px"
+    "& img": {
+      width: "18px"
     },
     "& .Mui-expanded": {
       margin: "0 0 !important",
@@ -104,23 +104,23 @@ export default makeStyles((theme) => ({
       cursor: "pointer",
       fontSize: "0.875rem",
       fontWeight: "500",
-      fontFamily:"unset",
+      fontFamily: "unset",
       maxWidth: "100%",
       overflow: "hidden !important",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
       // marginLeft: "0.5rem",
       "&:hover": {
-        color: theme?.palette?.secondaryText?.[100]
+        color: 'var(--lightGreen) ',
       },
       [theme.breakpoints.down("lg")]: {
         // fontSize: "0.65rem",
-        fontSize:"0.875rem"
+        fontSize: "0.875rem"
       }
     },
     "& .MuiAccordionSummary-content": {
       maxWidth: "80%",
-      gap:"0.5rem",
+      gap: "0.5rem",
     },
     "& .MuiList-root": {
       padding: "0",
@@ -204,33 +204,33 @@ export default makeStyles((theme) => ({
   toolTipArrow: {
     color: theme?.palette?.primary2?.color
   },
-  gameNameStyle: {   
-      lineHheight: "1.5 !important",
-  cursor: "pointer !important",
-  overflow: "hidden !important",
-  fontSize: "0.875rem !important",
-  maxWidth: "100% !important",
-  fontFamily: "unset !important",
-  fontWeight: "500 !important",
-  whiteSpace: "nowrap !important",
-  textOverflow: "ellipsis !important",
-  margin: 0  
-    },
-    notAvailable:{
-      color: `${theme?.palette?.primaryText?.[100]} !important`,
-      cursor:"auto !important"
-    },
-    sportNotAvailable:{
-      padding:"10px !important"
-    },
-    categoryName:{
-      position:"relative",
-      top:"3px"
-    },
-    gameAccordianSummary:{
-      "& .MuiAccordionSummary-content" : {
-       margin:"12px 12px 0 0"
-     }
+  gameNameStyle: {
+    lineHheight: "1.5 !important",
+    cursor: "pointer !important",
+    overflow: "hidden !important",
+    fontSize: "0.875rem !important",
+    maxWidth: "100% !important",
+    fontFamily: "unset !important",
+    fontWeight: "500 !important",
+    whiteSpace: "nowrap !important",
+    textOverflow: "ellipsis !important",
+    margin: 0
+  },
+  notAvailable: {
+    color: `${theme?.palette?.primaryText?.[100]} !important`,
+    cursor: "auto !important"
+  },
+  sportNotAvailable: {
+    padding: "10px !important"
+  },
+  categoryName: {
+    position: "relative",
+    top: "3px"
+  },
+  gameAccordianSummary: {
+    "& .MuiAccordionSummary-content": {
+      margin: "12px 12px 0 0"
     }
+  }
 
 }));

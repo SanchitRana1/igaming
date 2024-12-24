@@ -1194,7 +1194,7 @@ export default makeStyles((theme) => ({
     width: "20px"
   },
   activeLink: {
-    color: `${theme?.palette?.primary2?.color} !important`
+    color: `var(lightGreen) !important`
   },
   toolTipWrap: {
     background: theme?.palette?.primary2?.color,

@@ -12,9 +12,8 @@ export const HeaderContainer = styled.div`
 		background:  #121418;
 		// box-shadow: var(--shadows-lg);
 		position: relative;
-		padding: 0 1rem;
+		padding: 0  1.5rem;
 		z-index: 5;
-		padding-right: 14px;
 		position: fixed;
 		top: 0;
 	    // max-width: calc(100% - 240px);
@@ -31,7 +30,7 @@ export const HeaderContainer = styled.div`
 		}
 		
 		.logo-img {
-			max-height: 45px;
+			max-height: 36px;
 			width: auto;
 	  }
 
@@ -137,17 +136,18 @@ export const HeaderContainer = styled.div`
 
 		.auth-btn {
 			min-height: 40px;
-			border-radius: 5px;
+			border-radius: 8px;
 			&.btn-primary {
 				background: var(--authPrimryBtn);
 				min-width: 133px;
-				border: 1px solid var(--secondaryBtnBorder);
+				border: 1px solid var(--lavendor);
 				box-shadow: none;
 				color: var(--white);
 				text-transform: capitalize;
 
-				&:hover {
-					background: var(--nft-badge);
+				&:hover { 
+					background: var(--liveGreen);
+					color:var(--socialLinksBg);
 				}
 
 				@media (max-width: 991px) {
@@ -169,6 +169,11 @@ export const HeaderContainer = styled.div`
 				background: var(--secondaryRadialBtn);
 				border-color: var(--secondry-border);
 				text-transform: capitalize;
+				color: var(--white);
+				&:hover {
+					background: var(--liveGreen);
+					color:var(--socialLinksBg);
+				}
 
 				@media (max-width: 991px) {
 					font-size: 0.875rem;
@@ -445,7 +450,6 @@ export const HeaderContainer = styled.div`
 				font-size: 0.74rem;
 				margin: 0 0.313rem;
 				padding: 0.25rem 0.625rem;
-				box-shadow: none;
 
 				@media (max-width: 767px) {
 					min-width: 140px;
@@ -453,9 +457,8 @@ export const HeaderContainer = styled.div`
 
 				&.active,
 				&:hover {
-					border-color: var(--secondaryBtnBorder);
-					background: var(--inputbg);
-					color: var(--secondaryBtnBorder);
+					background: var(--liveGreen);
+					color:var(--socialLinksBg);
 				}
 			}
 

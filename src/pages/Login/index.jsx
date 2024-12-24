@@ -219,7 +219,7 @@ const Login = () => {
                             <Button
                               type="submit"
                               disabled={loading}
-                              className="btn btn-secondary text-uppercase w-100"
+                              className="btn btn-primary text-uppercase w-100"
                               onSubmit={handleSubmit}
                               buttonlabel={
                                 loading ? (

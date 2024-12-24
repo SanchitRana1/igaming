@@ -92,7 +92,7 @@ export default makeStyles((theme) => ({
     alignItems: "center",
     padding: "0.825rem 0.625rem",
     borderRadius: "10px 10px 0 0",
-    background: "#ffd200",
+    background: "var(--lightGreen)",
     cursor: 'pointer',
     "& .MuiTypography-body1": {
       fontSize: "0.75rem",
@@ -682,7 +682,7 @@ export default makeStyles((theme) => ({
       fontWeight: "500",
       fontSize: "12px",
       margin: "0px 5px 5px 5px",
-      border: "2px solid #ffd200",
+      border: "2px solid var(--lightGreen)",
       borderRadius: "14px",
       width: "239px",
       padding: "2px",
@@ -695,7 +695,7 @@ export default makeStyles((theme) => ({
     }
   },
   selectedOdd: {
-    background: "#ffd200",
+    background: "var(--lightGreen)",
     color: "#000",
     fontWeight: "700 !important"
   },

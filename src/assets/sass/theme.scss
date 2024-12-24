@@ -24,11 +24,13 @@
 .provider-name {
   font-size: 18px !important;
   font-weight: 500 !important;
-  padding: 11px 0px 0px  23px !important;
+  padding: 11px 0px 0px 23px !important;
 }
+
 h6 {
   color: #fff;
 }
+
 .react-select-custom-style__menu-list {
   background: #121c27;
 }
@@ -42,6 +44,8 @@ a {
     font-weight: 600;
     font-size: 0.874rem;
     padding: 0.25rem 1.25rem;
+    text-transform: uppercase;
+    color: var(--white);
 
     &:active {
       opacity: 0.8;
@@ -53,23 +57,18 @@ a {
     }
   }
 
-  color: var(--white);
 
   &.btn-primary {
     background: var(--secondaryRadialBtn);
     border-color: var(--secondry-border);
-    box-shadow:
-      rgba(255, 176, 25, 0.4) 0px 0px 10px,
-      rgba(255, 255, 255, 0.2) 0px 1px 0px inset,
-      rgba(0, 0, 0, 0.15) 0px -3px 0px inset,
-      rgb(255, 135, 25) 0px 0px 15px inset;
-    color: var(--button-text);
+    color: var(--white);
+    box-shadow: 0px 0px 15px 0px rgb(83, 120, 245) inset, 0px -3px 0px 0px rgba(0, 0, 0, 0.15) inset, 0px 1px 0px 0px rgba(255, 255, 255, 0.2) inset, 0px 0px 10px 0px rgba(50, 92, 232, 0.4);
+
 
     &:hover,
     &:active {
       background: var(--secondaryRadialBtn);
       border-color: var(--secondry-border);
-      color: var(--button-text);
       box-shadow: none;
     }
 
@@ -83,13 +82,12 @@ a {
 
   &.btn-secondary {
     background: var(--secondaryBtn);
+    color: var(--white);
     border: none;
-    box-shadow:
-      rgba(255, 176, 25, 0.4) 0px 0px 10px,
-      rgba(255, 255, 255, 0.2) 0px 1px 0px inset,
-      rgba(0, 0, 0, 0.15) 0px -3px 0px inset,
-      rgb(255, 135, 25) 0px 0px 15px inset;
-    color: var(--button-text);
+    box-shadow: 0px 0px 15px 0px rgba(83, 120, 245, 1) inset,
+      0px -3px 0px 0px rgba(0, 0, 0, 0.15) inset,
+      0px 1px 0px 0px rgba(255, 255, 255, 0.2) inset,
+      0px 0px 10px 0px rgba(50, 92, 232, 0.4);
 
     &:hover,
     &:focus,
@@ -188,6 +186,7 @@ a {
   position: relative;
   border-radius: 8px;
   cursor: pointer;
+
   @media (max-width: 1200px) {
     justify-content: center;
   }
@@ -268,7 +267,7 @@ a {
       margin-right: 0.313rem;
       min-height: 2.938rem;
       background: var(--secondaryRadialBtn);
-      color: var(--button-text);
+      color: var(--white);
     }
 
     .banner-btn-wrap {
@@ -322,7 +321,8 @@ a {
   padding: 0px 0px 24px 0px;
   color: white;
   background: #080808;
- word-break: break-word;
+  word-break: break-word;
+
   @media (max-width: 767px) {
     // padding: 1.5rem 2rem 0;
     // padding: 24px 0px 24px 0px;
@@ -524,7 +524,7 @@ a {
       border: 1px solid var(--casino-input);
       padding-left: 3rem;
       // box-shadow: var(--input-shadow) !important;
-      border-color: #ffdc00;
+      border-color: var(--lightGreen);
 
       &::placeholder {
         color: var(--authSocailTextColor) !important;
@@ -863,7 +863,7 @@ a {
     padding-left: .25rem !important;
     padding-right: .25rem !important;
   }
-  
+
   .see-all-card-container span {
     position: absolute;
     top: 50%;
@@ -873,7 +873,7 @@ a {
     color: #fff;
   }
 
-  
+
   // @media (max-width: 1800px) {
   //   .see-all-card-container span {
   //     top: 45%;
@@ -881,45 +881,47 @@ a {
   // }
 
 
-.see-all-card  {
-filter: brightness(0.3);
-padding: 0px;
-background: linear-gradient(180deg, #213143 0%, #162331 100%);
-border-radius: 0.938rem;
-overflow: hidden;
-& img {
-height: 100%;
-width: 100%;
-    border-radius: 8px;
-    filter: contrast(100%) saturate(1.2);
-    cursor: pointer;
+  .see-all-card {
+    filter: brightness(0.3);
+    padding: 0px;
+    background: linear-gradient(180deg, #213143 0%, #162331 100%);
+    border-radius: 0.938rem;
+    overflow: hidden;
+
+    & img {
+      height: 100%;
+      width: 100%;
+      border-radius: 8px;
+      filter: contrast(100%) saturate(1.2);
+      cursor: pointer;
+    }
+
+  }
 }
 
-}
-}
-
- .slotWrapper {
-	display:flex;
-	gap:5px;
+.slotWrapper {
+  display: flex;
+  gap: 5px;
   margin-bottom: 1rem;
-  }
+}
 
-  .gameCategoryName {
-    text-transform: capitalize;
-		font-weight:500 !important;
-		font-size:1rem !important;
+.gameCategoryName {
+  text-transform: capitalize;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
 
-  }
-  .gameCategoryHomepage {
-    text-transform: uppercase;
-		font-weight:500 !important;
-		font-size:1rem !important;
-    font-size: 0.875rem !important;
-    height: 17px !important;
-    font-weight: 500 !important;
-    color: var(--white) !important;
-    margin: 0;
-  }
+}
+
+.gameCategoryHomepage {
+  text-transform: uppercase;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  font-size: 0.875rem !important;
+  height: 17px !important;
+  font-weight: 500 !important;
+  color: var(--white) !important;
+  margin: 0;
+}
 
 
 .theme-divider {
@@ -981,12 +983,13 @@ width: 100%;
   @media (max-width: 767px) {
     margin-bottom: 0.625rem;
   }
+
   svg {
     fill: #fff;
   }
+
   h4 {
     font-size: 0.875rem;
-    height: 17px;
     font-weight: 500;
     color: var(--white);
     margin: 0;
@@ -1004,7 +1007,7 @@ width: 100%;
   img {
     margin-right: 0.625rem;
   }
- 
+
 
   .week-wrap {
     a {
@@ -1473,7 +1476,7 @@ input:-webkit-autofill {
   .MuiStepLabel-iconContainer {
     &.Mui-active {
       svg {
-        color: var(--secondaryBtn) !important;
+        color: var(--liveGreen) !important;
 
         .MuiStepIcon-text {
           fill: var(--button-text) !important;
@@ -1662,7 +1665,8 @@ tbody:is(.no-data-msg-box) .no-data-msg-box {
   margin-top: 30px;
   // height: 17vh;
 
-  @media (max-width: 600px) { // Assuming "sm" breakpoint is 600px
+  @media (max-width: 600px) {
+    // Assuming "sm" breakpoint is 600px
     height: 13.5vh;
   }
 }
