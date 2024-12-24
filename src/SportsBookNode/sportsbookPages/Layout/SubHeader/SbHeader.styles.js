@@ -271,7 +271,7 @@ export default makeStyles((theme) => ({
     borderBottomRightRadius: "10px"
   },
   activeLink: {
-    color: `${theme?.palette?.primary2?.color} !important`
+    color: `var(--lightGreen) !important`
   },
   activeItem: {
     cursor: "pointer"

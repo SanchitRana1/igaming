@@ -3,15 +3,15 @@
 		// font-family: 'Lato';
 		font-style: normal;
 		cursor: pointer;
-		font-size: 15px;
-		line-height: 18px;
+		font-size: 14px;
+		line-height: 21px;
 		margin-bottom: 0 !important;
-		font-weight: 600;
+		font-weight: 500;
 	}
 }
 
 .radioButton {
-	color: var(--secondaryRadialBtn) !important;
+	color: var(--liveGreen) !important;
 }
 
 .react-tel-input {
@@ -70,17 +70,19 @@
 
 .auth-logo {
 	img {
-		height: 80px;
+		height: 34px;
 		width: auto;
 		text-align: center;
-		margin-bottom: 20px;
+		margin: 23px 0 38px 0;
 	}
 }
 
 .error-message {
 	font-size: 0.8rem;
 	color: red;
+	margin: 3px 0 0;
 }
+
 .react-datepicker__input-container {
 	input {
 		height: 56px !important;

@@ -31,7 +31,7 @@ const App = () => {
         // 500:"#949494",       // grey
         // 400:"#FFFFFF",       // white
         // 350:"#8816c4",       //scroller color
-        main: "#ffd200"
+        main: "#8de1a5"
       },
       primaryText: {
         200: "#949494",     // grey

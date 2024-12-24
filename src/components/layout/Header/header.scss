@@ -38,7 +38,7 @@ header {
     }
 
 	.logo-img {
-		max-height: 45px;
+		max-height: 36px;
 		width: auto;
 	  }
 
@@ -89,7 +89,7 @@ header {
 		&.btn-primary {
 			background: var(--authPrimryBtn);
 			min-width: 133px;
-			border: 1px solid var(--secondaryBtnBorder);
+			border: 1px solid var(--le);
 			box-shadow: none;
 			color: var(--white);
 			text-transform: capitalize;
@@ -117,6 +117,7 @@ header {
 			background: var(--secondaryRadialBtn);
 			border-color: var(--secondry-border);
 			text-transform: capitalize;
+			color: var(--white);
 
 			@media (max-width: 991px) {
 				font-size: 0.875rem;
