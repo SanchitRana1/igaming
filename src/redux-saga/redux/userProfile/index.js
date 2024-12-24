@@ -23,7 +23,12 @@ const initialState = {
    updateLimitLoading:false,
    updateLimit:[],
    updateSessionLoading:false,
-   updateSession:[]
+   updateSession:[],
+   profilePicLoading: false,
+   userProfilePic: null,
+   profilePicRemoveLoading: false,
+   profileImageLoading: false,
+   progileImage: null
   };
 
 
@@ -163,6 +168,42 @@ const initialState = {
         getUpdateSessionFailure:(state)=>{
             state.updateSessionLoading = false
         },
+        userProfilePictureUploadStart: (state) => {
+            state.profilePicLoading = true
+            state.userProfilePic = null
+        },
+        userProfilePictureUploadSuccess: (state, action) => {
+            state.profilePicLoading = false
+            state.userProfilePic = action?.payload
+            state.progileImage = action?.payload?.profileImage
+        },
+        userProfilePictureUploadFail: (state) => {
+            state.profilePicLoading = false
+            state.userProfilePic = null
+        },
+        userProfilePictureRemoveStart: (state) => {
+            state.profilePicRemoveLoading = true
+        },
+        userProfilePictureRemoveSuccess: (state) => {
+            state.profilePicRemoveLoading = false
+            state.userProfilePic = null
+            state.progileImage = null
+        },
+        userProfilePictureRemoveFail: (state) => {
+            state.profilePicRemoveLoading = false
+        },
+        getUserProfileImageStart: (state)=> {
+            state.profileImageLoading = true
+            state.progileImage = null
+        },
+        getUserProfileImageSuccess: (state, action)=> {
+            state.profileImageLoading = false
+            state.progileImage = action?.payload?.profileImage
+        },
+        getUserProfileImageFail: (state)=> {
+            state.profileImageLoading = false
+            state.progileImage = null
+        },
 
        
   }});
@@ -208,7 +249,16 @@ const initialState = {
     getUpdateSelfExecuionFailure,
     getUpdateSessionStart,
     getUpdateSessionSuccess,
-    getUpdateSessionFailure
+    getUpdateSessionFailure,
+    userProfilePictureUploadStart,
+    userProfilePictureUploadSuccess,
+    userProfilePictureUploadFail,
+    userProfilePictureRemoveStart,
+    userProfilePictureRemoveSuccess,
+    userProfilePictureRemoveFail,
+    getUserProfileImageStart,
+    getUserProfileImageSuccess,
+    getUserProfileImageFail,
   } = userProfile.actions;
   
   export default userProfile.reducer;

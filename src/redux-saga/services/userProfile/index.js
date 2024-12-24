@@ -98,4 +98,25 @@ export default class UserProfileService {
       .then(({ data }) => data)
       .catch((error) => getErrorMessageObj(error));
   }
+
+  static updateProfilePicService(data) {
+    return axiosClient
+      .post("/user/uploadProfileImage", data)
+      .then(({data}) => data)
+      .catch((error) => getErrorMessageObj(error));
+  }
+  
+  static removeProfilePicService(data) {
+    return axiosClient
+      .get("/user/deleteProfileImage", data)
+      .then(({data}) => data)
+      .catch((error) => getErrorMessageObj(error))
+  }
+  
+  static getProfileImageService(data) {
+    return axiosClient
+      .get("user/getProfileImage", data)
+      .then(({data}) => data)
+      .catch((error) => getErrorMessageObj(error))
+  }
 }

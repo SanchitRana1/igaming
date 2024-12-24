@@ -44,6 +44,7 @@ import { HeaderContainer } from './style';
 import useStyles from './Header.styles';
 import { logoutStart, setUserLoginPopup } from '../../../redux-saga/redux/authentication/index';
 import { setShowUserSignupPopup, setShowUserVerifyEmailPopup } from '../../../redux-saga/redux/signup/index';
+import { getUserProfileImageStart } from '../../../redux-saga/redux/userProfile/index';
 // eslint-disable-next-line import/order
 import { isMobile } from 'react-device-detect';
 // import toast from 'helpers/toaster.helpers';
@@ -67,6 +68,7 @@ const Header = () => {
   const { showWalletPopup } = useSelector((state) => state.wallet);
   const [openNotification, setOpenNotification] = useState(null);
   const { showUserSignupPopup, ShowUserVerifyEmailPopup } = useSelector((state) => state.sportbook.signup);
+  const { progileImage } = useSelector(state=> state?.sportbook?.userProfile)
 
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
@@ -169,7 +171,7 @@ const Header = () => {
     if (token) {
       dispatch(getUserInfoStart())
       dispatch(getUserSettingStart())
-
+      dispatch(getUserProfileImageStart())
     }
   }, [token]);
 
@@ -254,12 +256,9 @@ const Header = () => {
                   className={classes['balance-btn']}
                   display=" flex"
                 >
-                  {/* <img
-                    src="/assets/images/homePage/account-status.png"
-                    alt="Badge"
-                    className="account-btn-img"
-                  /> */}
-                  <AccountCircle />
+                  {progileImage 
+                  ? <img src={progileImage} alt='profile-image' style={{ width: "30px", height: "30px", borderRadius: "50%",}} /> 
+                  : <AccountCircle />}
                   <Grid className={`dropdown-icon ${openAccountDropDown ? 'upicon' : ''}`}>
                     <ArrowDropDownIcon />
                   </Grid>
