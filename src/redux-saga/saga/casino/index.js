@@ -253,13 +253,13 @@ function* recentGamesWorker (action) {
     }
     if (error) {
       yield put(showErrorMessage({ msg: error }));
-      openErrorToaster({ message: 'No Recent games available' });
+      // openErrorToaster({ message: 'No Recent games available' });
       yield put(getRecentGameFailure());
     }
   } catch (error) {
     yield put(showErrorMessage({ msg: error }));
     yield put(getRecentGameFailure());
-    openErrorToaster({ message: 'No Recent games available' });
+    // openErrorToaster({ message: 'No Recent games available' });
   }
 }
 

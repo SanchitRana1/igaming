@@ -1,7 +1,27 @@
 import { signIn, signOut } from "helpers/cookie.helpers";
 import { openErrorToaster, openSuccessToaster } from "helpers/toaster.helpers";
 import { put, takeLatest } from "redux-saga/effects";
-import { loginStart, loginSuccess, loginFailure, logoutSuccess, logoutStart, logoutFailure, forgotPasswordStart, forgotPasswordSuccess, forgotPasswordFailure, setTokenSentStatus, verifyPasswordTokenStart, verifyPasswordTokenSuccess, verifyPasswordTokenFailure } from "../../redux/authentication/index";
+import { setShowUserSignupPopup } from "../../redux/signup/index";
+import Metamask from "../../services/metamask/index";
+import {
+	loginStart,
+	loginSuccess,
+	loginFailure,
+	logoutSuccess,
+	logoutStart,
+	logoutFailure,
+	forgotPasswordStart,
+	forgotPasswordSuccess,
+	forgotPasswordFailure,
+	setTokenSentStatus,
+	verifyPasswordTokenStart,
+	verifyPasswordTokenSuccess,
+	verifyPasswordTokenFailure,
+	metamaskLoginStart,
+	metamaskLoginFailure,
+	metamaskLoginSuccess,
+	setUserLoginPopup,
+} from "../../redux/authentication/index";
 import authenticationService from "../../services/authentication/index";
 
 
@@ -28,6 +48,7 @@ function* loginWorker (action) {
 
 
 function* logoutWorker () {
+  console.log('logoutWorker')
   try {
     const { data, error } = yield authenticationService.logout();
     if (data) {
@@ -85,12 +106,44 @@ function* verifyPasswordTokenWorker (action) {
   }
 }
 
-function* authenticationWatcher () {
-  yield takeLatest(loginStart.type, loginWorker);
-  yield takeLatest(logoutStart.type, logoutWorker);
-  yield takeLatest(forgotPasswordStart.type, forgetPasswordWorker);
-  yield takeLatest(verifyPasswordTokenStart.type, verifyPasswordTokenWorker);
+function* metamaskLoginWorker(action) {
+	try {
+		const { data, error } = yield Metamask.requestAccount(action.payload);
+		if (data === "REDIRECTED_TO_MOBILE_APP") {
+			window.location.href = "/";
+			return;
+		}
+		if (data) {
+			const { token, userId } = data;
+			signIn(token);
+			openSuccessToaster({ message: "Logged in successfully" });
+			yield put(loginSuccess(userId));
+			yield put(setUserLoginPopup(false));
+			yield put(setShowUserSignupPopup(false));
+			// yield put(setShowUserSignupPopup(false));
+			// const { token, resToken, isMetaMaskUser, walletAddress, betToken } = data;
 
+			// yield put(showSuccessMessage({ tKey: "HEADER.METAMASK_LOGIN_SUCCESS" }));
+			yield put(metamaskLoginSuccess());
+		}
+		if (error) {
+			// alert("Error");
+			openErrorToaster({ message: error.message });
+			yield put(metamaskLoginFailure());
+		}
+	} catch (error) {
+		// alert("Error");
+		openErrorToaster({ message: error.message });
+		yield put(metamaskLoginFailure());
+	}
+}
+
+function* authenticationWatcher() {
+	yield takeLatest(loginStart.type, loginWorker);
+	yield takeLatest(logoutStart.type, logoutWorker);
+	yield takeLatest(forgotPasswordStart.type, forgetPasswordWorker);
+	yield takeLatest(verifyPasswordTokenStart.type, verifyPasswordTokenWorker);
+	yield takeLatest(metamaskLoginStart.type, metamaskLoginWorker);
 }
 
 export default authenticationWatcher;

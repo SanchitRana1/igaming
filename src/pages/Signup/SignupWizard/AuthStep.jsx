@@ -6,13 +6,14 @@ import React from 'react';
 import { PropTypes } from 'prop-types';
 // import HtmlParser from 'react-html-parser';
 // import {useNavigate} from "react-router-dom"
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Radio from '@mui/material/Radio';
 import InputField from 'components/molecules/Input/InputField';
 import Button from 'components/molecules/Button/index';
 import { CircularProgress } from '@mui/material';
 import ErrorMessage from 'components/layout/ErrorMessage/index';
+import { metamaskLoginStart } from '../../../redux-saga/redux/authentication/index';
 // import { setShowUserSignupPopup } from '../../../redux-saga/redux/signup/index';
 
 const AuthStep = (props) => {
@@ -32,6 +33,8 @@ const AuthStep = (props) => {
 	// const { languageData } = useSelector(state => state?.language)
 
 	const { regFields } = useSelector((state) => state.sportbook.signup);
+	const metamaskLoading = useSelector((state) => state?.sportbook?.authentication.metamaskLoading)
+	const dispatch = useDispatch();
 	const { t } = useTranslation();
 
 	// const navigate = useNavigate()
@@ -70,6 +73,11 @@ const AuthStep = (props) => {
 	//   acceptConditions?.termsAndConditions &&
 	//   (acceptConditions?.newsLetter || regFields?.newsLetter === 0) &&
 	//   (acceptConditions.sms || regFields?.sms === 0);
+
+	const handleLoginMetamask = () => {
+		dispatch(metamaskLoginStart());
+	};
+
 	return (
 		<div>
 			{regFields && (
@@ -292,6 +300,7 @@ const AuthStep = (props) => {
 				<Button
 					className="btn btn-primary text-uppercase w-50"
 					type="submit"
+					disabled={metamaskLoading || isCheckLoading}
 					onClick={() => {
 						if (
 							/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(
@@ -312,6 +321,24 @@ const AuthStep = (props) => {
 							<CircularProgress size="1rem" style={{ color: '#000' }} />
 						) : (
 							<span>Next</span>
+						)
+					}
+				/>
+			</div>
+			<div className="text-center">
+				<span>Or</span>
+			</div>
+			<div className="auth-btn-wrap w-100 d-flex justify-content-center align-items-center">
+				<Button
+					className="btn btn-primary text-uppercase w-50"
+					type="button"
+					disabled={metamaskLoading || isCheckLoading}
+					onClick={handleLoginMetamask}
+					buttonlabel={
+						metamaskLoading ? (
+							<CircularProgress size="1rem" style={{ color: '#000' }} />
+						) : (
+							<span>Sign Up With Metamask</span>
 						)
 					}
 				/>
