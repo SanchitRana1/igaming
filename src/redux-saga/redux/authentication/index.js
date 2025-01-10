@@ -11,7 +11,9 @@ const initialState = {
 	tokenSent: false,
 	showUserLoginPopup: false,
 	metamaskLoading: false,
-	walletAddress: '',
+	metamaskAddress: '',
+	phantomAddress: '',
+	phantomLoading: false
 };
 
 const authenticationSlice = createSlice({
@@ -72,11 +74,25 @@ const authenticationSlice = createSlice({
 		metamaskLoginSuccess: (state, action) => {
 			state.metamaskLoading = false;
 			state.metamaskLoggedIn = true;
-			state.walletAddress = action.payload;
+			state.metamaskAddress = action.payload;
 		},
 		metamaskLoginFailure: (state) => {
 			state.metamaskLoading = false;
 			state.metamaskLoggedIn = false;
+			state.metamaskAddress = '';
+		},
+		phantomLoginStart: (state) => {
+			state.phantomLoading = true;
+		},
+		phantomLoginSuccess: (state, action) => {
+			state.phantomLoading = false;
+			state.phantomLoggedIn = true;
+			state.phantomAddress = action.payload;
+		},
+		phantomLoginFailure: (state) => {
+			state.phantomLoading = false;
+			state.phantomLoggedIn = false;
+			state.phantomAddress = '';
 		},
 	},
 });
@@ -99,6 +115,9 @@ export const {
 	metamaskLoginStart,
 	metamaskLoginSuccess,
 	metamaskLoginFailure,
+	phantomLoginStart,
+	phantomLoginSuccess,
+	phantomLoginFailure
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;

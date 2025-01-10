@@ -32,6 +32,7 @@
     "@testing-library/jest-dom": "5.14.1",
     "axios": "^0.21.1",
     "axios-cache-adapter": "^2.7.3",
+    "bs58": "^6.0.0",
     "buffer": "^6.0.3",
     "crypto-js": "^4.1.1",
     "dayjs": "^1.11.12",

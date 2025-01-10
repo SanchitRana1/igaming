@@ -11,9 +11,8 @@ import Tooltip from 'rc-tooltip';
 import './login.scss';
 import { ErrorMessage, Form, Formik } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  // forgetPassword,
-} from 'redux-thunk/thunk/auth.thunk';
+import {} from // forgetPassword,
+'redux-thunk/thunk/auth.thunk';
 import Loader from 'components/ui-kit/Loader/index';
 import { LOADER_HANDLER_TYPES, ROUTE_PATHS } from 'constants/index.js';
 // import SocialLinks from '../SocialLinks/index'
@@ -24,6 +23,7 @@ import { Close } from '@mui/icons-material/index';
 import {
 	loginStart,
 	metamaskLoginStart,
+	phantomLoginStart,
 	setUserLoginPopup,
 } from '../../redux-saga/redux/authentication/index';
 
@@ -35,7 +35,7 @@ const Login = () => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { settingData } = useSelector((state) => state.general);
-	const { metamaskLoading } = useSelector(
+	const { metamaskLoading, phantomLoading } = useSelector(
 		(state) => state?.sportbook?.authentication
 	);
 
@@ -127,6 +127,10 @@ const Login = () => {
 
 	const handleLoginMetamask = () => {
 		dispatch(metamaskLoginStart());
+	};
+
+	const handleLoginPhantom = () => {
+		dispatch(phantomLoginStart());
 	};
 
 	return (
@@ -234,7 +238,7 @@ const Login = () => {
 													<div className="auth-btn-wrap ">
 														<Button
 															type="submit"
-															disabled={loading || metamaskLoading}
+															disabled={loading || metamaskLoading || phantomLoading}
 															className="btn btn-secondary text-uppercase w-100"
 															onSubmit={handleSubmit}
 															buttonlabel={
@@ -254,7 +258,7 @@ const Login = () => {
 													<div className="auth-btn-wrap">
 														<Button
 															type="button"
-															disabled={loading || metamaskLoading}
+															disabled={loading || metamaskLoading || phantomLoading}
 															className="btn btn-secondary text-uppercase w-100"
 															onClick={handleLoginMetamask}
 															buttonlabel={
@@ -263,7 +267,27 @@ const Login = () => {
 																		variant={LOADER_HANDLER_TYPES.submit}
 																	/>
 																) : (
-																	<span>Login With Metamask</span>
+																	<span>Sign In With Metamask</span>
+																)
+															}
+														/>
+													</div>
+													<div className="text-center text-light">
+														<span>Or</span>
+													</div>
+													<div className="auth-btn-wrap">
+														<Button
+															type="button"
+															disabled={loading || metamaskLoading}
+															className="btn btn-secondary text-uppercase w-100"
+															onClick={handleLoginPhantom}
+															buttonlabel={
+																phantomLoading ? (
+																	<Loader
+																		variant={LOADER_HANDLER_TYPES.submit}
+																	/>
+																) : (
+																	<span>Sign In With Phantom</span>
 																)
 															}
 														/>
@@ -310,11 +334,10 @@ const Login = () => {
 														/>
 														<hr />
 													</div> */}
-                          {/* <--------------------------------------------MEtaMask--Login Ends---------------------------------------------------------> */}
-                          {/* <--------------------------------------------MEtaMask--Login Ends---------------------------------------------------------> */}
-
+													{/* <--------------------------------------------MEtaMask--Login Ends---------------------------------------------------------> */}
 													{/* <--------------------------------------------MEtaMask--Login Ends---------------------------------------------------------> */}
 
+													{/* <--------------------------------------------MEtaMask--Login Ends---------------------------------------------------------> */}
 												</Form>
 											)}
 										</Formik>

@@ -6,9 +6,9 @@ import metmaskService from "../authentication/metamask";
 
 export default class Metamask {
   static isMetamaskAvailable(ethereum) {
-    if (!ethereum) {
+    if (!ethereum && !ethereum.isMetaMask) {
       setTimeout(() => {
-        window.open("https://metamask.io/");
+        window.open("https://metamask.io/", "_blank");
       }, 2000);
       return false;
     }
@@ -120,4 +120,18 @@ export default class Metamask {
       };
     }
   }
+
+  static async disconnectWallet() {
+		const { ethereum } = window;
+		if (ethereum) {
+			await ethereum.request({
+        "method": "wallet_revokePermissions",
+        "params": [
+          {
+            "eth_accounts": {}
+          }
+        ]
+      });
+		}
+	}
 }

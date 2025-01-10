@@ -13,7 +13,10 @@ import InputField from 'components/molecules/Input/InputField';
 import Button from 'components/molecules/Button/index';
 import { CircularProgress } from '@mui/material';
 import ErrorMessage from 'components/layout/ErrorMessage/index';
-import { metamaskLoginStart } from '../../../redux-saga/redux/authentication/index';
+import {
+	metamaskLoginStart,
+	phantomLoginStart,
+} from '../../../redux-saga/redux/authentication/index';
 // import { setShowUserSignupPopup } from '../../../redux-saga/redux/signup/index';
 
 const AuthStep = (props) => {
@@ -33,7 +36,9 @@ const AuthStep = (props) => {
 	// const { languageData } = useSelector(state => state?.language)
 
 	const { regFields } = useSelector((state) => state.sportbook.signup);
-	const metamaskLoading = useSelector((state) => state?.sportbook?.authentication.metamaskLoading)
+	const { metamaskLoading, phantomLoading } = useSelector(
+		(state) => state?.sportbook?.authentication
+	);
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 
@@ -76,6 +81,10 @@ const AuthStep = (props) => {
 
 	const handleLoginMetamask = () => {
 		dispatch(metamaskLoginStart());
+	};
+
+	const handleLoginPhantom = () => {
+		dispatch(phantomLoginStart());
 	};
 
 	return (
@@ -332,13 +341,31 @@ const AuthStep = (props) => {
 				<Button
 					className="btn btn-primary text-uppercase w-50"
 					type="button"
-					disabled={metamaskLoading || isCheckLoading}
+					disabled={metamaskLoading || isCheckLoading || phantomLoading}
 					onClick={handleLoginMetamask}
 					buttonlabel={
 						metamaskLoading ? (
 							<CircularProgress size="1rem" style={{ color: '#000' }} />
 						) : (
 							<span>Sign Up With Metamask</span>
+						)
+					}
+				/>
+			</div>
+			<div className="text-center text-light">
+				<span>Or</span>
+			</div>
+			<div className="auth-btn-wrap w-100 d-flex justify-content-center align-items-center">
+				<Button
+					type="button"
+					disabled={isCheckLoading || metamaskLoading || phantomLoading}
+					className="btn btn-primary text-uppercase w-50"
+					onClick={handleLoginPhantom}
+					buttonlabel={
+						phantomLoading ? (
+							<CircularProgress size="1rem" style={{ color: '#000' }} />
+						) : (
+							<span>Sign up With Phantom</span>
 						)
 					}
 				/>
