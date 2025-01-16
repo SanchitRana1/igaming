@@ -1,13 +1,12 @@
 ## --------- for development ---------
-FROM public.ecr.aws/x8p3y9v6/docker-images:20-alpine AS builder
+FROM node:20-alpine AS builder
 
 # install dependecies
 RUN apk update
 RUN apk add --no-cache git build-base gcc abuild make bash python3 py3-pip
 
-RUN mkdir -p /home/node/app && chown node:node /home/node/app
-
 USER node
+RUN mkdir -p /home/node/app && chown node:node /home/node/app
 
 WORKDIR /home/node/app
 
@@ -26,13 +25,13 @@ EXPOSE $PORT 9240 9241
 
 # install dependencies first, in a different location for easier app bind mounting for local development
 
-COPY ./package*.json ./
-RUN npm install --legacy-peer-deps
+COPY --chown=node:node package.json .
+RUN npm install
 
 # copy in our source code last, as it changes the most
-COPY . .
+COPY --chown=node:node . .
 
-## --------- for production build ---------
+# --------- for production build ---------
 FROM builder AS prod-builder
 
 ARG NODE_ENV=production
@@ -40,11 +39,15 @@ ENV NODE_ENV $NODE_ENV
 
 RUN GENERATE_SOURCEMAP=false && npm run build
 
-## --------- for production deployment ---------
+# --------- for production deployment ---------
 FROM nginx:stable AS production
 
 EXPOSE 80
 
-COPY --from=prod-builder /home/node/app/build /usr/share/nginx/html
+COPY --from=prod-builder /home/node/app/dist /usr/share/nginx/html
 
 COPY --from=prod-builder /home/node/app/nginx.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=prod-builder /home/node/app/.htpasswd /etc/nginx/.htpasswd
+
+ENTRYPOINT ["nginx", "-g", "daemon off;"]

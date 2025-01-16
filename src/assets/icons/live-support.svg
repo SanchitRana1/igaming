@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 20"
+	enable-background="new 0 0 20 20">
+	<g>
+		<defs>
+			<rect id="SVGID_1_" width="20" height="20" />
+		</defs>
+		<clipPath id="SVGID_2_">
+			<use xlink:href="#SVGID_1_" overflow="visible" />
+		</clipPath>
+		<g clip-path="url(#SVGID_2_)">
+			<path
+				d="M16.883,0h-10C5.229,0,3.88,1.344,3.88,3.003V6h2V2.997c0-0.549,0.447-1.002,1.003-1.002h10
+			c0.549,0,1.002,0.448,1.002,1.002v4c0,0.55-0.447,1.003-1.002,1.003h-2v0.033C15.314,8.607,15.634,9.27,15.784,10h1.099
+			c1.653,0,3.002-1.344,3.002-3.003v-4C19.88,1.344,18.536,0,16.883,0z" />
+			<path
+				d="M11.111,8h-8c-1.653,0-2.997,1.344-2.997,3.003v2c0,1.302,0.837,2.416,2,2.827V20l5.334-4h3.668
+			c1.652,0,3.003-1.344,3.003-3.003v-2C14.109,9.344,12.766,8,11.111,8z M4.104,13.003h-2v-2h2V13.003z M8.109,13.003h-2v-2h2
+			V13.003z M12.115,13.003h-2v-2h2V13.003z" />
+		</g>
+	</g>
+</svg>

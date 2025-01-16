@@ -1,798 +1,658 @@
-import styled from 'styled-components';
-
-export const HeaderContainer = styled.div`
-	.nav-link.cta-btn:hover,
-	.nav-link.cta-btn.active {
-		background: var(--darkSlate);
-		color: var(--white);
-	}
-
-	.header {
-		// background: var(--theme-dark);
-		background:  #121418;
-		// box-shadow: var(--shadows-lg);
-		position: relative;
-		padding: 0 1rem;
-		z-index: 5;
-		padding-right: 14px;
-		position: fixed;
-		top: 0;
-	    // max-width: calc(100% - 240px);
-		// width: 100%;
-		min-height: 70px;
-		max-height: 75px;
-		border-bottom: 1px solid var(--theme-border2);
-		display: flex;
-		align-items: center;
-        right: 0;
-		.header-content {
-			flex-grow: 1;
-			// border-bottom : 2px solid red;
-		}
-		
-		.logo-img {
-			max-height: 45px;
-			width: auto;
-	  }
-
-		.default-btn {
-			background: var(--socialLinksBg);
-			border-color: var(--socialLinksBg);
-			box-shadow: none;
-			color: var(--white);
-			min-width: 40px;
-			svg {
-				width: 19px;
-				path {
-					fill: var(--white);
-				}
-			}
-		}
-
-		.header-right {
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			.wallet-dropdown {
-				display: flex;
-				align-items: center;
-				position: relative;
-
-				& > img {
-					position: absolute;
-					z-index: 2;
-					left: 10px;
-				}
-
-				.selectProvider {
-					min-width: 300px;
-					.selectProvider__value-container {
-						// padding-left: 30px;
-					}
-					.selectProvider__menu-list {
-						padding: 0;
-					}
-					.selectProvider__option {
-						display: flex;
-						justify-content: space-between;
-					}
-				}
-			}
-		}
-
-		.brand-logo {
-			height: 70px;
-			    display: flex;
-    			align-items: center;
-				flex-grow: 1;
-			.brand-logo-size {
-				// width: 6.5rem;
-				width: auto;
-				height: 45px;
-			}
-
-			svg {
-				width: 195px;
-
-				@media (max-width: 1199px) {
-					width: 50px;
-					height: 50px;
-				}
-			}
-		}
-
-		.header-social-links {
-			a {
-				height: 2.75rem;
-				width: 2.75rem;
-				border-radius: 8px;
-				background: var(--socialLinksBg);
-				margin: 0 0.625rem;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-			}
-		}
-
-		&.sidebar-close {
-			.brand-logo {
-				@media only screen and (min-width: 767px) and (max-width: 1480px) {
-					margin-left: 0;
-				}
-			}
-		}
-
-        &.chat-close {
-            right: 0px;
-        }
-
-        &.chat-open {
-            right:  var(--chatDrawerWidth);
-            width: calc(100% - var(--chatDrawerWidth))
-        }
-
-        @media (max-width: 1024px) {
-            right: 0px;
-        }
-
-		.auth-btn {
-			min-height: 40px;
-			border-radius: 5px;
-			&.btn-primary {
-				background: var(--authPrimryBtn);
-				min-width: 133px;
-				border: 1px solid var(--secondaryBtnBorder);
-				box-shadow: none;
-				color: var(--white);
-				text-transform: capitalize;
-
-				&:hover {
-					background: var(--nft-badge);
-				}
-
-				@media (max-width: 991px) {
-					font-size: 0.875rem;
-				}
-
-				@media (max-width: 767px) {
-					min-width: 70px;
-					font-size: 0.75rem;
-				}
-
-				@media screen and (min-width: 767px) {
-					width: 40px;
-				}
-			}
-
-			&.btn-secondary {
-				min-width: 133px;
-				background: var(--secondaryRadialBtn);
-				border-color: var(--secondry-border);
-				text-transform: capitalize;
-
-				@media (max-width: 991px) {
-					font-size: 0.875rem;
-				}
-
-				@media (max-width: 767px) {
-					min-width: 70px;
-					font-size: 0.75rem;
-				}
-			}
-		}
-
-		.search-btn {
-			width: 45px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			padding: 0;
-
-			&:hover {
-				svg {
-					filter: none !important;
-
-					path {
-						fill: var(--button-text);
-					}
-				}
-			}
-
-			& svg {
-				height: 1.2rem;
-				width: 1.2rem;
-
-				path {
-					fill: var(--white);
-				}
-			}
-		}
-
-		.theme-modal {
-			.modal-dialog {
-				position: relative;
-			}
-		}
-
-		.btn-primary {
-			background: var(--socialLinksBg);
-			border-color: var(--socialLinksBg);
-			box-shadow: none;
-			color: var(--white);
-
-			&:hover {
-				// background: var(--nft-badge);
-				border-color: transparent !important;
-
-				& svg {
-					filter: brightness(10);
-				}
-			}
-		}
-	}
-
-	@media screen and (max-width: 600px) {
-		.header {
-		  width: 100%;
-		  max-width: 100%;
-		}
-	  }
-		@media screen and (max-width: 900px) {
-		.header {
-		  width: 100%;
-		  max-width: 100%;
-		}
-	  }
-
-	.search-modal {
-		background-color: var(--inputbg) !important;
-
-		.search-modal-wrap {
-			padding: 0.625rem;
-
-			.nav-link {
-				background: var(--authTabBtn);
-				min-width: 100%;
-				width: 100%;
-				margin: 0;
-				justify-content: flex-start;
-				border: none;
-				font-size: 0.875rem;
-				font-weight: 500;
-				border-radius: 0;
-
-				&.active,
-				&:hover {
-					background: var(--profileCard);
-
-					& img {
-						filter: brightness(10);
-					}
-				}
-
-				& img {
-					margin-right: 0.8rem;
-					width: 1rem;
-				}
-			}
-
-			.search-modal-right-section {
-				padding: 1rem;
-
-				.golabl-casino-section {
-					height: 70vh;
-					overflow-y: scroll;
-					scroll-behavior: smooth;
-				}
-
-				@media (max-width: 767px) {
-					padding: 0;
-				}
-
-				.search-modal-heading {
-					display: flex;
-					align-items: center;
-					justify-content: space-between;
-					margin-bottom: 1rem;
-
-					h4 {
-						color: var(--white);
-						margin: 0;
-						font-weight: 700;
-						text-transform: uppercase;
-						font-size: 1.5rem;
-					}
-
-					.btn-close {
-						filter: invert(20);
-						opacity: 1;
-					}
-				}
-
-				.casino-search {
-					flex: 1;
-					margin-right: 0;
-
-					input {
-						height: 45px;
-					}
-				}
-
-				.search-filter-right {
-					.btn-primary {
-						font-size: 0.875rem;
-
-						span {
-							color: var(--button-text);
-						}
-					}
-
-					@media (max-width: 767px) {
-						justify-content: space-between;
-
-						& .btn {
-							width: 100%;
-						}
-					}
-				}
-
-				.golabl-casino-section {
-					padding: 0 0.625rem;
-				}
-
-				.load-more-wrap {
-					.btn {
-						@media (max-width: 767px) {
-							justify-content: center;
-						}
-					}
-				}
-			}
-
-			.profile-tabs {
-				position: sticky;
-				top: 1rem;
-				background: var(--authTabBtn);
-				border-radius: 8px;
-				padding: 0;
-				overflow: hidden;
-			}
-		}
-	}
-
-	.auth-modal-wrap {
-		@media (max-width: 1199px) {
-			min-width: 80%;
-		}
-	}
-
-	.casino-header {
-		padding: 20px 15px 20px 75px;
-	}
-
-	@media screen and (max-width: 767.98px) {
-		.currency-wrapper .btn-wallet {
-			padding: 4px 11px;
-		}
-	}
-
-	header .menuBtn {
-		display: none;
-		z-index: 1;
-	}
-
-	header .menuBtn.toggleBtn {
-		transform: scaleX(-1);
-		-webkit-transform: scaleX(-1);
-	}
-
-	.chat-sidebar {
-		position: fixed;
-		right: 0;
-		top: 3.8rem;
-		background: var(--sidebar-bg);
-		height: calc(100vh - 50px);
-		width: 248px;
-		padding: 0.625rem;
-
-		&.chat-collapse {
-			width: 340px;
-
-			@media (max-width: 767px) {
-				width: 100%;
-			}
-
-			.chat-collapse-icon {
-				i {
-					transform: rotate(180deg);
-				}
-			}
-
-			.btn-secondary {
-				min-width: 110px;
-			}
-		}
-
-		@media (max-width: 767px) {
-			width: 100%;
-		}
-
-		.chat-header {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-
-			.chat-icon {
-				svg {
-					text-shadow: var(--text-shadow);
-					filter: var(--drop-shadow);
-					color: var(--text-color);
-					width: 15px;
-					margin-right: 5px;
-
-					path {
-						fill: var(--text-color);
-					}
-				}
-			}
-
-			.btn-secondary {
-				background: var(--authTabBtn);
-				border-color: var(--authTabBtn);
-				color: var(--white);
-				min-height: 2.375rem;
-				width: 100%;
-				font-size: 0.74rem;
-				margin: 0 0.313rem;
-				padding: 0.25rem 0.625rem;
-				box-shadow: none;
-
-				@media (max-width: 767px) {
-					min-width: 140px;
-				}
-
-				&.active,
-				&:hover {
-					border-color: var(--secondaryBtnBorder);
-					background: var(--inputbg);
-					color: var(--secondaryBtnBorder);
-				}
-			}
-
-			& > a {
-				width: 100%;
-				color: var(--white);
-				text-align: center;
-				font-size: 0.74rem;
-				background: var(--authTabBtn);
-				min-height: 2.375rem;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				border-radius: 8px;
-				margin: 0 0.313rem;
-				border: 1px solid var(--authTabBtn);
-				font-weight: bold;
-
-				&.active {
-					color: var(--text-color);
-					text-shadow: var(--text-shadow);
-				}
-
-				&:hover {
-					background: var(--authTabBtn);
-					border-color: var(--authTabBtn);
-					color: var(--white);
-				}
-			}
-
-			.chat-close {
-				background: transparent;
-				padding: 0;
-				margin: 0;
-				width: 5rem;
-				align-items: center;
-				display: flex;
-				align-items: center;
-				justify-content: flex-end;
-				border: none;
-				position: relative;
-
-				&.active,
-				&:hover {
-					background: transparent;
-					border-color: transparent;
-				}
-			}
-
-			.chat-collapse-icon {
-				background: transparent;
-				padding: 0;
-				margin: 0;
-				width: 5rem;
-				align-items: center;
-				display: flex;
-				align-items: center;
-				justify-content: flex-end;
-				border: none;
-				position: relative;
-
-				&.active,
-				&:hover {
-					background: transparent;
-					border-color: transparent;
-				}
-
-				@media (max-width: 991px) {
-					display: none;
-				}
-			}
-
-			.dropdown-toggle {
-				&::after {
-					display: inline-block;
-				}
-			}
-
-			.dropdown-menu {
-				min-width: 100%;
-
-				a {
-					display: flex;
-					align-items: center;
-					justify-content: center;
-					font-size: 0.75rem;
-				}
-			}
-		}
-
-		.chat-content-scroll {
-			height: calc(100vh - 200px);
-			overflow-y: auto;
-
-			@media (max-width: 1199px) {
-				height: calc(100vh - 270px);
-			}
-
-			@media (max-width: 767px) {
-				height: calc(100vh - 260px);
-			}
-
-			.empty-chat {
-				width: 100%;
-				padding: 5px;
-			}
-
-			.chat-content-wrap {
-				padding: 0.313rem;
-				height: 100%;
-				display: flex;
-				flex-direction: column;
-				justify-content: flex-start;
-
-				@media (max-width: 767px) {
-					width: 100%;
-					height: calc(100vh - 260px);
-				}
-
-				.chat-card {
-					margin: 0.313rem 0;
-					border-radius: 8px;
-					background: var(--inputbg);
-					padding: 0.625em;
-					color: var(--white);
-					word-break: break-word;
-
-					h4 {
-						font-weight: 600;
-						padding-right: 0.313rem;
-					}
-
-					p {
-						color: var(--cryptoText);
-					}
-
-					p,
-					h4 {
-						display: inline-block;
-						margin: 0;
-						font-size: 0.75rem;
-					}
-
-					.user-icon {
-						width: 1rem;
-						margin-right: 0.313rem;
-					}
-
-					&:first-child {
-						margin-top: auto;
-					}
-				}
-			}
-		}
-
-		.chat-bottom-section {
-			padding: 0.313rem 0.313rem;
-
-			.chat-typing {
-				input {
-					background: var(--inputbg);
-					height: 2.5rem;
-					font-size: 0.74rem;
-				}
-			}
-
-			.chat-details-wrap {
-				margin: 0.625rem 0;
-
-				& .btn {
-					min-height: auto;
-					padding: 0 0.5rem;
-					font-size: 0.74rem;
-					border-radius: 0.313rem;
-				}
-
-				& img {
-					margin-right: 0.313rem;
-					width: 1.5rem;
-				}
-
-				a {
-					color: var(--white);
-					font-weight: 600;
-					font-size: 0.75rem;
-
-					i {
-						margin-right: 0.313rem;
-					}
-				}
-			}
-		}
-	}
-
-	.account-btn-wrap {
-		display: ruby;
-		button {
-			border-radius: 5px !important;
-		}
-
-		.balance-btn {
-			@include button();
-		}
-
-		.account-btn {
-			@include button();
-
-			img {
-				width: 33px;
-				margin-right: 0;
-			}
-
-			@media (max-width: 767px) {
-				justify-content: center;
-			}
-		}
-
-		&::after {
-			display: none;
-		}
-
-		.dropdown-icon {
-			width: 1.375rem;
-			// height: 1.375rem;
-			align-items: center;
-			justify-content: center;
-			border-radius: 0.313rem;
-
-			& i {
-				font-size: 0.75rem;
-			}
-		}
-	}
-
-	.upicon {
-      rotate: 180deg;
-	}
-
-	.header-user-menu {
-		.header-wallet-section {
-			display: flex;
-		}
-
-		.user-section-list {
-			background-color: var(--socialLinksBg);
-			// padding: 1rem;
-			margin: 0;
-			gap: 0.5rem;
-			display: flex;
-			flex-direction: column;
-
-			li {
-				padding: 1rem;
-				margin: 0 1rem;
-				background-color: var(--active-bg);
-				border-radius: 8px;
-
-				&:nth-child(1) {
-					background-color: var(--socialLinksBg);
-					padding: 0.5rem 0;
-				}
-
-				svg {
-					width: 15px;
-				}
-
-				a {
-					padding: 0;
-					color: var(--white);
-					display: flex;
-					gap: 10px;
-					align-items: center;
-					font-size: 0.875rem;
-
-					&.active {
-						color: var(--text-color);
-						text-shadow: var(--text-shadow);
-						background-color: transparent;
-
-						svg {
-							color: var(--text-color);
-							filter: var(--drop-shadow);
-
-							path {
-								fill: var(--text-color);
-							}
-						}
-					}
-
-					&:hover {
-						background-color: transparent;
-					}
-				}
-			}
-
-			.user-name {
-				h4 {
-					font-size: 14px;
-				}
-			}
-		}
-
-		.MuiPaper-root {
-			background-color: transparent;
-			top: 58px !important;
-			left: auto !important;
-			right: 15px !important;
-		}
-	}
-
-	.toggleButton {
-		background-color: var(--socialLinksBg);
-		border-radius: 8px;
-		min-height: 40px;
-		padding: 0 10px;
-		align-items: center;
-		justify-content: center;
-
-		.MuiFormControlLabel-label {
-			color: var(--white);
-			font-size: 12px;
-			font-weight: bold;
-		}
-
-		.MuiSwitch-sizeMedium {
-			width: 55px;
-			height: 28px;
-			margin: 0 8px 0 0;
-		}
-
-		.MuiSwitch-thumb {
-			height: 25px;
-			width: 25px;
-		}
-
-		.MuiFormControlLabel-root {
-			margin: 0;
-		}
-	}
-`;
+import { AppBar, Box, Menu, styled } from '@mui/material';
+
+const HeaderWrapper = styled(AppBar)(({ theme }) => ({
+  background: theme.palette.solidColor.transparent,
+  boxShadow: theme.textShadows[ 0 ],
+  '&.scroll-top': {
+    background: theme.palette.solidColor.dark,
+  },
+  '& .MuiToolbar-root': {
+    height: theme.spacing(4.75),
+    minHeight: theme.spacing(4.75),
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(2),
+    position: 'relative',
+    '& .brand-logo-box': {
+      height: theme.spacing(2),
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: theme.spacing(2),
+      '& img': {
+        width: '100%',
+        minWidth: theme.spacing(3.625),
+        maxWidth: theme.spacing(5.5),
+        height: '100%',
+        objectFit: 'contain',
+        objectPosition: 'left center',
+      },
+    },
+    '& .nav-link-box': {
+      '& .nav-link-item': {
+        fontFamily: 'Aeonik-Bold',
+        color: theme.palette.typographyText.textLight,
+        fontSize: theme.spacing(0.875),
+        fontWeight: '700',
+        lineHeight: theme.spacing(1.05),
+        letterSpacing: theme.spacing(0.031),
+        textTransform: 'uppercase',
+        textDecoration: 'none',
+        padding: theme.spacing(0.25, 1.063),
+        transition: '300ms all',
+        '&:hover': {
+          color: theme.palette.typographyText.textMain,
+        },
+        '&.active': {
+          color: theme.palette.typographyText.textActive,
+        },
+      },
+    },
+    '& .header-auth-btn-box': {
+      display: 'flex',
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+      gap: theme.spacing(1),
+      marginLeft: 'auto',
+      '& .btn-box': {
+        '& .btn-grp': {
+          '& .MuiButtonBase-root': {
+            whiteSpace: 'nowrap',
+          },
+        },
+      },
+    },
+    '& .MuiButtonBase-root': {
+      fontFamily: 'Aeonik-Bold',
+      textTransform: 'uppercase',
+      '& .MuiTypography-root': {
+        fontFamily: 'Aeonik-Bold',
+      },
+    },
+    '& .user-nav-header-wrap': {
+      display: 'flex',
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+      gap: theme.spacing(1.25),
+      '& .btn-box': {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        gap: theme.spacing(1.25),
+        '& .btn-grp': {
+          '& .MuiButtonBase-root': {
+            whiteSpace: 'nowrap',
+          },
+        },
+        '& .MuiButtonBase-root.star-btn': {
+          backgroundColor: theme.palette.warning.main,
+          borderColor: theme.palette.warning.main,
+          padding: theme.spacing(0.625, 1.5),
+          '& svg': {
+            fill: theme.palette.button.contrastTextMain,
+          },
+          '&:hover': {
+            backgroundColor: theme.palette.button.active,
+            border: `1px solid ${ theme.palette.button.borderActive }`,
+            color: theme.palette.button.contrastTextActive,
+            '& svg': {
+              fill: theme.palette.button.contrastTextActive,
+            },
+          },
+        },
+      },
+    },
+  },
+  '& .mobile-nav-link-box': {
+    '& .MuiTabs-root': {
+      minHeight: 'unset',
+      '& .MuiTabs-flexContainer': {
+        borderBottom: `1px solid ${ theme.palette.button.borderDark }`,
+        // paddingLeft: theme.spacing(2),
+        // paddingRight: theme.spacing(2),
+        '& .MuiTab-root, & .nav-link-item': {
+          height: theme.spacing(2.875),
+          minHeight: 'unset',
+          fontFamily: 'Aeonik-Bold',
+          color: theme.palette.typographyText.textLight,
+          fontSize: theme.spacing(0.875),
+          fontWeight: '700',
+          lineHeight: theme.spacing(1.05),
+          letterSpacing: theme.spacing(0.031),
+          textTransform: 'uppercase',
+          textDecoration: 'none',
+          padding: theme.spacing(0.25, 1.063),
+          transition: '300ms all',
+          '&:hover': {
+            color: theme.palette.typographyText.textMain,
+          },
+          '&.active': {
+            color: theme.palette.typographyText.textActive,
+          },
+        },
+      },
+      '& .MuiTabs-indicator': {
+        height: '1px',
+        backgroundColor: theme.palette.typographyText.textActive,
+      },
+    },
+  },
+  [ theme.breakpoints.down('ml') ]: {
+    '& .MuiToolbar-root': {
+      height: theme.spacing(3),
+      minHeight: theme.spacing(3),
+      '& .header-auth-btn-box': {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        marginRight: theme.spacing(1),
+        '& .btn-grp': {
+          '& .MuiButtonBase-root': {
+            minHeight: theme.spacing(2),
+            padding: theme.spacing(0.438, 1.25),
+            '& .MuiTypography-root': {
+              fontSize: theme.spacing(0.75),
+              textTransform: 'uppercase',
+            },
+            '&:last-child': {
+              padding: theme.spacing(0.688, 1.25),
+              marginLeft: theme.spacing(-0.25),
+            },
+          },
+        },
+      },
+      '& .user-nav-header-wrap': {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        marginRight: theme.spacing(1),
+        '& .btn-box': {
+          '& .btn-grp': {
+            '& .MuiButtonBase-root': {
+              minHeight: theme.spacing(2),
+              padding: theme.spacing(0.438, 1.25),
+              '& .MuiTypography-root': {
+                fontSize: theme.spacing(0.75),
+                textTransform: 'uppercase',
+              },
+              '&:last-child': {
+                padding: theme.spacing(0.688, 1.25),
+                marginLeft: theme.spacing(-0.25),
+              },
+            },
+          },
+          '& .MuiButtonBase-root.star-btn': {
+            display: 'none',
+          },
+        },
+        '& .profile-menu-dropdown-box': {
+          display: 'none',
+        },
+      },
+    },
+  },
+  [ theme.breakpoints.down('sm') ]: {
+    '& .MuiToolbar-root': {
+      paddingLeft: theme.spacing(1),
+      paddingRight: theme.spacing(1),
+    },
+    '& .mobile-nav-link-box': {
+      '& .MuiTabs-root': {
+        '& .MuiTabs-flexContainer': {
+          // paddingLeft: theme.spacing(1),
+          // paddingRight: theme.spacing(1),
+        },
+      },
+    },
+  },
+  [ theme.breakpoints.down('sd') ]: {
+    '& .MuiToolbar-root': {
+      '& .user-nav-header-wrap': {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        marginRight: theme.spacing(1),
+        '& .btn-box': {
+          '& .btn-grp': {
+            display: 'none',
+          },
+        },
+      },
+    },
+  },
+}));
+
+const UserNavHeaderWrapper = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  marginLeft: 'auto',
+  '& .active-currency-wrapper': {
+    '& svg': {
+      width: 'auto',
+      height: 'auto',
+      marginRight: theme.spacing(0.5),
+    },
+  },
+  '& .profile-menu-dropdown-box': {
+    '& .profile-menu-btn': {
+      width: theme.spacing(18.313),
+      height: theme.spacing(4.75),
+      backgroundColor: theme.palette.solidColor.solidColor_02,
+      borderRadius: theme.spacing(0),
+      justifyContent: 'flex-start',
+      overflow: 'hidden',
+      padding: theme.spacing(1, 2),
+      marginRight: theme.spacing(-4.5),
+      transform: 'skewX(-24deg)',
+      '& .MuiButton-startIcon': {
+        margin: theme.spacing(0, 0.875, 0, 0),
+        transform: 'skewX(24deg)',
+        '& .MuiAvatar-root': {
+          width: theme.spacing(2.5),
+          height: theme.spacing(2.5),
+        },
+      },
+      '& .MuiButton-endIcon': {
+        margin: theme.spacing(0, 0, 0, 0.875),
+        transform: 'skewX(24deg)',
+        '& svg': {
+          width: theme.spacing(0.625),
+          height: theme.spacing(0.625),
+          fill: theme.palette.typographyText.textMain,
+        },
+      },
+      '& .text-box': {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.188),
+        transform: 'skewX(24deg)',
+        '& .user-name': {
+          width: theme.spacing(7.5),
+          fontFamily: 'Aeonik-Bold',
+          color: theme.palette.typographyText.textMain,
+          fontSize: theme.spacing(0.875),
+          lineHeight: theme.spacing(0.9),
+          letterSpacing: theme.spacing(0.031),
+          textTransform: 'uppercase',
+          textAlign: 'left',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        },
+        '& .subtitle-text': {
+          fontFamily: 'Aeonik-Regular',
+          color: theme.palette.success.main,
+          fontSize: theme.spacing(0.875),
+          lineHeight: theme.spacing(0.9),
+          textAlign: 'left',
+        },
+      },
+      '& .profile-picture': {
+        width: theme.spacing(2.5),
+        height: theme.spacing(2.5),
+        borderRadius: theme.spacing(1.2),
+      },
+    },
+  },
+}));
+
+const SearchFieldWrapper = styled(Box)(({ theme }) => ({
+  '& .search-field-box': {
+    width: '100%',
+    maxWidth: theme.spacing(15.438),
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    '& .MuiFormControl-root': {
+      '& .MuiInputBase-root': {
+        fontFamily: 'Aeonik-Bold',
+        backgroundColor: theme.palette.formInput.main,
+        borderRadius: theme.spacing(0.25),
+        paddingLeft: theme.spacing(0.75),
+        '& .MuiInputBase-input': {
+          fontSize: theme.spacing(0.875),
+          lineHeight: theme.spacing(1),
+          padding: theme.spacing(0.75, 1, 0.75, 0.5),
+          '&::placeholder': {
+            fontFamily: 'Aeonik-Bold',
+            color: theme.palette.formInput.contrastPlaceholder,
+            fontSize: theme.spacing(0.875),
+            fontWeight: '500',
+            lineHeight: theme.spacing(1),
+            opacity: '1',
+          },
+          '&:-webkit-autofill': {
+            backgroundColor: `${ theme.palette.formInput.transparent } !important`,
+            boxShadow: theme.customShadows[ 1 ],
+          },
+        },
+        '& .MuiOutlinedInput-notchedOutline': {
+          borderWidth: '1px',
+          borderColor: theme.palette.formInput.borderMain,
+          inset: theme.spacing(0),
+          '& legend': {
+            display: 'none',
+          },
+        },
+        '&:hover': {
+          backgroundColor: theme.palette.formInput.main,
+        },
+        '&.Mui-focused': {
+          backgroundColor: theme.palette.formInput.dark,
+          '& .MuiInputBase-input': {
+            '&::placeholder': {
+              color: theme.palette.formInput.contrastTextMain,
+              opacity: '1',
+            },
+          },
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: theme.palette.formInput.borderDark,
+          },
+        },
+        '&.Mui-error': {
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: theme.palette.danger.main,
+          },
+        },
+      },
+      '& .MuiInputAdornment-root': {
+        '& svg': {
+          width: theme.spacing(1),
+          height: theme.spacing(1),
+          fill: theme.palette.formInput.contrastTextMain,
+        },
+      },
+      '& .MuiOutlinedInput-notchedOutline': {
+        borderWidth: '1px',
+        borderColor: theme.palette.formInput.borderMain,
+        inset: theme.spacing(0),
+        '& legend': {
+          display: 'none',
+        },
+      },
+      '&:hover': {
+        backgroundColor: theme.palette.formInput.main,
+      },
+      '&.Mui-focused': {
+        backgroundColor: theme.palette.formInput.dark,
+        '& .MuiInputBase-input': {
+          '&::placeholder': {
+            color: theme.palette.formInput.contrastTextMain,
+            opacity: '1',
+          },
+        },
+        '& .MuiInputAdornment-root': {
+          '& .MuiButtonBase-root': {
+            '& svg': {
+              fill: theme.palette.formInput.contrastTextMain,
+            },
+          },
+        },
+        '& .MuiOutlinedInput-notchedOutline': {
+          borderColor: theme.palette.formInput.borderDark,
+        },
+      },
+      '&.Mui-error': {
+        '& .MuiOutlinedInput-notchedOutline': {
+          borderColor: theme.palette.danger.main,
+        },
+      },
+    },
+  },
+  [ theme.breakpoints.down('xl') ]: {
+    margin: 'auto',
+    '& .search-field-box': {
+      position: 'static',
+      transform: 'none',
+    },
+  },
+  [ theme.breakpoints.down('ml') ]: {
+    '& .search-field-box': {
+      position: 'static',
+      transform: 'none',
+    },
+  },
+}));
+
+const WalletDropdownWrapper = styled(Menu)(({ theme }) => ({
+  top: theme.spacing(0.7),
+  '& .MuiPaper-root': {
+    maxWidth: 'unset',
+    '& .search-wrapper': {
+      padding: `${ theme.spacing(0) } !important`,
+      marginBottom: theme.spacing(0.5),
+      '& .MuiTextField-root': {
+        width: '100%',
+      },
+    },
+    '& .MuiFormControl-root': {
+      '& svg': {
+        width: theme.spacing(1),
+        height: theme.spacing(1),
+        fill: theme.palette.formInput.contrastPlaceholder,
+      },
+      '& .MuiInputBase-input': {
+        padding: theme.spacing(0.9, 1, 0.6, 1),
+        '&::placeholder': {
+          color: theme.palette.formInput.contrastPlaceholder,
+          opacity: '1',
+        },
+      },
+    },
+    '& .MuiMenuItem-root': {
+      '& .currency-wrapper': {
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        '& .currency-detail': {
+          fontWeight: '500',
+          display: 'flex',
+          alignItems: 'center',
+          marginRight: theme.spacing(0.625),
+          '& svg': {
+            marginRight: theme.spacing(0.625),
+          },
+        },
+        '& .currency-amount': {
+          fontWeight: '600',
+          marginLeft: theme.spacing(0.625),
+        },
+      },
+    },
+    '& .fiat-radio-wrapper': {
+      display: 'flex',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      width: '100%',
+      justifyContent: 'space-between',
+      padding: theme.spacing(0.375, 0.75),
+      '& .MuiFormControlLabel-root': {
+        justifyContent: 'end',
+        padding: theme.spacing(0),
+        margin: theme.spacing(0),
+        position: 'relative',
+        left: theme.spacing(0.75),
+      },
+    },
+  },
+}));
+
+const FundWrapper = styled(Box)(({ theme }) => ({
+  '& .currency-select': {
+    '& .MuiSvgIcon-root': {
+      top: 'calc(50% - 0.7rem)',
+    },
+  },
+  '& .MuiTabs-root.fund-transfer-tabs': {
+    minHeight: 'unset',
+    marginBottom: theme.spacing(2),
+    '& .MuiTabScrollButton-root': {
+      backgroundColor: theme.palette.button.dark,
+      borderRadius: theme.spacing(0.25),
+      color: theme.palette.button.contrastTextActive,
+      '&.MuiTabScrollButton-horizontal': {
+        width: theme.spacing(1.25),
+        '&:first-of-type': {
+          marginRight: theme.spacing(0.5),
+        },
+        '&:last-of-type': {
+          marginLeft: theme.spacing(0.5),
+        },
+      },
+      '&.MuiTabScrollButton-vertical': {
+        height: theme.spacing(1.25),
+        '&:first-of-type': {
+          marginTop: theme.spacing(0.5),
+        },
+        '&:last-of-type': {
+          marginBottom: theme.spacing(0.5),
+        },
+      },
+    },
+    '& .MuiTabs-scroller': {
+      borderBottom: `1px solid ${ theme.palette.border.border_03 }`,
+    },
+    '& .MuiTab-root': {
+      minWidth: 'unset',
+      minHeight: 'unset',
+      fontFamily: 'Aeonik-Bold',
+      color: theme.palette.typographyText.text_02,
+      fontSize: theme.spacing(0.875),
+      lineHeight: theme.spacing(1),
+      letterSpacing: theme.spacing(0.063),
+      textTransform: 'capitalize',
+      padding: theme.spacing(1.25, 2),
+      width: '100%',
+      '&.Mui-selected': {
+        color: theme.palette.typographyText.textMain,
+      },
+    },
+    '& .MuiTabs-indicator': {
+      height: '1px',
+      backgroundColor: theme.palette.solidColor.white,
+    },
+  },
+  '& .MuiSelect-select': {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    padding: `${ theme.spacing(1.2) } !important`,
+  },
+  '& .MuiInputBase-root': {
+    backgroundColor: theme.palette.solidColor.solidColor_12,
+  },
+  '& .select-label': {
+    marginBottom: theme.spacing(0.3),
+    fontWeight: '600',
+  },
+  '& .address-wrapper': {
+    margin: theme.spacing(1.5, 0),
+    '& .deposit-address': {
+      border: `1px solid ${ theme.palette.solidColor.solidColor_12 }`,
+      borderRadius: theme.spacing(0.313),
+      padding: theme.spacing(0.6, 1.25),
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      '& .MuiTypography-root': {
+        overflow: 'auto',
+        fontWeight: '600',
+        fontSize: theme.spacing(1),
+        '&::-webkit-scrollbar-thumb': {
+          backgroundColor: theme.palette.button.main,
+        },
+      },
+      '& svg': {
+        width: theme.spacing(1.5),
+        height: theme.spacing(1.5),
+        fill: theme.palette.lightShade.light_04,
+      },
+      '& .MuiIconButton-root': {
+        paddingRight: theme.spacing(0),
+      },
+    },
+    '& .fund-amount-wrapper': {
+      margin: theme.spacing(1, 0),
+      '& .converted-amount': {
+        float: 'right',
+        fontSize: theme.spacing(0.95),
+        color: theme.palette.lightShade.light_03,
+        marginBottom: theme.spacing(0.3),
+      },
+    },
+    '& .MuiInputBase-root': {
+      backgroundColor: theme.palette.darkShade.dark_01,
+    },
+    '& .MuiInputBase-input': {
+      padding: `${ theme.spacing(1.4, 1, 1, 1) } !important`,
+    },
+  },
+  '& .deposit-bar-code': {
+    textAlign: 'center',
+  },
+  '& .withdraw-btn': {
+    marginTop: theme.spacing(1),
+    width: '100%',
+  },
+}));
+
+const CurrencyWrapper = styled(Box)(({ theme }) => ({
+  width: '100%',
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  flexWrap: 'wrap',
+  '& .currency-detail': {
+    fontWeight: '500',
+    display: 'flex',
+    '& svg': {
+      marginRight: theme.spacing(0.625),
+    },
+  },
+  '& .currency-amount': {
+    color: theme.palette.lightShade.light_06,
+    fontWeight: '600',
+    marginRight: theme.spacing(0.625),
+  },
+}));
+
+const FialModalWrapper = styled(Box)(({ theme }) => ({
+  '& .MuiTypography-root': {
+    textAlign: 'center',
+    marginBottom: theme.spacing(2.5),
+  },
+  '& .fiat-content-wrapper': {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    '& .MuiSelect-select': {
+      padding: `${ theme.spacing(1.1, 1, 1, 1) } !important`,
+    },
+    '& .MuiFormControl-root': {
+      maxWidth: theme.spacing(15),
+    },
+    '& .MuiButtonBase-root': {
+      minHeight: theme.spacing(3.2),
+      marginLeft: theme.spacing(2),
+      '&:hover': {
+        '& svg': {
+          color: theme.palette.button.main,
+        },
+      },
+    },
+  },
+}));
+
+export {
+  HeaderWrapper,
+  SearchFieldWrapper,
+  UserNavHeaderWrapper,
+  WalletDropdownWrapper,
+  FundWrapper,
+  CurrencyWrapper,
+  FialModalWrapper,
+};

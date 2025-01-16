@@ -1,0 +1,48 @@
+import { combineReducers } from '@reduxjs/toolkit';
+import UI from '../UI/UI.redux';
+import auth from '../auth/auth.redux';
+import cms from '../cms/cms.redux';
+import kyc from '../kyc/kyc.redux';
+import user from '../user/user.redux';
+import resetPassword from '../resetPassword/resetPassword.redux';
+import countries from '../countries/countries.redux';
+import chatbox from '../chatbox/chatbox.redux';
+import sportsbookReducer from '../sportsbook/root/redux.root';
+import casinoReducer from '../casino/root/redux.root';
+import affiliate from '../affiliate/affiliate.redux';
+import banner from '../banner/banner.redux';
+import advertisements from '../advertisements/advertisements.redux';
+import airDrop from '../airDrop/airdrop.redux';
+import rewards from '../rewards/rewards.redux';
+import globalSearch from '../globalSearch/globalSearch.redux';
+import coinsPaid from '../coinspaidPayments/coinspaid.redux';
+import bonuses from '../bonus/bonus.redux';
+import transactionReport from '../transactionReport/transactionReport.redux';
+import depositBonus from '../depositBonus/depositBonus.redux';
+import twoFactorAuthSetting from '../twoFactorSetting/setting.redux';
+
+const rootReducer = combineReducers({
+  casino: casinoReducer,
+  sportsbook: sportsbookReducer,
+  UI,
+  auth,
+  cms,
+  kyc,
+  user,
+  resetPassword,
+  countries,
+  chatbox,
+  affiliate,
+  banner,
+  advertisements,
+  airDrop,
+  rewards,
+  globalSearch,
+  coinsPaid,
+  bonuses,
+  transactionReport,
+  depositBonus,
+  twoFactorAuthSetting,
+});
+
+export default rootReducer;

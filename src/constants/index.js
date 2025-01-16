@@ -1,14 +1,16 @@
+import Decimal from 'decimal.js-light';
+/* eslint-disable array-bracket-spacing */
 /* ==========================================================================
-  LANGUAGES
-  ========================================================================== */
-export const LANGUAGES = [
-  { label: 'English', languageCode: 'EN' },
-  { label: 'German', languageCode: 'DE' },
-  { label: 'Spanish', languageCode: 'ES' },
-  { label: 'French', languageCode: 'FR' },
-  { label: 'Portuguese', languageCode: 'PT' },
-  { label: 'Russian', languageCode: 'RU' },
-];
+LocalStorage / Cookie data
+========================================================================== */
+export const TOKEN = 'isLoggedIn';
+export const LANGUAGE = 'operator_language';
+export const WALLETSETTING = 'operator_walletSetting';
+export const CHAT = 'chat';
+export const LIVE_DATA = 'liveData';
+export const SHOW_SIDE_NAV = 'showSideNav';
+export const PROVIDER_ID = 'providerId';
+export const METAMASK_ID = 'isMetaLinked';
 
 /* ==========================================================================
   HTTP Method Types
@@ -22,27 +24,6 @@ export const METHOD_TYPES = Object.freeze({
 });
 
 /* ==========================================================================
-LocalStorage / Cookie data
-========================================================================== */
-export const TOKEN = 'AccessToken';
-export const LANGUAGE = 'local_language';
-export const WALLETSETTING = 'operator_walletSetting';
-export const CHAT = 'chat';
-export const LIVE_DATA = 'liveData';
-export const SHOW_SIDE_NAV = 'showSideNav';
-export const PROVIDER_ID = 'providerId';
-
-/* ==========================================================================
-  TOASTER / NOTIFICATION Types
-========================================================================== */
-export const TOASTER_TYPE = Object.freeze({
-  success: 'success',
-  error: 'error',
-  warning: 'warning',
-  info: 'info',
-});
-
-/* ==========================================================================
   Loader Types
 ========================================================================== */
 export const LOADER_HANDLER_TYPES = Object.freeze({
@@ -50,267 +31,152 @@ export const LOADER_HANDLER_TYPES = Object.freeze({
   submit: 'submitButtonLoader',
   table: 'tableLoader',
   content: 'contentLoader',
-  verification: 'verification'
 });
 
-/* ==========================================================================
-  All the navigation route Paths
-========================================================================== */
-export const ROUTE_PATHS = Object.freeze({
-  HOME: '/',
-  LOGIN: '/login',
-  METAMASKSIGNUP: '/metamask',
-  SIGNUP: '/signup',
-  NOTIFICATION: '/notification',
-  VERIFY_EMAIL: '/verify-email',
-  RESET_PASSWORD: '/reset-password/:newPasswordKey/:uuid',
-  SEND_RESET_LINK: '/reset-password',
-  SITE_INFO: '/site-info/:pageName',
-  GAME_CATAGORY: '/casino/:gameCategory',
-  TERMS_AND_CONDITION: '/terms-condition',
-  CASINO_PLAYGAME: '/casino/play-game/:gameId',
-  TOURNAMENT_PLAYGAME:
-    '/casino/play-game/:gameId/:providerId/:gameName/:isDemo/:tournamentId',
+export const DATE_FORMAT = 'DD/MM/YYYY';
+export const TRANSACTION_LIMIT = 10;
+export const VIEW_ALL_DISPLAY_GAME_LIMIT = 24;
+export const GAME_SLIDER_SLIDES_LIMIT = 20;
+export const FEATURED_GAME_SLIDER_SLIDES_LIMIT = 20;
+export const FILTER_TRANSACTION_TYPE = {
+  bet: 'TRANSACTION.BET',
+  win: 'TRANSACTION.WIN',
+  // refund: 'TRANSACTION.REFUND',
+  all: 'TRANSACTION.ALL',
+  rollback: 'TRANSACTION.ROLLBACK',
+  // prerollback: 'TRANSACTION.PREROLLBACK',
+};
+export const CHECK_IN_FLOWNAME = {
+  ID_SELFIE: 'getid-doc-selfie-liveness',
+  POA: 'getid-poa',
+  SOF: 'getid-bank',
+};
+export const CHECK_IN_FLOW_NAME = {
+  LEVEL2: { id: 'LEVEL2', flow: 'getid-doc-selfie-liveness', key: 'level2_application_id' },
+  LEVEL3: { id: 'LEVEL3', flow: 'getid-doc-selfie-liveness', key: 'level2_application_id' },
+  LEVEL4: { id: 'LEVEL4', flow: 'getid-poa', key: 'level4_application_id' },
+  LEVEL5: { id: 'LEVEL5', flow: 'getid-bank', key: 'level5_application_id' },
+};
+export const PREVENT_SYMBOLS = ['e', 'E', '+', '-'];
+export const GENDER_TYPES = {
+  male: 'male',
+  female: 'female',
+};
+export const KYC_STATUS = {
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+  REQUESTED: 'requested',
+  RE_REQUESTED: 'rerequested',
+  VERIFIED: 'verified',
+  DECLINED: 'decline', // TODO: to check if this is a valid status
+  NOT_STARTED: 'not started',
+};
+export const ACCEPTED_LIVE_CHAT_FILE_FORMATS = [
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.gif',
+  '.mov',
+  '.mp4',
+  '.heic',
+  '.oga',
+  '.ogg',
+  '.dng',
+  '.pdf',
+  '.txt',
+  '.docx',
+  '.xlsx',
+  '.csv',
+];
 
-  CASINO: '/casino/home',
-  CASINO_RAW: '/casino',
-  PROFILE: '/account/profile',
-  BALANCE: '/account/balances',
-  DEPOSIT: '/accountdeposits',
-  WITHDRAWAMOUNT: '/account/withdraw-amount',
-  SETTINGS: '/account/settings',
-  TRANSACTIONS: '/account/transactions',
-  PROVIDERS: '/providers',
-  PROVIDERS_CATEGORY: '/providers/:providerName',
-  REWARDS: '/rewards',
-  LOBBY: '/lobby',
-  LOYALTY_BONUS: '/loyalty-bonus',
-  RESULTS: '/results',
-  CMS: '/cms/:slug',
-  CASINO_BET: '/account/casino-bet-history',
-  VERIFICATION: '/user/verification',
-  SPORTS_BET: '/account/sport-bet-history',
-  PROMOTIONS: '/promotions',
-  TOURNAMENT: '/tournament',
-  DISPUTE_RESOLUTION: '/account/dispute-resolution',
-  LIMITS: '/account/limits',
-  CASINO_LIMITS: '/casino/limits',
-  SPORTS_LIMITS: '/sports/limits',
-  TOURNAMENTS_PAGE_ID: '/tournament/:id',
-  MAINTENANCE: '/maintenance',
-  COMINGSOON: '/coming-soon',
-  SPORTS: '/sports/',
-  MY_BETS: '/sports/my-bets',
-  SPORTBOOK: '/sportbook',
-  VIEW_ALL_PAGE: '/casino/view-all/:id',
-  SPORTSBOOKV2: "/sports",
-  ABOUT_US: '/about-us',
-  BLOG: '/blog',
-  CASINO_BLOG: '/casino/blog',
-  SPORTS_BLOG: '/sports/blog',
-  BLOGCONTENT: "/blog/:slug",
-  CASINO_BLOGCONTENT: "/casino/blog/:slug",
-  SPORTS_BLOGCONTENT: "/sports/blog/:slug",
-  PROVIDER: '/casino/provider'
-});
+export const ACCEPTED_PROFILE_IMAGE_FORMATS = ['.png', '.jpg', '.jpeg', '.webp', '.svg'];
+export const MAX_PROFILE_IMAGE_SIZE = new Decimal(1024).times(1024);
 
-/* ==========================================================================
-  Table Cell Type
-========================================================================== */
-export const TABLE_CELL_TYPE = Object.freeze({
-  status: 'status',
-  switch: 'switch',
-  button: 'button',
-  date: 'date',
-  text: 'text',
-  number: 'number',
-  default: 'default',
-  updateIconButton: 'updateIconButton',
-  deleteIconButton: 'deleteIconButton',
-  actionCell: 'actionCell',
-  object: 'object',
-});
+export const TWO_COLUMN_MARKET_ID = [
+  5, 16, 18, 30, 33, 34, 55, 66, 68, 90, 19, 20, 69, 70, 72, 73, 88, 91, 92, 36, 187, 188, 189, 190, 201, 202, 223, 225,
+  219, 227, 228, 232, 236, 292, 540, 541, 542, 545, 546, 615, 756, 757, 854, 858, 855, 859, 1055, 2220, 2120, 2121, 258,
+  260, 261, 276, 277, 278, 288, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048, 1067, 1120, 1121, 1122, 1040, 186,
+];
 
-/* ==========================================================================
-  All Games default ids
-========================================================================== */
-export const DEFAULT_GAME_ID = Object.freeze({
-  CRASH: '1',
-});
+export const UNDER_OVER_PAIR_MARKET_ID = [
+  18, 33, 68, 90, 19, 20, 36, 39, 69, 70, 72, 73, 91, 92, 189, 190, 191, 204, 225, 227, 228, 232, 236, 548, 615, 756,
+  757, 854, 858, 855, 859, 2034, 2220, 2120, 2121,
+];
 
-/* ==========================================================================
-  Default id of sports book
-========================================================================== */
-export const DEFAULT_SPORTS_BOOK_GAME_ID = 3;
+export const TOURNAMENT_FILTER_MATCHES_LIMIT = 12;
 
-/* ==========================================================================
-  Bet Result constants
-========================================================================== */
-export const BET_RESULT = Object.freeze({
+export const ODDS_FORMAT = {
+  US: 'US',
+  UK: 'UK',
+  EU: 'EU',
+};
+
+export const BET_FILTER = {
+  IN_GAME: 'in_game',
+  CASHOUT: 'cashout',
   WON: 'won',
   LOST: 'lost',
   CANCELLED: 'cancelled',
-});
-
-/* ==========================================================================
-  Table tabs constants
-========================================================================== */
-export const TABLE_TABS = Object.freeze({
-  VIVA_ORIGINALS: 'viva-originals',
-  MY_BETS: 'my-bets',
-  CASINO: 'casino',
-});
-
-/* ==========================================================================
-  Table transactions tabs constants
-========================================================================== */
-export const TRANSACTION_TABS = Object.freeze({
-  ALL_BETS: 'all-bets',
-  HIGH_ROLLER: 'high-roller',
-});
-
-/* ==========================================================================
-  Custom games icons constants
-========================================================================== */
-export const CUSTOM_GAMES_ICONS = Object.freeze({
-  dice: '/assets/images/dice/dice-icon.svg',
-  crash: '/assets/images/casino/crash-table.svg',
-});
-
-/* ==========================================================================
-  Betting modes constants
-========================================================================== */
-export const BET_MODES = Object.freeze({
-  MANUAL: 'manual',
-  AUTO: 'auto',
-  STRATEGY: 'strategy',
-});
-
-/* ==========================================================================
-  Minimum payout for all games
-========================================================================== */
-export const MIN_PAYOUT = Object.freeze({
-  CRASH: 1.01,
-});
-
-/* ==========================================================================
-  Max increased by percentage for all games
-========================================================================== */
-export const MAX_INCREASED_BY_PERCENTAGE = Object.freeze({
-  DICE_AUTO_BET: 100,
-  CRASH_AUTO_BET: 100,
-});
-
-/* ==========================================================================
-  Bonus status constants
-========================================================================== */
-export const BONUS_STATUS = Object.freeze({
-  ACTIVE: 'active',
-  CLAIMED: 'claimed',
-  CANCELLED: 'cancelled',
-  EXPIRED: 'expired',
-  FORFEIT: 'forfeit',
-  READY_TO_CLAIM: 'readyToClaim',
-});
-
-/* ==========================================================================
-  Provable Fair Text
-========================================================================== */
-export const PROVABLE_FAIR_TEXT =
-  '"Provably fair" is a term that refers to a system or algorithm used in online gambling or gaming that can be mathematically verified to ensure that the results are fair and not manipulated in any way. It is a way for Users to know that the game or gambling platform they are using is legitimate and not rigged against them.';
-
-/* ==========================================================================
-  Transaction status and type constants
-========================================================================== */
-export const TRANSACTIONS_STATUS = Object.freeze({
-  SUCCESS: 'success',
-  PENDING: 'pending',
-  FAILED: 'failed',
-});
-
-export const TRANSACTIONS_TYPE = Object.freeze({
-  ALL: 'All',
-  BONUS: 'Bonus',
-  DEPOSIT: 'DEPOSIT',
-  WITHDRAW: 'WITHDRAW',
-  // CASINO: 'CASINO',
-  // ORIGINALS: 'ORIGINALS',
-});
-
-/* ==========================================================================
-  Casino Page Tabs
-========================================================================== */
-export const CASINO_TABS = Object.freeze({
-  LOBBY: 'lobby',
-  FAVOURITE: 'Favorites',
-  ORIGINALS: 'originals',
-  GAME_SEARCH: 'game-search',
-  ALL_PROVIDERS: 'all-providers',
-});
-
-export const GAME_CATEGORY = Object.freeze({
-  FAVOURITE: 'Favorites',
-});
-
-export const LIVE_WINS_TABS = Object.freeze({
-  LIVE_WINS: 'live-wins',
-  MONTH: 'month',
-  WEEK: 'week',
-  DAY: 'day',
-});
-
-export const SPORTS_BOOK_PATHS_SIDEBAR = Object.freeze({
-  MY_BETS: 'bets',
-  LIVE: 'live',
-  FAVOURITES: 'Favorites',
-  SOCCER: 'soccer-1',
-  TENNIS: 'tennis-5',
-  BASKETBALL: 'basketball-2',
-  VOLLEYBALL: 'volleyball-23',
-  TABLE_TENNIS: 'table-tennis-20',
-  AMERICAN_FOOTBALL: 'american-football-16',
-  BASEBALL: 'baseball-3',
-  GOLF: 'golf-9',
-});
-
-export const SPORTSBOOK_PATHS = {
-  ...SPORTS_BOOK_PATHS_SIDEBAR,
-  FIFA: '300',
-  ICE_HOKEY: 'ice-hockey-4',
-  RUGBY: 'rugby-12',
-  BOXING: 'boxing-10',
+  REFUNDED: 'refund',
+  OTHERS: 'others',
 };
 
-export const LIVE_WINS_TYPES = {
-  CASINO_WIN: 'casino-win',
-  CASINO_BET: 'casino-bet',
+export const BET_STATUS = {
+  in_game: 'In game',
+  cashout: 'Cashout',
+  won: 'Won',
+  lost: 'Lost',
+  cancelled: 'Cancelled',
+  refund: 'Refunded',
+  half_won: 'Half Won',
+  half_lost: 'Half Lost',
 };
 
-/* ==========================================================================
-  Other constants
-========================================================================== */
-export const DEFAULT_PRECISION = 5;
-export const PAGINATION_LIMIT = 1;
-export const PAGINATION_LIMIT_FOR_ALLBETS = 10;
-export const MIN_WITHDRAW_AMOUNT = 0.003;
-export const WITHDRAW_FEES = 0.000006;
-export const TAB_SELECTION = Object.freeze({
-  placed: Symbol('placed'),
-  previous: Symbol('previous'),
-});
-export const ROLLOVER = 'rollOver';
-export const STRATEGY = 'strategiesSaved';
-export const USER_DISCLAIMER = 'userDisclaimer';
-export const LIVE_WINS_RECORDS_LIMIT = 10;
-
-export const CASINO_PAGINATION_LIMIT = 10;
-export const SPORTS_BOOK_PAGINATION_LIMIT = 10;
-export const TRANSACTIONS_LIMIT = 10;
-
-export const INITIAL_CASINO_LIMIT = 24;
-export const CASINO_LOAD_PAGINATION_LIMIT = 14;
-export const CASINO_SUB_CATE_GAME_LIMIT = 12;
-
-export const AGGREGATOR_ID = {
-  NUX: 1,
+export const DATE_FILTER = {
+  ALL: { val: 'ALL', name: 'SBhome.ALL' },
+  TODAY: { val: 'TODAY', name: 'SBhome.TODAY' },
+  FOR_WEEK: { val: 'FOR_WEEK', name: 'SBhome.FOR_WEEK' },
+  FOR_MONTH: { val: 'FOR_MONTH', name: 'SBhome.FOR_MONTH' },
 };
+
+export const FILTER_TRANSACTION_TYPE_UNDER_PAYMENTS = {
+  credit: 'TRANSACTION.CREDIT',
+  debit: 'TRANSACTION.DEBIT',
+};
+
+export const FILTER_TRANSACTION_STATUS_UNDER_PAYMENTS = {
+  pending: 'TRANSACTION.PENDING',
+  completed: 'TRANSACTION.COMPLETED',
+  rejected: 'TRANSACTION.REJECTED',
+  declined: 'TRANSACTION.DECLINED',
+  processing: 'TRANSACTION.PROCESSING',
+};
+
+export const FILTER_TRANSACTION_MODES_UNDER_PAYMENTS = {
+  1: 'TRANSACTION.COINPAID',
+  0: 'TRANSACTION.ADMIN',
+  2: 'TRANSACTION.BONUS',
+  3: 'TRANSACTION.AFFILIATE',
+};
+export const BET_SETTLEMENT_STATUS = {
+  1: 'Won',
+  0: 'Lost',
+  '-1': 'Cancel',
+  3: 'Refund',
+  4: 'Half lost',
+  5: 'Half won',
+  null: 'In game',
+  7: 'Cashout',
+};
+
+export const MY_BETS_TRANSACTION_LIMIT = 12;
+
+export const CURRENCY_SYMBOL = {
+  USD: '$',
+  EUR: '€',
+};
+
+export const SPORT_ID_DRAW_OUTCOME = ['sr:sport:1', 'sr:sport:2', 'sr:sport:3'];
+
+export const EXCHANGE_RATE_POLLING_TIME = 5000 * 60;

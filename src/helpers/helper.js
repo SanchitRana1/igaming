@@ -1,0 +1,201 @@
+/* eslint-disable computed-property-spacing */
+/* eslint-disable array-bracket-spacing */
+/* eslint-disable template-curly-spacing */
+import Parser from 'html-react-parser';
+import i18next from 'i18next';
+import Decimal from 'decimal.js-light';
+import { PREVENT_SYMBOLS } from '../constants';
+import notify from './notify.helpers';
+import { cacheStorage } from '../network/apis/microservice';
+import { playAudio } from '../utils/audioUtils';
+// import { playAudio } from '../utils/audioUtils';
+
+// export const getMultiplePathComponent = (paths, options) =>
+//   paths.map((path) => ({
+//     path,
+//     ...options,
+//   }));
+
+// export const getUserId = () => {
+//   const user = localStorage.getItem('authSession');
+//   if (user) {
+//     const { userId } = JSON.parse(user);
+//     return userId;
+//   }
+//   return '';
+// };
+
+export const getCmsData = (cmsContent = null) => {
+  if (cmsContent) {
+    return Parser(cmsContent || '');
+  }
+  if (!cmsContent) {
+    return null;
+  }
+  return null;
+};
+
+export const preventSymbolsInNumField = (e) => {
+  if (PREVENT_SYMBOLS.includes(e.key)) {
+    e.preventDefault();
+  }
+};
+
+export const notifyError = (error = null, showCustomError = false) => {
+  if (!error) {
+    return null;
+  }
+  if ((error?.message && process.env.NODE_ENV === 'development') || showCustomError) {
+    if (error?.message) {
+      notify('ERROR', error?.message);
+    }
+    if (error?.[0]?.description) {
+      notify('ERROR', error?.[0]?.description);
+    }
+    return null;
+  }
+  if (error && error?.[0]?.fields?.body?.[0]) {
+    notify('ERROR', error?.[0]?.fields?.body?.[0]);
+  } else if (error && error?.[0]?.description) {
+    notify('ERROR', error?.[0]?.description);
+  } else {
+    notify('ERROR', i18next.t('COMMON.ERROR'));
+  }
+  return null;
+};
+
+export const handleMouseDownPassword = (event) => {
+  event.preventDefault();
+};
+
+export const getDefaultWallet = (wallets) => wallets?.find((item) => item?.defaultUserCurrency === true);
+
+export const objectToFormData = (obj) => {
+  const formData = new FormData();
+
+  Object.entries(obj).forEach(([key, value]) => {
+    formData.append(key, value);
+  });
+
+  return formData;
+};
+
+export const clearResCache = () => {
+  cacheStorage.data = {};
+};
+
+export const generateRandomKey = () => Math.floor(Math.random() * 100000);
+
+export const checkFavGameStatus = (status, gameId) => {
+  if (status?.casinoGameId === gameId) {
+    return true;
+  }
+  return false;
+};
+
+export const checkFavMatchStatus = (status, matchId) => {
+  if (`${status?.matchId}` === `${matchId}`) {
+    return true;
+  }
+  return false;
+};
+
+export const compareInString = (arg1, arg2) => `${arg1}` === `${arg2}`;
+
+export const formatCurrency = (amount, decimals = 9, fallback = '0.00') => {
+  const num = Number(amount);
+  if (Number.isNaN(num) || !num) return fallback;
+
+  const fixed = num.toFixed(decimals);
+
+  // Split the number into integer and decimal parts
+  const [integerPart, decimalPart] = fixed.split('.');
+
+  // Trim trailing zeros from the decimal part
+  let trimmedDecimalPart = decimalPart ? decimalPart.replace(/0+$/, '') : '';
+  trimmedDecimalPart = trimmedDecimalPart?.length === 1 ? `${trimmedDecimalPart}0` : trimmedDecimalPart;
+
+  return trimmedDecimalPart ? `${integerPart}.${trimmedDecimalPart}` : `${integerPart}.00`;
+};
+
+export const convertCurrency = ({
+  displayInFiat = false,
+  activeWallet = null,
+  activeFiatWallet = null,
+  amount = 0,
+}) => {
+  let tempAmount = Number(amount);
+  if (!activeWallet && !activeFiatWallet) {
+    return tempAmount;
+  }
+  if (displayInFiat) {
+    tempAmount = new Decimal(1)
+      .dividedBy(Number(activeWallet?.currency?.exchangeRate))
+      .times(Number(amount))
+      .times(Number(activeFiatWallet?.currency?.exchangeRate));
+
+    return tempAmount;
+  }
+  return tempAmount;
+};
+
+export const currencyConversion = ({ amount, activeWallet, activeFiatWallet, convertToCrypto = false }) => {
+  let tempAmount = Number(amount);
+  if (!activeWallet && !activeFiatWallet) {
+    return tempAmount;
+  }
+  if (convertToCrypto) {
+    tempAmount = new Decimal(1)
+      .dividedBy(Number(activeFiatWallet?.currency?.exchangeRate))
+      .times(Number(amount))
+      .times(Number(activeWallet?.currency?.exchangeRate));
+  } else {
+    tempAmount = new Decimal(1)
+      .dividedBy(Number(activeWallet?.currency?.exchangeRate))
+      .times(Number(amount))
+      .times(Number(activeFiatWallet?.currency?.exchangeRate));
+  }
+  return tempAmount;
+};
+
+export const logData = (data) => {
+  const { matchMarkets: newMarket, providerMatchId, messageNumber, sendingTimestamp, type } = data;
+  const receivingTime = Date.now();
+  const betradarDifference = (+receivingTime - messageNumber) / 1000;
+  const serverTimeDifference = (+receivingTime - sendingTimestamp) / 1000;
+  const betradarColor = betradarDifference < 2 ? '\x1b[32m' : '\x1b[31m';
+  const processingTime = betradarDifference - serverTimeDifference;
+  const processingTimeColor = processingTime < 2 ? '\x1b[32m' : '\x1b[31m';
+  // const networkDelay = serverTimeDifference - processingTime;
+  const under2sec = +betradarDifference >= 1 ? 'Over 1 Second' : '';
+  // if (+betradarDifference >= 1) {
+  if (type) {
+    playAudio();
+    // eslint-disable-next-line no-console
+    console.log('%cBetstop', 'color: red; font-size: 24px; font-weight: bold;');
+    // eslint-disable-next-line no-console
+    console.log(
+      `Betstop Receiving ${providerMatchId} - #${newMarket?.market?.providerMarketId || 'market not found'} - ${messageNumber} - ${receivingTime} ` +
+        `BetradarDifferenceTime ${betradarColor}${betradarDifference}\x1b[0m ` +
+        `ServerTimeDifference \x1b[94m${serverTimeDifference}\x1b[0m ` +
+        `ProcessingTime ${processingTimeColor}${processingTime.toFixed(3)} |` +
+        `Outcomes ${data?.matchMarkets?.outcomes?.length || ''} ${under2sec}`,
+      data
+    );
+    // eslint-disable-next-line no-console
+  } else {
+    // eslint-disable-next-line no-console
+    console.log(
+      `Receiving ${providerMatchId} - #${newMarket?.market?.providerMarketId || 'market not found'} - ${messageNumber} - ${receivingTime} ` +
+        `BetradarDifferenceTime ${betradarColor}${betradarDifference}\x1b[0m ` +
+        `ServerTimeDifference \x1b[94m${serverTimeDifference}\x1b[0m ` +
+        `ProcessingTime ${processingTimeColor}${processingTime.toFixed(3)} ` +
+        `Outcomes ${data?.matchMarkets?.outcomes?.length || ''} ${under2sec}`,
+      data
+    );
+    // eslint-disable-next-line no-console
+  }
+  // }
+};
+
+export const toTitleCase = (str) => str.replace(/\b\w/g, (char) => char.toUpperCase());

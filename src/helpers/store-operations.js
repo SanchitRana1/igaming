@@ -1,0 +1,98 @@
+import {
+  addOddToBetslip,
+  placeQuickBetStart,
+  removeOddfromBetslip,
+} from '../redux-saga/sportsbook/betslip/betslip.redux';
+import store from '../store/store';
+import { navigateTo, toggleLoginModal } from '../redux-saga/UI/UI.redux';
+import { addOrRemoveGameStart } from '../redux-saga/casino/favorite/favorite.redux';
+import { favoriteMatchStart } from '../redux-saga/sportsbook/favorite/favorite.redux';
+import { getEventTeams } from './sportsBookHelper';
+
+export const addOrRemoveToBetslip = (odd, match, oddMarket, oddName, marketName, isActive = false, isLive = false) => {
+  const { awayTeam, homeTeam, homeTeamName, awayTeamName } = getEventTeams(match?.teams);
+  const state = store.getState();
+  const betDetails = {
+    countryId: match?.country?.countryId,
+    sportId: match?.sportId,
+    feedProvider: 1,
+    outcomeType: oddName,
+    specialBetValue: odd?.specialBetValue,
+    tournamentId: match.tournaments?.tournamentId,
+    odds: odd?.odd,
+    providerOutcomeId: odd?.providerOutcomeId,
+    marketId: oddMarket?.matchMarket?.marketId,
+    matchId: match?.matchId,
+    matchMarketId: oddMarket?.matchMarketId,
+    homeTeamId: homeTeam?.team?.teamId,
+    awayTeamId: awayTeam?.team?.teamId,
+    homeTeam: homeTeamName,
+    awayTeam: awayTeamName,
+    outcomeId: odd?.outcomeId,
+    marketName,
+    isLive,
+    matchTime: match?.matchDate,
+    matchScoreResult: '',
+    status: odd?.active,
+    betStatus: match?.betStatus,
+    marketStatus: oddMarket?.status,
+    messageNumber: odd?.messageNumber,
+    providerMarketId: oddMarket?.matchMarket?.providerMarketId,
+  };
+
+  const betslipState = state.sportsbook.betslip;
+  const isLoggedIn = state.user.isLoggedIn;
+
+  if (betslipState.quickBet) {
+    if (isLoggedIn) {
+      store.dispatch(placeQuickBetStart({ bet: { ...betDetails, stake: Number(betslipState?.applyBetAmount) } }));
+    } else {
+      store.dispatch(toggleLoginModal());
+    }
+  } else if (isActive) {
+    store.dispatch(removeOddfromBetslip({ betDetails }));
+  } else {
+    store.dispatch(addOddToBetslip({ betDetails }));
+  }
+};
+
+export const navigateToPage = (route = '', data = null, navigate = null, replace = false) => {
+  if (!route) return;
+  let transformRoute = route;
+  if (data) {
+    transformRoute += '?';
+    const dataKeys = Object.keys(data);
+    dataKeys.forEach((item, index) => {
+      transformRoute += `${ item }=${ data[ item ] }${ index !== dataKeys.length - 1 ? '&' : '' }`;
+    });
+  }
+  if (navigate) {
+    navigate(transformRoute, replace ? { replace } : {});
+  } else {
+    store.dispatch(navigateTo(transformRoute));
+  }
+};
+
+export const toggleCasinoGameFavBtn = (isLoggedIn, gameId) => {
+  if (!isLoggedIn) {
+    store.dispatch(toggleLoginModal());
+    return;
+  }
+  store.dispatch(
+    addOrRemoveGameStart({
+      casinoGameId: gameId,
+    })
+  );
+};
+
+export const toggleSportsbookMatchFavBtn = (isLoggedIn, matchId) => {
+  if (!isLoggedIn) {
+    store.dispatch(toggleLoginModal());
+    return;
+  }
+  store.dispatch(
+    favoriteMatchStart({
+      matchId: Number(matchId),
+    })
+  );
+};

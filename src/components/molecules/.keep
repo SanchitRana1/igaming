@@ -1,5 +1,0 @@
-Molecules are the combination of your ui kit elements or atomic elements.
-
-For example -
-1. Dialog is ui-kit element
-2. Dialog of u-kit with different variants like filter dialog or confirm prompt dialog are the part of molecules

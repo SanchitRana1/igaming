@@ -1,68 +1,43 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-import { PropTypes } from 'prop-types';
-import React from 'react';
-import { isMobile } from 'react-device-detect';
-import { useSelector } from 'react-redux';
-import { useLocation } from 'react-router-dom';
-import { ROUTE_PATHS } from 'constants/index';
-import Footer from '../Footer/index';
-import MaintenanceMode from '../Maintenance/index';
+/* eslint-disable no-unused-vars */
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { logoutWithoutApiCallStart } from '../../../redux-saga/auth/auth.redux';
+// import { toggleLoginModal } from "../../../redux-saga/UI/UI.redux";
 
-const MainLayout = ({ showFooter, children }) => {
-  const { showSideNav, isChatCollapse, showChat } = useSelector(
-    (state) => state?.settings
-  );
+const MainLayout = ({ children }) => {
+  const dispatch = useDispatch();
+  const { success } = useSelector((state) => state.auth);
+  const [ unAuthorized, setUnAuthorized ] = useState(localStorage.getItem('unAuthorized') || '');
 
-  const { settingData } = useSelector((state) => state.general);
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      const value = localStorage.getItem('unAuthorized');
+      if (value === '401' && success === '') {
+        dispatch(logoutWithoutApiCallStart());
+        // dispatch(toggleLoginModal(true))
+      }
+      setUnAuthorized(value);
+    }, 1000); // Check every second, adjust the interval as needed
 
-  const location = useLocation();
-  const showContentInBetween =
-    location.pathname === '/casino/home' ||
-    location.pathname === '/' ||
-    location.pathname.match(`${ROUTE_PATHS.CASINO_RAW}/`);
+    return () => clearInterval(intervalId); // Cleanup the interval on component unmount
+  }, [ unAuthorized, success ]);
 
-  const isSports = location.pathname.includes(`${ROUTE_PATHS.SPORTS}`);
-  const isSportBook = location.pathname.includes(`${ROUTE_PATHS.SPORTBOOK}`);
+  // useEffect(() => {
+  //   const handleUnauthorized = () => {
+  //       setUnauthorized(true);
+  //       dispatch(logoutStart());
+  //       toggleLoginModal(true)
+  //   };
 
-  const getClass = () => {
-    if (isSportBook) return 'sportbook';
-    if (isSports) return '';
-    return 'content-container container-lg';
-  };
-  return (
-    <div
-      className={`page-container ${settingData?.maintenance && 'under-maintenance'
-        } ${!showSideNav ? 'sidebar-close' : ''} ${isChatCollapse ? '' : 'chat-active'
-        } ${showChat ? 'chat-parent' : ''}  ${!showChat ? 'chat-close' : ''}`}
-    >
-      <div
-        className={` ${showContentInBetween ? 'custom-space' : ''} ${!showSideNav ? '' : 'sidebar-close-container-page'}   ${getClass()}`}
-        style={
-          (isSportBook ? {} : {
-            ...(isMobile ? {
-              maxWidth: "100%",
-              margin: "4.7rem 0 0 auto",
-            } : {
-              // minHeight: 'calc(100vh - 370px)',
-              // maxWidth: "calc(100% - 240px)",
-              margin: "4.7rem 0 0 auto",
-              maxWidth: "100%",
-            }),
-          })
-        }
-      >
-        {!settingData?.maintenance ? children : <MaintenanceMode />}
-      </div>
-      {showFooter && !settingData?.maintenance ? <Footer /> : <></>}
-    </div>
-  );
-};
-MainLayout.defaultProps = {
-  children: () => { },
+  //   // Add event listener for custom event
+  //   window.addEventListener('unauthorizedError', handleUnauthorized);
+
+  //   // Cleanup the event listener on unmount
+  //   return () => {
+  //       window.removeEventListener('unauthorizedError', handleUnauthorized);
+  //   };
+  // }, [ dispatch ]);
+  return children;
 };
 
-MainLayout.propTypes = {
-  showFooter: PropTypes.bool.isRequired,
-  children: PropTypes.element,
-};
 export default MainLayout;

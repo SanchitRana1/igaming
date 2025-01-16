@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="preconnect" href="https://yeet-stag-storage.s3.amazonaws.com" />
+    <link rel="preconnect" href="https://staging-api.yeet.bet" />
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0" />
+    <title>Yeet</title>
+
+    <style>
+      @font-face {
+        font-family: 'Aeonik-Bold';
+        src: url('/assets/fonts/Aeonik-Bold.eot');
+        src:
+          url('/assets/fonts/Aeonik-Bold.eot?#iefix') format('embedded-opentype'),
+          url('/assets/fonts/Aeonik-Bold.woff2') format('woff2'),
+          url('/assets/fonts/Aeonik-Bold.woff') format('woff'),
+          url('/assets/fonts/Aeonik-Bold.svg#Aeonik-Bold') format('svg');
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Aeonik-Light';
+        src: url('/assets/fonts/Aeonik-Light.eot');
+        src:
+          url('/assets/fonts/Aeonik-Light.eot?#iefix') format('embedded-opentype'),
+          url('/assets/fonts/Aeonik-Light.woff2') format('woff2'),
+          url('/assets/fonts/Aeonik-Light.woff') format('woff'),
+          url('/assets/fonts/Aeonik-Light.svg#Aeonik-Light') format('svg');
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Aeonik-Regular';
+        src: url('/assets/fonts/Aeonik-Regular.eot');
+        src:
+          url('/assets/fonts/Aeonik-Regular.eot?#iefix') format('embedded-opentype'),
+          url('/assets/fonts/Aeonik-Regular.woff2') format('woff2'),
+          url('/assets/fonts/Aeonik-Regular.woff') format('woff'),
+          url('/assets/fonts/Aeonik-Regular.svg#Aeonik-Regular') format('svg');
+        font-style: normal;
+      }
+
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #2c2c2c rgba(0, 0, 0, 0.5);
+      }
+
+      ::-webkit-scrollbar {
+        width: 0.25rem;
+        height: 0.25rem;
+        background: rgba(0, 0, 0, 0.5);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2c2c2c;
+      }
+
+      body {
+        user-select: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script src="https://cdn.getid.cloud/sdk/getid-web-sdk-launcher-v7.min.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5E344QF7DF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+
+      gtag('config', 'G-5E344QF7DF');
+    </script>
+  </body>
+</html>

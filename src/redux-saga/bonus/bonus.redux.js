@@ -1,0 +1,60 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+const initialState = {
+  loading: false,
+  success: false,
+  error: false,
+  bonuses: [],
+  count: 0,
+  claimLoading: false,
+  claimSuccess: false,
+  claimError: false,
+  claimingBonus: null,
+};
+
+const bonuses = createSlice({
+  name: 'bonuses',
+  initialState,
+  reducers: {
+    getBonusesStart: (state) => {
+      state.loading = true;
+    },
+    getBonusesSuccess: (state, action) => {
+      state.loading = false;
+      state.success = true;
+      state.bonuses = action.payload?.bonuses || initialState.bonuses;
+      state.count = action.payload?.count || initialState.count;
+    },
+    getBonusesFailure: (state) => {
+      state.loading = false;
+      state.error = true;
+    },
+    claimBonusStart: (state, action) => {
+      state.claimLoading = true;
+      state.claimSuccess = false;
+      state.claimingBonus = action?.payload?.userBonusId;
+    },
+    claimBonusSuccess: (state) => {
+      state.claimLoading = false;
+      state.claimSuccess = true;
+      state.claimingBonus = null;
+    },
+    claimBonusFailure: (state) => {
+      state.claimLoading = false;
+      state.claimError = true;
+      state.claimingBonus = null;
+      state.claimSuccess = false;
+    },
+  },
+});
+
+export const {
+  getBonusesStart,
+  getBonusesSuccess,
+  getBonusesFailure,
+  claimBonusStart,
+  claimBonusSuccess,
+  claimBonusFailure,
+} = bonuses.actions;
+
+export default bonuses.reducer;

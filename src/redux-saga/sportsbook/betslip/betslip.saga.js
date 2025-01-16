@@ -1,0 +1,62 @@
+import { put, select, takeEvery } from 'redux-saga/effects';
+
+import {
+  placeBetStart,
+  placeBetSuccess,
+  placeBetFailure,
+  placeQuickBetStart,
+  placeQuickBetSuccess,
+  placeQuickBetFailure,
+} from './betslip.redux';
+import { placeBetService } from '../../../network/services/sportsbook.service';
+import { formatPlaceBetData, validatePlaceBetData } from '../../../helpers/sportsbook-redux-saga-helper';
+import { notifyError } from '../../../helpers/helper';
+import notify from '../../../helpers/notify.helpers';
+
+function* betslipWatcher() {
+  yield takeEvery(placeBetStart.type, betslipWorker);
+  yield takeEvery(placeQuickBetStart.type, quickBetWorker);
+}
+
+function* betslipWorker() {
+  try {
+    const currState = yield select((state) => state);
+    const { bets, isCombo, comboStake, stakeError, limits, potentialWin } = currState.sportsbook.betslip;
+    const isConnectionActive = currState.sportsbook.setting.isConnectionActive;
+    validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
+    const currencyId = currState.user?.activeWallet?.currency?.id;
+    const formattedData = formatPlaceBetData(bets, isCombo, comboStake, currencyId, {
+      activeWallet: currState.user.activeWallet,
+      activeFiatWallet: currState.user.activeFiatWallet,
+      convertToCrypto: currState.user.displayInFiat,
+    });
+    yield placeBetService(formattedData);
+    yield put(placeBetSuccess());
+  } catch (error) {
+    notifyError(error, true);
+    yield put(placeBetFailure());
+  }
+}
+
+function* quickBetWorker(action) {
+  try {
+    const bets = [ action.payload?.bet ];
+    const currState = yield select((state) => state);
+    const { limits, potentialWin } = currState.sportsbook.betslip;
+    const currencyId = currState.user?.activeWallet?.currency?.id;
+    validatePlaceBetData(bets, false, 0, '', potentialWin, limits);
+    const formattedData = formatPlaceBetData(bets, false, '', currencyId, {
+      activeWallet: currState.user.activeWallet,
+      activeFiatWallet: currState.user.activeFiatWallet,
+      convertToCrypto: currState.user.displayInFiat,
+    });
+    yield placeBetService(formattedData);
+    yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
+    notify('SUCCESS', 'Bet Sent for Processing', 'bottom-left');
+  } catch (error) {
+    notifyError(error, true);
+    yield put(placeQuickBetFailure({ bet: action.payload?.bet }));
+  }
+}
+
+export default betslipWatcher;

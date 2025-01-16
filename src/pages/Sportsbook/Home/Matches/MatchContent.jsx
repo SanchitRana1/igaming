@@ -1,0 +1,60 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import MatchDetail from './MatchDetail';
+import Markets from './Markets';
+import sportsbookSocketInstance from '../../../../helpers/socketInstance';
+import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../../../../utils/socket.config';
+import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
+
+const MatchContent = ({ match, filterType }) => {
+  const [ matchDetails, setMatchDetails ] = useState(match);
+  const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
+  const betStatus = isConnectionActive === false ? false : `${ matchDetails?.betStatus }` === '1';
+  const isLive = `${ matchDetails?.status }` === '1' && matchDetails?.isLive;
+  const msgNumber = useRef(0);
+
+  useEffect(() => {
+    const socket = sportsbookSocketInstance();
+    const matchRoomId = `${ isLive ? dashboardLiveMatchEvent : dashboardPreMatchEvent }/${ match?.sportId }${ match?.tournaments?.tournamentId }${ match?.matchId }`;
+    const socketPayload = JSON.stringify([ matchRoomId ]);
+    socket.emit('joinroom', socketPayload, () => {});
+    socket.on(matchRoomId, (data) => {
+      dashboardSocketHandler(data, setMatchDetails, msgNumber, filterType);
+    });
+    return () => {
+      socket.emit('leaveroom', socketPayload, () => {});
+      socket.off(matchRoomId, () => {});
+    };
+  }, [ match, isLive, filterType ]);
+
+  useEffect(() => {
+    if (!isConnectionActive) {
+      const market = disableMarketAndOutcomes(matchDetails?.matchMarkets);
+      if (market) {
+        setMatchDetails((current) => ({ ...current, matchMarkets: market }));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ isConnectionActive ]);
+
+  return (
+    <>
+      <MatchDetail
+        matchDate={matchDetails?.matchDate}
+        teams={matchDetails?.teams}
+        marketsLength={matchDetails?.totalMarket || 0}
+        matchId={matchDetails.matchId}
+        sportId={matchDetails.sportId}
+        isFav={!!matchDetails?.favoriteMatch?.length}
+        isLive={isLive}
+        providerMatchId={matchDetails?.providerMatchId}
+        matchTime={matchDetails?.matchTime}
+        matchStatus={matchDetails?.currentState || ''}
+        countryName={matchDetails?.country?.countryName?.en || ''}
+      />
+      <Markets match={matchDetails} market={matchDetails.matchMarkets} betStatus={betStatus} isLive={isLive} />
+    </>
+  );
+};
+
+export default MatchContent;
