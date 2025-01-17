@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 20"
-	enable-background="new 0 0 20 20">
-	<path
-		d="M10,15.557c-0.284,0-0.568-0.108-0.786-0.325L0.325,6.341c-0.435-0.434-0.435-1.137,0-1.571c0.434-0.434,1.137-0.434,1.57,0
-	L10,12.873l8.104-8.104c0.435-0.434,1.138-0.434,1.571,0c0.435,0.435,0.435,1.138,0,1.571l-8.89,8.891
-	C10.567,15.447,10.284,15.557,10,15.557z" />
+<!-- Generator: Adobe Illustrator 27.1.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 20 20" style="enable-background:new 0 0 20 20;" xml:space="preserve">
+<path d="M10,15.7L10,15.7c-0.4,0-0.8-0.2-1.1-0.4L0.4,6.8c-0.6-0.6-0.6-1.5,0-2.1C1,4.1,2,4.1,2.5,4.7l7.4,7.5l7.5-7.5
+	c0.6-0.6,1.5-0.6,2.1,0c0.6,0.6,0.6,1.5,0,2.1L11,15.3C10.8,15.6,10.4,15.7,10,15.7z"/>
 </svg>

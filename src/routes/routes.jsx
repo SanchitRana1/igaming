@@ -3,7 +3,6 @@ import { Route, Routes } from 'react-router-dom';
 import routes, { accountRoutes } from './routesList';
 import RouteValidator from './RouteValidator';
 // eslint-disable-next-line import/no-named-as-default
-import CasinoLayout from '../components/layout/CasinoLayout';
 import NotFound from '../components/layout/NotFound';
 import Account from '../pages/Account';
 import SportsBookLayout from '../components/layout/SportsBookLayout';
@@ -12,7 +11,7 @@ import SPORTSBOOK_ROUTES from './sportsRouteList';
 
 const CustomRoutes = () => (
   <Routes>
-    <Route element={<CasinoLayout />}>
+    <Route>
       {routes.map((route) => (
         <Route path={route.path} key={route.path} exact element={<RouteValidator route={route} />} />
       ))}
