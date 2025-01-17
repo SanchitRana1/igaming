@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 20"
+	enable-background="new 0 0 20 20">
+	<g>
+		<defs>
+			<rect id="SVGID_1_" width="20" height="20" />
+		</defs>
+		<clipPath id="SVGID_2_">
+			<use xlink:href="#SVGID_1_" overflow="visible" />
+		</clipPath>
+		<g clip-path="url(#SVGID_2_)">
+			<defs>
+				<filter id="Adobe_OpacityMaskFilter" filterUnits="userSpaceOnUse" x="0" y="2.708" width="20"
+					height="14.583">
+					<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+				</filter>
+			</defs>
+			<mask maskUnits="userSpaceOnUse" x="0" y="2.708" width="20" height="14.583" id="mask0_2_171">
+				<path fill="#FFFFFF" filter="url(#Adobe_OpacityMaskFilter)" d="M20,0H0v20h20V0z" />
+			</mask>
+			<g mask="url(#mask0_2_171)">
+				<path
+					d="M19.738,7.381c-0.168,0.19-0.398,0.313-0.65,0.345c-0.553,0.07-1.061,0.341-1.43,0.759
+				c-0.368,0.418-0.573,0.956-0.573,1.515c0,0.559,0.204,1.097,0.573,1.517c0.367,0.418,0.877,0.688,1.43,0.759
+				c0.253,0.031,0.482,0.153,0.65,0.345C19.908,12.811,20,13.055,20,13.309v2.523c0,0.39-0.154,0.759-0.428,1.032
+				c-0.275,0.272-0.646,0.427-1.029,0.427H1.458c-0.386,0-0.757-0.152-1.03-0.427S0,16.222,0,15.832v-2.523
+				c0-0.254,0.092-0.498,0.261-0.688c0.167-0.191,0.398-0.313,0.652-0.346c0.552-0.069,1.062-0.34,1.431-0.759
+				C2.711,11.096,2.915,10.559,2.915,10c0-0.559-0.204-1.097-0.573-1.516c-0.368-0.417-0.877-0.688-1.43-0.759
+				C0.66,7.693,0.429,7.571,0.261,7.382C0.092,7.191,0,6.946,0,6.692V4.167c0-0.388,0.154-0.758,0.428-1.032
+				c0.274-0.272,0.644-0.427,1.03-0.427h17.084c0.385,0,0.756,0.154,1.029,0.427C19.846,3.411,20,3.779,20,4.167v2.524
+				C20,6.946,19.908,7.19,19.738,7.381z" />
+			</g>
+		</g>
+	</g>
+</svg>

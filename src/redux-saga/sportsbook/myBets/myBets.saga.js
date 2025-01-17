@@ -1,0 +1,120 @@
+import { put, select, takeEvery, takeLatest } from 'redux-saga/effects';
+import { formatDateFilter } from '../../../helpers/sportsbook-redux-saga-helper';
+import {
+  getMyBetsStart,
+  getMyBetsSuccess,
+  getMyBetsFailure,
+  cashoutStart,
+  cashoutSuccess,
+  cashoutFailure,
+  getCashoutStart,
+  getCashoutSuccess,
+  getCashoutFailure,
+} from './myBets.redux';
+import {
+  cashoutService,
+  getCashoutAmountService,
+  getMyBetsService,
+} from '../../../network/services/sportsbook.service';
+import { notifyError } from '../../../helpers/helper';
+import { BET_FILTER, MY_BETS_TRANSACTION_LIMIT } from '../../../constants';
+
+function* mybetsWatcher() {
+  yield takeEvery([ getMyBetsStart.type, getCashoutStart.type ], myBetsWorker);
+  yield takeLatest(cashoutStart.type, cashoutWorker);
+}
+
+function* cashoutWorker(action) {
+  try {
+    const data = yield cashoutService(action.payload);
+    if (data) {
+      yield put(cashoutSuccess());
+      if (window?.location?.href?.includes('/sportsbook/mybets')) {
+        yield put(getMyBetsStart({ page: 1, limit: MY_BETS_TRANSACTION_LIMIT, settlementStatus: BET_FILTER.CASHOUT }));
+      }
+      const isChatBoxOpen = yield select((state) => state.UI.isChatBoxOpen);
+      if (isChatBoxOpen) {
+        yield put(
+          getMyBetsStart({
+            page: 1,
+            limit: MY_BETS_TRANSACTION_LIMIT,
+            settlementStatus: BET_FILTER.CASHOUT,
+            openBets: true,
+            initialLoading: true,
+          })
+        );
+      }
+    }
+    if (!data) {
+      yield put(cashoutFailure());
+    }
+  } catch (error) {
+    notifyError(error);
+    yield put(cashoutFailure());
+  }
+}
+
+function* myBetsWorker(action) {
+  try {
+    switch (action.type) {
+      case getMyBetsStart.type: {
+        const { betFilter, dateFilter } = yield select((state) => state.sportsbook.myBets);
+        const dates = formatDateFilter(dateFilter);
+        const payload = {
+          ...action.payload,
+          settlementStatus: !action.payload?.openBets ? betFilter : BET_FILTER.IN_GAME,
+          ...dates,
+        };
+        delete payload.openBets;
+        delete payload.dateFilter;
+        delete payload.loadMoreBets;
+        delete payload.initialLoading;
+        const data = yield getMyBetsService(payload);
+        if (data) {
+          yield put(
+            getMyBetsSuccess({
+              transactions: data?.rows || [],
+              page: action.payload?.page,
+              count: data?.count || 0,
+              openBets: !!action.payload?.openBets,
+            })
+          );
+        }
+        if (!data) {
+          yield put(getMyBetsFailure());
+        }
+        break;
+      }
+      case getCashoutStart.type: {
+        const data = yield getCashoutAmountService(action.payload);
+        if (data) {
+          yield put(getCashoutSuccess({ cashoutData: { ...data, betslipId: action.payload?.betslipId } }));
+        }
+        if (!data) {
+          yield put(getCashoutFailure());
+        }
+        break;
+      }
+      default: {
+        break;
+      }
+    }
+  } catch (error) {
+    switch (action.type) {
+      case getMyBetsStart.type: {
+        yield put(getMyBetsFailure());
+        break;
+      }
+      case getCashoutStart.type: {
+        yield put(getCashoutFailure());
+        break;
+      }
+      default: {
+        break;
+      }
+    }
+    notifyError(error);
+  }
+}
+
+export default mybetsWatcher;

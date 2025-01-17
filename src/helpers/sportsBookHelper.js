@@ -1,0 +1,770 @@
+/* eslint-disable no-continue */
+import i18next from 'i18next';
+import dayjs from 'dayjs';
+import isTommorow from 'dayjs/plugin/isTomorrow';
+import isToday from 'dayjs/plugin/isToday';
+import Decimal from 'decimal.js-light';
+import { ODDS_FORMAT } from '../constants';
+import logging from '../utils/Logging';
+
+// setnr=2|hcp=-1.5
+export const getSpecialBetValue = (specialBetValue = '') => {
+  const specialArr = [];
+  if (!specialBetValue) {
+    return '';
+  }
+  const splitedData = specialBetValue?.split('|');
+  for (let specialCount = 0; specialCount < splitedData.length; specialCount += 1) {
+    const specialBet = splitedData[ specialCount ];
+    let specialName = '';
+    let extractValue = false;
+    let specialValue = '';
+    for (let count = 0; count < specialBet.length; count += 1) {
+      const str = specialBet[ count ];
+      if (!extractValue && str !== '=') {
+        specialName += str;
+      }
+      if (str === '=') {
+        extractValue = true;
+        continue;
+      }
+      if (extractValue) {
+        specialValue += str;
+      }
+    }
+    specialArr.push({ name: specialName, value: specialValue });
+  }
+  return specialArr;
+};
+
+export const getOddName = (name = '', specialBetValue = '', is2Column = false) => {
+  let oddName = name;
+  const specialArr = getSpecialBetValue(specialBetValue);
+
+  if (is2Column) {
+    if (!name || !specialBetValue || typeof name !== 'string' || typeof specialBetValue !== 'string') return '';
+    for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
+      // eslint-disable-next-line prefer-const
+      let { name: specialName, value } = specialArr[ specialCount ];
+
+      if (specialName === 'hcp') {
+        if (Number(value) < 0) {
+          value = Number(value) * -1;
+        }
+        const oddNameIndex = oddName.indexOf(specialName);
+        if (oddNameIndex !== -1) {
+          const symbol = oddName?.[ oddNameIndex - 1 ];
+          const replaceSymbol = symbol === '+' ? '+' : symbol === '-' ? '-' : '';
+          if (replaceSymbol) {
+            oddName = oddName.replace(`{${ replaceSymbol }hcp}`, `${ `${ value }` === '0' ? '' : replaceSymbol }${ value }`);
+          } else {
+            oddName = oddName.replace(`{hcp}`, `${ value }`);
+          }
+        }
+      } else {
+        oddName = oddName.replace(`{${ specialName }}`, value);
+        oddName = oddName.replace(`{${ specialName }}`, value);
+      }
+    }
+  } else if (oddName.includes('hcp')) {
+    const splitValue = specialBetValue.split('=')?.[ 1 ];
+    oddName = oddName.replace(`{hcp}`, `${ splitValue }`);
+  } else {
+    for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
+      const { name: specialName, value } = specialArr[ specialCount ];
+      oddName = oddName.replace(specialName, value);
+    }
+  }
+  oddName = oddName.replaceAll('{$competitor1}', '1');
+  oddName = oddName.replaceAll('{$competitor2}', '2');
+  oddName = oddName.replaceAll('{', '');
+  oddName = oddName.replaceAll('}', '');
+  return oddName;
+};
+
+export const groupOddsData = (odds) => {
+  const oddsObj = {};
+  for (let count = 0; count < odds.length; count += 1) {
+    const outcome = odds[ count ];
+    if (oddsObj[ outcome.specialBetValue ]) {
+      oddsObj[ outcome.specialBetValue ].push(outcome);
+    } else {
+      oddsObj[ outcome.specialBetValue ] = [ outcome ];
+    }
+    oddsObj[ outcome.specialBetValue ].sort((odd1, odd2) => +odd1.providerOutcomeId - +odd2.providerOutcomeId);
+  }
+  return oddsObj;
+};
+
+export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMarket = false, specifier = null) => {
+  if (!Array.isArray(outcomes) || outcomes.length === 0) return [];
+
+  let formattedOutcomes = [];
+
+  if (is2Column) {
+    const oddsObj = groupOddsData(outcomes);
+    const sortedKeys = Object.keys(oddsObj).sort((ele1, ele2) => {
+      const oddName1 = parseFloat(ele1.split('=')[ 1 ]);
+      const oddName2 = parseFloat(ele2.split('=')[ 1 ]);
+
+      if (Number.isNaN(oddName1) || Number.isNaN(oddName2)) {
+        return ele2.localeCompare(ele1);
+      }
+
+      return oddName2 - oddName1;
+    });
+
+    sortedKeys.forEach((key) => {
+      formattedOutcomes.unshift(oddsObj[ key ]);
+    });
+  } else if (specifier?.name === 'hcp' && specifier?.type === 'string') {
+    const oddsObj = groupOddsData(outcomes);
+    formattedOutcomes = Object.values(oddsObj);
+    formattedOutcomes = formattedOutcomes.sort((ele1, ele2) => {
+      const outcome1Specifier = ele1?.[ 0 ]?.specialBetValue?.split('=')?.[ 1 ] || 1;
+      const outcome2Specifier = ele2?.[ 0 ]?.specialBetValue?.split('=')?.[ 1 ] || 0;
+      if (outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
+        const [ aFirst, aSecond ] = outcome1Specifier.split(':').map(Number);
+        const [ bFirst, bSecond ] = outcome2Specifier.split(':').map(Number);
+        return aFirst - bFirst || aSecond - bSecond;
+      }
+      return outcome1Specifier - outcome2Specifier;
+    });
+  } else {
+    formattedOutcomes = [ ...outcomes ].sort((ele1, ele2) => {
+      const oddName1 = ele1?.marketOutcome?.outcomeName?.en;
+      const oddName2 = ele2?.marketOutcome?.outcomeName?.en;
+
+      if (oddName1?.includes(':') && oddName2?.includes(':')) {
+        const [ aFirst, aSecond ] = oddName1.split(':').map(Number);
+        const [ bFirst, bSecond ] = oddName2.split(':').map(Number);
+
+        return aFirst - bFirst || aSecond - bSecond;
+      }
+
+      return +ele1.providerOutcomeId - +ele2.providerOutcomeId;
+    });
+    formattedOutcomes = [ formattedOutcomes ];
+  }
+
+  if (!extraMarket) {
+    formattedOutcomes = formattedOutcomes[ 0 ] || [];
+  }
+  return formattedOutcomes;
+};
+
+const getNameValuePairs = (data) => {
+  const finalData = [];
+
+  // if (data.includes('|')) {
+  const splittedData = data.split('|');
+  splittedData.forEach((item) => {
+    const [ key, value ] = item.split('=');
+    if (key && value && !key.includes('sr')) {
+      finalData.push({
+        name: key,
+        value,
+      });
+    }
+  });
+  // }
+  return finalData;
+};
+
+// eslint-disable-next-line no-unused-vars
+export const formatMarketName = (marketName = '', marketSpecifier = null, outcomeSpecifier = null) => {
+  if (!marketName) {
+    return '';
+  }
+  let tempMarketName = marketName;
+  if (tempMarketName.includes('competitor')) {
+    tempMarketName = tempMarketName.replaceAll('{$competitor1}', '1');
+    tempMarketName = tempMarketName.replaceAll('{$competitor2}', '2');
+  }
+  if (marketSpecifier && marketSpecifier?.name === 'hcp' && marketSpecifier?.type === 'string') {
+    tempMarketName = tempMarketName.replaceAll('{hcp}', 'line');
+  } else if (marketSpecifier && marketSpecifier?.name === 'variant' && marketSpecifier?.type === 'variable_text') {
+    // const splitedSpecifier = outcomeSpecifier?.split(':');
+    tempMarketName = `${ tempMarketName }`;
+    // tempMarketName = tempMarketName.replaceAll('[{score}]', 'line');
+  } else if (outcomeSpecifier) {
+    const keyValueData = getNameValuePairs(outcomeSpecifier);
+    if (keyValueData.length) {
+      keyValueData.forEach((item) => {
+        tempMarketName = tempMarketName.replaceAll(`{${ item.name }}`, item.value);
+        tempMarketName = tempMarketName.replaceAll(`{!${ item.name }}`, item.value);
+        tempMarketName = tempMarketName.replaceAll(`{%${ item.name }}`, item.value);
+      });
+    }
+  }
+  // tempMarketName = tempMarketName.replaceAll('{', '')
+  // tempMarketName = tempMarketName.replaceAll('}', '')
+  // const { specialName, specialValue } = getSpecialBetValue(outcomeSpecifier) || '';
+
+  // const specifierIndex = tempMarketName.indexOf(specialName);
+
+  // if (specifierIndex !== -1) {
+  //   const symbol = tempMarketName?.[ specifierIndex - 1 ];
+  //   const replaceSymbol = symbol === '!' ? '!' : symbol === '%' ? '%' : '';
+  //   if (replaceSymbol) {
+  //     tempMarketName = tempMarketName.replace(`{${ replaceSymbol }${ specialName }}`, specialValue);
+  //   } else {
+  //     tempMarketName = tempMarketName.replace(`{${ specialName }}`, specialValue);
+  //   }
+  // }
+
+  return tempMarketName;
+};
+
+export const getParamData = (data = {}) => {
+  try {
+    return JSON.parse(data);
+  } catch {
+    return {};
+  }
+};
+
+export const getMatchTime = (matchTime = '') => {
+  if (!matchTime) {
+    return {
+      matchDate: '',
+      dayString: '',
+    };
+  }
+  dayjs.extend(isTommorow);
+  dayjs.extend(isToday);
+  const todaysDate = dayjs().startOf('D');
+  const matchDate = dayjs(matchTime);
+  const days = matchDate.diff(todaysDate, 'day');
+
+  let dayString = '';
+  if (matchDate.isToday()) {
+    dayString = i18next.t('HOME.TODAY');
+  } else if (matchDate.isTomorrow()) {
+    dayString = i18next.t('HOME.TOMMOROW');
+  } else if (days < 3) {
+    dayString = `In ${ days } days`;
+  } else {
+    dayString = matchDate.format('MMM	D');
+  }
+  return {
+    matchDate: matchDate.format('HH:mm'),
+    dayString,
+  };
+};
+
+export const checkIs2Column = (marketSpecifier = '') => {
+  if (!marketSpecifier) return { is2Column: false, parsedMarketSpecifier: '' };
+  let is2Column = false;
+  const parsedMarketSpecifier = JSON.parse(marketSpecifier) || null;
+  for (let specifierCount = 0; specifierCount < parsedMarketSpecifier.length; specifierCount += 1) {
+    const specifier = parsedMarketSpecifier[ specifierCount ];
+    if (specifier) {
+      const specifierName = specifier?.name;
+      const specifierType = specifier?.type;
+      if (specifierName === 'hcp' && specifierType === 'decimal') {
+        is2Column = true;
+      }
+      if (specifierName === 'total') {
+        is2Column = true;
+      }
+      // if (specifierName === 'total' && specifierType ==='decimal') {
+      //   is2Column = false;
+      // }
+    }
+  }
+  return { is2Column, specifier: parsedMarketSpecifier };
+};
+
+export const getHomeMarket = (markets = []) => {
+  if (!markets.length) return null;
+  let market = null;
+  const homeMarkets = [ '1' ];
+  for (let count = 0; count < markets.length; count += 1) {
+    const mrkt = markets[ count ];
+    if (homeMarkets.includes(`${ mrkt?.matchMarket?.providerMarketId }`)) {
+      market = mrkt;
+      break;
+    }
+  }
+
+  return market;
+};
+
+export const isOddActive = (bets = [], odd = null, isLive = false) => {
+  if (!bets.length || !odd) return false;
+  let isActive = false;
+  for (let count = 0; count < bets.length; count += 1) {
+    const bet = bets[ count ];
+    if (
+      bet.matchMarketId === odd.matchMarketId &&
+      bet.providerOutcomeId === odd.providerOutcomeId &&
+      bet.specialBetValue === odd.specialBetValue &&
+      bet.outcomeId === odd.outcomeId &&
+      bet.isLive === isLive
+    ) {
+      isActive = true;
+    }
+  }
+  return isActive;
+};
+
+export const oddConvertor = (format, odd) => {
+  const ERROR_SIGN = '-';
+  const oddVal = Number(odd);
+  try {
+    if (!Number.isFinite(oddVal) || oddVal < 1) return ERROR_SIGN;
+    if (!oddVal) return oddVal;
+    if (format === ODDS_FORMAT.EU) {
+      return odd;
+    }
+    if (format === ODDS_FORMAT.UK) {
+      let nu;
+      let de;
+      if (oddVal < 2) {
+        nu = 100;
+        de = Math.round(new Decimal(100).times(new Decimal(1).minus(new Decimal(1).dividedBy(oddVal))));
+      } else {
+        nu = Math.round(new Decimal(100).times(new Decimal(oddVal).minus(1)));
+        de = 100;
+      }
+      const gcd = (d1, d2) => {
+        if (d2 === 0) return d1;
+        return gcd(d2, d1 % d2);
+      };
+      const div = gcd(nu, de);
+      nu /= div;
+      de /= div;
+      return `${ nu }/${ de }`;
+    }
+    if (format === ODDS_FORMAT.US) {
+      let val;
+      if (oddVal < 2) {
+        val = Math.floor(
+          new Decimal(
+            Math.round(new Decimal(new Decimal(-100).dividedBy(new Decimal(oddVal).minus(1))).times(100))
+          ).dividedBy(100)
+        );
+      } else {
+        val = Math.round(new Decimal(new Decimal(oddVal).minus(1)).times(100));
+      }
+      if (val >= 0) {
+        return `+${ val }`;
+      }
+      return `-${ Math.abs(val) }`;
+    }
+  } catch {
+    return ERROR_SIGN;
+  }
+  return ERROR_SIGN;
+};
+
+export const getEventTeams = (teams = null) => {
+  let homeTeam = null;
+  let awayTeam = null;
+  let homeTeamName = '';
+  let awayTeamName = '';
+  if (!teams) return { awayTeam, homeTeam, homeTeamName, awayTeamName };
+
+  for (let count = 0; teams.length > count; count += 1) {
+    if (teams[ count ]?.type === 'away') {
+      awayTeam = teams[ count ];
+    }
+    if (teams[ count ]?.type === 'home') {
+      homeTeam = teams[ count ];
+    }
+  }
+
+  awayTeamName = awayTeam?.team?.teamName?.[ i18next.language ] || '';
+  homeTeamName = homeTeam?.team?.teamName?.[ i18next.language ] || '';
+  return { awayTeam, homeTeam, homeTeamName, awayTeamName };
+};
+
+export const getFinalScore = (scores = []) => {
+  let tempFinalScore = [ '-', '-' ];
+
+  if (!scores.length || !scores) return tempFinalScore;
+
+  const finalScore = scores.find((score) => score.type === 'FT');
+  if (finalScore) {
+    tempFinalScore = finalScore.score.split(':');
+  }
+  return tempFinalScore;
+};
+
+const groupMarketOutcomes = (market) => {
+  const outcomes = groupOddsData(market.outcome);
+  let tempMarkets = [];
+
+  Object.values(outcomes || []).forEach((odds) => {
+    const obj = { ...market, outcome: odds };
+    tempMarkets.push(obj);
+  });
+  tempMarkets = tempMarkets.sort((ele1, ele2) => {
+    const outcome1Specifier = ele1?.outcome[ 0 ]?.specialBetValue?.split('=')?.[ 1 ] || 1;
+    const outcome2Specifier = ele2?.outcome[ 0 ].specialBetValue?.split('=')?.[ 1 ] || 0;
+    if (outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
+      const [ aFirst, aSecond ] = outcome1Specifier.split(':').map(Number);
+      const [ bFirst, bSecond ] = outcome2Specifier.split(':').map(Number);
+      return aFirst - bFirst || aSecond - bSecond;
+    }
+
+    return outcome1Specifier - outcome2Specifier;
+  });
+  return tempMarkets;
+};
+
+export const formatMarkets = (markets) => {
+  let tempMarkets = [ ...markets ];
+  markets.forEach((market, index) => {
+    const specifier = JSON.parse(market.matchMarket.specifier);
+    const isStringHcp =
+      market?.matchMarket?.specifier && specifier?.[ 0 ]?.name === 'hcp' && specifier?.[ 0 ]?.type === 'string';
+    if (isStringHcp) {
+      tempMarkets.splice(index, 1);
+      const groupedMarkets = groupMarketOutcomes(market);
+      tempMarkets = groupedMarkets;
+    }
+  });
+  return tempMarkets;
+};
+
+export const formatMarket = (market) => {
+  let tempMarket = [ market ];
+  let splitMarket = false;
+  const specifier = JSON.parse(market.matchMarket.specifier);
+  // if (specifier?.[ 0 ]?.name === 'hcp' && specifier?.[ 0 ]?.type === 'string') {
+  //   splitMarket = true
+  // }
+  if (specifier) {
+    specifier.forEach((speci) => {
+      if (
+        (speci?.name === 'quarternr' && speci?.type === 'integer') ||
+        (speci?.name === 'score' && speci?.type === 'string') ||
+        (speci?.name === 'setnr' && speci?.type === 'integer') ||
+        (speci?.name === 'periodnr' && speci?.type === 'integer')
+      ) {
+        splitMarket = true;
+      }
+    });
+  }
+  if (splitMarket) {
+    const groupedMarkets = groupMarketOutcomes(market);
+    tempMarket = groupedMarkets;
+  }
+  return tempMarket;
+};
+
+const updateBetstopOutcomes = (outcomes = [], messageNumber = '') => {
+  const currentOutcomes = [ ...outcomes ];
+  for (let oddCount = 0; oddCount < currentOutcomes.length; oddCount += 1) {
+    currentOutcomes[ oddCount ] = { ...currentOutcomes[ oddCount ], messageNumber, active: false };
+  }
+  return currentOutcomes;
+};
+
+export const updateMatchMarket = (
+  currentMarkets = null,
+  newMarket = null,
+  type = null,
+  group = '',
+  messageNumber = ''
+) => {
+  let isMarketUpdated = false;
+  if ((!newMarket || !newMarket?.market) && !type) {
+    return { markets: currentMarkets, isMarketUpdated };
+  }
+  let currentMarket = { ...(currentMarkets || {}) };
+
+  if (type === 'betstop') {
+    if (group === 'all') {
+      if (currentMarkets) {
+        currentMarket.status = 'inactive';
+        currentMarket.isMarketActive = 0;
+        const outcomes = updateBetstopOutcomes(currentMarket.outcome, messageNumber);
+        return { markets: currentMarket, isMarketUpdated: true, outcome: outcomes };
+      }
+    }
+    if (newMarket) {
+      for (let marketCount = 0; marketCount < newMarket.length; marketCount += 1) {
+        const nMarket = newMarket[ marketCount ];
+        if (currentMarket?.matchMarketId === nMarket?.match_market_id) {
+          currentMarket.status = nMarket.status;
+          currentMarket.isMarketActive = nMarket.is_market_active;
+          const outcomes = updateBetstopOutcomes(currentMarket.outcome, messageNumber);
+          return { markets: currentMarket, isMarketUpdated: true, outcome: outcomes };
+        }
+      }
+    }
+  }
+
+  if (!currentMarkets) {
+    currentMarket = {
+      matchMarketId: newMarket?.matchMarketId,
+      status: newMarket?.status,
+      isSettled: newMarket?.isSettled,
+      isMarketActive: newMarket?.isMarketActive,
+      outcome: newMarket?.outcomes || [],
+      matchMarket: {
+        marketId: newMarket?.marketId,
+        providerMarketId: newMarket?.market?.providerMarketId,
+        marketName: newMarket?.market?.marketName,
+        specifier: newMarket?.market?.specifier,
+        isLive: newMarket?.isLive,
+      },
+    };
+    return { markets: currentMarket, isMarketUpdated: true };
+  }
+  if (
+    `${ currentMarket?.matchMarket?.marketId }` === `${ newMarket?.marketId }` &&
+    `${ currentMarket?.matchMarket?.providerMarketId }` === `${ newMarket?.market?.providerMarketId }`
+  ) {
+    isMarketUpdated = true;
+    const currentOutcomes = [ ...currentMarket.outcome ];
+    const newOutcomes = newMarket?.outcomes || [];
+
+    for (let newOddCount = 0; newOddCount < newOutcomes.length; newOddCount += 1) {
+      const newOutcome = newOutcomes[ newOddCount ];
+      for (let oddCount = 0; oddCount < currentMarket?.outcome.length; oddCount += 1) {
+        const outcome = currentMarket?.outcome[ oddCount ];
+        if (
+          `${ outcome?.providerOutcomeId }` === `${ newOutcome?.providerOutcomeId }` &&
+          `${ outcome?.outcomeId }` === `${ newOutcome?.outcomeId }` &&
+          `${ outcome?.specialBetValue }` === `${ newOutcome?.specialBetValue }`
+        ) {
+          if (Number(currentOutcomes?.[ oddCount ]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)) {
+            currentOutcomes[ oddCount ] = {
+              ...currentOutcomes[ oddCount ],
+              active: newOutcome?.active,
+              odd: newOutcome?.odd,
+              isSettled: newOutcome?.isSettled,
+              isLive: newOutcome?.isLive,
+              messageNumber: Number(newOutcome?.messageNumber || 0),
+              ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
+            };
+          }
+          break;
+        }
+      }
+    }
+
+    currentMarket = {
+      ...currentMarket,
+      status: newMarket?.status,
+      isMarketActive: newMarket?.isMarketActive,
+      outcome: currentOutcomes,
+    };
+  }
+  return { markets: currentMarket, isMarketUpdated };
+};
+
+export const updateDashboardMatches = (match, socketData) => {
+  const tempMatch = { ...match };
+  try {
+    const {
+      betStatus,
+      currentState,
+      isLive,
+      matchTime,
+      score,
+      matchScoreResult,
+      totalMarket,
+      matchMarkets = null,
+      matchId = 0,
+      type = null,
+      group = '',
+      messageNumber,
+    } = socketData;
+
+    if (`${ tempMatch.matchId }` === `${ matchId }`) {
+      if (matchMarkets) {
+        // console.log(matchMarkets, matchId, 'isMarketUpdated')
+        // console.log(tempMatch.matchMarkets,matchId, 'isMarketUpdated')
+        const { markets, isMarketUpdated } = updateMatchMarket(
+          tempMatch.matchMarkets,
+          matchMarkets,
+          type,
+          group,
+          messageNumber
+        );
+        if (isMarketUpdated) {
+          tempMatch.matchMarkets = markets;
+          if (type) {
+            return tempMatch;
+          }
+        }
+      }
+      if (betStatus || betStatus === 0) {
+        tempMatch.betStatus = betStatus;
+      }
+      if (currentState) {
+        tempMatch.currentState = currentState;
+      }
+      if (isLive || typeof isLive === 'boolean') {
+        tempMatch.isLive = isLive;
+      }
+      if (matchTime) {
+        tempMatch.matchTime = matchTime;
+      }
+      if (score) {
+        tempMatch.score = score;
+      }
+      if (totalMarket) {
+        tempMatch.totalMarket = totalMarket;
+      }
+      if (matchScoreResult) {
+        tempMatch.matchScoreResult = matchScoreResult;
+      }
+    }
+    return tempMatch;
+  } catch (error) {
+    return match;
+  }
+};
+
+export const updateSingleMatchMarket = (
+  currentMarkets = {},
+  newMarket = null,
+  marketIds = [],
+  type = null,
+  group = null,
+  messageNumber = 0
+) => {
+  let isMarketUpdated = false;
+  if ((!newMarket || !newMarket?.market) && !type) {
+    return { tempMarkets: currentMarkets, isMarketUpdated: false, marketIds };
+  }
+  const tempMarketIds = [ ...marketIds ];
+  const tempMarkets = { ...currentMarkets };
+
+  if (!type) {
+    const marketKey = newMarket?.matchMarketId;
+    const market = currentMarkets?.[ marketKey ] || null;
+
+    if (market) {
+      isMarketUpdated = true;
+      let currentMarket = market;
+      const currentOutcomes = [ ...currentMarket.outcome ];
+      const newOutcomes = newMarket?.outcomes || [];
+      // console.log(newMarket, newOutcomes?.[ 0 ]?.specialBetValue, 'specialBetValue');
+      for (let newOutCount = 0; newOutCount < newOutcomes.length; newOutCount += 1) {
+        const newOutcome = newOutcomes[ newOutCount ];
+        let currentOutcomeIndex = -1;
+        // const currentOutcomeIndex = currentMarket?.outcome?.findIndex(
+        //   (outcome) =>
+        //     compareInString(outcome?.providerOutcomeId, newOutcome?.providerOutcomeId) &&
+        //     compareInString(outcome?.outcomeId, newOutcome?.outcomeId) &&
+        //     compareInString(outcome?.specialBetValue, newOutcome?.specialBetValue)
+        // );
+        for (let oddCount = 0; oddCount < currentMarket?.outcome.length; oddCount += 1) {
+          const outcome = currentMarket?.outcome[ oddCount ];
+          if (
+            `${ outcome?.providerOutcomeId }` === `${ newOutcome?.providerOutcomeId }` &&
+            `${ outcome?.outcomeId }` === `${ newOutcome?.outcomeId }` &&
+            `${ outcome?.specialBetValue }` === `${ newOutcome?.specialBetValue }`
+          ) {
+            currentOutcomeIndex = oddCount;
+            break;
+          }
+        }
+        if (currentOutcomeIndex !== -1) {
+          // console.log(
+          //   Number(currentOutcomes?.[ currentOutcomeIndex ]?.messageNumber),
+          //   currentOutcomes?.[ currentOutcomeIndex ],
+          //   newOutcome,
+          //   'currentOutcomes'
+          // );
+          if (
+            Number(currentOutcomes?.[ currentOutcomeIndex ]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)
+          ) {
+            currentOutcomes[ currentOutcomeIndex ] = {
+              ...currentOutcomes[ currentOutcomeIndex ],
+              active: newOutcome.active,
+              odd: newOutcome.odd,
+              isSettled: newOutcome.isSettled,
+              isLive: newOutcome.isLive,
+              messageNumber: Number(newOutcome?.messageNumber || 0),
+              ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
+            };
+          } else if (logging.sportsbookLog) {
+            // eslint-disable-next-line no-console
+            console.log('Outcome skipped', newOutcome);
+          }
+        } else {
+          currentOutcomes.push(newOutcome);
+        }
+      }
+
+      currentMarket = {
+        ...currentMarket,
+        status: newMarket?.status,
+        isMarketActive: newMarket?.isMarketActive,
+        outcome: currentOutcomes,
+      };
+      tempMarkets[ marketKey ] = currentMarket;
+    } else {
+      isMarketUpdated = true;
+      tempMarketIds.push(marketKey);
+      tempMarkets[ marketKey ] = {
+        matchMarketId: newMarket?.matchMarketId,
+        status: newMarket?.status,
+        isSettled: newMarket?.isSettled,
+        isMarketActive: newMarket?.isMarketActive,
+        outcome: newMarket?.outcomes || [],
+        matchMarket: {
+          marketId: newMarket?.marketId,
+          providerMarketId: newMarket?.market?.providerMarketId,
+          marketName: newMarket?.market?.marketName,
+          specifier: newMarket?.market?.specifier,
+          isLive: newMarket?.isLive,
+        },
+      };
+    }
+    return { tempMarkets, isMarketUpdated, marketIds: tempMarketIds };
+  }
+  if (type === 'betstop') {
+    if (group === 'all') {
+      for (let idCount = 0; idCount < marketIds.length; idCount += 1) {
+        const currentMarket = currentMarkets?.[ marketIds?.[ idCount ] ] || null;
+        if (currentMarket) {
+          const currentOutcomes = updateBetstopOutcomes(currentMarket.outcome, messageNumber);
+          // console.log(currentOutcomes, messageNumber, 'updateBetstopOutcomes')
+          isMarketUpdated = true;
+          tempMarkets[ marketIds?.[ idCount ] ] = {
+            ...currentMarket,
+            status: 'inactive',
+            isMarketActive: 0,
+            outcome: currentOutcomes,
+          };
+        }
+      }
+    } else {
+      for (let marketCount = 0; marketCount < newMarket.length; marketCount += 1) {
+        const nMarket = newMarket?.[ marketCount ];
+        const currentMarket = currentMarkets?.[ nMarket?.match_market_id ] || null;
+        if (currentMarket) {
+          const currentOutcomes = updateBetstopOutcomes(currentMarket.outcome, messageNumber);
+          isMarketUpdated = true;
+          tempMarkets[ nMarket?.match_market_id ] = {
+            ...currentMarket,
+            status: nMarket?.status,
+            isMarketActive: nMarket?.is_market_active,
+            outcome: currentOutcomes,
+          };
+        }
+      }
+    }
+  }
+  return { tempMarkets, isMarketUpdated, marketIds: tempMarketIds };
+};
+
+export const isAllOutcomesLocked = (outcomes) => {
+  let active = false;
+  for (let count = 0; count < outcomes.length; count += 1) {
+    if (outcomes[ count ]?.active) {
+      active = true;
+      break;
+    }
+  }
+  return !active;
+};

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 20"
+	enable-background="new 0 0 20 20">
+	<g>
+		<defs>
+			<rect id="SVGID_1_" width="20" height="20" />
+		</defs>
+		<clipPath id="SVGID_2_">
+			<use xlink:href="#SVGID_1_" overflow="visible" />
+		</clipPath>
+		<g clip-path="url(#SVGID_2_)">
+			<defs>
+				<filter id="Adobe_OpacityMaskFilter" filterUnits="userSpaceOnUse" x="0" y="0.961" width="20"
+					height="18.078">
+					<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+				</filter>
+			</defs>
+			<mask maskUnits="userSpaceOnUse" x="0" y="0.961" width="20" height="18.078" id="mask0_2_187">
+				<path fill="#FFFFFF" filter="url(#Adobe_OpacityMaskFilter)" d="M20,0H0v20h20V0z" />
+			</mask>
+			<g mask="url(#mask0_2_187)">
+				<path
+					d="M15.751,0.961h3.067l-6.701,7.657L20,19.039h-6.172l-4.834-6.32l-5.531,6.32H0.394l7.166-8.191L0,0.961h6.328
+				l4.369,5.776L15.751,0.961z M14.674,17.203h1.699L5.404,2.7H3.583L14.674,17.203z" />
+			</g>
+		</g>
+	</g>
+</svg>

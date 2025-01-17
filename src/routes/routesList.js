@@ -1,55 +1,43 @@
 import { lazy } from 'react';
-import { ROUTE_PATHS } from 'constants/index';
-// import AboutUs from 'pages/AboutUs/index';
-import Blog from '../pages/Blog/index';
-import BlogContent from "../pages/Blog/blogContent"
-import CmsPage from '../pages/CmsPage/index';
-import ProviderPage from '../pages/Casino/components/provider/index';
-// import Blog from 'pages/Blog/index';
-// import BlogContent from 'pages/Blog/blogContent';
+import { ROUTE_PATHS } from './routesPath';
 
-const Profile = lazy(() => import('pages/Profile'));
-const ForgetPassword = lazy(() => import('pages/ForgetPassword'));
-const VerifyEmail = lazy(() => import('pages/VerifyEmail'));
-const Home = lazy(() => import('pages/Home'));
-const Casino = lazy(() => import('pages/Casino'));
-// const Tournament = lazy(() => import('pages/Tournament/index'));
-const GameContainer = lazy(() => import('pages/GameContainer/index'));
-const ViewAllPage = lazy(() => import('pages/Casino/ViewAllPage/index'));
-// const TournamentsPage = lazy(
-//   () => import('pages/Tournament/Components/TournamentsPage')
+const Profile = lazy(() => import('../pages/Account/Profile'));
+const Rewards = lazy(() => import('../pages/Rewards'));
+const Settings = lazy(() => import('../pages/Account/Settings'));
+const Transactions = lazy(() => import('../pages/Account/Transactions'));
+const Affiliate = lazy(() => import('../pages/Affiliate'));
+
+const ResetPassword = lazy(() => import('../pages/ResetPassword'));
+const LaunchGame = lazy(() => import('../pages/Casino/LaunchGame'));
+const Favorites = lazy(() => import('../pages/Casino/Favorites'));
+const Recents = lazy(() => import('../pages/Casino/Recents'));
+const About = lazy(() => import('../pages/About'));
+const CasinoHome = lazy(() => import('../pages/Casino/Home'));
+const Home = lazy(() => import('../pages/Home'));
+const ViewAllGames = lazy(() => import('../pages/Casino/ViewAll'));
+const Promotions = lazy(() => import('../pages/Promotions'));
+const CmsContent = lazy(() => import('../components/layout/Footer/Cms/CmsContent'));
+const GameContainer = lazy(() => import('../pages/Casino/GameContainer'));
+const Races = lazy(() => import('../pages/Races'));
+const Challenges = lazy(() => import('../pages/Challenges'));
+const Airdrop = lazy(() => import('../pages/Airdrop'));
+const GlobalSearchResult = lazy(() => import('../pages/GlobalSearchResult'));
+// const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
+// const PromotionsPage = lazy(
+// 	() => import('pages/Promotions/components/PromotionsPage')
 // );
-const ComingSoonPage = lazy(() => import('components/layout/ComingSoon'));
-const SportBookIframe = lazy(() => import('pages/SportBookIframe'));
+const ComingSoonPage = lazy(() => import('../pages/ComingSoon'));
+
 const routesList = [
   {
+    path: ROUTE_PATHS.CASINO,
+    component: CasinoHome,
+    isPrivate: false,
+    showHeader: true,
+    showFooter: true,
+  },
+  {
     path: ROUTE_PATHS.HOME,
-    component: Home,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
-  },
-  {
-    path: ROUTE_PATHS.CMS,
-    component: CmsPage,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
-  },
-  {
-    path: ROUTE_PATHS.LOGIN,
-    showHeader: true,
-    showFooter: true,
-    component: Home,
-  },
-  {
-    path: ROUTE_PATHS.METAMASKSIGNUP,
-    showHeader: true,
-    showFooter: true,
-    component: Home,
-  },
-  {
-    path: ROUTE_PATHS.SIGNUP,
     showHeader: true,
     showFooter: true,
     component: Home,
@@ -60,79 +48,42 @@ const routesList = [
     showHeader: true,
     showFooter: true,
   },
-  {
-    path: ROUTE_PATHS.TOURNAMENT_PLAYGAME,
-    component: GameContainer,
-    showHeader: true,
-    showFooter: true,
-  },
-  {
-    path: ROUTE_PATHS.SEND_RESET_LINK,
-    component: ForgetPassword,
-    showHeader: true,
-    showFooter: true,
-  },
+  // {
+  //   path: ROUTE_PATHS.SEND_RESET_LINK,
+  //   component: ResetPassword,
+  //   showHeader: true,
+  //   showFooter: true,
+  // },
   {
     path: ROUTE_PATHS.RESET_PASSWORD,
-    component: ForgetPassword,
+    component: ResetPassword,
     showHeader: true,
     showFooter: true,
   },
   {
-    path: ROUTE_PATHS.VERIFY_EMAIL,
-    component: VerifyEmail,
-    isPrivate: false,
-    showHeader: false,
-    showFooter: false,
+    path: ROUTE_PATHS.ABOUT,
+    component: About,
+    showHeader: true,
+    showFooter: true,
   },
-
   {
-    path: [ROUTE_PATHS.CASINO, ROUTE_PATHS.GAME_CATAGORY],
-    component: Casino,
-    module: 'casino',
+    path: ROUTE_PATHS.GAME_CATAGORY,
+    component: ViewAllGames,
     isPrivate: false,
     showHeader: true,
     showFooter: true,
   },
   {
-    path: ROUTE_PATHS.VIEW_ALL_PAGE,
-    component: ViewAllPage,
+    path: ROUTE_PATHS.PROMOTION,
+    component: Promotions,
     isPrivate: false,
     showHeader: true,
     showFooter: true,
   },
-  // {
-  // 	path: ROUTE_PATHS.TOURNAMENT,
-  // 	component: Tournament,
-  // 	isPrivate: false,
-  // 	showHeader: true,
-  // 	showFooter: true,
-  // },
-
-  // {
-  // 	path: ROUTE_PATHS.TOURNAMENTS_PAGE_ID,
-  // 	component: TournamentsPage,
-  // 	isPrivate: false,
-  // 	showHeader: true,
-  // 	showFooter: true,
-  // },
   {
-    path: [
-      ROUTE_PATHS.PROFILE,
-      ROUTE_PATHS.BALANCE,
-      ROUTE_PATHS.DEPOSIT,
-      ROUTE_PATHS.WITHDRAWAMOUNT,
-      ROUTE_PATHS.CASINO_BET,
-      ROUTE_PATHS.SPORTS_BET,
-      ROUTE_PATHS.SETTINGS,
-      ROUTE_PATHS.TRANSACTIONS,
-      ROUTE_PATHS.VERIFICATION,
-      ROUTE_PATHS.LIMITS,
-      ROUTE_PATHS.CASINO_LIMITS,
-      ROUTE_PATHS.SPORTS_LIMITS
-    ],
-    component: Profile,
-    isPrivate: true,
+    path: ROUTE_PATHS.CMS,
+    component: CmsContent,
+    isPrivate: false,
     showHeader: true,
     showFooter: true,
   },
@@ -144,33 +95,98 @@ const routesList = [
     showFooter: true,
   },
   {
-    path: ROUTE_PATHS.SPORTBOOK,
-    component: SportBookIframe,
-    module: 'sportsbook',
-    isPrivate: false,
-    showHeader: true,
+    path: ROUTE_PATHS.GAME,
+    component: LaunchGame,
+    isPrivate: true,
+    showHeader: false,
     showFooter: false,
   },
   {
-    path: [ROUTE_PATHS.BLOG, ROUTE_PATHS.CASINO_BLOG, ROUTE_PATHS.SPORTS_BLOG],
-    component: Blog,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
+    path: ROUTE_PATHS.CASINO_FAVOURITES,
+    component: Favorites,
+    isPrivate: true,
+    showHeader: false,
+    showFooter: false,
   },
   {
-    path: [ROUTE_PATHS.BLOGCONTENT, ROUTE_PATHS.CASINO_BLOGCONTENT, ROUTE_PATHS.SPORTS_BLOGCONTENT],
-    component: BlogContent,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
+    path: ROUTE_PATHS.CASINO_RECENTS,
+    component: Recents,
+    showHeader: false,
+    showFooter: false,
   },
   {
-    path: ROUTE_PATHS.PROVIDER,
-    component: ProviderPage,
+    path: ROUTE_PATHS.REWARDS,
+    component: Rewards,
+    isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.AFFILIATE,
+    component: Affiliate,
+    isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.REGISTER,
+    component: CasinoHome,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.RACES,
+    component: Races,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.CHALLENGES,
+    component: Challenges,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.AIRDROP,
+    component: Airdrop,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.GLOBAL_SEARCH,
+    component: GlobalSearchResult,
     isPrivate: false,
-    showHeader: true,
-    showFooter: true,
+    showHeader: false,
+    showFooter: false,
+  },
+];
+
+export const accountRoutes = [
+  {
+    path: ROUTE_PATHS.PROFILE,
+    component: Profile,
+    isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.TRANSACTIONS,
+    component: Transactions,
+    isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+
+  {
+    path: ROUTE_PATHS.SETTINGS,
+    component: Settings,
+    isPrivate: true,
+    showHeader: false,
+    showFooter: false,
   },
 ];
 

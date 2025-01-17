@@ -1,0 +1,262 @@
+import { put, select, takeEvery, takeLatest } from 'redux-saga/effects';
+import i18next from 'i18next';
+import {
+  getUserDataStart,
+  getUserDataSuccess,
+  getUserDataFailure,
+  updateUserDataStart,
+  updateUserDataSuccess,
+  updateUserDataFailure,
+  updateUserProfilePictureStart,
+  updateUserProfilePictureSuccess,
+  updateUserProfilePictureFailure,
+  verifyIfUserIsAllowedToChatStart,
+  verifyIfUserIsAllowedToChatSuccess,
+  verifyIfUserIsAllowedToChatFailure,
+  saveUserMetaMaskIDFailure,
+  saveUserMetaMaskIDSuccess,
+  saveUserMetaMaskIDStart,
+  deleteUserMetaMaskIDSuccess,
+  deleteUserMetaMaskIDFailure,
+  deleteUserMetaMaskIDStart,
+  getUserWalletsStart,
+  getUserWalletsSuccess,
+  getUserWalletsFailure,
+  setDefaultCurrencyStart,
+  setDefaultCurrencySuccess,
+  setDefaultCurrencyFailure,
+  setDisplayInFiat,
+} from './user.redux';
+import { getUserData, getUserUpdatedInfo, isUserIsAllowedToChat } from '../../network/services/auth.service';
+import { getDefaultWallet, notifyError } from '../../helpers/helper';
+import {
+  saveUsersMetaMaskId,
+  updateUserData,
+  updateUserProfilePicture,
+  deleteUsersMetaMaskId,
+  getUserWallets,
+  setDefaultCurrencyService,
+} from '../../network/services/user.service';
+import notify from '../../helpers/notify.helpers';
+import { removeAuthToken } from '../../utils/tokenOps';
+import { toggleFiatModal } from '../UI/UI.redux';
+import { getCryptoAndFiatWallets } from '../../helpers/sportsbook-redux-saga-helper';
+import { setLocalStorage } from '../../utils/storage';
+import { setChatNotification } from '../chatbox/chatbox.redux';
+
+function* userWatcher() {
+  yield takeLatest(getUserDataStart.type, userWorker);
+  // eslint-disable-next-line array-bracket-spacing
+  yield takeEvery([updateUserDataStart.type, updateUserProfilePictureStart.type], updateUserWorker);
+  yield takeEvery(verifyIfUserIsAllowedToChatStart, checkIfUserCanChatWorker);
+  yield takeEvery(saveUserMetaMaskIDStart, saveMetaMaskIDWorker);
+  yield takeEvery(deleteUserMetaMaskIDStart, deleteMetaMaskIDWorker);
+  yield takeEvery(getUserWalletsStart, getWalletWorker);
+  yield takeEvery(setDefaultCurrencyStart, defaultCurrencyWorker);
+}
+
+function* userWorker(action) {
+  let api = getUserData;
+  if (action?.payload?.call === true) {
+    api = getUserUpdatedInfo;
+  }
+  try {
+    const data = yield api();
+    if (data) {
+      const activeWallet = getDefaultWallet(data?.user?.wallets);
+      yield put(
+        getUserDataSuccess({
+          userData: data?.user,
+          walletAmount: activeWallet?.totalAmount,
+          activeWallet,
+        })
+      );
+      yield put(setChatNotification({ chatNotification: data?.user?.chatNotification }));
+    }
+    if (data?.errors) {
+      removeAuthToken();
+      yield put(getUserDataFailure());
+    }
+  } catch (error) {
+    removeAuthToken();
+    // yield put(showErrorMessage({ msg: error.message }));
+    yield put(getUserDataFailure());
+    notifyError(error);
+  }
+}
+
+function* updateUserWorker(action) {
+  try {
+    switch (action.type) {
+      case updateUserDataStart.type: {
+        const userData = action.payload;
+        delete userData.addresses;
+        const data = yield updateUserData(userData);
+
+        if (data) {
+          notify('SUCCESS', i18next.t('PROFILE.PROFILE_UPDATED'));
+          yield put(
+            updateUserDataSuccess({
+              userData: action.payload,
+            })
+          );
+        }
+        if (data?.errors) {
+          yield put(updateUserDataFailure());
+        }
+        break;
+      }
+
+      case updateUserProfilePictureStart.type: {
+        const data = yield updateUserProfilePicture(action.payload);
+        if (data) {
+          notify('SUCCESS', i18next.t('PROFILE.PROFILE_PICTURE_UPDATED'));
+          yield put(
+            updateUserProfilePictureSuccess({
+              userData: data?.user,
+            })
+          );
+        }
+        if (data?.errors) {
+          yield put(updateUserProfilePictureFailure());
+        }
+        break;
+      }
+
+      default:
+        break;
+    }
+  } catch (error) {
+    switch (action.type) {
+      case updateUserDataStart.type: {
+        yield put(updateUserDataFailure());
+        break;
+      }
+      case updateUserProfilePictureStart.type: {
+        yield put(updateUserProfilePictureFailure());
+        break;
+      }
+
+      default:
+        break;
+    }
+    notifyError(error);
+  }
+}
+
+function* checkIfUserCanChatWorker() {
+  try {
+    const data = yield isUserIsAllowedToChat();
+    if (data) {
+      yield put(verifyIfUserIsAllowedToChatSuccess(data));
+    }
+    if (data?.errors) {
+      yield put(verifyIfUserIsAllowedToChatFailure());
+    }
+  } catch (error) {
+    // eslint-disable-next-line computed-property-spacing
+    yield put(verifyIfUserIsAllowedToChatFailure(error[0]?.description));
+    notifyError(error);
+  }
+}
+
+function* saveMetaMaskIDWorker(action) {
+  try {
+    const data = yield saveUsersMetaMaskId(action?.payload);
+    if (data) {
+      yield put(saveUserMetaMaskIDSuccess(data));
+      notify('SUCCESS', i18next.t('PROFILE.METAMASK_ID_UPDATED'));
+    }
+    if (data?.errors) {
+      yield put(saveUserMetaMaskIDFailure());
+    }
+  } catch (error) {
+    // eslint-disable-next-line computed-property-spacing
+    yield put(saveUserMetaMaskIDFailure(error[0]?.description));
+    notifyError(error);
+  }
+}
+
+function* deleteMetaMaskIDWorker(action) {
+  try {
+    const data = yield deleteUsersMetaMaskId(action?.payload);
+    if (data) {
+      yield put(deleteUserMetaMaskIDSuccess(data));
+      yield put(getUserDataStart());
+      notify('SUCCESS', i18next.t('PROFILE.METAMASK_ID_DELETED'));
+    }
+    if (data?.errors) {
+      yield put(deleteUserMetaMaskIDFailure());
+    }
+  } catch (error) {
+    // eslint-disable-next-line computed-property-spacing
+    yield put(deleteUserMetaMaskIDFailure(error[0]?.description));
+    notifyError(error);
+  }
+}
+
+function* getWalletWorker(action) {
+  try {
+    const data = yield getUserWallets();
+    if (data) {
+      const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(data?.walletsData?.rows);
+      yield put(
+        getUserWalletsSuccess({
+          isFiat: !!action.payload?.isFiat,
+          wallets,
+          fiatWallets,
+          activeWallet,
+          activeFiatWallet,
+        })
+      );
+    }
+    if (data?.errors) {
+      yield put(getUserWalletsFailure());
+    }
+  } catch (error) {
+    // eslint-disable-next-line computed-property-spacing
+    yield put(getUserWalletsFailure(error[0]?.description));
+    notifyError(error);
+  }
+}
+
+function* defaultCurrencyWorker(action) {
+  try {
+    if (action.payload?.isFiat || (!action.payload?.isFiat && action.payload?.default)) {
+      const data = yield setDefaultCurrencyService(action?.payload);
+      if (data) {
+        yield put(
+          setDefaultCurrencySuccess({ currencyId: action.payload?.currencyId, isFiat: !!action.payload?.isFiat })
+        );
+        yield put(setDisplayInFiat({ checked: !!action.payload?.isFiat }));
+        const currState = yield select((state) => state);
+        if (action.payload?.isFiat) {
+          setLocalStorage('fiatCurrency', currState.user.activeFiatWallet);
+        } else {
+          setLocalStorage('currency', currState.user.activeWallet);
+        }
+        if (action.payload?.isFiat) {
+          notify('SUCCESS', 'Default Fiat Currency Updated', 'bottom-left');
+          if (action.payload?.toggleModal) {
+            yield put(toggleFiatModal());
+          }
+        } else {
+          notify('SUCCESS', 'Default Currency Updated', 'bottom-left');
+        }
+      }
+
+      if (data?.errors) {
+        yield put(setDefaultCurrencyFailure());
+      }
+    } else {
+      yield put(
+        setDefaultCurrencySuccess({ currencyId: action.payload?.currencyId, isFiat: !!action.payload?.isFiat })
+      );
+    }
+  } catch (error) {
+    yield put(setDefaultCurrencyFailure(error[ 0 ]?.description));
+    notifyError(error);
+  }
+}
+
+export default userWatcher;

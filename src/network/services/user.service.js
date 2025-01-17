@@ -1,0 +1,83 @@
+import { METHOD_TYPES } from '../../constants';
+import axiosInstanceService from '../apis';
+import { microServices } from '../apis/microservice';
+
+export const getUserData = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-user', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
+export const updateUserData = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/update',
+    {
+      server: microServices.SERVICE_URL_1,
+    },
+    data
+  );
+export const updateUserProfilePicture = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/update-profile-image',
+    {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      server: microServices.SERVICE_URL_1,
+    },
+    data
+  );
+
+export const saveUsersMetaMaskId = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/store-metamask',
+    {
+      server: microServices.SERVICE_URL_1,
+    },
+    data
+  );
+
+export const deleteUsersMetaMaskId = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/unlink-metamask', {
+    server: microServices.SERVICE_URL_1,
+  });
+
+export const getUserWallets = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/common/get-user-wallets', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+      params: data,
+    },
+  });
+
+export const setDefaultCurrencyService = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/set-default-currency',
+    {
+      server: microServices.SERVICE_URL_1,
+      cacheConfigs: {
+        cache: false,
+      },
+    },
+    data
+  );
+
+export const twoFactorAuthToggleService = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/is-two-factor',
+    {
+      server: microServices.SERVICE_URL_1,
+      cacheConfigs: {
+        cache: false,
+      },
+    },
+    data
+  );

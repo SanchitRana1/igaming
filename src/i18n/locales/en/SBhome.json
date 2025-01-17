@@ -1,0 +1,21 @@
+{
+  "SBhome": {
+    "MATCH_NOT_FOUND": "Match Not Found",
+    "MINIMUM_BET_AMOUNT_ERROR": "Minimum stake  1 $",
+    "BETS_PLACED": "Bets Placed Successfully",
+    "BET_PLACED": "Bet Placed Successfully",
+    "PLACE_BET": "Place Bet",
+    "ODDS_FORMAT": "Odds Format",
+    "MATCHES_NOT_FOUND": "Matches Not Found",
+    "LEAGUES_NOT_FOUND": "Leagues not Found",
+    "CASHOUT_CONFIRMATION": "Cashout Confirmation",
+    "CASHOUT_MSG": "Are you sure you want to Cashout ?",
+    "CASHOUT_SUCCESSFUL": "Cashout Successful",
+    "TODAY": "Today",
+    "FOR_WEEK": "For Week",
+    "FOR_MONTH": "For Month",
+    "ALL": "All",
+    "MATCH_ENDED": "Match Ended",
+    "OUTCOME_LOCKED": "Selection includes inactive bets"
+  }
+}

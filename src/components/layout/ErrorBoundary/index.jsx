@@ -1,40 +1,44 @@
-/* eslint-disable react/destructuring-assignment */
-/* eslint-disable react/prop-types */
 import React, { Component } from 'react';
-import { withTranslation } from 'react-i18next';
+import { Box, Typography } from '@mui/material';
+import ErrorBoundaryWrapper from './style';
+import { CustomSkewMainButton } from '../../common-ui/CustomButtons/CustomButton';
 
 class ErrorBoundary extends Component {
-	constructor(props) {
-		super(props);
-		this.state = { hasError: false };
-	}
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
 
-	static getDerivedStateFromError() {
-		return { hasError: true };
-	}
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
 
-	render() {
-		const { t } = this.props;
-		if (this.state.hasError) {
-			// You can render any custom fallback UI
-			return (
-				<div
-					className="pt-5 static-root h-100 page-not-found bg-container"
-					style={{ color: '#FFF' }}
-				>
-					<h2 className="text-center">
-						<i className="pr-2 fa fa-exclamation-triangle" aria-hidden="true" />
-						{t('error')}
-					</h2>
-					<div className="mt-3 notFound text-center">
-						<p>Something went wrong</p>
-					</div>
-				</div>
-			);
-		}
+  componentDidCatch(error, info) {
+    // eslint-disable-next-line no-console
+    console.log(error, info);
+  }
 
-		return this.props.children;
-	}
+  render() {
+    const { hasError } = this.state;
+    const { children } = this.props;
+
+    const handleReload = () => {
+      window.location.reload();
+    };
+
+    if (hasError) {
+      return (
+        <ErrorBoundaryWrapper>
+          <Typography variant="h3">Something went Wrong</Typography>
+          <Box className="content">
+            <CustomSkewMainButton onClick={handleReload}>Reload</CustomSkewMainButton>
+          </Box>
+        </ErrorBoundaryWrapper>
+      );
+    }
+
+    return children;
+  }
 }
 
-export default withTranslation('home')(ErrorBoundary);
+export default ErrorBoundary;

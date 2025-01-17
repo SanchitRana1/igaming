@@ -1,117 +1,138 @@
-import { SuccessMessage } from 'network/messages/successMessages';
-import { LOADER_HANDLER_TYPES, METHOD_TYPES } from 'constants/index';
-import { microServices } from 'network/apis/microservice/index';
-import axiosInstanceService from 'network/apis/index';
-import axiosClient from '../../redux-saga/services/index';
+import axiosInstanceService from '../apis';
+import { METHOD_TYPES } from '../../constants';
+import { microServices } from '../apis/microservice';
 
 /**
  * Service to do login
  * @param {object} data - object contains username and password
  */
-export const loginService = (payload) =>
-  // axiosInstanceService(METHOD_TYPES.post, '/user/login', data, {
-  // 	server: microServices.SERVICE_URL_1,
-  // 	handlerEnabled: false,
-  // 	loader: LOADER_HANDLER_TYPES.submit,
-  // 	successMessage: SuccessMessage.login,
-  // });
-  axiosClient?.post("/user/login", payload)
-    .then(({ data }) => data)
-    .catch((error) => {
-      // eslint-disable-next-line no-console
-      console.log(error)
-    });
+export const loginService = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/login',
+    {
+      server: microServices.SERVICE_URL_1,
+    },
+    data
+  );
 
 /**
  * Service to do logout
  */
+// export const logoutService = () => ({});
 export const logoutService = () =>
   axiosInstanceService(
     METHOD_TYPES.post,
     '/user/logout',
-    {},
+
     {
       server: microServices.SERVICE_URL_1,
-      loader: LOADER_HANDLER_TYPES.page,
-      successMessage: SuccessMessage.logout,
-    }
+    },
+    {}
   );
 
 export const signUpService = (data) =>
-  axiosInstanceService(METHOD_TYPES.post, '/user/signup', data, {
-    server: microServices.SERVICE_URL_1,
-    handlerEnabled: false,
-    loader: LOADER_HANDLER_TYPES.submit,
-    successMessage: SuccessMessage.signup,
-  });
-
-/**
- * Service to change password
- * @param {object} data - object contains old and new password
- */
-export const updatePasswordService = (data) =>
-  axiosInstanceService(METHOD_TYPES.put, '/user/change-password', data, {
-    server: microServices.SERVICE_URL_1,
-    loader: LOADER_HANDLER_TYPES.submit,
-    successMessage: SuccessMessage.changePassword,
-  });
-
-export const forgetPasswordService = (data) =>
-  axiosInstanceService(METHOD_TYPES.post, '/user/forgot-password', data, {
-    server: microServices.SERVICE_URL_1,
-    loader: LOADER_HANDLER_TYPES.submit,
-    successMessage: SuccessMessage.tokenVerify,
-  });
-export const forgetVerifyPasswordService = (data) =>
   axiosInstanceService(
     METHOD_TYPES.post,
-    '/user/verify-forgot-password',
-    data,
+    '/user/signup',
     {
       server: microServices.SERVICE_URL_1,
-      loader: LOADER_HANDLER_TYPES.submit,
-      successMessage: SuccessMessage.resetPassword,
-    }
+      handlerEnabled: false,
+    },
+    data
   );
 
-export const verifyEmailService = (data) =>
+export const forgetPasswordService = (data) =>
   axiosInstanceService(
-    METHOD_TYPES.get,
-    `/user/verify-email?token=${data}`,
-    {},
+    METHOD_TYPES.post,
+    '/user/forgot-password',
     {
       server: microServices.SERVICE_URL_1,
-      loader: LOADER_HANDLER_TYPES.content,
-      successMessage: SuccessMessage.emailVerify,
-    }
+    },
+    data
   );
 
-export const getMyBetsService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.get,
-    '/crash-game/get-crash-game-status',
-    data,
-    {
-      server: microServices.SERVICE_URL_1,
-      loader: LOADER_HANDLER_TYPES.submit,
-      successMessage: SuccessMessage.changePassword,
-    }
-  );
-
-export const checkIsEmailUnique = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.get,
-    `/user/check-user`,
-    {},
-    {
-      server: microServices.SERVICE_URL_1,
-      loader: LOADER_HANDLER_TYPES.submit,
-      params: data,
-    }
-  );
-
-export const addBrowserId = (data) =>
-  axiosInstanceService(METHOD_TYPES.post, '/user/insert-unique-key', data, {
+export const getUserData = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-user', {
     server: microServices.SERVICE_URL_1,
-    loader: LOADER_HANDLER_TYPES.submit,
+    cacheConfigs: {
+      cache: true,
+    },
   });
+
+export const getUserUpdatedInfo = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-user', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+
+export const forgotPassword = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.get,
+    '/user/get-user',
+    {
+      server: microServices.SERVICE_URL_1,
+      // handlerEnabled: false,
+      // loader: LOADER_HANDLER_TYPES.submit,
+      // successMessage: SuccessMessage.login,
+    },
+    data
+  );
+
+export const resetPassword = ({ token, password }) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/reset-password',
+    {
+      server: microServices.SERVICE_URL_1,
+      headers: {
+        Authorization: token,
+      },
+    },
+    { password }
+  );
+
+export const changePassword = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/change-password',
+    {
+      server: microServices.SERVICE_URL_1,
+    },
+    data
+  );
+
+export const getCountriesService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/casino/get-countries', {
+    server: microServices.SERVICE_URL_1,
+  });
+
+export const isUserIsAllowedToChat = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/allow-chat', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
+export const codeVerificationService = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/user/verify-email',
+    {
+      server: microServices.SERVICE_URL_1,
+    },
+    data
+  );
+
+export const resendOTPService = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/common/resend-opt-email',
+    {
+      server: microServices.SERVICE_URL_1,
+    },
+    data
+  );

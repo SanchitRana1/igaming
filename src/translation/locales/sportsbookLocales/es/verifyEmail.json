@@ -1,7 +1,0 @@
-{
-  "VERIFY_EMAIL": {
-    "TOKEN_REQUIRED": "Se requiere token e ID",
-    "EMAIL_VERIFICATION": "VERIFICACIÓN DE CORREO ELECTRÓNICO",
-    "EMAIL_VERIFIED_MSG": "Su correo electrónico ha sido verificado."
-  }
-}

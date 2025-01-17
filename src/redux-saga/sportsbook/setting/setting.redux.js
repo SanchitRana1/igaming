@@ -1,0 +1,47 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+const initialState = {
+  loading: false,
+  success: false,
+  error: false,
+  settings: null,
+  isLiveMatches: false,
+  isConnectionActive: true,
+};
+
+const settingSlice = createSlice({
+  name: 'setting',
+  initialState,
+  reducers: {
+    getSettingtart: (state) => {
+      state.loading = true;
+    },
+    getSettingSuccess: (state, action) => {
+      state.loading = false;
+      state.success = true;
+      state.settings = action.payload?.settings || initialState.settings;
+    },
+    getSettingFailure: (state) => {
+      state.loading = false;
+      state.error = true;
+    },
+    setLiveMatches: (state, action) => {
+      state.isLiveMatches = action.payload?.isLiveMatches;
+    },
+    setConnectionStatus: (state, action) => {
+      state.isConnectionActive = action.payload;
+    },
+    resetSettings: () => initialState,
+  },
+});
+
+export const {
+  getSettingtart,
+  getSettingSuccess,
+  getSettingFailure,
+  setLiveMatches,
+  setConnectionStatus,
+  resetSettings,
+} = settingSlice.actions;
+
+export default settingSlice.reducer;
