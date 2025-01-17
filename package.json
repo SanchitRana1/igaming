@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint src/**/*.{js,jsx}",
-    "lint:fix": "eslint --fix 'src/**/*.{js,jsx}'",
+    "lint:fix": "eslint --fix src/**/*.{js,jsx}",
     "preview": "vite preview",
     "format": "prettier --write \"**/*.{js,jsx,json,md,html,css,less,scss}\"",
     "prepare": "husky install"
@@ -28,6 +28,7 @@
     "embla-carousel-react": "^8.0.0-rc22",
     "embla-carousel-wheel-gestures": "^8.0.0-rc05",
     "emoji-picker-react": "^4.8.0",
+    "framer-motion": "^11.18.0",
     "html-react-parser": "^5.1.7",
     "i18next": "^23.8.2",
     "pako": "^2.1.0",

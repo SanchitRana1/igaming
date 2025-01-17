@@ -1,0 +1,78 @@
+.header-section {
+  width: 100%;
+  max-width: 100%;
+	height: var(--headerHeight);
+  background-color: var(--oxfordBlue-1000);
+  box-shadow: 0 1px var(--policeBlue-1000);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-left: var(--sideNavBarWidthExpand);
+  z-index: 50;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: 200ms all ease-in-out;
+
+	.header-wrap {
+		width: 100%;
+		max-width: 100%;
+		height: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.5rem 2rem;
+
+		.auth-btn-box {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		.header-profile-wrap {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 0.5rem;
+
+			.profile-dropdown-box {
+				.icon-base-btn {
+					padding: 0 !important;
+
+					.MuiAvatar-root {
+						.MuiAvatar-img {
+							width: 100% !important;
+							height: 100% !important;
+							object-fit: cover;
+							object-position: center;
+						}
+					}
+				}
+			}
+		}
+
+		.header-wallet-wrap {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 0.5rem;
+
+			.wallet-dropdown-box {
+				.icon-base-btn {
+					padding: 0 !important;
+
+					.MuiAvatar-root {
+						.MuiAvatar-img {
+							width: 100% !important;
+							height: 100% !important;
+							object-fit: cover;
+							object-position: center;
+						}
+					}
+				}
+			}
+		}
+	}
+}

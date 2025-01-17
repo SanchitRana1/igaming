@@ -1,0 +1,46 @@
+.custom-menu-dropdown {
+  .MuiBackdrop-root {
+    background-color: transparent !important;
+    background: linear-gradient(to bottom, var(--primaryDark-150), var(--secondaryDark-150)) !important;
+    backdrop-filter: blur(0px) !important;
+  }
+
+  .MuiMenu-paper {
+    background-color: var(--oxfordBlue-1000);
+    border-radius: 0.5rem;
+
+    .MuiList-root {
+      background-color: inherit;
+      border: 1px solid var(--policeBlue-1000);
+      border-radius: inherit;
+
+      .MuiMenuItem-root {
+        font-family: "Lexend", serif;
+        color: var(--white-1000);
+        font-size: 0.875rem;
+        line-height: 1.45;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: 200ms all ease-in-out;
+
+        &:hover {
+          background-color: var(--indigoRainbow-1000);
+        }
+        
+        &.active {
+          background-color: var(--indigoRainbow-1000);
+
+          &::before {
+            content: "";
+            width: 2px;
+            height: 100%;
+            background-color: var(--primaryMain-1000);
+            position: absolute;
+            top: 0;
+            left: 0;
+          }
+        }
+      }
+    }
+  }
+}
