@@ -1,6 +1,5 @@
 import React from 'react';
-import "./CustomMenuDropdownStyle.scss"
-import PropTypes from 'prop-types';
+import './CustomMenuDropdownStyle.scss';
 import { Menu, MenuItem } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
@@ -12,7 +11,7 @@ const CustomMenuDropdown = ({
   onMenuItemClick,
   transformOrigin = { horizontal: 'left', vertical: 'top' },
   anchorOrigin = { horizontal: 'left', vertical: 'bottom' },
-  classCustomMenuDropdown
+  classCustomMenuDropdown,
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
@@ -59,36 +58,14 @@ const CustomMenuDropdown = ({
         anchorOrigin={anchorOrigin}
         className={`custom-menu-dropdown ${classCustomMenuDropdown}`}
       >
-        {menuItems.map((menuItem, index) => (
-          <MenuItem key={index} onClick={() => handleClose(menuItem)}>
+        {menuItems.map((menuItem) => (
+          <MenuItem key={menuItem} onClick={() => handleClose(menuItem)}>
             {menuItem}
           </MenuItem>
         ))}
       </Menu>
     </div>
   );
-};
-
-CustomMenuDropdown.propTypes = {
-  buttonType: PropTypes.oneOf(['customButton', 'customButtonIcon']),
-  buttonContent: PropTypes.node.isRequired,
-  menuItems: PropTypes.arrayOf(PropTypes.string).isRequired,
-  onMenuItemClick: PropTypes.func,
-  transformOrigin: PropTypes.shape({
-    horizontal: PropTypes.string,
-    vertical: PropTypes.string,
-  }),
-  anchorOrigin: PropTypes.shape({
-    horizontal: PropTypes.string,
-    vertical: PropTypes.string,
-  }),
-};
-
-CustomMenuDropdown.defaultProps = {
-  buttonType: 'customButton',
-  onMenuItemClick: null,
-  transformOrigin: { horizontal: 'left', vertical: 'top' },
-  anchorOrigin: { horizontal: 'left', vertical: 'bottom' },
 };
 
 export default CustomMenuDropdown;

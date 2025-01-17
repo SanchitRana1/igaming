@@ -7,7 +7,7 @@ import { CaretDownIcon, HomeIcon } from '../../../assets/icons';
 import Verification from './Verification';
 import { ProfileWrapper } from '../style';
 import Appearance from './Appearance';
-import LinkedAccounts from './LinkedAccounts/LinkedAccounts';
+// import LinkedAccounts from './LinkedAccounts/LinkedAccounts';
 import PasswordReset from '../Settings/PasswordReset';
 import AccountInfo from './AccountInfo';
 
@@ -143,9 +143,7 @@ const Profile = () => {
             </Box>
           </TabPanel>
           <TabPanel value={value} index={1}>
-            <Box className="tab-panel-box">
-              <LinkedAccounts />
-            </Box>
+            <Box className="tab-panel-box">{/* <LinkedAccounts /> */}</Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
             <Box className="tab-panel-box">

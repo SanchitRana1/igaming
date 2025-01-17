@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import './SideNavbarStyle.scss';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { sideNavBarContent } from './constant';
+import sideNavBarContent from './constant';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
-import SideMenuIcon from '../../../assets/icons/Side-Menu'
-import CasinoIcon from '../../../assets/icons/Casino'
+import SideMenuIcon from '../../../assets/icons/Side-Menu';
+import CasinoIcon from '../../../assets/icons/Casino';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -48,7 +48,7 @@ const SideNavbar = () => {
           {isSideNavbarOpen ? null : (
             <ul className="list-item-box">
               <li className="list-item">
-                <NavLink to='/' className="nav-link">
+                <NavLink to="/" className="nav-link">
                   <span className="icon-box">
                     <CasinoIcon />
                   </span>
@@ -67,7 +67,7 @@ const SideNavbar = () => {
               </li>
 
               <li className="list-item">
-                <NavLink to='/' className="nav-link">
+                <NavLink to="/" className="nav-link">
                   <span className="icon-box">
                     <CasinoIcon />
                   </span>

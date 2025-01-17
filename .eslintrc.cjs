@@ -27,13 +27,7 @@ module.exports = {
     'no-nested-ternary': 'off',
     'react/prop-types': 0,
     'react-refresh/only-export-components': [ 'warn', { allowConstantExport: true } ],
-    'react/function-component-definition': [
-      2,
-      {
-        namedComponents: 'arrow-function',
-        unnamedComponents: 'arrow-function',
-      },
-    ],
+    'react/function-component-definition': 'off',
     // 'space-in-parens': [ 2, 'never' ],
     // 'template-curly-spacing': [ 2, 'always' ],
     // 'array-bracket-spacing': [ 2, 'always' ],
@@ -41,6 +35,7 @@ module.exports = {
     // 'computed-property-spacing': [ 2, 'always' ],
     'no-multiple-empty-lines': [ 2, { max: 1, maxEOF: 0, maxBOF: 0 } ],
     'prefer-destructuring': 'off',
+    "react/jsx-props-no-spreading": "off",
   },
   overrides: [
     // {
