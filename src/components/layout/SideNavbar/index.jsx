@@ -1,37 +1,37 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './SideNavbarStyle.scss';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Box } from '@mui/material';
 import sideNavBarContent from './constant';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import SideMenuIcon from '../../../assets/icons/Side-Menu';
 import CasinoIcon from '../../../assets/icons/Casino';
+import SportsIcon from '../../../assets/icons/Sports';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
-  visible: { opacity: 1, transition: { duration: 0.5 } },
+  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
 };
 
-const SideNavbar = () => {
-  const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(true);
-
+const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
   };
 
   return (
     <aside className={`sidenavbar-section ${isSideNavbarOpen ? 'sidenavbar-open' : ''}`}>
-      <div className="sidenavbar-wrap">
-        <div className="sidenavbar-header">
-          <div className="menu-btn-box">
+      <Box className="sidenavbar-wrap">
+        <Box className="sidenavbar-header">
+          <Box className="menu-btn-box">
             <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
               <SideMenuIcon />
             </CustomButtonIcon>
-          </div>
+          </Box>
 
           {isSideNavbarOpen ? (
-            <motion.div
+            <motion.Box
               initial="hidden"
               animate="visible"
               exit="hidden"
@@ -40,13 +40,19 @@ const SideNavbar = () => {
             >
               <CustomButton>Casino</CustomButton>
               <CustomButton>Sports</CustomButton>
-            </motion.div>
+            </motion.Box>
           ) : null}
-        </div>
+        </Box>
 
-        <div className="sidenavbar-body">
+        <Box className="sidenavbar-body">
           {isSideNavbarOpen ? null : (
-            <ul className="list-item-box">
+            <motion.ul
+              initial="hidden"
+              animate="visible"
+              exit="hidden"
+              variants={slideVariants}
+              className="list-item-box"
+            >
               <li className="list-item">
                 <NavLink to="/" className="nav-link">
                   <span className="icon-box">
@@ -69,7 +75,7 @@ const SideNavbar = () => {
               <li className="list-item">
                 <NavLink to="/" className="nav-link">
                   <span className="icon-box">
-                    <CasinoIcon />
+                    <SportsIcon />
                   </span>
                   {isSideNavbarOpen ? (
                     <motion.span
@@ -84,25 +90,25 @@ const SideNavbar = () => {
                   ) : null}
                 </NavLink>
               </li>
-            </ul>
+            </motion.ul>
           )}
 
-          <div className="coin-status-wrap">
-            <div className="coin-status-box">
-              <div className="img-box">
+          <Box className="coin-status-wrap">
+            <Box className="coin-status-box">
+              <Box className="img-box">
                 <img src={sideNavBarContent.coinImg} alt="Icon" />
-              </div>
+              </Box>
 
-              <div className="text-box">
+              <Box className="text-box">
                 <h5 className="title-text">Betski Coin</h5>
                 <h6 className="subtitle-text">
                   $0.1000 <span>-1.23%</span>
                 </h6>
-              </div>
-            </div>
+              </Box>
+            </Box>
 
             {isSideNavbarOpen ? (
-              <motion.div
+              <motion.Box
                 initial="hidden"
                 animate="visible"
                 exit="hidden"
@@ -111,9 +117,11 @@ const SideNavbar = () => {
               >
                 <CustomButton>Buy/Sell</CustomButton>
                 <CustomButton>Dashboard</CustomButton>
-              </motion.div>
-            ) : (
-              <motion.div
+              </motion.Box>
+            ) : null}
+
+            {isSideNavbarOpen ? null : (
+              <motion.Box
                 initial="hidden"
                 animate="visible"
                 exit="hidden"
@@ -126,9 +134,9 @@ const SideNavbar = () => {
                 <CustomButtonIcon>
                   <img src={sideNavBarContent.dashboardImg} alt="Icon" />
                 </CustomButtonIcon>
-              </motion.div>
+              </motion.Box>
             )}
-          </div>
+          </Box>
 
           <ul className="list-item-box">
             {sideNavBarContent.primaryLinkContent.map((link) => (
@@ -171,8 +179,8 @@ const SideNavbar = () => {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
+        </Box>
+      </Box>
     </aside>
   );
 };

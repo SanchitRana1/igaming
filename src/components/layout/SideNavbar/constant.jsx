@@ -8,7 +8,7 @@ import ShieldIcon from '../../../assets/icons/Shield';
 import EarthIcon from '../../../assets/icons/Earth';
 
 const sideNavBarContent = {
-  coinImg: '/assets/images/stock-images/bi-logo.webp',
+  coinImg: '/assets/images/stock-images/b-logo.webp',
   buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
   dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
   primaryLinkContent: [

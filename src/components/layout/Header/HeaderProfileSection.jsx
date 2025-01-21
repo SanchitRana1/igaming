@@ -25,7 +25,7 @@ const HeaderProfileSection = () => {
 
       <div className="profile-dropdown-box">
         <CustomMenuDropdown
-          buttonType="customButtonIcon"
+          buttonMode="customButtonIcon"
           buttonContent={<Avatar src={headerContent.profileImg} alt="Profile" />}
           menuItems={[ 'Profile', 'My account', 'Logout' ]}
           onMenuItemClick={handleMenuClick}

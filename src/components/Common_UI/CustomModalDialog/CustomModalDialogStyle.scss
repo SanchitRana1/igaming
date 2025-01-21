@@ -1,0 +1,50 @@
+.MuiDialog-root.custom-modal-dialog {
+  
+  .MuiDialog-container {
+    .MuiDialog-paper {
+      background-color: var(--oxfordBlue-1000);
+      border-radius: 1.25rem;
+      padding-bottom: 1.5rem;
+      position: relative;
+
+      .close-btn {
+        width: 1.5rem !important;
+        min-width: 1.5rem !important;
+        height: 1.5rem !important;
+        padding: 0.375rem !important;
+        position: absolute !important;
+        top: 0.75rem;
+        right: 0.75rem;
+        transition: 200ms all ease-in-out !important;
+
+        svg {
+          width: 0.625rem !important;
+          height: 0.625rem !important;
+        }
+
+        &:hover {
+          transform: rotate(90deg) !important;
+        }
+      }
+
+      .MuiDialogTitle-root {
+        color: var(--white-1000);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.45;
+        padding: 1.5rem;
+
+        .dialog-title-text {
+          color: inherit;
+          font-size: inherit;
+          font-weight: inherit;
+          line-height: inherit;
+        }
+      }
+
+      .MuiDialogContent-root {
+        padding: 0 1.5rem;
+      }
+    }
+  }
+}

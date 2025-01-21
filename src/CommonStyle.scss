@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: var(--cetaceanBlue-1000);
+  font-family: "Lexend", serif;
+  color: var(--white-1000);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.MuiBadge-root .MuiBadge-badge {
+  background-color: var(--warning-1000);
+}
+
+.MuiBackdrop-root {
+  background-color: var(--black-500) !important;
+  background: linear-gradient(to bottom, var(--primaryMain-300), var(--secondaryMain-300));
+  backdrop-filter: blur(1px);
+}

@@ -7,22 +7,27 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding-left: var(--sideNavBarWidthExpand);
+	padding-left: var(--sideNavBarWidth);
   z-index: 50;
   position: fixed;
   top: 0;
   left: 0;
   transition: 200ms all ease-in-out;
 
+	&.sidenavbar-open {
+		padding-left: var(--sideNavBarWidthExpand);
+	}
+
 	.header-wrap {
 		width: 100%;
-		max-width: 100%;
+		max-width: 105rem;
 		height: 100%;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		gap: 1rem;
 		padding: 0.5rem 2rem;
+		margin: 0 auto;
 
 		.auth-btn-box {
 			display: flex;
@@ -60,15 +65,14 @@
 			gap: 0.5rem;
 
 			.wallet-dropdown-box {
-				.icon-base-btn {
-					padding: 0 !important;
+				.base-btn {
+					padding-left: 0.625rem !important;
+					padding-right: 0.625rem !important;
 
-					.MuiAvatar-root {
-						.MuiAvatar-img {
-							width: 100% !important;
-							height: 100% !important;
-							object-fit: cover;
-							object-position: center;
+					.MuiButton-icon {
+						img {
+							width: 1.25rem !important;
+							height: 1.25rem !important;
 						}
 					}
 				}

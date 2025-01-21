@@ -63,6 +63,7 @@
 
       .list-item-box {
         width: 100%;
+        max-width: 2.75rem;
         background-color: var(--list-item-box-bg-color);
         border-radius: 0.5rem;
         overflow: hidden;
@@ -133,6 +134,7 @@
         margin-left: -0.75rem;
 
         .coin-status-box {
+          max-width: 2.75rem;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -171,7 +173,7 @@
             
             .subtitle-text {
               color: var(--white-1000);
-              font-size: 0.75rem;
+              font-size: 0.625rem;
               font-weight: 400;
               text-align: center;
               margin: 0;
@@ -201,6 +203,7 @@
         }
         
         .icon-btn-box {
+          max-width: 2.75rem;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -253,8 +256,13 @@
 
     .sidenavbar-wrap {
       .sidenavbar-body {
+        .list-item-box {
+          max-width: 100%;
+        }
+
         .coin-status-wrap {
           .coin-status-box {
+            max-width: 100%;
             justify-content: flex-start;
             flex-direction: row;
   
@@ -262,14 +270,20 @@
               gap: 0;
 
               .title-text {
+                white-space: nowrap;
                 display: block;
               }
               
               .subtitle-text {
                 font-size: 0.875rem;
                 text-align: left;
+                white-space: nowrap;
               }
             }
+          }
+
+          .icon-btn-box {
+            max-width: 100%;
           }
         }
       }

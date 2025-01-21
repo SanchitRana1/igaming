@@ -2,6 +2,7 @@ import React from 'react';
 import './HeaderStyle.scss';
 import CustomMenuDropdown from '../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+import headerContent from './constant';
 
 const HeaderWalletSection = () => {
   const handleMenuClick = () => {
@@ -12,7 +13,9 @@ const HeaderWalletSection = () => {
     <div className="header-wallet-wrap">
       <div className="wallet-dropdown-box">
         <CustomMenuDropdown
-          buttonType="customButton"
+          buttonMode="customButton"
+          buttonType="tertiary"
+          startIcon={<img src={headerContent.currencyIcon} alt='Icon' />}
           buttonContent="$0.00"
           menuItems={['Profile', 'My account', 'Logout']}
           onMenuItemClick={handleMenuClick}
