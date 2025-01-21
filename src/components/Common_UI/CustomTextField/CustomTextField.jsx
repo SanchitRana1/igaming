@@ -1,6 +1,15 @@
 import React from 'react';
 import './CustomTextFieldStyle.scss';
-import { Box, InputAdornment, InputLabel, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Checkbox,
+  FormControlLabel,
+  InputAdornment,
+  InputLabel,
+  MenuItem,
+  TextField,
+  Typography,
+} from '@mui/material';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import EyeShowIcon from '../../../assets/icons/Eye-Show';
@@ -20,9 +29,18 @@ const CustomTextField = ({
   rows = '4',
   maxRows = '4',
   multiline,
+  options = [],
   inputLabel,
+  checkboxLabel,
+  defaultChecked,
+  checkboxIcon,
+  checkboxCheckedIcon,
+  labelPlacement,
   classCustomInputFieldBox,
   classCustomTextField,
+  classCustomSelectField,
+  classCustomCheckboxField,
+  classCustomCheckboxInput,
   classInputLabelText,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
@@ -46,7 +64,11 @@ const CustomTextField = ({
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
-              {required && <Typography component="span" className="required-text">{requireString}</Typography>}
+              {required && (
+                <Typography component="span" className="required-text">
+                  {requireString}
+                </Typography>
+              )}
             </InputLabel>
           )}
           <TextField
@@ -77,7 +99,11 @@ const CustomTextField = ({
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
-              {required && <Typography component="span" className="required-text">{requireString}</Typography>}
+              {required && (
+                <Typography component="span" className="required-text">
+                  {requireString}
+                </Typography>
+              )}
             </InputLabel>
           )}
           <TextField
@@ -112,6 +138,78 @@ const CustomTextField = ({
                 </InputAdornment>
               ),
             }}
+          />
+        </Box>
+      );
+    }
+
+    case 'selectField': {
+      return (
+        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+          {inputLabel && (
+            <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
+              {inputLabel}
+              {required && (
+                <Typography component="span" className="required-text">
+                  {requireString}
+                </Typography>
+              )}
+            </InputLabel>
+          )}
+          <TextField
+            id={id}
+            select
+            fullWidth
+            variant="outlined"
+            value={value}
+            defaultValue={defaultValue}
+            onChange={onChange}
+            required={required}
+            disabled={disabled}
+            error={error}
+            helperText={helperText}
+            className={`custom-text-field custom-select-field ${classCustomTextField} ${classCustomSelectField}`}
+          >
+            {options.length > 0 ? (
+              options.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))
+            ) : (
+              <MenuItem disabled>No options available</MenuItem>
+            )}
+          </TextField>
+        </Box>
+      );
+    }
+
+    case 'checkboxField': {
+      return (
+        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+          {inputLabel && (
+            <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
+              {inputLabel}
+              {required && (
+                <Typography component="span" className="required-text">
+                  {requireString}
+                </Typography>
+              )}
+            </InputLabel>
+          )}
+          <FormControlLabel
+            id={id}
+            onChange={onChange}
+            required={required}
+            disabled={disabled}
+            icon={checkboxIcon}
+            checkedIcon={checkboxCheckedIcon}
+            labelPlacement={labelPlacement}
+            control={<Checkbox defaultChecked={defaultChecked} className={`custom-checkbox-input ${classCustomCheckboxInput}`} />}
+            label={checkboxLabel}
+            error={error}
+            helperText={helperText}
+            className={`custom-checkbox-field ${classCustomCheckboxField}`}
           />
         </Box>
       );

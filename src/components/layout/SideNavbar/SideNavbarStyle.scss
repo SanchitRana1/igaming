@@ -194,7 +194,9 @@
           margin-top: 0.75rem;
 
           button {
+            width: 100% !important;
             background-color: var(--indigoRainbow-1000) !important;
+            padding: 0.5rem 0.875rem !important;
 
             &:hover {
               background-color: var(--primaryMain-200) !important;

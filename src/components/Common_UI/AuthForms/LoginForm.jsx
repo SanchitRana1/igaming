@@ -12,7 +12,11 @@ const LoginForm = () => {
       <CustomTextField inputType="textField" placeholder="Enter your email" inputLabel="Email" />
       <CustomTextField inputType="passwordField" placeholder="Enter password" inputLabel="Password" />
 
-      <CustomButton buttonType="primary" fullWidth>Login</CustomButton>
+      <Box className="btn-box">
+        <CustomButton buttonType="primary" fullWidth>
+          Login
+        </CustomButton>
+      </Box>
     </Box>
   );
 };
