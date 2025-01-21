@@ -3,8 +3,9 @@ import './HeaderStyle.scss';
 import { Box, Stack, Typography } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
-import RegisterForm from '../../Common_UI/AuthForms/RegisterForm';
 import LoginForm from '../../Common_UI/AuthForms/LoginForm';
+import RegisterForm from '../../Common_UI/AuthForms/RegisterForm';
+import ForgotPasswordForm from '../../Common_UI/AuthForms/ForgotPasswordForm';
 import SocialAuthButtons from '../../Common_UI/AuthForms/SocialAuthButtons';
 
 const AuthSection = () => {
@@ -22,21 +23,31 @@ const AuthSection = () => {
 
   return (
     <>
-      <div className="auth-btn-box">
+      <Box className="auth-btn-box">
         <CustomButton onClick={() => handleOpen('Login')}>Login</CustomButton>
         <CustomButton buttonType="primary" onClick={() => handleOpen('Register')}>
           Register
         </CustomButton>
-      </div>
+      </Box>
 
       <CustomModalDialog
         onClose={handleClose}
         open={open}
+        fullWidth
+        maxWidth={modalContent === 'Login' ? 'md' : 'sm'}
         dialogTitleContent={
           modalContent === 'Login' ? (
-            <Typography variant="h1" className='dialog-title-text'>Login</Typography>
+            <Typography variant="h1" className="dialog-title-text">
+              Login
+            </Typography>
+          ) : modalContent === 'Register' ? (
+            <Box className="brand-logo-box">
+              <img src='../../../../public/assets/images/stock-images/brand-logo.webp' alt='Brand Logo' />
+            </Box>
           ) : (
-            <Typography variant="h1" className='dialog-title-text'>Register</Typography>
+            <Typography variant="h1" className="dialog-title-text">
+              Forgot Password
+            </Typography>
           )
         }
       >
@@ -56,7 +67,7 @@ const AuthSection = () => {
                   justifyContent: 'center',
                 }}
               >
-                <CustomButton buttonType="textButton" fullWidth={false}>
+                <CustomButton buttonType="textButton" fullWidth={false} onClick={() => handleOpen('ForgotPassword')}>
                   Forgot Password
                 </CustomButton>
               </Stack>
@@ -71,8 +82,22 @@ const AuthSection = () => {
               </Stack>
             </Box>
           </>
+        ) : modalContent === 'Register' ? (
+          <>
+            <RegisterForm />
+            <Box className="auth-form-box">
+              <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap' }} className="form-switch-box">
+                <Typography component="p" className="label-text">
+                  Already have an account?
+                </Typography>
+                <CustomButton buttonType="textButton" fullWidth={false} onClick={() => handleOpen('Login')}>
+                  Login
+                </CustomButton>
+              </Stack>
+            </Box>
+          </>
         ) : (
-          <RegisterForm />
+          <ForgotPasswordForm />
         )}
       </CustomModalDialog>
     </>

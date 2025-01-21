@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogTitle } from '@mui/material';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import CloseXIcon from '../../../assets/icons/Close-X';
 
-const CustomModalDialog = ({ onClose, selectedValue, open, dialogTitleContent, children }) => {
+const CustomModalDialog = ({ onClose, selectedValue, open, fullWidth, maxWidth, dialogTitleContent, children }) => {
   const handleClose = () => {
     if (onClose) {
       onClose(selectedValue);
@@ -12,7 +12,7 @@ const CustomModalDialog = ({ onClose, selectedValue, open, dialogTitleContent, c
   };
 
   return (
-    <Dialog onClose={handleClose} open={open} className="custom-modal-dialog">
+    <Dialog onClose={handleClose} open={open} fullWidth={fullWidth} maxWidth={maxWidth} className="custom-modal-dialog">
       <CustomButtonIcon className="close-btn" onClick={handleClose}>
         <CloseXIcon />
       </CustomButtonIcon>
