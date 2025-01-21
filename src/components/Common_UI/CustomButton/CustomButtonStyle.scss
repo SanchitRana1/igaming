@@ -11,17 +11,29 @@
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 0.75rem !important;
   cursor: pointer !important;
   padding: 0.5rem 1.5rem !important;
   position: relative !important;
   transition: 200ms all ease-in-out !important;
 
-  .start-icon, 
-  .end-icon {
-    width: 1.5rem !important;
-    height: 1.5rem !important;
+  .MuiButton-icon {
     transition: 200ms all ease-in-out !important;
+
+    &.MuiButton-startIcon {
+      margin-left: 0 !important;
+      margin-right: 0.625rem !important;
+    }
+
+    &.MuiButton-endIcon {
+      margin-left: 0.625rem !important;
+      margin-right: 0 !important;
+    }
+    
+    svg, img {
+      width: 1.125rem !important;
+      height: 1.125rem !important;
+      transition: 200ms all ease-in-out !important;
+    }
   }
 
   // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -38,6 +50,59 @@
 
     &:hover {
       background-color: var(--primaryDark-1000) !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // SECONDARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.secondary-btn {
+    --secondary-btn-text: var(--oxfordBlue-1000) !important;
+    background-color: var(--secondaryMain-1000) !important;
+    color: var(--secondary-btn-text) !important;
+
+    svg {
+      fill: var(--secondary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--secondaryDark-1000) !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // TERTIARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.tertiary-btn {
+    --tertiary-btn-text: var(--white-1000) !important;
+    background-color: var(--tertiaryMain-1000) !important;
+    color: var(--tertiary-btn-text) !important;
+
+    svg {
+      fill: var(--tertiary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--tertiaryDark-1000) !important;
+    }
+  }
+  
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // TEXT BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.text-btn {
+    --text-btn-text: var(--white-1000) !important;
+    min-height: unset !important;
+    background-color: transparent !important;
+    color: var(--text-btn-text) !important;
+    padding: 0.25rem 0.5rem !important;
+
+    svg {
+      fill: var(--text-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--white-200) !important;
     }
   }
   
@@ -133,11 +198,11 @@
   }
 
   // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-  // ICON PRIMARY BUTTON START
+  // ICON TERTIARY BUTTON START
   // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
   &.icon-tertiary-btn {
     --tertiary-btn-text: var(--white-1000) !important;
-    background-color: var(--indigoRainbow-1000) !important;
+    background-color: var(--tertiaryMain-1000) !important;
     color: var(--tertiary-btn-text) !important;
 
     svg {

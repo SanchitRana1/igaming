@@ -1,42 +1,51 @@
 import React from 'react';
 import './CustomButtonStyle.scss';
-import { Button } from "@mui/material/index";
+import { Button } from '@mui/material/index';
 
 const CustomButton = ({
   type = 'button',
   buttonType,
-  className,
   children,
   disabled,
   onClick,
-  component,
+  loading,
   disableRipple = false,
+  startIcon,
+  endIcon,
+  fullWidth,
+  className,
 }) => {
   switch (buttonType) {
     case 'primary': {
       return (
         <Button
           type={type}
-          className={`${className} base-btn primary-btn`}
           disabled={disabled}
           onClick={onClick}
-          component={onClick}
+          loading={loading}
           disableRipple={disableRipple}
+          startIcon={startIcon}
+          endIcon={endIcon}
+          fullWidth={fullWidth}
+          className={`${className} base-btn primary-btn`}
         >
           {children}
         </Button>
       );
     }
-    
+
     case 'secondary': {
       return (
         <Button
           type={type}
-          className={`${className} base-btn secondary-btn`}
           disabled={disabled}
           onClick={onClick}
-          component={onClick}
+          loading={loading}
           disableRipple={disableRipple}
+          startIcon={startIcon}
+          endIcon={endIcon}
+          fullWidth={fullWidth}
+          className={`${className} base-btn secondary-btn`}
         >
           {children}
         </Button>
@@ -47,11 +56,32 @@ const CustomButton = ({
       return (
         <Button
           type={type}
-          className={`${className} base-btn tertiary-btn`}
           disabled={disabled}
           onClick={onClick}
-          component={onClick}
+          loading={loading}
           disableRipple={disableRipple}
+          startIcon={startIcon}
+          endIcon={endIcon}
+          fullWidth={fullWidth}
+          className={`${className} base-btn tertiary-btn`}
+        >
+          {children}
+        </Button>
+      );
+    }
+    
+    case 'textButton': {
+      return (
+        <Button
+          type={type}
+          disabled={disabled}
+          onClick={onClick}
+          loading={loading}
+          disableRipple={disableRipple}
+          startIcon={startIcon}
+          endIcon={endIcon}
+          fullWidth={fullWidth}
+          className={`${className} base-btn text-btn`}
         >
           {children}
         </Button>
@@ -62,11 +92,14 @@ const CustomButton = ({
       return (
         <Button
           type={type}
-          className={`${className} base-btn default-btn`}
           disabled={disabled}
           onClick={onClick}
-          component={component}
+          loading={loading}
           disableRipple={disableRipple}
+          startIcon={startIcon}
+          endIcon={endIcon}
+          fullWidth={fullWidth}
+          className={`${className} base-btn default-btn`}
         >
           {children}
         </Button>

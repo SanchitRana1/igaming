@@ -1,0 +1,117 @@
+.custom-input-field-box {
+  margin-bottom: 1.5rem;
+
+  .input-label-text {
+    color: var(--white-1000);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.45;
+    margin-bottom: 0.25rem;
+
+    .required-text {
+      color: var(--danger-1000);
+      font-size: 120%;
+      font-weight: 700;
+      line-height: 1;
+      margin-left: 0.25rem;
+    }
+  }
+
+  .MuiFormControl-root.custom-text-field {
+    .MuiInputBase-root {
+      background-color: var(--tertiaryMain-1000);
+      border-radius: 0.25rem;
+      color: var(--white-1000);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.45;
+      padding: 0;
+      transition: 200ms all ease-in-out;
+  
+      .MuiInputBase-input {
+        height: unset;
+        min-height: 2.375rem;
+        box-sizing: border-box;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        padding: 0.5rem 0.75rem;
+        transition: 200ms all ease-in-out;
+  
+        &::placeholder {
+          color: var(--white-500);
+          font-size: inherit;
+          font-weight: inherit;
+          line-height: inherit;
+          opacity: 1;
+        }
+        
+        &::-ms-input-placeholder {
+          color: var(--white-500);
+          font-size: inherit;
+          font-weight: inherit;
+          line-height: inherit;
+          opacity: 1;
+        }
+
+        &:-webkit-autofill {
+          box-shadow: 0 0 100px 100px transparent inset;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: var(--white-1000);
+        }
+
+        &:-webkit-autofill:hover,
+        &:-webkit-autofill:active {
+          box-shadow: 0 0 100px 100px transparent inset;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: var(--white-1000);          
+        }
+
+        &:-webkit-autofill:focus {
+          box-shadow: 0 0 100px 100px transparent inset;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: var(--white-1000);
+        }
+      }
+      
+      .MuiOutlinedInput-notchedOutline {
+        border-width: 1px;
+        border-color: var(--tertiaryMain-1000);
+        transition: 200ms all ease-in-out;
+      }
+
+      .MuiInputAdornment-root {
+        height: 100%;
+        max-height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+
+        .MuiButtonBase-root {
+          border-radius: 0 !important;
+
+          svg {
+            fill: var(--white-500) !important;
+          }
+        }
+      }
+  
+      &:hover {
+        background-color: var(--primaryMain-250);
+  
+        .MuiOutlinedInput-notchedOutline {
+          border-color: var(--primaryMain-1000);
+        }
+      }
+  
+      &.Mui-focused {
+        background-color: var(--secondaryMain-250);
+  
+        .MuiOutlinedInput-notchedOutline {
+          border-color: var(--secondaryMain-1000);
+        }
+      }
+    }
+  }
+}

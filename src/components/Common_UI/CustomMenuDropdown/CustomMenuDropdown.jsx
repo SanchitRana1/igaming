@@ -3,9 +3,13 @@ import './CustomMenuDropdownStyle.scss';
 import { Menu, MenuItem } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
+import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 
 const CustomMenuDropdown = ({
+  buttonMode,
   buttonType,
+  startIcon,
+  endIcon,
   buttonContent,
   menuItems,
   onMenuItemClick,
@@ -28,23 +32,29 @@ const CustomMenuDropdown = ({
   };
 
   const renderButton = () => {
+    console.log(buttonType, 'buttonType');
     const commonProps = {
       id: 'common-menu-button',
       'aria-controls': open ? 'common-menu' : undefined,
       'aria-haspopup': 'true',
       'aria-expanded': open ? 'true' : undefined,
       onClick: handleClick,
+      buttonType,
+      startIcon,
+      endIcon,
     };
 
-    return buttonType === 'customButtonIcon' ? (
+    return buttonMode === 'customButtonIcon' ? (
       <CustomButtonIcon {...commonProps}>{buttonContent}</CustomButtonIcon>
     ) : (
-      <CustomButton {...commonProps}>{buttonContent}</CustomButton>
+      <CustomButton {...commonProps}>
+        {buttonContent} <ChevronDownIcon className="dropdown-icon" />
+      </CustomButton>
     );
   };
 
   return (
-    <div>
+    <div className='custom-menu-dropdown-box'>
       {renderButton()}
       <Menu
         id="common-menu"
