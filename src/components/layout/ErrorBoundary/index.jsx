@@ -1,7 +1,5 @@
 import React, { Component } from 'react';
-import { Box, Typography } from '@mui/material';
-import ErrorBoundaryWrapper from './style';
-import { CustomSkewMainButton } from '../../common-ui/CustomButtons/CustomButton';
+import { Typography } from '@mui/material';
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -22,19 +20,12 @@ class ErrorBoundary extends Component {
     const { hasError } = this.state;
     const { children } = this.props;
 
-    const handleReload = () => {
-      window.location.reload();
-    };
+    // const handleReload = () => {
+    //   window.location.reload();
+    // };
 
     if (hasError) {
-      return (
-        <ErrorBoundaryWrapper>
-          <Typography variant="h3">Something went Wrong</Typography>
-          <Box className="content">
-            <CustomSkewMainButton onClick={handleReload}>Reload</CustomSkewMainButton>
-          </Box>
-        </ErrorBoundaryWrapper>
-      );
+      return <Typography variant="h3">Something went Wrong</Typography>;
     }
 
     return children;

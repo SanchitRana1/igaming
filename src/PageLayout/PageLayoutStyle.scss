@@ -1,0 +1,21 @@
+.page-layout {
+  overflow-x: hidden;
+
+  .page-wrapper {
+    width: 100%;
+    padding-top: calc(var(--headerHeight) + 1.25rem);
+    padding-left: var(--sideNavBarWidth);
+    transition: 200ms all ease-in-out;
+
+    &.sidenavbar-open {
+      padding-left: var(--sideNavBarWidthExpand);
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 101rem;
+      padding: 0 2rem;
+      margin: 0 auto;
+    }
+  }
+}

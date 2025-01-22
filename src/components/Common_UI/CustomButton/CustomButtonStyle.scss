@@ -1,0 +1,253 @@
+.base-btn {
+  min-width: unset !important;
+  min-height: 2.5rem !important;
+  border: 0 !important;
+  border-radius: 0.25rem !important;
+  font-family: "Lexend", serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  text-transform: capitalize !important;
+  text-decoration: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  padding: 0.5rem 1.5rem !important;
+  position: relative !important;
+  transition: 200ms all ease-in-out !important;
+
+  .MuiButton-icon {
+    transition: 200ms all ease-in-out !important;
+
+    &.MuiButton-startIcon {
+      margin-left: 0 !important;
+      margin-right: 0.5rem !important;
+    }
+
+    &.MuiButton-endIcon {
+      margin-left: 0.5rem !important;
+      margin-right: 0 !important;
+    }
+    
+    svg, img {
+      width: 0.75rem !important;
+      height: 0.75rem !important;
+      transition: 200ms all ease-in-out !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // PRIMARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.primary-btn {
+    --primary-btn-text: var(--white-1000) !important;
+    background-color: var(--primaryMain-1000) !important;
+    color: var(--primary-btn-text) !important;
+
+    svg {
+      fill: var(--primary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--primaryDark-1000) !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // SECONDARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.secondary-btn {
+    --secondary-btn-text: var(--oxfordBlue-1000) !important;
+    background-color: var(--secondaryMain-1000) !important;
+    color: var(--secondary-btn-text) !important;
+
+    svg {
+      fill: var(--secondary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--secondaryDark-1000) !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // TERTIARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.tertiary-btn {
+    --tertiary-btn-text: var(--white-1000) !important;
+    background-color: var(--tertiaryMain-1000) !important;
+    color: var(--tertiary-btn-text) !important;
+
+    svg {
+      fill: var(--tertiary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--tertiaryDark-1000) !important;
+    }
+  }
+  
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // TEXT BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.text-btn {
+    --text-btn-text: var(--white-1000) !important;
+    min-height: unset !important;
+    background-color: transparent !important;
+    color: var(--text-btn-text) !important;
+    padding: 0.125rem 0.375rem !important;
+
+    svg {
+      fill: var(--text-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--white-200) !important;
+    }
+  }
+  
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // DEFAULT BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.default-btn {
+    --default-btn-text: var(--white-1000) !important;
+    background-color: transparent !important;
+    color: var(--default-btn-text) !important;
+
+    svg {
+      fill: var(--default-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--white-200) !important;
+    }
+  }
+
+  &:hover:not(:disabled) {
+    transform: scale(0.95) !important;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.85) !important;
+  }
+
+  &:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+  }
+
+  @media screen and (max-width: 900.98px) {
+  }
+
+  @media screen and (max-width: 600.98px) {
+  }
+}
+
+.icon-base-btn {
+  width: 2.5rem !important;
+  min-width: 2.5rem !important;
+  height: 2.5rem !important;
+  border: 0 !important;
+  border-radius: 1.25rem !important;
+  text-decoration: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  padding: 0.625rem !important;
+  position: relative !important;
+  transition: 200ms all ease-in-out !important;
+
+  svg, img {
+    width: 1.125rem !important;
+    height: 1.125rem !important;
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // ICON PRIMARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.icon-primary-btn {
+    --primary-btn-text: var(--white-1000) !important;
+    background-color: var(--primaryMain-1000) !important;
+    color: var(--primary-btn-text) !important;
+
+    svg {
+      fill: var(--primary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--primaryDark-1000) !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // ICON SECONDARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.icon-secondary-btn {
+    --secondary-btn-text: var(--white-1000) !important;
+    background-color: var(--secondaryMain-1000) !important;
+    color: var(--secondary-btn-text) !important;
+
+    svg {
+      fill: var(--secondary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--secondaryDark-1000) !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // ICON TERTIARY BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.icon-tertiary-btn {
+    --tertiary-btn-text: var(--white-1000) !important;
+    background-color: var(--tertiaryMain-1000) !important;
+    color: var(--tertiary-btn-text) !important;
+
+    svg {
+      fill: var(--tertiary-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--tertiaryDark-1000) !important;
+    }
+  }
+  
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // ICON DEFAULT BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.icon-default-btn {
+    --default-btn-text: var(--white-1000) !important;
+    background-color: transparent !important;
+    color: var(--default-btn-text) !important;
+
+    svg {
+      fill: var(--default-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--white-200) !important;
+    }
+  }
+
+  &:hover:not(:disabled) {
+    transform: scale(0.95) !important;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.85) !important;
+  }
+
+  &:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+  }
+
+  @media screen and (max-width: 900.98px) {
+  }
+
+  @media screen and (max-width: 600.98px) {
+  }
+}

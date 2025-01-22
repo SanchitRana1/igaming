@@ -1,0 +1,73 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primaryLight-500) var(--primaryMain-250);
+}
+
+body {
+  background-color: var(--cetaceanBlue-1000);
+  font-family: "Lexend", serif;
+  color: var(--white-1000);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.MuiBadge-root .MuiBadge-badge {
+  background-color: var(--warning-1000);
+}
+
+.MuiBackdrop-root {
+  background-color: var(--black-500) !important;
+  background: linear-gradient(to bottom, var(--primaryMain-300), var(--secondaryMain-300));
+  backdrop-filter: blur(1px);
+}
+
+.MuiPopover-root.MuiMenu-root {
+  .MuiBackdrop-root {
+    background-color: transparent !important;
+    background: linear-gradient(to bottom, var(--primaryDark-150), var(--secondaryDark-150)) !important;
+    backdrop-filter: blur(0px) !important;
+  }
+
+  .MuiMenu-paper {
+    background-color: var(--oxfordBlue-1000);
+    border-radius: 0.5rem;
+
+    .MuiList-root {
+      background-color: inherit;
+      border: 1px solid var(--policeBlue-1000);
+      border-radius: inherit;
+
+      .MuiMenuItem-root {
+        font-family: 'Lexend', serif;
+        color: var(--white-1000);
+        font-size: 0.875rem;
+        line-height: 1.45;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: 200ms all ease-in-out;
+
+        &:hover {
+          background-color: var(--indigoRainbow-500);
+        }
+
+        &.active,
+        &.Mui-selected {
+          background-color: var(--indigoRainbow-1000);
+
+          &::before {
+            content: '';
+            width: 2px;
+            height: 100%;
+            background-color: var(--primaryMain-1000);
+            position: absolute;
+            top: 0;
+            left: 0;
+          }
+        }
+      }
+    }
+  }
+}
