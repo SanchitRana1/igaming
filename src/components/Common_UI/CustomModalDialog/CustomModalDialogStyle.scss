@@ -4,7 +4,9 @@
     .MuiDialog-paper {
       background-color: var(--oxfordBlue-1000);
       border-radius: 1.25rem;
-      padding-bottom: 1.5rem;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
       position: relative;
 
       .close-btn {
@@ -56,6 +58,59 @@
 
       .MuiDialogContent-root {
         padding: 1.25rem 1.25rem 0;
+        margin-bottom: 1.5rem;
+      }
+
+      .dialog-content-wrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .dialog-auth-bg-img {
+        margin: 0;
+      }
+    }
+  }
+}
+
+// LOGIN MODAL DIALOG STYLE
+.login-modal-dialog {
+	.MuiDialog-container {
+    .MuiDialog-paper {
+      .MuiDialogTitle-root {
+        background-color: transparent !important;
+      }
+
+      .dialog-auth-bg-img {
+        width: 100%;
+        max-width: 21.25rem;
+        background-image: url("../../../../public/assets/images/stock-images/auth-modal-bg-img.webp");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2.5rem 2rem;
+
+        .brand-logo {
+          width: 100%;
+          max-width: 5.875rem;
+          height: auto;
+          display: block;
+        }
+
+        .bi-logo {
+          width: 100%;
+          max-width: 15rem;
+          height: auto;
+          display: block;
+          margin: auto;
+        }
       }
     }
   }

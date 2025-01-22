@@ -35,6 +35,7 @@ const AuthSection = () => {
         open={open}
         fullWidth
         maxWidth={modalContent === 'Login' ? 'md' : 'sm'}
+        customModalDialog={modalContent === 'Login' ? 'login-modal-dialog' : ''}
         dialogTitleContent={
           modalContent === 'Login' ? (
             <Typography variant="h1" className="dialog-title-text">
@@ -42,13 +43,25 @@ const AuthSection = () => {
             </Typography>
           ) : modalContent === 'Register' ? (
             <Box className="brand-logo-box">
-              <img src='../../../../public/assets/images/stock-images/brand-logo.webp' alt='Brand Logo' />
+              <img src="../../../../public/assets/images/stock-images/brand-logo.webp" alt="Brand Logo" />
             </Box>
           ) : (
             <Typography variant="h1" className="dialog-title-text">
               Forgot Password
             </Typography>
           )
+        }
+        dialogAuthBgImage={
+          modalContent === 'Login' ? (
+            <>
+              <img
+                src="../../../../public/assets/images/stock-images/brand-logo.webp"
+                className="brand-logo"
+                alt="Brand Logo"
+              />
+              <img src="../../../../public/assets/images/stock-images/bi-logo.webp" className="bi-logo" alt="BI Logo" />
+            </>
+          ) : modalContent === 'Register' ? null : null
         }
       >
         {modalContent === 'Login' ? (
