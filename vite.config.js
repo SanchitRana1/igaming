@@ -7,7 +7,7 @@ import svgr from '@svgr/rollup';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [ react(), eslint(), svgr() ],
+  plugins: [react(), eslint(), svgr()],
   server: {
     hmr: {
       overlay: 'true',
@@ -19,10 +19,10 @@ export default defineConfig({
     // https: true,
     host: true, // needed for the Docker Container port mapping to work
     strictPort: true,
-    port: 8080,
+    port: 3000,
   },
   preview: {
-    port: 8080,
+    port: 3000,
   },
   build: {
     input: {
@@ -43,7 +43,7 @@ export default defineConfig({
             return hash.toString(36).substring(0, 8);
           }
           if (id.includes('node_modules')) {
-            return chunk(id.toString().split('node_modules/')[ 1 ].split('/')[ 0 ].toString());
+            return chunk(id.toString().split('node_modules/')[1].split('/')[0].toString());
           }
         },
       },
