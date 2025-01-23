@@ -1,10 +1,10 @@
 import { lazy } from 'react';
 import { ROUTE_PATHS } from './routesPath';
 
-const Profile = lazy(() => import('../pages/Account/Profile'));
-const Rewards = lazy(() => import('../pages/Rewards'));
-const Settings = lazy(() => import('../pages/Account/Settings'));
-const Transactions = lazy(() => import('../pages/Account/Transactions'));
+// const Profile = lazy(() => import('../pages/Account/Profile'));
+// const Rewards = lazy(() => import('../pages/Rewards'));
+// const Settings = lazy(() => import('../pages/Account/Settings'));
+// const Transactions = lazy(() => import('../pages/Account/Transactions'));
 const Affiliate = lazy(() => import('../pages/Affiliate'));
 
 const ResetPassword = lazy(() => import('../pages/ResetPassword'));
@@ -116,7 +116,7 @@ const routesList = [
   },
   {
     path: ROUTE_PATHS.REWARDS,
-    component: Rewards,
+    // component: Rewards,
     isPrivate: true,
     showHeader: false,
     showFooter: false,
@@ -168,14 +168,14 @@ const routesList = [
 export const accountRoutes = [
   {
     path: ROUTE_PATHS.PROFILE,
-    component: Profile,
+    // component: Profile,
     isPrivate: true,
     showHeader: false,
     showFooter: false,
   },
   {
     path: ROUTE_PATHS.TRANSACTIONS,
-    component: Transactions,
+    // component: Transactions,
     isPrivate: true,
     showHeader: false,
     showFooter: false,
@@ -183,7 +183,7 @@ export const accountRoutes = [
 
   {
     path: ROUTE_PATHS.SETTINGS,
-    component: Settings,
+    // component: Settings,
     isPrivate: true,
     showHeader: false,
     showFooter: false,

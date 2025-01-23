@@ -9,6 +9,7 @@ const CustomButton = ({
   disabled,
   onClick,
   loading,
+  component,
   disableRipple = false,
   startIcon,
   endIcon,
@@ -23,6 +24,7 @@ const CustomButton = ({
           disabled={disabled}
           onClick={onClick}
           loading={loading}
+          component={component}
           disableRipple={disableRipple}
           startIcon={startIcon}
           endIcon={endIcon}
@@ -41,6 +43,7 @@ const CustomButton = ({
           disabled={disabled}
           onClick={onClick}
           loading={loading}
+          component={component}
           disableRipple={disableRipple}
           startIcon={startIcon}
           endIcon={endIcon}
@@ -59,6 +62,7 @@ const CustomButton = ({
           disabled={disabled}
           onClick={onClick}
           loading={loading}
+          component={component}
           disableRipple={disableRipple}
           startIcon={startIcon}
           endIcon={endIcon}
@@ -77,6 +81,7 @@ const CustomButton = ({
           disabled={disabled}
           onClick={onClick}
           loading={loading}
+          component={component}
           disableRipple={disableRipple}
           startIcon={startIcon}
           endIcon={endIcon}
@@ -95,6 +100,7 @@ const CustomButton = ({
           disabled={disabled}
           onClick={onClick}
           loading={loading}
+          component={component}
           disableRipple={disableRipple}
           startIcon={startIcon}
           endIcon={endIcon}

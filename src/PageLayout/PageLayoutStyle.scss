@@ -1,6 +1,4 @@
 .page-layout {
-  overflow-x: hidden;
-
   .page-wrapper {
     width: 100%;
     padding-top: calc(var(--headerHeight) + 1.25rem);
@@ -11,10 +9,14 @@
       padding-left: var(--sideNavBarWidthExpand);
     }
 
+    .page-wrapper-inner {
+      padding: 0 2rem;
+      margin: 0 auto;
+    }
+
     .page-container {
       width: 100%;
       max-width: 101rem;
-      padding: 0 2rem;
       margin: 0 auto;
     }
   }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './HeaderStyle.scss';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Divider, Stack, Typography } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 import LoginForm from '../../Common_UI/AuthForms/LoginForm';
@@ -69,7 +69,11 @@ const AuthSection = () => {
             <LoginForm />
             <Box className="auth-form-box">
               <Box className="or-text-box">
-                <Typography component="span">Or continue with</Typography>
+                <Divider className="horizontal-line" />
+                <Typography component="span" className="text">
+                  Or continue with
+                </Typography>
+                <Divider className="horizontal-line" />
               </Box>
 
               <SocialAuthButtons />

@@ -10,6 +10,7 @@ const CustomButtonIcon = ({
 	disabled,
 	onClick,
 	loading,
+	component,
 	disableRipple = false,
 }) => {
 	switch (buttonType) {
@@ -21,6 +22,7 @@ const CustomButtonIcon = ({
 					disabled={disabled}
 					onClick={onClick}
           loading={loading}
+          component={component}
 					disableRipple={disableRipple}
 				>
 					{children}
@@ -36,6 +38,7 @@ const CustomButtonIcon = ({
 					disabled={disabled}
 					onClick={onClick}
           loading={loading}
+          component={component}
 					disableRipple={disableRipple}
 				>
 					{children}
@@ -51,6 +54,7 @@ const CustomButtonIcon = ({
 					disabled={disabled}
 					onClick={onClick}
           loading={loading}
+          component={component}
 					disableRipple={disableRipple}
 				>
 					{children}
@@ -66,6 +70,7 @@ const CustomButtonIcon = ({
 					disabled={disabled}
 					onClick={onClick}
           loading={loading}
+          component={component}
 					disableRipple={disableRipple}
 				>
 					{children}

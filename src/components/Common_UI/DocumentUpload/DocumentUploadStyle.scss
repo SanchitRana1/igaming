@@ -1,0 +1,112 @@
+.document-upload-wrap {
+  margin-bottom: 1.5rem;
+
+  .document-upload-box {
+    width: 100%;
+    background-color: var(--tertiaryMain-1000);
+    border: 2px dashed var(--blueYonder-1000);
+    border-radius: 0.5rem;
+    aspect-ratio: 266/111;
+    position: relative;
+
+    .document-upload-btn {
+      width: 100% !important;
+      height: 100% !important;
+      background-color: transparent !important;
+      border-radius: inherit !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      flex-direction: column !important;
+      gap: 0.75rem !important;
+
+      .icon-box {
+        width: 100%;
+        max-width: 6.75rem;
+        background-color: var(--primaryMain-1000);
+        border-radius: 20%;
+        aspect-ratio: 1/1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        svg {
+          width: 100%;
+          max-width: 3.75rem;
+          height: 100%;
+          max-height: 3.75rem;
+        }
+      }
+
+      &:hover:not(:disabled) {
+        transform: scale(1) !important;
+      }
+    
+      &:active:not(:disabled) {
+        transform: scale(1) !important;
+      }
+
+      &.hidden-opacity {
+        opacity: 0 !important;
+      }
+    }
+
+    .document-preview-box {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        object-fit: contain;
+        object-position: center;
+      }
+    }
+  }
+
+  // LABEL STYLE
+  .input-label-text {
+    color: var(--white-1000);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.45;
+    margin-bottom: 0.25rem;
+
+    .required-text {
+      color: var(--danger-1000);
+      font-size: 120%;
+      font-weight: 700;
+      line-height: 1;
+      margin-left: 0.25rem;
+    }
+  }
+
+  // HELPER STYLE
+  .helper-text {
+    color: var(--coolGrey-1000);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.45;
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  // ERROR STYLE
+  .error-text {
+    color: var(--danger-1000);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.45;
+    display: block;
+    margin-top: 0.25rem;
+  }
+}

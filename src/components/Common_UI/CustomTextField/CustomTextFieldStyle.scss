@@ -29,7 +29,7 @@
       line-height: 1.45;
       padding: 0;
       transition: 200ms all ease-in-out;
-  
+
       .MuiInputBase-input {
         height: unset;
         min-height: 2.375rem;
@@ -39,7 +39,7 @@
         line-height: inherit;
         padding: 0.5rem 0.75rem;
         transition: 200ms all ease-in-out;
-  
+
         &::placeholder {
           color: var(--white-500);
           font-size: inherit;
@@ -47,7 +47,7 @@
           line-height: inherit;
           opacity: 1;
         }
-        
+
         &::-ms-input-placeholder {
           color: var(--white-500);
           font-size: inherit;
@@ -66,7 +66,7 @@
         &:-webkit-autofill:active {
           box-shadow: 0 0 100px 100px transparent inset;
           -webkit-background-clip: text;
-          -webkit-text-fill-color: var(--white-1000);          
+          -webkit-text-fill-color: var(--white-1000);
         }
 
         &:-webkit-autofill:focus {
@@ -75,7 +75,7 @@
           -webkit-text-fill-color: var(--white-1000);
         }
       }
-      
+
       .MuiOutlinedInput-notchedOutline {
         border-width: 1px;
         border-color: var(--tertiaryMain-1000);
@@ -102,18 +102,18 @@
       .MuiSelect-icon {
         fill: var(--white-500);
       }
-  
+
       &:hover {
         background-color: var(--primaryMain-250);
-  
+
         .MuiOutlinedInput-notchedOutline {
           border-color: var(--primaryMain-1000);
         }
       }
-  
+
       &.Mui-focused {
         background-color: var(--secondaryMain-250);
-  
+
         .MuiOutlinedInput-notchedOutline {
           border-color: var(--secondaryMain-1000);
         }
@@ -182,5 +182,82 @@
       align-items: center;
       flex-direction: column;
     }
+  }
+
+  // DATE PICKER STYLE
+  .MuiStack-root {
+    overflow: unset;
+    padding: 0;
+
+    .MuiFormControl-root.custom-date-field {
+      width: 100%;
+
+      .MuiInputBase-root {
+        .MuiInputAdornment-root {
+          .MuiIconButton-root {
+            --default-btn-text: var(--white-500) !important;
+            background-color: transparent !important;
+            width: 2.5rem !important;
+            min-width: 2.5rem !important;
+            height: 2.5rem !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            color: var(--default-btn-text) !important;
+            text-decoration: none !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            cursor: pointer !important;
+            padding: 0.625rem !important;
+            margin: 0 !important;
+            position: relative !important;
+            transition: 200ms all ease-in-out !important;
+
+            svg, img {
+              width: 1.125rem !important;
+              height: 1.125rem !important;
+              fill: var(--default-btn-text) !important;
+            }
+
+            &:hover {
+              background-color: var(--white-200) !important;
+            }
+
+            &:hover:not(:disabled) {
+              transform: scale(0.95) !important;
+            }
+          
+            &:active:not(:disabled) {
+              transform: scale(0.85) !important;
+            }
+          
+            &:disabled {
+              opacity: 0.5 !important;
+              cursor: not-allowed !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // HELPER STYLE
+  .helper-text {
+    color: var(--coolGrey-1000);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.45;
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  // ERROR STYLE
+  .error-text {
+    color: var(--danger-1000);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.45;
+    display: block;
+    margin-top: 0.25rem;
   }
 }

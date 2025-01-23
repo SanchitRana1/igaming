@@ -10,6 +10,10 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import EyeShowIcon from '../../../assets/icons/Eye-Show';
@@ -24,6 +28,9 @@ const CustomTextField = ({
   onChange,
   required,
   disabled,
+  readOnly,
+  views,
+  maxDate,
   error,
   helperText,
   rows = '4',
@@ -38,6 +45,7 @@ const CustomTextField = ({
   labelPlacement,
   classCustomInputFieldBox,
   classCustomTextField,
+  classCustomDateField,
   classCustomSelectField,
   classCustomCheckboxField,
   classCustomCheckboxInput,
@@ -82,6 +90,7 @@ const CustomTextField = ({
             onChange={onChange}
             required={required}
             disabled={disabled}
+            readOnly={readOnly}
             error={error}
             helperText={helperText}
             rows={rows}
@@ -117,6 +126,7 @@ const CustomTextField = ({
             onChange={onChange}
             required={required}
             disabled={disabled}
+            readOnly={readOnly}
             error={error}
             helperText={helperText}
             rows={rows}
@@ -139,6 +149,62 @@ const CustomTextField = ({
               ),
             }}
           />
+        </Box>
+      );
+    }
+    
+    case 'dateField': {
+      return (
+        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+          {inputLabel && (
+            <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
+              {inputLabel}
+              {required && (
+                <Typography component="span" className="required-text">
+                  {requireString}
+                </Typography>
+              )}
+            </InputLabel>
+          )}
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DemoContainer components={['DatePicker']}>
+              <DatePicker
+                id={id}
+                fullWidth
+                variant="outlined"
+                placeholder={placeholder}
+                value={value}
+                defaultValue={defaultValue}
+                onChange={onChange}
+                required={required}
+                disabled={disabled}
+                readOnly={readOnly}
+                views={views}
+                maxDate={maxDate}
+                error={error}
+                helperText={helperText}
+                rows={rows}
+                maxRows={maxRows}
+                multiline={multiline}
+                className={`custom-text-field custom-date-field ${classCustomTextField}  ${classCustomDateField}`}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <CustomButtonIcon
+                        aria-label={showPassword ? 'hide the password' : 'display the password'}
+                        onClick={handleClickShowPassword}
+                        onMouseDown={handleMouseDownPassword}
+                        onMouseUp={handleMouseUpPassword}
+                        edge="end"
+                      >
+                        {showPassword ? <EyeHideIcon /> : <EyeShowIcon />}
+                      </CustomButtonIcon>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </DemoContainer>
+          </LocalizationProvider>
         </Box>
       );
     }
@@ -166,6 +232,7 @@ const CustomTextField = ({
             onChange={onChange}
             required={required}
             disabled={disabled}
+            readOnly={readOnly}
             error={error}
             helperText={helperText}
             className={`custom-text-field custom-select-field ${classCustomTextField} ${classCustomSelectField}`}
@@ -202,6 +269,7 @@ const CustomTextField = ({
             onChange={onChange}
             required={required}
             disabled={disabled}
+            readOnly={readOnly}
             icon={checkboxIcon}
             checkedIcon={checkboxCheckedIcon}
             labelPlacement={labelPlacement}

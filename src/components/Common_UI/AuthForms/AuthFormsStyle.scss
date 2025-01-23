@@ -27,12 +27,25 @@
   }
 
   .or-text-box {
-    color: var(--white-500);
-    font-size: 0.875rem;
-    font-weight: 400;
-    line-height: 1.45;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    overflow: hidden;
     margin: 1.5rem auto;
+    
+    .horizontal-line {
+      border-color: var(--white-500);
+      flex-grow: 1;
+    }
+
+    .text {
+      color: var(--white-500);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: center;
+    }
   }
 
   .form-switch-box {

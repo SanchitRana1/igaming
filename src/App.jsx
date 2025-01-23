@@ -8,8 +8,8 @@ import globalStore from './store/store';
 import Routes from './routes';
 import i18n from './i18n';
 import ToastWrapper from './components/layout/ToastWrapper';
-import "./CommonStyle.scss"
-import "./GlobalStyle.scss"
+import "./assets/CommonStyle.scss"
+import "./assets/GlobalStyle.scss"
 
 const App = () => (
   <I18nextProvider i18n={i18n}>
