@@ -1,0 +1,173 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+import { motion } from 'framer-motion';
+
+function samePageLinkNavigation(event) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.shiftKey
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function LinkTab({ selected, ...props }) {
+  return (
+    <Tab
+      component="a"
+      onClick={(event) => {
+        if (samePageLinkNavigation(event)) {
+          event.preventDefault();
+        }
+      }}
+      aria-current={selected ? 'page' : undefined}
+      {...props}
+    />
+  );
+}
+
+LinkTab.propTypes = {
+  selected: PropTypes.bool,
+};
+
+LinkTab.defaultProps = {
+  selected: false,
+};
+
+const CustomTabPanel = ({ children, value, index, ...other }) => (
+  <Box
+    className="custom-tab-panel"
+    role="tabpanel"
+    hidden={value !== index}
+    id={`tabpanel-${index}`}
+    aria-labelledby={`tab-${index}`}
+    {...other}
+  >
+    {value === index && (
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 50,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        exit={{
+          opacity: 0,
+          y: 50,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 300,
+          damping: 20,
+          duration: 0.6,
+        }}
+      >
+        {children}
+      </motion.div>
+    )}
+  </Box>
+);
+
+CustomTabPanel.propTypes = {
+  children: PropTypes.node,
+  value: PropTypes.number.isRequired,
+  index: PropTypes.number.isRequired,
+};
+
+CustomTabPanel.defaultProps = {
+  children: null,
+};
+
+const CustomTabs = ({
+  tabs,
+  onChange,
+  useButtonTabs,
+  tabPanels,
+  allowScrollButtonsMobile,
+  defaultValue,
+  disabled,
+  orientation = 'horizontal',
+}) => {
+  const [value, setValue] = React.useState(defaultValue);
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+    if (onChange) {
+      onChange(event, newValue);
+    }
+  };
+
+  return (
+    <Box className="tabs-box">
+      <Tabs
+        value={value}
+        onChange={handleChange}
+        variant="scrollable"
+        scrollButtons
+        allowScrollButtonsMobile={allowScrollButtonsMobile}
+        aria-label="scrollable tabs"
+        orientation={orientation}
+      >
+        {tabs.map((tab, index) =>
+          useButtonTabs ? (
+            <Tab key={tab.label} label={tab.label} disabled={disabled} {...tab.props} />
+          ) : (
+            <LinkTab
+              key={tab.label}
+              label={tab.label}
+              href={tab.href}
+              selected={value === index}
+              disabled={disabled}
+              {...tab.props}
+            />
+          )
+        )}
+      </Tabs>
+      {tabPanels &&
+        tabPanels.map((panel, index) => (
+          <CustomTabPanel key={panel.content} value={value} index={index}>
+            {panel.content}
+          </CustomTabPanel>
+        ))}
+    </Box>
+  );
+};
+
+CustomTabs.propTypes = {
+  tabs: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      href: PropTypes.string,
+      props: PropTypes.shape({}),
+    })
+  ).isRequired,
+  onChange: PropTypes.func,
+  useButtonTabs: PropTypes.bool,
+  tabPanels: PropTypes.arrayOf(
+    PropTypes.shape({
+      content: PropTypes.node.isRequired,
+    })
+  ),
+  allowScrollButtonsMobile: PropTypes.bool,
+  defaultValue: PropTypes.number,
+};
+
+CustomTabs.defaultProps = {
+  onChange: null,
+  useButtonTabs: false,
+  tabPanels: null,
+  allowScrollButtonsMobile: true,
+  defaultValue: 0,
+};
+
+export default CustomTabs;

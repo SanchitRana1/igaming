@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './AuthFormsStyle.scss';
-import { Box, LinearProgress, Typography } from '@mui/material';
+import { Box, Divider, LinearProgress, Typography } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import SocialAuthButtons from './SocialAuthButtons';
 import ChevronLeftIcon from '../../../assets/icons/Chevron-Left';
@@ -23,7 +23,7 @@ const RegisterForm = () => {
     { value: 'french', label: 'French' },
   ];
 
-  const [selectedValue, setSelectedValue] = useState("english");
+  const [selectedValue, setSelectedValue] = useState('english');
 
   const handleSelectChange = (event) => {
     setSelectedValue(event.target.value);
@@ -83,11 +83,30 @@ const RegisterForm = () => {
         </>
       ) : (
         <>
-          <SocialAuthButtons />
+          <CustomTextField inputType="textField" placeholder="Enter your username" inputLabel="Username" />
+          <CustomTextField inputType="textField" placeholder="Enter your email" inputLabel="Email" />
+          <CustomTextField inputType="passwordField" placeholder="Enter password" inputLabel="Password" />
+
           <CustomTextField
             inputType="checkboxField"
             checkboxLabel="I agree to the collection of information in cookies, I agree with Privacy Policy and with Terms of Use, Gambling isn't forbidden by my local authorities and I'm at least 18 years old."
           />
+
+          <Box className="btn-box">
+            <CustomButton buttonType="primary" fullWidth>
+              Register
+            </CustomButton>
+          </Box>
+
+          <Box className="or-text-box">
+            <Divider className="horizontal-line" />
+            <Typography component="span" className="text">
+              Or continue with
+            </Typography>
+            <Divider className="horizontal-line" />
+          </Box>
+
+          <SocialAuthButtons />
         </>
       )}
     </Box>

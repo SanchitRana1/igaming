@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './PageLayoutStyle.scss';
+import { Box } from '@mui/material';
 import { Outlet } from 'react-router-dom';
 import SideNavbar from '../components/layout/SideNavbar';
 import Header from '../components/layout/Header';
@@ -8,15 +9,17 @@ const PageLayout = ({ className }) => {
   const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(true);
 
   return (
-    <div className="page-layout">
+    <Box className="page-layout">
       <SideNavbar isSideNavbarOpen={isSideNavbarOpen} setIsSideNavbarOpen={setIsSideNavbarOpen} />
       <Header className={`${isSideNavbarOpen ? 'sidenavbar-open' : ''}`} />
-      <div className={`page-wrapper ${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${className}`}>
-        <div className="page-container">
-          <Outlet />
-        </div>
-      </div>
-    </div>
+      <Box className={`page-wrapper ${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${className}`}>
+        <Box className="page-wrapper-inner">
+          <Box className="page-container">
+            <Outlet />
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 
