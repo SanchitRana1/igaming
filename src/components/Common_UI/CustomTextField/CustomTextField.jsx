@@ -17,6 +17,7 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import EyeShowIcon from '../../../assets/icons/Eye-Show';
+import ErrorComponent from '../ErrorCompoent/ErrorComponent';
 
 const CustomTextField = ({
   id,
@@ -50,6 +51,8 @@ const CustomTextField = ({
   classCustomCheckboxField,
   classCustomCheckboxInput,
   classInputLabelText,
+  name,
+  onBlur,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -96,8 +99,11 @@ const CustomTextField = ({
             rows={rows}
             maxRows={maxRows}
             multiline={multiline}
+            name={name}
+            onBlur={onBlur}
             className={`custom-text-field ${classCustomTextField}`}
           />
+          {name && <ErrorComponent name={name} />}
         </Box>
       );
     }
@@ -132,6 +138,8 @@ const CustomTextField = ({
             rows={rows}
             maxRows={maxRows}
             multiline={multiline}
+            name={name}
+            onBlur={onBlur}
             className={`custom-text-field ${classCustomTextField}`}
             InputProps={{
               endAdornment: (
@@ -149,6 +157,7 @@ const CustomTextField = ({
               ),
             }}
           />
+          {name && <ErrorComponent name={name} />}
         </Box>
       );
     }
@@ -235,6 +244,8 @@ const CustomTextField = ({
             readOnly={readOnly}
             error={error}
             helperText={helperText}
+            name={name}
+            onBlur={onBlur}
             className={`custom-text-field custom-select-field ${classCustomTextField} ${classCustomSelectField}`}
           >
             {options.length > 0 ? (
@@ -247,6 +258,7 @@ const CustomTextField = ({
               <MenuItem disabled>No options available</MenuItem>
             )}
           </TextField>
+          {name && <ErrorComponent name={name} />}
         </Box>
       );
     }
@@ -273,12 +285,20 @@ const CustomTextField = ({
             icon={checkboxIcon}
             checkedIcon={checkboxCheckedIcon}
             labelPlacement={labelPlacement}
-            control={<Checkbox defaultChecked={defaultChecked} className={`custom-checkbox-input ${classCustomCheckboxInput}`} />}
+            control={
+              <Checkbox
+                defaultChecked={defaultChecked}
+                className={`custom-checkbox-input ${classCustomCheckboxInput}`}
+              />
+            }
             label={checkboxLabel}
             error={error}
             helperText={helperText}
+            name={name}
+            onBlur={onBlur}
             className={`custom-checkbox-field ${classCustomCheckboxField}`}
           />
+          {name && <ErrorComponent name={name} />}
         </Box>
       );
     }

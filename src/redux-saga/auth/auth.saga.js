@@ -1,305 +1,186 @@
-import { delay, put, takeLatest } from 'redux-saga/effects';
-
-import i18next from 'i18next';
+import { put, takeLatest } from 'redux-saga/effects';
+// import { showSuccessMessage } from '../../redux/toast/index';
+// import { setShowUserSignupPopup } from '../../redux/signup/index';
+// import Metamask from '../../services/metamask/index';
 import {
-  signUpStart,
-  signUpFailure,
   loginStart,
   loginSuccess,
   loginFailure,
-  logoutStart,
-  logoutSuccess,
-  logoutFailure,
-  forgotPasswordStart,
-  forgotPasswordSuccess,
-  forgotPasswordFailure,
-  resetAuthErrorSuccess,
-  codeVerificationStart,
-  setVerificationDetails,
-  codeVerificationFailure,
-  resendOTPSuccess,
-  resendOTPFailure,
-  resendOTPStart,
-  logoutWithoutApiCallStart,
-  signUpSuccess,
+  // logoutSuccess,
+  // logoutStart,
+  // logoutFailure,
+  // forgotPasswordStart,
+  // forgotPasswordSuccess,
+  // forgotPasswordFailure,
+  // setTokenSentStatus,
+  // verifyPasswordTokenStart,
+  // verifyPasswordTokenSuccess,
+  // verifyPasswordTokenFailure,
+  metamaskLoginStart,
+  metamaskLoginFailure,
+  metamaskLoginSuccess,
+  setUserLoginPopup,
+  setUserSignupPopup,
+  phantomLoginStart,
+  phantomLoginSuccess,
+  phantomLoginFailure,
+  // setUserLoginPopup,
 } from './auth.redux';
-import {
-  codeVerificationService,
-  forgetPasswordService,
-  loginService,
-  logoutService,
-  resendOTPService,
-  signUpService,
-} from '../../network/services/auth.service';
-import notify from '../../helpers/notify.helpers';
-import { navigateTo, resetLoginSignUpForgotPassState, toggleLoginModal, togglePinModal } from '../UI/UI.redux';
-import { removeAuthToken, setAuthToken } from '../../utils/tokenOps';
-import { clearResCache, notifyError } from '../../helpers/helper';
-import { getUserDataSuccess, getUserWalletsSuccess, resetUserData } from '../user/user.redux';
-import { resetKycData } from '../kyc/kyc.redux';
-import session from '../../utils/session';
-import { resetAffiliateState } from '../affiliate/affiliate.redux';
-import { stopMtsPolling } from '../sportsbook/mts/mts.redux';
-import { getCryptoAndFiatWallets } from '../../helpers/sportsbook-redux-saga-helper';
-import { removeLocalStorage } from '../../utils/storage';
-import { clearOdds } from '../sportsbook/betslip/betslip.redux';
-import { resetSettings } from '../sportsbook/setting/setting.redux';
+import { loginService } from '../../network/services/auth.service';
+import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import { signIn } from '../../helpers/cookie.helpers';
+import Metamask from './metamask.utils';
+import Phantom from './phantom.utils';
+// import authenticationService from '../../services/authentication/index';
+// import Phantom from '../../services/phantom/index';
 
-function* authWatcher() {
-  yield takeLatest(
-    [
-      signUpStart.type,
-      loginStart.type,
-      logoutStart.type,
-      logoutWithoutApiCallStart.type,
-      codeVerificationStart.type,
-      forgotPasswordStart.type,
-    ],
-    authWorker
-  );
-  yield takeLatest(resendOTPStart, resendOTPWorker);
-}
-
-function* resendOTPWorker(action) {
+function* loginWorker(action) {
   try {
-    const data = yield resendOTPService(action?.payload);
+    const { data, error } = yield loginService(action.payload);
     if (data) {
-      notify('SUCCESS', data?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_SUCCESSFULL'));
-      yield put(resendOTPSuccess(data));
+      const { accessToken, userId } = data;
+      signIn(accessToken);
+      openSuccessToaster({ message: 'Logged in successfully' });
+      yield put(loginSuccess(userId));
+      // window.location.href = "/";
     }
-    if (data?.errors) {
-      yield put(resendOTPFailure());
+
+    if (error) {
+      yield put(loginFailure(error));
     }
   } catch (error) {
-    notify('ERROR', error?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_FAILURE'));
-    yield put(resendOTPFailure());
+    yield put(loginFailure(error));
   }
 }
 
-function* authWorker(action) {
+// function* logoutWorker() {
+// 	try {
+// 		const { data, error } = yield authenticationService.logout();
+// 		if (data) {
+// 			yield put(logoutSuccess());
+// 			Phantom.disconnectWallet()
+// 			// yield Metamask.disconnectWallet()
+// 			signOut();
+// 			openSuccessToaster({ message: 'Logged out successfully' });
+// 		} else {
+// 			openErrorToaster({ message: error || 'Logged out Failed' });
+// 		}
+// 	} catch (error) {
+// 		yield put(logoutFailure());
+// 	}
+// }
+
+// function* forgetPasswordWorker(action) {
+// 	try {
+// 		const { data, error } = yield authenticationService.forgotPassword(
+// 			action.payload
+// 		);
+// 		if (data) {
+// 			openSuccessToaster({ message: 'Request Sent Successfully' });
+// 			yield put(forgotPasswordSuccess(data));
+// 			yield put(setTokenSentStatus({ status: true }));
+// 			// window.location.href = "/";
+// 		}
+
+// 		if (error) {
+// 			openErrorToaster({ message: error.message });
+// 			yield put(forgotPasswordFailure());
+// 		}
+// 	} catch (error) {
+// 		openErrorToaster({ message: error.message });
+// 		yield put(forgotPasswordFailure());
+// 	}
+// }
+
+// function* verifyPasswordTokenWorker(action) {
+// 	try {
+// 		const { data, error } = yield authenticationService.verifyPasswordToken(
+// 			action.payload
+// 		);
+// 		if (data) {
+// 			openSuccessToaster({ message: 'verified password token Successfully' });
+// 			yield put(verifyPasswordTokenSuccess(data));
+// 			window.location.href = '/';
+// 		}
+
+// 		if (error) {
+// 			openErrorToaster({ message: error || 'password token not verified' });
+// 			yield put(verifyPasswordTokenFailure());
+// 		}
+// 	} catch (error) {
+// 		openErrorToaster({ message: error || 'password token not verified' });
+// 		yield put(verifyPasswordTokenFailure());
+// 	}
+// }
+
+function* metamaskLoginWorker(action) {
   try {
-    switch (action.type) {
-      case signUpStart.type: {
-        let signupData = action.payload;
-        const affliateToken = localStorage.getItem('affliate');
-        if (affliateToken) {
-          signupData = { ...signupData, affliateToken };
-        }
-        const data = yield signUpService(signupData);
-        if (!data.errors?.length) {
-          clearResCache();
-          session.clearCasinoFavGames();
-          setAuthToken(data.user.token);
-          localStorage.removeItem('affliate');
-          localStorage.removeItem('unAuthorized');
-          yield put(resetLoginSignUpForgotPassState());
+    const { data, error } = yield Metamask.requestAccount(action.payload);
+    if (data === 'REDIRECTED_TO_MOBILE_APP') {
+      window.location.href = '/';
+      return;
+    }
+    if (data) {
+      const { token, userId } = data;
+      signIn(token);
+      openSuccessToaster({ message: 'Logged in with metamask successfully' });
+      yield put(loginSuccess(userId));
+      yield put(setUserLoginPopup(false));
+      yield put(setUserSignupPopup(false));
+      // yield put(setShowUserSignupPopup(false));
+      // const { token, resToken, isMetaMaskUser, walletAddress, betToken } = data;
 
-          yield put(
-            setVerificationDetails({
-              message: i18next.t('LOGIN_SIGNUP.EMAIL_VERIFICATION'),
-              verificationDetails: data?.user,
-            })
-          );
-          notify('SUCCESS', i18next.t('LOGIN_SIGNUP.EMAIL_VERIFICATION'));
-          yield put(togglePinModal());
-
-          // notify('SUCCESS', i18next.t('LOGIN_SIGNUP.SIGNUP_SUCCESSFULL'));
-          yield put(signUpSuccess());
-          // yield put(
-          //   getUserDataSuccess({
-          //     userData: data?.user,
-          //     walletAmount: demoWallet?.['3']?.totalAmount,
-          //     activeWallet: demoWallet?.['3'],
-          //   })
-          // );
-        }
-        if (data.errors) {
-          yield put(signUpFailure());
-        }
-        break;
-      }
-
-      case codeVerificationStart.type: {
-        const data = yield codeVerificationService(action.payload);
-        if (data?.error) {
-          yield put(codeVerificationFailure());
-        } else {
-          setAuthToken(data?.user.token);
-          yield put(
-            getUserDataSuccess({
-              userData: data?.user,
-              // walletAmount: activeWallet?.totalAmount,
-              // activeWallet,
-            })
-          );
-          const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(data?.user?.wallets);
-          yield put(
-            getUserWalletsSuccess({
-              isFiat: !!action.payload?.isFiat,
-              wallets,
-              fiatWallets,
-              activeWallet,
-              activeFiatWallet,
-            })
-          );
-          notify('SUCCESS', i18next.t('LOGIN_SIGNUP.LOGIN_SUCCESSFULL'));
-          yield put(resetLoginSignUpForgotPassState());
-          togglePinModal();
-        }
-
-        break;
-      }
-
-      case loginStart.type: {
-        const data = yield loginService(action.payload);
-        if (data?.errors) {
-          yield put(loginFailure());
-        } else {
-          yield put(loginSuccess());
-          localStorage.removeItem('affliate');
-          localStorage.removeItem('unAuthorized');
-          if (data?.user?.emailVerified && !data?.user?.isTwoFactor && data?.user?.token) {
-            clearResCache();
-            session.clearCasinoFavGames();
-            setAuthToken(data?.user.token);
-            if (!data?.errors?.length) {
-              // const activeWallet = getDefaultWallet(data?.user?.wallets);
-              yield put(
-                getUserDataSuccess({
-                  userData: data?.user,
-                  // walletAmount: activeWallet?.totalAmount,
-                  // activeWallet,
-                })
-              );
-              const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(
-                data?.user?.wallets
-              );
-              yield put(
-                getUserWalletsSuccess({
-                  isFiat: !!action.payload?.isFiat,
-                  wallets,
-                  fiatWallets,
-                  activeWallet,
-                  activeFiatWallet,
-                })
-              );
-              notify('SUCCESS', i18next.t('LOGIN_SIGNUP.LOGIN_SUCCESSFULL'));
-              yield put(resetLoginSignUpForgotPassState());
-            }
-          } else {
-            if (!data?.user?.emailVerified) {
-              yield put(
-                setVerificationDetails({
-                  message: i18next.t('LOGIN_SIGNUP.EMAIL_VERIFICATION'),
-                  verificationDetails: data?.user,
-                })
-              );
-              notify('SUCCESS', i18next.t('LOGIN_SIGNUP.EMAIL_VERIFICATION'));
-            } else if (data?.user?.isTwoFactor) {
-              yield put(
-                setVerificationDetails({
-                  message: i18next.t('LOGIN_SIGNUP.2FA_MESSAGE'),
-                  verificationDetails: data?.user,
-                })
-              );
-              notify('SUCCESS', i18next.t('LOGIN_SIGNUP.2FA_MESSAGE'));
-            }
-            yield put(toggleLoginModal());
-            yield put(togglePinModal());
-          }
-        }
-
-        break;
-      }
-
-      case logoutStart.type: {
-        const data = yield logoutService();
-        if (data) {
-          yield put(resetSettings());
-          removeAuthToken();
-          clearResCache();
-          session.clearCasinoFavGames();
-          yield delay(500);
-          yield put(logoutSuccess());
-          yield put(resetUserData());
-          yield put(resetKycData());
-          yield put(navigateTo('/casino'));
-          yield delay(500);
-          yield put(resetAuthErrorSuccess());
-          yield put(resetAffiliateState());
-          yield put(stopMtsPolling());
-          yield put(clearOdds());
-          removeLocalStorage('fiatCurrency');
-          removeLocalStorage('currency');
-          notify('SUCCESS', i18next.t('LOGIN_SIGNUP.LOGOUT_SUCCESSFULL'));
-        }
-        if (data?.errors) {
-          yield put(loginFailure());
-        }
-        break;
-      }
-      case logoutWithoutApiCallStart.type: {
-        removeAuthToken();
-        clearResCache();
-        yield put(toggleLoginModal(true));
-        session.clearCasinoFavGames();
-        yield delay(500);
-        yield put(logoutSuccess());
-        yield put(resetUserData());
-        yield put(resetKycData());
-        yield put(navigateTo('/casino'));
-        yield delay(500);
-        yield put(resetAuthErrorSuccess());
-        yield put(resetAffiliateState());
-        yield put(stopMtsPolling());
-        yield put(clearOdds());
-        removeLocalStorage('fiatCurrency');
-        removeLocalStorage('currency');
-        // yield put(toggleLoginModal(true));
-        break;
-      }
-      case forgotPasswordStart.type: {
-        const data = yield forgetPasswordService(action.payload);
-        if (data) {
-          yield put(forgotPasswordSuccess());
-        }
-        if (data?.errors) {
-          yield put(forgotPasswordFailure());
-        }
-        break;
-      }
-
-      default:
-        break;
+      // yield put(showSuccessMessage({ tKey: "HEADER.METAMASK_LOGIN_SUCCESS" }));
+      yield put(metamaskLoginSuccess());
+    }
+    if (error) {
+      // alert("Error");
+      openErrorToaster({ message: error.message });
+      yield put(metamaskLoginFailure());
     }
   } catch (error) {
-    switch (action.type) {
-      case signUpStart.type: {
-        yield put(signUpFailure());
-        break;
-      }
-      case codeVerificationStart.type: {
-        yield put(codeVerificationFailure());
-        break;
-      }
-      case loginStart.type: {
-        yield put(loginFailure());
-        break;
-      }
-      case logoutStart.type: {
-        yield put(logoutFailure());
-        break;
-      }
-      case forgotPasswordStart.type: {
-        yield put(forgotPasswordFailure());
-        break;
-      }
-
-      default:
-        break;
-    }
-    notifyError(error);
+    // alert("Error");
+    openErrorToaster({ message: error.message });
+    yield put(metamaskLoginFailure());
   }
 }
 
-export default authWatcher;
+function* phantomLoginWorker(action) {
+  try {
+    yield Phantom.disconnectWallet();
+    const { data, error } = yield Phantom.connectToPhantom(action.payload);
+    if (data) {
+      const { token, userId } = data;
+      signIn(token);
+      openSuccessToaster({ message: 'Logged in with phantom successfully' });
+      yield put(loginSuccess(userId));
+      yield put(setUserLoginPopup(false));
+      yield put(setUserLoginPopup(false));
+      yield put(setUserSignupPopup(false));
+      // const { token, resToken, isMetaMaskUser, walletAddress, betToken } = data;
+
+      // yield put(showSuccessMessage({ tKey: 'HEADER.METAMASK_LOGIN_SUCCESS' }));
+      yield put(phantomLoginSuccess());
+    }
+    if (error) {
+      // alert("Error");
+      openErrorToaster({ message: error.message });
+      yield put(phantomLoginFailure());
+    }
+  } catch (error) {
+    // alert("Error");
+    openErrorToaster({ message: error.message });
+    yield put(phantomLoginFailure());
+  }
+}
+
+function* authenticationWatcher() {
+  yield takeLatest(loginStart.type, loginWorker);
+  // yield takeLatest(logoutStart.type, logoutWorker);
+  // yield takeLatest(forgotPasswordStart.type, forgetPasswordWorker);
+  // yield takeLatest(verifyPasswordTokenStart.type, verifyPasswordTokenWorker);
+  yield takeLatest(metamaskLoginStart.type, metamaskLoginWorker);
+  yield takeLatest(phantomLoginStart.type, phantomLoginWorker);
+}
+
+export default authenticationWatcher;
