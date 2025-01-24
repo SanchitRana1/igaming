@@ -3,7 +3,7 @@ import Decimal from 'decimal.js-light';
 /* ==========================================================================
 LocalStorage / Cookie data
 ========================================================================== */
-export const TOKEN = 'isLoggedIn';
+export const TOKEN = 'AccessToken';
 export const LANGUAGE = 'operator_language';
 export const WALLETSETTING = 'operator_walletSetting';
 export const CHAT = 'chat';

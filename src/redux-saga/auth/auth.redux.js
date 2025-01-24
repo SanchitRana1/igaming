@@ -1,145 +1,111 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { getAuthToken } from '../../utils/tokenOps';
 
 const initialState = {
-  signupLoading: false,
-  loginLoading: false,
-  logoutLoading: false,
-  forgotLoading: false,
-  success: '',
-  error: '',
-  codeVerificationLoading: false,
-  codeVerificationSuccess: false,
-  verificationDetails: null,
+  loading: false,
+  isLoggedIn: !!getAuthToken(),
+  success: false,
+  loginData: null,
+  forgotPasswordLoading: false,
+  forgotPassword: null,
+  tokenSent: false,
+  showUserLoginPopup: false,
+  showUserSignupPopup: false,
+  metamaskLoading: false,
+  metamaskAddress: '',
+  phantomAddress: '',
+  phantomLoading: false,
+  modalContent: '',
 };
 
-const authSlice = createSlice({
+const authenticationSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    signUpStart: (state) => {
-      state.signupLoading = true;
-      // state.success = initialState.success;
-      // state.error = initialState.error;
-    },
-    signUpSuccess: (state) => {
-      state.signupLoading = false;
-      // state.codeVerificationLoading = false;
-      // state.userData = action.payl oad;
-      // state.success = true;
-      // state.error = false;
-    },
-    signUpFailure: (state) => {
-      state.signupLoading = false;
-      // state.success = false;
-      // state.error = true;
-    },
-    loginStart: (state) => {
-      state.loginLoading = true;
-      // state.success = initialState.success;
-    },
-    loginSuccess: (state) => {
-      state.loginLoading = false;
-      state.codeVerificationLoading = false;
-      // state.success = true;
-    },
-    loginFailure: (state) => {
-      // state.success = false;
-      state.loginLoading = false;
-    },
-    logoutWithoutApiCallStart: () => {},
-    logoutStart: (state) => {
-      state.logoutLoading = true;
-      state.success = initialState.success;
-      state.error = initialState.error;
-    },
-    logoutSuccess: (state) => {
-      state.logoutLoading = false;
-      state.success = 'LOGOUT_SUCCESS';
-      // state.error = false;
-    },
-    logoutFailure: (state) => {
-      state.logoutLoading = false;
-      // state.success = false;
-      // state.error = true;
-    },
-    forgotPasswordStart: (state) => {
-      state.forgotLoading = true;
-      state.success = initialState.success;
-      state.error = initialState.error;
-    },
-    forgotPasswordSuccess: (state) => {
-      state.forgotLoading = false;
-      state.success = 'FORGOT_PASSWORD';
-      state.error = initialState.error;
-    },
-    forgotPasswordFailure: (state) => {
-      state.forgotLoading = false;
-      state.success = initialState.success;
-      state.error = 'FORGOT_PASSWORD';
-    },
-    resetAuthErrorSuccess: (state) => {
-      state.success = initialState.success;
-      state.error = initialState.error;
-    },
-    codeVerificationStart: (state) => {
-      state.codeVerificationLoading = true;
-      state.success = initialState.success;
-      state.error = initialState.error;
-    },
-    codeVerificationSuccess: (state) => {
-      state.codeVerificationLoading = false;
-      state.success = 'VERIFICATION_SUCCESS';
-    },
-    codeVerificationFailure: (state) => {
-      state.codeVerificationLoading = false;
-    },
-    resendOTPStart: (state) => {
-      state.loginLoading = false;
-      state.signupLoading = false;
-      state.codeVerificationLoading = false;
-      state.resendOTPLoading = true;
-      state.resendOTPSuccess = false;
-      state.success = initialState.success;
-      state.error = initialState.error;
-    },
-    resendOTPSuccess: (state) => {
-      state.resendOTPLoading = false;
-      state.resendOTPSuccess = true;
-      state.success = 'RESEND_OTP_SUCCESS';
-    },
-    resendOTPFailure: (state) => {
-      state.resendOTPLoading = false;
-      state.resendOTPSuccess = false;
-    },
-    setVerificationDetails: (state, action) => {
-      state.verificationMessage = action?.payload?.message;
-      state.verificationDetails = action?.payload?.verificationDetails;
-    },
+    loginStart: (state) => ({ ...state, loading: true }),
+    loginSuccess: (state, action) => ({
+      ...state,
+      loading: false,
+      success: true,
+      isLoggedIn: true,
+      loginData: action.payload,
+    }),
+    loginFailure: (state) => ({ ...state, loading: false, isLoggedIn: false }),
+
+    logoutStart: (state) => ({ ...state, loading: true }),
+    logoutSuccess: (state) => ({ ...state, loading: false, isLoggedIn: false }),
+    logoutFailure: (state) => ({ ...state, loading: false }),
+    setModalContent: (state, action) => ({ ...state, modalContent: action.payload }),
+    setUserLoginPopup: (state, action) => ({ ...state, showUserLoginPopup: action.payload }),
+    setUserSignupPopup: (state, action) => ({ ...state, showUserSignupPopup: action.payload }),
+
+    forgotPasswordStart: (state) => ({ ...state, forgotPasswordLoading: true }),
+    forgotPasswordSuccess: (state, action) => ({
+      ...state,
+      forgotPassword: action.payload,
+      forgotPasswordLoading: false,
+    }),
+    forgotPasswordFailure: (state) => ({ ...state, forgotPasswordLoading: false }),
+
+    setTokenSentStatus: (state, action) => ({ ...state, tokenSent: action.payload.status }),
+
+    verifyPasswordTokenStart: (state) => ({ ...state, verifyPasswordLoading: true }),
+    verifyPasswordTokenSuccess: (state) => ({ ...state, verifyPasswordLoading: false }),
+    verifyPasswordTokenFailure: (state) => ({ ...state, verifyPasswordLoading: false }),
+
+    metamaskLoginStart: (state) => ({ ...state, metamaskLoading: true }),
+    metamaskLoginSuccess: (state, action) => ({
+      ...state,
+      metamaskLoading: false,
+      metamaskLoggedIn: true,
+      metamaskAddress: action.payload,
+    }),
+    metamaskLoginFailure: (state) => ({
+      ...state,
+      metamaskLoading: false,
+      metamaskLoggedIn: false,
+      metamaskAddress: '',
+    }),
+
+    phantomLoginStart: (state) => ({ ...state, phantomLoading: true }),
+    phantomLoginSuccess: (state, action) => ({
+      ...state,
+      phantomLoading: false,
+      phantomLoggedIn: true,
+      phantomAddress: action.payload,
+    }),
+    phantomLoginFailure: (state) => ({
+      ...state,
+      phantomLoading: false,
+      phantomLoggedIn: false,
+      phantomAddress: '',
+    }),
   },
 });
 
 export const {
-  signUpStart,
-  signUpSuccess,
-  signUpFailure,
   loginStart,
   loginSuccess,
   loginFailure,
   logoutStart,
   logoutSuccess,
   logoutFailure,
+  setUserLoginPopup,
+  setUserSignupPopup,
   forgotPasswordStart,
   forgotPasswordSuccess,
   forgotPasswordFailure,
-  resetAuthErrorSuccess,
-  codeVerificationStart,
-  codeVerificationSuccess,
-  codeVerificationFailure,
-  setVerificationDetails,
-  resendOTPStart,
-  resendOTPFailure,
-  resendOTPSuccess,
-  logoutWithoutApiCallStart,
-} = authSlice.actions;
+  setTokenSentStatus,
+  verifyPasswordTokenStart,
+  verifyPasswordTokenSuccess,
+  verifyPasswordTokenFailure,
+  metamaskLoginStart,
+  metamaskLoginSuccess,
+  metamaskLoginFailure,
+  phantomLoginStart,
+  phantomLoginSuccess,
+  phantomLoginFailure,
+  setModalContent,
+} = authenticationSlice.actions;
 
-export default authSlice.reducer;
+export default authenticationSlice.reducer;

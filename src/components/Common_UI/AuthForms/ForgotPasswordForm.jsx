@@ -10,8 +10,7 @@ const ForgotPasswordForm = () => {
   return (
     <Box className="auth-form-box auth-forgot-password-form-box">
       <CustomTextField inputType="textField" placeholder="Enter your email" inputLabel="Email" />
-
-      <Box className="btn-box" sx={{ mb: "0 !important" }}>
+      <Box className="btn-box" sx={{ mb: '0 !important' }}>
         <CustomButton buttonType="primary" fullWidth>
           Recover Password
         </CustomButton>

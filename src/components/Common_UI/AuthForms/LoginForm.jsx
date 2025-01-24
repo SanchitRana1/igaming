@@ -11,10 +11,9 @@ const LoginForm = () => {
     <Box className="auth-form-box auth-login-form-box">
       <CustomTextField inputType="textField" placeholder="Enter your email" inputLabel="Email" />
       <CustomTextField inputType="passwordField" placeholder="Enter password" inputLabel="Password" />
-
       <Box className="btn-box">
         <CustomButton buttonType="primary" fullWidth>
-          Login
+          Login fdsdf
         </CustomButton>
       </Box>
     </Box>
