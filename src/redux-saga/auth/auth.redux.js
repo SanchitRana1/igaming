@@ -9,35 +9,50 @@ const initialState = {
   forgotPasswordLoading: false,
   forgotPassword: null,
   tokenSent: false,
-  showUserLoginPopup: false,
-  showUserSignupPopup: false,
   metamaskLoading: false,
   metamaskAddress: '',
   phantomAddress: '',
   phantomLoading: false,
   modalContent: '',
+  signupData: null,
+  signupLoading: false,
+  openAuthPopUp: false,
 };
 
 const authenticationSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    setOpenAuthPopup: (state, action) => ({ ...state, openAuthPopUp: action.payload }),
     loginStart: (state) => ({ ...state, loading: true }),
     loginSuccess: (state, action) => ({
       ...state,
       loading: false,
       success: true,
       isLoggedIn: true,
-      loginData: action.payload,
+      openAuthPopUp: false,
+      loginData: action?.payload,
     }),
-    loginFailure: (state) => ({ ...state, loading: false, isLoggedIn: false }),
+    loginFailure: (state, action) => ({
+      ...state,
+      loading: false,
+      isLoggedIn: false,
+      loginData: action.payload?.status === 401 ? 'INVALID_CREDNTIALS' : action?.payload,
+    }),
+    setLoginData: (state, action) => ({ ...state, loginData: action.payload }),
+
+    signupStart: (state) => ({ ...state, signupLoading: true }),
+    signupSuccess: (state, action) => ({
+      ...state,
+      signupData: action.payload,
+      signupLoading: false,
+    }),
+    signupFailure: (state) => ({ ...state, signupLoading: false }),
 
     logoutStart: (state) => ({ ...state, loading: true }),
     logoutSuccess: (state) => ({ ...state, loading: false, isLoggedIn: false }),
     logoutFailure: (state) => ({ ...state, loading: false }),
     setModalContent: (state, action) => ({ ...state, modalContent: action.payload }),
-    setUserLoginPopup: (state, action) => ({ ...state, showUserLoginPopup: action.payload }),
-    setUserSignupPopup: (state, action) => ({ ...state, showUserSignupPopup: action.payload }),
 
     forgotPasswordStart: (state) => ({ ...state, forgotPasswordLoading: true }),
     forgotPasswordSuccess: (state, action) => ({
@@ -90,8 +105,6 @@ export const {
   logoutStart,
   logoutSuccess,
   logoutFailure,
-  setUserLoginPopup,
-  setUserSignupPopup,
   forgotPasswordStart,
   forgotPasswordSuccess,
   forgotPasswordFailure,
@@ -106,6 +119,11 @@ export const {
   phantomLoginSuccess,
   phantomLoginFailure,
   setModalContent,
+  signupStart,
+  signupSuccess,
+  signupFailure,
+  setOpenAuthPopup,
+  setLoginData,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;

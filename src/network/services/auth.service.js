@@ -7,40 +7,26 @@ import { microServices } from '../apis/microservice';
  * @param {object} data - object contains username and password
  */
 export const loginService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/user/login',
-    {
-      server: microServices.SERVICE_URL_1,
-    },
-    data
-  );
+  axiosInstanceService(METHOD_TYPES.post, '/user/login', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
+
+export const signupService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/signup', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
 
 /**
  * Service to do logout
  */
 // export const logoutService = () => ({});
-export const logoutService = () =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/user/logout',
-
-    {
-      server: microServices.SERVICE_URL_1,
-    },
-    {}
-  );
-
-export const signUpService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/user/signup',
-    {
-      server: microServices.SERVICE_URL_1,
-      handlerEnabled: false,
-    },
-    data
-  );
+export const logoutService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/logout', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
 
 export const forgetPasswordService = (data) =>
   axiosInstanceService(
@@ -70,13 +56,10 @@ export const getUserUpdatedInfo = () =>
 
 export const forgotPassword = (data) =>
   axiosInstanceService(
-    METHOD_TYPES.get,
-    '/user/get-user',
+    METHOD_TYPES.post,
+    '/user/forgotPassword',
     {
       server: microServices.SERVICE_URL_1,
-      // handlerEnabled: false,
-      // loader: LOADER_HANDLER_TYPES.submit,
-      // successMessage: SuccessMessage.login,
     },
     data
   );

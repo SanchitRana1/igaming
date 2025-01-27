@@ -1,6 +1,4 @@
 import { put, takeLatest } from 'redux-saga/effects';
-// import { showSuccessMessage } from '../../redux/toast/index';
-// import { setShowUserSignupPopup } from '../../redux/signup/index';
 // import Metamask from '../../services/metamask/index';
 import {
   loginStart,
@@ -9,9 +7,9 @@ import {
   // logoutSuccess,
   // logoutStart,
   // logoutFailure,
-  // forgotPasswordStart,
-  // forgotPasswordSuccess,
-  // forgotPasswordFailure,
+  forgotPasswordStart,
+  forgotPasswordSuccess,
+  forgotPasswordFailure,
   // setTokenSentStatus,
   // verifyPasswordTokenStart,
   // verifyPasswordTokenSuccess,
@@ -19,34 +17,30 @@ import {
   metamaskLoginStart,
   metamaskLoginFailure,
   metamaskLoginSuccess,
-  setUserLoginPopup,
-  setUserSignupPopup,
   phantomLoginStart,
   phantomLoginSuccess,
   phantomLoginFailure,
-  // setUserLoginPopup,
+  signupStart,
+  signupSuccess,
+  signupFailure,
 } from './auth.redux';
-import { loginService } from '../../network/services/auth.service';
+import { forgotPassword, loginService, signupService } from '../../network/services/auth.service';
 import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
 import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
 import Phantom from './phantom.utils';
+import { translateLanguage } from '../../translation';
 // import authenticationService from '../../services/authentication/index';
 // import Phantom from '../../services/phantom/index';
 
 function* loginWorker(action) {
   try {
-    const { data, error } = yield loginService(action.payload);
-    if (data) {
-      const { accessToken, userId } = data;
+    const result = yield loginService(action.payload);
+    const { accessToken, user } = result;
+    if (accessToken) {
       signIn(accessToken);
-      openSuccessToaster({ message: 'Logged in successfully' });
-      yield put(loginSuccess(userId));
-      // window.location.href = "/";
-    }
-
-    if (error) {
-      yield put(loginFailure(error));
+      openSuccessToaster({ message: translateLanguage('loggedSuccessfully') });
+      yield put(loginSuccess(user));
     }
   } catch (error) {
     yield put(loginFailure(error));
@@ -70,27 +64,45 @@ function* loginWorker(action) {
 // 	}
 // }
 
-// function* forgetPasswordWorker(action) {
-// 	try {
-// 		const { data, error } = yield authenticationService.forgotPassword(
-// 			action.payload
-// 		);
-// 		if (data) {
-// 			openSuccessToaster({ message: 'Request Sent Successfully' });
-// 			yield put(forgotPasswordSuccess(data));
-// 			yield put(setTokenSentStatus({ status: true }));
-// 			// window.location.href = "/";
-// 		}
+function* signupWorker(action) {
+  try {
+    const result = yield signupService(action.payload);
+    console.log(result);
+    const { data, error } = result;
+    if (data) {
+      const { accessToken, userId } = data;
+      signIn(accessToken);
+      openSuccessToaster({ message: translateLanguage('loggedSuccessfully') });
+      yield put(signupSuccess(userId));
+      // window.location.href = "/";
+    }
+    if (error) {
+      yield put(signupFailure(error));
+    }
+  } catch (error) {
+    yield put(signupFailure(error));
+  }
+}
 
-// 		if (error) {
-// 			openErrorToaster({ message: error.message });
-// 			yield put(forgotPasswordFailure());
-// 		}
-// 	} catch (error) {
-// 		openErrorToaster({ message: error.message });
-// 		yield put(forgotPasswordFailure());
-// 	}
-// }
+function* forgetPasswordWorker(action) {
+  try {
+    const { data, error } = yield forgotPassword(action.payload);
+    if (data) {
+      // openSuccessToaster({ message: 'Request Sent Successfully' });
+      yield put(forgotPasswordSuccess(data));
+      // yield put(setTokenSentStatus({ status: true }));
+      // window.location.href = "/";
+    }
+
+    if (error) {
+      openErrorToaster({ message: error.message });
+      yield put(forgotPasswordFailure());
+    }
+  } catch (error) {
+    openErrorToaster({ message: error?.message });
+    yield put(forgotPasswordFailure());
+  }
+}
 
 // function* verifyPasswordTokenWorker(action) {
 // 	try {
@@ -125,9 +137,6 @@ function* metamaskLoginWorker(action) {
       signIn(token);
       openSuccessToaster({ message: 'Logged in with metamask successfully' });
       yield put(loginSuccess(userId));
-      yield put(setUserLoginPopup(false));
-      yield put(setUserSignupPopup(false));
-      // yield put(setShowUserSignupPopup(false));
       // const { token, resToken, isMetaMaskUser, walletAddress, betToken } = data;
 
       // yield put(showSuccessMessage({ tKey: "HEADER.METAMASK_LOGIN_SUCCESS" }));
@@ -154,9 +163,6 @@ function* phantomLoginWorker(action) {
       signIn(token);
       openSuccessToaster({ message: 'Logged in with phantom successfully' });
       yield put(loginSuccess(userId));
-      yield put(setUserLoginPopup(false));
-      yield put(setUserLoginPopup(false));
-      yield put(setUserSignupPopup(false));
       // const { token, resToken, isMetaMaskUser, walletAddress, betToken } = data;
 
       // yield put(showSuccessMessage({ tKey: 'HEADER.METAMASK_LOGIN_SUCCESS' }));
@@ -177,7 +183,8 @@ function* phantomLoginWorker(action) {
 function* authenticationWatcher() {
   yield takeLatest(loginStart.type, loginWorker);
   // yield takeLatest(logoutStart.type, logoutWorker);
-  // yield takeLatest(forgotPasswordStart.type, forgetPasswordWorker);
+  yield takeLatest(signupStart.type, signupWorker);
+  yield takeLatest(forgotPasswordStart.type, forgetPasswordWorker);
   // yield takeLatest(verifyPasswordTokenStart.type, verifyPasswordTokenWorker);
   yield takeLatest(metamaskLoginStart.type, metamaskLoginWorker);
   yield takeLatest(phantomLoginStart.type, phantomLoginWorker);

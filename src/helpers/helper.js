@@ -6,7 +6,6 @@ import i18next from 'i18next';
 import Decimal from 'decimal.js-light';
 import { PREVENT_SYMBOLS } from '../constants';
 import notify from './notify.helpers';
-import { cacheStorage } from '../network/apis/microservice';
 import { playAudio } from '../utils/audioUtils';
 // import { playAudio } from '../utils/audioUtils';
 
@@ -78,10 +77,6 @@ export const objectToFormData = (obj) => {
   });
 
   return formData;
-};
-
-export const clearResCache = () => {
-  cacheStorage.data = {};
 };
 
 export const generateRandomKey = () => Math.floor(Math.random() * 100000);

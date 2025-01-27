@@ -40,7 +40,7 @@ const CustomTextField = ({
   options = [],
   inputLabel,
   checkboxLabel,
-  defaultChecked,
+  // defaultChecked,
   checkboxIcon,
   checkboxCheckedIcon,
   labelPlacement,
@@ -161,7 +161,7 @@ const CustomTextField = ({
         </Box>
       );
     }
-    
+
     case 'dateField': {
       return (
         <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
@@ -266,9 +266,9 @@ const CustomTextField = ({
     case 'checkboxField': {
       return (
         <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
-          {inputLabel && (
+          {checkboxLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
-              {inputLabel}
+              {checkboxLabel}
               {required && (
                 <Typography component="span" className="required-text">
                   {requireString}
@@ -278,7 +278,7 @@ const CustomTextField = ({
           )}
           <FormControlLabel
             id={id}
-            onChange={onChange}
+            onChange={(e) => onChange(name, e.target.checked)} // Handle the checkbox change to pass checked state
             required={required}
             disabled={disabled}
             readOnly={readOnly}
@@ -287,7 +287,7 @@ const CustomTextField = ({
             labelPlacement={labelPlacement}
             control={
               <Checkbox
-                defaultChecked={defaultChecked}
+                checked={value} // The checked state is passed from Formik or manually
                 className={`custom-checkbox-input ${classCustomCheckboxInput}`}
               />
             }
