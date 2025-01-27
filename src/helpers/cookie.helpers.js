@@ -1,25 +1,11 @@
-/* eslint-disable consistent-return */
-import { TOKEN } from '../constants';
-
-// const cookies = new Cookies();
-
-// 24 hour * 60 minutes of every hour
-// const COOKIE_EXPIRE_MIN = 24 * 60
+import { LANGUAGE, TOKEN } from '../constants';
 
 export const getAuthToken = () => localStorage.getItem(TOKEN);
-// cookies.get(TOKEN);
-
 export const setAuthToken = (authAccessToken) => {
-  // cookies.set(TOKEN, authAccessToken, { // For latter use
-  //     secure: false,
-  //     sameSite: 'lax'
-  // });
   localStorage.setItem(TOKEN, authAccessToken);
-  // localStorage.setItem("cookies", false)
 };
 
 export const removeAuthToken = () => {
-  // cookies.remove(TOKEN, { path: '/' });
   localStorage.removeItem(TOKEN);
 };
 
@@ -33,16 +19,33 @@ export const signIn = (token) => {
 export const signOut = () => {
   localStorage.clear();
   removeAuthToken();
-  // localStorage.setItem("cookies", false)
 };
 
-/**
- * Parses payload object from jwt
- * @param {string} token
- * @returns {Object}
- */
 export const getPayloadFromToken = (token) => {
   if (token) {
     return JSON.parse(atob(token.split('.')[1]));
   }
+  return null; // Explicit return for cases where token is falsy
 };
+
+export const isValidJSONString = (str) => {
+  try {
+    const val = JSON.parse(str);
+    return val;
+  } catch (error) {
+    return str;
+  }
+};
+
+export const getItem = (key) => {
+  const value = localStorage.getItem(key);
+  return isValidJSONString(value);
+};
+export const setItem = (key, value) => {
+  localStorage.setItem(key, JSON.stringify(value));
+};
+export const setLocalLanguage = (lang) => {
+  setItem(LANGUAGE, lang);
+};
+
+export const getLocalLanguage = () => getItem(LANGUAGE);

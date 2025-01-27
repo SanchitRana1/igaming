@@ -6,10 +6,10 @@ import { I18nextProvider } from 'react-i18next';
 import ErrorBoundary from './components/layout/ErrorBoundary';
 import globalStore from './store/store';
 import Routes from './routes';
-import i18n from './i18n';
+import i18n from './translation';
 import ToastWrapper from './components/layout/ToastWrapper';
-import "./assets/CommonStyle.scss"
-import "./assets/GlobalStyle.scss"
+import './assets/CommonStyle.scss';
+import './assets/GlobalStyle.scss';
 
 const App = () => (
   <I18nextProvider i18n={i18n}>
