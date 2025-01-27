@@ -1,18 +1,45 @@
 import React from 'react';
-import '../AuthFormsStyle.scss';
+import { Form, Formik } from 'formik';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
+import '../AuthFormsStyle.scss';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import useForgetPasswordHooks from './hooks/useForgetPasswordHooks';
+import { initailValues, userForgetPasswordSchema } from './schema';
 
-const ForgetPassword = () => (
-  <Box className="auth-form-box auth-forgot-password-form-box">
-    <CustomTextField inputType="textField" placeholder="Enter your email" inputLabel="Email" />
-    <Box className="btn-box" sx={{ mb: '0 !important' }}>
-      <CustomButton buttonType="primary" fullWidth>
-        Recover Password
-      </CustomButton>
+const ForgetPassword = () => {
+  const { handleForgetPasswordSubmit } = useForgetPasswordHooks();
+  const { t } = useTranslation();
+  return (
+    <Box className="auth-form-box auth-forgot-password-form-box">
+      <Formik
+        enableReinitialize
+        initialValues={initailValues}
+        validationSchema={userForgetPasswordSchema}
+        onSubmit={handleForgetPasswordSubmit}
+      >
+        {({ values, handleChange, handleBlur }) => (
+          <Form autoComplete="off">
+            <CustomTextField
+              inputType="textField"
+              placeholder={t('enterText', { name: t('email') })}
+              inputLabel={t('email')}
+              value={values?.email}
+              onChange={handleChange}
+              handleBlur={handleBlur}
+              name="email"
+            />
+            <Box className="btn-box" sx={{ mb: '0 !important' }}>
+              <CustomButton buttonType="primary" type="submit" fullWidth>
+                {t('recoverPassword')}
+              </CustomButton>
+            </Box>
+          </Form>
+        )}
+      </Formik>
     </Box>
-  </Box>
-);
+  );
+};
 
 export default ForgetPassword;

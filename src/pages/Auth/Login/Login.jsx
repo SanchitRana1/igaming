@@ -25,18 +25,18 @@ const Login = () => {
           <Form autoComplete="off">
             <CustomTextField
               inputType="textField"
-              placeholder="Enter your email"
-              inputLabel="Email"
+              placeholder={t('enterText', { name: t('emailUserName') })}
+              inputLabel={t('emailUserName')}
               name="userNameOrEmail"
-              // value={values?.userNameOrEmail}
-              // onChange={handleChange}
-              // onBlur={handleBlur}
+              value={values?.userNameOrEmail}
+              onChange={handleChange}
+              onBlur={handleBlur}
             />
 
             <CustomTextField
               inputType="passwordField"
-              placeholder="Enter password"
-              inputLabel="Password"
+              placeholder={t('enterText', { name: t('password') })}
+              inputLabel={t('password')}
               name="password"
               value={values?.password}
               onChange={handleChange}
@@ -48,7 +48,7 @@ const Login = () => {
                 {t('invalidCredentials')}
               </Typography> */}
               <CustomButton buttonType="primary" type="submit" fullWidth disabled={loading}>
-                {t('LOGIN')}
+                {t('login')}
               </CustomButton>
             </Box>
           </Form>
@@ -58,7 +58,7 @@ const Login = () => {
 
       <Box className="auth-form-box">
         <Box className="or-text-box">
-          <Typography component="span">Or continue with</Typography>
+          <Typography component="span">{t('orContinueWith')}</Typography>
         </Box>
 
         <SocialAuthButtons />
@@ -70,16 +70,16 @@ const Login = () => {
           }}
         >
           <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('ForgotPassword')}>
-            Forgot Password
+            {t('forgotPassword')}
           </CustomButton>
         </Stack>
 
         <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap' }} className="form-switch-box">
           <Typography component="p" className="label-text">
-            Don’t have an account?
+            {t('dontHaveAccount')}
           </Typography>
           <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('Register')}>
-            Register an Account
+            {t('registerAccount')}
           </CustomButton>
         </Stack>
       </Box>

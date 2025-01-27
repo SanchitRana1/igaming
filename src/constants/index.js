@@ -4,7 +4,7 @@ import Decimal from 'decimal.js-light';
 LocalStorage / Cookie data
 ========================================================================== */
 export const TOKEN = 'AccessToken';
-export const LANGUAGE = 'operator_language';
+export const LANGUAGE = 'local_language';
 export const WALLETSETTING = 'operator_walletSetting';
 export const CHAT = 'chat';
 export const LIVE_DATA = 'liveData';

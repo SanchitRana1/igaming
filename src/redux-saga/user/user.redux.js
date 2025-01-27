@@ -3,6 +3,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { getAuthToken } from '../../utils/tokenOps';
 import { compareInString, convertCurrency } from '../../helpers/helper';
+import { getLocalLanguage, setLocalLanguage } from '../../helpers/cookie.helpers';
+import { defaultLanguage, languageOptions } from '../../components/layout/LanguageSelector/constant';
+import i18n from '../../translation/index';
 
 const initialState = {
   loading: false,
@@ -29,12 +32,43 @@ const initialState = {
   getWalletSuccess: false,
   defaultCurrencyLoading: false,
   displayInFiat: localStorage.getItem('displayInFiat') || false,
+  language: getLocalLanguage() || defaultLanguage,
+  selectedLanguageIndex:
+    localStorage.getItem('selectedLanguageIndex') ||
+    languageOptions?.findIndex((data) => data.name === defaultLanguage),
 };
 
 const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
+    setSelectedLanguageIndex: (state, action) => ({
+      ...state,
+      selectedLanguageIndex: action?.payload,
+    }),
+    handleLanguageChange: (state, action) => {
+      setLocalLanguage(action.payload);
+      return {
+        ...state,
+        language: action.payload,
+      };
+    },
+    updateLanguageStart: (state) => ({ ...state }),
+
+    updateLanguageSuccess: (state, action) => {
+      setLocalLanguage(action.payload?.data?.locale);
+      i18n.changeLanguage(action.payload?.data?.locale?.toUpperCase());
+      return {
+        ...state,
+        language: action.payload?.data?.locale?.toUpperCase(),
+        userData: {
+          ...state?.user,
+          locale: action.payload?.data?.locale?.toUpperCase(),
+        },
+      };
+    },
+    updateLanguageFailure: (state) => ({ ...state }),
+
     getUserDataStart: (state, action) => {
       state.loading = action.payload?.userLoading;
     },
@@ -273,6 +307,11 @@ export const {
   setDisplayInFiat,
   setUserPaymentWallets,
   updateTwoFactorAuthStatus,
+  handleLanguageChange,
+  setSelectedLanguageIndex,
+  updateLanguageStart,
+  updateLanguageSuccess,
+  updateLanguageFailure,
 } = userSlice.actions;
 
 export default userSlice.reducer;

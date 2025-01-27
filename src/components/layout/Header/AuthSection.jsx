@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './HeaderStyle.scss';
 import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 // import SocialAuthButtons from '../../Common_UI/AuthForms/SocialAuthButtons';
@@ -9,10 +10,12 @@ import Signup from '../../../pages/Auth/Signup/Signup';
 import Login from '../../../pages/Auth/Login/Login';
 import ForgetPassword from '../../../pages/Auth/ForgetPassword/ForgetPassword';
 import { setModalContent } from '../../../redux-saga/auth/auth.redux';
+import LanguageSelector from '../LanguageSelector';
 
 const AuthSection = () => {
   const [open, setOpen] = useState(false);
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const { modalContent } = useSelector((state) => state.auth);
 
   const handleOpen = (content) => {
@@ -27,10 +30,11 @@ const AuthSection = () => {
   return (
     <>
       <Box className="auth-btn-box">
-        <CustomButton onClick={() => handleOpen('Login')}>Login</CustomButton>
+        <CustomButton onClick={() => handleOpen('Login')}>{t('login')}</CustomButton>
         <CustomButton buttonType="primary" onClick={() => handleOpen('Register')}>
-          Register
+          {t('register')}
         </CustomButton>
+        <LanguageSelector />
       </Box>
 
       <CustomModalDialog
@@ -42,7 +46,7 @@ const AuthSection = () => {
         dialogTitleContent={
           modalContent === 'Login' ? (
             <Typography variant="h1" className="dialog-title-text">
-              Login
+              {t('login')}
             </Typography>
           ) : modalContent === 'Register' ? (
             <Box className="brand-logo-box">
@@ -50,7 +54,7 @@ const AuthSection = () => {
             </Box>
           ) : (
             <Typography variant="h1" className="dialog-title-text">
-              Forgot Password
+              {t('forgotPassword')}
             </Typography>
           )
         }
