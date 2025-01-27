@@ -1,33 +1,39 @@
 import { METHOD_TYPES } from '../../constants';
 import { clients, microServices } from './microservice/index';
 
-const axiosInstance = (method, url, configs = {}, data = {}) => {
+const axiosInstanceService = (method, uri, data = {}, configs = {}) => {
   const {
+    showApiSuccessMessage = false,
+    successMessage = null,
     server = microServices.SERVICE_URL_1,
     headers = {},
     params = {},
     responseType = 'json',
-    handlerEnabled = true,
-    cacheConfigs = {
-      cache: false,
-    },
+    handlerEnabled = true, // Check: Interceptors required or not
+    loader, //= LOADER_HANDLER_TYPES.page
   } = configs;
 
   const axiosConfig = {
     headers,
     params,
     handlerEnabled,
-    ...cacheConfigs,
+    loader,
+    showApiSuccessMessage,
   };
+
   if (responseType) {
     axiosConfig.responseType = responseType;
   }
 
-  return clients[ server ][ method ](
-    url,
+  if (successMessage) {
+    axiosConfig.successMessage = successMessage;
+  }
+
+  return clients[server][method](
+    uri,
     method === METHOD_TYPES.get || method === METHOD_TYPES.delete ? axiosConfig : data,
     axiosConfig
   );
 };
 
-export default axiosInstance;
+export default axiosInstanceService;

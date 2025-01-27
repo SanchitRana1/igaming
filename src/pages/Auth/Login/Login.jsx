@@ -8,9 +8,10 @@ import CustomButton from '../../../components/Common_UI/CustomButton/CustomButto
 import useSimpleLoginHooks from './hooks/useSimpleLoginHooks';
 import { initailValues, userLoginSchema } from './schema';
 import SocialAuthButtons from '../SocialButtons/SocialAuthButtons';
+import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const Login = () => {
-  const { handleLoginSubmit, changeModal, loading } = useSimpleLoginHooks();
+  const { handleLoginSubmit, changeModal, loading, error, resetLoginData } = useSimpleLoginHooks();
   const { t } = useTranslation();
 
   return (
@@ -29,7 +30,10 @@ const Login = () => {
               inputLabel={t('emailUserName')}
               name="userNameOrEmail"
               value={values?.userNameOrEmail}
-              onChange={handleChange}
+              onChange={(e) => {
+                handleChange(e);
+                resetLoginData(null);
+              }}
               onBlur={handleBlur}
             />
 
@@ -39,16 +43,21 @@ const Login = () => {
               inputLabel={t('password')}
               name="password"
               value={values?.password}
-              onChange={handleChange}
+              onChange={(e) => {
+                handleChange(e);
+                resetLoginData(null);
+              }}
               onBlur={handleBlur}
             />
 
             <Box className="btn-box">
-              {/* <Typography sx={{ color: 'red', textAlign: 'center', fontSize: '1.5rem' }}>
-                {t('invalidCredentials')}
-              </Typography> */}
+              {error?.invalidCredentials && (
+                <Typography sx={{ color: 'red', textAlign: 'center', fontSize: '1rem' }}>
+                  {t('invalidCredentials')}
+                </Typography>
+              )}
               <CustomButton buttonType="primary" type="submit" fullWidth disabled={loading}>
-                {t('login')}
+                {loading ? <ThreeDotLoader /> : t('login')}
               </CustomButton>
             </Box>
           </Form>

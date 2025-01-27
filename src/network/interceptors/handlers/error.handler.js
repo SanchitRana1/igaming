@@ -3,7 +3,7 @@ export const errorHandler = (error) => {
     localStorage.setItem('unAuthorized', error?.response?.status);
     window.dispatchEvent(new Event('unauthorizedError'));
   }
-  return Promise.reject(error?.response?.data?.errors);
+  return Promise.reject(error?.response?.data?.errors || error?.response?.data || error?.response || error);
 };
 
 export default errorHandler;

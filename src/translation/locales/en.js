@@ -5,7 +5,8 @@ const en = {
   twitch: 'Twitch',
   metamask: 'Metamask',
   phantom: 'Phantom',
-  login: 'LOGIN',
+  login: 'login',
+  username: 'Username',
   register: 'Register',
   forgotPassword: 'Forgot Password',
   email: 'Email',
@@ -19,6 +20,17 @@ const en = {
   maxCharactersAllow: 'Max {{number}} characters Allow',
   minCharactersAllow: 'Min {{number}} characters Allow',
   invalidEmail: 'Invalid email',
+  stepCount: ' Step {{count}}',
+  back: 'Back',
+  selectYourPreferredLanguage: 'Select your preferred language',
+  stakeAvailableSeveralLanguages:
+    'Stake is available is several languages. Feel free to personalize your language across our site from the options below.',
+  confirm: 'Confirm',
+  alreadyHaveAccount: 'Already have an account',
+  userNameAllowed: 'Must Start with Alphabet. No Spaces allowed.',
+  invalidPass: '"Password should be at least 8 characters, 1 lowercase, 1 uppercase, 1 number, 1 special character"',
+  youMustSelectCheckbox: 'You must select the checkbox',
+  loggedSuccessfully: 'Logged in successfully',
 };
 
 export default en;

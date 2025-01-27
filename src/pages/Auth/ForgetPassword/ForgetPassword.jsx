@@ -9,7 +9,7 @@ import useForgetPasswordHooks from './hooks/useForgetPasswordHooks';
 import { initailValues, userForgetPasswordSchema } from './schema';
 
 const ForgetPassword = () => {
-  const { handleForgetPasswordSubmit } = useForgetPasswordHooks();
+  const { handleForgetPasswordSubmit, forgotPasswordLoading } = useForgetPasswordHooks();
   const { t } = useTranslation();
   return (
     <Box className="auth-form-box auth-forgot-password-form-box">
@@ -31,7 +31,7 @@ const ForgetPassword = () => {
               name="email"
             />
             <Box className="btn-box" sx={{ mb: '0 !important' }}>
-              <CustomButton buttonType="primary" type="submit" fullWidth>
+              <CustomButton buttonType="primary" type="submit" fullWidth disabled={forgotPasswordLoading}>
                 {t('recoverPassword')}
               </CustomButton>
             </Box>
