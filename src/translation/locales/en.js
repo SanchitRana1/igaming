@@ -5,7 +5,7 @@ const en = {
   twitch: 'Twitch',
   metamask: 'Metamask',
   phantom: 'Phantom',
-  login: 'login',
+  login: 'Login',
   username: 'Username',
   register: 'Register',
   forgotPassword: 'Forgot Password',
