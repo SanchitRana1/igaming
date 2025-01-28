@@ -17,7 +17,6 @@ export const signupService = (data) =>
     server: microServices.SERVICE_URL_1,
     handlerEnabled: false,
   });
-
 /**
  * Service to do logout
  */
@@ -29,14 +28,10 @@ export const logoutService = (data) =>
   });
 
 export const forgetPasswordService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/user/forgot-password',
-    {
-      server: microServices.SERVICE_URL_1,
-    },
-    data
-  );
+  axiosInstanceService(METHOD_TYPES.post, '/user/forgot-password', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
 
 export const getUserData = () =>
   axiosInstanceService(METHOD_TYPES.get, '/user/get-user', {

@@ -3,7 +3,7 @@ import './HeaderStyle.scss';
 import { NavLink } from 'react-router-dom';
 // import HeaderWalletSection from './HeaderWalletSection';
 // import HeaderProfileSection from './HeaderProfileSection';
-import AuthSection from './AuthSection';
+import AuthSection from './compoents/AuthSection';
 import headerContent from './constant';
 
 const Header = ({ className }) => {
