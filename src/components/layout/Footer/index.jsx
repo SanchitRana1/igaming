@@ -1,67 +1,90 @@
 import React from 'react';
-import { Box, Grid, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
-import FooterWrapper from './style';
-import {} from // DiscordIcon,
-// InstagramIcon,
-// MetaIcon,
-// TwitterXIcon,
-// YoutubeIcon,
-'../../../assets/icons';
-import Cms from './Cms';
-import AboutUs from './Cms/AboutUs';
-import config from '../../../config/app.config';
-import logging from '../../../utils/Logging';
+import './FooterStyle.scss';
+import { Box, Typography } from '@mui/material';
+import { NavLink } from 'react-router-dom';
+import CurrenciesSection from '../../Common_Sections/CurrenciesSection';
+import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
+import footerTextContent from './constant/index';
 
-const Footer = ({ isSidebarToggle }) => (
-  <FooterWrapper className={`footer-wrapper ${ isSidebarToggle ? 'side-navbar-expand' : '' }`}>
-    <Box className="footer-inner-box">
-      <Grid container spacing={1.5} justifyContent="space-between" className="footer-content-row">
-        <Grid item className="about-column">
-          <Box>
-            <Box className="social-link-box">
-              <Link to="/" className="link-item brand-logo">
-                <img src="/assets/images/brand-logo/Yeet.svg" alt="Brand Logo" />
-              </Link>
-              {/* <Link to="/casino" className="link-item">
-                <YoutubeIcon />
-              </Link>
-              <Link to="/casino" className="link-item">
-                <TwitterXIcon />
-              </Link>
-              <Link to="/casino" className="link-item">
-                <DiscordIcon />
-              </Link>
-              <Link to="/casino" className="link-item">
-                <MetaIcon />
-              </Link>
-              <Link to="/casino" className="link-item">
-                <InstagramIcon />
-              </Link> */}
+const Footer = () => (
+  <Box className="footer-section">
+    <Box className="footer-wrap">
+      <Box className="footer-container">
+        <Box className="footer-nav-links-grid">
+          {footerTextContent.footerLinksContent.map((section) => (
+            <Box key={section.titleText} className="footer-nav-link-wrap">
+              <Typography variant="h6" className="title-text">
+                {section.titleText}
+              </Typography>
+              <Box className="footer-nav-link-box">
+                {section.linksContent.map((link) => (
+                  <NavLink
+                    key={link.linkText}
+                    to={link.href}
+                    className="link-text"
+                    target={link.external ? '_blank' : '_self'}
+                    rel={link.external ? 'noopener noreferrer' : ''}
+                  >
+                    {link.linkText}
+                    {link.externalIcon && (
+                      <Box component="span" className="icon-box">
+                        {link.externalIcon}
+                      </Box>
+                    )}
+                  </NavLink>
+                ))}
+              </Box>
             </Box>
-            <AboutUs />
-            <Typography onClick={() => logging.toggleLogging()} variant="body1" className="copyright-text">
-              © 2024 YEET.com | All Rights Reserved
-            </Typography>
-            <a
-              href={`https://cert.gcb.cw/certificate?id=${ config.DOMAIN_LICENSE_TOKEN }`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="/assets/images/gaming-control-board/GCB_Seal.svg"
-                alt="Gaming License Validator"
-                width="150"
-                height="85"
-                style={{ border: 'none' }}
-              />
-            </a>
+          ))}
+        </Box>
+
+        <CurrenciesSection />
+
+        <Box className="footer-text-box">
+          <Box className="footer-social-box">
+            {footerTextContent.footerSocialContent.map((social) => (
+              <CustomButtonIcon
+                key={social}
+                component="a"
+                href={social.href}
+                target={social.external ? '_blank' : '_self'}
+                rel={social.external ? 'noopener noreferrer' : ''}
+              >
+                {social.socialIcon}
+              </CustomButtonIcon>
+            ))}
           </Box>
-        </Grid>
-        <Cms />
-      </Grid>
+
+          <NavLink to="/" className="brand-logo-box">
+            <img src={footerTextContent.brandLogo} alt="Brand Logo" />
+          </NavLink>
+
+          <Typography variant="p" className="footer-text">
+            {footerTextContent.copyrightText}
+          </Typography>
+
+          <Typography variant="p" className="footer-text strong-text">
+            {footerTextContent.paraText_01}
+          </Typography>
+
+          <Typography variant="p" className="footer-text">
+            {footerTextContent.paraText_02}
+          </Typography>
+
+          <Box className="footer-text-link-box">
+            {footerTextContent.footerContactContent.map((contact) => (
+              <Typography key={contact} variant="body1" className="footer-text">
+                {contact.labelText}{' '}
+                <NavLink to={contact.href} className="footer-text-link">
+                  {contact.linkText}
+                </NavLink>
+              </Typography>
+            ))}
+          </Box>
+        </Box>
+      </Box>
     </Box>
-  </FooterWrapper>
+  </Box>
 );
 
 export default Footer;
