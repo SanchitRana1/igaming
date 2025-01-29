@@ -1,13 +1,11 @@
 import React from 'react';
-import './HeaderStyle.scss';
-import CustomMenuDropdown from '../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
-import CustomButton from '../../Common_UI/CustomButton/CustomButton';
-import headerContent from './constant';
+import '../HeaderStyle.scss';
+import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
+import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
+import headerContent, { profileMenuList } from '../constant';
 
 const HeaderWalletSection = () => {
-  const handleMenuClick = () => {
-    // console.log(`${menuItem} clicked`);
-  };
+  console.log('');
 
   return (
     <div className="header-wallet-wrap">
@@ -15,10 +13,9 @@ const HeaderWalletSection = () => {
         <CustomMenuDropdown
           buttonMode="customButton"
           buttonType="tertiary"
-          startIcon={<img src={headerContent.currencyIcon} alt='Icon' />}
+          startIcon={<img src={headerContent.currencyIcon} alt="Icon" />}
           buttonContent="$0.00"
-          menuItems={['Profile', 'My account', 'Logout']}
-          onMenuItemClick={handleMenuClick}
+          menuItems={profileMenuList()}
           transformOrigin={{ horizontal: 'center', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
         />

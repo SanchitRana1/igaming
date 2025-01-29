@@ -5,6 +5,7 @@ const axiosInstanceService = (method, uri, data = {}, configs = {}) => {
   const {
     showApiSuccessMessage = false,
     successMessage = null,
+    errorMessage = null,
     server = microServices.SERVICE_URL_1,
     headers = {},
     params = {},
@@ -27,6 +28,10 @@ const axiosInstanceService = (method, uri, data = {}, configs = {}) => {
 
   if (successMessage) {
     axiosConfig.successMessage = successMessage;
+  }
+
+  if (errorMessage) {
+    axiosConfig.errorMessage = errorMessage;
   }
 
   return clients[server][method](

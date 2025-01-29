@@ -3,6 +3,7 @@
 import { isMobile } from 'react-device-detect';
 
 import { metamaskLoginService, verifyMetamaskSignatureService } from '../../network/services/metamask.service';
+import { translateLanguage } from '../../translation';
 
 export default class Metamask {
   static isMetamaskAvailable(ethereum) {
@@ -37,73 +38,20 @@ export default class Metamask {
           method: 'eth_requestAccounts',
         });
         if (accounts?.length > 0) {
-          const {
-            data: { nonce, userId },
-          } = await metamaskLoginService({
+          const serviceResponse = await metamaskLoginService({
             publicAddress: accounts[0],
           });
-          // console.log("Public Address -> ", accounts[0]);
-          const message = `I am signing my one-time nonce: ${nonce}`;
+          const { nonce, userId } = serviceResponse;
+          const message = `${translateLanguage('signingOneTimeNonce')}: ${nonce}`;
           const signature = await this.signMessage(message, nonce, accounts[0]);
-          // console.log("Signature metamask -> ", signature);
-          const { data } = await verifyMetamaskSignatureService({
+          const result = await verifyMetamaskSignatureService({
             publicAddress: accounts[0],
             signature,
             userId,
           });
-          data.walletAddress = accounts[0];
-          return { data };
+          return result;
         }
       } catch (error) {
-        // console.log("Metamask Error -> L53",error);
-        return {
-          error,
-        };
-      }
-    } else {
-      if (isMobile) {
-        this.connectMetamaskMobile();
-        return { data: 'REDIRECTED_TO_MOBILE_APP' };
-      }
-      return {
-        error: Error('Please install the metamask extension'),
-      };
-    }
-  }
-
-  static async connectToMetamask(userId) {
-    const { ethereum } = window;
-    if (this.isMetamaskAvailable(ethereum)) {
-      try {
-        const accounts = await ethereum.request({
-          method: 'eth_requestAccounts',
-        });
-        if (accounts?.length > 0) {
-          const {
-            data: { nonce },
-          } = await metamaskLoginService({
-            publicAddress: accounts[0],
-            userId,
-          });
-          // console.log("Public Address -> ", accounts[0]);
-          const message = `I am signing my one-time nonce: ${nonce}`;
-          const signature = await this.signMessage(message, nonce, accounts[0]);
-          // console.log("Signature metamask -> ", signature);
-          const { data, error } = await verifyMetamaskSignatureService({
-            publicAddress: accounts[0],
-            signature,
-            userId,
-          });
-          if (data) {
-            data.walletAddress = accounts[0];
-            return { data };
-          }
-          if (error) {
-            return { error };
-          }
-        }
-      } catch (error) {
-        // console.log("Metamask Error -> L53", error);
         return {
           error,
         };

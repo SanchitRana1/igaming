@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { metamaskLoginStart, phantomLoginStart } from '../../../../redux-saga/auth/auth.redux';
+import { metamaskLoginStart, phantomLoginStart } from '../../../../../redux-saga/auth/auth.redux';
 
 const useSocialHooks = () => {
   const dispatch = useDispatch();

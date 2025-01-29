@@ -266,9 +266,9 @@ const CustomTextField = ({
     case 'checkboxField': {
       return (
         <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
-          {checkboxLabel && (
+          {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
-              {checkboxLabel}
+              {inputLabel}
               {required && (
                 <Typography component="span" className="required-text">
                   {requireString}

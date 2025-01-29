@@ -7,7 +7,7 @@ const initialState = {
   success: false,
   loginData: null,
   forgotPasswordLoading: false,
-  forgotPassword: null,
+  forgotPasswordData: null,
   tokenSent: false,
   metamaskLoading: false,
   metamaskAddress: '',
@@ -17,6 +17,7 @@ const initialState = {
   signupData: null,
   signupLoading: false,
   openAuthPopUp: false,
+  basicFormData: {},
 };
 
 const authenticationSlice = createSlice({
@@ -50,17 +51,31 @@ const authenticationSlice = createSlice({
     signupFailure: (state) => ({ ...state, signupLoading: false }),
 
     logoutStart: (state) => ({ ...state, loading: true }),
-    logoutSuccess: (state) => ({ ...state, loading: false, isLoggedIn: false }),
+    logoutSuccess: (state) => ({
+      ...state,
+      loading: false,
+      isLoggedIn: false,
+      loginData: null,
+    }),
     logoutFailure: (state) => ({ ...state, loading: false }),
     setModalContent: (state, action) => ({ ...state, modalContent: action.payload }),
 
-    forgotPasswordStart: (state) => ({ ...state, forgotPasswordLoading: true }),
+    forgotPasswordStart: (state) => ({
+      ...state,
+      forgotPasswordLoading: true,
+    }),
     forgotPasswordSuccess: (state, action) => ({
       ...state,
-      forgotPassword: action.payload,
+      forgotPasswordData: action.payload,
       forgotPasswordLoading: false,
     }),
-    forgotPasswordFailure: (state) => ({ ...state, forgotPasswordLoading: false }),
+    forgotPasswordFailure: (state, action) => ({
+      ...state,
+      forgotPasswordLoading: false,
+      forgotPasswordData: { error: action.payload === 'User Not Found' ? 'EMAIL_NOT_REGISTERED' : action.payload },
+    }),
+
+    setForgotPasswordData: (state, action) => ({ ...state, forgotPasswordData: action.payload }),
 
     setTokenSentStatus: (state, action) => ({ ...state, tokenSent: action.payload.status }),
 
@@ -72,7 +87,7 @@ const authenticationSlice = createSlice({
     metamaskLoginSuccess: (state, action) => ({
       ...state,
       metamaskLoading: false,
-      metamaskLoggedIn: true,
+      isLoggedIn: true,
       metamaskAddress: action.payload,
     }),
     metamaskLoginFailure: (state) => ({
@@ -86,7 +101,7 @@ const authenticationSlice = createSlice({
     phantomLoginSuccess: (state, action) => ({
       ...state,
       phantomLoading: false,
-      phantomLoggedIn: true,
+      isLoggedIn: true,
       phantomAddress: action.payload,
     }),
     phantomLoginFailure: (state) => ({
@@ -95,6 +110,8 @@ const authenticationSlice = createSlice({
       phantomLoggedIn: false,
       phantomAddress: '',
     }),
+
+    setBasicFormData: (state, action) => ({ ...state, basicFormData: action.payload }),
   },
 });
 
@@ -124,6 +141,8 @@ export const {
   signupFailure,
   setOpenAuthPopup,
   setLoginData,
+  setForgotPasswordData,
+  setBasicFormData,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;

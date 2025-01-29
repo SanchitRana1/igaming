@@ -1,0 +1,89 @@
+.landing-banner-section {
+  margin-top: -1.25rem;
+
+  .landing-banner-wrap {
+    width: 100%;
+    background-image: url('../../../../public/assets/images/stock-images/landing-banner-bg-img.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom left;
+    padding: 3.25rem 0 5rem;
+
+    .landing-banner-box {
+      width: 100%;
+      max-width: var(--containerWidth);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin: 0 auto;
+
+      .text-box {
+        width: 100%;
+        max-width: 32.875rem;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2.75rem;
+
+        .title-text {
+          color: var(--white-1000);
+          font-size: clamp(2rem, 3.5vw, 4rem);
+          font-weight: 600;
+          line-height: 1.1;
+        }
+      }
+
+      .img-wrap {
+        width: 100%;
+        max-width: 43.625rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+
+        .img-box {
+          width: 100%;
+          border-radius: 1rem;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 0.25rem;
+          animation: float 4000ms ease-in-out infinite;
+
+          &:nth-child(odd) {
+            background: linear-gradient(var(--primaryMain-1000), transparent);
+            animation-delay: -6000ms;
+          }
+
+          &:nth-child(even) {
+            background: linear-gradient(var(--secondaryMain-1000), transparent);
+          }
+
+          img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+          }
+
+          @keyframes float {
+            0% {
+              box-shadow: 0 0.5rem 1rem 0 var(--black-500);
+              transform: translateY(0.25rem);
+            }
+            50% {
+              box-shadow: 0 1.5rem 1rem 0 var(--black-200);
+              transform: translateY(-0.25rem);
+            }
+            100% {
+              box-shadow: 0 0.5rem 1rem 0 var(--black-500);
+              transform: translateY(0.25rem);
+            }
+          }
+        }
+      }
+    }
+  }
+}

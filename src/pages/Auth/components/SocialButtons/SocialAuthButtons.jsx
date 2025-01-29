@@ -1,10 +1,11 @@
 import React from 'react';
-import '../AuthFormsStyle.scss';
+import '../../AuthFormsStyle.scss';
 import { Box, Grid } from '@mui/material';
 import { v4 as uuidv4 } from 'uuid';
 import { useTranslation } from 'react-i18next';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import useSocialHooks from './hooks/useSocialHooks';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
 const SocialAuthButtons = () => {
   const { handleMetaMaskLogin, handlePhantomLogin, metamaskLoading, phantomLoading } = useSocialHooks();
@@ -48,7 +49,7 @@ const SocialAuthButtons = () => {
               onClick={buttons?.onClick}
               disabled={buttons?.disabled}
             >
-              {buttons?.buttonTitle}
+              {buttons?.disabled ? <ThreeDotLoader /> : buttons?.buttonTitle}
             </CustomButton>
           </Grid>
         ))}

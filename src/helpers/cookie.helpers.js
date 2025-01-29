@@ -1,6 +1,7 @@
 import { LANGUAGE, TOKEN } from '../constants';
 
 export const getAuthToken = () => localStorage.getItem(TOKEN);
+
 export const setAuthToken = (authAccessToken) => {
   localStorage.setItem(TOKEN, authAccessToken);
 };

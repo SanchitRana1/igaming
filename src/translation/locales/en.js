@@ -31,6 +31,19 @@ const en = {
   invalidPass: '"Password should be at least 8 characters, 1 lowercase, 1 uppercase, 1 number, 1 special character"',
   youMustSelectCheckbox: 'You must select the checkbox',
   loggedSuccessfully: 'Logged in successfully',
+  signingOneTimeNonce: 'I am signing my one-time nonce',
+  emailNotRegistered: 'Email not registered',
+  emailSentSuccessfullyToResetPassword:
+    'An email has been sent successfully to your registered email address. Please click the link in the email to reset your password.',
+  linkWillExpire: 'The link will expire in {{time}} minutes. Please use it before it expires.',
+  ok: 'OK',
+  profile: 'Profile',
+  myAccount: 'My Account',
+  logout: 'Logout',
+  logoutSuccessfully: 'Loggedout successfully',
+  captch: 'Captcha',
+  termsAndConditionsText:
+    "I agree to the collection of information in cookies, I agree with Privacy Policy and with Terms of Use, Gambling isn't forbidden by my local authorities and I'm at least 18 years old.",
 };
 
 export default en;
