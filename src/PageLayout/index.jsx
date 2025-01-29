@@ -4,6 +4,7 @@ import { Box } from '@mui/material';
 import { Outlet } from 'react-router-dom';
 import SideNavbar from '../components/layout/SideNavbar';
 import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer';
 
 const PageLayout = ({ className }) => {
   const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(true);
@@ -18,6 +19,7 @@ const PageLayout = ({ className }) => {
             <Outlet />
           </Box>
         </Box>
+        <Footer />
       </Box>
     </Box>
   );

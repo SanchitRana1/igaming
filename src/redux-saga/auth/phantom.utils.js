@@ -3,6 +3,7 @@
 
 import bs58 from 'bs58';
 import { phantomLoginService, verifyPhantomSignatureService } from '../../network/services/phantom.service';
+import { translateLanguage } from '../../translation';
 
 export default class Phantom {
   static isPhantomAvailable(phantom) {
@@ -31,28 +32,19 @@ export default class Phantom {
         const resp = await provider.connect();
         const address = resp.publicKey;
         if (address) {
-          const { data: userData, error: userError } = await phantomLoginService({
+          const serviceResponse = await phantomLoginService({
             publicAddress: address.toString(),
           });
-          if (userError) {
-            return { error: userError };
-          }
-          // console.log("Public Address -> ", accounts[0]);
-          const message = `I am signing my one-time nonce: ${userData.phantomNonce}`;
+          const { phantomNonce, userId } = serviceResponse;
+          const message = `${translateLanguage('signingOneTimeNonce')}: ${phantomNonce}`;
           const { signature } = await this.getSignature(message);
-          // console.log(signature, 'signature')
-          // console.log(publicKey.toString(), 'signature')
-          // console.log(address, 'signature')
-          const { data, error } = await verifyPhantomSignatureService({
+          const result = await verifyPhantomSignatureService({
             publicAddress: address.toBase58(),
-            userId: userData.userId,
+            userId,
             signature: bs58.encode(signature),
           });
-          if (error) {
-            return { error: userError };
-          }
-          data.walletAddress = address.toString();
-          return { data };
+
+          return result;
         }
       } catch (error) {
         // console.log('phantom Error', error);

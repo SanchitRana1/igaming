@@ -17,18 +17,15 @@ export const signupService = (data) =>
     server: microServices.SERVICE_URL_1,
     handlerEnabled: false,
   });
-/**
- * Service to do logout
- */
-// export const logoutService = () => ({});
+
 export const logoutService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/user/logout', data, {
     server: microServices.SERVICE_URL_1,
-    handlerEnabled: false,
+    handlerEnabled: true,
   });
 
 export const forgetPasswordService = (data) =>
-  axiosInstanceService(METHOD_TYPES.post, '/user/forgot-password', data, {
+  axiosInstanceService(METHOD_TYPES.post, '/user/forgotPassword', data, {
     server: microServices.SERVICE_URL_1,
     handlerEnabled: false,
   });
@@ -48,16 +45,6 @@ export const getUserUpdatedInfo = () =>
       cache: false,
     },
   });
-
-export const forgotPassword = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/user/forgotPassword',
-    {
-      server: microServices.SERVICE_URL_1,
-    },
-    data
-  );
 
 export const resetPassword = ({ token, password }) =>
   axiosInstanceService(

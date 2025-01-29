@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './CustomMenuDropdownStyle.scss';
 import { Menu, MenuItem } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
@@ -12,12 +12,14 @@ const CustomMenuDropdown = ({
   endIcon,
   buttonContent,
   menuItems,
+  selectedItem,
   onMenuItemClick,
+  setSelectedItem,
   transformOrigin = { horizontal: 'left', vertical: 'top' },
   anchorOrigin = { horizontal: 'left', vertical: 'bottom' },
-  classCustomMenuDropdown,
+  classCustomMenuDropdown = '',
 }) => {
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
   const handleClick = (event) => {
@@ -26,13 +28,18 @@ const CustomMenuDropdown = ({
 
   const handleClose = (menuItem) => {
     setAnchorEl(null);
-    if (menuItem && onMenuItemClick) {
-      onMenuItemClick(menuItem);
+    if (menuItem) {
+      setSelectedItem?.(menuItem);
+      onMenuItemClick?.(menuItem);
     }
   };
+  useEffect(() => {
+    if (!selectedItem && menuItems.length > 0) {
+      setSelectedItem?.(menuItems[0]);
+    }
+  }, [menuItems, selectedItem, setSelectedItem]);
 
   const renderButton = () => {
-    console.log(buttonType, 'buttonType');
     const commonProps = {
       id: 'common-menu-button',
       'aria-controls': open ? 'common-menu' : undefined,
@@ -54,13 +61,13 @@ const CustomMenuDropdown = ({
   };
 
   return (
-    <div className='custom-menu-dropdown-box'>
+    <div className="custom-menu-dropdown-box">
       {renderButton()}
       <Menu
         id="common-menu"
         anchorEl={anchorEl}
         open={open}
-        onClose={() => handleClose()}
+        onClose={() => setAnchorEl(null)}
         MenuListProps={{
           'aria-labelledby': 'common-menu-button',
         }}
@@ -68,14 +75,30 @@ const CustomMenuDropdown = ({
         anchorOrigin={anchorOrigin}
         className={`custom-menu-dropdown ${classCustomMenuDropdown}`}
       >
-        {menuItems.map((menuItem) => (
-          <MenuItem key={menuItem} onClick={() => handleClose(menuItem)}>
-            {menuItem}
+        {menuItems?.map((menuItem, index) => (
+          <MenuItem
+            key={menuItem?.value || index} // Fallback to index if value is not present.
+            onClick={() => {
+              menuItem?.onClick();
+              handleClose(menuItem);
+            }}
+            selected={selectedItem?.value === menuItem.value}
+          >
+            {menuItem?.title || `Item ${index + 1}`} {/* Fallback title */}
           </MenuItem>
         ))}
       </Menu>
     </div>
   );
+};
+
+CustomMenuDropdown.defaultProps = {
+  buttonMode: 'default',
+  buttonType: 'button',
+  transformOrigin: { horizontal: 'left', vertical: 'top' },
+  anchorOrigin: { horizontal: 'left', vertical: 'bottom' },
+  classCustomMenuDropdown: '',
+  menuItems: [],
 };
 
 export default CustomMenuDropdown;

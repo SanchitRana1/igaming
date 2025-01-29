@@ -7,7 +7,7 @@ import CustomTextField from '../../../components/Common_UI/CustomTextField/Custo
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import useSimpleLoginHooks from './hooks/useSimpleLoginHooks';
 import { initailValues, userLoginSchema } from './schema';
-import SocialAuthButtons from '../SocialButtons/SocialAuthButtons';
+import SocialAuthButtons from '../components/SocialButtons/SocialAuthButtons';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const Login = () => {

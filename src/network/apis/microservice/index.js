@@ -11,7 +11,7 @@ const microServices = {};
 
 // Add Multiple end-points here
 const microServicesURLs = {
-  SERVICE_URL_1: `${config.apiGateways.BASE_URL_1}`,
+  SERVICE_URL_1: `${config.apiGateways.BASE_URL}`,
 };
 
 // Create Axios Client

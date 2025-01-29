@@ -1,0 +1,49 @@
+import React from 'react';
+import { Box } from '@mui/material';
+import LandingBannerSection from '../../components/Common_Sections/LandingBannerSection';
+import LandingSimpleBannerSection from '../../components/Common_Sections/LandingSimpleBannerSection';
+import VIPSection from '../../components/Common_Sections/VIPSection';
+import landingPageTextContent from './constant';
+
+const Landing = () => {
+  const { landingBannerContent, landingSimpleBannerContent, vipContent } = landingPageTextContent;
+
+  return (
+    <Box>
+      <LandingBannerSection
+        titleText={landingBannerContent.titleText}
+        btnText={landingBannerContent.btnText}
+        imgSrcA={landingBannerContent.imgSrcA}
+        imgSrcB={landingBannerContent.imgSrcB}
+      />
+
+      <LandingSimpleBannerSection
+        titleText={landingSimpleBannerContent.content[0].titleText}
+        btnText={landingSimpleBannerContent.content[0].btnText}
+        characterImgSrc={landingSimpleBannerContent.content[0].characterImgSrc}
+        bgCircle={landingSimpleBannerContent.content[0].bgCircle}
+        bgImgSrc={landingSimpleBannerContent.content[0].bgImgSrc}
+      />
+
+      <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} />
+
+      <LandingSimpleBannerSection
+        titleText={landingSimpleBannerContent.content[1].titleText}
+        btnText={landingSimpleBannerContent.content[1].btnText}
+        characterImgSrc={landingSimpleBannerContent.content[1].characterImgSrc}
+        bgCircle={landingSimpleBannerContent.content[1].bgCircle}
+        bgImgSrc={landingSimpleBannerContent.content[1].bgImgSrc}
+      />
+
+      <VIPSection
+        vipSectionRow
+        titleText={vipContent.content[1].titleText}
+        paraText={vipContent.content[1].paraText}
+        btnText={vipContent.content[1].btnText}
+        cardContent={vipContent.content[1].cardContent}
+      />
+    </Box>
+  );
+};
+
+export default Landing;

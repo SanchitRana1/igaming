@@ -1,11 +1,10 @@
 import React from 'react';
-import { ErrorMessage } from 'formik';
+import { ErrorMessage, useFormikContext } from 'formik';
 
-const ErrorComponent = (props) => {
-  const { name } = props;
-  return name ? <ErrorMessage component="div" style={{ color: 'red' }} name={name} className="error-message" /> : '';
+const ErrorComponent = ({ name }) => {
+  const formik = useFormikContext();
+  if (!formik || !name) return null;
+  return <ErrorMessage component="div" style={{ color: 'red' }} name={name} className="error-message" />;
 };
-ErrorComponent.defaultProps = {
-  name: '',
-};
+
 export default ErrorComponent;
