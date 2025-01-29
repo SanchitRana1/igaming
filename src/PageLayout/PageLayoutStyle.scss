@@ -20,4 +20,14 @@
       margin: 0 auto;
     }
   }
+
+  @media screen and (max-width: 1024.98px) {
+    .page-wrapper {
+      padding-left: 0;
+
+      &.sidenavbar-open {
+        padding-left: 0;
+      }
+    }
+  }
 }
