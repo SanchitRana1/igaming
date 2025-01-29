@@ -1,82 +1,94 @@
 .header-section {
   width: 100%;
   max-width: 100%;
-	height: var(--headerHeight);
+  height: var(--headerHeight);
   background-color: var(--oxfordBlue-1000);
   box-shadow: 0 1px var(--policeBlue-1000);
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding-left: var(--sideNavBarWidth);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: var(--sideNavBarWidth);
   z-index: 50;
   position: fixed;
   top: 0;
   left: 0;
   transition: 200ms all ease-in-out;
 
-	&.sidenavbar-open {
-		padding-left: var(--sideNavBarWidthExpand);
-	}
+  &.sidenavbar-open {
+    padding-left: var(--sideNavBarWidthExpand);
+  }
 
-	.header-wrap {
-		width: 100%;
-		max-width: 105rem;
-		height: 100%;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 1rem;
-		padding: 0.5rem 2rem;
-		margin: 0 auto;
+  .header-wrap {
+    width: 100%;
+    max-width: 105rem;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 2rem;
+    margin: 0 auto;
 
-		.auth-btn-box {
-			display: flex;
-			justify-content: flex-end;
-			align-items: center;
-			gap: 0.5rem;
-		}
+    .auth-btn-box {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-		.header-profile-wrap {
-			display: flex;
-			justify-content: flex-end;
-			align-items: center;
-			gap: 0.5rem;
+    .header-profile-wrap {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
 
-			.profile-dropdown-box {
-				.icon-base-btn {
-					padding: 0 !important;
+      .profile-dropdown-box {
+        .icon-base-btn {
+          padding: 0 !important;
 
-					.MuiAvatar-root {
-						.MuiAvatar-img {
-							width: 100% !important;
-							height: 100% !important;
-							object-fit: cover;
-							object-position: center;
-						}
-					}
-				}
-			}
-		}
+          .MuiAvatar-root {
+            .MuiAvatar-img {
+              width: 100% !important;
+              height: 100% !important;
+              object-fit: cover;
+              object-position: center;
+            }
+          }
+        }
+      }
+    }
 
-		.header-wallet-wrap {
-			display: flex;
-			justify-content: flex-end;
-			align-items: center;
-			gap: 0.5rem;
+    .header-wallet-wrap {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
 
-			.wallet-dropdown-box {
-				.base-btn {
-					padding-left: 0.625rem !important;
-					padding-right: 0.625rem !important;
+      .wallet-dropdown-box {
+        .base-btn {
+          padding-left: 0.625rem !important;
+          padding-right: 0.625rem !important;
 
-					.MuiButton-icon {
-						img {
-							width: 1.25rem !important;
-							height: 1.25rem !important;
-						}
-					}
-				}
-			}
-		}
-	}
+          .MuiButton-icon {
+            img {
+              width: 1.25rem !important;
+              height: 1.25rem !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 1024.98px) {
+    padding-left: var(--sideNavBarWidth);
+
+    .header-wrap {
+      padding: 0.5rem 0.875rem 0.5rem 0;
+    }
+
+    &.sidenavbar-open {
+      padding-left: var(--sideNavBarWidth);
+    }
+  }
 }

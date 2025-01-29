@@ -10,7 +10,7 @@
   top: 0;
   left: 0;
   transition: 200ms all ease-in-out;
-  
+
   .sidenavbar-wrap {
     .sidenavbar-header {
       width: 100%;
@@ -62,24 +62,35 @@
       margin: 0 auto;
 
       .list-item-box {
+        --list-bg-color: var(--indigoRainbow-1000);
+        --list-bg-color-hover: var(--primaryMain-1000);
+        --list-bg-color-active: var(--secondaryMain-1000);
+        --list-text-color: var(--white-1000);
+        --list-text-color-hover: var(--white-1000);
+        --list-text-color-active: var(--oxfordBlue-1000);
         width: 100%;
         max-width: 2.75rem;
-        background-color: var(--list-item-box-bg-color);
+        background-color: var(--list-bg-color);
         border-radius: 0.5rem;
         overflow: hidden;
         list-style-type: none;
         padding: 0;
         margin: 0;
-        
+
         .list-item {
+          &:not(:last-child) {
+            margin-bottom: 1px;
+          }
+
           .nav-link {
-            --list-item-box-bg-color: var(--indigoRainbow-1000);
-            --nav-link-color: var(--white-1000);
+            --list-item-box-bg-color: var(--list-bg-color);
+            --nav-link-color: var(--list-text-color);
             background-color: var(--list-item-box-bg-color);
             text-decoration: none;
             display: flex;
             justify-content: flex-start;
             align-items: center;
+            cursor: pointer;
             padding: 0;
             transition: 200ms all ease-in-out;
 
@@ -100,6 +111,13 @@
                 fill: var(--nav-link-color);
                 transition: 200ms all ease-in-out;
               }
+
+              img {
+                width: 1.125rem;
+                height: 1.125rem;
+                object-fit: contain;
+                object-position: center;
+              }
             }
 
             .text {
@@ -115,13 +133,81 @@
             }
 
             &:hover {
-              --list-item-box-bg-color: var(--primaryMain-1000);
-              --nav-link-color: var(--white-1000);
+              --list-item-box-bg-color: var(--list-bg-color-hover);
+              --nav-link-color: var(--list-text-color-hover);
             }
-            
+
             &.active {
-              --list-item-box-bg-color: var(--secondaryMain-1000);
-              --nav-link-color: var(--oxfordBlue-1000);
+              --list-item-box-bg-color: var(--list-bg-color-active);
+              --nav-link-color: var(--list-text-color-active);
+            }
+          }
+
+          .MuiAccordion-root.accordion {
+            background-color: var(--list-bg-color);
+            border-radius: 0;
+            box-shadow: none;
+
+            .accordion-header {
+              min-height: unset;
+              padding: 0;
+
+              .MuiAccordionSummary-content {
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                margin: 0;
+
+                .title-text {
+                  width: 100%;
+
+                  .nav-link {
+                    .text {
+                      padding-right: 2.25rem;
+                    }
+                  }
+                }
+              }
+
+              .MuiAccordionSummary-expandIconWrapper {
+                width: 0.75rem;
+                height: 0.75rem;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: absolute;
+                top: 50%;
+                right: 0.75rem;
+                transform: translateY(-50%) rotate(0deg);
+
+                svg {
+                  width: 0.75rem;
+                  height: 0.75rem;
+                  fill: var(--list-text-color);
+                }
+              }
+
+              &.Mui-expanded {
+                .MuiAccordionSummary-content {
+                  .title-text {
+                    .nav-link {
+                      background-color: var(--list-bg-color-hover);
+                    }
+                  }
+                }
+
+                .MuiAccordionSummary-expandIconWrapper {
+                  transform: translateY(-50%) rotate(180deg);
+                }
+              }
+            }
+
+            .accordion-body {
+              padding: 1px 0;
+
+              .list-item-box {
+                border-radius: 0;
+              }
             }
           }
         }
@@ -170,14 +256,14 @@
               display: none;
               margin: 0;
             }
-            
+
             .subtitle-text {
               color: var(--white-1000);
               font-size: 0.625rem;
               font-weight: 400;
               text-align: center;
               margin: 0;
-              
+
               span {
                 color: var(--danger-1000);
               }
@@ -203,7 +289,7 @@
             }
           }
         }
-        
+
         .icon-btn-box {
           max-width: 2.75rem;
           display: flex;
@@ -237,7 +323,7 @@
         align-items: center;
         flex-direction: column;
         gap: 0.5rem;
-        
+
         button {
           width: 2.75rem !important;
           min-width: 2.75rem !important;
@@ -267,7 +353,7 @@
             max-width: 100%;
             justify-content: flex-start;
             flex-direction: row;
-  
+
             .text-box {
               gap: 0;
 
@@ -275,7 +361,7 @@
                 white-space: nowrap;
                 display: block;
               }
-              
+
               .subtitle-text {
                 font-size: 0.875rem;
                 text-align: left;
@@ -291,4 +377,26 @@
       }
     }
   }
+
+  @media screen and (max-width: 1024.98px) {
+    left: -100%;
+
+    &.sidenavbar-open {
+      // left: 0;
+    }
+  }
+}
+
+.responsive-menu-btn-wrap {
+  width: 100%;
+  max-width: var(--sideNavBarWidth);
+  height: var(--headerHeight);
+  background-color: var(--oxfordBlue-1000);
+  display: flex;
+  align-items: center;
+  z-index: 51;
+  padding: 0.5rem 0.875rem;
+  position: fixed;
+  top: 0;
+  left: 0;
 }
