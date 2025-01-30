@@ -8,10 +8,13 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import SocialAuthButtons from '../../components/SocialButtons/SocialAuthButtons';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
+import Captcha from '../../components/captcha/Captcha';
+import CustomErrorComponent from '../../../../components/Common_UI/ErrorCompoent/CustomErrorComponent';
 
 const AuthStep = () => {
   const { t } = useTranslation();
-  const { handleSignupSubmit, signupLoading, changeModal } = useSignupHook();
+  const { handleSignupSubmit, signupLoading, changeModal, setCaptcha, resetCaptchaTrigger, error, setError } =
+    useSignupHook();
   return (
     <Formik initialValues={initialValues} validationSchema={userSignupSchema} onSubmit={handleSignupSubmit}>
       {({ values, handleChange, handleBlur }) => (
@@ -23,8 +26,12 @@ const AuthStep = () => {
               inputLabel={t('username')}
               name="username"
               value={values?.username}
-              onChange={handleChange}
+              onChange={(e) => {
+                handleChange(e);
+                if (error?.userNameExist) setError({ ...error, userNameExist: false });
+              }}
               onBlur={handleBlur}
+              customError={error?.userNameExist && t('alreadyExist', { name: t('username') })}
             />
             <CustomTextField
               inputType="textField"
@@ -32,8 +39,12 @@ const AuthStep = () => {
               inputLabel={t('email')}
               name="email"
               value={values?.email}
-              onChange={handleChange}
+              onChange={(e) => {
+                handleChange(e);
+                if (error?.emailExist) setError({ ...error, emailExist: false });
+              }}
               onBlur={handleBlur}
+              customError={error?.emailExist && t('alreadyExist', { name: t('email') })}
             />
             <CustomTextField
               inputType="passwordField"
@@ -52,8 +63,10 @@ const AuthStep = () => {
               checkboxLabel={t('termsAndConditionsText')}
               onBlur={handleBlur}
             />
+            <Captcha error={error} setCaptcha={setCaptcha} resetCaptchaTrigger={resetCaptchaTrigger} />
           </Box>
           <Box className="btn-box">
+            {error?.resolveErrorFirst && <CustomErrorComponent text={t('resolveAboveErrorFirst')} />}
             <CustomButton buttonType="primary" type="submit" fullWidth disabled={signupLoading}>
               {signupLoading ? <ThreeDotLoader /> : t('register')}
             </CustomButton>

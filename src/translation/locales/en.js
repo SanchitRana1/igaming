@@ -30,7 +30,7 @@ const en = {
   userNameAllowed: 'Must Start with Alphabet. No Spaces allowed.',
   invalidPass: '"Password should be at least 8 characters, 1 lowercase, 1 uppercase, 1 number, 1 special character"',
   youMustSelectCheckbox: 'You must select the checkbox',
-  loggedSuccessfully: 'Logged in successfully',
+  loggedinSuccessfully: 'Logged in successfully',
   signingOneTimeNonce: 'I am signing my one-time nonce',
   emailNotRegistered: 'Email not registered',
   emailSentSuccessfullyToResetPassword:
@@ -44,6 +44,14 @@ const en = {
   captch: 'Captcha',
   termsAndConditionsText:
     "I agree to the collection of information in cookies, I agree with Privacy Policy and with Terms of Use, Gambling isn't forbidden by my local authorities and I'm at least 18 years old.",
+  unAuthorized: 'You are unauthorized, please log in again.',
+  alreadyExist: '{{name}} is already exist',
+  resolveAboveErrorFirst: 'Resolve the above error first before continue.',
+  youHaveRegisteredSuccessfully: 'You have registered successfully',
+  verifyEmailBeforeLogin:
+    'You need to verify your email before Login. We have sent an email verification link to your registered email.',
+  captchaValidationFailedYouNeedVerifyAgain: 'Captcha validation failed. You need to verify again.',
+  youMustAcceptTermsConditions: 'You must accept the terms and conditions',
 };
 
 export default en;

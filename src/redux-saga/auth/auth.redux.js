@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { getAuthToken } from '../../utils/tokenOps';
+import { signOut } from '../../helpers/cookie.helpers';
 
 const initialState = {
   loading: false,
@@ -45,18 +46,23 @@ const authenticationSlice = createSlice({
     signupStart: (state) => ({ ...state, signupLoading: true }),
     signupSuccess: (state, action) => ({
       ...state,
-      signupData: action.payload,
+      // signupData: {isUserSignup :true},
       signupLoading: false,
+      isLoggedIn: true,
+      loginData: action?.payload,
     }),
-    signupFailure: (state) => ({ ...state, signupLoading: false }),
+    signupFailure: (state, action) => ({ ...state, signupLoading: false, signupData: action.payload }),
 
     logoutStart: (state) => ({ ...state, loading: true }),
-    logoutSuccess: (state) => ({
-      ...state,
-      loading: false,
-      isLoggedIn: false,
-      loginData: null,
-    }),
+    logoutSuccess: (state) => {
+      signOut();
+      return {
+        ...state,
+        loading: false,
+        isLoggedIn: false,
+        loginData: null,
+      };
+    },
     logoutFailure: (state) => ({ ...state, loading: false }),
     setModalContent: (state, action) => ({ ...state, modalContent: action.payload }),
 
