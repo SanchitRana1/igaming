@@ -62,16 +62,16 @@ export const GENDER_TYPES = {
   male: 'male',
   female: 'female',
 };
-export const KYC_STATUS = {
-  PENDING: 'pending',
-  APPROVED: 'approved',
-  REJECTED: 'rejected',
-  REQUESTED: 'requested',
-  RE_REQUESTED: 'rerequested',
-  VERIFIED: 'verified',
-  DECLINED: 'decline', // TODO: to check if this is a valid status
-  NOT_STARTED: 'not started',
-};
+// export const KYC_STATUS = {
+//   PENDING: 'pending',
+//   APPROVED: 'approved',
+//   REJECTED: 'rejected',
+//   REQUESTED: 'requested',
+//   RE_REQUESTED: 'rerequested',
+//   VERIFIED: 'verified',
+//   DECLINED: 'decline', // TODO: to check if this is a valid status
+//   NOT_STARTED: 'not started',
+// };
 export const ACCEPTED_LIVE_CHAT_FILE_FORMATS = [
   '.jpg',
   '.jpeg',
@@ -180,3 +180,11 @@ export const CURRENCY_SYMBOL = {
 export const SPORT_ID_DRAW_OUTCOME = ['sr:sport:1', 'sr:sport:2', 'sr:sport:3'];
 
 export const EXCHANGE_RATE_POLLING_TIME = 5000 * 60;
+
+export const KYC_STATUS = {
+  0: 'pending',
+  1: 'submitted',
+  2: 'approved',
+  3: 'declined',
+  4: 'resubmission',
+};

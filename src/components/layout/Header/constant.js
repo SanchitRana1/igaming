@@ -11,12 +11,12 @@ export const profileMenuList = (changePath, logoutFunc) => [
   {
     title: translateLanguage('profile'),
     value: 'profile',
-    onClick: () => changePath('/profile'),
+    onClick: () => changePath('/account/profile'),
   },
   {
     title: translateLanguage('myAccount'),
     value: 'myAccount',
-    onClick: () => changePath('/myAccount'),
+    onClick: () => changePath('/account/profile'),
   },
   {
     title: translateLanguage('logout'),
