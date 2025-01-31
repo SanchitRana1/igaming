@@ -26,7 +26,7 @@ function* kycWatcher() {
 function* kycDataWorker(action) {
   try {
     const data = yield getUserKycData(action.payload);
-    yield put(getKycDataSuccess({ data }));
+    yield put(getKycDataSuccess(data));
   } catch (error) {
     yield put(getKycDataFailure());
   }
