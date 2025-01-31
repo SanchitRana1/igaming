@@ -24,7 +24,7 @@
           color: var(--white-1000);
           font-size: 0.875rem;
           font-weight: 500;
-          line-height: 1.45;
+          line-height: 1.4;
           text-transform: capitalize;
           text-align: left;
           align-items: flex-start;
@@ -39,13 +39,13 @@
             z-index: -1;
           }
 
-          &.MuiTabs-scrollableX {            
+          &.MuiTabs-scrollableX {
             .MuiTabs-indicator {
               border-bottom: 2px solid var(--primaryMain-1000);
             }
           }
-          
-          &.MuiTabs-scrollableY {            
+
+          &.MuiTabs-scrollableY {
             .MuiTabs-indicator {
               border-left: 2px solid var(--primaryMain-1000);
             }

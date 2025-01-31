@@ -1,5 +1,4 @@
 .MuiDialog-root.custom-modal-dialog {
-  
   .MuiDialog-container {
     .MuiDialog-paper {
       background-color: var(--oxfordBlue-1000);
@@ -34,7 +33,7 @@
         color: var(--white-1000);
         font-size: 1.25rem;
         font-weight: 700;
-        line-height: 1.45;
+        line-height: 1.4;
         padding: 1rem 1.25rem;
 
         .dialog-title-text {
@@ -77,7 +76,7 @@
 
 // LOGIN MODAL DIALOG STYLE
 .login-modal-dialog {
-	.MuiDialog-container {
+  .MuiDialog-container {
     .MuiDialog-paper {
       .MuiDialogTitle-root {
         background-color: transparent !important;
@@ -86,7 +85,7 @@
       .dialog-auth-bg-img {
         width: 100%;
         max-width: 21.25rem;
-        background-image: url("../../../../public/assets/images/stock-images/auth-modal-bg-img.webp");
+        background-image: url('../../../../public/assets/images/stock-images/auth-modal-bg-img.webp');
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;

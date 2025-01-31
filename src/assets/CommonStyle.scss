@@ -1,7 +1,7 @@
 @use 'FontsStyle' as *;
 
 * {
-  font-family: "Lexend", serif !important;
+  font-family: 'Lexend', serif !important;
   box-sizing: border-box;
   padding: 0;
   margin: 0;
@@ -11,10 +11,10 @@
 
 body {
   background-color: var(--cetaceanBlue-1000);
-  font-family: "Lexend", serif !important;
+  font-family: 'Lexend', serif !important;
   color: var(--white-1000);
   font-size: 0.875rem;
-  line-height: 1.45;
+  line-height: 1.4;
   user-select: none;
 }
 
@@ -48,7 +48,7 @@ body {
         font-family: 'Lexend', serif;
         color: var(--white-1000);
         font-size: 0.875rem;
-        line-height: 1.45;
+        line-height: 1.4;
         padding: 0.5rem 1rem;
         position: relative;
         transition: 200ms all ease-in-out;
