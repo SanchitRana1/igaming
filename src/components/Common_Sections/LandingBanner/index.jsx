@@ -3,13 +3,11 @@ import './LandingBannerStyle.scss';
 import { Box } from '@mui/material';
 
 const LandingBanner = () => {
-  console.log()
+  console.log();
 
   return (
-    <Box className='landing-banner-section'>
-      <Box className="landing-banner-wrap">
-
-      </Box>
+    <Box className="landing-banner-section">
+      <Box className="landing-banner-wrap" />
     </Box>
   );
 };

@@ -5,7 +5,6 @@ import GroupIcon from '../../../assets/icons/Group';
 import HeadphoneSupportIcon from '../../../assets/icons/Headphone-Support';
 import ShareIcon from '../../../assets/icons/Share';
 import ShieldIcon from '../../../assets/icons/Shield';
-import EarthIcon from '../../../assets/icons/Earth';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-logo.webp',
@@ -21,7 +20,14 @@ const sideNavBarContent = {
   secondaryLinkContent: [
     { linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', route: '/support' },
     { linkIcon: <ShieldIcon />, linkText: 'Responsible Gambling', route: '/responsible-gambling' },
-    { linkIcon: <EarthIcon />, linkText: 'Language', route: '/language' },
+  ],
+
+  languageContent: [
+    { icon: <img src="../../../../public/assets/images/stock-images/flag-usa.webp" alt="Flag" />, text: 'English' },
+    {
+      icon: <img src="../../../../public/assets/images/stock-images/flag-brazil.webp" alt="Flag" />,
+      text: 'Portuguese',
+    },
   ],
 };
 
