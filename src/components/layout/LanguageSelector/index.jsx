@@ -22,6 +22,7 @@ export default function LanguageSelector() {
   const dispatch = useDispatch();
   const token = !!getAuthToken();
   const open = Boolean(anchorEl);
+
   const handleClickListItem = (event) => {
     setAnchorEl(event.currentTarget);
   };

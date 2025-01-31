@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { handleLanguageChange, setSelectedLanguageIndex } from '../../../../redux-saga/user/user.redux';
 import { languageList } from '../constant';
+import { getItem } from '../../../../helpers/cookie.helpers';
 
 const useLanguageSelectorHooks = () => {
   const { t, i18n } = useTranslation();
@@ -10,7 +11,7 @@ const useLanguageSelectorHooks = () => {
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { selectedLanguageIndex } = useSelector((state) => state.user);
   const [expandedPanels, setExpandedPanels] = useState({});
-  const languageOptions = useMemo(() => languageList(t), [languageList, t]);
+  const languageOptions = useMemo(() => languageList(t), [t]);
   const handleChange = (panelId) => {
     setExpandedPanels((prev) => ({ ...prev, [panelId]: !prev[panelId] }));
   };
@@ -32,6 +33,12 @@ const useLanguageSelectorHooks = () => {
     }
   };
 
+  const selectedLanguage = () => {
+    const languageIndex = getItem('selectedLanguageIndex');
+    dispatch(setSelectedLanguageIndex(languageIndex));
+  };
+
+  useEffect(() => selectedLanguage(), []);
   return { t, expandedPanels, handleChange, languageOptions, languageChangeHandler, selectedLanguageIndex };
 };
 
