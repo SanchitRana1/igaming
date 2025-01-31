@@ -6,7 +6,6 @@ import { ROUTE_PATHS } from './routesPath';
 // const Settings = lazy(() => import('../pages/Account/Settings'));
 // const Transactions = lazy(() => import('../pages/Account/Transactions'));
 const Affiliate = lazy(() => import('../pages/Affiliate'));
-const ProfileSection = lazy(() => import('../pages/Account/ProfileSection'));
 
 const ResetPassword = lazy(() => import('../pages/ResetPassword'));
 const LaunchGame = lazy(() => import('../pages/Casino/LaunchGame'));
@@ -169,7 +168,7 @@ const routesList = [
 export const accountRoutes = [
   {
     path: ROUTE_PATHS.PROFILE,
-    component: ProfileSection,
+    // component: Profile,
     isPrivate: true,
     showHeader: false,
     showFooter: false,

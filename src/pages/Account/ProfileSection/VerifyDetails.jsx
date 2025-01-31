@@ -1,27 +1,22 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import './ProfileSectionStyle.scss';
-import { Grid, Stack, Typography } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
+import { Grid, Stack } from '@mui/material';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
-// import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-// import DocumentUpload from '../../../components/Common_UI/DocumentUpload/DocumentUpload';
-import { getKycDataStart, getKycURLStart } from '../../../redux-saga/kyc/kyc.redux';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
+import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
+import DocumentUpload from '../../../components/Common_UI/DocumentUpload/DocumentUpload';
 
 const VerifyDetails = () => {
-  const dispatch = useDispatch();
-  const { kycCompleted, loading } = useSelector((state) => state.kyc);
+  const verifyOptions = [
+    { value: 'drivingLicense_01', label: 'Driving License' },
+    { value: 'drivingLicense_02', label: 'Driving License' },
+    { value: 'drivingLicense_03', label: 'Driving License' },
+  ];
 
-  useEffect(() => {
-    if (!kycCompleted || kycCompleted === -1) {
-      dispatch(getKycDataStart());
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dispatch]);
+  const [selectedValue, setSelectedValue] = useState('drivingLicense_01');
 
-  const handleKycVerification = () => {
-    dispatch(getKycURLStart());
+  const handleSelectChange = (event) => {
+    setSelectedValue(event.target.value);
   };
 
   return (
@@ -29,10 +24,10 @@ const VerifyDetails = () => {
       <AccountContentCard
         title="Upload identification"
         subheader="Please upload your identification. This step will unlock more capabilities such as higher betting limits and enhanced account security."
-        // cardActions={<CustomButton buttonType="primary">Submit</CustomButton>}
+        cardActions={<CustomButton buttonType="primary">Submit</CustomButton>}
       >
         <Grid container spacing={3}>
-          {/* <Grid item md={12} xs={12}>
+          <Grid item md={12} xs={12}>
             <CustomTextField
               inputType="selectField"
               value={selectedValue}
@@ -41,28 +36,15 @@ const VerifyDetails = () => {
               options={verifyOptions}
               inputLabel="Document Type"
             />
-          </Grid> */}
+          </Grid>
+          
+          <Grid item md={6} xs={12}>
+            <DocumentUpload inputLabel="Front Side" btnText="Upload front side" />
+          </Grid>
 
-          <Grid item lg={12} sm={12}>
-            <Typography className="kyc-message" variant="h4">
-              KYC : {kycCompleted !== -1 ? (kycCompleted ? 'Completed' : `Not Completed`) : ''}
-            </Typography>
-          </Grid>
-          <Grid item lg={12} sm={12}>
-            {!kycCompleted && kycCompleted !== -1 ? (
-              <CustomButton disabled={loading} onClick={handleKycVerification} buttonType="primary">
-                Click Here to Complete KYC
-              </CustomButton>
-            ) : null}
-          </Grid>
-          {loading ? (
-            <Grid item lg={12} sm={12} justifyContent="center" textAlign="center">
-              <ThreeDotLoader />
-            </Grid>
-          ) : null}
-          {/* <Grid item md={6} xs={12}>
+          <Grid item md={6} xs={12}>
             <DocumentUpload inputLabel="Back Side" btnText="Upload back side" />
-          </Grid> */}
+          </Grid>
         </Grid>
       </AccountContentCard>
     </Stack>
