@@ -6,7 +6,7 @@
     color: var(--white-1000);
     font-size: 0.875rem;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.4;
     margin-bottom: 0.25rem;
 
     .required-text {
@@ -26,7 +26,7 @@
       color: var(--white-1000);
       font-size: 0.875rem;
       font-weight: 400;
-      line-height: 1.45;
+      line-height: 1.4;
       padding: 0;
       transition: 200ms all ease-in-out;
 
@@ -148,7 +148,7 @@
       color: var(--white-1000);
       font-size: 0.875rem;
       font-weight: 400;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     &.MuiFormControlLabel-labelPlacementStart {
@@ -213,7 +213,8 @@
             position: relative !important;
             transition: 200ms all ease-in-out !important;
 
-            svg, img {
+            svg,
+            img {
               width: 1.125rem !important;
               height: 1.125rem !important;
               fill: var(--default-btn-text) !important;
@@ -226,11 +227,11 @@
             &:hover:not(:disabled) {
               transform: scale(0.95) !important;
             }
-          
+
             &:active:not(:disabled) {
               transform: scale(0.85) !important;
             }
-          
+
             &:disabled {
               opacity: 0.5 !important;
               cursor: not-allowed !important;
@@ -246,7 +247,7 @@
     color: var(--coolGrey-1000);
     font-size: 0.75rem;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.4;
     display: block;
     margin-top: 0.25rem;
   }
@@ -256,7 +257,7 @@
     color: var(--danger-1000);
     font-size: 0.75rem;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.4;
     display: block;
     margin-top: 0.25rem;
   }

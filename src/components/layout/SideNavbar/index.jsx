@@ -47,148 +47,150 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
           </Box>
 
           <Box className="sidenavbar-body">
-            {isSideNavbarOpen ? null : (
-              <motion.ul
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-                variants={slideVariants}
-                className="list-item-box"
-              >
-                <Box component="li" className="list-item">
-                  <NavLink to="/casino" className="nav-link">
-                    <Box component="span" className="icon-box">
-                      <CasinoIcon />
-                    </Box>
-                    {isSideNavbarOpen ? (
-                      <motion.span
-                        initial="hidden"
-                        animate="visible"
-                        exit="hidden"
-                        variants={slideVariants}
-                        className="text"
-                      >
-                        Casino
-                      </motion.span>
-                    ) : null}
-                  </NavLink>
+            <Box className="sidenavbar-body-inner">
+              {isSideNavbarOpen ? null : (
+                <motion.ul
+                  initial="hidden"
+                  animate="visible"
+                  exit="hidden"
+                  variants={slideVariants}
+                  className="list-item-box"
+                >
+                  <Box component="li" className="list-item">
+                    <NavLink to="/casino" className="nav-link">
+                      <Box component="span" className="icon-box">
+                        <CasinoIcon />
+                      </Box>
+                      {isSideNavbarOpen ? (
+                        <motion.span
+                          initial="hidden"
+                          animate="visible"
+                          exit="hidden"
+                          variants={slideVariants}
+                          className="text"
+                        >
+                          Casino
+                        </motion.span>
+                      ) : null}
+                    </NavLink>
+                  </Box>
+
+                  <Box component="li" className="list-item">
+                    <NavLink to="/sports" className="nav-link">
+                      <Box component="span" className="icon-box">
+                        <SportsIcon />
+                      </Box>
+                      {isSideNavbarOpen ? (
+                        <motion.span
+                          initial="hidden"
+                          animate="visible"
+                          exit="hidden"
+                          variants={slideVariants}
+                          className="text"
+                        >
+                          Sports
+                        </motion.span>
+                      ) : null}
+                    </NavLink>
+                  </Box>
+                </motion.ul>
+              )}
+
+              <Box className="coin-status-wrap">
+                <Box className="coin-status-box">
+                  <Box className="img-box">
+                    <img src={sideNavBarContent.coinImg} alt="Icon" />
+                  </Box>
+
+                  <Box className="text-box">
+                    <Typography variant="h5" className="title-text">
+                      Betski Coin
+                    </Typography>
+                    <Typography variant="h6" className="subtitle-text">
+                      $0.1000 <Typography component="span">-1.23%</Typography>
+                    </Typography>
+                  </Box>
                 </Box>
 
-                <Box component="li" className="list-item">
-                  <NavLink to="/sports" className="nav-link">
-                    <Box component="span" className="icon-box">
-                      <SportsIcon />
-                    </Box>
-                    {isSideNavbarOpen ? (
-                      <motion.span
-                        initial="hidden"
-                        animate="visible"
-                        exit="hidden"
-                        variants={slideVariants}
-                        className="text"
-                      >
-                        Sports
-                      </motion.span>
-                    ) : null}
-                  </NavLink>
-                </Box>
-              </motion.ul>
-            )}
+                {isSideNavbarOpen ? (
+                  <motion.Box
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={slideVariants}
+                    className="text-btn-box"
+                  >
+                    <CustomButton>Buy/Sell</CustomButton>
+                    <CustomButton>Dashboard</CustomButton>
+                  </motion.Box>
+                ) : null}
 
-            <Box className="coin-status-wrap">
-              <Box className="coin-status-box">
-                <Box className="img-box">
-                  <img src={sideNavBarContent.coinImg} alt="Icon" />
-                </Box>
-
-                <Box className="text-box">
-                  <Typography variant="h5" className="title-text">
-                    Betski Coin
-                  </Typography>
-                  <Typography variant="h6" className="subtitle-text">
-                    $0.1000 <Typography component="span">-1.23%</Typography>
-                  </Typography>
-                </Box>
+                {isSideNavbarOpen ? null : (
+                  <motion.Box
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={slideVariants}
+                    className="icon-btn-box"
+                  >
+                    <CustomButtonIcon>
+                      <img src={sideNavBarContent.buySellImg} alt="Icon" />
+                    </CustomButtonIcon>
+                    <CustomButtonIcon>
+                      <img src={sideNavBarContent.dashboardImg} alt="Icon" />
+                    </CustomButtonIcon>
+                  </motion.Box>
+                )}
               </Box>
 
-              {isSideNavbarOpen ? (
-                <motion.Box
-                  initial="hidden"
-                  animate="visible"
-                  exit="hidden"
-                  variants={slideVariants}
-                  className="text-btn-box"
-                >
-                  <CustomButton>Buy/Sell</CustomButton>
-                  <CustomButton>Dashboard</CustomButton>
-                </motion.Box>
-              ) : null}
+              <Box component="ul" className="list-item-box">
+                {sideNavBarContent.primaryLinkContent.map((link) => (
+                  <Box component="li" className="list-item" key={link}>
+                    <NavLink to={link.route} className="nav-link">
+                      <Box component="span" className="icon-box">
+                        {link.linkIcon}
+                      </Box>
+                      {isSideNavbarOpen ? (
+                        <motion.span
+                          initial="hidden"
+                          animate="visible"
+                          exit="hidden"
+                          variants={slideVariants}
+                          className="text"
+                        >
+                          {link.linkText}
+                        </motion.span>
+                      ) : null}
+                    </NavLink>
+                  </Box>
+                ))}
+              </Box>
 
-              {isSideNavbarOpen ? null : (
-                <motion.Box
-                  initial="hidden"
-                  animate="visible"
-                  exit="hidden"
-                  variants={slideVariants}
-                  className="icon-btn-box"
-                >
-                  <CustomButtonIcon>
-                    <img src={sideNavBarContent.buySellImg} alt="Icon" />
-                  </CustomButtonIcon>
-                  <CustomButtonIcon>
-                    <img src={sideNavBarContent.dashboardImg} alt="Icon" />
-                  </CustomButtonIcon>
-                </motion.Box>
-              )}
-            </Box>
+              <Box component="ul" className="list-item-box">
+                {sideNavBarContent.secondaryLinkContent.map((link) => (
+                  <Box component="li" className="list-item" key={link}>
+                    <NavLink to={link.route} className="nav-link">
+                      <Box component="span" className="icon-box">
+                        {link.linkIcon}
+                      </Box>
+                      {isSideNavbarOpen ? (
+                        <motion.span
+                          initial="hidden"
+                          animate="visible"
+                          exit="hidden"
+                          variants={slideVariants}
+                          className="text"
+                        >
+                          {link.linkText}
+                        </motion.span>
+                      ) : null}
+                    </NavLink>
+                  </Box>
+                ))}
 
-            <Box component="ul" className="list-item-box">
-              {sideNavBarContent.primaryLinkContent.map((link) => (
-                <Box component="li" className="list-item" key={link}>
-                  <NavLink to={link.route} className="nav-link">
-                    <Box component="span" className="icon-box">
-                      {link.linkIcon}
-                    </Box>
-                    {isSideNavbarOpen ? (
-                      <motion.span
-                        initial="hidden"
-                        animate="visible"
-                        exit="hidden"
-                        variants={slideVariants}
-                        className="text"
-                      >
-                        {link.linkText}
-                      </motion.span>
-                    ) : null}
-                  </NavLink>
+                <Box component="li" className="list-item">
+                  <LanguageAccordion isSideNavbarOpen={isSideNavbarOpen} />
                 </Box>
-              ))}
-            </Box>
-
-            <Box component="ul" className="list-item-box">
-              {sideNavBarContent.secondaryLinkContent.map((link) => (
-                <Box component="li" className="list-item" key={link}>
-                  <NavLink to={link.route} className="nav-link">
-                    <Box component="span" className="icon-box">
-                      {link.linkIcon}
-                    </Box>
-                    {isSideNavbarOpen ? (
-                      <motion.span
-                        initial="hidden"
-                        animate="visible"
-                        exit="hidden"
-                        variants={slideVariants}
-                        className="text"
-                      >
-                        {link.linkText}
-                      </motion.span>
-                    ) : null}
-                  </NavLink>
-                </Box>
-              ))}
-
-              <Box component="li" className="list-item">
-                <LanguageAccordion isSideNavbarOpen={isSideNavbarOpen} />
               </Box>
             </Box>
           </Box>
