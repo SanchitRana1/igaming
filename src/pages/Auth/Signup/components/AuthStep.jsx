@@ -31,7 +31,8 @@ const AuthStep = () => {
                 if (error?.userNameExist) setError({ ...error, userNameExist: false });
               }}
               onBlur={handleBlur}
-              customError={error?.userNameExist && t('alreadyExist', { name: t('username') })}
+              error={error?.userNameExist}
+              helperText={error?.userNameExist && t('alreadyExist', { name: t('username') })}
             />
             <CustomTextField
               inputType="textField"
@@ -43,8 +44,8 @@ const AuthStep = () => {
                 handleChange(e);
                 if (error?.emailExist) setError({ ...error, emailExist: false });
               }}
-              onBlur={handleBlur}
-              customError={error?.emailExist && t('alreadyExist', { name: t('email') })}
+              error={error?.emailExist}
+              helperText={error?.emailExist && t('alreadyExist', { name: t('email') })}
             />
             <CustomTextField
               inputType="passwordField"
