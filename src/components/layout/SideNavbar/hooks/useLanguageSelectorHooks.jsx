@@ -8,7 +8,7 @@ import { getItem } from '../../../../helpers/cookie.helpers';
 const useLanguageSelectorHooks = () => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
-  const { isLoggedIn } = useSelector((state) => state.auth);
+  // const { isLoggedIn } = useSelector((state) => state.auth);
   const { selectedLanguageIndex } = useSelector((state) => state.user);
   const [expandedPanels, setExpandedPanels] = useState({});
   const languageOptions = useMemo(() => languageList(t), [t]);
@@ -19,18 +19,21 @@ const useLanguageSelectorHooks = () => {
   const languageChangeHandler = (index) => {
     dispatch(setSelectedLanguageIndex(index));
     localStorage.setItem('selectedLanguageIndex', JSON.stringify(index));
-    if (isLoggedIn) {
-      //   const payload = {
-      //     locale: languageOptions?.[index]?.name?.toLowerCase(),
-      //   };
-      if (window.bt) {
-        window.bt.kill();
-      }
-      //   dispatch(updateLanguageThunk(payload));
-    } else {
-      dispatch(handleLanguageChange(languageOptions?.[index]?.value?.toLowerCase()));
-      i18n.changeLanguage(languageOptions?.[index]?.value?.toLowerCase());
-    }
+    // if (isLoggedIn) {
+    //   //   const payload = {
+    //   //     locale: languageOptions?.[index]?.name?.toLowerCase(),
+    //   //   };
+    //   if (window.bt) {
+    //     window.bt.kill();
+    //   }
+    //   //   dispatch(updateLanguageThunk(payload));
+    // } else {
+    //   dispatch(handleLanguageChange(languageOptions?.[index]?.value?.toLowerCase()));
+    //   i18n.changeLanguage(languageOptions?.[index]?.value?.toLowerCase());
+    // }
+
+    dispatch(handleLanguageChange(languageOptions?.[index]?.value?.toLowerCase()));
+    i18n.changeLanguage(languageOptions?.[index]?.value?.toLowerCase());
   };
 
   const selectedLanguage = () => {

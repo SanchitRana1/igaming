@@ -33,9 +33,9 @@ const useAuthHooks = () => {
   };
 
   const renderProfileMenuList = useMemo(() => {
-    const result = profileMenuList(changePath, logoutFunc);
+    const result = profileMenuList(t, changePath, logoutFunc);
     return result;
-  }, [profileMenuList]);
+  }, [profileMenuList, t]);
 
   return {
     t,

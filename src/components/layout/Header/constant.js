@@ -1,5 +1,3 @@
-import { translateLanguage } from '../../../translation';
-
 const headerContent = {
   brandLogoImg: '/assets/images/stock-images/brand-logo.webp',
   currencyIcon: '/assets/images/stock-images/currency-icon.webp',
@@ -7,19 +5,37 @@ const headerContent = {
 };
 export default headerContent;
 
-export const profileMenuList = (changePath, logoutFunc) => [
+export const profileMenuList = (t, changePath, logoutFunc) => [
   {
-    title: translateLanguage('profile'),
+    title: t('profile'),
     value: 'profile',
     onClick: () => changePath('/account/profile'),
   },
   {
-    title: translateLanguage('myAccount'),
+    title: t('myAccount'),
     value: 'myAccount',
     onClick: () => changePath('/account/profile'),
   },
   {
-    title: translateLanguage('logout'),
+    title: t('logout'),
+    value: 'logout',
+    onClick: logoutFunc,
+  },
+];
+
+export const walletMenuList = (changePath, logoutFunc) => [
+  {
+    title: 'profile',
+    value: 'profile',
+    onClick: () => changePath('/profile'),
+  },
+  {
+    title: 'my account',
+    value: 'myAccount',
+    onClick: () => changePath('/myAccount'),
+  },
+  {
+    title: 'logout',
     value: 'logout',
     onClick: logoutFunc,
   },
