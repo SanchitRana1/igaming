@@ -12,5 +12,5 @@ i18n.use(initReactI18next).init({
     escapeValue: false,
   },
 });
-export const translateLanguage = (text) => i18n.t(text);
+export const translateLanguage = (text) => i18n.t(text) || text;
 export default i18n;

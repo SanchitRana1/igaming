@@ -9,7 +9,7 @@ import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import SideMenuIcon from '../../../assets/icons/Side-Menu';
 import CasinoIcon from '../../../assets/icons/Casino';
 import SportsIcon from '../../../assets/icons/Sports';
-import LanguageSelector from './components/LanguageSelector';
+import LanguageAccordion from './LanguageAccordion';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -189,7 +189,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                 ))}
 
                 <Box component="li" className="list-item">
-                  <LanguageSelector isSideNavbarOpen={isSideNavbarOpen} />
+                  <LanguageAccordion isSideNavbarOpen={isSideNavbarOpen} />
                 </Box>
               </Box>
             </Box>

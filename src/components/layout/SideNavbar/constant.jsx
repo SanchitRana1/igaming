@@ -21,19 +21,14 @@ const sideNavBarContent = {
     { linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', route: '/support' },
     { linkIcon: <ShieldIcon />, linkText: 'Responsible Gambling', route: '/responsible-gambling' },
   ],
+
+  languageContent: [
+    { icon: <img src="../../../../public/assets/images/stock-images/flag-usa.webp" alt="Flag" />, text: 'English' },
+    {
+      icon: <img src="../../../../public/assets/images/stock-images/flag-brazil.webp" alt="Flag" />,
+      text: 'Portuguese',
+    },
+  ],
 };
 
 export default sideNavBarContent;
-
-export const languageList = (t) => [
-  {
-    icon: <img src="../../../../public/assets/images/stock-images/flag-usa.webp" alt="Flag" />,
-    text: t('english'),
-    value: 'EN',
-  },
-  {
-    icon: <img src="../../../../public/assets/images/stock-images/flag-brazil.webp" alt="Flag" />,
-    text: t('portuguese'),
-    value: 'PT',
-  },
-];

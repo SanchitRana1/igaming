@@ -1,21 +1,28 @@
-import React from 'react';
-import '../SideNavbarStyle.scss';
+import React, { useState } from 'react';
+import './SideNavbarStyle.scss';
 import { motion } from 'framer-motion';
 import { Box } from '@mui/material';
-import CustomAccordion from '../../../Common_UI/CustomAccordion/CustomAccordion';
-import EarthIcon from '../../../../assets/icons/Earth';
-import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
-import useLanguageSelectorHooks from '../hooks/useLanguageSelectorHooks';
+import sideNavBarContent from './constant';
+import CustomAccordion from '../../Common_UI/CustomAccordion/CustomAccordion';
+import EarthIcon from '../../../assets/icons/Earth';
+import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
   visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
 };
 
-const LanguageSelector = (props) => {
-  const { isSideNavbarOpen } = props;
-  const { t, expandedPanels, handleChange, languageOptions, languageChangeHandler, selectedLanguageIndex } =
-    useLanguageSelectorHooks();
+const LanguageAccordion = ({ isSideNavbarOpen, singleExpand = false }) => {
+  const [expandedPanels, setExpandedPanels] = useState({});
+
+  const handleChange = (panelId) => {
+    setExpandedPanels((prev) => {
+      if (singleExpand) {
+        return { [panelId]: !prev[panelId] }; // Single expand mode
+      }
+      return { ...prev, [panelId]: !prev[panelId] }; // Multi-expand mode
+    });
+  };
 
   return (
     <CustomAccordion
@@ -23,6 +30,7 @@ const LanguageSelector = (props) => {
       /* eslint-disable-next-line dot-notation */
       expanded={expandedPanels['panel_Language'] || false}
       onChange={() => handleChange('panel_Language')}
+      singleExpand={singleExpand}
       expandIcon={
         isSideNavbarOpen ? (
           <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants}>
@@ -33,27 +41,22 @@ const LanguageSelector = (props) => {
       titleText={
         <Box className="nav-link">
           <Box component="span" className="icon-box">
-            {languageOptions?.[selectedLanguageIndex]?.icon || <EarthIcon />}
+            <EarthIcon />
           </Box>
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-              {`${t('language')}  (${languageOptions?.[selectedLanguageIndex]?.value?.toUpperCase()})`}
+              Language
             </motion.span>
           ) : null}
         </Box>
       }
       accordionContent={
         <Box component="ul" className="list-item-box">
-          {languageOptions?.map((languageItem, index) => (
-            <Box
-              component="li"
-              className="list-item"
-              key={languageItem?.value}
-              onClick={() => languageChangeHandler(index)}
-            >
-              <Box className={`nav-link ${selectedLanguageIndex === index && 'active'}`}>
+          {sideNavBarContent.languageContent.map((languageItem) => (
+            <Box component="li" className="list-item" key={languageItem}>
+              <Box className="nav-link">
                 <Box component="span" className="icon-box">
-                  {languageItem?.icon}
+                  {languageItem.icon}
                 </Box>
                 {isSideNavbarOpen ? (
                   <motion.span
@@ -63,7 +66,7 @@ const LanguageSelector = (props) => {
                     variants={slideVariants}
                     className="text"
                   >
-                    {languageItem?.text}
+                    {languageItem.text}
                   </motion.span>
                 ) : null}
               </Box>
@@ -75,4 +78,4 @@ const LanguageSelector = (props) => {
   );
 };
 
-export default LanguageSelector;
+export default LanguageAccordion;

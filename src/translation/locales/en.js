@@ -1,5 +1,4 @@
 const en = {
-  // authentication
   emailUserName: 'Email/Username',
   invalidCredentials: 'Invalid Credentials',
   google: 'Google',
@@ -53,11 +52,6 @@ const en = {
     'You need to verify your email before Login. We have sent an email verification link to your registered email.',
   captchaValidationFailedYouNeedVerifyAgain: 'Captcha validation failed. You need to verify again.',
   youMustAcceptTermsConditions: 'You must accept the terms and conditions',
-
-  // languages
-  language: 'Language',
-  english: 'English',
-  portuguese: 'Portuguese',
 };
 
 export default en;
