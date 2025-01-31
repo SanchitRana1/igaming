@@ -4,6 +4,7 @@ import {
   Box,
   Checkbox,
   FormControlLabel,
+  FormGroup,
   InputAdornment,
   InputLabel,
   MenuItem,
@@ -18,6 +19,7 @@ import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import EyeShowIcon from '../../../assets/icons/Eye-Show';
 import ErrorComponent from '../ErrorCompoent/ErrorComponent';
+import CustomErrorComponent from '../ErrorCompoent/CustomErrorComponent';
 
 const CustomTextField = ({
   id,
@@ -40,7 +42,7 @@ const CustomTextField = ({
   options = [],
   inputLabel,
   checkboxLabel,
-  // defaultChecked,
+  defaultChecked,
   checkboxIcon,
   checkboxCheckedIcon,
   labelPlacement,
@@ -53,6 +55,7 @@ const CustomTextField = ({
   classInputLabelText,
   name,
   onBlur,
+  customError = false,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -104,6 +107,8 @@ const CustomTextField = ({
             className={`custom-text-field ${classCustomTextField}`}
           />
           {name && <ErrorComponent name={name} />}
+
+          {customError && <CustomErrorComponent text={customError} />}
         </Box>
       );
     }
@@ -276,28 +281,29 @@ const CustomTextField = ({
               )}
             </InputLabel>
           )}
-          <FormControlLabel
-            id={id}
-            onChange={(e) => onChange(name, e.target.checked)} // Handle the checkbox change to pass checked state
-            required={required}
-            disabled={disabled}
-            readOnly={readOnly}
-            icon={checkboxIcon}
-            checkedIcon={checkboxCheckedIcon}
-            labelPlacement={labelPlacement}
-            control={
-              <Checkbox
-                checked={value} // The checked state is passed from Formik or manually
-                className={`custom-checkbox-input ${classCustomCheckboxInput}`}
-              />
-            }
-            label={checkboxLabel}
-            error={error}
-            helperText={helperText}
-            name={name}
-            onBlur={onBlur}
-            className={`custom-checkbox-field ${classCustomCheckboxField}`}
-          />
+          <FormGroup>
+            <FormControlLabel
+              disabled={disabled}
+              readOnly={readOnly}
+              icon={checkboxIcon}
+              checkedIcon={checkboxCheckedIcon}
+              labelPlacement={labelPlacement}
+              control={
+                <Checkbox
+                  defaultChecked={defaultChecked}
+                  checked={value}
+                  onChange={onChange}
+                  className={`custom-checkbox-input ${classCustomCheckboxInput}`}
+                />
+              }
+              label={checkboxLabel}
+              error={error}
+              helperText={helperText}
+              name={name}
+              onBlur={onBlur}
+              className={`custom-checkbox-field ${classCustomCheckboxField}`}
+            />
+          </FormGroup>
           {name && <ErrorComponent name={name} />}
         </Box>
       );

@@ -26,7 +26,7 @@ import {
 } from './auth.redux';
 import { forgetPasswordService, loginService, logoutService, signupService } from '../../network/services/auth.service';
 import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
-import { signIn, signOut } from '../../helpers/cookie.helpers';
+import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
 import Phantom from './phantom.utils';
 import { translateLanguage } from '../../translation';
@@ -39,7 +39,7 @@ function* loginWorker(action) {
     const { accessToken, user } = result;
     if (accessToken) {
       signIn(accessToken);
-      openSuccessToaster({ message: translateLanguage('loggedSuccessfully') });
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(loginSuccess(user));
     }
   } catch (error) {
@@ -52,7 +52,6 @@ function* logoutWorker() {
     const result = yield logoutService();
     if (result) {
       Phantom.disconnectWallet();
-      signOut();
       openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
       yield put(logoutSuccess());
     }
@@ -64,17 +63,11 @@ function* logoutWorker() {
 function* signupWorker(action) {
   try {
     const result = yield signupService(action.payload);
-    console.log(result);
-    const { data, error } = result;
-    if (data) {
-      const { accessToken, userId } = data;
-      signIn(accessToken);
-      openSuccessToaster({ message: translateLanguage('loggedSuccessfully') });
-      yield put(signupSuccess(userId));
-      // window.location.href = "/";
-    }
-    if (error) {
-      yield put(signupFailure(error));
+    if (result) {
+      const { token, user } = result;
+      signIn(token);
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      yield put(signupSuccess(user));
     }
   } catch (error) {
     yield put(signupFailure(error));
@@ -119,7 +112,7 @@ function* metamaskLoginWorker(action) {
     if (result) {
       const { token, user } = result;
       signIn(token);
-      openSuccessToaster({ message: translateLanguage('loggedSuccessfully') });
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(loginSuccess(user));
       yield put(metamaskLoginSuccess());
     }
@@ -136,7 +129,7 @@ function* phantomLoginWorker(action) {
     if (result) {
       const { token, user } = result;
       signIn(token);
-      openSuccessToaster({ message: translateLanguage('loggedSuccessfully') });
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(loginSuccess(user));
       yield put(phantomLoginSuccess());
     }

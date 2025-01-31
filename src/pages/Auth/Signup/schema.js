@@ -32,10 +32,7 @@ export const userSignupSchema = Yup.object().shape({
     .min(8, t('minCharactersAllow', { number: 8 }))
     .max(50, t('maxCharactersAllow', { number: 50 }))
     .required(t('isRequired', { name: t('password') })),
-  //   termsAndCondition: Yup.array()
-  //     .of(Yup.string())
-  //     .test('is-checked', 'You must select the checkbox', (value) => value.length > 0)
-  //     .required('Checkbox selection is required'),
-  //     .oneOf(["on"], 'You must accept the terms and conditions to proceed.')
-  //     .required('You must accept the terms and conditions to proceed.'),
+  termsAndCondition: Yup.boolean()
+    .oneOf([true], t('youMustAcceptTermsConditions'))
+    .required(t('youMustAcceptTermsConditions')),
 });
