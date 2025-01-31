@@ -1,6 +1,6 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
-import routes from './routesList';
+import routes, { accountRoutes } from './routesList';
 import RouteValidator from './RouteValidator';
 // eslint-disable-next-line import/no-named-as-default
 import NotFound from '../components/layout/NotFound';
@@ -16,11 +16,11 @@ const CustomRoutes = () => (
       {routes.map((route) => (
         <Route path={route.path} key={route.path} exact element={<RouteValidator route={route} />} />
       ))}
-      {/* <Route element={<Account />}>
-        {accountRoutes.map((route) => (
-          <Route path={route.path} key={route.path} exact element={<RouteValidator route={route} />} />
-        ))}
-      </Route> */}
+      {/* <Route element={<Account />}> */}
+      {accountRoutes.map((route) => (
+        <Route path={route.path} key={route.path} exact element={<RouteValidator route={route} />} />
+      ))}
+      {/* </Route> */}
 
       {/* <Route element={<SportsBookLayout />}>
         {SPORTSBOOK_ROUTES.map((route) => (
