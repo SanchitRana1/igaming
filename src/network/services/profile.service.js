@@ -1,0 +1,15 @@
+import { METHOD_TYPES } from '../../constants';
+import axiosInstanceService from '../apis';
+import { microServices } from '../apis/microservice';
+
+export const fetchUserService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-user', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: true,
+  });
+
+export const changePasswordService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/changePassword', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: true,
+  });

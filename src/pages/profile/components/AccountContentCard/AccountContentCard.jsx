@@ -13,7 +13,7 @@ const AccountContentCard = ({
   children,
   cardActions,
 }) => {
-  console.log()
+  console.log();
 
   return (
     <Card className="account-content-card">

@@ -4,9 +4,11 @@ import LandingBannerSection from '../../components/Common_Sections/LandingBanner
 import LandingSimpleBannerSection from '../../components/Common_Sections/LandingSimpleBannerSection';
 import VIPSection from '../../components/Common_Sections/VIPSection';
 import landingPageTextContent from './constant';
+import useLandingHooks from './hooks/useLandingHooks';
 
 const Landing = () => {
   const { landingBannerContent, landingSimpleBannerContent, vipContent } = landingPageTextContent;
+  const { openSignUpPopup, isLoggedIn } = useLandingHooks();
 
   return (
     <Box>
@@ -15,6 +17,8 @@ const Landing = () => {
         btnText={landingBannerContent.btnText}
         imgSrcA={landingBannerContent.imgSrcA}
         imgSrcB={landingBannerContent.imgSrcB}
+        onClick={openSignUpPopup}
+        isButtonVisible={!isLoggedIn}
       />
 
       <LandingSimpleBannerSection
@@ -23,6 +27,8 @@ const Landing = () => {
         characterImgSrc={landingSimpleBannerContent.content[0].characterImgSrc}
         bgCircle={landingSimpleBannerContent.content[0].bgCircle}
         bgImgSrc={landingSimpleBannerContent.content[0].bgImgSrc}
+        onClick={openSignUpPopup}
+        isButtonVisible={!isLoggedIn}
       />
 
       <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} />
@@ -33,6 +39,8 @@ const Landing = () => {
         characterImgSrc={landingSimpleBannerContent.content[1].characterImgSrc}
         bgCircle={landingSimpleBannerContent.content[1].bgCircle}
         bgImgSrc={landingSimpleBannerContent.content[1].bgImgSrc}
+        onClick={openSignUpPopup}
+        isButtonVisible={!isLoggedIn}
       />
 
       <VIPSection

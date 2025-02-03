@@ -1,5 +1,6 @@
 import { all } from 'redux-saga/effects';
 import auth from '../auth/auth.saga';
+import profile from '../profile/profile.saga.watcher';
 import socketWatcher from '../user/wallet.saga';
 import cmsWatcher from '../cms/cms.saga';
 import kycWatcher from '../kyc/kyc.saga';
@@ -28,6 +29,7 @@ export default function* rootSaga() {
     ...casinoWatchers.map((watcherFunc) => watcherFunc),
     ...sportsbookWatchers.map((watcherFunc) => watcherFunc),
     auth(),
+    profile(),
     socketWatcher(),
     cmsWatcher(),
     kycWatcher(),

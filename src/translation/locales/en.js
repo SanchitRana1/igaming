@@ -1,4 +1,8 @@
 const en = {
+  // common
+  save: 'Save',
+  enterText: 'Enter {{name}}',
+  isRequired: '{{name}} is required',
   // authentication
   emailUserName: 'Email/Username',
   invalidCredentials: 'Invalid Credentials',
@@ -12,8 +16,6 @@ const en = {
   forgotPassword: 'Forgot Password',
   email: 'Email',
   password: 'Password',
-  enterText: 'Enter {{name}}',
-  isRequired: '{{name}} is required',
   orContinueWith: 'Or continue with',
   dontHaveAccount: 'Don’t have an account?',
   registerAccount: 'Register an Account',
@@ -54,6 +56,13 @@ const en = {
   captchaValidationFailedYouNeedVerifyAgain: 'Captcha validation failed. You need to verify again.',
   youMustAcceptTermsConditions: 'You must accept the terms and conditions',
 
+  // profile
+  oldPassword: 'Old Password',
+  newPassword: 'New Password',
+  confirmPassword: 'Confirm Password',
+  matchPassword: 'New password and confirm password must match',
+  oldPassworedIsWrong: 'Old password is wrong',
+  passwordChangedSuccessfully: 'Password changed successfully',
   // languages
   language: 'Language',
   english: 'English',

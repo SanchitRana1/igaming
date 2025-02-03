@@ -3,7 +3,7 @@ import './LandingBannerStyle.scss';
 import { Box, Typography } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
-const LandingBannerSection = ({ titleText, btnText, imgSrcA, imgSrcB }) => {
+const LandingBannerSection = ({ titleText, btnText, isButtonVisible = true, imgSrcA, imgSrcB, onClick }) => {
   console.log();
 
   return (
@@ -16,7 +16,11 @@ const LandingBannerSection = ({ titleText, btnText, imgSrcA, imgSrcB }) => {
                 {titleText}
               </Typography>
             )}
-            {btnText && <CustomButton buttonType="primary">{btnText}</CustomButton>}
+            {isButtonVisible && (
+              <CustomButton onClick={onClick} buttonType="primary">
+                {btnText}
+              </CustomButton>
+            )}
           </Box>
 
           <Box className="img-wrap">
