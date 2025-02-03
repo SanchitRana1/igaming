@@ -1,6 +1,7 @@
 import { combineReducers } from '@reduxjs/toolkit';
 import UI from '../UI/UI.redux';
 import auth from '../auth/auth.redux';
+import profile from '../profile/profile.redux';
 import cms from '../cms/cms.redux';
 import kyc from '../kyc/kyc.redux';
 import user from '../user/user.redux';
@@ -26,6 +27,7 @@ const rootReducer = combineReducers({
   sportsbook: sportsbookReducer,
   UI,
   auth,
+  profile,
   cms,
   kyc,
   user,

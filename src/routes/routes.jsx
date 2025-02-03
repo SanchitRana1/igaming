@@ -17,7 +17,7 @@ const CustomRoutes = () => (
         <Route path={route.path} key={route.path} exact element={<RouteValidator route={route} />} />
       ))}
       {/* <Route element={<Account />}> */}
-      {accountRoutes.map((route) => (
+      {accountRoutes?.map((route) => (
         <Route path={route.path} key={route.path} exact element={<RouteValidator route={route} />} />
       ))}
       {/* </Route> */}
