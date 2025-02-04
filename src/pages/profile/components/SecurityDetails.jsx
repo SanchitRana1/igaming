@@ -6,23 +6,29 @@ import AccountContentCard from '../../../components/Common_UI/AccountContentCard
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import { changePasswordInitialValues } from '../schema';
-import useProfileHooks from '../hooks/useProfileHooks';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
+import useChangePasswordHooks from '../hooks/useChangePasswordHooks';
 
 const SecurityDetails = () => {
-  const { renderUserSignupSchema, handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader } =
-    useProfileHooks();
+  const {
+    renderChangedPasswordSchema,
+    handleChangePasswordSubmit,
+    t,
+    changePasswordError,
+    changePasswordLoader,
+    resetError,
+  } = useChangePasswordHooks();
   return (
     <Stack spacing={2.5}>
       <Formik
         initialValues={changePasswordInitialValues}
-        validationSchema={renderUserSignupSchema}
+        validationSchema={renderChangedPasswordSchema}
         onSubmit={handleChangePasswordSubmit}
       >
         {({ values, handleChange, handleBlur }) => (
           <Form autoComplete="off">
             <AccountContentCard
-              title="Change Password"
+              title={t('changePassword')}
               cardActions={
                 <CustomButton buttonType="primary" type="submit">
                   {changePasswordLoader ? <ThreeDotLoader /> : t('save')}
@@ -37,7 +43,10 @@ const SecurityDetails = () => {
                     inputLabel={t('oldPassword')}
                     name="oldPassword"
                     value={values?.oldPassword}
-                    onChange={handleChange}
+                    onChange={(e) => {
+                      handleChange(e);
+                      if (changePasswordError?.isOldPasswordWrong) resetError('isOldPasswordWrong');
+                    }}
                     onBlur={handleBlur}
                     error={changePasswordError?.isOldPasswordWrong}
                     helperText={changePasswordError?.isOldPasswordWrong && t('oldPassworedIsWrong')}

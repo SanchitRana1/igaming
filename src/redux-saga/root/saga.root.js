@@ -1,6 +1,6 @@
 import { all } from 'redux-saga/effects';
 import auth from '../auth/auth.saga';
-import profile from '../profile/profile.saga.watcher';
+import profile from '../profile/profile.saga';
 import socketWatcher from '../user/wallet.saga';
 import cmsWatcher from '../cms/cms.saga';
 import kycWatcher from '../kyc/kyc.saga';

@@ -6,6 +6,7 @@ import CustomAccordion from '../../../Common_UI/CustomAccordion/CustomAccordion'
 import EarthIcon from '../../../../assets/icons/Earth';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import useLanguageSelectorHooks from '../hooks/useLanguageSelectorHooks';
+import { defaultLanguage } from '../../LanguageSelector/constant';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -37,7 +38,7 @@ const LanguageSelector = (props) => {
           </Box>
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-              {`${t('language')}  (${languageOptions?.[selectedLanguageIndex]?.value?.toUpperCase()})`}
+              {`${t('language')}  (${languageOptions?.[selectedLanguageIndex]?.value?.toUpperCase() || defaultLanguage?.toUpperCase()})`}
             </motion.span>
           ) : null}
         </Box>

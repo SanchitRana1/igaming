@@ -8,6 +8,12 @@ export const fetchUserService = (data) =>
     handlerEnabled: true,
   });
 
+export const updateUserProfileService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/updateProfile ', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: true,
+  });
+
 export const changePasswordService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/user/changePassword', data, {
     server: microServices.SERVICE_URL_1,
