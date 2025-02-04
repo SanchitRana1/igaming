@@ -1,98 +1,100 @@
 import React from 'react';
-import '../AuthFormsStyle.scss';
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Form, Formik } from 'formik';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import useSimpleLoginHooks from './hooks/useSimpleLoginHooks';
-import { initailValues, userLoginSchema } from './schema';
+import { initialValues, userLoginSchema } from './schema';
 import SocialAuthButtons from '../components/SocialButtons/SocialAuthButtons';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
+import AuthFormWrapper from '../style';
 
 const Login = () => {
   const { handleLoginSubmit, changeModal, loading, error, resetLoginData } = useSimpleLoginHooks();
   const { t } = useTranslation();
 
   return (
-    <Box className="auth-form-box auth-login-form-box">
-      <Formik
-        enableReinitialize
-        initialValues={initailValues}
-        validationSchema={userLoginSchema}
-        onSubmit={handleLoginSubmit}
-      >
-        {({ values, handleChange, handleBlur }) => (
-          <Form autoComplete="off">
-            <CustomTextField
-              inputType="textField"
-              placeholder={t('enterText', { name: t('emailUserName') })}
-              inputLabel={t('emailUserName')}
-              name="userNameOrEmail"
-              value={values?.userNameOrEmail}
-              onChange={(e) => {
-                handleChange(e);
-                resetLoginData(null);
-              }}
-              onBlur={handleBlur}
-            />
-
-            <CustomTextField
-              inputType="passwordField"
-              placeholder={t('enterText', { name: t('password') })}
-              inputLabel={t('password')}
-              name="password"
-              value={values?.password}
-              onChange={(e) => {
-                handleChange(e);
-                resetLoginData(null);
-              }}
-              onBlur={handleBlur}
-            />
-
-            <Box className="btn-box">
-              {error?.invalidCredentials && (
-                <Typography sx={{ color: 'red', textAlign: 'center', fontSize: '1rem' }}>
-                  {t('invalidCredentials')}
-                </Typography>
-              )}
-              <CustomButton buttonType="primary" type="submit" fullWidth disabled={loading}>
-                {loading ? <ThreeDotLoader /> : t('login')}
-              </CustomButton>
-            </Box>
-          </Form>
-        )}
-      </Formik>
-      {/* <SocialAuthButtons/> */}
-
-      <Box className="auth-form-box">
-        <Box className="or-text-box">
-          <Typography component="span">{t('orContinueWith')}</Typography>
-        </Box>
-
-        <SocialAuthButtons />
-
-        <Stack
-          direction="row"
-          sx={{
-            justifyContent: 'center',
-          }}
+    <AuthFormWrapper>
+      <Box className="auth-form-box auth-login-form-box">
+        <Formik
+          enableReinitialize
+          initialValues={initialValues}
+          validationSchema={userLoginSchema}
+          onSubmit={handleLoginSubmit}
         >
-          <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('ForgotPassword')}>
-            {t('forgotPassword')}
-          </CustomButton>
-        </Stack>
+          {({ values, handleChange, handleBlur }) => (
+            <Form autoComplete="off">
+              <CustomTextField
+                inputType="textField"
+                placeholder={t('enterText', { name: t('emailUserName') })}
+                inputLabel={t('emailUserName')}
+                name="userNameOrEmail"
+                value={values?.userNameOrEmail}
+                onChange={(e) => {
+                  handleChange(e);
+                  resetLoginData(null);
+                }}
+                onBlur={handleBlur}
+              />
 
-        <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap' }} className="form-switch-box">
-          <Typography component="p" className="label-text">
-            {t('dontHaveAccount')}
-          </Typography>
-          <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('Register')}>
-            {t('registerAccount')}
-          </CustomButton>
-        </Stack>
+              <CustomTextField
+                inputType="passwordField"
+                placeholder={t('enterText', { name: t('password') })}
+                inputLabel={t('password')}
+                name="password"
+                value={values?.password}
+                onChange={(e) => {
+                  handleChange(e);
+                  resetLoginData(null);
+                }}
+                onBlur={handleBlur}
+              />
+
+              <Box className="btn-box">
+                {error?.invalidCredentials && (
+                  <Typography sx={{ color: 'red', textAlign: 'center', fontSize: '1rem' }}>
+                    {t('invalidCredentials')}
+                  </Typography>
+                )}
+                <CustomButton buttonType="primary" type="submit" fullWidth disabled={loading}>
+                  {loading ? <ThreeDotLoader /> : t('login')}
+                </CustomButton>
+              </Box>
+            </Form>
+          )}
+        </Formik>
+        {/* <SocialAuthButtons/> */}
+
+        <Box className="auth-form-box">
+          <Box className="or-text-box">
+            <Typography component="span">{t('orContinueWith')}</Typography>
+          </Box>
+
+          <SocialAuthButtons />
+
+          <Stack
+            direction="row"
+            sx={{
+              justifyContent: 'center',
+            }}
+          >
+            <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('ForgotPassword')}>
+              {t('forgotPassword')}
+            </CustomButton>
+          </Stack>
+
+          <Stack className="form-switch-box">
+            <Typography component="p" className="label-text">
+              {t('dontHaveAccount')}
+            </Typography>
+            <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('Register')}>
+              {t('registerAccount')}
+            </CustomButton>
+          </Stack>
+        </Box>
       </Box>
-    </Box>
+    </AuthFormWrapper>
   );
 };
 

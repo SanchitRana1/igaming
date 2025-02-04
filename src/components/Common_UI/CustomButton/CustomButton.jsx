@@ -92,6 +92,25 @@ const CustomButton = ({
         </Button>
       );
     }
+    
+    case 'outlineButton': {
+      return (
+        <Button
+          type={type}
+          disabled={disabled}
+          onClick={onClick}
+          loading={loading}
+          component={component}
+          disableRipple={disableRipple}
+          startIcon={startIcon}
+          endIcon={endIcon}
+          fullWidth={fullWidth}
+          className={`${className} base-btn outline-btn`}
+        >
+          {children}
+        </Button>
+      );
+    }
 
     default: {
       return (

@@ -1,5 +1,4 @@
 import React from 'react';
-import '../HeaderStyle.scss';
 import { Avatar, Badge } from '@mui/material';
 import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';

@@ -61,6 +61,22 @@ const CustomButtonIcon = ({
 				</IconButton>
 			);
 		}
+		
+		case 'outlineButton': {
+			return (
+				<IconButton
+					type={type}
+					className={`${className} icon-base-btn icon-tertiary-btn`}
+					disabled={disabled}
+					onClick={onClick}
+          loading={loading}
+          component={component}
+					disableRipple={disableRipple}
+				>
+					{children}
+				</IconButton>
+			);
+		}
 
 		default: {
 			return (
