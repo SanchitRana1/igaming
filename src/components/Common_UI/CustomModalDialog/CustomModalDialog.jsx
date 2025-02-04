@@ -1,8 +1,8 @@
 import React from 'react';
-import './CustomModalDialogStyle.scss';
-import { Box, Dialog, DialogContent, DialogTitle } from '@mui/material';
+import { Box, DialogContent, DialogTitle } from '@mui/material';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import CloseXIcon from '../../../assets/icons/Close-X';
+import ModalDialog from './style';
 
 const CustomModalDialog = ({ onClose, selectedValue, open, fullWidth, maxWidth, dialogTitleContent, children, dialogAuthBgImage, customModalDialog }) => {
   const handleClose = () => {
@@ -12,7 +12,7 @@ const CustomModalDialog = ({ onClose, selectedValue, open, fullWidth, maxWidth, 
   };
 
   return (
-    <Dialog onClose={handleClose} open={open} fullWidth={fullWidth} maxWidth={maxWidth} className={`custom-modal-dialog ${customModalDialog || ""}`}>
+    <ModalDialog onClose={handleClose} open={open} fullWidth={fullWidth} maxWidth={maxWidth} className={`custom-modal-dialog ${customModalDialog || ""}`}>
       <CustomButtonIcon className="close-btn" onClick={handleClose}>
         <CloseXIcon />
       </CustomButtonIcon>
@@ -21,7 +21,7 @@ const CustomModalDialog = ({ onClose, selectedValue, open, fullWidth, maxWidth, 
         {dialogTitleContent && <DialogTitle component="div">{dialogTitleContent}</DialogTitle>}
         <DialogContent>{children}</DialogContent>
       </Box>
-    </Dialog>
+    </ModalDialog>
   );
 };
 

@@ -1,38 +1,20 @@
-@use 'FontsStyle' as *;
-
-* {
-  font-family: 'Lexend', serif !important;
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--primaryLight-500) var(--primaryMain-250);
-}
-
-body {
-  background-color: var(--cetaceanBlue-1000);
-  font-family: 'Lexend', serif !important;
-  color: var(--white-1000);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  user-select: none;
-}
+@use 'FontsStyle' as *; 
 
 .MuiBadge-root .MuiBadge-badge {
   background-color: var(--warning-1000);
 }
 
 .MuiBackdrop-root {
-  background-color: var(--black-500) !important;
-  background: linear-gradient(to bottom, var(--primaryMain-300), var(--secondaryMain-300));
-  backdrop-filter: blur(1px);
+  // background-color: var(--black-500) !important;
+  // background: linear-gradient(to bottom, var(--primaryMain-300), var(--secondaryMain-300));
+  // backdrop-filter: blur(1px);
 }
 
 .MuiPopover-root.MuiMenu-root {
   .MuiBackdrop-root {
-    background-color: transparent !important;
-    background: linear-gradient(to bottom, var(--primaryDark-150), var(--secondaryDark-150)) !important;
-    backdrop-filter: blur(0px) !important;
+    // background-color: transparent !important;
+    // background: linear-gradient(to bottom, var(--primaryDark-150), var(--secondaryDark-150)) !important;
+    // backdrop-filter: blur(0px) !important;
   }
 
   .MuiMenu-paper {

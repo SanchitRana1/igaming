@@ -1,90 +1,94 @@
 import React from 'react';
-import './FooterStyle.scss';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import CurrenciesSection from '../../Common_Sections/CurrenciesSection';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import footerTextContent from './constant/index';
+import FooterWrapper from './style';
 
-const Footer = () => (
-  <Box className="footer-section">
-    <Box className="footer-wrap">
-      <Box className="footer-container">
-        <Box className="footer-nav-links-grid">
-          {footerTextContent.footerLinksContent.map((section) => (
-            <Box key={section.titleText} className="footer-nav-link-wrap">
-              <Typography variant="h6" className="title-text">
-                {section.titleText}
-              </Typography>
-              <Box className="footer-nav-link-box">
-                {section.linksContent.map((link) => (
-                  <NavLink
-                    key={link.linkText}
-                    to={link.href}
-                    className="link-text"
-                    target={link.external ? '_blank' : '_self'}
-                    rel={link.external ? 'noopener noreferrer' : ''}
-                  >
-                    {link.linkText}
-                    {link.externalIcon && (
-                      <Box component="span" className="icon-box">
-                        {link.externalIcon}
-                      </Box>
-                    )}
-                  </NavLink>
-                ))}
+const Footer = () => {
+  const theme = useTheme();
+
+  return (
+    <FooterWrapper theme={theme} className="footer-section">
+      <Box className="footer-wrap">
+        <Box className="footer-container">
+          <Box className="footer-nav-links-grid">
+            {footerTextContent.footerLinksContent.map((section) => (
+              <Box key={section.titleText} className="footer-nav-link-wrap">
+                <Typography variant="h6" className="title-text">
+                  {section.titleText}
+                </Typography>
+                <Box className="footer-nav-link-box">
+                  {section.linksContent.map((link) => (
+                    <NavLink
+                      key={link.linkText}
+                      to={link.href}
+                      className="link-text"
+                      target={link.external ? '_blank' : '_self'}
+                      rel={link.external ? 'noopener noreferrer' : ''}
+                    >
+                      {link.linkText}
+                      {link.externalIcon && (
+                        <Box component="span" className="icon-box">
+                          {link.externalIcon}
+                        </Box>
+                      )}
+                    </NavLink>
+                  ))}
+                </Box>
               </Box>
-            </Box>
-          ))}
-        </Box>
-
-        <CurrenciesSection />
-
-        <Box className="footer-text-box">
-          <Box className="footer-social-box">
-            {footerTextContent.footerSocialContent.map((social) => (
-              <CustomButtonIcon
-                key={social}
-                component="a"
-                href={social.href}
-                target={social.external ? '_blank' : '_self'}
-                rel={social.external ? 'noopener noreferrer' : ''}
-              >
-                {social.socialIcon}
-              </CustomButtonIcon>
             ))}
           </Box>
 
-          <NavLink to="/" className="brand-logo-box">
-            <img src={footerTextContent.brandLogo} alt="Brand Logo" />
-          </NavLink>
+          <CurrenciesSection />
 
-          <Typography variant="p" className="footer-text">
-            {footerTextContent.copyrightText}
-          </Typography>
+          <Box className="footer-text-box">
+            <Box className="footer-social-box">
+              {footerTextContent.footerSocialContent.map((social) => (
+                <CustomButtonIcon
+                  key={social}
+                  component="a"
+                  href={social.href}
+                  target={social.external ? '_blank' : '_self'}
+                  rel={social.external ? 'noopener noreferrer' : ''}
+                >
+                  {social.socialIcon}
+                </CustomButtonIcon>
+              ))}
+            </Box>
 
-          <Typography variant="p" className="footer-text strong-text">
-            {footerTextContent.paraText_01}
-          </Typography>
+            <NavLink to="/" className="brand-logo-box">
+              <img src={footerTextContent.brandLogo} alt="Brand Logo" />
+            </NavLink>
 
-          <Typography variant="p" className="footer-text">
-            {footerTextContent.paraText_02}
-          </Typography>
+            <Typography variant="p" className="footer-text">
+              {footerTextContent.copyrightText}
+            </Typography>
 
-          <Box className="footer-text-link-box">
-            {footerTextContent.footerContactContent.map((contact) => (
-              <Typography key={contact} variant="body1" className="footer-text">
-                {contact.labelText}{' '}
-                <NavLink to={contact.href} className="footer-text-link">
-                  {contact.linkText}
-                </NavLink>
-              </Typography>
-            ))}
+            <Typography variant="p" className="footer-text strong-text">
+              {footerTextContent.paraText_01}
+            </Typography>
+
+            <Typography variant="p" className="footer-text">
+              {footerTextContent.paraText_02}
+            </Typography>
+
+            <Box className="footer-text-link-box">
+              {footerTextContent.footerContactContent.map((contact) => (
+                <Typography key={contact} variant="body1" className="footer-text">
+                  {contact.labelText}{' '}
+                  <NavLink to={contact.href} className="footer-text-link">
+                    {contact.linkText}
+                  </NavLink>
+                </Typography>
+              ))}
+            </Box>
           </Box>
         </Box>
       </Box>
-    </Box>
-  </Box>
-);
+    </FooterWrapper>
+  );
+};
 
 export default Footer;

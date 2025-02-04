@@ -1,0 +1,134 @@
+import { createTheme } from "@mui/material";
+
+const theme = createTheme({
+  spacing: (factor) => `${1 * factor}rem`,
+  palette: {
+    mode: 'dark',
+    primary: {
+      main: 'rgb(50, 92, 232)',
+      mainOpacity: '50, 92, 232',
+      light: 'rgb(91, 124, 236)',
+      lightOpacity: '91, 124, 236',
+      dark: 'rgb(35, 64, 162)',
+      darkOpacity: '35, 64, 162',
+    },
+    secondary: {
+      main: 'rgb(141, 225, 165)',
+      mainOpacity: '141, 225, 165',
+      light: 'rgb(163, 231, 183)',
+      lightOpacity: '163, 231, 183',
+      dark: 'rgb(98, 157, 115)',
+      darkOpacity: '98, 157, 115',
+    },
+    tertiary: {
+      main: 'rgb(29, 55, 98)',
+      mainOpacity: '29, 55, 98',
+      light: 'rgb(74, 95, 129)',
+      lightOpacity: '74, 95, 129',
+      dark: 'rgb(20, 38, 68)',
+      darkOpacity: '20, 38, 68',
+    },
+    oxfordBlue: {
+      main: 'rgb(2, 27, 68)',
+      mainOpacity: '2, 27, 68',
+    },
+    cetaceanBlue: {
+      main: 'rgb(0, 7, 48)',
+      mainOpacity: '0, 7, 48',
+    },
+    policeBlue: {
+      main: 'rgb(53, 73, 105)',
+      mainOpacity: '53, 73, 105',
+    },
+    frenchSkyBlue: {
+      main: 'rgb(138, 144, 255)',
+      mainOpacity: '138, 144, 255',
+    },
+    liberty: {
+      main: 'rgb(84, 89, 183)',
+      mainOpacity: '84, 89, 183',
+    },
+    indigoRainbow: {
+      main: 'rgb(35, 65, 114)',
+      mainOpacity: '35, 65, 114',
+    },
+    blueYonder: {
+      main: 'rgb(89, 115, 158)',
+      mainOpacity: '89, 115, 158',
+    },
+    spanishGray: {
+      main: 'rgb(153, 153, 153)',
+      mainOpacity: '153, 153, 153',
+    },
+    coolGrey: {
+      main: 'rgb(138, 144, 162)',
+      mainOpacity: '138, 144, 162',
+    },
+    brightGray: {
+      main: 'rgb(239, 239, 239)',
+      mainOpacity: '239, 239, 239',
+    },
+    success: {
+      main: 'rgb(0, 255, 0)',
+      mainOpacity: '0, 255, 0',
+    },
+    danger: {
+      main: 'rgb(211, 44, 70)',
+      mainOpacity: '211, 44, 70',
+    },
+    warning: {
+      main: 'rgb(255, 122, 0)',
+      mainOpacity: '255, 122, 0',
+    },
+    white: {
+      main: 'rgb(255, 255, 255)',
+      mainOpacity: '255, 255, 255',
+    },
+    black: {
+      main: 'rgb(0, 0, 0)',
+      mainOpacity: '0, 0, 0',
+    },
+    gradient: {
+      sidebarBg: '',
+    },
+  },
+  typography: {
+    fontFamily: [
+      'Figtree',
+      'Rubik',
+    ].join(','),
+    fontWeightThin: 100,
+    fontWeightExtraLight: 200,
+    fontWeightLight: 300,
+    fontWeightRegular: 400,
+    fontWeightMedium: 500,
+    fontWeightSemiBold: 600,
+    fontWeightBold: 700,
+    fontWeightExtraBold: 800,
+    fontWeightBoldBlack: 900,
+  },
+  shadows: [
+    'none',
+  ],
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
+
+      customModal_sm: 546,
+      customModal_md: 780,
+    },
+  },
+  layoutComponent: {
+    headerHeight: "5rem",
+    headerHeightSmall: "4rem",
+    sideNavBarWidth: "4.25rem",
+    sideNavBarWidthExpand: "15rem",
+    containerWidth: "86.25rem",
+  },
+});
+
+export default theme;

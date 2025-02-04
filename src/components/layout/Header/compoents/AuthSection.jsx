@@ -1,5 +1,4 @@
 import React from 'react';
-import '../HeaderStyle.scss';
 import { Box } from '@mui/material';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import AuthModel from './AuthModel';

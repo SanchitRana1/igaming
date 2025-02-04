@@ -32,7 +32,7 @@
 
       .MuiInputBase-input {
         height: unset;
-        min-height: 2.375rem;
+        min-height: 2.5rem;
         box-sizing: border-box;
         font-size: inherit;
         font-weight: inherit;
@@ -41,19 +41,21 @@
         transition: 200ms all ease-in-out;
 
         &::placeholder {
-          color: var(--white-500);
+          color: var(--brightGray-500);
           font-size: inherit;
           font-weight: inherit;
           line-height: inherit;
           opacity: 1;
+          transition: 200ms all ease-in-out;
         }
 
         &::-ms-input-placeholder {
-          color: var(--white-500);
+          color: var(--brightGray-500);
           font-size: inherit;
           font-weight: inherit;
           line-height: inherit;
           opacity: 1;
+          transition: 200ms all ease-in-out;
         }
 
         &:-webkit-autofill {
@@ -83,6 +85,7 @@
       }
 
       .MuiInputAdornment-root {
+        --icon-btn-color: var(--brightGray-500) !important;
         height: 100%;
         max-height: 100%;
         display: flex;
@@ -90,17 +93,45 @@
         align-items: center;
         margin: 0;
 
+        .icon-box {
+          background-color: transparent !important;
+          width: 2.5rem !important;
+          min-width: 2.5rem !important;
+          height: 2.5rem !important;
+          border: 0 !important;
+          border-radius: 0 !important;
+          color: var(--icon-btn-color) !important;
+          text-decoration: none !important;
+          display: flex !important;
+          justify-content: center !important;
+          align-items: center !important;
+          cursor: pointer !important;
+          padding: 0.625rem !important;
+          margin: 0 !important;
+          position: relative !important;
+          transition: 200ms all ease-in-out !important;
+          
+          svg,
+          img {
+            width: 1.125rem !important;
+            height: 1.125rem !important;
+            fill: var(--icon-btn-color) !important;
+            transition: 200ms all ease-in-out !important;
+          }
+        }
+
+
         .MuiButtonBase-root {
           border-radius: 0 !important;
 
           svg {
-            fill: var(--white-500) !important;
+            fill: var(--icon-btn-color) !important;
           }
         }
       }
 
       .MuiSelect-icon {
-        fill: var(--white-500);
+        fill: var(--brightGray-500);
       }
 
       &:hover {
@@ -114,8 +145,35 @@
       &.Mui-focused {
         background-color: var(--secondaryMain-250);
 
+        .MuiInputBase-input {
+          &::placeholder {
+            color: var(--white-1000);
+          }
+  
+          &::-ms-input-placeholder {
+            color: var(--white-1000);
+          }
+
+        }
+
+        .MuiInputAdornment-root {
+          --icon-btn-color: var(--white-1000) !important;
+        }
+
         .MuiOutlinedInput-notchedOutline {
           border-color: var(--secondaryMain-1000);
+        }
+      }
+
+      &.MuiInputBase-adornedStart {
+        .MuiInputBase-input {
+          padding-left: 0;
+        }
+      }
+
+      &.MuiInputBase-adornedEnd {
+        .MuiInputBase-input {
+          padding-right: 0;
         }
       }
     }
@@ -194,15 +252,16 @@
 
       .MuiInputBase-root {
         .MuiInputAdornment-root {
+          --icon-btn-color: var(--brightGray-500) !important;
+          
           .MuiIconButton-root {
-            --default-btn-text: var(--white-500) !important;
             background-color: transparent !important;
             width: 2.5rem !important;
             min-width: 2.5rem !important;
             height: 2.5rem !important;
             border: 0 !important;
             border-radius: 0 !important;
-            color: var(--default-btn-text) !important;
+            color: var(--icon-btn-color) !important;
             text-decoration: none !important;
             display: flex !important;
             justify-content: center !important;
@@ -212,12 +271,12 @@
             margin: 0 !important;
             position: relative !important;
             transition: 200ms all ease-in-out !important;
-
+            
             svg,
             img {
               width: 1.125rem !important;
               height: 1.125rem !important;
-              fill: var(--default-btn-text) !important;
+              fill: var(--icon-btn-color) !important;
             }
 
             &:hover {

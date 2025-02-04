@@ -9,6 +9,7 @@ import CustomButton from '../../../components/Common_UI/CustomButton/CustomButto
 import ChevronLeftIcon from '../../../assets/icons/Chevron-Left';
 import RegistrationMessage from './components/RegistrationMessage';
 import useSignupHook from './hooks/useSignupHook';
+import AuthFormWrapper from '../style';
 
 const stepComponents = [BasicStep, AuthStep];
 
@@ -19,32 +20,34 @@ const Signup = () => {
   const { t } = useTranslation();
 
   return (
-    <Box className="auth-form-box auth-register-form-box">
-      {success?.isRegistered ? (
-        <RegistrationMessage />
-      ) : (
-        <>
-          <Box className="form-stepper-progress-bar-box">
-            {totalSteps.map((_, index) => (
-              <LinearProgress key={uuidv4()} variant="determinate" value={step > index ? 100 : 0} />
-            ))}
-          </Box>
+    <AuthFormWrapper>
+      <Box className="auth-form-box auth-register-form-box">
+        {success?.isRegistered ? (
+          <RegistrationMessage />
+        ) : (
+          <>
+            <Box className="form-stepper-progress-bar-box">
+              {totalSteps.map((_, index) => (
+                <LinearProgress key={uuidv4()} variant="determinate" value={step > index ? 100 : 0} />
+              ))}
+            </Box>
 
-          <Box className="form-stepper-box">
-            {step > 1 && (
-              <CustomButton buttonType="textButton" startIcon={<ChevronLeftIcon />} onClick={handleBack}>
-                {t('back')}
-              </CustomButton>
-            )}
-            <Typography variant="h6" className="para-text para-text-grey" sx={{ ml: 'auto !important' }}>
-              {t('stepCount', { count: `${step} / ${totalSteps.length}` })}
-            </Typography>
-          </Box>
+            <Box className="form-stepper-box">
+              {step > 1 && (
+                <CustomButton buttonType="textButton" startIcon={<ChevronLeftIcon />} onClick={handleBack}>
+                  {t('back')}
+                </CustomButton>
+              )}
+              <Typography variant="h6" className="para-text para-text-grey" sx={{ ml: 'auto !important' }}>
+                {t('stepCount', { count: `${step} / ${totalSteps.length}` })}
+              </Typography>
+            </Box>
 
-          {CurrentStep && <CurrentStep handleNext={handleNext} handleBack={handleBack} />}
-        </>
-      )}
-    </Box>
+            {CurrentStep && <CurrentStep handleNext={handleNext} handleBack={handleBack} />}
+          </>
+        )}
+      </Box>
+    </AuthFormWrapper>
   );
 };
 

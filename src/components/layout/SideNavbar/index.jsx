@@ -1,8 +1,7 @@
 import React from 'react';
-import './SideNavbarStyle.scss';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 import sideNavBarContent from './constant';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
@@ -10,6 +9,7 @@ import SideMenuIcon from '../../../assets/icons/Side-Menu';
 import CasinoIcon from '../../../assets/icons/Casino';
 import SportsIcon from '../../../assets/icons/Sports';
 import LanguageAccordion from './LanguageAccordion';
+import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -17,13 +17,14 @@ const slideVariants = {
 };
 
 const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
+  const theme = useTheme();
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
   };
 
   return (
     <>
-      <Box className={`sidenavbar-section ${isSideNavbarOpen ? 'sidenavbar-open' : ''}`}>
+      <SideNavbarWrapper theme={theme} className={`sidenavbar-section ${isSideNavbarOpen ? 'sidenavbar-open' : ''}`}>
         <Box className="sidenavbar-wrap">
           <Box className="sidenavbar-header">
             <Box className="menu-btn-box">
@@ -195,15 +196,15 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
             </Box>
           </Box>
         </Box>
-      </Box>
+      </SideNavbarWrapper>
 
-      <Box className="responsive-menu-btn-wrap">
+      <ResponsiveMenuButtonWrapper className="responsive-menu-btn-wrap">
         <Box className="menu-btn-box">
           <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
             <SideMenuIcon />
           </CustomButtonIcon>
         </Box>
-      </Box>
+      </ResponsiveMenuButtonWrapper>
     </>
   );
 };

@@ -1,7 +1,7 @@
 .base-btn {
   min-width: unset !important;
   min-height: 2.5rem !important;
-  border: 0 !important;
+  border: 1px solid transparent !important;
   border-radius: 0.25rem !important;
   font-family: "Lexend", serif !important;
   font-size: 0.875rem !important;
@@ -100,6 +100,24 @@
 
     svg {
       fill: var(--text-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--white-200) !important;
+    }
+  }
+  
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // OUTLINE BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.outline-btn {
+    --outline-btn-text: var(--white-1000) !important;
+    background-color: transparent !important;
+    border-color: var(--brightGray-250) !important;
+    color: var(--outline-btn-text) !important;
+
+    svg {
+      fill: var(--outline-btn-text) !important;
     }
 
     &:hover {
@@ -212,6 +230,24 @@
 
     &:hover {
       background-color: var(--tertiaryDark-1000) !important;
+    }
+  }
+
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  // ICON OUTLINE BUTTON START
+  // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  &.outline-btn {
+    --outline-btn-text: var(--white-1000) !important;
+    background-color: transparent !important;
+    border-color: var(--brightGray-250) !important;
+    color: var(--outline-btn-text) !important;
+
+    svg {
+      fill: var(--outline-btn-text) !important;
+    }
+
+    &:hover {
+      background-color: var(--white-200) !important;
     }
   }
   
