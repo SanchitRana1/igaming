@@ -1,16 +1,19 @@
 import React from 'react';
-import './HeaderStyle.scss';
 import { NavLink } from 'react-router-dom';
+import { useTheme } from '@mui/material';
 import AuthSection from './compoents/AuthSection';
 import headerContent from './constant';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './compoents/HeaderWalletSection';
 import HeaderProfileSection from './compoents/HeaderProfileSection';
+import HeaderWrapper from './style';
 
 const Header = ({ className }) => {
+  const theme = useTheme();
   const { isLoggedIn } = useAuthHooks();
+
   return (
-    <header className={`header-section ${className}`}>
+    <HeaderWrapper theme={theme} className={`header-section ${className}`}>
       <div className="header-wrap">
         <NavLink to="/">
           <img src={headerContent.brandLogoImg} alt="Brand Logo" />
@@ -25,7 +28,7 @@ const Header = ({ className }) => {
           <AuthSection />
         )}
       </div>
-    </header>
+    </HeaderWrapper>
   );
 };
 

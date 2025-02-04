@@ -1,0 +1,98 @@
+import { Box, styled } from "@mui/material";
+
+const HeaderWrapper = styled(Box)(({ theme }) => ({
+  width: "100%",
+  maxWidth: "100%",
+  height: theme.layoutComponent.headerHeight,
+  backgroundColor: theme.palette.oxfordBlue.main,
+  boxShadow: `0 1px ${theme.palette.policeBlue.main}`,
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  paddingLeft: theme.layoutComponent.sideNavBarWidth,
+  zIndex: 50,
+  position: "fixed",
+  top: theme.spacing(0),
+  left: theme.spacing(0),
+  transition: "200ms all ease-in-out",
+
+  "&.sidenavbar-open": {
+    paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
+  },
+
+  ".header-wrap": {
+    width: "100%",
+    maxWidth: theme.spacing(105),
+    height: "100%",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: theme.spacing(1),
+    padding: theme.spacing(0.5, 2),
+    margin: `${theme.spacing(0)} auto`,
+
+    ".auth-btn-box": {
+      display: "flex",
+      justifyContent: "flex-end",
+      alignItems: "center",
+      gap: theme.spacing(0.5),
+    },
+    
+    ".header-profile-wrap": {
+      display: "flex",
+      justifyContent: "flex-end",
+      alignItems: "center",
+      gap: theme.spacing(0.5),
+      
+      ".profile-dropdown-box": {
+        ".icon-base-btn": {
+          padding: `${theme.spacing(0)} !important`,
+      
+          ".MuiAvatar-root": {
+            ".MuiAvatar-img": {
+              width: "100% !important",
+              height: "100% !important",
+              objectFit: "cover",
+              objectPosition: "center"
+            }
+          }
+        }
+      }
+    },
+
+    ".header-wallet-wrap": {
+      display: "flex",
+      justifyContent: "flex-end",
+      alignItems: "center",
+      gap: theme.spacing(0.5),
+    
+      ".wallet-dropdown-box": {
+        ".base-btn": {
+          paddingLeft: `${theme.spacing(0.625)} !important`,
+          paddingRight: `${theme.spacing(0.625)} !important`,
+          
+          ".MuiButton-icon": {
+            img: { 
+              width: `${theme.spacing(1.25)} !important`,
+              height: `${theme.spacing(1.25)} !important`,
+            }
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    paddingLeft: theme.layoutComponent.sideNavBarWidth,
+
+    ".header-wrap": { 
+      padding: theme.spacing(0.5, 0.875, 0.5, 0), 
+    },
+    
+    "&.sidenavbar-open": { 
+      paddingLeft: theme.layoutComponent.sideNavBarWidth,
+    }
+  }
+}));
+
+export default HeaderWrapper;

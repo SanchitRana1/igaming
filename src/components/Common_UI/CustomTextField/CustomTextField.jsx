@@ -54,6 +54,7 @@ const CustomTextField = ({
   classInputLabelText,
   name,
   onBlur,
+  InputProps,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -102,6 +103,7 @@ const CustomTextField = ({
             multiline={multiline}
             name={name}
             onBlur={onBlur}
+            InputProps={InputProps}
             className={`custom-text-field ${classCustomTextField}`}
           />
           {name && <ErrorComponent name={name} />}
@@ -247,6 +249,7 @@ const CustomTextField = ({
             helperText={helperText}
             name={name}
             onBlur={onBlur}
+            InputProps={InputProps}
             className={`custom-text-field custom-select-field ${classCustomTextField} ${classCustomSelectField}`}
           >
             {options.length > 0 ? (

@@ -1,5 +1,4 @@
 import React from 'react';
-import '../HeaderStyle.scss';
 import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import headerContent, { walletMenuList } from '../constant';
