@@ -14,8 +14,9 @@ import SlotIcon from '../../../assets/icons/Slot';
 import LiveCasinoIcon from '../../../assets/icons/Live-Casino';
 import GameShowsIcon from '../../../assets/icons/Game-Shows';
 import TableGamesIcon from '../../../assets/icons/Table-Games';
+import GamesSliderSection from '../../../components/Common_Sections/GamesSliderSection';
 
-const linkTabs = [
+const linkGamesTab = [
   { label: 'Lobby', icon: <HomeIcon />, href: '/' },
   { label: 'Betski Originals', icon: <DiamondIcon />, href: '/' },
   { label: 'Slots', icon: <SlotIcon />, href: '/' },
@@ -23,14 +24,26 @@ const linkTabs = [
   { label: 'Game Shows', icon: <GameShowsIcon />, href: '/' },
   { label: 'Table Games', icon: <TableGamesIcon />, href: '/' },
 ];
-
-const linkTabPanels = [
-  { content: "Lobby" },
+const linkGamesTabPanel = [
+  { content: <GamesSliderSection {...casinoPageTextContent.casinoLobbyGamesContent} /> },
   { content: "Betski Originals" },
   { content: "Slots" },
   { content: "Live Casino" },
   { content: "Game Shows" },
   { content: "Table Games" },
+];
+
+const linkBetsTab = [
+  { label: 'Bets', href: '/' },
+  { label: 'My Bets', href: '/' },
+  { label: 'High Rollers', href: '/' },
+  { label: 'Weekly Race', href: '/' },
+];
+const linkBetsTabPanel = [
+  { content: "Bets" },
+  { content: "My Bets" },
+  { content: "High Rollers" },
+  { content: "Weekly Race" },
 ];
 
 const Home = () => {
@@ -56,8 +69,15 @@ const Home = () => {
         <CustomSearchField />
 
          <CustomTabs
-            tabs={linkTabs}
-            tabPanels={linkTabPanels}
+            tabs={linkGamesTab}
+            tabPanels={linkGamesTabPanel}
+            defaultValue={0}
+            useButtonTabs={false}
+          />
+         
+         <CustomTabs
+            tabs={linkBetsTab}
+            tabPanels={linkBetsTabPanel}
             defaultValue={0}
             useButtonTabs={false}
           />

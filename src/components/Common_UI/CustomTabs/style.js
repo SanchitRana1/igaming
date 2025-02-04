@@ -1,58 +1,139 @@
 import { Box, styled } from '@mui/material';
 
 const TabsWrapper = styled(Box)(({ theme }) => ({
-  ".tabs-box": {
-    ".MuiTabs-root": {
-      width: "fit-content",
+  '.tabs-box': {
+    '.MuiTabs-root': {
+      width: 'fit-content',
+      maxWidth: '100%',
       minHeight: theme.spacing(3),
       backgroundColor: theme.palette.oxfordBlue.main,
       borderRadius: theme.spacing(1.5),
       padding: theme.spacing(0.25),
       marginBottom: theme.spacing(1.75),
 
-      ".MuiButtonBase-root.MuiTab-root": {
-        "--tab-btn-color": theme.palette.white.main,
+      '.MuiButtonBase-root.MuiTab-root': {
+        '--tab-btn-color': theme.palette.white.main,
         minHeight: theme.spacing(2.5),
         borderRadius: theme.spacing(1.25),
-        color: "var(--tab-btn-color)",
+        color: 'var(--tab-btn-color)',
         fontSize: theme.spacing(0.875),
         fontWeight: 600,
         lineHeight: 1,
-        textTransform: "capitalize",
+        textTransform: 'capitalize',
         gap: theme.spacing(0.625),
         padding: theme.spacing(0.5, 0.875),
-        transition: "200ms all ease-in-out",
-        
-        ".MuiTab-iconWrapper": {
+        transition: '200ms all ease-in-out',
+
+        '.MuiTab-iconWrapper': {
           width: theme.spacing(1.125),
           height: theme.spacing(1.125),
-          fill: "var(--tab-btn-color)",
+          fill: 'var(--tab-btn-color)',
           margin: theme.spacing(0),
-          transition: "200ms all ease-in-out",
+          transition: '200ms all ease-in-out',
         },
       },
 
-      ".MuiTabs-flexContainer": {
-        gap: theme.spacing(0.5)
+      '.MuiTabs-flexContainer': {
+        gap: theme.spacing(0.5),
       },
 
-      ".MuiTabs-scroller": {
+      '.MuiTabs-scroller': {
         zIndex: 0,
 
-        ".MuiTabs-indicator": {
-          width: "100%",
-          height: "100%",
+        '.MuiTabs-indicator': {
+          width: '100%',
+          height: '100%',
           background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
           borderRadius: theme.spacing(1.25),
           zIndex: -1,
-        }
-      }
+        },
+      },
+
+      '.MuiTabScrollButton-root': {
+        transition: '200ms all ease-in-out',
+
+        '&.Mui-disabled': {
+          display: 'none',
+        },
+      },
     },
 
-    ".custom-tab-panel": {
-      width: "100%",
-    }
-  }
+    '.custom-tab-panel': {
+      width: '100%',
+    },
+  },
+
+  '&.account-tabs-wrapper': {
+    '.tabs-box': {
+      display: 'flex',
+      justifyContent: 'flex-start',
+      alignItems: 'flex-start',
+      gap: theme.spacing(1.5),
+      position: 'relative',
+
+      '.MuiTabs-root': {
+        width: '100%',
+        maxWidth: `${theme.spacing(13.125)}`,
+        minHeight: 'unset',
+        maxHeight: 'unset',
+        backgroundColor: theme.palette.oxfordBlue.main,
+        borderRadius: theme.spacing(0.75),
+        padding: theme.spacing(0),
+        marginBottom: theme.spacing(0),
+        position: 'sticky',
+        top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
+
+        '.MuiButtonBase-root.MuiTab-root': {
+          borderRadius: theme.spacing(0),
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1,
+          textTransform: 'capitalize',
+          textAlign: 'left',
+          justifyContent: 'flex-start',
+          padding: theme.spacing(0.5, 1.25),
+        },
+
+        '.MuiTabs-scroller': {
+          '.MuiTabs-indicator': {
+            background: 'none',
+            backgroundColor: theme.palette.tertiary.main,
+            borderRadius: theme.spacing(0),
+            zIndex: -1,
+          },
+
+          '&.MuiTabs-scrollableX': {
+            '.MuiTabs-indicator': {
+              height: '100%',
+              borderBottom: `2px solid ${theme.palette.primary.main}`,
+            },
+          },
+
+          '&.MuiTabs-scrollableY': {
+            '.MuiTabs-indicator': {
+              width: '100%',
+              borderLeft: `2px solid ${theme.palette.primary.main}`,
+            },
+          },
+        },
+
+        '.MuiTabScrollButton-root': {
+          '&.Mui-disabled': {
+            display: 'inline-flex',
+          },
+
+          '&.MuiTabScrollButton-horizontal': {
+            width: theme.spacing(1.25),
+          },
+
+          '&.MuiTabScrollButton-vertical': {
+            height: theme.spacing(1.25),
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default TabsWrapper;

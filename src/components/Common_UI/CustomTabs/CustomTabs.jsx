@@ -99,6 +99,7 @@ const CustomTabs = ({
   disabled,
   iconPosition = 'start',
   orientation = 'horizontal',
+  className,
 }) => {
   const [value, setValue] = React.useState(defaultValue);
 
@@ -110,7 +111,7 @@ const CustomTabs = ({
   };
 
   return (
-    <TabsWrapper className="tabs-wrapper">
+    <TabsWrapper className={`tabs-wrapper ${className}`}>
       <Box className="tabs-box">
         <Tabs
           value={value}
@@ -123,7 +124,14 @@ const CustomTabs = ({
         >
           {tabs.map((tab, index) =>
             useButtonTabs ? (
-              <Tab key={tab.label} label={tab.label} icon={tab.icon} disabled={disabled} iconPosition={iconPosition} {...tab.props} />
+              <Tab
+                key={tab.label}
+                label={tab.label}
+                icon={tab.icon}
+                disabled={disabled}
+                iconPosition={iconPosition}
+                {...tab.props}
+              />
             ) : (
               <LinkTab
                 key={tab.label}

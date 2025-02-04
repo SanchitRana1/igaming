@@ -40,6 +40,11 @@
         padding: 0.5rem 0.75rem;
         transition: 200ms all ease-in-out;
 
+        &.MuiSelect-select {
+          display: flex;
+          align-items: center;
+        }
+
         &::placeholder {
           color: var(--brightGray-500);
           font-size: inherit;
@@ -110,7 +115,7 @@
           margin: 0 !important;
           position: relative !important;
           transition: 200ms all ease-in-out !important;
-          
+
           svg,
           img {
             width: 1.125rem !important;
@@ -119,7 +124,6 @@
             transition: 200ms all ease-in-out !important;
           }
         }
-
 
         .MuiButtonBase-root {
           border-radius: 0 !important;
@@ -149,11 +153,10 @@
           &::placeholder {
             color: var(--white-1000);
           }
-  
+
           &::-ms-input-placeholder {
             color: var(--white-1000);
           }
-
         }
 
         .MuiInputAdornment-root {
@@ -253,7 +256,7 @@
       .MuiInputBase-root {
         .MuiInputAdornment-root {
           --icon-btn-color: var(--brightGray-500) !important;
-          
+
           .MuiIconButton-root {
             background-color: transparent !important;
             width: 2.5rem !important;
@@ -271,7 +274,7 @@
             margin: 0 !important;
             position: relative !important;
             transition: 200ms all ease-in-out !important;
-            
+
             svg,
             img {
               width: 1.125rem !important;
