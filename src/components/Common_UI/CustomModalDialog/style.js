@@ -1,0 +1,120 @@
+import { Dialog, styled } from '@mui/material';
+
+const ModalDialog = styled(Dialog)(({ theme }) => ({
+  ".MuiDialog-container": {
+    ".MuiDialog-paper": {
+      backgroundColor: theme.palette.oxfordBlue.main,
+      backgroundImage: "none !important",
+      borderRadius: theme.spacing(1.25),
+      display: "flex",
+      flexDirection: "row",
+      overflow: "hidden",
+      position: "relative",
+      
+      ".close-btn": {
+        width: `${theme.spacing(1.5)} !important`,
+        minWidth: `${theme.spacing(1.5)} !important`,
+        height: `${theme.spacing(1.5)} !important`,
+        padding: `${theme.spacing(0.375)} !important`,
+        position: "absolute !important",
+        top: theme.spacing(0.75),
+        right: theme.spacing(0.75),
+        transition: "200ms all ease-in-out !important",
+        
+        "svg": { 
+          width: `${theme.spacing(0.625)} !important`, 
+          height: `${theme.spacing(0.625)} !important`, 
+        },
+
+        "&:hover": { 
+          transform: "rotate(90deg) !important" 
+        }
+      },
+
+      ".MuiDialogTitle-root": {
+        backgroundColor: theme.palette.tertiary.main,
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(1.25),
+        fontWeight: 700,
+        lineHeight: 1.4,
+        padding: theme.spacing(1, 1.25),
+        
+        ".dialog-title-text": {
+          color: "inherit",
+          fontSize: "inherit",
+          fontWeight: "inherit",
+          lineHeight: "inherit"
+        },
+
+        ".brand-logo-box": {
+          width: "100%",
+          maxWidth: theme.spacing(5),
+
+          img: { 
+            width: "100%", 
+            maxWidth: "100%", 
+            height: "auto" 
+          }
+        }
+      },
+      
+      ".MuiDialogContent-root": {
+        padding: theme.spacing(1.25, 1.25, 0),
+        marginBottom: theme.spacing(1.5),
+      },
+      
+      ".dialog-content-wrap": {
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        overflowY: "auto"
+      },
+
+      ".dialog-auth-bg-img": { 
+        margin: theme.spacing(0), 
+      }
+    }
+  },
+
+  "&.login-modal-dialog": {
+    ".MuiDialog-container": {
+      ".MuiDialog-paper": {
+        ".MuiDialogTitle-root": { 
+          backgroundColor: "transparent !important" 
+        },
+        
+        ".dialog-auth-bg-img": {
+          width: "100%",
+          maxWidth: theme.spacing(21.25),
+          backgroundImage: "url('../../../../public/assets/images/stock-images/auth-modal-bg-img.webp')",
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          display: "flex",
+          justifyContent: "flex-start",
+          alignItems: "center",
+          flexDirection: "column",
+          gap: theme.spacing(2),
+          padding: theme.spacing(2.5, 2),
+
+          ".brand-logo": {
+            width: "100%",
+            maxWidth: theme.spacing(5.875),
+            height: "auto",
+            display: "block"
+          },
+
+          ".bi-logo": {
+            width: "100%",
+            maxWidth: theme.spacing(15),
+            height: "auto",
+            display: "block",
+            margin: "auto"
+          }
+        }
+      }
+    }
+  }
+}));
+
+export default ModalDialog;

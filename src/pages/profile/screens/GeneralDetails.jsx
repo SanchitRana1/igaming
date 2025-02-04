@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
-import AccountContentCard from '../components/AccountContentCard/AccountContentCard';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import ProfileImageUpload from '../../../components/Common_UI/ProfileImageUpload/ProfileImageUpload';
 import useProfileHooks from '../hooks/useProfileHooks';
+import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 
 const GeneralDetails = () => {
   const stateOptions = [

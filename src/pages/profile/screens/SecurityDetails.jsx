@@ -2,7 +2,7 @@ import React from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
 import { Form, Formik } from 'formik';
-import AccountContentCard from '../components/AccountContentCard/AccountContentCard';
+import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import { changePasswordInitialValues } from '../schema';

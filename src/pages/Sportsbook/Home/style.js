@@ -1,12 +1,9 @@
-// import { Box, styled } from '@mui/material';
+import { Box, styled } from '@mui/material';
 
-// const HomeWrapper = styled(Box)(({ theme }) => ({
-//   width: '100%',
-//   maxWidth: `calc(100% - ${ theme.spacing(16.25) })`,
-//   margin: theme.spacing(0),
-//   [ theme.breakpoints.down('ml') ]: {
-//     maxWidth: '100%',
-//   },
-// }));
+const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
+  ".sportsbook-home-page-wrap": {
+    margin: theme.spacing(0),
+  }
+}));
 
-// export default HomeWrapper;
+export default SportsbookHomeWrapper;

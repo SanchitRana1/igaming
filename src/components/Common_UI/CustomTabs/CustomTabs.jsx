@@ -4,6 +4,7 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import { motion } from 'framer-motion';
+import TabsWrapper from './style';
 
 function samePageLinkNavigation(event) {
   if (
@@ -96,6 +97,7 @@ const CustomTabs = ({
   allowScrollButtonsMobile,
   defaultValue,
   disabled,
+  iconPosition = 'start',
   orientation = 'horizontal',
 }) => {
   const [value, setValue] = React.useState(defaultValue);
@@ -108,38 +110,42 @@ const CustomTabs = ({
   };
 
   return (
-    <Box className="tabs-box">
-      <Tabs
-        value={value}
-        onChange={handleChange}
-        variant="scrollable"
-        scrollButtons
-        allowScrollButtonsMobile={allowScrollButtonsMobile}
-        aria-label="scrollable tabs"
-        orientation={orientation}
-      >
-        {tabs.map((tab, index) =>
-          useButtonTabs ? (
-            <Tab key={tab.label} label={tab.label} disabled={disabled} {...tab.props} />
-          ) : (
-            <LinkTab
-              key={tab.label}
-              label={tab.label}
-              href={tab.href}
-              selected={value === index}
-              disabled={disabled}
-              {...tab.props}
-            />
-          )
-        )}
-      </Tabs>
-      {tabPanels &&
-        tabPanels.map((panel, index) => (
-          <CustomTabPanel key={panel.content} value={value} index={index}>
-            {panel.content}
-          </CustomTabPanel>
-        ))}
-    </Box>
+    <TabsWrapper className="tabs-wrapper">
+      <Box className="tabs-box">
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          variant="scrollable"
+          scrollButtons
+          allowScrollButtonsMobile={allowScrollButtonsMobile}
+          aria-label="scrollable tabs"
+          orientation={orientation}
+        >
+          {tabs.map((tab, index) =>
+            useButtonTabs ? (
+              <Tab key={tab.label} label={tab.label} icon={tab.icon} disabled={disabled} iconPosition={iconPosition} {...tab.props} />
+            ) : (
+              <LinkTab
+                key={tab.label}
+                label={tab.label}
+                icon={tab.icon}
+                href={tab.href}
+                selected={value === index}
+                disabled={disabled}
+                iconPosition={iconPosition}
+                {...tab.props}
+              />
+            )
+          )}
+        </Tabs>
+        {tabPanels &&
+          tabPanels.map((panel, index) => (
+            <CustomTabPanel key={panel.content} value={value} index={index}>
+              {panel.content}
+            </CustomTabPanel>
+          ))}
+      </Box>
+    </TabsWrapper>
   );
 };
 

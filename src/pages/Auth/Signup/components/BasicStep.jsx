@@ -4,12 +4,14 @@ import { useTranslation } from 'react-i18next';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import useBasicHook from '../hooks/useBasicHook';
+import AuthFormWrapper from '../../style';
 
 const BasicStep = ({ handleNext }) => {
   const { t } = useTranslation();
   const { languageOptions, selectedValue, handleSelectChange, handleBasicFormData } = useBasicHook();
+  
   return (
-    <>
+    <AuthFormWrapper>
       <Box className="text-box">
         <Typography variant="h5" className="title-text">
           {t('selectYourPreferredLanguage')}
@@ -18,6 +20,7 @@ const BasicStep = ({ handleNext }) => {
           {t('stakeAvailableSeveralLanguages')}
         </Typography>
       </Box>
+
       <CustomTextField
         inputType="selectField"
         value={selectedValue}
@@ -26,6 +29,7 @@ const BasicStep = ({ handleNext }) => {
         options={languageOptions}
         name="selectedLanguage"
       />
+
       <Box className="btn-box">
         <CustomButton
           buttonType="primary"
@@ -38,7 +42,7 @@ const BasicStep = ({ handleNext }) => {
           {t('confirm')}
         </CustomButton>
       </Box>
-    </>
+    </AuthFormWrapper>
   );
 };
 

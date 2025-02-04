@@ -1,28 +1,13 @@
-import React, { useRef } from 'react';
-import { useSelector } from 'react-redux';
-import { useLocation } from 'react-router-dom';
-import TournamentMatches from './TournamentMatches';
-import TopSportMatches from './TopSportMatches';
-import Search from '../Search';
+import React from 'react';
+import SportsbookHomeWrapper from './style';
+import PromoBannerSection from '../../../components/Common_Sections/PromoBannerSection';
 
-const Home = () => {
-  const isTournamentSelected = useSelector((state) => state.sportsbook.tournament.isTournamentSelected);
-  const matchesRef = useRef();
-  const location = useLocation();
-  return (
-    <>
-      <span ref={matchesRef} />
-      {/* <SportsbookNavbar /> */}
-
-      {location.pathname === '/sportsbook/search' ? (
-        <Search />
-      ) : isTournamentSelected ? (
-        <TournamentMatches matchesRef={matchesRef} />
-      ) : (
-        <TopSportMatches matchesRef={matchesRef} location={location} />
-      )}
-    </>
+const Home = () => (
+    <SportsbookHomeWrapper>
+      <Box className="sportsbook-home-page-wrap">
+        <PromoBannerSection cardContent={sportsbookPageTextContent.sportsbookPromoBannerContent.cardContent} />
+      </Box>
+    </SportsbookHomeWrapper>
   );
-};
 
 export default Home;

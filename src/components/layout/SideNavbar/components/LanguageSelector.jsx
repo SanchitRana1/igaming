@@ -1,5 +1,5 @@
 import React from 'react';
-import '../SideNavbarStyle.scss';
+// import '../SideNavbarStyle.scss';
 import { motion } from 'framer-motion';
 import { Box } from '@mui/material';
 import CustomAccordion from '../../../Common_UI/CustomAccordion/CustomAccordion';

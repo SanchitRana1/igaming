@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import AccountContentCard from '../components/AccountContentCard/AccountContentCard';
+import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 // import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 // import DocumentUpload from '../../../components/Common_UI/DocumentUpload/DocumentUpload';

@@ -19,7 +19,6 @@ import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import EyeShowIcon from '../../../assets/icons/Eye-Show';
 import ErrorComponent from '../ErrorCompoent/ErrorComponent';
-import CustomErrorComponent from '../ErrorCompoent/CustomErrorComponent';
 
 const CustomTextField = ({
   id,
@@ -55,7 +54,7 @@ const CustomTextField = ({
   classInputLabelText,
   name,
   onBlur,
-  customError = false,
+  InputProps,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -104,11 +103,10 @@ const CustomTextField = ({
             multiline={multiline}
             name={name}
             onBlur={onBlur}
+            InputProps={InputProps}
             className={`custom-text-field ${classCustomTextField}`}
           />
           {name && <ErrorComponent name={name} />}
-
-          {customError && <CustomErrorComponent text={customError} />}
         </Box>
       );
     }
@@ -251,6 +249,7 @@ const CustomTextField = ({
             helperText={helperText}
             name={name}
             onBlur={onBlur}
+            InputProps={InputProps}
             className={`custom-text-field custom-select-field ${classCustomTextField} ${classCustomSelectField}`}
           >
             {options.length > 0 ? (

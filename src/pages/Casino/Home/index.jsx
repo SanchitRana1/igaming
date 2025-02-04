@@ -1,15 +1,37 @@
-/* eslint-disable computed-property-spacing */
-/* eslint-disable array-bracket-spacing */
 import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-// import HomeWrapper from './style';
-// import FeaturedSlider from './FeaturedSlider';
-// import ProvidersSlider from '../ProvidersSlider/ProvidersSlider';
-// import CategoryGames from './CategoryGames';
-// import LiveCasinoBets from './LiveCasinoBets';
+import { Box } from '@mui/material';
 import { toggleSignUpModal } from '../../../redux-saga/UI/UI.redux';
-// import HomeBannerSlider from './HomeBanner/HomeBannerSlider';
+import casinoPageTextContent from './constant';
+import CasinoHomeWrapper from './style';
+import PromoBannerSection from '../../../components/Common_Sections/PromoBannerSection';
+import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
+import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
+import HomeIcon from '../../../assets/icons/Home';
+import DiamondIcon from '../../../assets/icons/Diamond';
+import SlotIcon from '../../../assets/icons/Slot';
+import LiveCasinoIcon from '../../../assets/icons/Live-Casino';
+import GameShowsIcon from '../../../assets/icons/Game-Shows';
+import TableGamesIcon from '../../../assets/icons/Table-Games';
+
+const linkTabs = [
+  { label: 'Lobby', icon: <HomeIcon />, href: '/' },
+  { label: 'Betski Originals', icon: <DiamondIcon />, href: '/' },
+  { label: 'Slots', icon: <SlotIcon />, href: '/' },
+  { label: 'Live Casino', icon: <LiveCasinoIcon />, href: '/' },
+  { label: 'Game Shows', icon: <GameShowsIcon />, href: '/' },
+  { label: 'Table Games', icon: <TableGamesIcon />, href: '/' },
+];
+
+const linkTabPanels = [
+  { content: "Lobby" },
+  { content: "Betski Originals" },
+  { content: "Slots" },
+  { content: "Live Casino" },
+  { content: "Game Shows" },
+  { content: "Table Games" },
+];
 
 const Home = () => {
   const location = useLocation();
@@ -27,7 +49,20 @@ const Home = () => {
   }, [token, isLoggedIn, dispatch, navigate]);
 
   return (
-    <div>Casino</div>
+    <CasinoHomeWrapper>
+      <Box className="casino-home-page-wrap">
+        <PromoBannerSection cardContent={casinoPageTextContent.casinoPromoBannerContent.cardContent} />
+
+        <CustomSearchField />
+
+         <CustomTabs
+            tabs={linkTabs}
+            tabPanels={linkTabPanels}
+            defaultValue={0}
+            useButtonTabs={false}
+          />
+      </Box>
+    </CasinoHomeWrapper>
   );
 };
 
