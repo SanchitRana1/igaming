@@ -6,7 +6,6 @@ import CustomTabs from '../../components/Common_UI/CustomTabs/CustomTabs';
 import GeneralDetails from './components/GeneralDetails';
 import SecurityDetails from './components/SecurityDetails';
 import VerifyDetails from './components/VerifyDetails';
-import useProfileHooks from './hooks/useProfileHooks';
 
 const linkTabs = [
   { label: 'General', href: '/general' },
@@ -22,8 +21,6 @@ const linkTabPanels = [
 
 const ProfileSection = () => {
   const isSmallScreen = useMediaQuery('(max-width: 900px)');
-  useProfileHooks();
-
   return (
     <Box className="account-section">
       <Box className="account-wrap">

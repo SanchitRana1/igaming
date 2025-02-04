@@ -6,6 +6,15 @@ const initialState = {
 
   changePasswordData: null,
   changePasswordLoader: false,
+
+  isProfileUpdated: false,
+  isUpdateProfileLoader: false,
+  updateProfileLoader: {
+    personalDetailsLoader: false,
+    addressLoader: false,
+    emailLoader: false,
+    phoneNumberLoader: false,
+  },
 };
 
 const profileSlice = createSlice({
@@ -35,6 +44,31 @@ const profileSlice = createSlice({
       changePasswordData: action.payload,
       changePasswordLoader: false,
     }),
+
+    updateProfileStart: (state, action) => ({
+      ...state,
+      isProfileUpdated: false,
+      isUpdateProfileLoader: true,
+      updateProfileLoader: {
+        [action.payload]: true,
+      },
+    }),
+    updateProfileSuccess: (state, action) => ({
+      ...state,
+      isProfileUpdated: true,
+      isUpdateProfileLoader: false,
+      updateProfileLoader: {
+        [action.payload]: false,
+      },
+    }),
+    updateProfileFailure: (state, action) => ({
+      ...state,
+      isProfileUpdated: false,
+      isUpdateProfileLoader: false,
+      updateProfileLoader: {
+        [action.payload]: false,
+      },
+    }),
   },
 });
 
@@ -45,6 +79,9 @@ export const {
   changePasswordStart,
   changePasswordSuccess,
   changePasswordFailure,
+  updateProfileStart,
+  updateProfileFailure,
+  updateProfileSuccess,
 } = profileSlice.actions;
 
 export default profileSlice.reducer;

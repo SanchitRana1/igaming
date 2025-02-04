@@ -5,6 +5,7 @@ import { signOut } from '../../helpers/cookie.helpers';
 const initialState = {
   loading: false,
   isLoggedIn: !!getAuthToken(),
+  isLoggedOut: false,
   success: false,
   loginData: null,
   forgotPasswordLoading: false,
@@ -52,8 +53,8 @@ const authenticationSlice = createSlice({
       loginData: action?.payload,
     }),
     signupFailure: (state, action) => ({ ...state, signupLoading: false, signupData: action.payload }),
-
-    logoutStart: (state) => ({ ...state, loading: true }),
+    setLogout: (state, action) => ({ ...state, isLoggedOut: action.payload }),
+    logoutStart: (state) => ({ ...state, loading: true, isLoggedOut: false }),
     logoutSuccess: (state) => {
       signOut();
       return {
@@ -61,9 +62,10 @@ const authenticationSlice = createSlice({
         loading: false,
         isLoggedIn: false,
         loginData: null,
+        isLoggedOut: true,
       };
     },
-    logoutFailure: (state) => ({ ...state, loading: false }),
+    logoutFailure: (state) => ({ ...state, loading: false, isLoggedOut: false }),
     setModalContent: (state, action) => ({ ...state, modalContent: action.payload }),
 
     forgotPasswordStart: (state) => ({
@@ -125,6 +127,7 @@ export const {
   loginStart,
   loginSuccess,
   loginFailure,
+  setLogout,
   logoutStart,
   logoutSuccess,
   logoutFailure,

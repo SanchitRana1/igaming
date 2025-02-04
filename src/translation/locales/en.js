@@ -63,6 +63,11 @@ const en = {
   matchPassword: 'New password and confirm password must match',
   oldPassworedIsWrong: 'Old password is wrong',
   passwordChangedSuccessfully: 'Password changed successfully',
+  firstName: 'First Name',
+  lastName: 'Last Name',
+  dateOfBirth: 'Date of birth',
+  changePassword: 'Change Password',
+  personalDetails: 'Personal Details',
   // languages
   language: 'Language',
   english: 'English',

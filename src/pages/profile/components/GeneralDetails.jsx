@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
+import dayjs from 'dayjs';
+import { Formik, Form } from 'formik';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import ProfileImageUpload from '../../../components/Common_UI/ProfileImageUpload/ProfileImageUpload';
@@ -20,35 +22,86 @@ const GeneralDetails = () => {
     setSelectedValue(event.target.value);
   };
 
-  const { userData } = useProfileHooks();
-
-  console.log('userData', userData);
+  const { renderUserSignupSchema, handleProfileSubmit, t, renderPersonalDetailsInitialValues, formsTypes } =
+    useProfileHooks();
 
   return (
     <Stack spacing={2.5}>
-      <AccountContentCard title="Personal Details" cardActions={<CustomButton buttonType="primary">Save</CustomButton>}>
-        <Grid container spacing={3}>
-          <Grid item md={12} xs={12}>
-            <ProfileImageUpload />
-          </Grid>
+      <Formik
+        enableReinitialize
+        initialValues={renderPersonalDetailsInitialValues}
+        validationSchema={renderUserSignupSchema}
+        onSubmit={(values) => handleProfileSubmit(values, formsTypes?.personalDetails)}
+      >
+        {({ values, handleChange, handleBlur, setFieldValue }) => (
+          <Form autoComplete="off">
+            <AccountContentCard
+              title={t('personalDetails')}
+              cardActions={
+                <CustomButton type="submit" buttonType="primary">
+                  {t('save')}
+                </CustomButton>
+              }
+            >
+              <Grid container spacing={3}>
+                <Grid item md={12} xs={12}>
+                  <ProfileImageUpload />
+                </Grid>
 
-          <Grid item md={6} xs={12}>
-            <CustomTextField inputType="textField" placeholder="First name" inputLabel="First Name" />
-          </Grid>
+                <Grid item md={6} xs={12}>
+                  <CustomTextField
+                    inputType="textField"
+                    placeholder={t('enterText', { name: t('firstName') })}
+                    inputLabel={t('firstName')}
+                    name="firstName"
+                    value={values?.firstName}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  />
+                </Grid>
 
-          <Grid item md={6} xs={12}>
-            <CustomTextField inputType="textField" placeholder="Last name" inputLabel="Last Name" />
-          </Grid>
+                <Grid item md={6} xs={12}>
+                  <CustomTextField
+                    inputType="textField"
+                    placeholder={t('enterText', { name: t('lastName') })}
+                    inputLabel={t('lastName')}
+                    name="lastName"
+                    value={values?.lastName}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  />
+                </Grid>
 
-          <Grid item md={6} xs={12}>
-            <CustomTextField inputType="textField" placeholder="Username" inputLabel="Username" />
-          </Grid>
+                <Grid item md={6} xs={12}>
+                  <CustomTextField
+                    inputType="textField"
+                    placeholder={t('enterText', { name: t('username') })}
+                    inputLabel={t('username')}
+                    name="username"
+                    value={values?.username}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    disabled
+                  />
+                </Grid>
 
-          <Grid item md={6} xs={12}>
-            <CustomTextField inputType="dateField" placeholder="Date of Birth" inputLabel="Date of Birth" />
-          </Grid>
-        </Grid>
-      </AccountContentCard>
+                <Grid item md={6} xs={12}>
+                  <CustomTextField
+                    inputType="dateField"
+                    placeholder={t('enterText', { name: t('dateOfBirth') })}
+                    inputLabel={t('dateOfBirth')}
+                    name="dateOfBirth"
+                    value={values?.dateOfBirth ? dayjs(values.dateOfBirth) : null}
+                    onChange={(newValue) => {
+                      setFieldValue('dateOfBirth', newValue ? newValue.toISOString() : '');
+                    }}
+                  />
+                </Grid>
+              </Grid>
+            </AccountContentCard>
+          </Form>
+        )}
+      </Formik>
 
       <AccountContentCard title="Address" cardActions={<CustomButton buttonType="primary">Save</CustomButton>}>
         <Grid container spacing={3}>

@@ -6,6 +6,8 @@ export const changePasswordInitialValues = {
   confirmPassword: '',
 };
 
+export const personalDetailsInitialValues = (personalDetails) => personalDetails;
+
 export const changePasswordSchema = (t) =>
   yup.object().shape({
     oldPassword: yup
@@ -37,4 +39,18 @@ export const changePasswordSchema = (t) =>
       .min(8, t('minCharactersAllow', { number: 8 }))
       .max(50, t('maxCharactersAllow', { number: 50 }))
       .required(() => t('isRequired', { name: t('confirmPassword') })),
+  });
+
+export const personalDetailsSchema = (t) =>
+  yup.object().shape({
+    firstName: yup
+      .string()
+      .max(30, t('maxCharactersAllow', { number: 50 }))
+      .min(3, t('minCharactersAllow', { number: 3 }))
+      .required(t('isRequired', { name: t('firstName') })),
+    lastName: yup
+      .string()
+      .max(30, t('maxCharactersAllow', { number: 50 }))
+      .min(3, t('minCharactersAllow', { number: 3 }))
+      .required(t('isRequired', { name: t('lastName') })),
   });

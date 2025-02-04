@@ -9,6 +9,7 @@ import { initialValues, userLoginSchema } from './schema';
 import SocialAuthButtons from '../components/SocialButtons/SocialAuthButtons';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import AuthFormWrapper from '../style';
+import CustomErrorComponent from '../../../components/Common_UI/ErrorCompoent/CustomErrorComponent';
 
 const Login = () => {
   const { handleLoginSubmit, changeModal, loading, error, resetLoginData } = useSimpleLoginHooks();
@@ -52,11 +53,7 @@ const Login = () => {
               />
 
               <Box className="btn-box">
-                {error?.invalidCredentials && (
-                  <Typography sx={{ color: 'red', textAlign: 'center', fontSize: '1rem' }}>
-                    {t('invalidCredentials')}
-                  </Typography>
-                )}
+                {error?.invalidCredentials && <CustomErrorComponent text={t('invalidCredentials')} />}
                 <CustomButton buttonType="primary" type="submit" fullWidth disabled={loading}>
                   {loading ? <ThreeDotLoader /> : t('login')}
                 </CustomButton>
