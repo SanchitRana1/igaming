@@ -3,9 +3,9 @@ import './ProfileSectionStyle.scss';
 import './AccountStyle.scss';
 import { Box, useMediaQuery } from '@mui/material';
 import CustomTabs from '../../components/Common_UI/CustomTabs/CustomTabs';
-import GeneralDetails from './screens/GeneralDetails';
-import SecurityDetails from './screens/SecurityDetails';
-import VerifyDetails from './screens/VerifyDetails';
+import GeneralDetails from './components/GeneralDetails';
+import SecurityDetails from './components/SecurityDetails';
+import VerifyDetails from './components/VerifyDetails';
 import useProfileHooks from './hooks/useProfileHooks';
 
 const linkTabs = [
