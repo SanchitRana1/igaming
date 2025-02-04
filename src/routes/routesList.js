@@ -8,7 +8,7 @@ import { ROUTE_PATHS } from './routesPath';
 const Affiliate = lazy(() => import('../pages/Affiliate'));
 const Profile = lazy(() => import('../pages/profile/index'));
 
-const ResetPassword = lazy(() => import('../pages/ResetPassword'));
+// const ResetPassword = lazy(() => import('../pages/ResetPassword'));
 const LaunchGame = lazy(() => import('../pages/Casino/OldCode/LaunchGame'));
 const Favorites = lazy(() => import('../pages/Casino/OldCode/Favorites'));
 const Recents = lazy(() => import('../pages/Casino/OldCode/Recents'));
@@ -57,7 +57,7 @@ const routesList = [
   // },
   {
     path: ROUTE_PATHS.RESET_PASSWORD,
-    component: ResetPassword,
+    // component: ResetPassword,
     showHeader: true,
     showFooter: true,
   },

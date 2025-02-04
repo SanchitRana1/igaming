@@ -79,6 +79,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         backgroundColor: theme.palette.oxfordBlue.main,
         borderRadius: theme.spacing(0.75),
         padding: theme.spacing(0),
+        marginBottom: theme.spacing(0),
         position: 'sticky',
         top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
 
@@ -118,6 +119,10 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.MuiTabScrollButton-root': {
+          '&.Mui-disabled': {
+            display: 'inline-flex',
+          },
+
           '&.MuiTabScrollButton-horizontal': {
             width: theme.spacing(1.25),
           },

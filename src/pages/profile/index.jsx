@@ -33,6 +33,7 @@ const ProfileSection = () => {
           defaultValue={0}
           useButtonTabs={false}
           orientation={isSmallScreen ? 'horizontal' : 'vertical'}
+          className="account-tabs-wrapper"
         />
       </Box>
     </Box>

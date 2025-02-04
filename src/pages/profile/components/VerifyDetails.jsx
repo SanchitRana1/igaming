@@ -35,7 +35,7 @@ const VerifyDetails = () => {
         subheader="Please upload your identification. This step will unlock more capabilities such as higher betting limits and enhanced account security."
         // cardActions={<CustomButton buttonType="primary">Submit</CustomButton>}
       >
-        <Grid container spacing={3}>
+        <Grid container spacing={1.5}>
           {/* <Grid item md={12} xs={12}>
             <CustomTextField
               inputType="selectField"
