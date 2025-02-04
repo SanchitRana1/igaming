@@ -35,7 +35,7 @@ const SecurityDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
                     inputType="passwordField"

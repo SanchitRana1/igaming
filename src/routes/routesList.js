@@ -54,7 +54,6 @@ const routesList = [
   //   showHeader: true,
   //   showFooter: true,
   // },
-
   {
     path: ROUTE_PATHS.ABOUT,
     component: About,

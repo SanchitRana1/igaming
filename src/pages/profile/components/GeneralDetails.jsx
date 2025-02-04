@@ -104,7 +104,7 @@ const GeneralDetails = () => {
       </Formik>
 
       <AccountContentCard title="Address" cardActions={<CustomButton buttonType="primary">Save</CustomButton>}>
-        <Grid container spacing={3}>
+        <Grid container spacing={1.5}>
           <Grid item md={6} xs={12}>
             <CustomTextField inputType="textField" placeholder="Address" inputLabel="Address" />
           </Grid>
@@ -138,7 +138,7 @@ const GeneralDetails = () => {
       </AccountContentCard>
 
       <AccountContentCard title="Email" cardActions={<CustomButton buttonType="primary">Confirm Email</CustomButton>}>
-        <Grid container spacing={3}>
+        <Grid container spacing={1.5}>
           <Grid item md={12} xs={12}>
             <CustomTextField inputType="textField" placeholder="Email" inputLabel="Email" />
           </Grid>
@@ -150,7 +150,7 @@ const GeneralDetails = () => {
         subheader="We only service areas that are listed in the available country code list."
         cardActions={<CustomButton buttonType="primary">Submit</CustomButton>}
       >
-        <Grid container spacing={3}>
+        <Grid container spacing={1.5}>
           <Grid item md={6} xs={12}>
             <CustomTextField
               inputType="selectField"
