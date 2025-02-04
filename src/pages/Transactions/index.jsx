@@ -1,20 +1,16 @@
 import React from 'react';
-import './TransactionsSectionStyle.scss';
-import '../AccountStyle.scss';
+import './transactions.scss';
 import { Box, useMediaQuery } from '@mui/material';
-import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
-import DepositDetails from './DepositDetails';
-import WithdrawDetails from './WithdrawDetails';
+import CustomTabs from '../../components/Common_UI/CustomTabs/CustomTabs';
+import DepositDetails from './components/DepositDetails';
+import WithdrawDetails from './components/WithdrawDetails';
 
 const linkTabs = [
   { label: 'Deposit', href: '/deposit' },
   { label: 'Withdraw', href: '/withdraw' },
 ];
 
-const linkTabPanels = [
-  { content: <DepositDetails /> },
-  { content: <WithdrawDetails /> },
-];
+const linkTabPanels = [{ content: <DepositDetails /> }, { content: <WithdrawDetails /> }];
 
 const TransactionsSection = () => {
   const isSmallScreen = useMediaQuery('(max-width: 900px)');
