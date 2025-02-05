@@ -10,6 +10,8 @@ const {
   VITE_APP_SOCKET_ENCRYPTION_KEY,
   VITE_APP_ESLINT_NO_DEV_ERRORS,
   VITE_GOOGLE_CLIENT_ID,
+  VITE_APP_PUSHER_APP_KEY,
+  VITE_APP_PUSHER_APP_CLUSTER,
 } = import.meta.env;
 
 const config = {
@@ -30,6 +32,10 @@ const config = {
   IMAGE_URL: VITE_APP_S3_URL,
   APP_PORT: VITE_APP_PORT,
   ESLINT_NO_DEV_ERRORS: VITE_APP_ESLINT_NO_DEV_ERRORS,
+  PUSHER: {
+    pusherAppKey: VITE_APP_PUSHER_APP_KEY,
+    pusherAppCluster: VITE_APP_PUSHER_APP_CLUSTER,
+  },
 };
 
 export default config;

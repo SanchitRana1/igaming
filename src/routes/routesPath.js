@@ -57,6 +57,7 @@ export const ROUTE_PATHS = Object.freeze({
   AIRDROP: '/airdrop',
   GLOBAL_SEARCH: '/search',
   NOT_FOUND: '*',
+  NOTIFICATIONS: '/notifications',
 });
 
 export const SPORT_ROUTES = Object.freeze({

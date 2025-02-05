@@ -46,6 +46,7 @@ function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
     const { accessToken, user } = result;
+    console.log(accessToken, 'accessToken');
     if (accessToken) {
       signIn(accessToken);
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
@@ -118,6 +119,7 @@ function* forgetPasswordWorker(action) {
 function* metamaskLoginWorker(action) {
   try {
     const result = yield Metamask.requestAccount(action.payload);
+    console.log(result);
     if (result) {
       const { token, user } = result;
       signIn(token);
