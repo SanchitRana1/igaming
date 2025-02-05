@@ -23,7 +23,6 @@ import { logoutSuccess } from '../auth/auth.redux';
 function* getUserNotificationWorker(action) {
   try {
     const data = yield getUserNotification(action.payload);
-    console.log(data, 'data');
 
     if (data) {
       if (action.payload?.notificationLoadMore) {
@@ -103,7 +102,7 @@ function* Pusherworker(action) {
             );
             addNotification({
               // eslint-disable-next-line no-return-assign
-              onClick: () => (window.location.href = '/allnotification'),
+              onClick: () => (window.location.href = '/notifications'),
               duration: 10000,
               closeButton: 'close',
               title: 'Notification',

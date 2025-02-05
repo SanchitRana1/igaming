@@ -30,9 +30,8 @@ const notificationsSlice = createSlice({
       state.updateNotificationLoading = true;
       state.updateNotificationData = action.payload;
       state.notificationData.data = state.notificationData?.data.map((notification) => {
-        console.log(notification, 'notificationId');
         if (notification?.notification_id === action.payload.notificationId) {
-          return { ...notification, is_read: action.payload.isRead };
+          return { ...notification, is_read: action.payload?.isRead };
         }
         return notification;
       });
