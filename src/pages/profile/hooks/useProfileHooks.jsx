@@ -1,46 +1,59 @@
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { fetchUserStart } from '../../../redux-saga/profile/profile.redux';
-import { personalDetailsInitialValues, personalDetailsSchema } from '../schema';
+import { fetchCountryStart, fetchUserStart, updateProfileStart } from '../../../redux-saga/profile/profile.redux';
+import { personalDetailsSchema } from '../schema';
 import formsTypes from '../constant';
-import { updateUserProfilePictureStart } from '../../../redux-saga/user/user.redux';
 
 const useProfileHooks = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { userData } = useSelector((state) => state.profile);
-  const personalDetails = {
+  const { userData, isUpdateProfileLoader, updateProfileLoader, countryData } = useSelector((state) => state.profile);
+  const renderPersonalDetailsInitialValues = {
+    email: userData?.email || '',
     username: userData?.username || '',
     firstName: userData?.firstName || '',
     dateOfBirth: userData?.dateOfBirth || '',
     lastName: userData?.lastName || '',
+    address: userData?.address || '',
+    zipCode: userData?.zipCode || '',
+    countryCode: userData?.countryCode || '',
+    city: userData?.city || '',
+    phone: userData?.phone || '',
   };
-
-  useEffect(() => {
-    dispatch(fetchUserStart());
-  }, [dispatch]);
 
   const handleProfileSubmit = (values, type) => {
     const payload = {
-      email: userData?.email,
-      firstName: userData?.firstName,
-      lastName: userData?.lastName,
-      username: userData?.username,
-      dateOfBirth: userData?.dateOfBirth,
-      address: userData?.address,
-      zipCode: userData?.zipCode,
-      countryCode: userData?.countryCode,
-      city: userData?.city,
-      phone: userData?.phone,
+      ...renderPersonalDetailsInitialValues,
       type,
       ...values,
     };
-    console.log(payload);
-    dispatch(updateUserProfilePictureStart(payload));
+    dispatch(updateProfileStart(payload));
   };
-  const renderPersonalDetailsInitialValues = useMemo(() => personalDetailsInitialValues(personalDetails), [userData]);
+
+  const NumberFieldValidation = (event) => {
+    const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+    const regex = /^[0-9]$/;
+
+    if (!regex.test(event.key) && !allowedKeys.includes(event.key)) {
+      event.preventDefault();
+    }
+  };
+
   const renderUserSignupSchema = useMemo(() => personalDetailsSchema(t), [t]);
+  const renderCountryData = useMemo(() => {
+    const result = countryData?.map((country) => ({
+      value: country?.code,
+      label: `${country?.name} (${country?.code})`,
+    }));
+    return result;
+  }, [countryData]);
+
+  useEffect(() => {
+    dispatch(fetchUserStart());
+    dispatch(fetchCountryStart());
+  }, [dispatch]);
+
   return {
     userData,
     renderUserSignupSchema,
@@ -48,6 +61,10 @@ const useProfileHooks = () => {
     t,
     renderPersonalDetailsInitialValues,
     formsTypes,
+    isUpdateProfileLoader,
+    updateProfileLoader,
+    renderCountryData,
+    NumberFieldValidation,
   };
 };
 

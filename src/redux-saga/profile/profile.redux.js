@@ -15,6 +15,9 @@ const initialState = {
     emailLoader: false,
     phoneNumberLoader: false,
   },
+
+  countryData: null,
+  countryLoader: false,
 };
 
 const profileSlice = createSlice({
@@ -50,7 +53,8 @@ const profileSlice = createSlice({
       isProfileUpdated: false,
       isUpdateProfileLoader: true,
       updateProfileLoader: {
-        [action.payload]: true,
+        ...state.updateProfileLoader,
+        [action.payload.type]: true,
       },
     }),
     updateProfileSuccess: (state, action) => ({
@@ -58,7 +62,8 @@ const profileSlice = createSlice({
       isProfileUpdated: true,
       isUpdateProfileLoader: false,
       updateProfileLoader: {
-        [action.payload]: false,
+        ...state.updateProfileLoader,
+        [action.payload.type]: false,
       },
     }),
     updateProfileFailure: (state, action) => ({
@@ -66,8 +71,21 @@ const profileSlice = createSlice({
       isProfileUpdated: false,
       isUpdateProfileLoader: false,
       updateProfileLoader: {
-        [action.payload]: false,
+        ...state.updateProfileLoader,
+        [action.payload.type]: false,
       },
+    }),
+
+    fetchCountryStart: (state) => ({ ...state, countryLoader: true }),
+    fetchCountrySuccess: (state, action) => ({
+      ...state,
+      countryData: action.payload,
+      countryLoader: false,
+    }),
+    fetchCoutryFailure: (state, action) => ({
+      ...state,
+      countryData: action.payload,
+      countryLoader: false,
     }),
   },
 });
@@ -76,12 +94,18 @@ export const {
   fetchUserStart,
   fetchUserSuccess,
   fetchUserFailure,
+
   changePasswordStart,
   changePasswordSuccess,
   changePasswordFailure,
+
   updateProfileStart,
   updateProfileFailure,
   updateProfileSuccess,
+
+  fetchCountryStart,
+  fetchCountrySuccess,
+  fetchCoutryFailure,
 } = profileSlice.actions;
 
 export default profileSlice.reducer;

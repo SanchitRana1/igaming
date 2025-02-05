@@ -5,24 +5,19 @@ import { Form, Formik } from 'formik';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import { changePasswordInitialValues } from '../schema';
+import { changePasswordInitialValues, changePasswordSchema } from '../schema';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import useChangePasswordHooks from '../hooks/useChangePasswordHooks';
 
 const SecurityDetails = () => {
-  const {
-    renderChangedPasswordSchema,
-    handleChangePasswordSubmit,
-    t,
-    changePasswordError,
-    changePasswordLoader,
-    resetError,
-  } = useChangePasswordHooks();
+  const { handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader, resetError } =
+    useChangePasswordHooks();
   return (
     <Stack spacing={2.5}>
       <Formik
+        enableReinitialize
         initialValues={changePasswordInitialValues}
-        validationSchema={renderChangedPasswordSchema}
+        validationSchema={changePasswordSchema(t)}
         onSubmit={handleChangePasswordSubmit}
       >
         {({ values, handleChange, handleBlur }) => (

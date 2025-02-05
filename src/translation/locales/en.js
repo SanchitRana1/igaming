@@ -68,6 +68,14 @@ const en = {
   dateOfBirth: 'Date of birth',
   changePassword: 'Change Password',
   personalDetails: 'Personal Details',
+  profileUpdatedSuccessfully: 'Profile updated successfully',
+  address: 'Address',
+  zipCode: 'Zip Code',
+  confirmEmail: 'Confirm Email',
+  phoneNumber: 'Phone Number',
+  city: 'City',
+  weServiceAvailableCountryCodeList: 'We only service areas that are listed in the available country code list.',
+
   // languages
   language: 'Language',
   english: 'English',
