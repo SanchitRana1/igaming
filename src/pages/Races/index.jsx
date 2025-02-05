@@ -3,7 +3,7 @@ import {
   Box,
   Divider,
   LinearProgress,
-  Paper,
+  // Paper,
   SvgIcon,
   Table,
   TableBody,
@@ -12,13 +12,13 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { RacesIcon } from '../../assets/icons';
-import CustomTableWrapper from '../../components/common-ui/CustomTable/style';
+// import { RacesIcon } from '../../assets/icons';
+// import CustomTableWrapper from '../../components/common-ui/CustomTable/style';
 import RacesWrapper from './style';
 
 const Races = () => {
   const progressValue = '60';
-  const progressValueText = `${ progressValue }%`;
+  const progressValueText = `${progressValue}%`;
 
   return (
     <RacesWrapper>
@@ -27,7 +27,7 @@ const Races = () => {
           <Box className="races-text-box">
             <Typography variant="h6" className="subheading-text">
               <SvgIcon component="div" className="icon-box">
-                <RacesIcon />
+                {/* <RacesIcon /> */}
               </SvgIcon>
               Yeet Races
             </Typography>
@@ -45,7 +45,7 @@ const Races = () => {
               <Typography
                 variant="body1"
                 className="progress-value-text"
-                sx={{ left: `${ progressValueText }`, transform: `translateX(-${ progressValueText })` }}
+                sx={{ left: `${progressValueText}`, transform: `translateX(-${progressValueText})` }}
               >
                 2 Days 9 Hours
               </Typography>
@@ -91,85 +91,85 @@ const Races = () => {
           </Box>
 
           <Box className="races-table-wrap">
-            <CustomTableWrapper component={Paper}>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>
-                      <Typography textAlign="left">Rank</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">User</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">Points</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">Prize</Typography>
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Typography textAlign="center">1</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Box className="rank-cell">
-                        <Box className="img-box">
-                          <img src="../../../public/assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
-                        </Box>
-                        <Typography textAlign="left">LuckyAceJack</Typography>
+            {/* <CustomTableWrapper component={Paper}> */}
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>
+                    <Typography textAlign="left">Rank</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">User</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">Points</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">Prize</Typography>
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow>
+                  <TableCell>
+                    <Typography textAlign="center">1</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Box className="rank-cell">
+                      <Box className="img-box">
+                        <img src="../../../public/assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
                       </Box>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">1,352,152</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">$1,000,000</Typography>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Typography textAlign="center">2</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Box className="rank-cell">
-                        <Box className="img-box">
-                          <img src="../../../public/assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
-                        </Box>
-                        <Typography textAlign="left">BetBlazer</Typography>
+                      <Typography textAlign="left">LuckyAceJack</Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">1,352,152</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">$1,000,000</Typography>
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>
+                    <Typography textAlign="center">2</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Box className="rank-cell">
+                      <Box className="img-box">
+                        <img src="../../../public/assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
                       </Box>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">1,302,224</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">$250,000</Typography>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Typography textAlign="center">3</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Box className="rank-cell">
-                        <Box className="img-box">
-                          <img src="../../../public/assets/images/stock-images/levels/level-void.svg" alt="Icon" />
-                        </Box>
-                        <Typography textAlign="left">SpinningKing</Typography>
+                      <Typography textAlign="left">BetBlazer</Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">1,302,224</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">$250,000</Typography>
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>
+                    <Typography textAlign="center">3</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Box className="rank-cell">
+                      <Box className="img-box">
+                        <img src="../../../public/assets/images/stock-images/levels/level-void.svg" alt="Icon" />
                       </Box>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">1,223,452</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography textAlign="left">$100,000</Typography>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </CustomTableWrapper>
+                      <Typography textAlign="left">SpinningKing</Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">1,223,452</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Typography textAlign="left">$100,000</Typography>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+            {/* </CustomTableWrapper> */}
           </Box>
         </Box>
       </Box>

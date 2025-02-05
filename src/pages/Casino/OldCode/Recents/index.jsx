@@ -1,20 +1,20 @@
 /* eslint-disable array-bracket-spacing */
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { CasinoObserverTargetWrapper, CasinoWrapper } from '../ViewAll/style';
 import useFetchRecentGames from './useFetchRecentGames';
-import GameCard from '../../../components/UI-kit/GameCard/GameCard';
-import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../constants';
+// import GameCard from '../../../components/UI-kit/GameCard/GameCard';
+// import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../constants';
 
 const Recents = () => {
   const { t } = useTranslation();
-  const { games, loading, observerTarget, loadMoreLoading, navigateToGame } = useFetchRecentGames(t);
+  const { games, loading, observerTarget, loadMoreLoading } = useFetchRecentGames(t);
 
-  const gamesLoader = useMemo(
-    () => [...Array(VIEW_ALL_DISPLAY_GAME_LIMIT).keys()].map((item) => <GameCard key={item} loading />),
-    []
-  );
+  // const gamesLoader = useMemo(
+  //   () => [...Array(VIEW_ALL_DISPLAY_GAME_LIMIT).keys()].map((item) => <GameCard key={item} loading />),
+  //   []
+  // );
 
   return (
     <>
@@ -24,19 +24,23 @@ const Recents = () => {
         </Box>
         <Grid className="game-card-grid-wrap">
           {loading
-            ? gamesLoader
-            : games?.length
+            ? null
+            : // gamesLoader
+              games?.length
               ? games?.map((game) => (
                   <Grid key={game?.casino_game_id} className="game-card-grid">
-                    <GameCard
+                    {/* <GameCard
                       navigateToGame={navigateToGame}
                       gameImg={game?.thumbnail_url?.s1}
                       gameId={game?.casino_game_id}
-                    />
+                    /> */}
                   </Grid>
                 ))
               : 'No Games Available!'}
-          {loadMoreLoading ? gamesLoader : null}
+          {loadMoreLoading
+            ? null
+            : // gamesLoader
+              null}
         </Grid>
       </CasinoWrapper>
       <CasinoObserverTargetWrapper>

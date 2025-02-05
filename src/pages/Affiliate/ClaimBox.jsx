@@ -5,13 +5,13 @@ import React, { useEffect, useState } from 'react';
 import { Box, Skeleton, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomPrimaryButton } from '../../components/common-ui/CustomButtons/CustomButton';
+// import { CustomPrimaryButton } from '../../components/common-ui/CustomButtons/CustomButton';
 import notify from '../../helpers/notify.helpers';
 import ClaimForm from '../ClaimForm';
-import CustomDialog from '../../components/common-ui/CustomDialog/CustomDialog';
+// import CustomDialog from '../../components/common-ui/CustomDialog/CustomDialog';
 import { claimEarningsStart, getUserRefferalReportStart } from '../../redux-saga/affiliate/affiliate.redux';
 import useTableData from './useTableData';
-import { SubmitLoaderWrapper } from '../Account/Transactions/style';
+// import { SubmitLoaderWrapper } from '../Account/Transactions/style';
 import { formatCurrency } from '../../helpers/helper';
 
 const ClaimBox = () => {
@@ -85,12 +85,12 @@ const ClaimBox = () => {
               </Typography>
             )}
           </Box>
-          <CustomPrimaryButton disabled={claimLoading} fullWidth onClick={() => handleClaim()}>
+          {/* <CustomPrimaryButton disabled={claimLoading} fullWidth onClick={() => handleClaim()}>
             {claimLoading ? <SubmitLoaderWrapper /> : t('COMMON.CLAIM')}
-          </CustomPrimaryButton>
+          </CustomPrimaryButton> */}
         </Box>
       </Box>
-      <CustomDialog
+      {/* <CustomDialog
         dialogOpen={openClaimForm}
         handleDialogClose={(event, reason) => {
           if (reason === 'backdropClick') {
@@ -101,7 +101,7 @@ const ClaimBox = () => {
         aria-labelledby="customized-dialog-title"
       >
         <ClaimForm bonusData={{ claimedAmount: unclaimedEarnings }} from="affilaite" />
-      </CustomDialog>
+      </CustomDialog> */}
     </>
   );
 };
