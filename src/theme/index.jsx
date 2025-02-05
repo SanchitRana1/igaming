@@ -56,6 +56,10 @@ const theme = createTheme({
       main: 'rgb(89, 115, 158)',
       mainOpacity: '89, 115, 158',
     },
+    caribbeanGreen: {
+      main: 'rgb(24, 213, 156)',
+      mainOpacity: '24, 213, 156',
+    },
     spanishGray: {
       main: 'rgb(153, 153, 153)',
       mainOpacity: '153, 153, 153',
@@ -73,12 +77,16 @@ const theme = createTheme({
       mainOpacity: '0, 255, 0',
     },
     danger: {
-      main: 'rgb(211, 44, 70)',
+      main: 'rgb(255, 0, 0)',
       mainOpacity: '211, 44, 70',
     },
     warning: {
       main: 'rgb(255, 122, 0)',
       mainOpacity: '255, 122, 0',
+    },
+    info: {
+      main: 'rgb(41, 182, 246)',
+      mainOpacity: '41, 182, 246',
     },
     white: {
       main: 'rgb(255, 255, 255)',

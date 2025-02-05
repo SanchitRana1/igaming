@@ -22,7 +22,7 @@ const Captcha = ({ error, setCaptcha, resetCaptchaTrigger }) => {
   }, [resetCaptchaTrigger]);
 
   return (
-    <Box>
+    <Box sx={{ width: "fit-content" }}>
       <ReCAPTCHA ref={captchaRef} onChange={(e) => setCaptcha(e)} theme="dark" sitekey={sitekey} />
       {error?.captchaError && <CustomErrorComponent text={t('isRequired', { name: t('captch') })} />}
       {error?.isCaptchaNotValidated && <CustomErrorComponent text={t('captchaValidationFailedYouNeedVerifyAgain')} />}

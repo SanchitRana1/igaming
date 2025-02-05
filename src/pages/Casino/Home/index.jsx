@@ -14,7 +14,12 @@ import SlotIcon from '../../../assets/icons/Slot';
 import LiveCasinoIcon from '../../../assets/icons/Live-Casino';
 import GameShowsIcon from '../../../assets/icons/Game-Shows';
 import TableGamesIcon from '../../../assets/icons/Table-Games';
-import GamesSliderSection from '../../../components/Common_Sections/GamesSliderSection';
+import LobbyTabContent from './components/LobbyTabContent';
+import BetskiOriginalsTabContent from './components/BetskiOriginalsTabContent';
+import SlotsTabContent from './components/SlotsTabContent';
+import LiveCasinoTabContent from './components/LiveCasinoTabContent';
+import TableGamesTabContent from './components/TableGamesTabContent';
+import GameShowsTabContent from './components/GameShowsTabContent';
 
 const linkGamesTab = [
   { label: 'Lobby', icon: <HomeIcon />, href: '/' },
@@ -25,12 +30,12 @@ const linkGamesTab = [
   { label: 'Table Games', icon: <TableGamesIcon />, href: '/' },
 ];
 const linkGamesTabPanel = [
-  { content: <GamesSliderSection {...casinoPageTextContent.casinoLobbyGamesContent} /> },
-  { content: "Betski Originals" },
-  { content: "Slots" },
-  { content: "Live Casino" },
-  { content: "Game Shows" },
-  { content: "Table Games" },
+  { content: <LobbyTabContent /> },
+  { content: <BetskiOriginalsTabContent /> },
+  { content: <SlotsTabContent /> },
+  { content: <LiveCasinoTabContent /> },
+  { content: <GameShowsTabContent /> },
+  { content: <TableGamesTabContent /> },
 ];
 
 const linkBetsTab = [
@@ -68,19 +73,19 @@ const Home = () => {
 
         <CustomSearchField />
 
-         <CustomTabs
-            tabs={linkGamesTab}
-            tabPanels={linkGamesTabPanel}
-            defaultValue={0}
-            useButtonTabs={false}
-          />
-         
-         <CustomTabs
-            tabs={linkBetsTab}
-            tabPanels={linkBetsTabPanel}
-            defaultValue={0}
-            useButtonTabs={false}
-          />
+        <CustomTabs
+          tabs={linkGamesTab}
+          tabPanels={linkGamesTabPanel}
+          defaultValue={0}
+          useButtonTabs={false}
+        />
+
+        <CustomTabs
+          tabs={linkBetsTab}
+          tabPanels={linkBetsTabPanel}
+          defaultValue={0}
+          useButtonTabs={false}
+        />
       </Box>
     </CasinoHomeWrapper>
   );

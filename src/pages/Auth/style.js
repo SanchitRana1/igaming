@@ -29,12 +29,26 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
     },
     
     ".or-text-box": {
-      color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
-      fontSize: theme.spacing(0.875),
-      fontWeight: 400,
-      lineHeight: 1.4,
-      textAlign: "center",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: theme.spacing(0.75),
+      overflow: "hidden",
       margin: `${theme.spacing(1.5)} auto`, 
+      
+      ".text": {
+        color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        textAlign: "center",
+        whiteSpace: "nowrap",
+      },
+      
+      ".MuiDivider-root": {
+        width: "100%",
+        borderColor: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+      }
     },
     
     ".form-switch-box": {
@@ -114,9 +128,12 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       minHeight: `${theme.spacing(3.5)} !important`,
       borderRadius: `${theme.spacing(0.5)} !important`,
       justifyContent: "flex-start !important",
+      gap: `${theme.spacing(0.75)} !important`,
       padding: `${theme.spacing(1)} !important`,
       
       ".MuiButton-icon": {
+        margin: `${theme.spacing(0)} !important`,
+
         "svg, img": {
           width: `${theme.spacing(1.5)} !important`,
           height: `${theme.spacing(1.5)} !important`,
