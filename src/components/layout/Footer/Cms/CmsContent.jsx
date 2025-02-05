@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { getCmsContentStart } from '../../../../redux-saga/cms/cms.redux';
 import { getCmsData } from '../../../../helpers/helper';
 import CMSWrapper from './style';
-import CustomLoader from '../../../common-ui/Loader/CustomLoader';
+// import CustomLoader from '../../../common-ui/Loader/CustomLoader';
 
 const CmsContent = () => {
   const { id } = useParams();
@@ -13,9 +13,16 @@ const CmsContent = () => {
 
   useEffect(() => {
     dispatch(getCmsContentStart({ pageId: Number(id) }));
-  }, [ dispatch, id ]);
+  }, [dispatch, id]);
 
-  return <CMSWrapper>{contentLoading ? <CustomLoader /> : <>{getCmsData(cmsContent?.content?.en)}</>}</CMSWrapper>;
+  return (
+    <CMSWrapper>
+      {contentLoading ? null : (
+        // <CustomLoader />
+        <>{getCmsData(cmsContent?.content?.en)}</>
+      )}
+    </CMSWrapper>
+  );
 };
 
 export default CmsContent;

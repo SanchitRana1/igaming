@@ -2,9 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { launchGameStart } from '../../../../redux-saga/casino/launchGame/launchGame.redux';
-import NoDataFound from '../../../components/common-ui/NoDataFound';
+// import NoDataFound from '../../../components/common-ui/NoDataFound';
 import LaunchGameWrapper from './style';
-import CustomLoader from '../../../components/common-ui/Loader/CustomLoader';
+// import CustomLoader from '../../../components/common-ui/Loader/CustomLoader';
 
 const LaunchGame = () => {
   const dispatch = useDispatch();
@@ -40,9 +40,8 @@ const LaunchGame = () => {
     activeWallet?.currency?.id,
   ]);
 
-  return loading || userLoading || gameRef.current === 0 ? (
-    <CustomLoader />
-  ) : !error && gameData?.launch_options?.game_url ? (
+  return loading || userLoading || gameRef.current === 0 ? null : // <CustomLoader />
+  !error && gameData?.launch_options?.game_url ? (
     <LaunchGameWrapper>
       <iframe
         // className={classes.iframecontainer}
@@ -55,9 +54,8 @@ const LaunchGame = () => {
         height="100%"
       />
     </LaunchGameWrapper>
-  ) : (
-    <NoDataFound msg="Game Not Found" />
-  );
+  ) : null;
+  // <NoDataFound msg="Game Not Found" />
 };
 
 export default LaunchGame;

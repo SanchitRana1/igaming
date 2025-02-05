@@ -13,6 +13,7 @@ import {
   fetchUserSuccess,
   updateProfileStart,
 } from './profile.redux';
+import { openWarningToaster } from '../../network/interceptors/handlers/toaster.helpers';
 
 export function* fetchProfileWorker(action) {
   try {
@@ -33,6 +34,7 @@ export function* changePasswordWorker(action) {
     }
   } catch (error) {
     yield put(changePasswordFailure(error));
+    openWarningToaster({ message: 'something went wrong ...' });
   }
 }
 
