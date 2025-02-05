@@ -21,6 +21,7 @@ import bonuses from '../bonus/bonus.redux';
 import transactionReport from '../transactionReport/transactionReport.redux';
 import depositBonus from '../depositBonus/depositBonus.redux';
 import twoFactorAuthSetting from '../twoFactorSetting/setting.redux';
+import notifications from '../notifications/notifications.redux';
 
 const rootReducer = combineReducers({
   casino: casinoReducer,
@@ -45,6 +46,7 @@ const rootReducer = combineReducers({
   transactionReport,
   depositBonus,
   twoFactorAuthSetting,
+  notifications,
 });
 
 export default rootReducer;

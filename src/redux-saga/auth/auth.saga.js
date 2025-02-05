@@ -46,6 +46,7 @@ function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
     const { accessToken, user } = result;
+    console.log(accessToken, 'accessToken');
     if (accessToken) {
       signIn(accessToken);
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
@@ -120,6 +121,7 @@ function* metamaskLoginWorker(action) {
     const result = yield Metamask.requestAccount(action.payload);
     if (result) {
       const { token, user } = result;
+      console.log(user, 'Metamask');
       signIn(token);
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(loginSuccess(user));

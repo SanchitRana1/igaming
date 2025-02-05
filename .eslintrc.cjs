@@ -36,6 +36,7 @@ module.exports = {
     'no-multiple-empty-lines': [ 2, { max: 1, maxEOF: 0, maxBOF: 0 } ],
     'prefer-destructuring': 'off',
     "react/jsx-props-no-spreading": "off",
+    "import/no-cycle": "off"
   },
   overrides: [
     // {

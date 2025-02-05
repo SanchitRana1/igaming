@@ -22,6 +22,7 @@ const Races = lazy(() => import('../pages/Races'));
 const Challenges = lazy(() => import('../pages/Challenges'));
 const Airdrop = lazy(() => import('../pages/Airdrop'));
 const GlobalSearchResult = lazy(() => import('../pages/GlobalSearchResult'));
+const Notifications = lazy(() => import('../pages/Notifications'));
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
@@ -154,6 +155,13 @@ const routesList = [
     path: ROUTE_PATHS.GLOBAL_SEARCH,
     component: GlobalSearchResult,
     isPrivate: false,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.NOTIFICATIONS,
+    component: Notifications,
+    isPrivate: true,
     showHeader: false,
     showFooter: false,
   },

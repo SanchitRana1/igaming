@@ -23,6 +23,7 @@ import bonusWatcher from '../bonus/bonus.saga';
 import transactionReportWatcher from '../transactionReport/transactionReport.saga';
 import depositBonusWatcher from '../depositBonus/depositBonus.saga';
 import twoFactorAuthWatcher from '../twoFactorSetting/setting.saga';
+import notificationWatcher from '../notifications/notifications.saga';
 
 export default function* rootSaga() {
   yield all([
@@ -50,5 +51,6 @@ export default function* rootSaga() {
     transactionReportWatcher(),
     depositBonusWatcher(),
     twoFactorAuthWatcher(),
+    notificationWatcher(),
   ]);
 }
