@@ -11,4 +11,15 @@ const ErrorComponentWrapper = styled(Box)(({ theme }) => ({
   }
 }));
 
-export default ErrorComponentWrapper;
+const CustomErrorComponentWrapper = styled(Box)(({ theme }) => ({
+  ".custom-error-message": {
+    color: theme.palette.danger.main,
+    fontSize: theme.spacing(0.875),
+    fontWeight: 500,
+    lineHeight: 1.4,
+    display: "block",
+    margin: theme.spacing(1, 0),
+  }
+}));
+
+export { CustomErrorComponentWrapper, ErrorComponentWrapper };

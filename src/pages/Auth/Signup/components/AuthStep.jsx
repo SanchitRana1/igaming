@@ -66,7 +66,10 @@ const AuthStep = () => {
                 checkboxLabel={t('termsAndConditionsText')}
                 onBlur={handleBlur}
               />
-              <Captcha error={error} setCaptcha={setCaptcha} resetCaptchaTrigger={resetCaptchaTrigger} />
+
+              <Stack sx={{ justifyContent: "center", alignItems: "center" }}>
+                <Captcha error={error} setCaptcha={setCaptcha} resetCaptchaTrigger={resetCaptchaTrigger} />
+              </Stack>
             </Box>
 
             <Box className="btn-box">
