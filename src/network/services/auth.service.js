@@ -12,6 +12,12 @@ export const loginService = (data) =>
     handlerEnabled: false,
   });
 
+export const googleService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/googleLogin', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
+
 export const signupService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/user/signup', data, {
     server: microServices.SERVICE_URL_1,

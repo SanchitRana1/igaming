@@ -2,19 +2,39 @@ import React from 'react';
 import { Box, Grid } from '@mui/material';
 import { v4 as uuidv4 } from 'uuid';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { useGoogleLogin } from '@react-oauth/google';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import useSocialHooks from './hooks/useSocialHooks';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import AuthFormWrapper from '../../style';
+import { googleLoginStart } from '../../../../redux-saga/auth/auth.redux';
 
-const SocialAuthButtons = () => {
+const SocialAuthButtons = ({ login = false }) => {
+  const dispatch = useDispatch();
   const { handleMetaMaskLogin, handlePhantomLogin, metamaskLoading, phantomLoading } = useSocialHooks();
+
+  const handleGoogleLogin = useGoogleLogin({
+    onSuccess: (tokenResponse) => {
+      const userData = {
+        credential: tokenResponse.access_token,
+        isSignup: !login,
+        isTermsAccepted: true,
+        referralCode: '',
+      };
+      dispatch(googleLoginStart(userData));
+    },
+    onError: () => {
+      // onLoginError(errorResponse)
+    },
+  });
+
   const { t } = useTranslation();
   const buttonsList = [
     {
       disabled: false,
       buttonTitle: t('google'),
-      onClick: () => {},
+      onClick: () => handleGoogleLogin(),
       src: '../../../../public/assets/images/stock-images/gmail-logo.webp',
     },
     {

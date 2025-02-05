@@ -23,8 +23,17 @@ import {
   signupStart,
   signupSuccess,
   signupFailure,
+  googleLoginStart,
+  googleLoginSuccess,
+  googleLoginFailure,
 } from './auth.redux';
-import { forgetPasswordService, loginService, logoutService, signupService } from '../../network/services/auth.service';
+import {
+  forgetPasswordService,
+  googleService,
+  loginService,
+  logoutService,
+  signupService,
+} from '../../network/services/auth.service';
 import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
 import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
@@ -139,6 +148,21 @@ function* phantomLoginWorker(action) {
   }
 }
 
+function* googleLoginWorker(action) {
+  try {
+    const result = yield googleService(action.payload);
+    const { accessToken, user } = result;
+    if (accessToken) {
+      signIn(accessToken);
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      yield put(googleLoginSuccess());
+      yield put(loginSuccess(user));
+    }
+  } catch (error) {
+    yield put(googleLoginFailure(error));
+  }
+}
+
 function* authenticationWatcher() {
   yield takeLatest(loginStart.type, loginWorker);
   yield takeLatest(logoutStart.type, logoutWorker);
@@ -147,6 +171,7 @@ function* authenticationWatcher() {
   // yield takeLatest(verifyPasswordTokenStart.type, verifyPasswordTokenWorker);
   yield takeLatest(metamaskLoginStart.type, metamaskLoginWorker);
   yield takeLatest(phantomLoginStart.type, phantomLoginWorker);
+  yield takeLatest(googleLoginStart.type, googleLoginWorker);
 }
 
 export default authenticationWatcher;
