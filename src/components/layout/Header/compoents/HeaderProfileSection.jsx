@@ -12,7 +12,8 @@ import useAuthHooks from '../hooks/useAuthHooks';
 import { getUserNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
 
 const HeaderProfileSection = () => {
-  const { renderProfileMenuList, isLoggedIn } = useAuthHooks();
+  const { renderProfileMenuList } = useAuthHooks();
+  const { isLoggedIn } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [selectedItem, setSelectedItem] = useState();
@@ -51,40 +52,44 @@ const HeaderProfileSection = () => {
 
   return (
     <div className="header-profile-wrap">
-      <CustomButtonIcon onClick={handleClick}>
-        <Badge variant="dot">
-          <BellIcon />
-        </Badge>
-      </CustomButtonIcon>
-      <Menu
-        id="common-menu"
-        anchorEl={anchorEl}
-        open={open}
-        onClose={() => setAnchorEl(null)}
-        MenuListProps={{
-          'aria-labelledby': 'common-menu-button',
-        }}
-        transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-        anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-        className={`custom-menu-dropdown ${''}`}
-      >
-        {notificationData?.map((menuItem, index) => (
-          <MenuItem
-            key={menuItem?.notification_id || index}
-            onClick={() => {
-              menuItem?.onClick();
-              handleClose(menuItem);
+      {isLoggedIn ? (
+        <>
+          <CustomButtonIcon onClick={handleClick}>
+            <Badge variant="dot">
+              <BellIcon />
+            </Badge>
+          </CustomButtonIcon>
+          <Menu
+            id="common-menu"
+            anchorEl={anchorEl}
+            open={open}
+            onClose={() => setAnchorEl(null)}
+            MenuListProps={{
+              'aria-labelledby': 'common-menu-button',
             }}
-            selected={selectedItem?.value === menuItem.value}
+            transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+            className={`custom-menu-dropdown ${''}`}
           >
-            <div key={menuItem?.notification_id || index}>
-              <div>{menuItem.reference_type}</div>
-              <div>{menuItem.notification_message}</div>
-            </div>
-          </MenuItem>
-        ))}
-        <MenuItem onClick={handleNavigate}>View All</MenuItem>
-      </Menu>
+            {notificationData?.map((menuItem, index) => (
+              <MenuItem
+                key={menuItem?.notification_id || index}
+                onClick={() => {
+                  menuItem?.onClick();
+                  handleClose(menuItem);
+                }}
+                selected={selectedItem?.value === menuItem.value}
+              >
+                <div key={menuItem?.notification_id || index}>
+                  <div>{menuItem.reference_type}</div>
+                  <div>{menuItem.notification_message}</div>
+                </div>
+              </MenuItem>
+            ))}
+            <MenuItem onClick={handleNavigate}>View All</MenuItem>
+          </Menu>
+        </>
+      ) : null}
       <CustomButtonIcon>
         <ChatIcon />
       </CustomButtonIcon>
