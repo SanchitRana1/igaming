@@ -22,19 +22,18 @@ import { logoutSuccess } from '../auth/auth.redux';
 
 function* getUserNotificationWorker(action) {
   try {
-    const { data, error } = yield getUserNotification(action.payload);
+    const data = yield getUserNotification(action.payload);
+    console.log(data, 'data');
 
     if (data) {
       if (action.payload?.notificationLoadMore) {
-        yield put(getUserNotificationSuccess({ ...data, notificationLoadMore: true }));
+        yield put(getUserNotificationSuccess(data));
       } else {
         yield put(getUserNotificationSuccess(data));
       }
-    } else if (error) {
-      notify('ERROR', error?.message);
-      yield put(getUserNotificationFailure());
     }
   } catch (error) {
+    yield put(getUserNotificationFailure());
     notify('ERROR', error?.message);
     // console.log("ERROR", error)
   }
@@ -42,14 +41,12 @@ function* getUserNotificationWorker(action) {
 
 function* updateUserNotificationWorker(action) {
   try {
-    const { data, error } = yield getUpdateNotification(action.payload);
+    const data = yield getUpdateNotification(action.payload);
     if (data) {
       yield put(getUpdateNotificationSuccess(data));
-    } else if (error) {
-      notify('ERROR', error?.message);
-      yield put(getUpdateNotificationFailure());
     }
   } catch (error) {
+    yield put(getUpdateNotificationFailure());
     notify('ERROR', error?.message);
     // console.log("ERROR", error)
   }

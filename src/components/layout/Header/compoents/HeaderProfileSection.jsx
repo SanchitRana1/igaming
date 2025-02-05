@@ -23,6 +23,7 @@ const HeaderProfileSection = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const { notificationData } = useSelector((state) => state.notifications) || {};
+  const notiArray = notificationData?.data || [];
 
   const handleClose = (menuItem) => {
     setAnchorEl(null);
@@ -73,15 +74,15 @@ const HeaderProfileSection = () => {
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             className={`custom-menu-dropdown ${''}`}
           >
-            {notificationData &&
-              notificationData.length &&
-              notificationData?.map((menuItem, index) => (
+            {notiArray &&
+              notiArray.length &&
+              notiArray?.map((menuItem, index) => (
                 <MenuItem
                   key={menuItem?.notification_id || index}
                   onClick={() => {
                     // menuItem?.onClick();
                     // handleClose(menuItem);
-                    if (menuItem.is_read) {
+                    if (!menuItem.is_read) {
                       dispatch(
                         getUpdateNotificationStart({
                           notificationId: menuItem?.notification_id,

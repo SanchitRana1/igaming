@@ -8,7 +8,8 @@ const Notifications = () => {
   const [page, setPage] = useState(1);
   const { notificationData, notificationLoading, notificationId } = useSelector((state) => state.notifications) || {};
   const [expanded, setExpanded] = useState(notificationId);
-  // const pageCount = notificationData?.total ? Math.ceil((notificationData.total || 1) / 10) : 1;
+  const pageCount = notificationData?.total ? Math.ceil((notificationData.total || 1) / 10) : 1;
+  const notiArray = notificationData?.data || [];
 
   useEffect(() => {
     dispatch(
@@ -40,9 +41,9 @@ const Notifications = () => {
   return (
     <div>
       <Typography>All Notifications:</Typography>
-      {notificationData &&
-        notificationData.length &&
-        notificationData.map((item, index) => (
+      {notiArray &&
+        notiArray.length &&
+        notiArray.map((item, index) => (
           <Accordion
             key={item?.notification_id || index}
             expanded={expanded === item?.notification_id}
@@ -59,7 +60,13 @@ const Notifications = () => {
           </Accordion>
         ))}
       <div style={{ background: 'white' }}>
-        <Pagination disabled={notificationLoading} count={10} color="primary" page={page} onChange={handlePageChange} />
+        <Pagination
+          disabled={notificationLoading}
+          count={pageCount}
+          color="primary"
+          page={page}
+          onChange={handlePageChange}
+        />
       </div>
     </div>
   );
