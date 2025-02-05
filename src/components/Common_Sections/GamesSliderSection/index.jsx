@@ -5,7 +5,7 @@ import GamesSliderWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 
-const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, gamesSlider = [] }) => {
+const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingText, gamesSlider = [] }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     slidesToScroll: 'auto',
     align: 'start',
@@ -20,7 +20,7 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, gamesSli
   } = usePrevNextButtons(emblaApi);
 
   return (
-    <GamesSliderWrapper>
+    <GamesSliderWrapper className="games-slider-wrapper">
       <Box className="games-slider-section">
         <Box className="games-slider-wrap">
           <Box className="games-slider-box">
@@ -30,13 +30,13 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, gamesSli
                   {headingText && (
                     <Box className="heading-text-box">
                       <Box className="icon-box">{headingIcon}</Box>
-                      <Typography variant="h2">{headingText}</Typography>
+                      <Typography variant="h2" className="heading-text">{headingText}</Typography>
                     </Box>
                   )}
 
                   <Box className="heading-btn-box">
                     {viewAllBtnText && (
-                      <CustomButton>{viewAllBtnText}</CustomButton>
+                      <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>
                     )}
 
                     <Box className="slider-btn-box">
@@ -57,6 +57,13 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, gamesSli
                     </Box>
                   </Box>
                 </Box>
+
+                {playingText && (
+                  <Box className="playing-text-box">
+                    <img src="../../../../public/assets/images/stock-images/green-dot-img.webp" alt="Icon" />
+                    <Typography variant="h2" className="playing-text">{playingText} Playing</Typography>
+                  </Box>
+                )}
               </>
             )}
           </Box>

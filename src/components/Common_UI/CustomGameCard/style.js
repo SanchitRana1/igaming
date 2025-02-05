@@ -2,7 +2,103 @@ import { Box, styled } from '@mui/material';
 
 const GameCardWrapper = styled(Box)(({ theme }) => ({
   "&.game-card": {
-    margin: theme.spacing(0)
+    borderRadius: theme.spacing(0.375),
+    margin: theme.spacing(0),
+    overflow: "hidden",
+    cursor: "pointer",
+    position: "relative",
+    transition: "200ms all ease-in-out",
+
+    ".game-img-box": {
+      width: "100%",
+      aspectRatio: "154/208",
+      lineHeight: 0,
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+
+      "img": {
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: "center",
+        transition: "200ms all ease-in-out",
+      }
+    },
+
+    ".game-card-overlay": {
+      width: "100%",
+      height: "100%",
+      background: `rgba(${theme.palette.black.mainOpacity}, 0.75)`,
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      opacity: 0,
+      position: "absolute",
+      inset: theme.spacing(0),
+      transition: "300ms all ease-in-out",
+
+      ".favourite-btn": {
+        width: `${theme.spacing(2)} !important`,
+        minWidth: `${theme.spacing(2)} !important`,
+        height: `${theme.spacing(2)} !important`,
+        padding: `${theme.spacing(0.25)} !important`,
+        position: "absolute !important",
+        top: theme.spacing(0.25),
+        left: theme.spacing(0.25),
+
+        "&.is-favourite": {
+          "svg": {
+            fill: `${theme.palette.danger.main} !important`,
+          },
+          
+          "&:hover": { 
+            backgroundColor: `rgba(${theme.palette.danger.mainOpacity}, 0.2) !important`,
+          },
+        }
+      },
+      
+      ".play-btn": {
+        width: `${theme.spacing(5)} !important`,
+        minWidth: `${theme.spacing(5)} !important`,
+        height: `${theme.spacing(5)} !important`,
+        opacity: 0,
+        position: "absolute !important",
+        top: "150%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+
+        "svg": {
+          width: "100% !important",
+          height: "100% !important",
+        },
+
+        "&:hover:not(:disabled)": { 
+          transform: "scale(1) translate(-50%, -50%) !important" 
+        },
+        
+        "&:active:not(:disabled)": { 
+          transform: "scale(1) translate(-50%, -50%) !important" 
+        },
+      }
+    },
+
+    "&:hover": {
+      ".game-img-box": {
+        "img": {
+          transform: "scale(1.15)",
+        }
+      },
+
+      ".game-card-overlay": {
+        opacity: 1,
+        
+        ".play-btn": {
+          opacity: 1,
+          top: "50%",
+        }
+      }
+    }
   }
 }));
 

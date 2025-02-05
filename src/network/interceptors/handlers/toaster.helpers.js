@@ -1,61 +1,29 @@
-import { toast } from 'react-toastify';
+import { toast } from "react-toastify";
 
 export const openErrorToaster = ({ message }) => {
   toast.error(message, {
-    position: 'top-right',
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-    progress: undefined,
-    theme: 'colored',
+    className: "custom-toast custom-toast-error",
+    icon: "❌",
   });
 };
 
 export const openSuccessToaster = ({ message }) => {
   toast.success(message, {
-    position: 'top-right',
-    autoClose: 2000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-    progress: undefined,
-    theme: 'colored',
+    className: "custom-toast custom-toast-success",
+    icon: "✅",
   });
 };
 
 export const openInfoToaster = ({ message }) => {
   toast.info(message, {
-    position: 'top-right',
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-    progress: undefined,
-    theme: 'colored',
+    className: "custom-toast custom-toast-info",
+    icon: "ℹ️",
   });
 };
 
 export const openWarningToaster = ({ message }) => {
   toast.warn(message, {
-    position: 'top-right',
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-    progress: undefined,
-    theme: 'colored',
+    className: "custom-toast custom-toast-warning",
+    icon: "⚠️",
   });
 };
-
-export const STATUS = {
-  ACTIVE: 'active',
-  INACTIVE: 'in-active',
-  SETTLED: 'settled',
-  CANCELLED: 'cancelled',
-};
-export default toast;

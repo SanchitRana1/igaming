@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Divider, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Form, Formik } from 'formik';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
@@ -65,7 +65,9 @@ const Login = () => {
 
         <Box className="auth-form-box">
           <Box className="or-text-box">
-            <Typography component="span">{t('orContinueWith')}</Typography>
+            <Divider className="horizontal-line" />
+            <Typography component="span" className="text">{t('orContinueWith')}</Typography>
+            <Divider className="horizontal-line" />
           </Box>
 
           <SocialAuthButtons />

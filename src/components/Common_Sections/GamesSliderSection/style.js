@@ -1,6 +1,8 @@
 import { Box, styled } from '@mui/material';
 
 const GamesSliderWrapper = styled(Box)(({ theme }) => ({
+  margin: `${theme.spacing(2)} auto`,
+
   ".games-slider-section": {
     ".games-slider-wrap": {
       ".games-slider-box": {
@@ -9,24 +11,94 @@ const GamesSliderWrapper = styled(Box)(({ theme }) => ({
         margin: `${theme.spacing(0)} auto`,
 
         ".heading-wrap": {
-          ".heading-text-box": {
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: theme.spacing(1),
+          marginBottom: theme.spacing(1),
 
+          ".heading-text-box": {
+            "--heading-text-color": theme.palette.white.main,
+            display: "flex",
+            justifyContent: "flex-start",
+            alignItems: "center",
+            gap: theme.spacing(0.75),
+
+            ".icon-box": {
+              width: theme.spacing(1.25),
+              minWidth: theme.spacing(1.25),
+              height: theme.spacing(1.25),
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+
+              "svg": {
+                width: "inherit",
+                height: "inherit",
+                fill: "var(--heading-text-color)",
+              },
+            },
+
+            ".heading-text": {
+              color: "var(--heading-text-color)",
+              fontSize: theme.spacing(1.25),
+              fontWeight: 600,
+              lineHeight: 1.4,
+            }
           },
 
           ".heading-btn-box": {
+            display: "flex",
+            justifyContent: "flex-end",
+            alignItems: "center",
+            gap: theme.spacing(0.75),
+
+            ".text-btn": {
+              color: `${theme.palette.secondary.main} !important`,
+            },
+            
             ".slider-btn-box": {
-              
+              border: `1px solid ${theme.palette.tertiary.main}`,
+              borderRadius: theme.spacing(1.25),
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              overflow: "hidden",
             }
           }
         },
 
+        ".playing-text-box": {
+          display: "flex",
+          justifyContent: "flex-start",
+          alignItems: "center",
+          gap: theme.spacing(0.5),
+          marginTop: theme.spacing(1),
+
+          "img": {
+            width: theme.spacing(0.875),
+            minWidth: theme.spacing(0.875),
+            height: theme.spacing(0.875),
+          },
+
+          ".playing-text": {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 500,
+            lineHeight: 1,
+          }
+        },
+
         ".embla": {
-          "--embla-slide-number": "calc(100% / 8)",
+          "--embla-slide-number": "calc(100% / 8.4)",
           "--embla-slide-gap": theme.spacing(0.375),
           width: "100%",
+          borderRadius: theme.spacing(0.375),
+          overflow: "hidden",
 
           ".embla__viewport": {
             overflow: "hidden",
+            margin: `${theme.spacing(0)} calc(var(--embla-slide-gap) - var(--embla-slide-gap) - var(--embla-slide-gap))`,
 
             ".embla__container": {
               display: "flex",

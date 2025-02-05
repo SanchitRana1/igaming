@@ -1,15 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import GameCardWrapper from './style';
-// import CustomButton from '../CustomButton/CustomButton';
+import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
+import PlayIcon from '../../../assets/icons/Play';
+import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
+import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 
-const CustomGameCard = () => {
-  console.log();
+const CustomGameCard = ({ gameImgSrc }) => {
+  const [isFavourite, setIsFavourite] = useState(false);
 
   return (
     <GameCardWrapper className="game-card">
-      <Box>
-        Game Card
+      <Box className="game-img-box">
+        <img src={gameImgSrc} alt='Game' />
+      </Box>
+      <Box className="game-card-overlay">
+        <CustomButtonIcon className={`favourite-btn ${isFavourite ? "is-favourite" : ""}`} onClick={() => setIsFavourite(!isFavourite)}>
+          {isFavourite ? <HeartFillIcon /> : <HeartStrokeIcon />}
+        </CustomButtonIcon>
+
+        <CustomButtonIcon className="play-btn">
+          <PlayIcon />
+        </CustomButtonIcon>
       </Box>
     </GameCardWrapper>
   );
