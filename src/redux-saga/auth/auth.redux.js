@@ -20,6 +20,7 @@ const initialState = {
   signupLoading: false,
   openAuthPopUp: false,
   basicFormData: {},
+  googleLoading: false,
 };
 
 const authenticationSlice = createSlice({
@@ -120,6 +121,18 @@ const authenticationSlice = createSlice({
     }),
 
     setBasicFormData: (state, action) => ({ ...state, basicFormData: action.payload }),
+    googleLoginStart: (state) => ({
+      ...state,
+      googleLoading: false,
+    }),
+    googleLoginSuccess: (state) => ({
+      ...state,
+      googleLoading: true,
+    }),
+    googleLoginFailure: (state) => ({
+      ...state,
+      googleLoading: false,
+    }),
   },
 });
 
@@ -152,6 +165,9 @@ export const {
   setLoginData,
   setForgotPasswordData,
   setBasicFormData,
+  googleLoginStart,
+  googleLoginSuccess,
+  googleLoginFailure,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;
