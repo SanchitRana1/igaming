@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import '../HeaderStyle.scss';
-import { Avatar, Badge, Menu, MenuItem } from '@mui/material';
+import { Avatar, Menu, MenuItem } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
@@ -9,7 +8,11 @@ import BellIcon from '../../../../assets/icons/Bell';
 import ChatIcon from '../../../../assets/icons/Chat';
 import headerContent from '../constant';
 import useAuthHooks from '../hooks/useAuthHooks';
-import { getUserNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
+import {
+  getUpdateNotificationStart,
+  getUserNotificationStart,
+  setNotificationId,
+} from '../../../../redux-saga/notifications/notifications.redux';
 
 const HeaderProfileSection = () => {
   const { renderProfileMenuList } = useAuthHooks();
@@ -20,7 +23,6 @@ const HeaderProfileSection = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const { notificationData } = useSelector((state) => state.notifications) || {};
-  console.log(notificationData, 'notificationData');
 
   const handleClose = (menuItem) => {
     setAnchorEl(null);
@@ -55,9 +57,9 @@ const HeaderProfileSection = () => {
       {isLoggedIn ? (
         <>
           <CustomButtonIcon onClick={handleClick}>
-            <Badge variant="dot">
-              <BellIcon />
-            </Badge>
+            {/* <Badge variant="dot"> */}
+            <BellIcon />
+            {/* </Badge> */}
           </CustomButtonIcon>
           <Menu
             id="common-menu"
@@ -71,21 +73,41 @@ const HeaderProfileSection = () => {
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             className={`custom-menu-dropdown ${''}`}
           >
-            {notificationData?.map((menuItem, index) => (
-              <MenuItem
-                key={menuItem?.notification_id || index}
-                onClick={() => {
-                  menuItem?.onClick();
-                  handleClose(menuItem);
-                }}
-                selected={selectedItem?.value === menuItem.value}
-              >
-                <div key={menuItem?.notification_id || index}>
-                  <div>{menuItem.reference_type}</div>
-                  <div>{menuItem.notification_message}</div>
-                </div>
-              </MenuItem>
-            ))}
+            {notificationData &&
+              notificationData.length &&
+              notificationData?.map((menuItem, index) => (
+                <MenuItem
+                  key={menuItem?.notification_id || index}
+                  onClick={() => {
+                    // menuItem?.onClick();
+                    // handleClose(menuItem);
+                    if (menuItem.is_read) {
+                      dispatch(
+                        getUpdateNotificationStart({
+                          notificationId: menuItem?.notification_id,
+                          isRead: true,
+                        })
+                      );
+                    }
+                    dispatch(
+                      setNotificationId({
+                        notificationId: menuItem?.notification_id,
+                      })
+                    );
+                    navigate('/notifications');
+                    handleClose();
+                  }}
+                  selected={selectedItem?.value === menuItem.value}
+                >
+                  <div
+                    style={{ backgroundColor: !menuItem.is_read ? '#4d5fa3' : '' }}
+                    key={menuItem?.notification_id || index}
+                  >
+                    <div>{menuItem.reference_type}</div>
+                    <div>{menuItem.notification_message}</div>
+                  </div>
+                </MenuItem>
+              ))}
             <MenuItem onClick={handleNavigate}>View All</MenuItem>
           </Menu>
         </>

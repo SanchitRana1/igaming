@@ -119,9 +119,9 @@ function* forgetPasswordWorker(action) {
 function* metamaskLoginWorker(action) {
   try {
     const result = yield Metamask.requestAccount(action.payload);
-    console.log(result);
     if (result) {
       const { token, user } = result;
+      console.log(user, 'Metamask');
       signIn(token);
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(loginSuccess(user));
