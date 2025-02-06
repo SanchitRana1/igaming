@@ -20,6 +20,9 @@ export default defineConfig({
     host: true, // needed for the Docker Container port mapping to work
     strictPort: true,
     port: 3000,
+    server: {
+      allowedHosts: ['dev.betski.com'],
+    },
   },
   preview: {
     port: 3000,
