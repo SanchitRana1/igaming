@@ -1,7 +1,6 @@
 import React from 'react';
-import './CustomTextFieldStyle.scss';
 import {
-  Box,
+  Autocomplete,
   Checkbox,
   FormControlLabel,
   FormGroup,
@@ -18,7 +17,8 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import EyeShowIcon from '../../../assets/icons/Eye-Show';
-import ErrorComponent from '../ErrorCompoent/ErrorComponent';
+import ErrorComponent from '../ErrorComponent/ErrorComponent';
+import InputFieldBoxWrapper from './style';
 
 const CustomTextField = ({
   id,
@@ -39,6 +39,23 @@ const CustomTextField = ({
   maxRows = '4',
   multiline,
   options = [],
+  name,
+  onBlur,
+  InputProps,
+  inputValue,
+  onInputChange,
+  filterOptions,
+  selectOnFocus,
+  clearOnBlur,
+  groupBy,
+  getOptionLabel,
+  open,
+  onOpen,
+  onClose,
+  multiple,
+  disableCloseOnSelect,
+  limitTags,
+  renderOption,
   inputLabel,
   checkboxLabel,
   defaultChecked,
@@ -52,9 +69,6 @@ const CustomTextField = ({
   classCustomCheckboxField,
   classCustomCheckboxInput,
   classInputLabelText,
-  name,
-  onBlur,
-  InputProps,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -73,7 +87,7 @@ const CustomTextField = ({
   switch (inputType) {
     case 'textField': {
       return (
-        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -107,13 +121,13 @@ const CustomTextField = ({
             className={`custom-text-field ${classCustomTextField}`}
           />
           {name && <ErrorComponent name={name} />}
-        </Box>
+        </InputFieldBoxWrapper>
       );
     }
 
     case 'passwordField': {
       return (
-        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -161,13 +175,13 @@ const CustomTextField = ({
             }}
           />
           {name && <ErrorComponent name={name} />}
-        </Box>
+        </InputFieldBoxWrapper>
       );
     }
 
     case 'dateField': {
       return (
-        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -217,13 +231,13 @@ const CustomTextField = ({
               />
             </DemoContainer>
           </LocalizationProvider>
-        </Box>
+        </InputFieldBoxWrapper>
       );
     }
 
     case 'selectField': {
       return (
-        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -263,13 +277,74 @@ const CustomTextField = ({
             )}
           </TextField>
           {name && <ErrorComponent name={name} />}
-        </Box>
+        </InputFieldBoxWrapper>
+      );
+    }
+
+    case 'autocompleteField': {
+      return (
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+          {inputLabel && (
+            <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
+              {inputLabel}
+              {required && (
+                <Typography component="span" className="required-text">
+                  {requireString}
+                </Typography>
+              )}
+            </InputLabel>
+          )}
+          <Autocomplete
+            id={id}
+            value={value}
+            defaultValue={defaultValue}
+            inputValue={inputValue}
+            options={options}
+            onInputChange={onInputChange}
+            filterOptions={filterOptions}
+            selectOnFocus={selectOnFocus}
+            clearOnBlur={clearOnBlur}
+            groupBy={groupBy}
+            getOptionLabel={getOptionLabel}
+            open={open}
+            onOpen={onOpen}
+            onClose={onClose}
+            multiple={multiple}
+            disableCloseOnSelect={disableCloseOnSelect}
+            limitTags={limitTags}
+            disablePortal
+            renderOption={renderOption}
+            renderInput={(params) => (
+              <TextField
+                type={type}
+                fullWidth
+                variant="outlined"
+                placeholder={placeholder}
+                onChange={onChange}
+                required={required}
+                disabled={disabled}
+                readOnly={readOnly}
+                error={error}
+                helperText={helperText}
+                rows={rows}
+                maxRows={maxRows}
+                multiline={multiline}
+                name={name}
+                onBlur={onBlur}
+                InputProps={InputProps}
+                className={`custom-text-field ${classCustomTextField}`}
+                {...params}
+              />
+            )}
+          />
+          {name && <ErrorComponent name={name} />}
+        </InputFieldBoxWrapper>
       );
     }
 
     case 'checkboxField': {
       return (
-        <Box className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -304,7 +379,7 @@ const CustomTextField = ({
             />
           </FormGroup>
           {name && <ErrorComponent name={name} />}
-        </Box>
+        </InputFieldBoxWrapper>
       );
     }
 

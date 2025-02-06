@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
 import dayjs from 'dayjs';
@@ -22,6 +22,20 @@ const GeneralDetails = () => {
     NumberFieldValidation,
     renderCountryData,
   } = useProfileHooks();
+  const stateOptions = [
+    { value: 'state_01', label: 'Option' },
+    { value: 'state_02', label: 'Option' },
+    { value: 'state_03', label: 'Option' },
+  ];
+
+  const [selectedValue, setSelectedValue] = useState('state_01');
+
+  const handleSelectChange = (event) => {
+    setSelectedValue(event.target.value);
+  };
+
+  // const { renderUserSignupSchema, handleProfileSubmit, t, renderPersonalDetailsInitialValues, formsTypes } =
+  //   useProfileHooks();
 
   return (
     <Stack spacing={2.5}>
@@ -42,7 +56,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={12} xs={12}>
                   <ProfileImageUpload />
                 </Grid>
@@ -96,6 +110,17 @@ const GeneralDetails = () => {
                     }}
                   />
                 </Grid>
+
+                <Grid item md={6} xs={12}>
+                  <CustomTextField
+                    inputType="selectField"
+                    value={selectedValue}
+                    defaultValue={selectedValue[0]}
+                    onChange={handleSelectChange}
+                    options={stateOptions}
+                    inputLabel="Gender"
+                  />
+                </Grid>
               </Grid>
             </AccountContentCard>
           </Form>
@@ -119,7 +144,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
                     inputType="textField"
@@ -190,7 +215,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={12} xs={12}>
                   <CustomTextField
                     inputType="textField"
@@ -226,7 +251,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
                     inputType="selectField"

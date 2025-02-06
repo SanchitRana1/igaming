@@ -93,6 +93,14 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           textAlign: 'left',
           justifyContent: 'flex-start',
           padding: theme.spacing(0.5, 1.25),
+
+          '&:hover:not([aria-current=page])': {
+            backgroundColor: `rgba(${theme.palette.indigoRainbow.mainOpacity}, 0.5)`,
+          },
+        },
+
+        '.MuiTabs-flexContainer': {
+          gap: theme.spacing(0),
         },
 
         '.MuiTabs-scroller': {

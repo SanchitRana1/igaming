@@ -7,7 +7,11 @@ const CustomErrorComponent = ({ text }) => {
 
   return (
     <CustomErrorComponentWrapper>
-      {text && <Typography component="p" className="custom-error-message">{text}</Typography>}
+      {text && (
+        <Typography component="p" className="custom-error-message">
+          {text}
+        </Typography>
+      )}
     </CustomErrorComponentWrapper>
   );
 };
