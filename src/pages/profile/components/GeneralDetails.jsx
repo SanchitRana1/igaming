@@ -1,18 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
 import dayjs from 'dayjs';
 import { Formik, Form } from 'formik';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import ProfileImageUpload from '../../../components/Common_UI/ProfileImageUpload/ProfileImageUpload';
+import ProfileImageUpload from './ProfileImageUpload/ProfileImageUpload';
 import useProfileHooks from '../hooks/useProfileHooks';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const GeneralDetails = () => {
   const {
-    renderUserSignupSchema,
     handleProfileSubmit,
     t,
     renderPersonalDetailsInitialValues,
@@ -21,21 +20,12 @@ const GeneralDetails = () => {
     updateProfileLoader,
     NumberFieldValidation,
     renderCountryData,
+    renderGenderList,
+    renderUserSignupSchema,
+    renderPhoneNumberSchema,
+    renderAddressSchema,
+    renderEmailSchema,
   } = useProfileHooks();
-  const stateOptions = [
-    { value: 'state_01', label: 'Option' },
-    { value: 'state_02', label: 'Option' },
-    { value: 'state_03', label: 'Option' },
-  ];
-
-  const [selectedValue, setSelectedValue] = useState('state_01');
-
-  const handleSelectChange = (event) => {
-    setSelectedValue(event.target.value);
-  };
-
-  // const { renderUserSignupSchema, handleProfileSubmit, t, renderPersonalDetailsInitialValues, formsTypes } =
-  //   useProfileHooks();
 
   return (
     <Stack spacing={2.5}>
@@ -104,6 +94,8 @@ const GeneralDetails = () => {
                     placeholder={t('enterText', { name: t('dateOfBirth') })}
                     inputLabel={t('dateOfBirth')}
                     name="dateOfBirth"
+                    minDate={dayjs().subtract(100, 'year')}
+                    maxDate={dayjs().subtract(18, 'year')}
                     value={values?.dateOfBirth ? dayjs(values.dateOfBirth) : null}
                     onChange={(newValue) => {
                       setFieldValue('dateOfBirth', newValue ? newValue.toISOString() : '');
@@ -114,11 +106,11 @@ const GeneralDetails = () => {
                 <Grid item md={6} xs={12}>
                   <CustomTextField
                     inputType="selectField"
-                    value={selectedValue}
-                    defaultValue={selectedValue[0]}
-                    onChange={handleSelectChange}
-                    options={stateOptions}
-                    inputLabel="Gender"
+                    value={values?.gender}
+                    onChange={handleChange}
+                    name="gender"
+                    options={renderGenderList}
+                    inputLabel={t('gender')}
                   />
                 </Grid>
               </Grid>
@@ -131,7 +123,7 @@ const GeneralDetails = () => {
       <Formik
         enableReinitialize
         initialValues={renderPersonalDetailsInitialValues}
-        validationSchema={renderUserSignupSchema}
+        validationSchema={renderAddressSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.address)}
       >
         {({ values, handleChange, handleBlur }) => (
@@ -202,7 +194,7 @@ const GeneralDetails = () => {
       <Formik
         enableReinitialize
         initialValues={renderPersonalDetailsInitialValues}
-        validationSchema={renderUserSignupSchema}
+        validationSchema={renderEmailSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.email)}
       >
         {({ values, handleChange, handleBlur }) => (
@@ -237,7 +229,7 @@ const GeneralDetails = () => {
       <Formik
         enableReinitialize
         initialValues={renderPersonalDetailsInitialValues}
-        validationSchema={renderUserSignupSchema}
+        validationSchema={renderPhoneNumberSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.phoneNumber)}
       >
         {({ values, handleChange, handleBlur }) => (

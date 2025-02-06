@@ -1,9 +1,11 @@
 import { put, takeLatest } from 'redux-saga/effects';
 import {
   changePasswordService,
+  deleteProfilePicService,
   fetchCountryService,
   fetchUserService,
   updateUserProfileService,
+  uploadProfilePicService,
 } from '../../network/services/profile.service';
 import {
   changePasswordStart,
@@ -18,6 +20,12 @@ import {
   fetchCountryStart,
   fetchCountrySuccess,
   fetchCoutryFailure,
+  uploadProfilePicStart,
+  deleteProfilePicStart,
+  uploadProfilePicSuccess,
+  uploadProfilePicFailure,
+  deleteProfilePicSuccess,
+  deleteProfilePicFailure,
 } from './profile.redux';
 import { translateLanguage } from '../../translation';
 import { openWarningToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
@@ -72,11 +80,35 @@ export function* fetchCountryWorker(action) {
   }
 }
 
+export function* uploadProfilePicWorker(action) {
+  try {
+    const result = yield uploadProfilePicService(action.payload);
+    if (result) {
+      yield put(uploadProfilePicSuccess(result));
+    }
+  } catch (error) {
+    yield put(uploadProfilePicFailure(error));
+  }
+}
+
+export function* deleteProfilePicWorker(action) {
+  try {
+    const result = yield deleteProfilePicService(action.payload);
+    if (result) {
+      yield put(deleteProfilePicSuccess(result.countries));
+    }
+  } catch (error) {
+    yield put(deleteProfilePicFailure(error));
+  }
+}
+
 function* profileWatcher() {
   yield takeLatest(fetchUserStart.type, fetchProfileWorker);
   yield takeLatest(changePasswordStart.type, changePasswordWorker);
   yield takeLatest(updateProfileStart.type, updateProfileWorker);
   yield takeLatest(fetchCountryStart.type, fetchCountryWorker);
+  yield takeLatest(uploadProfilePicStart.type, uploadProfilePicWorker);
+  yield takeLatest(deleteProfilePicStart.type, deleteProfilePicWorker);
 }
 
 export default profileWatcher;

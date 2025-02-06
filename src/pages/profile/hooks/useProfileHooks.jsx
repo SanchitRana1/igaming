@@ -2,18 +2,20 @@ import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { fetchCountryStart, fetchUserStart, updateProfileStart } from '../../../redux-saga/profile/profile.redux';
-import { personalDetailsSchema } from '../schema';
-import formsTypes from '../constant';
+import { addressSchema, emailSchema, personalDetailsSchema, phoneNumberSchema } from '../schema';
+import formsTypes, { genderList } from '../constant';
 
 const useProfileHooks = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { userData, isUpdateProfileLoader, updateProfileLoader, countryData } = useSelector((state) => state.profile);
+
   const renderPersonalDetailsInitialValues = {
     email: userData?.email || '',
     username: userData?.username || '',
     firstName: userData?.firstName || '',
     dateOfBirth: userData?.dateOfBirth || '',
+    gender: userData?.gender || '',
     lastName: userData?.lastName || '',
     address: userData?.address || '',
     zipCode: userData?.zipCode || '',
@@ -41,13 +43,21 @@ const useProfileHooks = () => {
   };
 
   const renderUserSignupSchema = useMemo(() => personalDetailsSchema(t), [t]);
+  const renderPhoneNumberSchema = useMemo(() => phoneNumberSchema(t), [t]);
+  const renderEmailSchema = useMemo(() => emailSchema(t), [t]);
+  const renderAddressSchema = useMemo(() => addressSchema(t), [t]);
   const renderCountryData = useMemo(() => {
     const result = countryData?.map((country) => ({
       value: country?.code,
       label: `${country?.name} (${country?.code})`,
     }));
-    return result;
+    return result || [];
   }, [countryData]);
+
+  const renderGenderList = useMemo(() => {
+    const result = genderList?.map((genderItems) => ({ ...genderItems, label: t(genderItems.label) }));
+    return result || [];
+  }, [genderList, t]);
 
   useEffect(() => {
     dispatch(fetchUserStart());
@@ -65,6 +75,10 @@ const useProfileHooks = () => {
     updateProfileLoader,
     renderCountryData,
     NumberFieldValidation,
+    renderGenderList,
+    renderPhoneNumberSchema,
+    renderEmailSchema,
+    renderAddressSchema,
   };
 };
 
