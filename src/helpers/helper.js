@@ -194,3 +194,8 @@ export const logData = (data) => {
 };
 
 export const toTitleCase = (str) => str.replace(/\b\w/g, (char) => char.toUpperCase());
+
+export function getQueryParam(param) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+}

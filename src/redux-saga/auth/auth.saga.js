@@ -1,4 +1,4 @@
-import { put, takeLatest } from 'redux-saga/effects';
+import { delay, put, takeLatest } from 'redux-saga/effects';
 // import Metamask from '../../services/metamask/index';
 import {
   loginStart,
@@ -26,6 +26,9 @@ import {
   googleLoginStart,
   googleLoginSuccess,
   googleLoginFailure,
+  twitchAuthStart,
+  twitchAuthSuccess,
+  twitchAuthFailure,
 } from './auth.redux';
 import {
   forgetPasswordService,
@@ -33,12 +36,14 @@ import {
   loginService,
   logoutService,
   signupService,
+  twitchService,
 } from '../../network/services/auth.service';
 import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
 import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
 import Phantom from './phantom.utils';
 import { translateLanguage } from '../../translation';
+import { navigateTo } from '../UI/UI.redux';
 // import authenticationService from '../../services/authentication/index';
 // import Phantom from '../../services/phantom/index';
 
@@ -46,7 +51,7 @@ function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
     const { accessToken, user } = result;
-    console.log(accessToken, 'accessToken');
+
     if (accessToken) {
       signIn(accessToken);
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
@@ -159,9 +164,32 @@ function* googleLoginWorker(action) {
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(googleLoginSuccess());
       yield put(loginSuccess(user));
+      yield put(navigateTo('/'));
     }
   } catch (error) {
+    openErrorToaster({ message: error?.message || error?.data || '' });
     yield put(googleLoginFailure(error));
+    yield delay(1000);
+    yield put(navigateTo('/'));
+  }
+}
+
+function* twitchAuthWorker(action) {
+  try {
+    const result = yield twitchService(action.payload);
+    const { accessToken, user } = result;
+    if (accessToken) {
+      signIn(accessToken);
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      yield put(twitchAuthSuccess());
+      yield put(loginSuccess(user));
+      yield put(navigateTo('/'));
+    }
+  } catch (error) {
+    openErrorToaster({ message: error?.message || error?.data || '' });
+    yield put(twitchAuthFailure(error));
+    yield delay(1000);
+    yield put(navigateTo('/'));
   }
 }
 
@@ -174,6 +202,7 @@ function* authenticationWatcher() {
   yield takeLatest(metamaskLoginStart.type, metamaskLoginWorker);
   yield takeLatest(phantomLoginStart.type, phantomLoginWorker);
   yield takeLatest(googleLoginStart.type, googleLoginWorker);
+  yield takeLatest(twitchAuthStart.type, twitchAuthWorker);
 }
 
 export default authenticationWatcher;

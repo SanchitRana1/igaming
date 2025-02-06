@@ -58,6 +58,7 @@ export const ROUTE_PATHS = Object.freeze({
   GLOBAL_SEARCH: '/search',
   NOT_FOUND: '*',
   NOTIFICATIONS: '/notifications',
+  TWITCH: '/twitch-auth',
 });
 
 export const SPORT_ROUTES = Object.freeze({
