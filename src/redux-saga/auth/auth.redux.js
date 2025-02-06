@@ -21,6 +21,7 @@ const initialState = {
   openAuthPopUp: false,
   basicFormData: {},
   googleLoading: false,
+  twitchLoading: false,
 };
 
 const authenticationSlice = createSlice({
@@ -133,6 +134,18 @@ const authenticationSlice = createSlice({
       ...state,
       googleLoading: false,
     }),
+    twitchAuthStart: (state) => ({
+      ...state,
+      twitchLoading: true,
+    }),
+    twitchAuthSuccess: (state) => ({
+      ...state,
+      twitchLoading: false,
+    }),
+    twitchAuthFailure: (state) => ({
+      ...state,
+      twitchLoading: false,
+    }),
   },
 });
 
@@ -168,6 +181,9 @@ export const {
   googleLoginStart,
   googleLoginSuccess,
   googleLoginFailure,
+  twitchAuthStart,
+  twitchAuthSuccess,
+  twitchAuthFailure,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;

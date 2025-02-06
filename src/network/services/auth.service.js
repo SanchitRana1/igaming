@@ -18,6 +18,12 @@ export const googleService = (data) =>
     handlerEnabled: false,
   });
 
+export const twitchService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/twitchLogin', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
+
 export const signupService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/user/signup', data, {
     server: microServices.SERVICE_URL_1,

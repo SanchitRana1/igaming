@@ -12,6 +12,7 @@ const {
   VITE_GOOGLE_CLIENT_ID,
   VITE_APP_PUSHER_APP_KEY,
   VITE_APP_PUSHER_APP_CLUSTER,
+  VITE_TWITCH_CLIENT_ID,
 } = import.meta.env;
 
 const config = {
@@ -36,6 +37,7 @@ const config = {
     pusherAppKey: VITE_APP_PUSHER_APP_KEY,
     pusherAppCluster: VITE_APP_PUSHER_APP_CLUSTER,
   },
+  twitchClientId: VITE_TWITCH_CLIENT_ID,
 };
 
 export default config;

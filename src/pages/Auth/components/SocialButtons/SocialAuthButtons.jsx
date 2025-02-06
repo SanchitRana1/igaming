@@ -29,6 +29,15 @@ const SocialAuthButtons = ({ login = false }) => {
     },
   });
 
+  const handleTwitchLogin = () => {
+    console.log(window.location.origin, 'location');
+    const clientId = '35uy9czlaberko2v5exsuy92rbdv05';
+    const redirectUri = `${window.location.origin}/twitch-auth`;
+    const scope = 'user:read:email';
+    const twitchAuthUrl = `https://id.twitch.tv/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${scope}`;
+    window.location.href = twitchAuthUrl;
+  };
+
   const { t } = useTranslation();
   const buttonsList = [
     {
@@ -40,7 +49,7 @@ const SocialAuthButtons = ({ login = false }) => {
     {
       disabled: false,
       buttonTitle: t('twitch'),
-      onClick: () => {},
+      onClick: () => handleTwitchLogin(),
       src: '../../../../public/assets/images/stock-images/twitch-logo.webp',
     },
     {
