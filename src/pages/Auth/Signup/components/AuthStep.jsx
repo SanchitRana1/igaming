@@ -9,7 +9,7 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 import SocialAuthButtons from '../../components/SocialButtons/SocialAuthButtons';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import Captcha from '../../components/captcha/Captcha';
-import CustomErrorComponent from '../../../../components/Common_UI/ErrorCompoent/CustomErrorComponent';
+import CustomErrorComponent from '../../../../components/Common_UI/ErrorComponent/CustomErrorComponent';
 import AuthFormWrapper from '../../style';
 
 const AuthStep = () => {
@@ -67,7 +67,7 @@ const AuthStep = () => {
                 onBlur={handleBlur}
               />
 
-              <Stack sx={{ justifyContent: "center", alignItems: "center" }}>
+              <Stack sx={{ justifyContent: 'center', alignItems: 'center' }}>
                 <Captcha error={error} setCaptcha={setCaptcha} resetCaptchaTrigger={resetCaptchaTrigger} />
               </Stack>
             </Box>
@@ -78,7 +78,7 @@ const AuthStep = () => {
                 {signupLoading ? <ThreeDotLoader /> : t('register')}
               </CustomButton>
             </Box>
-            
+
             <Box className="or-text-box">
               <Divider className="horizontal-line" />
               <Typography component="span" className="text">

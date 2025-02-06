@@ -9,7 +9,7 @@ import { initialValues, userLoginSchema } from './schema';
 import SocialAuthButtons from '../components/SocialButtons/SocialAuthButtons';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import AuthFormWrapper from '../style';
-import CustomErrorComponent from '../../../components/Common_UI/ErrorCompoent/CustomErrorComponent';
+import CustomErrorComponent from '../../../components/Common_UI/ErrorComponent/CustomErrorComponent';
 
 const Login = () => {
   const { handleLoginSubmit, changeModal, loading, error, resetLoginData } = useSimpleLoginHooks();
@@ -66,7 +66,9 @@ const Login = () => {
         <Box className="auth-form-box">
           <Box className="or-text-box">
             <Divider className="horizontal-line" />
-            <Typography component="span" className="text">{t('orContinueWith')}</Typography>
+            <Typography component="span" className="text">
+              {t('orContinueWith')}
+            </Typography>
             <Divider className="horizontal-line" />
           </Box>
 
