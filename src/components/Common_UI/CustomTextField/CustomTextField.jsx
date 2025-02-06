@@ -31,8 +31,6 @@ const CustomTextField = ({
   required,
   disabled,
   readOnly,
-  views,
-  maxDate,
   error,
   helperText,
   rows = '4',
@@ -69,6 +67,13 @@ const CustomTextField = ({
   classCustomCheckboxField,
   classCustomCheckboxInput,
   classInputLabelText,
+
+  // dateField
+  disablePast,
+  disableFuture,
+  views,
+  maxDate,
+  minDate,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -205,8 +210,11 @@ const CustomTextField = ({
                 required={required}
                 disabled={disabled}
                 readOnly={readOnly}
+                disablePast={disablePast}
+                disableFuture={disableFuture}
                 views={views}
                 maxDate={maxDate}
+                minDate={minDate}
                 error={error}
                 helperText={helperText}
                 rows={rows}

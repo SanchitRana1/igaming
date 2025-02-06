@@ -26,7 +26,7 @@ const axiosClient = (baseUrl, config) =>
 for (const key in microServicesURLs) {
   const axiosInstance = axiosClient(microServicesURLs[key], {
     headers: {
-      'Content-Type': 'application/json',
+      // 'Content-Type': 'application/json',
       Accept: 'application/json',
     },
   });

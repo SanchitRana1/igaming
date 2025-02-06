@@ -12,7 +12,7 @@ export const initialValues = {
 
 export const userSignupSchema = Yup.object().shape({
   username: Yup.string()
-    .max(30, t('maxCharactersAllow', { number: 30 }))
+    .max(50, t('maxCharactersAllow', { number: 50 }))
     .min(3, t('minCharactersAllow', { number: 3 }))
     .matches(/^[A-Za-z][^\s]*$/, t('userNameAllowed'))
     .required(t('isRequired', { name: t('username') })),

@@ -68,6 +68,10 @@ const en = {
   dateOfBirth: 'Date of birth',
   changePassword: 'Change Password',
   personalDetails: 'Personal Details',
+  gender: 'Gender',
+  male: 'Male',
+  female: 'Female',
+  other: 'Other',
   profileUpdatedSuccessfully: 'Profile updated successfully',
   address: 'Address',
   zipCode: 'Zip Code',
@@ -75,6 +79,9 @@ const en = {
   phoneNumber: 'Phone Number',
   city: 'City',
   weServiceAvailableCountryCodeList: 'We only service areas that are listed in the available country code list.',
+  fileAllowed: 'Please upload only {{files}} files with allowed size {{size}}',
+  fileAllowedFormat: 'Please upload only {{files}} files',
+  fileAllowedSize: 'File size exceeds the limit {{fileSize}}. Please upload a smaller file.',
 
   // languages
   language: 'Language',
