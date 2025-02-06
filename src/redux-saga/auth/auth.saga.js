@@ -164,13 +164,10 @@ function* googleLoginWorker(action) {
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(googleLoginSuccess());
       yield put(loginSuccess(user));
-      yield put(navigateTo('/'));
     }
   } catch (error) {
     openErrorToaster({ message: error?.message || error?.data || '' });
     yield put(googleLoginFailure(error));
-    yield delay(1000);
-    yield put(navigateTo('/'));
   }
 }
 
@@ -183,6 +180,7 @@ function* twitchAuthWorker(action) {
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(twitchAuthSuccess());
       yield put(loginSuccess(user));
+      yield delay(1000);
       yield put(navigateTo('/'));
     }
   } catch (error) {
