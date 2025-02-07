@@ -16,11 +16,13 @@ const slideVariants = {
   visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
 };
 
-const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
+const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' }) => {
   const theme = useTheme();
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
   };
+
+  const classNameCoinValue = coinValue < 0 ? 'minus-value' : 'plus-value';
 
   return (
     <>
@@ -108,7 +110,10 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                       Betski Coin
                     </Typography>
                     <Typography variant="h6" className="subtitle-text">
-                      $0.1000 <Typography component="span">-1.23%</Typography>
+                      $0.1000{' '}
+                      <Typography component="span" className={classNameCoinValue}>
+                        {coinValue}%
+                      </Typography>
                     </Typography>
                   </Box>
                 </Box>

@@ -1,458 +1,472 @@
-import { Box, styled } from "@mui/material";
+import { Box, styled } from '@mui/material';
 
 const SideNavbarWrapper = styled(Box)(({ theme }) => ({
-  width: "100%",
+  width: '100%',
   maxWidth: theme.layoutComponent.sideNavBarWidth,
-  height: "100dvh",
+  height: '100dvh',
   backgroundColor: theme.palette.oxfordBlue.main,
   boxShadow: `1px 0 ${theme.palette.policeBlue.main}`,
   zIndex: 51,
-  overflow: "hidden",
-  position: "fixed",
+  overflow: 'hidden',
+  position: 'fixed',
   top: theme.spacing(0),
   left: theme.spacing(0),
-  transition: "200ms all ease-in-out",
+  transition: '200ms all ease-in-out',
 
-  ".sidenavbar-wrap": {
-    height: "inherit",
-    overflow: "hidden",
+  '.sidenavbar-wrap': {
+    height: 'inherit',
+    overflow: 'hidden',
 
-    ".sidenavbar-header": {
-      width: "100%",
+    '.sidenavbar-header': {
+      width: '100%',
       height: theme.layoutComponent.headerHeight,
       backgroundColor: theme.palette.oxfordBlue.main,
       boxShadow: `0 1px ${theme.palette.policeBlue.main}`,
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      overflow: "hidden",
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      overflow: 'hidden',
       zIndex: 1,
       padding: theme.spacing(0.5, 0.75),
-      position: "sticky",
+      position: 'sticky',
       top: theme.spacing(0),
 
-      ".menu-btn-box": {
-        height: "100%",
+      '.menu-btn-box': {
+        height: '100%',
         backgroundColor: theme.palette.oxfordBlue.main,
-        display: "flex",
-        alignItems: "center",
+        display: 'flex',
+        alignItems: 'center',
         zIndex: 1,
 
-        "button": {
+        button: {
           width: `${theme.spacing(2.75)} !important`,
-          minWidth:  `${theme.spacing(2.75)} !important`,
-          height:  `${theme.spacing(2.75)} !important`,
+          minWidth: `${theme.spacing(2.75)} !important`,
+          height: `${theme.spacing(2.75)} !important`,
           borderRadius: `${theme.spacing(1.375)} !important`,
-        }
+        },
       },
 
-      ".btn-grp-box": {
+      '.btn-grp-box': {
         backgroundColor: theme.palette.cetaceanBlue.main,
         borderRadius: theme.spacing(0.5),
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         gap: theme.spacing(0.5),
         padding: theme.spacing(0.25),
 
-        "button": { 
+        button: {
           padding: `${theme.spacing(0.5, 0.75)} !important`,
-        }
-      }
+        },
+      },
     },
 
-    ".sidenavbar-body": {
+    '.sidenavbar-body': {
       height: `calc(100% - ${theme.layoutComponent.headerHeight})`,
       backgroundColor: theme.palette.oxfordBlue.main,
-      overflowY: "auto",
+      overflowY: 'auto',
       zIndex: 0,
       margin: `${theme.spacing(0)} auto`,
-      position: "relative",
-      scrollbarWidth: "none",
+      position: 'relative',
+      scrollbarWidth: 'none',
 
-      ".sidenavbar-body-inner": {
-        display: "flex",
-        justifyContent: "flex-start",
-        alignItems: "flex-start",
-        flexDirection: "column",
+      '.sidenavbar-body-inner': {
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        flexDirection: 'column',
         gap: theme.spacing(0.75),
         padding: theme.spacing(1, 0.75),
       },
 
-      ".list-item-box": {
-        "--list-bg-color": theme.palette.indigoRainbow.main,
-        "--list-bg-color-hover": theme.palette.primary.main,
-        "--list-bg-color-active": theme.palette.secondary.main,
-        "--list-text-color": theme.palette.white.main,
-        "--list-text-color-hover": theme.palette.white.main,
-        "--list-text-color-active": theme.palette.oxfordBlue.main,
-        width: "100%",
+      '.list-item-box': {
+        '--list-bg-color': theme.palette.indigoRainbow.main,
+        '--list-bg-color-hover': theme.palette.primary.main,
+        '--list-bg-color-active': theme.palette.secondary.main,
+        '--list-text-color': theme.palette.white.main,
+        '--list-text-color-hover': theme.palette.white.main,
+        '--list-text-color-active': theme.palette.oxfordBlue.main,
+        width: '100%',
         maxWidth: theme.spacing(2.75),
-        backgroundColor: "var(--list-bg-color)",
+        backgroundColor: 'var(--list-bg-color)',
         borderRadius: theme.spacing(0.5),
-        overflow: "hidden",
-        listStyleType: "none",
+        overflow: 'hidden',
+        listStyleType: 'none',
         padding: theme.spacing(0),
         margin: theme.spacing(0),
 
-        ".list-item": {
-          "&:not(:last-child)": { 
-            marginBottom: "1px" 
+        '.list-item': {
+          '&:not(:last-child)': {
+            marginBottom: '1px',
           },
 
-          ".nav-link": {
-            "--list-item-box-bg-color": "var(--list-bg-color)",
-            "--nav-link-color": "var(--list-text-color)",
-            backgroundColor: "var(--list-item-box-bg-color)",
-            textDecoration: "none",
-            display: "flex",
-            justifyContent: "flex-start",
-            alignItems: "center",
-            cursor: "pointer",
+          '.nav-link': {
+            '--list-item-box-bg-color': 'var(--list-bg-color)',
+            '--nav-link-color': 'var(--list-text-color)',
+            backgroundColor: 'var(--list-item-box-bg-color)',
+            textDecoration: 'none',
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            cursor: 'pointer',
             padding: theme.spacing(0),
-            transition: "200ms all ease-in-out",
+            transition: '200ms all ease-in-out',
 
-            ".icon-box": {
+            '.icon-box': {
               width: theme.spacing(2.75),
               minWidth: theme.spacing(2.75),
               height: theme.spacing(2.75),
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
               zIndex: 1,
               padding: theme.spacing(0.75),
-              transition: "200ms all ease-in-out",
+              transition: '200ms all ease-in-out',
 
-              "svg": {
+              svg: {
                 width: theme.spacing(1.125),
                 height: theme.spacing(1.125),
-                fill: "var(--nav-link-color)",
-                transition: "200ms all ease-in-out"
+                fill: 'var(--nav-link-color)',
+                transition: '200ms all ease-in-out',
               },
 
-              "img": {
+              img: {
                 width: theme.spacing(1.125),
                 height: theme.spacing(1.125),
-                objectFit: "contain",
-                objectPosition: "center"
-              }
+                objectFit: 'contain',
+                objectPosition: 'center',
+              },
             },
 
-            ".text": {
-              color: "var(--nav-link-color)",
+            '.text': {
+              color: 'var(--nav-link-color)',
               fontSize: theme.spacing(0.875),
               fontWeight: 600,
-              whiteSpace: "nowrap",
-              textOverflow: "ellipsis",
-              display: "block",
-              overflow: "hidden",
+              whiteSpace: 'nowrap',
+              textOverflow: 'ellipsis',
+              display: 'block',
+              overflow: 'hidden',
               paddingRight: theme.spacing(0.75),
-              transition: "200ms all ease-in-out"
+              transition: '200ms all ease-in-out',
             },
 
-            "&:hover": {
-              "--list-item-box-bg-color": "var(--list-bg-color-hover)",
-              "--nav-link-color": "var(--list-text-color-hover)"
+            '&:hover': {
+              '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
+              '--nav-link-color': 'var(--list-text-color-hover)',
             },
 
-            "&.active": {
-              "--list-item-box-bg-color": "var(--list-bg-color-active)",
-              "--nav-link-color": "var(--list-text-color-active)"
-            }
+            '&.active': {
+              '--list-item-box-bg-color': 'var(--list-bg-color-active)',
+              '--nav-link-color': 'var(--list-text-color-active)',
+            },
           },
 
-          ".MuiAccordion-root.accordion": {
-            backgroundColor: "var(--list-bg-color)",
+          '.MuiAccordion-root.accordion': {
+            backgroundColor: 'var(--list-bg-color)',
             borderRadius: theme.spacing(0),
-            boxShadow: "none",
-          
-            ".accordion-header": {
-              minHeight: "unset",
+            boxShadow: 'none',
+
+            '.accordion-header': {
+              minHeight: 'unset',
               padding: theme.spacing(0),
 
-              ".MuiAccordionSummary-content": {
-                whiteSpace: "nowrap",
-                textOverflow: "ellipsis",
-                overflow: "hidden",
+              '.MuiAccordionSummary-content': {
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+                overflow: 'hidden',
                 margin: theme.spacing(0),
-              
-                ".title-text": {
-                  width: "100%",
 
-                  ".nav-link": { 
-                    ".text": { 
+                '.title-text': {
+                  width: '100%',
+
+                  '.nav-link': {
+                    '.text': {
                       paddingRight: theme.spacing(2.25),
-                    } 
-                  }
-                }
+                    },
+                  },
+                },
               },
 
-              ".MuiAccordionSummary-expandIconWrapper": {
+              '.MuiAccordionSummary-expandIconWrapper': {
                 width: theme.spacing(0.75),
                 height: theme.spacing(0.75),
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                position: "absolute",
-                top: "50%",
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                position: 'absolute',
+                top: '50%',
                 right: theme.spacing(0.75),
-                transform: "translateY(-50%) rotate(0deg)",
-                
-                "span": {
-                  width: "inherit",
-                  height: "inherit",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center"
+                transform: 'translateY(-50%) rotate(0deg)',
+
+                span: {
+                  width: 'inherit',
+                  height: 'inherit',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 },
 
-                "svg": {
-                  width: "inherit",
-                  height: "inherit",
-                  fill: "var(--list-text-color)"
-                }
+                svg: {
+                  width: 'inherit',
+                  height: 'inherit',
+                  fill: 'var(--list-text-color)',
+                },
               },
 
-              "&.Mui-expanded": {
-                ".MuiAccordionSummary-content": {
-                  ".title-text": {
-                    ".nav-link": {
-                      backgroundColor: "var(--list-bg-color-hover)"
-                    }
-                  }
+              '&.Mui-expanded': {
+                '.MuiAccordionSummary-content': {
+                  '.title-text': {
+                    '.nav-link': {
+                      backgroundColor: 'var(--list-bg-color-hover)',
+                    },
+                  },
                 },
-              
-                ".MuiAccordionSummary-expandIconWrapper": {
-                  transform: "translateY(-50%) rotate(180deg)"
-                }
-              }
+
+                '.MuiAccordionSummary-expandIconWrapper': {
+                  transform: 'translateY(-50%) rotate(180deg)',
+                },
+              },
             },
 
-            ".accordion-body": {
+            '.accordion-body': {
               padding: theme.spacing(0),
-            
-              ".list-item-box": {
+
+              '.list-item-box': {
                 backgroundColor: theme.palette.cetaceanBlue.main,
                 borderRadius: theme.spacing(0),
-                padding: "1px 0",
+                padding: '1px 0',
 
-                ".list-item": {
-                  ".nav-link": {
+                '.list-item': {
+                  '.nav-link': {
                     backgroundColor: theme.palette.cetaceanBlue.main,
-                
-                    "&:hover": {
-                      backgroundColor: "var(--list-bg-color-hover)",
-                      color: "var(--list-text-color-hover)"
+
+                    '&:hover': {
+                      backgroundColor: 'var(--list-bg-color-hover)',
+                      color: 'var(--list-text-color-hover)',
                     },
 
-                    "&.active": {
-                      backgroundColor: "var(--list-bg-color-active)",
-                      color: "var(--list-text-color-active)"
-                    }
-                  }
-                }
-              }
-            }
+                    '&.active': {
+                      backgroundColor: 'var(--list-bg-color-active)',
+                      color: 'var(--list-text-color-active)',
+                    },
+                  },
+                },
+              },
+            },
           },
 
-          "&:last-child": {
-            ".list-item-box": { 
-              borderRadius: `${theme.spacing(0, 0, 0.5, 0.5)} !important`, 
-            }
-          }
-        }
+          '&:last-child': {
+            '.list-item-box': {
+              borderRadius: `${theme.spacing(0, 0, 0.5, 0.5)} !important`,
+            },
+          },
+        },
       },
 
-      ".coin-status-wrap": {
+      '.coin-status-wrap': {
         width: `calc(100% + ${theme.spacing(1.5)})`,
         borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
         padding: theme.spacing(0, 0.75, 0.75),
         marginLeft: theme.spacing(-0.75),
-      
-        ".coin-status-box": {
+
+        '.coin-status-box': {
           maxWidth: theme.spacing(2.75),
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexDirection: "column",
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          flexDirection: 'column',
           gap: theme.spacing(0.5),
 
-          ".img-box": {
+          '.img-box': {
             width: theme.spacing(2.75),
             minWidth: theme.spacing(2.75),
             height: theme.spacing(2.75),
             backgroundColor: theme.palette.primary.main,
             borderRadius: theme.spacing(1.375),
-            overflow: "hidden",
+            overflow: 'hidden',
 
-            "img": {
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center"
-            }
+            img: {
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+            },
           },
 
-          ".text-box": {
-            display: "flex",
-            alignItems: "flex-start",
-            flexDirection: "column",
+          '.text-box': {
+            display: 'flex',
+            alignItems: 'flex-start',
+            flexDirection: 'column',
             gap: theme.spacing(0.25),
-          
-            ".title-text": {
+
+            '.title-text': {
               color: theme.palette.white.main,
               fontSize: theme.spacing(0.875),
               fontWeight: 600,
-              display: "none",
+              lineHeight: 1.4,
+              display: 'none',
               margin: theme.spacing(0),
             },
 
-            ".subtitle-text": {
+            '.subtitle-text': {
               color: theme.palette.white.main,
-              fontSize: theme.spacing(0.625),
+              fontSize: theme.spacing(0.75),
               fontWeight: 400,
-              textAlign: "center",
+              lineHeight: 1.4,
+              textAlign: 'center',
               margin: theme.spacing(0),
 
-              "span": { 
-                color: theme.palette.danger.main,
-              }
-            }
-          }
+              span: {
+                fontSize: theme.spacing(0.625),
+
+                '&.minus-value': {
+                  color: theme.palette.danger.main,
+                },
+
+                '&.plus-value': {
+                  color: theme.palette.success.main,
+                },
+              },
+            },
+          },
         },
 
-        ".text-btn-box": {
+        '.text-btn-box': {
           minWidth: theme.spacing(13.5),
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           gap: theme.spacing(0.5),
           marginTop: theme.spacing(0.75),
 
-          "button": {
-            width: "100% !important",
+          button: {
+            width: '100% !important',
             backgroundColor: `${theme.palette.indigoRainbow.main} !important`,
             padding: `${theme.spacing(0.5, 0.875)} !important`,
 
-            "&:hover": { 
+            '&:hover': {
               backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
-            }
-          }
+            },
+          },
         },
 
-        ".icon-btn-box": {
+        '.icon-btn-box': {
           maxWidth: theme.spacing(2.75),
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexDirection: "column",
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          flexDirection: 'column',
           gap: theme.spacing(0.5),
           marginTop: theme.spacing(0.75),
 
-          "button": {
+          button: {
             width: `${theme.spacing(2.75)} !important`,
             minWidth: `${theme.spacing(2.75)} !important`,
             height: `${theme.spacing(2.75)} !important`,
             backgroundColor: `${theme.palette.indigoRainbow.main} !important`,
             borderRadius: `${theme.spacing(1.375)} !important`,
 
-            "img": { 
-              transform: "scale(1.35)" 
+            img: {
+              transform: 'scale(1.35)',
             },
 
-            "&:hover": { 
-              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`, 
-            }
-          }
-        }
+            '&:hover': {
+              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+            },
+          },
+        },
       },
 
-      ".icon-btn-grp-box": {
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        flexDirection: "column",
+      '.icon-btn-grp-box': {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexDirection: 'column',
         gap: theme.spacing(0.5),
 
-        "button": {
+        button: {
           width: `${theme.spacing(2.75)} !important`,
           minWidth: `${theme.spacing(2.75)} !important`,
           height: `${theme.spacing(2.75)} !important`,
           backgroundColor: `${theme.palette.indigoRainbow.main} !important`,
           borderRadius: `${theme.spacing(1.375)} !important`,
 
-          "&:hover": { 
-            backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`, 
-          }
-        }
-      }
-    }
+          '&:hover': {
+            backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+          },
+        },
+      },
+    },
   },
 
-  "&.sidenavbar-open": {
+  '&.sidenavbar-open': {
     maxWidth: theme.layoutComponent.sideNavBarWidthExpand,
-    
-    ".sidenavbar-wrap": {
-      ".sidenavbar-body": {
-        ".list-item-box": { 
-          maxWidth: "100%" 
+
+    '.sidenavbar-wrap': {
+      '.sidenavbar-body': {
+        '.list-item-box': {
+          maxWidth: '100%',
         },
 
-        ".coin-status-wrap": {
-          ".coin-status-box": {
-            maxWidth: "100%",
-            justifyContent: "flex-start",
-            flexDirection: "row",
-        
-            ".text-box": {
+        '.coin-status-wrap': {
+          '.coin-status-box': {
+            maxWidth: '100%',
+            justifyContent: 'flex-start',
+            flexDirection: 'row',
+
+            '.text-box': {
               gap: theme.spacing(0),
-        
-              ".title-text": { 
-                whiteSpace: "nowrap", 
-                display: "block" 
+
+              '.title-text': {
+                whiteSpace: 'nowrap',
+                display: 'block',
               },
-              
-              ".subtitle-text": {
+
+              '.subtitle-text': {
                 fontSize: theme.spacing(0.875),
-                textAlign: "left",
-                whiteSpace: "nowrap"
-              }
-            }
+                textAlign: 'left',
+                whiteSpace: 'nowrap',
+
+                span: {
+                  fontSize: theme.spacing(0.75),
+                },
+              },
+            },
           },
-          
-          ".icon-btn-box": { 
-            maxWidth: "100%" 
+
+          '.icon-btn-box': {
+            maxWidth: '100%',
           },
-        }
-      }
-    }
+        },
+      },
+    },
   },
 
   [theme.breakpoints.down('lg')]: {
-    left: "-100%",
+    left: '-100%',
 
-    "&.sidenavbar-open": {
+    '&.sidenavbar-open': {
       left: theme.spacing(0),
-    }
-  }
+    },
+  },
 }));
 
 const ResponsiveMenuButtonWrapper = styled(Box)(({ theme }) => ({
-  width: "100%",
+  width: '100%',
   maxWidth: theme.layoutComponent.sideNavBarWidth,
   height: theme.layoutComponent.headerHeight,
   backgroundColor: theme.palette.oxfordBlue.main,
-  display: "none",
-  alignItems: "center",
+  display: 'none',
+  alignItems: 'center',
   zIndex: 51,
   padding: theme.spacing(0.5, 0.875),
-  position: "fixed",
+  position: 'fixed',
   top: theme.spacing(0),
   left: theme.spacing(0),
 
   [theme.breakpoints.down('lg')]: {
-    display: "flex",
-  }
+    display: 'flex',
+  },
 }));
 
 export { SideNavbarWrapper, ResponsiveMenuButtonWrapper };
