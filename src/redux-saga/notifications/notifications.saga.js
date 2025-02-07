@@ -54,9 +54,6 @@ function* updateUserNotificationWorker(action) {
 function connect() {
   // const token = getAuthToken();
 
-  console.log('config', config);
-
-  console.log('cluster', config.PUSHER.pusherAppCluster);
   try {
     const pusher = new Pusher(config.PUSHER.pusherAppKey, {
       cluster: config.PUSHER.pusherAppCluster,
