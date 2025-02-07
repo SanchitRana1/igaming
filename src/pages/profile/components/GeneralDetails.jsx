@@ -5,14 +5,13 @@ import dayjs from 'dayjs';
 import { Formik, Form } from 'formik';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import ProfileImageUpload from '../../../components/Common_UI/ProfileImageUpload/ProfileImageUpload';
+import ProfileImageUpload from './ProfileImageUpload/ProfileImageUpload';
 import useProfileHooks from '../hooks/useProfileHooks';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const GeneralDetails = () => {
   const {
-    renderUserSignupSchema,
     handleProfileSubmit,
     t,
     renderPersonalDetailsInitialValues,
@@ -21,6 +20,11 @@ const GeneralDetails = () => {
     updateProfileLoader,
     NumberFieldValidation,
     renderCountryData,
+    renderGenderList,
+    renderUserSignupSchema,
+    renderPhoneNumberSchema,
+    renderAddressSchema,
+    renderEmailSchema,
   } = useProfileHooks();
 
   return (
@@ -42,7 +46,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={12} xs={12}>
                   <ProfileImageUpload />
                 </Grid>
@@ -90,10 +94,23 @@ const GeneralDetails = () => {
                     placeholder={t('enterText', { name: t('dateOfBirth') })}
                     inputLabel={t('dateOfBirth')}
                     name="dateOfBirth"
+                    minDate={dayjs().subtract(100, 'year')}
+                    maxDate={dayjs().subtract(18, 'year')}
                     value={values?.dateOfBirth ? dayjs(values.dateOfBirth) : null}
                     onChange={(newValue) => {
                       setFieldValue('dateOfBirth', newValue ? newValue.toISOString() : '');
                     }}
+                  />
+                </Grid>
+
+                <Grid item md={6} xs={12}>
+                  <CustomTextField
+                    inputType="selectField"
+                    value={values?.gender}
+                    onChange={handleChange}
+                    name="gender"
+                    options={renderGenderList}
+                    inputLabel={t('gender')}
                   />
                 </Grid>
               </Grid>
@@ -106,7 +123,7 @@ const GeneralDetails = () => {
       <Formik
         enableReinitialize
         initialValues={renderPersonalDetailsInitialValues}
-        validationSchema={renderUserSignupSchema}
+        validationSchema={renderAddressSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.address)}
       >
         {({ values, handleChange, handleBlur }) => (
@@ -119,7 +136,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
                     inputType="textField"
@@ -177,7 +194,7 @@ const GeneralDetails = () => {
       <Formik
         enableReinitialize
         initialValues={renderPersonalDetailsInitialValues}
-        validationSchema={renderUserSignupSchema}
+        validationSchema={renderEmailSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.email)}
       >
         {({ values, handleChange, handleBlur }) => (
@@ -190,7 +207,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={12} xs={12}>
                   <CustomTextField
                     inputType="textField"
@@ -212,7 +229,7 @@ const GeneralDetails = () => {
       <Formik
         enableReinitialize
         initialValues={renderPersonalDetailsInitialValues}
-        validationSchema={renderUserSignupSchema}
+        validationSchema={renderPhoneNumberSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.phoneNumber)}
       >
         {({ values, handleChange, handleBlur }) => (
@@ -226,7 +243,7 @@ const GeneralDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={3}>
+              <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
                     inputType="selectField"

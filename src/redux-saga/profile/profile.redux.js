@@ -18,6 +18,9 @@ const initialState = {
 
   countryData: null,
   countryLoader: false,
+
+  profilePicData: null,
+  profilePicLoader: false,
 };
 
 const profileSlice = createSlice({
@@ -82,10 +85,38 @@ const profileSlice = createSlice({
       countryData: action.payload,
       countryLoader: false,
     }),
+
     fetchCoutryFailure: (state, action) => ({
       ...state,
       countryData: action.payload,
       countryLoader: false,
+    }),
+
+    uploadProfilePicStart: (state) => ({ ...state, profilePicLoader: true }),
+    uploadProfilePicSuccess: (state, action) => ({
+      ...state,
+
+      profilePicData: action.payload,
+      profilePicLoader: false,
+    }),
+    uploadProfilePicFailure: (state, action) => ({
+      ...state,
+
+      profilePicData: action.payload,
+      profilePicLoader: false,
+    }),
+
+    deleteProfilePicStart: (state) => ({ ...state, profilePicLoader: true }),
+    deleteProfilePicSuccess: (state, action) => ({
+      ...state,
+      profilePicData: action.payload,
+      profilePicLoader: false,
+    }),
+    deleteProfilePicFailure: (state, action) => ({
+      ...state,
+
+      profilePicData: action.payload,
+      profilePicLoader: false,
     }),
   },
 });
@@ -106,6 +137,14 @@ export const {
   fetchCountryStart,
   fetchCountrySuccess,
   fetchCoutryFailure,
+
+  uploadProfilePicStart,
+  uploadProfilePicSuccess,
+  uploadProfilePicFailure,
+
+  deleteProfilePicStart,
+  deleteProfilePicSuccess,
+  deleteProfilePicFailure,
 } = profileSlice.actions;
 
 export default profileSlice.reducer;
