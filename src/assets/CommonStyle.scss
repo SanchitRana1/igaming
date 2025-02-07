@@ -13,11 +13,11 @@
 
   .MuiMenu-paper {
     background-color: var(--oxfordBlue-1000);
+    border: 1px solid var(--policeBlue-1000);
     border-radius: 0.5rem;
 
     .MuiList-root {
       background-color: inherit;
-      border: 1px solid var(--policeBlue-1000);
       border-radius: inherit;
       padding: 0.5rem 0;
 

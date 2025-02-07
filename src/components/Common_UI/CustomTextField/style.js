@@ -308,11 +308,11 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
     '.MuiPopper-root.MuiAutocomplete-popper': {
       '.MuiAutocomplete-paper': {
         backgroundColor: theme.palette.oxfordBlue.main,
+        border: `1px solid ${theme.palette.policeBlue.main}`,
         borderRadius: theme.spacing(0.5),
 
         '.MuiAutocomplete-listbox, .MuiAutocomplete-noOptions': {
           backgroundColor: 'inherit',
-          border: `1px solid ${theme.palette.policeBlue.main}`,
           borderRadius: 'inherit',
           padding: theme.spacing(0.5, 0),
 
