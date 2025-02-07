@@ -26,7 +26,7 @@ EXPOSE $PORT 9240 9241
 # install dependencies first, in a different location for easier app bind mounting for local development
 
 COPY --chown=node:node package.json .
-RUN npm install
+RUN npm install --legacy-peer-deps
 
 # copy in our source code last, as it changes the most
 COPY --chown=node:node . .
