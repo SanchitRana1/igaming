@@ -55,22 +55,27 @@ const CustomTabPanel = ({ children, value, index, ...other }) => (
     {value === index && (
       <motion.div
         initial={{
+          scale: 0.9,
           opacity: 0,
-          y: 50,
+          y: -30,
+          transformOrigin: 'center top',
         }}
         animate={{
+          scale: 1,
           opacity: 1,
           y: 0,
+          transformOrigin: 'center top',
         }}
         exit={{
+          scale: 1,
           opacity: 0,
-          y: 50,
+          y: 30,
+          transformOrigin: 'center top',
         }}
         transition={{
+          duration: 0.75,
           type: 'spring',
-          stiffness: 300,
-          damping: 20,
-          duration: 0.6,
+          bounce: 0.5,
         }}
       >
         {children}

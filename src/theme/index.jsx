@@ -1,4 +1,4 @@
-import { createTheme } from "@mui/material";
+import { createTheme } from '@mui/material';
 
 const theme = createTheme({
   spacing: (factor) => `${1 * factor}rem`,
@@ -77,8 +77,8 @@ const theme = createTheme({
       mainOpacity: '0, 255, 0',
     },
     danger: {
-      main: 'rgb(255, 0, 0)',
-      mainOpacity: '211, 44, 70',
+      main: 'rgb(244, 67, 54)',
+      mainOpacity: '244, 67, 54',
     },
     warning: {
       main: 'rgb(255, 122, 0)',
@@ -101,10 +101,7 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: [
-      'Figtree',
-      'Rubik',
-    ].join(','),
+    fontFamily: ['Figtree', 'Rubik'].join(','),
     fontWeightThin: 100,
     fontWeightExtraLight: 200,
     fontWeightLight: 300,
@@ -115,9 +112,7 @@ const theme = createTheme({
     fontWeightExtraBold: 800,
     fontWeightBoldBlack: 900,
   },
-  shadows: [
-    'none',
-  ],
+  shadows: ['none'],
   breakpoints: {
     values: {
       xs: 0,
@@ -131,11 +126,11 @@ const theme = createTheme({
     },
   },
   layoutComponent: {
-    headerHeight: "5rem",
-    headerHeightSmall: "4rem",
-    sideNavBarWidth: "4.25rem",
-    sideNavBarWidthExpand: "15rem",
-    containerWidth: "86.25rem",
+    headerHeight: '5rem',
+    headerHeightSmall: '4rem',
+    sideNavBarWidth: '4.25rem',
+    sideNavBarWidthExpand: '15rem',
+    containerWidth: '86.25rem',
   },
 });
 
