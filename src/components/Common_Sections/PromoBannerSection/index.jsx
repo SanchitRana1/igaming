@@ -7,7 +7,7 @@ const PromoBannerSection = ({ cardContent = [] }) => {
   console.log();
 
   return (
-    <PromoBannerWrapper>
+    <PromoBannerWrapper className="promo-banner-wrapper">
       <Box className="promo-banner-section">
         <Box className="promo-banner-wrap">
           <Box className="promo-banner-box">
@@ -31,16 +31,8 @@ const PromoBannerSection = ({ cardContent = [] }) => {
                           {card.paraText}
                         </Typography>
                       )}
-                      {card.textBtnText && (
-                        <CustomButton buttonType="textButton">
-                          {card.textBtnText}
-                        </CustomButton>
-                      )}
-                      {card.btnText && (
-                        <CustomButton buttonType="outlineButton">
-                          {card.btnText}
-                        </CustomButton>
-                      )}
+                      {card.textBtnText && <CustomButton buttonType="textButton">{card.textBtnText}</CustomButton>}
+                      {card.btnText && <CustomButton buttonType="outlineButton">{card.btnText}</CustomButton>}
                     </Box>
 
                     {card.bannerImg && (
