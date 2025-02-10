@@ -1,12 +1,14 @@
 import React from 'react';
 import ImageIcon from '../../../assets/icons/Image';
 
+const imgPath = '/assets/images/stock-images/';
+
 const landingPageTextContent = {
   landingBannerContent: {
     titleText: 'An unrivalled online Casino and Sportsbook',
     btnText: 'Sign Up',
-    imgSrcA: '../../../../public/assets/images/stock-images/landing-banner-img-01.webp',
-    imgSrcB: '../../../../public/assets/images/stock-images/landing-banner-img-02.webp',
+    imgSrcA: `${imgPath}landing-banner-img-01.webp`,
+    imgSrcB: `${imgPath}landing-banner-img-02.webp`,
   },
 
   landingSimpleBannerContent: {
@@ -14,16 +16,16 @@ const landingPageTextContent = {
       {
         titleText: 'Watch and bet on the biggest events across sports and beyond',
         btnText: 'Sign Up',
-        characterImgSrc: '../../../../public/assets/images/stock-images/landing-betski-banner-character-img-01.webp',
+        characterImgSrc: `${imgPath}landing-betski-banner-character-img-01.webp`,
         bgCircle: 'var(--secondaryMain-1000)',
-        bgImgSrc: '../../../../public/assets/images/stock-images/landing-betski-banner-bg-img-01.webp',
+        bgImgSrc: `${imgPath}landing-betski-banner-bg-img-01.webp`,
       },
       {
         titleText: 'Thousands of thrilling games. Thousands of ways to win big.',
         btnText: 'Sign Up',
-        characterImgSrc: '../../../../public/assets/images/stock-images/landing-betski-banner-character-img-02.webp',
+        characterImgSrc: `${imgPath}landing-betski-banner-character-img-02.webp`,
         bgCircle: 'var(--primaryMain-1000)',
-        bgImgSrc: '../../../../public/assets/images/stock-images/landing-betski-banner-bg-img-02.webp',
+        bgImgSrc: `${imgPath}landing-betski-banner-bg-img-02.webp`,
       },
     ],
   },

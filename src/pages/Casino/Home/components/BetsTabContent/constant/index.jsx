@@ -2,7 +2,7 @@ import React from 'react';
 import { Stack } from '@mui/material';
 import LiveCasinoIcon from '../../../../../../assets/icons/Live-Casino';
 
-const imgPath = '/assets/images/stock-images/'; // Public path correction
+const imgPath = '/assets/images/stock-images/';
 
 const casinoPageTabsTextContent = {
   casinoLobbyTableContent: [
