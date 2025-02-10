@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { ROUTE_PATHS } from './routesPath';
+import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 
 // const Profile = lazy(() => import('../pages/Account/Profile'));
 // const Rewards = lazy(() => import('../pages/Rewards'));
@@ -24,6 +24,7 @@ const GlobalSearchResult = lazy(() => import('../pages/GlobalSearchResult'));
 const Notifications = lazy(() => import('../pages/Notifications'));
 const TwitchAuth = lazy(() => import('../pages/TwitchAuth'));
 const Cms = lazy(() => import('../pages/Cms'));
+const SportBookHome = lazy(() => import('../pages/Sportsbook/Home'));
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
@@ -172,6 +173,12 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+  },
+  {
+    path: SPORT_ROUTES.SPORTSBOOK_HOME,
+    component: SportBookHome,
+    showHeader: true,
+    showFooter: true,
   },
 ];
 
