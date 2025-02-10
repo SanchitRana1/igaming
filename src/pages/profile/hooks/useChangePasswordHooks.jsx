@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { changePasswordStart, changePasswordSuccess } from '../../../redux-saga/profile/profile.redux';
+import { changePasswordStart, changePasswordSuccess } from '@reduxSaga/profile/profile.redux';
 
 const useChangePasswordHooks = () => {
   const dispatch = useDispatch();

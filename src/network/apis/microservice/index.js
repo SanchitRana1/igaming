@@ -2,9 +2,9 @@
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-shadow */
 import axios from 'axios';
+import config from '@config/app.config';
 import requestInterceptor from '../../interceptors/request.interceptor';
 import responseInterceptor from '../../interceptors/response.interceptor';
-import config from '../../../config/app.config';
 
 const clients = {};
 const microServices = {};

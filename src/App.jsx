@@ -5,21 +5,21 @@ import { Notifications } from 'react-push-notification';
 import { I18nextProvider } from 'react-i18next';
 // import { MetaMaskUIProvider } from '@metamask/sdk-react-ui';
 import { GoogleOAuthProvider } from '@react-oauth/google';
-import ErrorBoundary from './components/layout/ErrorBoundary';
-import globalStore from './store/store';
-import Routes from './routes';
-import i18n from './translation';
-import ToastWrapper from './components/layout/ToastWrapper';
+import ErrorBoundary from '@component/layout/ErrorBoundary';
+import ToastWrapper from '@component/layout/ToastWrapper';
+import globalStore from '@store/store';
+import Routes from '@routes';
+import i18n from '@translation';
 import './assets/CommonStyle.scss';
 import './assets/GlobalStyle.scss';
+import config from '@config/app.config';
+import theme from '@theme';
 import './App.scss';
-import theme from './theme';
-import config from './config/app.config';
 
 const App = () => (
   <ThemeProvider theme={theme}>
-      <Notifications />
-      <CssBaseline />
+    <Notifications />
+    <CssBaseline />
     <GoogleOAuthProvider clientId={config.googleKey}>
       <I18nextProvider i18n={i18n}>
         <ErrorBoundary>

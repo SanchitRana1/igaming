@@ -4,12 +4,12 @@ import { v4 as uuidv4 } from 'uuid';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useGoogleLogin } from '@react-oauth/google';
-import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import config from '@config/app.config';
+import { googleLoginStart } from '@reduxSaga/auth/auth.redux';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import useSocialHooks from './hooks/useSocialHooks';
-import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import AuthFormWrapper from '../../style';
-import { googleLoginStart } from '../../../../redux-saga/auth/auth.redux';
-import config from '../../../../config/app.config';
 
 const SocialAuthButtons = ({ login = false }) => {
   const dispatch = useDispatch();

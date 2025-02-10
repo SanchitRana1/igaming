@@ -2,8 +2,8 @@ import React from 'react';
 import { Stack, Typography, Box } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { setOpenAuthPopup } from '../../../../redux-saga/auth/auth.redux';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import { setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 import AuthFormWrapper from '../../style';
 
 const RegistrationMessage = () => {

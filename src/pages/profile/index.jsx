@@ -2,7 +2,7 @@ import React from 'react';
 import './ProfileSectionStyle.scss';
 import './AccountStyle.scss';
 import { Box, useMediaQuery } from '@mui/material';
-import CustomTabs from '../../components/Common_UI/CustomTabs/CustomTabs';
+import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import GeneralDetails from './components/GeneralDetails';
 import SecurityDetails from './components/SecurityDetails';
 import VerifyDetails from './components/VerifyDetails';

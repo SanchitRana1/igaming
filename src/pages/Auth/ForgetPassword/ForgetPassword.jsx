@@ -2,11 +2,11 @@ import React from 'react';
 import { Form, Formik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@mui/material';
-import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import useForgetPasswordHooks from './hooks/useForgetPasswordHooks';
 import { initialValues, userForgetPasswordSchema } from './schema';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import AuthFormWrapper from '../style';
 
 const ForgetPassword = () => {

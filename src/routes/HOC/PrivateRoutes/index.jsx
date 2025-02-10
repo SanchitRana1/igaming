@@ -1,8 +1,8 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 
+import MainLayout from '@component/layout/MainLayout';
 import SuspenceWrapper from '../SuspenceWrapper';
-import MainLayout from '../../../components/layout/MainLayout';
 
 const PrivateRoute = ({ Component, isAuthenticated, showFooter }) =>
   isAuthenticated ? (

@@ -1,10 +1,10 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
+import Login from '@page/Auth/Login/Login';
+import ForgetPassword from '@page/Auth/ForgetPassword/ForgetPassword';
+import Signup from '@page/Auth/Signup/Signup';
+import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 import useAuthHooks from '../hooks/useAuthHooks';
-import Login from '../../../../pages/Auth/Login/Login';
-import Signup from '../../../../pages/Auth/Signup/Signup';
-import ForgetPassword from '../../../../pages/Auth/ForgetPassword/ForgetPassword';
 
 const AuthModel = () => {
   const { t, modalContent, openAuthPopUp, handleClose } = useAuthHooks();

@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState } from 'react';
-import { loginStart, setLoginData, setModalContent } from '../../../../redux-saga/auth/auth.redux';
+import { loginStart, setLoginData, setModalContent } from '@reduxSaga/auth/auth.redux';
 
 const useSimpleLoginHooks = () => {
   const dispatch = useDispatch();

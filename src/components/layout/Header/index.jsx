@@ -3,14 +3,14 @@ import { NavLink } from 'react-router-dom';
 import { useTheme } from '@mui/material';
 // import './HeaderStyle.scss';
 import { useDispatch, useSelector } from 'react-redux';
+import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
+import { getAuthToken } from '@utils/tokenOps';
 import AuthSection from './compoents/AuthSection';
 import headerContent from './constant';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './compoents/HeaderWalletSection';
 import HeaderProfileSection from './compoents/HeaderProfileSection';
 import HeaderWrapper from './style';
-import { getAuthToken } from '../../../utils/tokenOps';
-import { pusherStart } from '../../../redux-saga/notifications/notifications.redux';
 // import { pusherStart } from '../../../redux-saga/notifications/notifications.redux';
 
 const Header = ({ className }) => {

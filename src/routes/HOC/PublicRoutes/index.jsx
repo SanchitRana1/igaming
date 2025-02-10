@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import React from 'react';
-import MainLayout from '../../../components/layout/MainLayout';
+import MainLayout from '@component/layout/MainLayout';
 import SuspenceWrapper from '../SuspenceWrapper';
 
 const PublicRoute = ({ Component, showFooter = false }) => (

@@ -2,10 +2,11 @@ import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
+import config from '@config/app.config';
+import { CHECK_IN_FLOW_NAME } from '@constants';
+// eslint-disable-next-line import/named
+import { setKycData, addKycIdStart } from '@reduxSaga/kyc/kyc.redux';
 import notify from '../../../../../helpers/notify.helpers';
-import { setKycData, addKycIdStart } from '../../../../../redux-saga/kyc/kyc.redux';
-import { CHECK_IN_FLOW_NAME } from '../../../../../constants';
-import config from '../../../../../config/app.config';
 
 const CheckInModal = ({ toggleCheckInModal, kycData, activeLevel }) => {
   const dispatch = useDispatch();
@@ -17,7 +18,7 @@ const CheckInModal = ({ toggleCheckInModal, kycData, activeLevel }) => {
       // jwt: config.CHECK_IN_JWT,
       sdkKey: config.CHECK_IN_SDK,
       containerId: 'checkin-component',
-      flowName: CHECK_IN_FLOW_NAME[ activeLevel ]?.flow || '',
+      flowName: CHECK_IN_FLOW_NAME[activeLevel]?.flow || '',
       locale: i18n.language || 'en',
       profile: [
         {
@@ -60,7 +61,7 @@ const CheckInModal = ({ toggleCheckInModal, kycData, activeLevel }) => {
           // dispatch(setApplicationIDs({ applicationIDLevel2: data.applicationId }));
           dispatch(addKycIdStart({ kycFlowId: data.applicationId, level: 2 }));
         } else {
-          checkInState.level[ activeLevel ] = true;
+          checkInState.level[activeLevel] = true;
           if (activeLevel === 'LEVEL4') {
             // dispatch(setApplicationIDs({ applicationIDLevel4: data.applicationId }));
             dispatch(addKycIdStart({ kycFlowId: data.applicationId, level: 4 }));
@@ -79,11 +80,11 @@ const CheckInModal = ({ toggleCheckInModal, kycData, activeLevel }) => {
         notify('ERROR', data.message);
       },
     };
-    if (kycData && CHECK_IN_FLOW_NAME?.[ activeLevel ]?.flow)
+    if (kycData && CHECK_IN_FLOW_NAME?.[activeLevel]?.flow)
       // console.log(config);
       window.getidWebSdk.init(checkInModalConfig);
     // console.log('# window', window);
-  }, [ i18n.language, kycData, dispatch, toggleCheckInModal, activeLevel ]);
+  }, [i18n.language, kycData, dispatch, toggleCheckInModal, activeLevel]);
 
   return (
     <>

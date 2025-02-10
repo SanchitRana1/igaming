@@ -5,31 +5,30 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 // const Rewards = lazy(() => import('../pages/Rewards'));
 // const Settings = lazy(() => import('../pages/Account/Settings'));
 // const Transactions = lazy(() => import('../pages/Account/Transactions'));
-const Affiliate = lazy(() => import('../pages/Affiliate'));
-const Profile = lazy(() => import('../pages/profile/index'));
-
-const LaunchGame = lazy(() => import('../pages/Casino/OldCode/LaunchGame'));
-const Favorites = lazy(() => import('../pages/Casino/OldCode/Favorites'));
-const Recents = lazy(() => import('../pages/Casino/OldCode/Recents'));
-const About = lazy(() => import('../pages/About'));
-const CasinoHome = lazy(() => import('../pages/Casino/Home'));
-const Home = lazy(() => import('../pages/Home'));
-const ViewAllGames = lazy(() => import('../pages/Casino/OldCode/ViewAll'));
-const Promotions = lazy(() => import('../pages/Promotions'));
-const GameContainer = lazy(() => import('../pages/Casino/OldCode/GameContainer'));
-const Races = lazy(() => import('../pages/Races'));
-const Challenges = lazy(() => import('../pages/Challenges'));
-const Airdrop = lazy(() => import('../pages/Airdrop'));
-const GlobalSearchResult = lazy(() => import('../pages/GlobalSearchResult'));
-const Notifications = lazy(() => import('../pages/Notifications'));
-const TwitchAuth = lazy(() => import('../pages/TwitchAuth'));
-const Cms = lazy(() => import('../pages/Cms'));
-const SportBookHome = lazy(() => import('../pages/Sportsbook/Home'));
+const Affiliate = lazy(() => import('@page/Affiliate'));
+const Profile = lazy(() => import('@page/profile/index'));
+const LaunchGame = lazy(() => import('@page/Casino/OldCode/LaunchGame'));
+const Favorites = lazy(() => import('@page/Casino/OldCode/Favorites'));
+const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
+const About = lazy(() => import('@page/About'));
+const CasinoHome = lazy(() => import('@page/Casino/Home'));
+const Home = lazy(() => import('@page/Home'));
+const ViewAllGames = lazy(() => import('@page/Casino/OldCode/ViewAll'));
+const Promotions = lazy(() => import('@page/Promotions'));
+const GameContainer = lazy(() => import('@page/Casino/OldCode/GameContainer'));
+const Races = lazy(() => import('@page/Races'));
+const Challenges = lazy(() => import('@page/Challenges'));
+const Airdrop = lazy(() => import('@page/Airdrop'));
+const GlobalSearchResult = lazy(() => import('@page/GlobalSearchResult'));
+const Notifications = lazy(() => import('@page/Notifications'));
+const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
+const Cms = lazy(() => import('@page/Cms'));
+const SportBookHome = lazy(() => import('@page/Sportsbook/Home'));
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
 // );
-const ComingSoonPage = lazy(() => import('../pages/ComingSoon'));
+const ComingSoonPage = lazy(() => import('@page/ComingSoon'));
 
 const routesList = [
   {

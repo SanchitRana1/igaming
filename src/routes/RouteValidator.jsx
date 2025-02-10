@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import React from 'react';
-import { getAuthToken } from '../utils/tokenOps';
+import { getAuthToken } from '@utils/tokenOps';
 import PrivateRoute from './HOC/PrivateRoutes/index';
 import PublicRoute from './HOC/PublicRoutes/index';
 
