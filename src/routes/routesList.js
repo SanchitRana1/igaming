@@ -16,7 +16,6 @@ const CasinoHome = lazy(() => import('../pages/Casino/Home'));
 const Home = lazy(() => import('../pages/Home'));
 const ViewAllGames = lazy(() => import('../pages/Casino/OldCode/ViewAll'));
 const Promotions = lazy(() => import('../pages/Promotions'));
-const CmsContent = lazy(() => import('../components/layout/Footer/Cms/CmsContent'));
 const GameContainer = lazy(() => import('../pages/Casino/OldCode/GameContainer'));
 const Races = lazy(() => import('../pages/Races'));
 const Challenges = lazy(() => import('../pages/Challenges'));
@@ -24,6 +23,7 @@ const Airdrop = lazy(() => import('../pages/Airdrop'));
 const GlobalSearchResult = lazy(() => import('../pages/GlobalSearchResult'));
 const Notifications = lazy(() => import('../pages/Notifications'));
 const TwitchAuth = lazy(() => import('../pages/TwitchAuth'));
+const Cms = lazy(() => import('../pages/Cms'));
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
@@ -78,7 +78,7 @@ const routesList = [
   },
   {
     path: ROUTE_PATHS.CMS,
-    component: CmsContent,
+    component: Cms,
     isPrivate: false,
     showHeader: true,
     showFooter: true,

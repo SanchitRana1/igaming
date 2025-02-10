@@ -5,30 +5,32 @@ import CurrenciesSection from '../../Common_Sections/CurrenciesSection';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import footerTextContent from './constant/index';
 import FooterWrapper from './style';
+import useFooterContent from './hooks/useFooterContent';
 
 const Footer = () => {
   const theme = useTheme();
+  const { FormattedCms } = useFooterContent();
 
   return (
     <FooterWrapper theme={theme} className="footer-section">
       <Box className="footer-wrap">
         <Box className="footer-container">
           <Box className="footer-nav-links-grid">
-            {footerTextContent.footerLinksContent.map((section) => (
-              <Box key={section.titleText} className="footer-nav-link-wrap">
+            {FormattedCms?.map((section) => (
+              <Box key={section.category} className="footer-nav-link-wrap">
                 <Typography variant="h6" className="title-text">
-                  {section.titleText}
+                  {section.category}
                 </Typography>
                 <Box className="footer-nav-link-box">
-                  {section.linksContent.map((link) => (
+                  {section.items.map((link) => (
                     <NavLink
-                      key={link.linkText}
-                      to={link.href}
+                      key={link.id}
+                      to={`/cms/${link.slug}`}
                       className="link-text"
                       target={link.external ? '_blank' : '_self'}
                       rel={link.external ? 'noopener noreferrer' : ''}
                     >
-                      {link.linkText}
+                      {link.footerDisplay && link.title}
                       {link.externalIcon && (
                         <Box component="span" className="icon-box">
                           {link.externalIcon}
