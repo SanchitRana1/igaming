@@ -19,14 +19,14 @@ function* cmsWorker(action) {
   try {
     const data = yield getCmsData(action.payload);
     if (data) {
-      const aboutUsIndex = data?.findIndex((item) => `${ item.cmsCategoryId }` === '1');
+      const aboutUsIndex = data?.findIndex((item) => `${item.cmsCategoryId}` === '1');
       let aboutUs = null;
-      const cmsList = [ ...data ];
+      const cmsList = [...data];
       if (aboutUsIndex !== -1) {
         cmsList.splice(aboutUsIndex, 1);
-        if (data[ aboutUsIndex ]?.pages[ 0 ]?.pageId) {
-          aboutUs = data[ aboutUsIndex ];
-          yield put(getCmsContentStart({ pageId: Number(aboutUs?.pages[ 0 ]?.pageId), aboutUs: true }));
+        if (data[aboutUsIndex]?.pages[0]?.pageId) {
+          aboutUs = data[aboutUsIndex];
+          yield put(getCmsContentStart({ pageId: Number(aboutUs?.pages[0]?.pageId), aboutUs: true }));
         }
       }
       yield put(getCmsListSuccess(cmsList));
@@ -41,9 +41,9 @@ function* cmsWorker(action) {
 
 function* cmsContentWorker(action) {
   try {
-    const data = yield getCmsContent({ pageId: action.payload.pageId });
+    const data = yield getCmsContent(action.payload);
     if (data) {
-      yield put(getCmsContentSuccess({ content: data?.[ 0 ] || null, aboutUs: !!action.payload?.aboutUs }));
+      yield put(getCmsContentSuccess(data));
     }
     if (data?.errors) {
       yield put(getCmsContentFailure());

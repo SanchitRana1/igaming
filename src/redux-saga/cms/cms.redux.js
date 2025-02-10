@@ -26,19 +26,12 @@ const cmsSlice = createSlice({
       state.loading = false;
       state.error = true;
     },
-    getCmsContentStart: (state, action) => {
-      if (!action.payload?.aboutUs) {
-        state.contentLoading = true;
-      }
+    getCmsContentStart: (state) => {
+      state.contentLoading = true;
     },
     getCmsContentSuccess: (state, action) => {
       state.contentLoading = false;
-      if (action.payload?.aboutUs) {
-        state.aboutUs = action.payload?.content;
-      }
-      if (!action.payload?.aboutUs) {
-        state.cmsContent = action.payload?.content;
-      }
+      state.cmsContent = action.payload;
     },
     getCmsContentFailure: (state) => {
       state.contentLoading = false;

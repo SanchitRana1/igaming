@@ -37,7 +37,7 @@ export const ROUTE_PATHS = Object.freeze({
   LOBBY: '/lobby',
   LOYALTY_BONUS: '/loyalty-bonus',
   RESULTS: '/results',
-  CMS: 'information/:name/:id',
+  CMS: '/cms/:slug',
   CASINO_BET: '/account/casino-bet-history',
   VERIFICATION: '/user/verification',
   SPORTS_BET: '/account/sports-bet-history',
