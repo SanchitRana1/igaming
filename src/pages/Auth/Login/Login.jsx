@@ -2,14 +2,14 @@ import React from 'react';
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Form, Formik } from 'formik';
-import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import CustomErrorComponent from '@component/Common_UI/ErrorComponent/CustomErrorComponent';
+import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import useSimpleLoginHooks from './hooks/useSimpleLoginHooks';
 import { initialValues, userLoginSchema } from './schema';
 import SocialAuthButtons from '../components/SocialButtons/SocialAuthButtons';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import AuthFormWrapper from '../style';
-import CustomErrorComponent from '../../../components/Common_UI/ErrorComponent/CustomErrorComponent';
 
 const Login = () => {
   const { handleLoginSubmit, changeModal, loading, error, resetLoginData } = useSimpleLoginHooks();

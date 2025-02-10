@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { Box } from '@mui/material';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTranslation } from 'react-i18next';
-import config from '../../../../config/app.config';
-import CustomErrorComponent from '../../../../components/Common_UI/ErrorComponent/CustomErrorComponent';
+import config from '@config/app.config';
+import CustomErrorComponent from '@component/Common_UI/ErrorComponent/CustomErrorComponent';
 
 const Captcha = ({ error, setCaptcha, resetCaptchaTrigger }) => {
   const { t } = useTranslation();

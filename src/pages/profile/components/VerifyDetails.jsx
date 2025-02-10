@@ -2,13 +2,13 @@ import React, { useEffect } from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 // import DocumentUpload from '../../../components/Common_UI/DocumentUpload/DocumentUpload';
-import { getKycDataStart, getKycURLStart } from '../../../redux-saga/kyc/kyc.redux';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
-import { KYC_STATUS } from '../../../constants';
+import { getKycDataStart, getKycURLStart } from '@reduxSaga/kyc/kyc.redux';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
+import { KYC_STATUS } from '@constants';
 
 const VerifyDetails = () => {
   const dispatch = useDispatch();

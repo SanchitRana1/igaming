@@ -1,14 +1,14 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
-import routes, { accountRoutes } from './routesList';
-import RouteValidator from './RouteValidator';
+import routes, { accountRoutes } from '@routes/routesList';
+import RouteValidator from '@routes/RouteValidator';
 // eslint-disable-next-line import/no-named-as-default
-import NotFound from '../components/layout/NotFound';
+import NotFound from '@component/layout/NotFound';
 // import Account from '../pages/Account';
 // import SportsBookLayout from '../components/layout/SportsBookLayout';
-import { ROUTE_PATHS } from './routesPath';
+import { ROUTE_PATHS } from '@routes/routesPath';
 // import SPORTSBOOK_ROUTES from './sportsRouteList';
-import PageLayout from '../PageLayout';
+import PageLayout from '@pageLayout';
 
 const CustomRoutes = () => (
   <Routes>

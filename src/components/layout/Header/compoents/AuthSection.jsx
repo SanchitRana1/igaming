@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from '@mui/material';
-import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import AuthModel from './AuthModel';
 import useAuthHooks from '../hooks/useAuthHooks';
 

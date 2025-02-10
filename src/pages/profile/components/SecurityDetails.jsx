@@ -2,11 +2,11 @@ import React from 'react';
 import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
 import { Form, Formik } from 'formik';
-import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
-import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
+import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { changePasswordInitialValues, changePasswordSchema } from '../schema';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import useChangePasswordHooks from '../hooks/useChangePasswordHooks';
 
 const SecurityDetails = () => {

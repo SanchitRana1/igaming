@@ -2,17 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { Avatar, Menu, MenuItem } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
-import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
-import BellIcon from '../../../../assets/icons/Bell';
-import ChatIcon from '../../../../assets/icons/Chat';
-import headerContent from '../constant';
-import useAuthHooks from '../hooks/useAuthHooks';
+import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
+import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import {
   getUpdateNotificationStart,
   getUserNotificationStart,
   setNotificationId,
-} from '../../../../redux-saga/notifications/notifications.redux';
+} from '@reduxSaga/notifications/notifications.redux';
+import BellIcon from '../../../../assets/icons/Bell';
+import ChatIcon from '../../../../assets/icons/Chat';
+import headerContent from '../constant';
+import useAuthHooks from '../hooks/useAuthHooks';
 
 const HeaderProfileSection = () => {
   const { renderProfileMenuList } = useAuthHooks();

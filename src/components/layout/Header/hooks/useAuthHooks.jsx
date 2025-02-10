@@ -2,16 +2,16 @@ import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
+import { ROUTE_PATHS } from '@routes/routesPath';
+import { setItem, setLocalLanguage } from '@helpers/cookie.helpers';
 import {
   logoutStart,
   setForgotPasswordData,
   setLogout,
   setModalContent,
   setOpenAuthPopup,
-} from '../../../../redux-saga/auth/auth.redux';
+} from '@reduxSaga/auth/auth.redux';
 import { profileMenuList } from '../constant';
-import { ROUTE_PATHS } from '../../../../routes/routesPath';
-import { setItem, setLocalLanguage } from '../../../../helpers/cookie.helpers';
 
 const useAuthHooks = () => {
   const dispatch = useDispatch();

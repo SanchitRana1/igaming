@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import _ from 'lodash';
-import { getCmsListStart } from '../../../../redux-saga/cms/cms.redux';
+import { getCmsListStart } from '@reduxSaga/cms/cms.redux';
 
 // Mapping for renaming pageType
 const pageTypeMap = {

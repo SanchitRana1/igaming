@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setBasicFormData } from '../../../../redux-saga/auth/auth.redux';
+import { setBasicFormData } from '@reduxSaga/auth/auth.redux';
 
 const languageOptions = [
   { value: 'english', label: 'English' },

@@ -4,10 +4,48 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import eslint from 'vite-plugin-eslint';
 import svgr from '@svgr/rollup';
+import path from 'path';
+import viteImagemin from 'vite-plugin-imagemin';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), eslint(), svgr()],
+  plugins: [
+    react(),
+    eslint(),
+    svgr(),
+    viteImagemin({
+      gifsicle: { optimizationLevel: 3 },
+      mozjpeg: { quality: 75 },
+      optipng: { optimizationLevel: 5 },
+      svgo: {
+        plugins: [
+          { name: 'removeViewBox', active: false },
+          { name: 'removeEmptyAttrs', active: false },
+        ],
+      },
+    }),
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'), // Base alias for src
+      '@assets': path.resolve(__dirname, './src/assets'),
+      '@component': path.resolve(__dirname, './src/components/'),
+      '@config': path.resolve(__dirname, './src/config'),
+      '@constants': path.resolve(__dirname, './src/constants'),
+      '@helpers': path.resolve(__dirname, './src/helpers'),
+      '@hooks': path.resolve(__dirname, './src/hooks'),
+      '@json': path.resolve(__dirname, './src/json'),
+      '@network': path.resolve(__dirname, './src/network'),
+      '@pageLayout': path.resolve(__dirname, './src/PageLayout'),
+      '@page': path.resolve(__dirname, './src/pages/'),
+      '@reduxSaga': path.resolve(__dirname, './src/redux-saga'),
+      '@routes': path.resolve(__dirname, './src/routes'),
+      '@store': path.resolve(__dirname, './src/store'),
+      '@theme': path.resolve(__dirname, './src/theme'),
+      '@translation': path.resolve(__dirname, './src/translation'),
+      '@utils': path.resolve(__dirname, './src/utils/'),
+    },
+  },
   server: {
     hmr: {
       overlay: 'true',

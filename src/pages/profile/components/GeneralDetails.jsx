@@ -3,12 +3,12 @@ import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
 import dayjs from 'dayjs';
 import { Formik, Form } from 'formik';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
-import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
+import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import ProfileImageUpload from './ProfileImageUpload/ProfileImageUpload';
 import useProfileHooks from '../hooks/useProfileHooks';
-import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const GeneralDetails = () => {
   const {

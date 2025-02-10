@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import createSagaMiddleware from 'redux-saga';
-import saga from '../redux-saga/root/saga.root';
-import reducer from '../redux-saga/root/redux.root';
+import saga from '@reduxSaga/root/saga.root';
+import reducer from '@reduxSaga/root/redux.root';
 
 const sagaMiddleware = createSagaMiddleware();
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { forgotPasswordStart, setForgotPasswordData, setOpenAuthPopup } from '../../../../redux-saga/auth/auth.redux';
+import { forgotPasswordStart, setForgotPasswordData, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 
 const useForgetPasswordHooks = () => {
   const dispatch = useDispatch();

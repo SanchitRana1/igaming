@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { signupStart, setModalContent } from '../../../../redux-saga/auth/auth.redux';
+import { signupStart, setModalContent } from '@reduxSaga/auth/auth.redux';
 
 const useSignupHook = () => {
   const dispatch = useDispatch();

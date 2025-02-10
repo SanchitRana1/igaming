@@ -1,8 +1,8 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import GamesSliderWrapper from './style';
-import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 
 const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingText, gamesSlider = [] }) => {
@@ -12,12 +12,7 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
     loop: false,
   });
 
-  const {
-    prevBtnDisabled,
-    nextBtnDisabled,
-    onPrevButtonClick,
-    onNextButtonClick,
-  } = usePrevNextButtons(emblaApi);
+  const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
   return (
     <GamesSliderWrapper className="games-slider-wrapper">
@@ -30,14 +25,14 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
                   {headingText && (
                     <Box className="heading-text-box">
                       <Box className="icon-box">{headingIcon}</Box>
-                      <Typography variant="h2" className="heading-text">{headingText}</Typography>
+                      <Typography variant="h2" className="heading-text">
+                        {headingText}
+                      </Typography>
                     </Box>
                   )}
 
                   <Box className="heading-btn-box">
-                    {viewAllBtnText && (
-                      <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>
-                    )}
+                    {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>}
 
                     <Box className="slider-btn-box">
                       <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
@@ -61,7 +56,9 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
                 {playingText && (
                   <Box className="playing-text-box">
                     <img src="../../../../public/assets/images/stock-images/green-dot-img.webp" alt="Icon" />
-                    <Typography variant="h2" className="playing-text">{playingText} Playing</Typography>
+                    <Typography variant="h2" className="playing-text">
+                      {playingText} Playing
+                    </Typography>
                   </Box>
                 )}
               </>

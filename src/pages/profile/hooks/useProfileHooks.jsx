@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { fetchCountryStart, fetchUserStart, updateProfileStart } from '../../../redux-saga/profile/profile.redux';
+import { fetchCountryStart, fetchUserStart, updateProfileStart } from '@reduxSaga/profile/profile.redux';
 import { addressSchema, emailSchema, personalDetailsSchema, phoneNumberSchema } from '../schema';
 import formsTypes, { genderList } from '../constant';
 

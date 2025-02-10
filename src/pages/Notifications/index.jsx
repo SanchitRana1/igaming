@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Accordion, AccordionDetails, AccordionSummary, Pagination, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { getUserNotificationStart } from '../../redux-saga/notifications/notifications.redux';
+import { getUserNotificationStart } from '@reduxSaga/notifications/notifications.redux';
 
 const Notifications = () => {
   const dispatch = useDispatch();
