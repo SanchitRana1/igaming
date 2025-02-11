@@ -1,3 +1,5 @@
+const imgPath = '/assets/images/stock-images/';
+
 const casinoPageTextContent = {
   casinoPromoBannerContent: {
     cardContent: [
@@ -7,7 +9,7 @@ const casinoPageTextContent = {
         paraText: 'Compete in our weekly race and win big! Win a share in $50,000 Every week',
         textBtnText: 'Read More',
         btnText: 'Play Now',
-        bannerImg: '/assets/images/stock-images/promo-casino-img-01.webp',
+        bannerImg: `${imgPath}promo-casino-img-01.webp`,
       },
       {
         labelText: 'Promo',
@@ -15,7 +17,7 @@ const casinoPageTextContent = {
         paraText: 'Deposit bonus message Win a share in $50,000 Every week',
         textBtnText: 'Read More',
         btnText: 'Play Now',
-        bannerImg: '/assets/images/stock-images/promo-casino-img-02.webp',
+        bannerImg: `${imgPath}promo-casino-img-02.webp`,
       },
       {
         labelText: 'Promo',
@@ -23,7 +25,7 @@ const casinoPageTextContent = {
         paraText: 'Experience the ultimate level progression! Win a share in $50,000 Every week',
         textBtnText: 'Read More',
         btnText: 'Play Now',
-        bannerImg: '/assets/images/stock-images/promo-casino-img-03.webp',
+        bannerImg: `${imgPath}promo-casino-img-03.webp`,
       },
     ],
   },

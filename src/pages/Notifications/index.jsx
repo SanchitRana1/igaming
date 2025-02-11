@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Accordion, AccordionDetails, AccordionSummary, Pagination, Typography } from '@mui/material';
+import { Box, Pagination, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserNotificationStart } from '@reduxSaga/notifications/notifications.redux';
+import CustomAccordion from '../../components/Common_UI/CustomAccordion/CustomAccordion';
 
 const Notifications = () => {
   const dispatch = useDispatch();
@@ -39,27 +40,21 @@ const Notifications = () => {
   };
 
   return (
-    <div>
+    <Box>
       <Typography>All Notifications:</Typography>
+
       {notiArray &&
         notiArray.length &&
         notiArray.map((item, index) => (
-          <Accordion
+          <CustomAccordion
             key={item?.notification_id || index}
             expanded={expanded === item?.notification_id}
             onChange={handleChange(item?.notification_id)}
-          >
-            <AccordionSummary
-              // expandIcon={<ExpandMoreIcon />}
-              aria-controls="panel1-content"
-              id="panel1-header"
-            >
-              <Typography component="span">{item.reference_type}</Typography>
-            </AccordionSummary>
-            <AccordionDetails>{item.notification_message}</AccordionDetails>
-          </Accordion>
+            titleText={<Typography component="span">{item.reference_type}</Typography>}
+            accordionContent={<Typography component="span">{item.notification_message}</Typography>}
+          />
         ))}
-      <div style={{ background: 'white' }}>
+      <Box style={{ background: 'white', marginTop: '2rem' }}>
         <Pagination
           disabled={notificationLoading}
           count={pageCount}
@@ -67,8 +62,8 @@ const Notifications = () => {
           page={page}
           onChange={handlePageChange}
         />
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 };
 

@@ -1,6 +1,6 @@
 import React from 'react';
-import './CustomAccordionStyle.scss';
-import { Accordion, AccordionDetails, AccordionSummary, Typography } from '@mui/material';
+import { AccordionDetails, AccordionSummary, Typography } from '@mui/material';
+import AccordionWrapper from './style';
 import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 
 const CustomAccordion = ({
@@ -26,7 +26,7 @@ const CustomAccordion = ({
   // };
 
   return (
-    <Accordion expanded={expanded} onChange={onChange} disabled={disabled} className="accordion">
+    <AccordionWrapper expanded={expanded} onChange={onChange} disabled={disabled} className="accordion">
       <AccordionSummary
         expandIcon={expandIcon}
         aria-controls={`${panelId}-content`}
@@ -38,7 +38,7 @@ const CustomAccordion = ({
         </Typography>
       </AccordionSummary>
       <AccordionDetails className="accordion-body">{accordionContent}</AccordionDetails>
-    </Accordion>
+    </AccordionWrapper>
   );
 };
 

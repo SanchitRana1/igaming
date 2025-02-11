@@ -165,12 +165,16 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             backgroundColor: 'var(--list-bg-color)',
             borderRadius: theme.spacing(0),
             boxShadow: 'none',
+            overflow: 'unset',
 
             '.accordion-header': {
               minHeight: 'unset',
+              backgroundColor: 'transparent',
+              borderRadius: theme.spacing(0),
               padding: theme.spacing(0),
 
               '.MuiAccordionSummary-content': {
+                width: '100%',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
                 overflow: 'hidden',
@@ -214,6 +218,8 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               },
 
               '&.Mui-expanded': {
+                minHeight: 'unset',
+
                 '.MuiAccordionSummary-content': {
                   '.title-text': {
                     '.nav-link': {
@@ -229,6 +235,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             },
 
             '.accordion-body': {
+              borderTop: theme.spacing(0),
               padding: theme.spacing(0),
 
               '.list-item-box': {
