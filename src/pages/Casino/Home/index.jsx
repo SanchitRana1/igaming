@@ -20,7 +20,7 @@ import SlotsTabContent from './components/GamesTabContent/SlotsTabContent';
 import LiveCasinoTabContent from './components/GamesTabContent/LiveCasinoTabContent';
 import TableGamesTabContent from './components/GamesTabContent/TableGamesTabContent';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
-import BetTabContent from './components/BetsTabContent/BetTabContent';
+import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 
 const linkGamesTab = [
   { label: 'Lobby', icon: <HomeIcon />, href: '/' },
@@ -37,19 +37,6 @@ const linkGamesTabPanel = [
   { content: <LiveCasinoTabContent /> },
   { content: <GameShowsTabContent /> },
   { content: <TableGamesTabContent /> },
-];
-
-const linkBetsTab = [
-  { label: 'Bets', href: '/' },
-  { label: 'My Bets', href: '/' },
-  { label: 'High Rollers', href: '/' },
-  { label: 'Weekly Race', href: '/' },
-];
-const linkBetsTabPanel = [
-  { content: <BetTabContent /> },
-  { content: <BetTabContent /> },
-  { content: <BetTabContent /> },
-  { content: <BetTabContent /> },
 ];
 
 const Home = () => {
@@ -76,7 +63,7 @@ const Home = () => {
 
         <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
-        <CustomTabs tabs={linkBetsTab} tabPanels={linkBetsTabPanel} defaultValue={0} useButtonTabs={false} />
+        <BetsTableSection />
       </Box>
     </CasinoHomeWrapper>
   );

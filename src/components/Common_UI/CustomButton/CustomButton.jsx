@@ -14,6 +14,7 @@ const CustomButton = ({
   startIcon,
   endIcon,
   fullWidth,
+  sx,
   className,
 }) => {
   switch (buttonType) {
@@ -29,6 +30,7 @@ const CustomButton = ({
           startIcon={startIcon}
           endIcon={endIcon}
           fullWidth={fullWidth}
+          sx={sx}
           className={`${className} base-btn primary-btn`}
         >
           {children}
@@ -48,6 +50,7 @@ const CustomButton = ({
           startIcon={startIcon}
           endIcon={endIcon}
           fullWidth={fullWidth}
+          sx={sx}
           className={`${className} base-btn secondary-btn`}
         >
           {children}
@@ -67,13 +70,14 @@ const CustomButton = ({
           startIcon={startIcon}
           endIcon={endIcon}
           fullWidth={fullWidth}
+          sx={sx}
           className={`${className} base-btn tertiary-btn`}
         >
           {children}
         </Button>
       );
     }
-    
+
     case 'textButton': {
       return (
         <Button
@@ -86,13 +90,14 @@ const CustomButton = ({
           startIcon={startIcon}
           endIcon={endIcon}
           fullWidth={fullWidth}
+          sx={sx}
           className={`${className} base-btn text-btn`}
         >
           {children}
         </Button>
       );
     }
-    
+
     case 'outlineButton': {
       return (
         <Button
@@ -105,6 +110,7 @@ const CustomButton = ({
           startIcon={startIcon}
           endIcon={endIcon}
           fullWidth={fullWidth}
+          sx={sx}
           className={`${className} base-btn outline-btn`}
         >
           {children}
@@ -124,6 +130,7 @@ const CustomButton = ({
           startIcon={startIcon}
           endIcon={endIcon}
           fullWidth={fullWidth}
+          sx={sx}
           className={`${className} base-btn default-btn`}
         >
           {children}

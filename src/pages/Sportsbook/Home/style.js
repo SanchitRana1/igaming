@@ -1,9 +1,15 @@
 import { Box, styled } from '@mui/material';
 
 const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
-  ".sportsbook-home-page-wrap": {
+  '.sportsbook-home-page-wrap': {
     margin: theme.spacing(0),
-  }
+
+    '.search-field-wrapper, .tabs-wrapper': {
+      width: '100%',
+      maxWidth: theme.layoutComponent.containerWidth,
+      margin: `${theme.spacing(1.75)} auto`,
+    },
+  },
 }));
 
 export default SportsbookHomeWrapper;

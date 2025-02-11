@@ -1,5 +1,5 @@
 import React from 'react';
-import CustomTable from '../../../../../components/Common_UI/CustomTable';
+import CustomTable from '../../../Common_UI/CustomTable';
 import casinoPageTabsTextContent from './constant';
 
 const BetTabContent = () => {

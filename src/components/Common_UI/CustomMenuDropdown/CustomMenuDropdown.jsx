@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import './CustomMenuDropdownStyle.scss';
-import { Menu, MenuItem } from '@mui/material';
+import { MenuItem } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
+import { MenuDropdownWrapper, DropdownWrapper } from './style';
 
 const CustomMenuDropdown = ({
   buttonMode,
@@ -55,15 +55,25 @@ const CustomMenuDropdown = ({
       <CustomButtonIcon {...commonProps}>{buttonContent}</CustomButtonIcon>
     ) : (
       <CustomButton {...commonProps}>
-        {buttonContent} <ChevronDownIcon className="dropdown-icon" />
+        {buttonContent}{' '}
+        <ChevronDownIcon
+          className="dropdown-icon"
+          sx={{
+            width: '0.625rem !important',
+            height: '0.625rem !important',
+            fill: 'var(--coolGrey-1000) !important',
+            marginLeft: '0.625rem !important',
+            transition: '200ms all ease-in-out !important',
+          }}
+        />
       </CustomButton>
     );
   };
 
   return (
-    <div className="custom-menu-dropdown-box">
+    <DropdownWrapper className="custom-menu-dropdown-box">
       {renderButton()}
-      <Menu
+      <MenuDropdownWrapper
         id="common-menu"
         anchorEl={anchorEl}
         open={open}
@@ -87,8 +97,8 @@ const CustomMenuDropdown = ({
             {menuItem?.title || `Item ${index + 1}`} {/* Fallback title */}
           </MenuItem>
         ))}
-      </Menu>
-    </div>
+      </MenuDropdownWrapper>
+    </DropdownWrapper>
   );
 };
 

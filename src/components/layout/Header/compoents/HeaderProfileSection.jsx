@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Menu, MenuItem } from '@mui/material';
+import { Avatar, Box, MenuItem, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
@@ -13,6 +13,9 @@ import BellIcon from '../../../../assets/icons/Bell';
 import ChatIcon from '../../../../assets/icons/Chat';
 import headerContent from '../constant';
 import useAuthHooks from '../hooks/useAuthHooks';
+import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
+import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
+import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 
 const HeaderProfileSection = () => {
   const { renderProfileMenuList } = useAuthHooks();
@@ -54,15 +57,15 @@ const HeaderProfileSection = () => {
   };
 
   return (
-    <div className="header-profile-wrap">
+    <Box className="header-profile-wrap">
       {isLoggedIn ? (
-        <>
+        <Box className="notification-dropdown-box">
           <CustomButtonIcon onClick={handleClick}>
             {/* <Badge variant="dot"> */}
             <BellIcon />
             {/* </Badge> */}
           </CustomButtonIcon>
-          <Menu
+          <CustomMenu
             id="common-menu"
             anchorEl={anchorEl}
             open={open}
@@ -70,9 +73,9 @@ const HeaderProfileSection = () => {
             MenuListProps={{
               'aria-labelledby': 'common-menu-button',
             }}
-            transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-            className={`custom-menu-dropdown ${''}`}
+            transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+            className="notification-dropdown-menu"
           >
             {notiArray &&
               notiArray.length &&
@@ -100,24 +103,39 @@ const HeaderProfileSection = () => {
                   }}
                   selected={selectedItem?.value === menuItem.value}
                 >
-                  <div
-                    style={{ backgroundColor: !menuItem.is_read ? '#4d5fa3' : '' }}
+                  <Box
                     key={menuItem?.notification_id || index}
+                    className={`notification-box ${!menuItem.is_read ? 'is-read' : ''}`}
                   >
-                    <div>{menuItem.reference_type}</div>
-                    <div>{menuItem.notification_message}</div>
-                  </div>
+                    <Box className="icon-box">
+                      <EmailNotificationIcon />
+                    </Box>
+                    <Box className="text-box">
+                      <Typography variant="h5" className="title-text">
+                        {menuItem.reference_type}
+                      </Typography>
+                      <Typography variant="h6" className="subtitle-text">
+                        {menuItem.notification_message}
+                      </Typography>
+                      <Typography component="span" className="time-text">
+                        2 days ago
+                      </Typography>
+                    </Box>
+                  </Box>
                 </MenuItem>
               ))}
-            <MenuItem onClick={handleNavigate}>View All</MenuItem>
-          </Menu>
-        </>
+            <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate} sx={{ marginTop: '0.5rem' }}>
+              View All
+            </CustomButton>
+          </CustomMenu>
+        </Box>
       ) : null}
+
       <CustomButtonIcon>
         <ChatIcon />
       </CustomButtonIcon>
 
-      <div className="profile-dropdown-box">
+      <Box className="profile-dropdown-box">
         <CustomMenuDropdown
           buttonMode="customButtonIcon"
           buttonContent={<Avatar src={headerContent.profileImg} alt="Profile" />}
@@ -125,8 +143,8 @@ const HeaderProfileSection = () => {
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         />
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 };
 

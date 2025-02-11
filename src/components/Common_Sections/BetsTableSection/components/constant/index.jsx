@@ -1,6 +1,6 @@
 import React from 'react';
 import { Stack } from '@mui/material';
-import LiveCasinoIcon from '../../../../../../assets/icons/Live-Casino';
+import LiveCasinoIcon from '../../../../../assets/icons/Live-Casino';
 
 const imgPath = '/assets/images/stock-images/';
 
