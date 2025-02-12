@@ -4,6 +4,8 @@ import Login from '@page/Auth/Login/Login';
 import ForgetPassword from '@page/Auth/ForgetPassword/ForgetPassword';
 import Signup from '@page/Auth/Signup/Signup';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
+import BrandLogo from '@stock-images/brand-logo.webp';
+import BILogo from '@stock-images/bi-logo.webp';
 import useAuthHooks from '../hooks/useAuthHooks';
 
 const AuthModel = () => {
@@ -22,7 +24,7 @@ const AuthModel = () => {
           </Typography>
         ) : modalContent === 'Register' ? (
           <Box className="brand-logo-box">
-            <img src="../../../../public/assets/images/stock-images/brand-logo.webp" alt="Brand Logo" />
+            <img src={BrandLogo} alt="Brand Logo" />
           </Box>
         ) : (
           <Typography variant="h1" className="dialog-title-text">
@@ -33,12 +35,8 @@ const AuthModel = () => {
       dialogAuthBgImage={
         modalContent === 'Login' ? (
           <>
-            <img
-              src="../../../../public/assets/images/stock-images/brand-logo.webp"
-              className="brand-logo"
-              alt="Brand Logo"
-            />
-            <img src="../../../../public/assets/images/stock-images/bi-logo.webp" className="bi-logo" alt="BI Logo" />
+            <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
+            <img src={BILogo} className="bi-logo" alt="BI Logo" />
           </>
         ) : modalContent === 'Register' ? null : null
       }

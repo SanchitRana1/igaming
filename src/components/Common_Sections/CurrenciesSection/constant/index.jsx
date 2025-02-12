@@ -1,3 +1,5 @@
+// please do not change here anything
+// if doing any change please first inform to the lead
 const currenciesTextContent = {
   currenciesImageContent: [
     { imageSrc: '/assets/images/stock-images/currency-logo-01.webp' },

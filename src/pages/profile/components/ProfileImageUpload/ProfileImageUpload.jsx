@@ -1,13 +1,13 @@
 import React from 'react';
 import './ProfileImageUploadStyle.scss';
 import { Box, styled } from '@mui/material';
-import PencilIcon from '../../../../assets/icons/Pencil';
-import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
+import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
+import PencilIcon from '@assets/icons/Pencil';
+import defaultImage from '@stock-images/profile-img.webp';
 import useProfileUploadHook from './hooks/useProfileUploadHook';
-import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
 // Properly import default image
-const defaultImage = '../../../../public/assets/images/stock-images/profile-img.webp';
 
 const VisuallyHiddenInput = styled('input')({
   clip: 'rect(0 0 0 0)',

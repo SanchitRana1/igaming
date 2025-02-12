@@ -23,6 +23,8 @@ module.exports = {
       alias: {
         map: [
           ['@', './src'], 
+          ['@assets', './src/assets/'],
+          ['@stock-images', './public/assets/images/stock-images'],
           ['@page', './src/pages/'], 
           ['@component', './src/components/'],
           ['@config', './src/config'],
@@ -32,7 +34,6 @@ module.exports = {
           ['@json', './src/json'],
           ['@network', './src/network'],
           ['@pageLayout', './src/PageLayout'],
-          ['@page', './src/pages/'],
           ['@reduxSaga', './src/redux-saga'],
           ['@routes', './src/routes'],
           ['@store', './src/store'],

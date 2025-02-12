@@ -29,6 +29,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src'), // Base alias for src
       '@assets': path.resolve(__dirname, './src/assets'),
+      '@stock-images': path.resolve(__dirname, './public/assets/images/stock-images'),
       '@component': path.resolve(__dirname, './src/components/'),
       '@config': path.resolve(__dirname, './src/config'),
       '@constants': path.resolve(__dirname, './src/constants'),
@@ -64,6 +65,7 @@ export default defineConfig({
     port: 3000,
   },
   build: {
+    cssCodeSplit: true,
     input: {
       app: './index.html', // default
     },

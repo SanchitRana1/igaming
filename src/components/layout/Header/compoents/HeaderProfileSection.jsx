@@ -9,9 +9,9 @@ import {
   getUserNotificationStart,
   setNotificationId,
 } from '@reduxSaga/notifications/notifications.redux';
-import BellIcon from '../../../../assets/icons/Bell';
-import ChatIcon from '../../../../assets/icons/Chat';
-import headerContent from '../constant';
+import profileImg from '@stock-images/profile-img.webp';
+import ChatIcon from '@assets/icons/Chat';
+import BellIcon from '@assets/icons/Bell';
 import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
@@ -138,7 +138,7 @@ const HeaderProfileSection = () => {
       <Box className="profile-dropdown-box">
         <CustomMenuDropdown
           buttonMode="customButtonIcon"
-          buttonContent={<Avatar src={headerContent.profileImg} alt="Profile" />}
+          buttonContent={<Avatar src={profileImg} alt="Profile" />}
           menuItems={renderProfileMenuList}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}

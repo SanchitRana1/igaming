@@ -5,8 +5,8 @@ import { useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
+import brandLogoImg from '@stock-images/brand-logo.webp';
 import AuthSection from './compoents/AuthSection';
-import headerContent from './constant';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './compoents/HeaderWalletSection';
 import HeaderProfileSection from './compoents/HeaderProfileSection';
@@ -32,7 +32,7 @@ const Header = ({ className }) => {
     <HeaderWrapper theme={theme} className={`header-section ${className}`}>
       <div className="header-wrap">
         <NavLink to="/">
-          <img src={headerContent.brandLogoImg} alt="Brand Logo" />
+          <img src={brandLogoImg} alt="Brand Logo" />
         </NavLink>
 
         {isLoggedIn ? (

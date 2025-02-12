@@ -1,7 +1,8 @@
 import React from 'react';
-import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
-import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
-import headerContent, { walletMenuList } from '../constant';
+import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import currencyIcon from '@stock-images/currency-icon.webp';
+import { walletMenuList } from '../constant';
 
 const HeaderWalletSection = () => {
   console.log('');
@@ -12,7 +13,7 @@ const HeaderWalletSection = () => {
         <CustomMenuDropdown
           buttonMode="customButton"
           buttonType="tertiary"
-          startIcon={<img src={headerContent.currencyIcon} alt="Icon" />}
+          startIcon={<img src={currencyIcon} alt="Icon" />}
           buttonContent="$0.00"
           menuItems={walletMenuList()}
           transformOrigin={{ horizontal: 'center', vertical: 'top' }}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import greenDotImage from '@stock-images/green-dot-img.webp';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 
@@ -55,7 +56,7 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
 
                 {playingText && (
                   <Box className="playing-text-box">
-                    <img src="../../../../public/assets/images/stock-images/green-dot-img.webp" alt="Icon" />
+                    <img src={greenDotImage} alt="Icon" />
                     <Typography variant="h2" className="playing-text">
                       {playingText} Playing
                     </Typography>

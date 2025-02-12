@@ -1,10 +1,12 @@
 import React from 'react';
-import CrownVIPIcon from '../../../assets/icons/Crown-VIP';
-import GiftBoxIcon from '../../../assets/icons/Gift-Box';
-import GroupIcon from '../../../assets/icons/Group';
-import HeadphoneSupportIcon from '../../../assets/icons/Headphone-Support';
-import ShareIcon from '../../../assets/icons/Share';
-import ShieldIcon from '../../../assets/icons/Shield';
+import CrownVIPIcon from '@assets/icons/Crown-VIP';
+import GiftBoxIcon from '@assets/icons/Gift-Box';
+import GroupIcon from '@assets/icons/Group';
+import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
+import ShareIcon from '@assets/icons/Share';
+import ShieldIcon from '@assets/icons/Shield';
+import FlagUSA from '@stock-images/flag-usa.webp';
+import FlagBrazil from '@stock-images/flag-brazil.webp';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-logo.webp',
@@ -27,12 +29,12 @@ export default sideNavBarContent;
 
 export const languageList = (t) => [
   {
-    icon: <img src="../../../../public/assets/images/stock-images/flag-usa.webp" alt="Flag" />,
+    icon: <img src={FlagUSA} alt="Flag" />,
     text: t('english'),
     value: 'EN',
   },
   {
-    icon: <img src="../../../../public/assets/images/stock-images/flag-brazil.webp" alt="Flag" />,
+    icon: <img src={FlagBrazil} alt="Flag" />,
     text: t('portuguese'),
     value: 'PT',
   },

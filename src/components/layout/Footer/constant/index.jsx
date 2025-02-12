@@ -1,9 +1,10 @@
 import React from 'react'; // Ensure React is imported
-import ExternalLinkIcon from '../../../../assets/icons/External-Link';
-import FacebookIcon from '../../../../assets/icons/Facebook';
-import LinkedinIcon from '../../../../assets/icons/Linkedin';
-import InstagramIcon from '../../../../assets/icons/Instagram';
-import TwitterXIcon from '../../../../assets/icons/Twitter-X';
+import ExternalLinkIcon from '@assets/icons/External-Link';
+import FacebookIcon from '@assets/icons/Facebook';
+import LinkedinIcon from '@assets/icons/Linkedin';
+import InstagramIcon from '@assets/icons/Instagram';
+import TwitterXIcon from '@assets/icons/Twitter-X';
+import brandLogo from '@stock-images/brand-logo.webp';
 
 const footerTextContent = {
   footerLinksContent: [
@@ -75,7 +76,7 @@ const footerTextContent = {
     { socialIcon: <InstagramIcon />, href: '#', external: true },
     { socialIcon: <TwitterXIcon />, href: '#', external: true },
   ],
-  brandLogo: '/assets/images/stock-images/brand-logo.webp',
+  brandLogo,
   copyrightText: '© 2024 Betski | All Rights Reserved.',
   paraText_01:
     'Never let anyone steal your joy. Not even us. Call 1-800 GAMBLER (426-4537) if your gambling is stealing your joy.',

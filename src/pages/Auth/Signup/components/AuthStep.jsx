@@ -46,6 +46,7 @@ const AuthStep = () => {
                   handleChange(e);
                   if (error?.emailExist) setError({ ...error, emailExist: false });
                 }}
+                onBlur={handleBlur}
                 error={error?.emailExist}
                 helperText={error?.emailExist && t('alreadyExist', { name: t('email') })}
               />

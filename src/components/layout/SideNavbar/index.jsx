@@ -2,13 +2,14 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Box, Typography, useTheme } from '@mui/material';
+import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import SideMenuIcon from '@assets/icons/Side-Menu';
+import CasinoIcon from '@assets/icons/Casino';
+import SportsIcon from '@assets/icons/Sports';
 import sideNavBarContent from './constant';
-import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
-import CustomButton from '../../Common_UI/CustomButton/CustomButton';
-import SideMenuIcon from '../../../assets/icons/Side-Menu';
-import CasinoIcon from '../../../assets/icons/Casino';
-import SportsIcon from '../../../assets/icons/Sports';
 import LanguageSelector from './components/LanguageSelector';
+import useSideNavbar from './hooks/useSideNavbar';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 
 const slideVariants = {
@@ -18,6 +19,8 @@ const slideVariants = {
 
 const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' }) => {
   const theme = useTheme();
+  const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
+
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
   };
@@ -43,8 +46,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 variants={slideVariants}
                 className="btn-grp-box"
               >
-                <CustomButton>Casino</CustomButton>
-                <CustomButton>Sports</CustomButton>
+                <CustomButton onClick={handleCasinoRedirection}>Casino</CustomButton>
+                <CustomButton onClick={handleSportRedirection}>Sports</CustomButton>
               </motion.Box>
             ) : null}
           </Box>
