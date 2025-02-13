@@ -15,6 +15,9 @@ const GeneralDetails = () => {
     handleProfileSubmit,
     t,
     renderPersonalDetailsInitialValues,
+    renderAddressInitialValue,
+    renderSocialInitialValue,
+    renderPhoneInitialValue,
     formsTypes,
     isUpdateProfileLoader,
     updateProfileLoader,
@@ -100,6 +103,7 @@ const GeneralDetails = () => {
                     onChange={(newValue) => {
                       setFieldValue('dateOfBirth', newValue ? newValue.toISOString() : '');
                     }}
+                    onBlur={handleBlur}
                   />
                 </Grid>
 
@@ -122,7 +126,7 @@ const GeneralDetails = () => {
       {/* address */}
       <Formik
         enableReinitialize
-        initialValues={renderPersonalDetailsInitialValues}
+        initialValues={renderAddressInitialValue}
         validationSchema={renderAddressSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.address)}
       >
@@ -193,7 +197,7 @@ const GeneralDetails = () => {
       {/* Email */}
       <Formik
         enableReinitialize
-        initialValues={renderPersonalDetailsInitialValues}
+        initialValues={renderSocialInitialValue}
         validationSchema={renderEmailSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.email)}
       >
@@ -228,7 +232,7 @@ const GeneralDetails = () => {
       {/* phone number */}
       <Formik
         enableReinitialize
-        initialValues={renderPersonalDetailsInitialValues}
+        initialValues={renderPhoneInitialValue}
         validationSchema={renderPhoneNumberSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.phoneNumber)}
       >

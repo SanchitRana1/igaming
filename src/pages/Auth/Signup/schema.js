@@ -14,7 +14,7 @@ export const userSignupSchema = Yup.object().shape({
   username: Yup.string()
     .max(50, t('maxCharactersAllow', { number: 50 }))
     .min(3, t('minCharactersAllow', { number: 3 }))
-    .matches(/^[A-Za-z][^\s]*$/, t('userNameAllowed'))
+    .matches(/^[a-zA-Z][a-zA-Z0-9]*$/, t('userNameAllowed'))
     .required(t('isRequired', { name: t('username') })),
   email: Yup.string()
     .matches(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, t('invalidEmail'))

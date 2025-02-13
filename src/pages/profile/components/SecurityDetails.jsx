@@ -10,8 +10,7 @@ import { changePasswordInitialValues, changePasswordSchema } from '../schema';
 import useChangePasswordHooks from '../hooks/useChangePasswordHooks';
 
 const SecurityDetails = () => {
-  const { handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader, resetError } =
-    useChangePasswordHooks();
+  const { handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader } = useChangePasswordHooks();
   return (
     <Stack spacing={2.5}>
       <Formik
@@ -40,7 +39,6 @@ const SecurityDetails = () => {
                     value={values?.oldPassword}
                     onChange={(e) => {
                       handleChange(e);
-                      if (changePasswordError?.isOldPasswordWrong) resetError('isOldPasswordWrong');
                     }}
                     onBlur={handleBlur}
                     error={changePasswordError?.isOldPasswordWrong}

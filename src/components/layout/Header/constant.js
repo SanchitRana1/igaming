@@ -16,20 +16,10 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
   },
 ];
 
-export const walletMenuList = (changePath, logoutFunc) => [
+export const walletMenuList = (changePath) => [
   {
-    title: 'profile',
+    title: 'No data found',
     value: 'profile',
     onClick: () => changePath('/profile'),
-  },
-  {
-    title: 'my account',
-    value: 'myAccount',
-    onClick: () => changePath('/myAccount'),
-  },
-  {
-    title: 'logout',
-    value: 'logout',
-    onClick: logoutFunc,
   },
 ];

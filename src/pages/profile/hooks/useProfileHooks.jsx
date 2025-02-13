@@ -11,22 +11,31 @@ const useProfileHooks = () => {
   const { userData, isUpdateProfileLoader, updateProfileLoader, countryData } = useSelector((state) => state.profile);
 
   const renderPersonalDetailsInitialValues = {
-    email: userData?.email || '',
     username: userData?.username || '',
     firstName: userData?.firstName || '',
     dateOfBirth: userData?.dateOfBirth || '',
     gender: userData?.gender || '',
     lastName: userData?.lastName || '',
+  };
+
+  const renderAddressInitialValue = {
     address: userData?.address || '',
     zipCode: userData?.zipCode || '',
     countryCode: userData?.countryCode || '',
     city: userData?.city || '',
+  };
+
+  const renderSocialInitialValue = {
+    email: userData?.email || '',
+  };
+
+  const renderPhoneInitialValue = {
+    countryCode: userData?.countryCode || '',
     phone: userData?.phone || '',
   };
 
   const handleProfileSubmit = (values, type) => {
     const payload = {
-      ...renderPersonalDetailsInitialValues,
       type,
       ...values,
     };
@@ -70,6 +79,9 @@ const useProfileHooks = () => {
     handleProfileSubmit,
     t,
     renderPersonalDetailsInitialValues,
+    renderAddressInitialValue,
+    renderSocialInitialValue,
+    renderPhoneInitialValue,
     formsTypes,
     isUpdateProfileLoader,
     updateProfileLoader,

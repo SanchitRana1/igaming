@@ -1,12 +1,8 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useMemo, useState } from 'react';
 import { loginStart, setLoginData, setModalContent } from '@reduxSaga/auth/auth.redux';
 
 const useSimpleLoginHooks = () => {
   const dispatch = useDispatch();
-  const [error, setError] = useState({
-    invalidCredentials: false,
-  });
   const { loading, loginData, metamaskAddress } = useSelector((state) => state.auth);
   const handleLoginSubmit = (values) => {
     const encodePassword = (password) => {
@@ -24,16 +20,7 @@ const useSimpleLoginHooks = () => {
   const changeModal = (content) => {
     dispatch(setModalContent(content));
   };
-  const resetLoginData = (data) => {
-    dispatch(setLoginData(data));
-    setError({ ...error, invalidCredentials: false });
-  };
 
-  useMemo(() => {
-    if (loginData === 'INVALID_CREDNTIALS') {
-      setError({ ...error, invalidCredentials: true });
-    }
-  }, [loginData]);
   return {
     handleLoginSubmit,
     loading,
@@ -41,8 +28,6 @@ const useSimpleLoginHooks = () => {
     metamaskAddress,
     changeModal,
     setLoginData,
-    error,
-    resetLoginData,
   };
 };
 

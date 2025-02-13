@@ -51,14 +51,14 @@ function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
     const { accessToken, user } = result;
-
     if (accessToken) {
       signIn(accessToken);
-      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(loginSuccess(user));
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
     }
   } catch (error) {
     yield put(loginFailure(error));
+    openErrorToaster({ message: error?.message || translateLanguage('loginFail') });
   }
 }
 
@@ -94,9 +94,13 @@ function* forgetPasswordWorker(action) {
     const result = yield forgetPasswordService(action.payload);
     if (result) {
       yield put(forgotPasswordSuccess(result));
+      openSuccessToaster({ message: translateLanguage('emailSentSuccessfully') });
     }
   } catch (error) {
     yield put(forgotPasswordFailure(error?.message));
+    openErrorToaster({
+      message: error?.message === 'User Not Found' && translateLanguage('emailNotRegistered'),
+    });
   }
 }
 
