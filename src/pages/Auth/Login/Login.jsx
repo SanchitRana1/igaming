@@ -12,7 +12,7 @@ import SocialAuthButtons from '../components/SocialButtons/SocialAuthButtons';
 import AuthFormWrapper from '../style';
 
 const Login = () => {
-  const { handleLoginSubmit, changeModal, loading, error, resetLoginData } = useSimpleLoginHooks();
+  const { handleLoginSubmit, changeModal, loading, error } = useSimpleLoginHooks();
   const { t } = useTranslation();
 
   return (
@@ -34,7 +34,6 @@ const Login = () => {
                 value={values?.userNameOrEmail}
                 onChange={(e) => {
                   handleChange(e);
-                  resetLoginData(null);
                 }}
                 onBlur={handleBlur}
               />
@@ -47,7 +46,6 @@ const Login = () => {
                 value={values?.password}
                 onChange={(e) => {
                   handleChange(e);
-                  resetLoginData(null);
                 }}
                 onBlur={handleBlur}
               />

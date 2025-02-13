@@ -10,8 +10,7 @@ import { initialValues, userForgetPasswordSchema } from './schema';
 import AuthFormWrapper from '../style';
 
 const ForgetPassword = () => {
-  const { handleForgetPasswordSubmit, resetForgotPasswordData, closePopup, forgotPasswordLoading, error, success } =
-    useForgetPasswordHooks();
+  const { handleForgetPasswordSubmit, closePopup, forgotPasswordLoading, success } = useForgetPasswordHooks();
   const { t } = useTranslation();
 
   return (
@@ -50,16 +49,10 @@ const ForgetPassword = () => {
                   value={values?.email}
                   onChange={(e) => {
                     handleChange(e);
-                    resetForgotPasswordData(null);
                   }}
                   handleBlur={handleBlur}
                   name="email"
                 />
-                {error?.emailNotRegistered && (
-                  <Typography sx={{ color: 'red', textAlign: 'center', fontSize: '1rem' }}>
-                    {t('emailNotRegistered')}
-                  </Typography>
-                )}
                 <Box className="btn-box" sx={{ mb: '0 !important' }}>
                   <CustomButton buttonType="primary" type="submit" fullWidth disabled={forgotPasswordLoading}>
                     {forgotPasswordLoading ? <ThreeDotLoader /> : t('recoverPassword')}

@@ -28,7 +28,8 @@ export const changePasswordSchema = (t) =>
       )
       .min(8, t('minCharactersAllow', { number: 8 }))
       .max(50, t('maxCharactersAllow', { number: 50 }))
-      .required(() => t('isRequired', { name: t('newPassword') })),
+      .required(() => t('isRequired', { name: t('newPassword') }))
+      .notOneOf([yup.ref('oldPassword')], t('newPasswordSameAsOld')),
     confirmPassword: yup
       .string()
       .matches(
@@ -68,6 +69,7 @@ export const personalDetailsSchema = (t) =>
         ),
         t('minAge')
       ),
+    gender: yup.string().required(t('isRequired', { name: t('gender') })),
   });
 
 export const addressSchema = (t) =>

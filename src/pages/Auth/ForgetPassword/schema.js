@@ -8,7 +8,7 @@ export const initialValues = {
 
 export const userForgetPasswordSchema = Yup.object().shape({
   email: Yup.string()
-    .email(t('invalidEmail'))
+    .matches(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, t('invalidEmail'))
     .max(100, t('maxCharactersAllow', { number: 100 }))
     .required(
       t('isRequired', {

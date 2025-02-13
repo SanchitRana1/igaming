@@ -24,7 +24,6 @@ const Header = ({ className }) => {
   useEffect(() => {
     if (token && loginData?.id) {
       dispatch(pusherStart(loginData?.id));
-      console.log(loginData, 'userData');
     }
   }, [dispatch, token, loginData]);
 

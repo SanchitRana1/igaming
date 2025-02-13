@@ -50,7 +50,7 @@ export function* changePasswordWorker(action) {
     }
   } catch (error) {
     yield put(changePasswordFailure(error));
-    openWarningToaster({ message: 'something went wrong ...' });
+    openWarningToaster({ message: error?.message ?? translateLanguage('somethingWentWrong') });
   }
 }
 

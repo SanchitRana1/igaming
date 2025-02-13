@@ -239,6 +239,7 @@ const CustomTextField = ({
               />
             </DemoContainer>
           </LocalizationProvider>
+          {name && <ErrorComponent name={name} />}
         </InputFieldBoxWrapper>
       );
     }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Box, Typography, useTheme } from '@mui/material';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
@@ -11,6 +12,7 @@ import sideNavBarContent from './constant';
 import LanguageSelector from './components/LanguageSelector';
 import useSideNavbar from './hooks/useSideNavbar';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
+import CustomTooltip from '../../Common_UI/CustomTooltip';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -19,6 +21,7 @@ const slideVariants = {
 
 const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' }) => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
 
   const handleClickSideNavbarOpen = () => {
@@ -64,9 +67,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 >
                   <Box component="li" className="list-item">
                     <NavLink to="/casino" className="nav-link">
-                      <Box component="span" className="icon-box">
-                        <CasinoIcon />
-                      </Box>
+                      <CustomTooltip placement="right" title={t('casino')}>
+                        <Box component="span" className="icon-box">
+                          <CasinoIcon />
+                        </Box>
+                      </CustomTooltip>
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
@@ -83,9 +88,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                   <Box component="li" className="list-item">
                     <NavLink to="/sports" className="nav-link">
-                      <Box component="span" className="icon-box">
-                        <SportsIcon />
-                      </Box>
+                      <CustomTooltip placement="right" title={t('sports')}>
+                        <Box component="span" className="icon-box">
+                          <SportsIcon />
+                        </Box>
+                      </CustomTooltip>
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
@@ -104,13 +111,21 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
               <Box className="coin-status-wrap">
                 <Box className="coin-status-box">
-                  <Box className="img-box">
-                    <img src={sideNavBarContent.coinImg} alt="Icon" />
-                  </Box>
+                  {isSideNavbarOpen ? (
+                    <Box className="img-box">
+                      <img src={sideNavBarContent.coinImg} alt="Icon" />
+                    </Box>
+                  ) : (
+                    <CustomTooltip placement="right" title={t('betskiCoin')}>
+                      <Box className="img-box">
+                        <img src={sideNavBarContent.coinImg} alt="Icon" />
+                      </Box>
+                    </CustomTooltip>
+                  )}
 
                   <Box className="text-box">
                     <Typography variant="h5" className="title-text">
-                      Betski Coin
+                      Betski Token
                     </Typography>
                     <Typography variant="h6" className="subtitle-text">
                       $0.1000{' '}
@@ -142,12 +157,16 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     variants={slideVariants}
                     className="icon-btn-box"
                   >
-                    <CustomButtonIcon>
-                      <img src={sideNavBarContent.buySellImg} alt="Icon" />
-                    </CustomButtonIcon>
-                    <CustomButtonIcon>
-                      <img src={sideNavBarContent.dashboardImg} alt="Icon" />
-                    </CustomButtonIcon>
+                    <CustomTooltip placement="right" title={t('BuySell')}>
+                      <CustomButtonIcon>
+                        <img src={sideNavBarContent.buySellImg} alt="Icon" />
+                      </CustomButtonIcon>
+                    </CustomTooltip>
+                    <CustomTooltip placement="right" title={t('dashboard')}>
+                      <CustomButtonIcon>
+                        <img src={sideNavBarContent.dashboardImg} alt="Icon" />
+                      </CustomButtonIcon>
+                    </CustomTooltip>
                   </motion.Box>
                 )}
               </Box>
@@ -156,9 +175,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 {sideNavBarContent.primaryLinkContent.map((link) => (
                   <Box component="li" className="list-item" key={link}>
                     <NavLink to={link.route} className="nav-link">
-                      <Box component="span" className="icon-box">
-                        {link.linkIcon}
-                      </Box>
+                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                        <Box component="span" className="icon-box">
+                          {link.linkIcon}
+                        </Box>
+                      </CustomTooltip>
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
@@ -179,9 +200,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 {sideNavBarContent.secondaryLinkContent.map((link) => (
                   <Box component="li" className="list-item" key={link}>
                     <NavLink to={link.route} className="nav-link">
-                      <Box component="span" className="icon-box">
-                        {link.linkIcon}
-                      </Box>
+                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                        <Box component="span" className="icon-box">
+                          {link.linkIcon}
+                        </Box>
+                      </CustomTooltip>
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
