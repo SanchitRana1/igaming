@@ -95,7 +95,7 @@ const profileSlice = createSlice({
     uploadProfilePicStart: (state) => ({ ...state, profilePicLoader: true }),
     uploadProfilePicSuccess: (state, action) => ({
       ...state,
-
+      userData: { ...state?.userData, profileImage: action?.payload?.profileImage },
       profilePicData: action.payload,
       profilePicLoader: false,
     }),

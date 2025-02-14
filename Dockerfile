@@ -1,34 +1,31 @@
-## --------- for development ---------
 FROM node:20-alpine AS builder
 
-# install dependecies
+# Install dependencies
 RUN apk update
-RUN apk add --no-cache git build-base gcc abuild make bash python3 py3-pip
+RUN apk add --no-cache git build-base gcc abuild make bash python3 py3-pip autoconf automake zlib-dev libpng-dev nasm libtool
 
 USER node
 RUN mkdir -p /home/node/app && chown node:node /home/node/app
 
 WORKDIR /home/node/app
 
-# set our node environment, either development or production
-# defaults to production, compose overrides this to development on build and run
+# Set our node environment, either development or production
 ARG NODE_ENV=development
 ENV NODE_ENV $NODE_ENV
 
-# set DEBIAN_FRONTEND to noninteractive.
+# Set DEBIAN_FRONTEND to noninteractive
 ENV DEBIAN_FRONTEND noninteractive
 
-# default to port 80 for node, and 9229 and 9230 (tests) for debug
+# Default to port 80 for node, and 9229 and 9230 (tests) for debug
 ARG PORT=8080
 ENV PORT $PORT
 EXPOSE $PORT 9240 9241
 
-# install dependencies first, in a different location for easier app bind mounting for local development
-
+# Install dependencies first, in a different location for easier app bind mounting for local development
 COPY --chown=node:node package.json .
 RUN npm install --legacy-peer-deps
 
-# copy in our source code last, as it changes the most
+# Copy in our source code last, as it changes the most
 COPY --chown=node:node . .
 
 # --------- for production build ---------
@@ -45,9 +42,8 @@ FROM nginx:stable AS production
 EXPOSE 80
 
 COPY --from=prod-builder /home/node/app/dist /usr/share/nginx/html
-
 COPY --from=prod-builder /home/node/app/nginx.conf /etc/nginx/conf.d/default.conf
-
 COPY --from=prod-builder /home/node/app/.htpasswd /etc/nginx/.htpasswd
 
 ENTRYPOINT ["nginx", "-g", "daemon off;"]
+

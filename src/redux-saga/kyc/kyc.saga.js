@@ -92,13 +92,22 @@ function* kycDataWorker(action) {
 //   }
 // }
 
+const onEventFire = (msg, d) => {
+  if (msg === 'CANCELED' || msg === 'FINISHED') {
+    d(getKycDataStart());
+  }
+};
+
 function* kycVerifyWorker(action) {
   try {
     const data = yield getVerifyURL(action.payload);
     if (data) {
       yield put(getKycURLSuccess(data?.verification || null));
       if (data?.verification?.url) {
-        window.veriffSDK.createVeriffFrame({ url: data?.verification?.url });
+        window.veriffSDK.createVeriffFrame({
+          url: data?.verification?.url,
+          onEvent: (msg) => onEventFire(msg, action?.payload?.dispatch),
+        });
       }
     }
   } catch (error) {

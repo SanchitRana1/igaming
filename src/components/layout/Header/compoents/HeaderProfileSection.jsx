@@ -18,7 +18,7 @@ import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 
 const HeaderProfileSection = () => {
-  const { renderProfileMenuList } = useAuthHooks();
+  const { renderProfileMenuList, userData } = useAuthHooks();
   const { isLoggedIn } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -138,7 +138,7 @@ const HeaderProfileSection = () => {
       <Box className="profile-dropdown-box">
         <CustomMenuDropdown
           buttonMode="customButtonIcon"
-          buttonContent={<Avatar src={profileImg} alt="Profile" />}
+          buttonContent={<Avatar src={userData?.profileImage || profileImg} alt="Profile" />}
           menuItems={renderProfileMenuList}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
