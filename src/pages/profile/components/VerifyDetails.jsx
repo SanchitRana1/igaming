@@ -24,7 +24,7 @@ const VerifyDetails = () => {
 
   const handleKycVerification = () => {
     if (showVerifyButton) {
-      dispatch(getKycURLStart());
+      dispatch(getKycURLStart({ dispatch }));
     }
   };
 
