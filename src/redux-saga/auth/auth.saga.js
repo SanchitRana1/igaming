@@ -10,10 +10,6 @@ import {
   forgotPasswordStart,
   forgotPasswordSuccess,
   forgotPasswordFailure,
-  // setTokenSentStatus,
-  // verifyPasswordTokenStart,
-  // verifyPasswordTokenSuccess,
-  // verifyPasswordTokenFailure,
   metamaskLoginStart,
   metamaskLoginFailure,
   metamaskLoginSuccess,
@@ -32,12 +28,16 @@ import {
   verifyEmailStart,
   verifyEmailSuccess,
   verifyEmailFailure,
+  resetForgetPasswordStart,
+  resetForgetPasswordSuccess,
+  resetForgetPasswordFailure,
 } from './auth.redux';
 import {
   forgetPasswordService,
   googleService,
   loginService,
   logoutService,
+  resetForgetPasswordService,
   signupService,
   twitchService,
   verifyEmailService,
@@ -105,27 +105,6 @@ function* forgetPasswordWorker(action) {
     });
   }
 }
-
-// function* verifyPasswordTokenWorker(action) {
-// 	try {
-// 		const { data, error } = yield authenticationService.verifyPasswordToken(
-// 			action.payload
-// 		);
-// 		if (data) {
-// 			openSuccessToaster({ message: 'verified password token Successfully' });
-// 			yield put(verifyPasswordTokenSuccess(data));
-// 			window.location.href = '/';
-// 		}
-
-// 		if (error) {
-// 			openErrorToaster({ message: error || 'password token not verified' });
-// 			yield put(verifyPasswordTokenFailure());
-// 		}
-// 	} catch (error) {
-// 		openErrorToaster({ message: error || 'password token not verified' });
-// 		yield put(verifyPasswordTokenFailure());
-// 	}
-// }
 
 function* metamaskLoginWorker(action) {
   try {
@@ -208,17 +187,28 @@ function* verifyEmailWorker(action) {
   }
 }
 
+function* resetForgetPasswordWorker(action) {
+  try {
+    const result = yield resetForgetPasswordService(action.payload);
+    if (result) {
+      yield put(resetForgetPasswordSuccess(result));
+    }
+  } catch (error) {
+    yield put(resetForgetPasswordFailure(error));
+  }
+}
+
 function* authenticationWatcher() {
   yield takeLatest(loginStart.type, loginWorker);
   yield takeLatest(logoutStart.type, logoutWorker);
   yield takeLatest(signupStart.type, signupWorker);
   yield takeLatest(forgotPasswordStart.type, forgetPasswordWorker);
-  // yield takeLatest(verifyPasswordTokenStart.type, verifyPasswordTokenWorker);
   yield takeLatest(metamaskLoginStart.type, metamaskLoginWorker);
   yield takeLatest(phantomLoginStart.type, phantomLoginWorker);
   yield takeLatest(googleLoginStart.type, googleLoginWorker);
   yield takeLatest(twitchAuthStart.type, twitchAuthWorker);
   yield takeLatest(verifyEmailStart.type, verifyEmailWorker);
+  yield takeLatest(resetForgetPasswordStart.type, resetForgetPasswordWorker);
 }
 
 export default authenticationWatcher;

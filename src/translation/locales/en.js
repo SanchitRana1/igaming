@@ -73,6 +73,7 @@ const en = {
   linkExpired: 'Your link has expired. A new verification link has been sent to your email',
   emailAlreadyVerified: 'Email already verified',
   linkIsNotExistTryWithNew: 'This link does not exist. Please try using the latest link we have sent to your email',
+  resetPassword: 'Reset Password',
 
   // profile
   oldPassword: 'Old Password',

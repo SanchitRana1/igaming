@@ -48,6 +48,12 @@ export const forgetPasswordService = (data) =>
     handlerEnabled: false,
   });
 
+export const resetForgetPasswordService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/verifyPasswordToken', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
+
 export const getUserData = () =>
   axiosInstanceService(METHOD_TYPES.get, '/user/get-user', {
     server: microServices.SERVICE_URL_1,

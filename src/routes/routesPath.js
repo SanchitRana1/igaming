@@ -9,7 +9,7 @@ export const ROUTE_PATHS = Object.freeze({
   DICE_GAME_DEMO: '/dice-game/demo',
   MINE_GAME: '/mine-game',
   VERIFY_EMAIL: '/verify-email',
-  RESET_PASSWORD: '/reset-password/:newPasswordKey',
+  RESET_PASSWORD: 'reset-password',
   // SEND_RESET_LINK: '/reset-password',
   ABOUT: '/about',
   SITE_INFO: '/site-info/:pageName',

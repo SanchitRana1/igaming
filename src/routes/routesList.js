@@ -25,6 +25,7 @@ const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
 const Cms = lazy(() => import('@page/Cms'));
 const SportBookHome = lazy(() => import('@page/Sportsbook/Home'));
 const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'));
+const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetForgetPassword'));
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
@@ -44,6 +45,14 @@ const routesList = [
     showHeader: true,
     showFooter: true,
     component: Home,
+  },
+
+  {
+    path: ROUTE_PATHS.RESET_PASSWORD,
+    component: ResetForgetPassword,
+    isPrivate: false,
+    showHeader: true,
+    showFooter: true,
   },
   {
     path: ROUTE_PATHS.CASINO_PLAYGAME,

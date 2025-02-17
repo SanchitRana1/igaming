@@ -24,7 +24,7 @@ const useEmailVerifyHook = () => {
   });
 
   const handleClose = () => {
-    navigate(ROUTE_PATHS.CASINO);
+    navigate(ROUTE_PATHS.HOME);
     setOpenModel((prev) => ({ ...prev, isVerifyEmailPopup: false }));
   };
 
