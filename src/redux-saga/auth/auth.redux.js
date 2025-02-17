@@ -22,6 +22,8 @@ const initialState = {
   basicFormData: {},
   googleLoading: false,
   twitchLoading: false,
+  verifyEmailLoader: false,
+  verifyEmailData: null,
 };
 
 const authenticationSlice = createSlice({
@@ -49,9 +51,8 @@ const authenticationSlice = createSlice({
     signupStart: (state) => ({ ...state, signupLoading: true }),
     signupSuccess: (state, action) => ({
       ...state,
-      // signupData: {isUserSignup :true},
+      signupData: { isUserSignup: true },
       signupLoading: false,
-      isLoggedIn: true,
       loginData: action?.payload,
     }),
     signupFailure: (state, action) => ({ ...state, signupLoading: false, signupData: action.payload }),
@@ -146,6 +147,9 @@ const authenticationSlice = createSlice({
       ...state,
       twitchLoading: false,
     }),
+    verifyEmailStart: (state) => ({ ...state, verifyEmailLoader: true, verifyEmailData: null }),
+    verifyEmailSuccess: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
+    verifyEmailFailure: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
   },
 });
 
@@ -178,12 +182,18 @@ export const {
   setLoginData,
   setForgotPasswordData,
   setBasicFormData,
+
   googleLoginStart,
   googleLoginSuccess,
   googleLoginFailure,
+
   twitchAuthStart,
   twitchAuthSuccess,
   twitchAuthFailure,
+
+  verifyEmailStart,
+  verifyEmailSuccess,
+  verifyEmailFailure,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;

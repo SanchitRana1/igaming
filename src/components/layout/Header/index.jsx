@@ -6,12 +6,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
 import brandLogoImg from '@stock-images/brand-logo.webp';
+import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import AuthSection from './compoents/AuthSection';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './compoents/HeaderWalletSection';
 import HeaderProfileSection from './compoents/HeaderProfileSection';
 import HeaderWrapper from './style';
-// import { pusherStart } from '../../../redux-saga/notifications/notifications.redux';
 
 const Header = ({ className }) => {
   const theme = useTheme();
@@ -26,6 +26,11 @@ const Header = ({ className }) => {
       dispatch(pusherStart(loginData?.id));
     }
   }, [dispatch, token, loginData]);
+  useEffect(() => {
+    if (isLoggedIn) {
+      dispatch(fetchUserStart());
+    }
+  }, [isLoggedIn]);
 
   return (
     <HeaderWrapper theme={theme} className={`header-section ${className}`}>

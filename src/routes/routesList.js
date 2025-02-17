@@ -24,6 +24,7 @@ const Notifications = lazy(() => import('@page/Notifications'));
 const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
 const Cms = lazy(() => import('@page/Cms'));
 const SportBookHome = lazy(() => import('@page/Sportsbook/Home'));
+const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'));
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
@@ -127,6 +128,13 @@ const routesList = [
   {
     path: ROUTE_PATHS.REGISTER,
     component: CasinoHome,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.VERIFY_EMAIL,
+    component: VerifyEmail,
     // isPrivate: true,
     showHeader: false,
     showFooter: false,

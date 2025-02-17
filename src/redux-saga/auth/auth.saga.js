@@ -29,6 +29,9 @@ import {
   twitchAuthStart,
   twitchAuthSuccess,
   twitchAuthFailure,
+  verifyEmailStart,
+  verifyEmailSuccess,
+  verifyEmailFailure,
 } from './auth.redux';
 import {
   forgetPasswordService,
@@ -37,6 +40,7 @@ import {
   logoutService,
   signupService,
   twitchService,
+  verifyEmailService,
 } from '../../network/services/auth.service';
 import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
 import { signIn } from '../../helpers/cookie.helpers';
@@ -79,10 +83,8 @@ function* signupWorker(action) {
   try {
     const result = yield signupService(action.payload);
     if (result) {
-      const { token, user } = result;
-      signIn(token);
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
-      yield put(signupSuccess(user));
+      yield put(signupSuccess(result));
     }
   } catch (error) {
     yield put(signupFailure(error));
@@ -195,6 +197,17 @@ function* twitchAuthWorker(action) {
   }
 }
 
+function* verifyEmailWorker(action) {
+  try {
+    const result = yield verifyEmailService(action.payload);
+    if (result) {
+      yield put(verifyEmailSuccess(result));
+    }
+  } catch (error) {
+    yield put(verifyEmailFailure(error));
+  }
+}
+
 function* authenticationWatcher() {
   yield takeLatest(loginStart.type, loginWorker);
   yield takeLatest(logoutStart.type, logoutWorker);
@@ -205,6 +218,7 @@ function* authenticationWatcher() {
   yield takeLatest(phantomLoginStart.type, phantomLoginWorker);
   yield takeLatest(googleLoginStart.type, googleLoginWorker);
   yield takeLatest(twitchAuthStart.type, twitchAuthWorker);
+  yield takeLatest(verifyEmailStart.type, verifyEmailWorker);
 }
 
 export default authenticationWatcher;
