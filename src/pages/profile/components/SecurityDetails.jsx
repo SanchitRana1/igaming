@@ -24,7 +24,7 @@ const SecurityDetails = () => {
             <AccountContentCard
               title={t('changePassword')}
               cardActions={
-                <CustomButton buttonType="primary" type="submit">
+                <CustomButton buttonType="primary" type="submit" disabled={changePasswordLoader}>
                   {changePasswordLoader ? <ThreeDotLoader /> : t('save')}
                 </CustomButton>
               }

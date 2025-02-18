@@ -36,8 +36,20 @@ export const logoutService = (data) =>
     handlerEnabled: true,
   });
 
+export const verifyEmailService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/verifyEmail', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: true,
+  });
+
 export const forgetPasswordService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/user/forgotPassword', data, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: false,
+  });
+
+export const resetForgetPasswordService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/verifyPasswordToken', data, {
     server: microServices.SERVICE_URL_1,
     handlerEnabled: false,
   });

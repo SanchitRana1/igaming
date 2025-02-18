@@ -11,7 +11,6 @@ import {
   setModalContent,
   setOpenAuthPopup,
 } from '@reduxSaga/auth/auth.redux';
-import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import { profileMenuList } from '../constant';
 
 const useAuthHooks = () => {
@@ -21,10 +20,6 @@ const useAuthHooks = () => {
   const { modalContent, openAuthPopUp, isLoggedIn, isLoggedOut } = useSelector((state) => state.auth);
   const { userData } = useSelector((state) => state.profile);
   const { selectedLanguageIndex } = useSelector((state) => state.user);
-
-  useEffect(() => {
-    dispatch(fetchUserStart());
-  }, [dispatch]);
 
   const handleOpen = (content) => {
     dispatch(setModalContent(content));
