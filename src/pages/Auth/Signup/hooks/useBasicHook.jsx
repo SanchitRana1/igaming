@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setBasicFormData } from '@reduxSaga/auth/auth.redux';
 
@@ -24,6 +24,11 @@ const useBasicHook = () => {
     };
     dispatch(setBasicFormData(payload));
   };
+
+  useEffect(
+    () => basicFormData?.selectedLanguage && setSelectedValue(basicFormData?.selectedLanguage),
+    [basicFormData]
+  );
 
   return {
     languageOptions,

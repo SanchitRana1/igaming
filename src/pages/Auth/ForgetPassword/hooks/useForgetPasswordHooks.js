@@ -1,14 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { forgotPasswordStart, setForgotPasswordData, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
+import {
+  forgotPasswordStart,
+  setForgotPasswordData,
+  setOpenAuthPopup,
+  setModalContent,
+} from '@reduxSaga/auth/auth.redux';
 
 const useForgetPasswordHooks = () => {
   const dispatch = useDispatch();
-  const { forgotPasswordLoading } = useSelector((state) => state.auth);
+  const { forgotPasswordLoading, forgotPasswordData } = useSelector((state) => state.auth);
   const [success, setSuccess] = useState({
     isMailSent: false,
     tokenExpireTime: 0,
   });
+
   const handleForgetPasswordSubmit = (values) => {
     const payload = {
       userNameOrEmail: values?.email,
@@ -28,6 +34,14 @@ const useForgetPasswordHooks = () => {
     dispatch(setOpenAuthPopup(false));
     resetForgotPasswordData(null);
   };
+
+  useEffect(() => {
+    if (forgotPasswordData?.changePasswordRequest) {
+      dispatch(setModalContent(''));
+      dispatch(setOpenAuthPopup(false));
+      dispatch(setForgotPasswordData(null));
+    }
+  }, [dispatch, forgotPasswordData]);
 
   return {
     handleForgetPasswordSubmit,

@@ -22,6 +22,10 @@ const initialState = {
   basicFormData: {},
   googleLoading: false,
   twitchLoading: false,
+  verifyEmailLoader: false,
+  verifyEmailData: null,
+  resetForgetPasswordData: null,
+  resetForgetPasswordLoader: false,
 };
 
 const authenticationSlice = createSlice({
@@ -49,9 +53,8 @@ const authenticationSlice = createSlice({
     signupStart: (state) => ({ ...state, signupLoading: true }),
     signupSuccess: (state, action) => ({
       ...state,
-      // signupData: {isUserSignup :true},
+      signupData: { isUserSignup: true },
       signupLoading: false,
-      isLoggedIn: true,
       loginData: action?.payload,
     }),
     signupFailure: (state, action) => ({ ...state, signupLoading: false, signupData: action.payload }),
@@ -88,10 +91,6 @@ const authenticationSlice = createSlice({
     setForgotPasswordData: (state, action) => ({ ...state, forgotPasswordData: action.payload }),
 
     setTokenSentStatus: (state, action) => ({ ...state, tokenSent: action.payload.status }),
-
-    verifyPasswordTokenStart: (state) => ({ ...state, verifyPasswordLoading: true }),
-    verifyPasswordTokenSuccess: (state) => ({ ...state, verifyPasswordLoading: false }),
-    verifyPasswordTokenFailure: (state) => ({ ...state, verifyPasswordLoading: false }),
 
     metamaskLoginStart: (state) => ({ ...state, metamaskLoading: true }),
     metamaskLoginSuccess: (state, action) => ({
@@ -146,6 +145,21 @@ const authenticationSlice = createSlice({
       ...state,
       twitchLoading: false,
     }),
+    verifyEmailStart: (state) => ({ ...state, verifyEmailLoader: true, verifyEmailData: null }),
+    verifyEmailSuccess: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
+    verifyEmailFailure: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
+
+    resetForgetPasswordStart: (state) => ({ ...state, resetForgetPasswordLoader: true, resetForgetPasswordData: null }),
+    resetForgetPasswordSuccess: (state, action) => ({
+      ...state,
+      resetForgetPasswordLoader: false,
+      resetForgetPasswordData: action.payload,
+    }),
+    resetForgetPasswordFailure: (state, action) => ({
+      ...state,
+      resetForgetPasswordLoader: false,
+      resetForgetPasswordData: action.payload,
+    }),
   },
 });
 
@@ -161,9 +175,6 @@ export const {
   forgotPasswordSuccess,
   forgotPasswordFailure,
   setTokenSentStatus,
-  verifyPasswordTokenStart,
-  verifyPasswordTokenSuccess,
-  verifyPasswordTokenFailure,
   metamaskLoginStart,
   metamaskLoginSuccess,
   metamaskLoginFailure,
@@ -178,12 +189,22 @@ export const {
   setLoginData,
   setForgotPasswordData,
   setBasicFormData,
+
   googleLoginStart,
   googleLoginSuccess,
   googleLoginFailure,
+
   twitchAuthStart,
   twitchAuthSuccess,
   twitchAuthFailure,
+
+  verifyEmailStart,
+  verifyEmailSuccess,
+  verifyEmailFailure,
+
+  resetForgetPasswordStart,
+  resetForgetPasswordSuccess,
+  resetForgetPasswordFailure,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;
