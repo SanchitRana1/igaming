@@ -5,7 +5,7 @@ const imgPath = '/assets/images/stock-images/';
 
 const landingPageTextContent = {
   landingBannerContent: {
-    titleText: 'An unrivalled online Casino and Sportsbook',
+    titleText: 'The Undisputed King of Online Betting',
     btnText: 'Sign Up',
     imgSrcA: `${imgPath}landing-banner-img-01.webp`,
     imgSrcB: `${imgPath}landing-banner-img-02.webp`,
