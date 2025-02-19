@@ -23,7 +23,8 @@ const TransactionsSection = () => {
           tabPanels={linkTabPanels}
           defaultValue={0}
           useButtonTabs={false}
-          orientation={isSmallScreen ? 'horizontal' : 'vertical'}
+          variant="fullWidth"
+          orientation={isSmallScreen ? 'vertical' : 'horizontal'}
         />
       </Box>
     </Box>

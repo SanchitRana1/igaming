@@ -105,6 +105,7 @@ const CustomTabs = ({
   iconPosition = 'start',
   orientation = 'horizontal',
   className,
+  variant = 'scrollable',
 }) => {
   const [value, setValue] = React.useState(defaultValue);
 
@@ -121,7 +122,7 @@ const CustomTabs = ({
         <Tabs
           value={value}
           onChange={handleChange}
-          variant="scrollable"
+          variant={variant}
           scrollButtons
           allowScrollButtonsMobile={allowScrollButtonsMobile}
           aria-label="scrollable tabs"

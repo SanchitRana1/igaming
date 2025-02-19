@@ -274,6 +274,25 @@ const CustomTextField = ({
             onBlur={onBlur}
             InputProps={InputProps}
             className={`custom-text-field custom-select-field ${classCustomTextField} ${classCustomSelectField}`}
+            SelectProps={{
+              MenuProps: {
+                PaperProps: {
+                  style: {
+                    maxHeight: 360, // Set max height for dropdown
+                    overflowY: 'auto', // Enable scrolling
+                  },
+                },
+                getContentAnchorEl: null, // Ensures dropdown opens below the field
+                anchorOrigin: {
+                  vertical: 'bottom',
+                  horizontal: 'left',
+                },
+                transformOrigin: {
+                  vertical: 'top',
+                  horizontal: 'left',
+                },
+              },
+            }}
           >
             {options.length > 0 ? (
               options.map((option) => (
