@@ -1,6 +1,6 @@
 /* eslint-disable template-curly-spacing */
+import { METHOD_TYPES } from '@utils/constants';
 import axiosInstanceService from '../apis';
-import { METHOD_TYPES } from '../../constants';
 import { microServices } from '../apis/microservice';
 
 export const fetchUserCodesService = (data) =>

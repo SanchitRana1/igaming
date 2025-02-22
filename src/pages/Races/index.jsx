@@ -117,7 +117,7 @@ const Races = () => {
                   <TableCell>
                     <Box className="rank-cell">
                       <Box className="img-box">
-                        <img src="../../../public/assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
+                        <img src="../../../assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
                       </Box>
                       <Typography textAlign="left">LuckyAceJack</Typography>
                     </Box>
@@ -136,7 +136,7 @@ const Races = () => {
                   <TableCell>
                     <Box className="rank-cell">
                       <Box className="img-box">
-                        <img src="../../../public/assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
+                        <img src="../../../assets/images/stock-images/levels/level-chairman.svg" alt="Icon" />
                       </Box>
                       <Typography textAlign="left">BetBlazer</Typography>
                     </Box>
@@ -155,7 +155,7 @@ const Races = () => {
                   <TableCell>
                     <Box className="rank-cell">
                       <Box className="img-box">
-                        <img src="../../../public/assets/images/stock-images/levels/level-void.svg" alt="Icon" />
+                        <img src="../../../assets/images/stock-images/levels/level-void.svg" alt="Icon" />
                       </Box>
                       <Typography textAlign="left">SpinningKing</Typography>
                     </Box>

@@ -1,4 +1,4 @@
-import { LANGUAGE, TOKEN } from '@constants';
+import { LANGUAGE, TOKEN } from '@utils/constants';
 
 export const getAuthToken = () => localStorage.getItem(TOKEN);
 

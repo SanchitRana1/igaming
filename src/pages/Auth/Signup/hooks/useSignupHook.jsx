@@ -88,7 +88,7 @@ const useSignupHook = () => {
         setResetCaptchaTrigger((prev) => !prev);
       }
     }
-  }, [signupData]);
+  }, [signupData, captcha, error]);
 
   useEffect(() => {
     if (error?.userNameExist && error?.emailExist && error?.captcha) {

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { ODDS_FORMAT } from '../../constants';
+import { ODDS_FORMAT } from '@utils/constants';
 
 const initialState = {
   openLoginModal: false,

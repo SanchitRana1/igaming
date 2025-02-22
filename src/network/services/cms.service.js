@@ -1,4 +1,4 @@
-import { METHOD_TYPES } from '@constants';
+import { METHOD_TYPES } from '@utils/constants';
 import axiosInstanceService from '../apis';
 import { microServices } from '../apis/microservice';
 

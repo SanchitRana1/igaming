@@ -3,16 +3,8 @@ import { Box, Typography } from '@mui/material';
 import LandingSimpleBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
-const LandingSimpleBannerSection = ({
-  bgImgSrc,
-  titleText,
-  btnText,
-  isButtonVisible = true,
-  onClick,
-  characterImgSrc,
-  bgCircle,
-}) => {
-  console.log();
+const LandingSimpleBannerSection = (props) => {
+  const { bgImgSrc, titleText, btnText, isButtonVisible = true, onClick, characterImgSrc, bgCircle } = props;
 
   return (
     <LandingSimpleBannerWrapper className="landing-simple-banner-wrapper">

@@ -1,4 +1,4 @@
-import { LOADER_HANDLER_TYPES, METHOD_TYPES } from '@constants';
+import { LOADER_HANDLER_TYPES, METHOD_TYPES } from '@utils/constants';
 import axiosInstance from '../apis';
 import { microServices } from '../apis/microservice/index';
 

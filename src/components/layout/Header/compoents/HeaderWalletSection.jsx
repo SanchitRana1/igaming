@@ -3,9 +3,10 @@ import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMe
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import currencyIcon from '@stock-images/currency-icon.webp';
 import { walletMenuList } from '../constant';
+import useAuthHooks from '../hooks/useAuthHooks';
 
 const HeaderWalletSection = () => {
-  console.log('');
+  const { t, handleOpen } = useAuthHooks();
 
   return (
     <div className="header-wallet-wrap">
@@ -21,7 +22,9 @@ const HeaderWalletSection = () => {
         />
       </div>
 
-      <CustomButton buttonType="primary">Wallet</CustomButton>
+      <CustomButton buttonType="primary" onClick={() => handleOpen('Deposit')}>
+        {t('wallet')}
+      </CustomButton>
     </div>
   );
 };

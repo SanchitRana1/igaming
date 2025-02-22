@@ -2,21 +2,21 @@ import i18next from 'i18next';
 import dayjs from 'dayjs';
 import { io } from 'socket.io-client';
 import Decimal from 'decimal.js-light';
+import { ODDS_FORMAT } from '@utils/constants';
 import { oddConvertor } from './sportsBookHelper';
 // import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../utils/socket.config';
 import { currencyConversion } from './helper';
 import { getAuthToken } from '../utils/tokenOps';
 import { getLocalStorage } from '../utils/storage';
-import { ODDS_FORMAT } from '../constants';
 import notify from './notify.helpers';
 
 export const formatMatchesData = (matches = []) => {
   if (!matches.length) return [];
-  const tempMatches = [ ...matches ];
+  const tempMatches = [...matches];
   for (let count = 0; count < tempMatches.length; count += 1) {
-    const match = tempMatches[ count ];
+    const match = tempMatches[count];
     match.marketsCount = match?.matchMarkets?.length || 0;
-    const market = match?.matchMarkets?.[ 0 ] || null;
+    const market = match?.matchMarkets?.[0] || null;
     if (market) {
       match.matchMarkets = market;
     }
@@ -26,11 +26,11 @@ export const formatMatchesData = (matches = []) => {
 
 export const formatTopMatchesData = (sports = []) => {
   if (!sports.length) return [];
-  const sportMatches = [ ...sports ];
+  const sportMatches = [...sports];
   // const eventNames = [];
   sports.forEach((sport, index) => {
     const tempMatches = formatMatchesData(sport.matches);
-    sportMatches[ index ].matches = tempMatches;
+    sportMatches[index].matches = tempMatches;
     // tempMatches.forEach((match) => {
     //   eventNames.push(
     //     `${ match?.isLive ? dashboardLiveMatchEvent : dashboardPreMatchEvent }/${ match?.sportId }${ match?.tournaments?.tournamentId }${ match?.matchId }`
@@ -57,19 +57,19 @@ export const formatPlaceBetData = (
     if (convertToCrypto) {
       payload.stake = Number(
         currencyConversion({
-          amount: Number(bets[ 0 ].stake),
+          amount: Number(bets[0].stake),
           activeWallet,
           activeFiatWallet,
           convertToCrypto,
         }) || 0
       ).toFixed(9);
     } else {
-      payload.stake = Number(bets[ 0 ].stake).toFixed(9);
+      payload.stake = Number(bets[0].stake).toFixed(9);
     }
 
-    payload.bets = [ ...bets ];
+    payload.bets = [...bets];
     for (let count = 0; count < bets.length; count += 1) {
-      const bet = { ...payload.bets[ count ] };
+      const bet = { ...payload.bets[count] };
       if (!bet.status && !bet.betStatus) {
         throw new Error(i18next.t('SBhome.OUTCOME_LOCKED'));
       }
@@ -79,16 +79,16 @@ export const formatPlaceBetData = (
       delete bet.marketName;
       delete bet.error;
       delete bet.betStatus;
-      payload.bets[ count ] = bet;
+      payload.bets[count] = bet;
     }
     return payload;
   }
   if (bets.length >= 2 && !isCombo) {
     payload.betType = '1';
     payload.isFastBet = false;
-    payload.bets = [ ...bets ];
+    payload.bets = [...bets];
     for (let count = 0; count < bets.length; count += 1) {
-      const bet = { ...payload.bets[ count ] };
+      const bet = { ...payload.bets[count] };
       if (!bet.status && !bet.betStatus) {
         throw new Error(i18next.t('SBhome.OUTCOME_LOCKED'));
       }
@@ -109,7 +109,7 @@ export const formatPlaceBetData = (
       delete bet.marketName;
       delete bet.error;
       delete bet.betStatus;
-      payload.bets[ count ] = bet;
+      payload.bets[count] = bet;
     }
     return payload;
   }
@@ -129,9 +129,9 @@ export const formatPlaceBetData = (
       payload.stake = Number(comboStake);
     }
 
-    payload.bets = [ ...bets ];
+    payload.bets = [...bets];
     for (let count = 0; count < bets.length; count += 1) {
-      const bet = { ...payload.bets[ count ] };
+      const bet = { ...payload.bets[count] };
       if (!bet.status && !bet.betStatus) {
         throw new Error(i18next.t('SBhome.OUTCOME_LOCKED'));
       }
@@ -140,7 +140,7 @@ export const formatPlaceBetData = (
       delete bet.marketName;
       delete bet.error;
       delete bet.betStatus;
-      payload.bets[ count ] = bet;
+      payload.bets[count] = bet;
     }
     return payload;
   }
@@ -157,25 +157,25 @@ export const validateLimits = (
 
   if (oddValue !== null && Number(oddValue) < Number(limits?.minOdd)) {
     const minOdd = oddConvertor(oddFormat, Number(limits?.minOdd));
-    error = `Acceptable Minimum Odd ${ minOdd }`;
+    error = `Acceptable Minimum Odd ${minOdd}`;
     return error;
   }
   if (oddValue !== null && Number(oddValue) > Number(limits?.maxOdd)) {
     const maxOdd = oddConvertor(oddFormat, Number(limits?.maxOdd));
-    error = `Acceptable Maximum Odd  ${ maxOdd }`;
+    error = `Acceptable Maximum Odd  ${maxOdd}`;
     return error;
   }
 
   if (betStake !== null && Number(betStake) > Number(limits?.maxBet)) {
-    error = `Maximum Bet ${ limits.maxBet }`;
+    error = `Maximum Bet ${limits.maxBet}`;
     return error;
   }
   if (betStake !== null && Number(betStake) < Number(limits?.minBet)) {
-    error = `Minimum Bet ${ limits.minBet }`;
+    error = `Minimum Bet ${limits.minBet}`;
     return error;
   }
   if (winAmount !== null && Number(winAmount) > Number(limits?.maxWin)) {
-    error = `Maximum Win ${ limits.maxWin }`;
+    error = `Maximum Win ${limits.maxWin}`;
     return error;
   }
   return error;
@@ -194,17 +194,17 @@ export const validatePlaceBetData = (
     throw new Error(i18next.t('COMMON.ERROR'));
   }
   if (bets.length === 1) {
-    if (!bets?.[ 0 ].stake || Number(bets?.[ 0 ].stake) <= 0 || bets?.[ 0 ].error) {
-      if (bets?.[ 0 ].error) {
-        throw new Error(bets?.[ 0 ].error);
+    if (!bets?.[0].stake || Number(bets?.[0].stake) <= 0 || bets?.[0].error) {
+      if (bets?.[0].error) {
+        throw new Error(bets?.[0].error);
       }
     }
-    if (!bets?.[ 0 ].status || `${ bets?.[ 0 ].betStatus }` !== '1' || bets?.[ 0 ].marketStatus !== 'active') {
+    if (!bets?.[0].status || `${bets?.[0].betStatus}` !== '1' || bets?.[0].marketStatus !== 'active') {
       throw new Error('Selection include locked Bets');
     }
-    const winAmount = new Decimal(Number(bets?.[ 0 ]?.odds)).times(Number(bets?.[ 0 ].stake));
+    const winAmount = new Decimal(Number(bets?.[0]?.odds)).times(Number(bets?.[0].stake));
     const error = validateLimits(
-      { betStake: bets?.[ 0 ].stake, oddValue: bets?.[ 0 ]?.odds, winAmount: Number(winAmount) },
+      { betStake: bets?.[0].stake, oddValue: bets?.[0]?.odds, winAmount: Number(winAmount) },
       limits
     );
     if (error) {
@@ -213,7 +213,7 @@ export const validatePlaceBetData = (
   }
   if (bets.length >= 2 && !isCombo) {
     bets.forEach((item) => {
-      if (!item.status || `${ item.betStatus }` !== '1' || item.marketStatus !== 'active') {
+      if (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active') {
         throw new Error('Selection include locked Bets');
       }
       if (!item.stake || Number(item.stake) <= 0 || item.error) {
@@ -237,7 +237,7 @@ export const validatePlaceBetData = (
       }
     }
     bets.forEach((item) => {
-      if (!item.status || `${ item.betStatus }` !== '1' || item.marketStatus !== 'active') {
+      if (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active') {
         throw new Error('Selection include locked Bets');
       }
       const error = validateLimits(
@@ -313,14 +313,14 @@ export const joinRooms = ({ matches, liveSocket, preLiveSocket, liveEvent, preLi
     const livematches = matches.filter((match) => match.isLive);
     const preLivematches = matches.filter((match) => !match.isLive);
     const liveEventNames = livematches.map((match) => {
-      const matchRoomId = `${ match.sportId }${ match.tournamentId }${ match.matchId }`;
-      const eventName = match.isLive ? `$liveEventNames{ liveEvent }/${ matchRoomId }` : `${ preLiveEvent }/${ matchRoomId }`;
+      const matchRoomId = `${match.sportId}${match.tournamentId}${match.matchId}`;
+      const eventName = match.isLive ? `$liveEventNames{ liveEvent }/${matchRoomId}` : `${preLiveEvent}/${matchRoomId}`;
       return eventName;
     });
 
     const preLiveEventNames = preLivematches.map((match) => {
-      const matchRoomId = `${ match.sportId }${ match.tournamentId }${ match.matchId }`;
-      const eventName = match.isLive ? `${ liveEvent }/${ matchRoomId }` : `${ preLiveEvent }/${ matchRoomId }`;
+      const matchRoomId = `${match.sportId}${match.tournamentId}${match.matchId}`;
+      const eventName = match.isLive ? `${liveEvent}/${matchRoomId}` : `${preLiveEvent}/${matchRoomId}`;
       return eventName;
     });
     if (liveEventNames?.length) {
@@ -351,7 +351,7 @@ export function makeConnection({
     settings.auth = { 'access-token': token };
   }
   if (transportWebsocket) {
-    settings.transports = [ 'websocket' ];
+    settings.transports = ['websocket'];
   }
   const socket = io(url, settings);
 
@@ -465,8 +465,8 @@ export const marketTransformer = (markets) => {
   const marketIds = [];
 
   for (let marketCount = 0; marketCount < markets.length; marketCount += 1) {
-    const market = markets[ marketCount ];
-    tempMarket[ market.matchMarketId ] = market;
+    const market = markets[marketCount];
+    tempMarket[market.matchMarketId] = market;
     marketIds.push(market.matchMarketId);
   }
   return { markets: tempMarket, marketIds };
@@ -647,7 +647,7 @@ export const getOddData = (odd, socketData) => {
       return { ...odd, marketStatus: 'inactive', status: false, messageNumber: socketData?.messageNumber };
     }
     for (let marketCount = 0; marketCount < matchMarkets.length; marketCount += 1) {
-      const newMarket = matchMarkets[ marketCount ];
+      const newMarket = matchMarkets[marketCount];
       if (newMarket.match_market_id === odd.matchMarketId) {
         return { ...odd, marketStatus: newMarket?.status, status: false, messageNumber: socketData?.messageNumber };
       }
@@ -657,11 +657,11 @@ export const getOddData = (odd, socketData) => {
     if (odd.marketId === matchMarkets.marketId && odd.matchMarketId === matchMarkets.matchMarketId) {
       const outcomes = matchMarkets?.outcomes || [];
       for (let oddCount = 0; oddCount < outcomes.length; oddCount += 1) {
-        const outcome = outcomes[ oddCount ];
+        const outcome = outcomes[oddCount];
         if (
-          `${ odd.outcomeId }` === `${ outcome.outcomeId }` &&
-          `${ odd.providerOutcomeId }` === `${ outcome.providerOutcomeId }` &&
-          `${ odd.specialBetValue }` === `${ outcome.specialBetValue }`
+          `${odd.outcomeId}` === `${outcome.outcomeId}` &&
+          `${odd.providerOutcomeId}` === `${outcome.providerOutcomeId}` &&
+          `${odd.specialBetValue}` === `${outcome.specialBetValue}`
         ) {
           if (Number(odd?.messageNumber || 0) <= Number(outcome?.messageNumber || 0)) {
             outcome.matchId = socketData.matchId;
@@ -789,16 +789,16 @@ export const notifyMtsMsg = (data) => {
   let msg = '';
   if (data.type === 'ticket-reply') {
     if (data?.mtsStatus === 'rejected') {
-      msg = `Betslip ID ${ data?.betSlipId || '' } has been rejected.`;
+      msg = `Betslip ID ${data?.betSlipId || ''} has been rejected.`;
     } else {
-      msg = `Bet Placed Successfully, Betslip ID ${ data?.betSlipId || '' }`;
+      msg = `Bet Placed Successfully, Betslip ID ${data?.betSlipId || ''}`;
     }
   }
   if (data.type === 'cancel-reply') {
     if (data?.mtsStatus === 'rejected') {
-      msg = `Betslip ID ${ data?.betSlipId || '' } Cancellation Not Successful`;
+      msg = `Betslip ID ${data?.betSlipId || ''} Cancellation Not Successful`;
     } else {
-      msg = `Betslip ID ${ data?.betSlipId || '' } has been Cancelled.`;
+      msg = `Betslip ID ${data?.betSlipId || ''} has been Cancelled.`;
     }
   }
   notify(data?.mtsStatus === 'rejected' ? 'ERROR' : 'SUCCESS', msg, 'top-center', { toastId: data?.betSlipId });

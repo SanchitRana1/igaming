@@ -1,5 +1,5 @@
+import { METHOD_TYPES } from '@utils/constants';
 import axiosInstanceService from '../apis';
-import { METHOD_TYPES } from '../../constants';
 import { microServices } from '../apis/microservice';
 
 const globalSearchService = (data) =>

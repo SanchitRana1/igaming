@@ -87,7 +87,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         '.dialog-auth-bg-img': {
           width: '100%',
           maxWidth: theme.spacing(21.25),
-          backgroundImage: "url('../../../../public/assets/images/stock-images/auth-modal-bg-img.webp')",
+          backgroundImage: "url('../../../../assets/images/stock-images/auth-modal-bg-img.webp')",
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
           backgroundPosition: 'center',

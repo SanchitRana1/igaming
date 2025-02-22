@@ -4,7 +4,7 @@
 import Parser from 'html-react-parser';
 import i18next from 'i18next';
 import Decimal from 'decimal.js-light';
-import { PREVENT_SYMBOLS } from '../constants';
+import { PREVENT_SYMBOLS } from '@utils/constants';
 import notify from './notify.helpers';
 import { playAudio } from '../utils/audioUtils';
 // import { playAudio } from '../utils/audioUtils';

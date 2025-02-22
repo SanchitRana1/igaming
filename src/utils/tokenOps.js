@@ -1,5 +1,5 @@
 // import Cookies from 'universal-cookie';
-import { METAMASK_ID, TOKEN } from '../constants/index';
+import { METAMASK_ID, TOKEN } from '@utils/constants';
 
 // const cookie = new Cookies();
 
@@ -29,7 +29,7 @@ export const removeAuthToken = () => {
  */
 export const getPayloadFromToken = (token) => {
   if (token) {
-    return JSON.parse(atob(token.split('.')[ 1 ]));
+    return JSON.parse(atob(token.split('.')[1]));
   }
   return null;
 };

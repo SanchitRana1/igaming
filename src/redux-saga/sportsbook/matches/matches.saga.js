@@ -1,5 +1,5 @@
 import { put, select, takeEvery, takeLatest } from 'redux-saga/effects';
-
+import { TOURNAMENT_FILTER_MATCHES_LIMIT } from '@utils/constants';
 import {
   getMatchesStart,
   getMatchesSuccess,
@@ -19,7 +19,6 @@ import {
   getSearchedMatchesService,
   topSportMatchesService,
 } from '../../../network/services/sportsbook.service';
-import { TOURNAMENT_FILTER_MATCHES_LIMIT } from '../../../constants';
 import { selectRemoveTournaments } from '../tournament/tournament.redux';
 import { formatMatchesData, formatTopMatchesData } from '../../../helpers/sportsbook-redux-saga-helper';
 // import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../../../utils/socket.config';
