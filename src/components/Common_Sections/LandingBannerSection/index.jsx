@@ -3,8 +3,8 @@ import './LandingBannerStyle.scss';
 import { Box, Typography } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
-const LandingBannerSection = ({ titleText, btnText, isButtonVisible = true, imgSrcA, imgSrcB, onClick }) => {
-  console.log();
+const LandingBannerSection = (props) => {
+  const { titleText, btnText, isButtonVisible = true, imgSrcA, imgSrcB, onClick } = props;
 
   return (
     <Box className="landing-banner-section">

@@ -101,6 +101,16 @@ const en = {
   fileAllowed: 'Please upload only {{files}} files with allowed size {{size}}',
   fileAllowedFormat: 'Please upload only {{files}} files',
   fileAllowedSize: 'File size exceeds the limit {{fileSize}}. Please upload a smaller file.',
+  loading: 'Loading...',
+  wallet: 'Wallet',
+  cryptoCurrencyCode: 'Currency',
+  withdrawalAmount: 'Amount',
+  actualAmount: 'Actual Amount',
+  withdrawalAddress: 'Address',
+  withdrawalShouldBeNumber: 'Withdrawal amount should be number only',
+  AddressValidationFailed: 'Address validation failed',
+  Withdrawrequestedsuccessfully: 'Withdrawal requested successfully',
+  Widhrawrequestfailed: 'Withdrawal request failed',
 
   // languages
   language: 'Language',

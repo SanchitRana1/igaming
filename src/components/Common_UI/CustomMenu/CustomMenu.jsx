@@ -1,18 +1,8 @@
 import React from 'react';
 import MenuWrapper from './style';
 
-const CustomMenu = ({
-  className,
-  id,
-  anchorEl,
-  open,
-  onClose,
-  MenuListProps,
-  transformOrigin,
-  anchorOrigin,
-  children,
-}) => {
-  console.log();
+const CustomMenu = (props) => {
+  const { className, id, anchorEl, open, onClose, MenuListProps, transformOrigin, anchorOrigin, children } = props;
 
   return (
     <MenuWrapper

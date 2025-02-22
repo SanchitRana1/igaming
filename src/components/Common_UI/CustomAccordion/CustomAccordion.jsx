@@ -3,16 +3,16 @@ import { AccordionDetails, AccordionSummary, Typography } from '@mui/material';
 import AccordionWrapper from './style';
 import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 
-const CustomAccordion = ({
-  panelId,
-  expanded,
-  onChange,
-  disabled,
-  titleText,
-  accordionContent,
-  expandIcon = <ChevronDownIcon />,
-}) => {
-  console.log();
+const CustomAccordion = (props) => {
+  const {
+    panelId,
+    expanded,
+    onChange,
+    disabled,
+    titleText,
+    accordionContent,
+    expandIcon = <ChevronDownIcon />,
+  } = props;
 
   // const [expandedPanels, setExpandedPanels] = useState({});
 

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { BET_FILTER, DATE_FILTER } from '../../../constants';
+import { BET_FILTER, DATE_FILTER } from '@utils/constants';
 
 const initialState = {
   loading: false,
@@ -57,7 +57,7 @@ const myBetsSlice = createSlice({
           state.notFound = true;
         }
       } else {
-        state.openBets = [ ...state.openBets, ...action.payload.transactions ];
+        state.openBets = [...state.openBets, ...action.payload.transactions];
         state.openBetsCount = action.payload?.count;
         state.openBetsLoading = false;
         state.loadMoreLoading = false;

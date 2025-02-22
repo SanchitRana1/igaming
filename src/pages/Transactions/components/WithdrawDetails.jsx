@@ -1,56 +1,102 @@
-import React from 'react';
-import { Box, Typography } from '@mui/material';
+import React, { useEffect } from 'react';
+import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useFormikContext, Formik, Form } from 'formik';
 import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
 // import CustomErrorComponent from '@component/Common_UI/ErrorComponent/CustomErrorComponent';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
+import { initialValues, withdrawValidationSchema } from '../schema';
 
 const WithdrawalDetails = () => {
   const { t } = useTranslation();
-  const { currencyOptions, handleSelectChange, selectedValue, allCurrenyTypesLoading } = usePaymentTransactionsHooks();
+  const getCoutry = true;
+  const {
+    currencyOptions,
+    allCurrenyTypesLoading,
+    getActualAmount,
+    convertedAmount,
+    convertAmountLoading,
+    handleWithdrawSubmit,
+  } = usePaymentTransactionsHooks({ getCoutry });
+
   return (
-    <Box
-      className="auth-form-box auth-login-form-box"
-      padding="0 10px"
-      display="flex"
-      flexDirection="column"
-      height="100%"
-    >
-      <Typography paddingBottom={0.5}>Currency</Typography>
+    <Box className="auth-form-box auth-login-form-box">
+      <Formik
+        enableReinitialize
+        initialValues={initialValues}
+        validationSchema={withdrawValidationSchema(t)}
+        onSubmit={(values) => handleWithdrawSubmit(values)}
+      >
+        {({ values, handleChange, handleBlur }) => (
+          <Form autoComplete="off">
+            <CustomTextField
+              inputType="selectField"
+              value={values?.currency}
+              inputLabel="Currency"
+              name="cryptoCurrencyCode"
+              onChange={handleChange}
+              onBlur={handleBlur}
+              options={currencyOptions}
+            />
+            <br />
+            <>
+              <CustomTextField
+                inputType="textField"
+                placeholder={t('enterText', { name: t('Amount') })}
+                inputLabel={t('Amount')}
+                name="withdrawalAmount"
+                value={values?.amount}
+                onBlur={() => getActualAmount({ values })}
+                onChange={handleChange}
+              />
+              <CustomTextField
+                inputType="textField"
+                placeholder={t('enterText', { name: t('Amount') })}
+                inputLabel={t('Actual Amount')}
+                name="actualAmount"
+                disabled
+                value={convertAmountLoading ? t('loading') : values?.actualAmount}
+                onBlur={handleBlur}
+                onChange={handleChange}
+              />
+              <CustomTextField
+                inputType="textField"
+                name="withdrawalAddress"
+                inputLabel={t('Address')}
+                value={values?.address}
+                onBlur={handleBlur}
+                onChange={handleChange}
+                options={currencyOptions}
+              />
+              <UpdateActualAmount convertedAmount={convertedAmount} />
+            </>
 
-      {allCurrenyTypesLoading ? (
-        <ThreeDotLoader />
-      ) : (
-        <CustomTextField
-          inputType="selectField"
-          value={selectedValue}
-          onChange={handleSelectChange}
-          options={currencyOptions}
-        />
-      )}
-      <br />
-      {selectedValue && (
-        <>
-          <Typography paddingBottom={0.5}>Network</Typography>
-          <CustomTextField
-            inputType="selectField"
-            value={selectedValue}
-            onChange={handleSelectChange}
-            options={currencyOptions}
-          />
-        </>
-      )}
-
-      {/* This ensures the button box stays at the bottom */}
-      <Box className="btn-box" marginTop="auto">
-        <CustomButton buttonType="primary" type="submit" fullWidth disabled={allCurrenyTypesLoading}>
-          {allCurrenyTypesLoading ? <ThreeDotLoader /> : t('Withdraw')}
-        </CustomButton>
-      </Box>
+            <Box className="btn-box" marginTop="auto">
+              <CustomButton buttonType="primary" type="submit" fullWidth disabled={allCurrenyTypesLoading}>
+                {allCurrenyTypesLoading ? <ThreeDotLoader /> : t('Withdraw')}
+              </CustomButton>
+            </Box>
+          </Form>
+        )}
+      </Formik>
     </Box>
   );
 };
 
 export default WithdrawalDetails;
+
+const UpdateActualAmount = ({ convertedAmount }) => {
+  const { values, setFieldValue } = useFormikContext();
+
+  useEffect(() => {
+    if (convertedAmount && values?.withdrawalAmount) {
+      setFieldValue('actualAmount', convertedAmount);
+    } else {
+      setFieldValue('actualAmount', null);
+    }
+  }, [convertedAmount, setFieldValue, values?.withdrawalAmount]);
+
+  return null;
+};

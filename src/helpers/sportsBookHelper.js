@@ -3,8 +3,8 @@ import i18next from 'i18next';
 import dayjs from 'dayjs';
 import isTommorow from 'dayjs/plugin/isTomorrow';
 import isToday from 'dayjs/plugin/isToday';
+import { ODDS_FORMAT } from '@utils/constants';
 import Decimal from 'decimal.js-light';
-import { ODDS_FORMAT } from '../constants';
 import logging from '../utils/Logging';
 
 // setnr=2|hcp=-1.5
@@ -15,12 +15,12 @@ export const getSpecialBetValue = (specialBetValue = '') => {
   }
   const splitedData = specialBetValue?.split('|');
   for (let specialCount = 0; specialCount < splitedData.length; specialCount += 1) {
-    const specialBet = splitedData[ specialCount ];
+    const specialBet = splitedData[specialCount];
     let specialName = '';
     let extractValue = false;
     let specialValue = '';
     for (let count = 0; count < specialBet.length; count += 1) {
-      const str = specialBet[ count ];
+      const str = specialBet[count];
       if (!extractValue && str !== '=') {
         specialName += str;
       }
@@ -45,7 +45,7 @@ export const getOddName = (name = '', specialBetValue = '', is2Column = false) =
     if (!name || !specialBetValue || typeof name !== 'string' || typeof specialBetValue !== 'string') return '';
     for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
       // eslint-disable-next-line prefer-const
-      let { name: specialName, value } = specialArr[ specialCount ];
+      let { name: specialName, value } = specialArr[specialCount];
 
       if (specialName === 'hcp') {
         if (Number(value) < 0) {
@@ -53,25 +53,25 @@ export const getOddName = (name = '', specialBetValue = '', is2Column = false) =
         }
         const oddNameIndex = oddName.indexOf(specialName);
         if (oddNameIndex !== -1) {
-          const symbol = oddName?.[ oddNameIndex - 1 ];
+          const symbol = oddName?.[oddNameIndex - 1];
           const replaceSymbol = symbol === '+' ? '+' : symbol === '-' ? '-' : '';
           if (replaceSymbol) {
-            oddName = oddName.replace(`{${ replaceSymbol }hcp}`, `${ `${ value }` === '0' ? '' : replaceSymbol }${ value }`);
+            oddName = oddName.replace(`{${replaceSymbol}hcp}`, `${`${value}` === '0' ? '' : replaceSymbol}${value}`);
           } else {
-            oddName = oddName.replace(`{hcp}`, `${ value }`);
+            oddName = oddName.replace(`{hcp}`, `${value}`);
           }
         }
       } else {
-        oddName = oddName.replace(`{${ specialName }}`, value);
-        oddName = oddName.replace(`{${ specialName }}`, value);
+        oddName = oddName.replace(`{${specialName}}`, value);
+        oddName = oddName.replace(`{${specialName}}`, value);
       }
     }
   } else if (oddName.includes('hcp')) {
-    const splitValue = specialBetValue.split('=')?.[ 1 ];
-    oddName = oddName.replace(`{hcp}`, `${ splitValue }`);
+    const splitValue = specialBetValue.split('=')?.[1];
+    oddName = oddName.replace(`{hcp}`, `${splitValue}`);
   } else {
     for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
-      const { name: specialName, value } = specialArr[ specialCount ];
+      const { name: specialName, value } = specialArr[specialCount];
       oddName = oddName.replace(specialName, value);
     }
   }
@@ -85,13 +85,13 @@ export const getOddName = (name = '', specialBetValue = '', is2Column = false) =
 export const groupOddsData = (odds) => {
   const oddsObj = {};
   for (let count = 0; count < odds.length; count += 1) {
-    const outcome = odds[ count ];
-    if (oddsObj[ outcome.specialBetValue ]) {
-      oddsObj[ outcome.specialBetValue ].push(outcome);
+    const outcome = odds[count];
+    if (oddsObj[outcome.specialBetValue]) {
+      oddsObj[outcome.specialBetValue].push(outcome);
     } else {
-      oddsObj[ outcome.specialBetValue ] = [ outcome ];
+      oddsObj[outcome.specialBetValue] = [outcome];
     }
-    oddsObj[ outcome.specialBetValue ].sort((odd1, odd2) => +odd1.providerOutcomeId - +odd2.providerOutcomeId);
+    oddsObj[outcome.specialBetValue].sort((odd1, odd2) => +odd1.providerOutcomeId - +odd2.providerOutcomeId);
   }
   return oddsObj;
 };
@@ -104,8 +104,8 @@ export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMark
   if (is2Column) {
     const oddsObj = groupOddsData(outcomes);
     const sortedKeys = Object.keys(oddsObj).sort((ele1, ele2) => {
-      const oddName1 = parseFloat(ele1.split('=')[ 1 ]);
-      const oddName2 = parseFloat(ele2.split('=')[ 1 ]);
+      const oddName1 = parseFloat(ele1.split('=')[1]);
+      const oddName2 = parseFloat(ele2.split('=')[1]);
 
       if (Number.isNaN(oddName1) || Number.isNaN(oddName2)) {
         return ele2.localeCompare(ele1);
@@ -115,40 +115,40 @@ export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMark
     });
 
     sortedKeys.forEach((key) => {
-      formattedOutcomes.unshift(oddsObj[ key ]);
+      formattedOutcomes.unshift(oddsObj[key]);
     });
   } else if (specifier?.name === 'hcp' && specifier?.type === 'string') {
     const oddsObj = groupOddsData(outcomes);
     formattedOutcomes = Object.values(oddsObj);
     formattedOutcomes = formattedOutcomes.sort((ele1, ele2) => {
-      const outcome1Specifier = ele1?.[ 0 ]?.specialBetValue?.split('=')?.[ 1 ] || 1;
-      const outcome2Specifier = ele2?.[ 0 ]?.specialBetValue?.split('=')?.[ 1 ] || 0;
+      const outcome1Specifier = ele1?.[0]?.specialBetValue?.split('=')?.[1] || 1;
+      const outcome2Specifier = ele2?.[0]?.specialBetValue?.split('=')?.[1] || 0;
       if (outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
-        const [ aFirst, aSecond ] = outcome1Specifier.split(':').map(Number);
-        const [ bFirst, bSecond ] = outcome2Specifier.split(':').map(Number);
+        const [aFirst, aSecond] = outcome1Specifier.split(':').map(Number);
+        const [bFirst, bSecond] = outcome2Specifier.split(':').map(Number);
         return aFirst - bFirst || aSecond - bSecond;
       }
       return outcome1Specifier - outcome2Specifier;
     });
   } else {
-    formattedOutcomes = [ ...outcomes ].sort((ele1, ele2) => {
+    formattedOutcomes = [...outcomes].sort((ele1, ele2) => {
       const oddName1 = ele1?.marketOutcome?.outcomeName?.en;
       const oddName2 = ele2?.marketOutcome?.outcomeName?.en;
 
       if (oddName1?.includes(':') && oddName2?.includes(':')) {
-        const [ aFirst, aSecond ] = oddName1.split(':').map(Number);
-        const [ bFirst, bSecond ] = oddName2.split(':').map(Number);
+        const [aFirst, aSecond] = oddName1.split(':').map(Number);
+        const [bFirst, bSecond] = oddName2.split(':').map(Number);
 
         return aFirst - bFirst || aSecond - bSecond;
       }
 
       return +ele1.providerOutcomeId - +ele2.providerOutcomeId;
     });
-    formattedOutcomes = [ formattedOutcomes ];
+    formattedOutcomes = [formattedOutcomes];
   }
 
   if (!extraMarket) {
-    formattedOutcomes = formattedOutcomes[ 0 ] || [];
+    formattedOutcomes = formattedOutcomes[0] || [];
   }
   return formattedOutcomes;
 };
@@ -159,7 +159,7 @@ const getNameValuePairs = (data) => {
   // if (data.includes('|')) {
   const splittedData = data.split('|');
   splittedData.forEach((item) => {
-    const [ key, value ] = item.split('=');
+    const [key, value] = item.split('=');
     if (key && value && !key.includes('sr')) {
       finalData.push({
         name: key,
@@ -185,15 +185,15 @@ export const formatMarketName = (marketName = '', marketSpecifier = null, outcom
     tempMarketName = tempMarketName.replaceAll('{hcp}', 'line');
   } else if (marketSpecifier && marketSpecifier?.name === 'variant' && marketSpecifier?.type === 'variable_text') {
     // const splitedSpecifier = outcomeSpecifier?.split(':');
-    tempMarketName = `${ tempMarketName }`;
+    tempMarketName = `${tempMarketName}`;
     // tempMarketName = tempMarketName.replaceAll('[{score}]', 'line');
   } else if (outcomeSpecifier) {
     const keyValueData = getNameValuePairs(outcomeSpecifier);
     if (keyValueData.length) {
       keyValueData.forEach((item) => {
-        tempMarketName = tempMarketName.replaceAll(`{${ item.name }}`, item.value);
-        tempMarketName = tempMarketName.replaceAll(`{!${ item.name }}`, item.value);
-        tempMarketName = tempMarketName.replaceAll(`{%${ item.name }}`, item.value);
+        tempMarketName = tempMarketName.replaceAll(`{${item.name}}`, item.value);
+        tempMarketName = tempMarketName.replaceAll(`{!${item.name}}`, item.value);
+        tempMarketName = tempMarketName.replaceAll(`{%${item.name}}`, item.value);
       });
     }
   }
@@ -243,7 +243,7 @@ export const getMatchTime = (matchTime = '') => {
   } else if (matchDate.isTomorrow()) {
     dayString = i18next.t('HOME.TOMMOROW');
   } else if (days < 3) {
-    dayString = `In ${ days } days`;
+    dayString = `In ${days} days`;
   } else {
     dayString = matchDate.format('MMM	D');
   }
@@ -258,7 +258,7 @@ export const checkIs2Column = (marketSpecifier = '') => {
   let is2Column = false;
   const parsedMarketSpecifier = JSON.parse(marketSpecifier) || null;
   for (let specifierCount = 0; specifierCount < parsedMarketSpecifier.length; specifierCount += 1) {
-    const specifier = parsedMarketSpecifier[ specifierCount ];
+    const specifier = parsedMarketSpecifier[specifierCount];
     if (specifier) {
       const specifierName = specifier?.name;
       const specifierType = specifier?.type;
@@ -279,10 +279,10 @@ export const checkIs2Column = (marketSpecifier = '') => {
 export const getHomeMarket = (markets = []) => {
   if (!markets.length) return null;
   let market = null;
-  const homeMarkets = [ '1' ];
+  const homeMarkets = ['1'];
   for (let count = 0; count < markets.length; count += 1) {
-    const mrkt = markets[ count ];
-    if (homeMarkets.includes(`${ mrkt?.matchMarket?.providerMarketId }`)) {
+    const mrkt = markets[count];
+    if (homeMarkets.includes(`${mrkt?.matchMarket?.providerMarketId}`)) {
       market = mrkt;
       break;
     }
@@ -295,7 +295,7 @@ export const isOddActive = (bets = [], odd = null, isLive = false) => {
   if (!bets.length || !odd) return false;
   let isActive = false;
   for (let count = 0; count < bets.length; count += 1) {
-    const bet = bets[ count ];
+    const bet = bets[count];
     if (
       bet.matchMarketId === odd.matchMarketId &&
       bet.providerOutcomeId === odd.providerOutcomeId &&
@@ -335,7 +335,7 @@ export const oddConvertor = (format, odd) => {
       const div = gcd(nu, de);
       nu /= div;
       de /= div;
-      return `${ nu }/${ de }`;
+      return `${nu}/${de}`;
     }
     if (format === ODDS_FORMAT.US) {
       let val;
@@ -349,9 +349,9 @@ export const oddConvertor = (format, odd) => {
         val = Math.round(new Decimal(new Decimal(oddVal).minus(1)).times(100));
       }
       if (val >= 0) {
-        return `+${ val }`;
+        return `+${val}`;
       }
-      return `-${ Math.abs(val) }`;
+      return `-${Math.abs(val)}`;
     }
   } catch {
     return ERROR_SIGN;
@@ -367,21 +367,21 @@ export const getEventTeams = (teams = null) => {
   if (!teams) return { awayTeam, homeTeam, homeTeamName, awayTeamName };
 
   for (let count = 0; teams.length > count; count += 1) {
-    if (teams[ count ]?.type === 'away') {
-      awayTeam = teams[ count ];
+    if (teams[count]?.type === 'away') {
+      awayTeam = teams[count];
     }
-    if (teams[ count ]?.type === 'home') {
-      homeTeam = teams[ count ];
+    if (teams[count]?.type === 'home') {
+      homeTeam = teams[count];
     }
   }
 
-  awayTeamName = awayTeam?.team?.teamName?.[ i18next.language ] || '';
-  homeTeamName = homeTeam?.team?.teamName?.[ i18next.language ] || '';
+  awayTeamName = awayTeam?.team?.teamName?.[i18next.language] || '';
+  homeTeamName = homeTeam?.team?.teamName?.[i18next.language] || '';
   return { awayTeam, homeTeam, homeTeamName, awayTeamName };
 };
 
 export const getFinalScore = (scores = []) => {
-  let tempFinalScore = [ '-', '-' ];
+  let tempFinalScore = ['-', '-'];
 
   if (!scores.length || !scores) return tempFinalScore;
 
@@ -401,11 +401,11 @@ const groupMarketOutcomes = (market) => {
     tempMarkets.push(obj);
   });
   tempMarkets = tempMarkets.sort((ele1, ele2) => {
-    const outcome1Specifier = ele1?.outcome[ 0 ]?.specialBetValue?.split('=')?.[ 1 ] || 1;
-    const outcome2Specifier = ele2?.outcome[ 0 ].specialBetValue?.split('=')?.[ 1 ] || 0;
+    const outcome1Specifier = ele1?.outcome[0]?.specialBetValue?.split('=')?.[1] || 1;
+    const outcome2Specifier = ele2?.outcome[0].specialBetValue?.split('=')?.[1] || 0;
     if (outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
-      const [ aFirst, aSecond ] = outcome1Specifier.split(':').map(Number);
-      const [ bFirst, bSecond ] = outcome2Specifier.split(':').map(Number);
+      const [aFirst, aSecond] = outcome1Specifier.split(':').map(Number);
+      const [bFirst, bSecond] = outcome2Specifier.split(':').map(Number);
       return aFirst - bFirst || aSecond - bSecond;
     }
 
@@ -415,11 +415,11 @@ const groupMarketOutcomes = (market) => {
 };
 
 export const formatMarkets = (markets) => {
-  let tempMarkets = [ ...markets ];
+  let tempMarkets = [...markets];
   markets.forEach((market, index) => {
     const specifier = JSON.parse(market.matchMarket.specifier);
     const isStringHcp =
-      market?.matchMarket?.specifier && specifier?.[ 0 ]?.name === 'hcp' && specifier?.[ 0 ]?.type === 'string';
+      market?.matchMarket?.specifier && specifier?.[0]?.name === 'hcp' && specifier?.[0]?.type === 'string';
     if (isStringHcp) {
       tempMarkets.splice(index, 1);
       const groupedMarkets = groupMarketOutcomes(market);
@@ -430,7 +430,7 @@ export const formatMarkets = (markets) => {
 };
 
 export const formatMarket = (market) => {
-  let tempMarket = [ market ];
+  let tempMarket = [market];
   let splitMarket = false;
   const specifier = JSON.parse(market.matchMarket.specifier);
   // if (specifier?.[ 0 ]?.name === 'hcp' && specifier?.[ 0 ]?.type === 'string') {
@@ -456,9 +456,9 @@ export const formatMarket = (market) => {
 };
 
 const updateBetstopOutcomes = (outcomes = [], messageNumber = '') => {
-  const currentOutcomes = [ ...outcomes ];
+  const currentOutcomes = [...outcomes];
   for (let oddCount = 0; oddCount < currentOutcomes.length; oddCount += 1) {
-    currentOutcomes[ oddCount ] = { ...currentOutcomes[ oddCount ], messageNumber, active: false };
+    currentOutcomes[oddCount] = { ...currentOutcomes[oddCount], messageNumber, active: false };
   }
   return currentOutcomes;
 };
@@ -487,7 +487,7 @@ export const updateMatchMarket = (
     }
     if (newMarket) {
       for (let marketCount = 0; marketCount < newMarket.length; marketCount += 1) {
-        const nMarket = newMarket[ marketCount ];
+        const nMarket = newMarket[marketCount];
         if (currentMarket?.matchMarketId === nMarket?.match_market_id) {
           currentMarket.status = nMarket.status;
           currentMarket.isMarketActive = nMarket.is_market_active;
@@ -516,25 +516,25 @@ export const updateMatchMarket = (
     return { markets: currentMarket, isMarketUpdated: true };
   }
   if (
-    `${ currentMarket?.matchMarket?.marketId }` === `${ newMarket?.marketId }` &&
-    `${ currentMarket?.matchMarket?.providerMarketId }` === `${ newMarket?.market?.providerMarketId }`
+    `${currentMarket?.matchMarket?.marketId}` === `${newMarket?.marketId}` &&
+    `${currentMarket?.matchMarket?.providerMarketId}` === `${newMarket?.market?.providerMarketId}`
   ) {
     isMarketUpdated = true;
-    const currentOutcomes = [ ...currentMarket.outcome ];
+    const currentOutcomes = [...currentMarket.outcome];
     const newOutcomes = newMarket?.outcomes || [];
 
     for (let newOddCount = 0; newOddCount < newOutcomes.length; newOddCount += 1) {
-      const newOutcome = newOutcomes[ newOddCount ];
+      const newOutcome = newOutcomes[newOddCount];
       for (let oddCount = 0; oddCount < currentMarket?.outcome.length; oddCount += 1) {
-        const outcome = currentMarket?.outcome[ oddCount ];
+        const outcome = currentMarket?.outcome[oddCount];
         if (
-          `${ outcome?.providerOutcomeId }` === `${ newOutcome?.providerOutcomeId }` &&
-          `${ outcome?.outcomeId }` === `${ newOutcome?.outcomeId }` &&
-          `${ outcome?.specialBetValue }` === `${ newOutcome?.specialBetValue }`
+          `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
+          `${outcome?.outcomeId}` === `${newOutcome?.outcomeId}` &&
+          `${outcome?.specialBetValue}` === `${newOutcome?.specialBetValue}`
         ) {
-          if (Number(currentOutcomes?.[ oddCount ]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)) {
-            currentOutcomes[ oddCount ] = {
-              ...currentOutcomes[ oddCount ],
+          if (Number(currentOutcomes?.[oddCount]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)) {
+            currentOutcomes[oddCount] = {
+              ...currentOutcomes[oddCount],
               active: newOutcome?.active,
               odd: newOutcome?.odd,
               isSettled: newOutcome?.isSettled,
@@ -576,7 +576,7 @@ export const updateDashboardMatches = (match, socketData) => {
       messageNumber,
     } = socketData;
 
-    if (`${ tempMatch.matchId }` === `${ matchId }`) {
+    if (`${tempMatch.matchId}` === `${matchId}`) {
       if (matchMarkets) {
         // console.log(matchMarkets, matchId, 'isMarketUpdated')
         // console.log(tempMatch.matchMarkets,matchId, 'isMarketUpdated')
@@ -634,21 +634,21 @@ export const updateSingleMatchMarket = (
   if ((!newMarket || !newMarket?.market) && !type) {
     return { tempMarkets: currentMarkets, isMarketUpdated: false, marketIds };
   }
-  const tempMarketIds = [ ...marketIds ];
+  const tempMarketIds = [...marketIds];
   const tempMarkets = { ...currentMarkets };
 
   if (!type) {
     const marketKey = newMarket?.matchMarketId;
-    const market = currentMarkets?.[ marketKey ] || null;
+    const market = currentMarkets?.[marketKey] || null;
 
     if (market) {
       isMarketUpdated = true;
       let currentMarket = market;
-      const currentOutcomes = [ ...currentMarket.outcome ];
+      const currentOutcomes = [...currentMarket.outcome];
       const newOutcomes = newMarket?.outcomes || [];
       // console.log(newMarket, newOutcomes?.[ 0 ]?.specialBetValue, 'specialBetValue');
       for (let newOutCount = 0; newOutCount < newOutcomes.length; newOutCount += 1) {
-        const newOutcome = newOutcomes[ newOutCount ];
+        const newOutcome = newOutcomes[newOutCount];
         let currentOutcomeIndex = -1;
         // const currentOutcomeIndex = currentMarket?.outcome?.findIndex(
         //   (outcome) =>
@@ -657,11 +657,11 @@ export const updateSingleMatchMarket = (
         //     compareInString(outcome?.specialBetValue, newOutcome?.specialBetValue)
         // );
         for (let oddCount = 0; oddCount < currentMarket?.outcome.length; oddCount += 1) {
-          const outcome = currentMarket?.outcome[ oddCount ];
+          const outcome = currentMarket?.outcome[oddCount];
           if (
-            `${ outcome?.providerOutcomeId }` === `${ newOutcome?.providerOutcomeId }` &&
-            `${ outcome?.outcomeId }` === `${ newOutcome?.outcomeId }` &&
-            `${ outcome?.specialBetValue }` === `${ newOutcome?.specialBetValue }`
+            `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
+            `${outcome?.outcomeId}` === `${newOutcome?.outcomeId}` &&
+            `${outcome?.specialBetValue}` === `${newOutcome?.specialBetValue}`
           ) {
             currentOutcomeIndex = oddCount;
             break;
@@ -675,10 +675,10 @@ export const updateSingleMatchMarket = (
           //   'currentOutcomes'
           // );
           if (
-            Number(currentOutcomes?.[ currentOutcomeIndex ]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)
+            Number(currentOutcomes?.[currentOutcomeIndex]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)
           ) {
-            currentOutcomes[ currentOutcomeIndex ] = {
-              ...currentOutcomes[ currentOutcomeIndex ],
+            currentOutcomes[currentOutcomeIndex] = {
+              ...currentOutcomes[currentOutcomeIndex],
               active: newOutcome.active,
               odd: newOutcome.odd,
               isSettled: newOutcome.isSettled,
@@ -701,11 +701,11 @@ export const updateSingleMatchMarket = (
         isMarketActive: newMarket?.isMarketActive,
         outcome: currentOutcomes,
       };
-      tempMarkets[ marketKey ] = currentMarket;
+      tempMarkets[marketKey] = currentMarket;
     } else {
       isMarketUpdated = true;
       tempMarketIds.push(marketKey);
-      tempMarkets[ marketKey ] = {
+      tempMarkets[marketKey] = {
         matchMarketId: newMarket?.matchMarketId,
         status: newMarket?.status,
         isSettled: newMarket?.isSettled,
@@ -725,12 +725,12 @@ export const updateSingleMatchMarket = (
   if (type === 'betstop') {
     if (group === 'all') {
       for (let idCount = 0; idCount < marketIds.length; idCount += 1) {
-        const currentMarket = currentMarkets?.[ marketIds?.[ idCount ] ] || null;
+        const currentMarket = currentMarkets?.[marketIds?.[idCount]] || null;
         if (currentMarket) {
           const currentOutcomes = updateBetstopOutcomes(currentMarket.outcome, messageNumber);
           // console.log(currentOutcomes, messageNumber, 'updateBetstopOutcomes')
           isMarketUpdated = true;
-          tempMarkets[ marketIds?.[ idCount ] ] = {
+          tempMarkets[marketIds?.[idCount]] = {
             ...currentMarket,
             status: 'inactive',
             isMarketActive: 0,
@@ -740,12 +740,12 @@ export const updateSingleMatchMarket = (
       }
     } else {
       for (let marketCount = 0; marketCount < newMarket.length; marketCount += 1) {
-        const nMarket = newMarket?.[ marketCount ];
-        const currentMarket = currentMarkets?.[ nMarket?.match_market_id ] || null;
+        const nMarket = newMarket?.[marketCount];
+        const currentMarket = currentMarkets?.[nMarket?.match_market_id] || null;
         if (currentMarket) {
           const currentOutcomes = updateBetstopOutcomes(currentMarket.outcome, messageNumber);
           isMarketUpdated = true;
-          tempMarkets[ nMarket?.match_market_id ] = {
+          tempMarkets[nMarket?.match_market_id] = {
             ...currentMarket,
             status: nMarket?.status,
             isMarketActive: nMarket?.is_market_active,
@@ -761,7 +761,7 @@ export const updateSingleMatchMarket = (
 export const isAllOutcomesLocked = (outcomes) => {
   let active = false;
   for (let count = 0; count < outcomes.length; count += 1) {
-    if (outcomes[ count ]?.active) {
+    if (outcomes[count]?.active) {
       active = true;
       break;
     }

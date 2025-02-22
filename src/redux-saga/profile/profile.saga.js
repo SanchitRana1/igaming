@@ -6,7 +6,9 @@ import {
   fetchUserService,
   updateUserProfileService,
   uploadProfilePicService,
-} from '../../network/services/profile.service';
+} from '@network/services/profile.service';
+import { openWarningToaster, openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
+import { translateLanguage } from '@translation';
 import {
   changePasswordStart,
   fetchUserStart,
@@ -27,8 +29,6 @@ import {
   deleteProfilePicSuccess,
   deleteProfilePicFailure,
 } from './profile.redux';
-import { translateLanguage } from '../../translation';
-import { openWarningToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
 
 export function* fetchProfileWorker(action) {
   try {

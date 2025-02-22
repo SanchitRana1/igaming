@@ -1,4 +1,4 @@
-import { METHOD_TYPES } from '../../constants';
+import { METHOD_TYPES } from '@utils/constants';
 import { clients, microServices } from './microservice/index';
 
 const axiosInstanceService = (method, uri, data = {}, configs = {}) => {

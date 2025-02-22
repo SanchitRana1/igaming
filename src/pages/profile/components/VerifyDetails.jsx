@@ -8,7 +8,7 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import DocumentUpload from '../../../components/Common_UI/DocumentUpload/DocumentUpload';
 import { getKycDataStart, getKycURLStart } from '@reduxSaga/kyc/kyc.redux';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
-import { KYC_STATUS } from '@constants';
+import { KYC_STATUS } from '@utils/constants';
 
 const VerifyDetails = () => {
   const dispatch = useDispatch();

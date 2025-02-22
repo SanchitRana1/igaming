@@ -1,12 +1,12 @@
 import { createSlice, current } from '@reduxjs/toolkit';
 import Decimal from 'decimal.js-light';
+import { ODDS_FORMAT } from '@utils/constants';
 import {
   getPossibleWinTotalOddsBetamount,
   validateLimits,
   updateBetslipDataWithCurrency,
 } from '../../../helpers/sportsbook-redux-saga-helper';
 import isBetEqual from '../../../helpers/isBetEqual';
-import { ODDS_FORMAT } from '../../../constants';
 
 const initialState = {
   loading: false,
@@ -50,7 +50,7 @@ const betslipSlice = createSlice({
       const minBet = Number(state?.limits?.minBet || 0);
       state.bets = tempBets.filter((item) => item.matchMarketId !== bet.matchMarketId && item.matchId !== bet.matchId);
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
-        [ { ...bet, stake: minBet.toFixed(9), error: '' }, ...state.bets ],
+        [{ ...bet, stake: minBet.toFixed(9), error: '' }, ...state.bets],
         state.isCombo,
         state.comboStake
       );
@@ -116,7 +116,7 @@ const betslipSlice = createSlice({
       state.success = initialState.success;
     },
     addStakeInBet: (state, action) => {
-      state.bets[ action.payload.index ].stake = action.payload?.stake;
+      state.bets[action.payload.index].stake = action.payload?.stake;
       // state.bets[ action.payload.index ].error = validateBetAmountStake(action.payload?.stake);
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
         state.bets,
@@ -126,11 +126,11 @@ const betslipSlice = createSlice({
       state.potentialWin = winAmount;
       state.totalWageredAmount = betAmount;
       state.totalOdds = totalOdds;
-      state.bets[ action.payload.index ].error = validateLimits(
+      state.bets[action.payload.index].error = validateLimits(
         {
           betStake: action.payload?.stake,
-          oddValue: state.bets[ action.payload.index ]?.odds,
-          winAmount: new Decimal(Number(state.bets[ action.payload.index ]?.odds)).times(Number(action.payload?.stake)),
+          oddValue: state.bets[action.payload.index]?.odds,
+          winAmount: new Decimal(Number(state.bets[action.payload.index]?.odds)).times(Number(action.payload?.stake)),
         },
         state.limits,
         state.oddFormat
@@ -280,12 +280,12 @@ const betslipSlice = createSlice({
       const matchId = action.payload?.matchId || null;
 
       for (let betIndex = 0; betIndex < state.bets.length; betIndex += 1) {
-        const bet = { ...state.bets[ betIndex ] };
+        const bet = { ...state.bets[betIndex] };
 
         if (matchId === bet?.matchId) {
           bet.betStatus = action.payload?.betStatus;
           bet.marketStatus = action.payload?.marketStatus;
-          state.bets[ betIndex ] = bet;
+          state.bets[betIndex] = bet;
           break;
         }
         if (
@@ -301,7 +301,7 @@ const betslipSlice = createSlice({
           bet.status = newOutcome?.active;
           bet.betStatus = newOutcome?.betStatus;
           bet.marketStatus = newOutcome?.marketStatus;
-          state.bets[ betIndex ] = bet;
+          state.bets[betIndex] = bet;
           const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
             state.bets,
             state.isCombo,
@@ -338,7 +338,7 @@ const betslipSlice = createSlice({
       const bet = action.payload.bet;
       state.quickBetLoading = {
         ...state.quickBetLoading,
-        [ `${ bet.sportId }^${ bet.matchId }^${ bet.matchMarketId }^${ bet.outcomeId }` ]: {
+        [`${bet.sportId}^${bet.matchId}^${bet.matchMarketId}^${bet.outcomeId}`]: {
           loading: true,
           error: false,
         },
@@ -346,20 +346,20 @@ const betslipSlice = createSlice({
     },
     placeQuickBetSuccess: (state, action) => {
       const bet = action.payload.bet;
-      delete state.quickBetLoading[ `${ bet.sportId }^${ bet.matchId }^${ bet.matchMarketId }^${ bet.outcomeId }` ];
+      delete state.quickBetLoading[`${bet.sportId}^${bet.matchId}^${bet.matchMarketId}^${bet.outcomeId}`];
     },
     placeQuickBetFailure: (state, action) => {
       const bet = action.payload?.bet;
       state.quickBetLoading = {
         ...state.quickBetLoading,
-        [ `${ bet.sportId }^${ bet.matchId }^${ bet.matchMarketId }^${ bet.outcomeId }` ]: {
+        [`${bet.sportId}^${bet.matchId}^${bet.matchMarketId}^${bet.outcomeId}`]: {
           loading: false,
           error: true,
         },
       };
     },
     removeQuickBetLoadingState: (state, action) => {
-      delete state.quickBetLoading[ action.payload?.loadingKey ];
+      delete state.quickBetLoading[action.payload?.loadingKey];
     },
     updateCurrencyAmount: (state, action) => {
       const { displayInFiat, activeWallet, activeFiatWallet } = action.payload;

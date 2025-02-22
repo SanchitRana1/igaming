@@ -3,8 +3,8 @@ import './VIPStyle.scss';
 import { Box, Typography } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
-const VIPSection = ({ vipSectionRow, titleText, paraText, btnText, cardContent }) => {
-  console.log();
+const VIPSection = (props) => {
+  const { vipSectionRow, titleText, paraText, btnText, cardContent } = props;
 
   return (
     <Box className={`vip-section ${vipSectionRow ? 'vip-section-row' : ''}`}>

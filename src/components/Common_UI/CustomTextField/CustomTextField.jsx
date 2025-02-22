@@ -412,7 +412,7 @@ const CustomTextField = ({
     }
 
     default: {
-      console.error('Invalid inputType provided:', inputType); // Log error for debugging
+      // console.error('Invalid inputType provided:', inputType); // Log error for debugging
       return null; // Return null as a fallback
     }
   }

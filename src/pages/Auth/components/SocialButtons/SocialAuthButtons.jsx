@@ -44,25 +44,25 @@ const SocialAuthButtons = ({ login = false }) => {
       disabled: false,
       buttonTitle: t('google'),
       onClick: () => handleGoogleLogin(),
-      src: '../../../../public/assets/images/stock-images/gmail-logo.webp',
+      src: '../../../../assets/images/stock-images/gmail-logo.webp',
     },
     {
       disabled: false,
       buttonTitle: t('twitch'),
       onClick: () => handleTwitchLogin(),
-      src: '../../../../public/assets/images/stock-images/twitch-logo.webp',
+      src: '../../../../assets/images/stock-images/twitch-logo.webp',
     },
     {
       disabled: metamaskLoading,
       buttonTitle: t('metamask'),
       onClick: handleMetaMaskLogin,
-      src: '../../../../public/assets/images/stock-images/metamask-logo.webp',
+      src: '../../../../assets/images/stock-images/metamask-logo.webp',
     },
     {
       disabled: phantomLoading,
       buttonTitle: t('phantom'),
       onClick: handlePhantomLogin,
-      src: '../../../../public/assets/images/stock-images/phantom-logo.webp',
+      src: '../../../../assets/images/stock-images/phantom-logo.webp',
     },
   ];
 

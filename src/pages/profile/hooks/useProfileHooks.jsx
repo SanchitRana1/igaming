@@ -66,7 +66,7 @@ const useProfileHooks = () => {
   const renderGenderList = useMemo(() => {
     const result = genderList?.map((genderItems) => ({ ...genderItems, label: t(genderItems.label) }));
     return result || [];
-  }, [genderList, t]);
+  }, [t]);
 
   useEffect(() => {
     dispatch(fetchUserStart());

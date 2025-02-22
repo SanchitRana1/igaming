@@ -3,17 +3,8 @@ import PropTypes from 'prop-types';
 import './AccountContentCardStyle.scss';
 import { Avatar, Card, CardActions, CardContent, CardHeader, CardMedia, Typography } from '@mui/material';
 
-const AccountContentCard = ({
-  avatarContent,
-  actionElement,
-  title,
-  subheader,
-  image,
-  altText,
-  children,
-  cardActions,
-}) => {
-  console.log();
+const AccountContentCard = (props) => {
+  const { avatarContent, actionElement, title, subheader, image, altText, children, cardActions } = props;
 
   return (
     <Card className="account-content-card">

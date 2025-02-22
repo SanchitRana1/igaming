@@ -2,8 +2,8 @@ import { Typography } from '@mui/material';
 import React from 'react';
 import { CustomErrorComponentWrapper } from './style';
 
-const CustomErrorComponent = ({ text }) => {
-  console.log();
+const CustomErrorComponent = (props) => {
+  const { text } = props;
 
   return (
     <CustomErrorComponentWrapper>

@@ -1,4 +1,5 @@
 import { put, select, takeEvery, takeLatest } from 'redux-saga/effects';
+import { BET_FILTER, MY_BETS_TRANSACTION_LIMIT } from '@utils/constants';
 import { formatDateFilter } from '../../../helpers/sportsbook-redux-saga-helper';
 import {
   getMyBetsStart,
@@ -17,10 +18,9 @@ import {
   getMyBetsService,
 } from '../../../network/services/sportsbook.service';
 import { notifyError } from '../../../helpers/helper';
-import { BET_FILTER, MY_BETS_TRANSACTION_LIMIT } from '../../../constants';
 
 function* mybetsWatcher() {
-  yield takeEvery([ getMyBetsStart.type, getCashoutStart.type ], myBetsWorker);
+  yield takeEvery([getMyBetsStart.type, getCashoutStart.type], myBetsWorker);
   yield takeLatest(cashoutStart.type, cashoutWorker);
 }
 

@@ -1,24 +1,40 @@
 import { put, takeLatest } from 'redux-saga/effects';
 import {
+  fetchAllCurrencyTypesService,
+  getDepositService,
+  getValidateWidrawal,
+  getWithdrawRequest,
+  convertActualAmoutService,
+} from '@network/services/transactions.service';
+import { notifyError } from '@helpers/helper';
+import { removeAuthToken } from '@utils/tokenOps';
+import {
+  openWarningToaster,
+  openSuccessToaster,
+  openErrorToaster,
+} from '@network/interceptors/handlers/toaster.helpers';
+import { translateLanguage } from '@translation';
+import {
   fetchAllCurrencyStart,
   fetchAllCurrencySuccess,
   fetchAllCurrencyFailure,
   depositStart,
   depositSuccess,
   depositFailure,
+  validateAddressStart,
+  validateAddressSuccess,
+  validateAddressFailure,
+  withdrawalRequestStart,
+  withdrawalRequestFailure,
+  withdrawalRequestSuccess,
+  convetActualAmountStart,
+  convertedActualAmountFailure,
+  convertActualAmountSuccess,
 } from './transactions.redux';
-import { fetchAllCurrencyTypesService, getDepositService } from '../../network/services/transactions.service';
-import { notifyError } from '../../helpers/helper';
-import { removeAuthToken } from '../../utils/tokenOps';
 
-function* transactionWatcher() {
-  yield takeLatest(fetchAllCurrencyStart.type, fetchAllCurrencyWorker);
-  yield takeLatest(depositStart.type, depositWorker);
-}
 function* depositWorker(action) {
-  const api = getDepositService;
   try {
-    const data = yield api(action?.payload);
+    const data = yield getDepositService(action?.payload);
     if (data) {
       yield put(
         depositSuccess({
@@ -37,9 +53,8 @@ function* depositWorker(action) {
   }
 }
 function* fetchAllCurrencyWorker() {
-  const api = fetchAllCurrencyTypesService;
   try {
-    const data = yield api();
+    const data = yield fetchAllCurrencyTypesService();
     if (data) {
       yield put(
         fetchAllCurrencySuccess({
@@ -57,4 +72,56 @@ function* fetchAllCurrencyWorker() {
     notifyError(error);
   }
 }
+
+function* validateAddressWorker(action) {
+  try {
+    const result = yield getValidateWidrawal(action.payload?.data);
+    if (result) {
+      yield put(validateAddressSuccess(result));
+      if (result === 'OK') {
+        action?.payload?.dispatch(
+          withdrawalRequestStart({
+            data: {
+              ...action?.payload?.data,
+              fiatAmount: action?.payload?.data?.withdrawalAmount,
+              currency: 'USD',
+            },
+          })
+        );
+      }
+    }
+  } catch (error) {
+    yield put(validateAddressFailure(error));
+    openWarningToaster({ message: translateLanguage('AddressValidationFailed') });
+  }
+}
+
+function* withdrawalRequestWorker(action) {
+  try {
+    const result = yield getWithdrawRequest(action?.payload?.data);
+    yield put(withdrawalRequestSuccess(result));
+    openSuccessToaster({ message: translateLanguage('Withdrawrequestedsuccessfully') });
+  } catch (error) {
+    yield put(withdrawalRequestFailure(error));
+    openErrorToaster({ message: error?.message ?? translateLanguage('Widhrawrequestfailed') });
+  }
+}
+
+function* convertAmountWorker(action) {
+  try {
+    const result = yield convertActualAmoutService(action?.payload);
+    yield put(convertActualAmountSuccess(result?.data?.estimated_amount));
+  } catch (error) {
+    yield put(convertedActualAmountFailure(error));
+  }
+}
+
+function* transactionWatcher() {
+  yield takeLatest(fetchAllCurrencyStart.type, fetchAllCurrencyWorker);
+  yield takeLatest(depositStart.type, depositWorker);
+  yield takeLatest(validateAddressStart.type, validateAddressWorker);
+  yield takeLatest(withdrawalRequestStart.type, withdrawalRequestWorker);
+  yield takeLatest(convetActualAmountStart.type, convertAmountWorker);
+}
+
 export default transactionWatcher;

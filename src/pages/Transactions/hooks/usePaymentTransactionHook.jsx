@@ -1,17 +1,28 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import {
+  fetchAllCurrencyStart,
+  depositStart,
+  convetActualAmountStart,
+  validateAddressStart,
+} from '@reduxSaga/transactions/transactions.redux';
+import { setForgotPasswordData, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
+import DepositDetails from '../components/DepositDetails';
+import WithdrawDetails from '../components/WithdrawDetails';
 
-// import { setBasicFormData } from '@reduxSaga/transactions/transactions.redux';
-import { fetchAllCurrencyStart, depositStart } from '../../../redux-saga/transactions/transactions.redux';
-
-const usePaymentTransactionsHooks = () => {
+const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
   const dispatch = useDispatch();
   const { basicFormData } = useSelector((state) => state.auth);
-  const { allCurrenyTypesLoading, allCurrencyTypes, invoiceUrl, isDepositLoading } = useSelector(
-    (state) => state.transaction
-  );
+  const {
+    allCurrenyTypesLoading,
+    allCurrencyTypes,
+    invoiceUrl,
+    isDepositLoading,
+    convertedAmount,
+    convertAmountLoading,
+  } = useSelector((state) => state.transaction);
 
-  const currencyOptions = allCurrencyTypes?.data?.map((item) => ({ label: item?.name, value: item?.id })) || [];
+  const currencyOptions = allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code })) || [];
   // Create Different state for withdraw or use Formik
   const [selectedValue, setSelectedValue] = useState('');
 
@@ -19,8 +30,12 @@ const usePaymentTransactionsHooks = () => {
     setSelectedValue(event.target.value);
   };
   useEffect(() => {
-    dispatch(fetchAllCurrencyStart());
-  }, [dispatch]);
+    if (getCoutry) dispatch(fetchAllCurrencyStart());
+  }, [dispatch, getCoutry]);
+
+  const getActualAmount = ({ values }) => {
+    dispatch(convetActualAmountStart({ ...values, defaultCurrency: 'USD', extraCharge: true }));
+  };
 
   useEffect(() => {
     if (invoiceUrl) {
@@ -28,13 +43,16 @@ const usePaymentTransactionsHooks = () => {
     }
   }, [invoiceUrl]);
 
-  // const handleBasicFormData = () => {
-  //   const payload = {
-  //     ...basicFormData,
-  //     selectedCurrency: selectedValue,
-  //   };
-  //   dispatch(setBasicFormData(payload));
-  // };
+  const handleWithdrawSubmit = (values) => {
+    dispatch(
+      validateAddressStart({
+        data: { ...values, actualAmount: convertedAmount },
+        dispatch,
+      })
+    );
+    dispatch(setOpenAuthPopup(false));
+    dispatch(setForgotPasswordData(null));
+  };
 
   useEffect(
     () => basicFormData?.selectedCurrency && setSelectedValue(basicFormData?.selectedCurrency),
@@ -44,14 +62,27 @@ const usePaymentTransactionsHooks = () => {
     dispatch(depositStart({ amount: Number(selectedValue) }));
   };
 
+  const linkTabs = [
+    { label: 'Deposit', href: '/deposit' },
+    { label: 'Withdraw', href: '/withdraw' },
+  ];
+
+  // eslint-disable-next-line react/react-in-jsx-scope
+  const linkTabPanels = [{ content: <DepositDetails /> }, { content: <WithdrawDetails /> }];
+
   return {
     currencyOptions,
     selectedValue,
     handleSelectChange,
     allCurrenyTypesLoading,
-    // handleBasicFormData,
     handleDeposit,
     isDepositLoading,
+    getActualAmount,
+    convertAmountLoading,
+    convertedAmount,
+    handleWithdrawSubmit,
+    linkTabs,
+    linkTabPanels,
   };
 };
 
