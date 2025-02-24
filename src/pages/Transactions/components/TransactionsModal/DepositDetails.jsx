@@ -4,7 +4,7 @@ import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextFiel
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { useTranslation } from 'react-i18next';
-import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
+import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 
 const DepositDetails = () => {
   const { t } = useTranslation();
