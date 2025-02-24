@@ -12,22 +12,22 @@ const SecurityDetails = () => {
   const { handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader } = useChangePasswordHooks();
   return (
     <Stack spacing={2.5}>
-      <Formik
-        enableReinitialize
-        initialValues={changePasswordInitialValues}
-        validationSchema={changePasswordSchema(t)}
-        onSubmit={handleChangePasswordSubmit}
+      <AccountContentCard
+        title={t('changePassword')}
+        cardActions={
+          <CustomButton buttonType="primary" type="submit" disabled={changePasswordLoader}>
+            {changePasswordLoader ? <ThreeDotLoader /> : t('save')}
+          </CustomButton>
+        }
       >
-        {({ values, handleChange, handleBlur }) => (
-          <Form autoComplete="off">
-            <AccountContentCard
-              title={t('changePassword')}
-              cardActions={
-                <CustomButton buttonType="primary" type="submit" disabled={changePasswordLoader}>
-                  {changePasswordLoader ? <ThreeDotLoader /> : t('save')}
-                </CustomButton>
-              }
-            >
+        <Formik
+          enableReinitialize
+          initialValues={changePasswordInitialValues}
+          validationSchema={changePasswordSchema(t)}
+          onSubmit={handleChangePasswordSubmit}
+        >
+          {({ values, handleChange, handleBlur }) => (
+            <Form autoComplete="off">
               <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
@@ -69,10 +69,10 @@ const SecurityDetails = () => {
                   />
                 </Grid>
               </Grid>
-            </AccountContentCard>
-          </Form>
-        )}
-      </Formik>
+            </Form>
+          )}
+        </Formik>
+      </AccountContentCard>
     </Stack>
   );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography, useTheme } from '@mui/material';
@@ -23,6 +23,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const theme = useTheme();
   const { t } = useTranslation();
   const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
+  const location = useLocation();
 
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
@@ -49,8 +50,18 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 variants={slideVariants}
                 className="btn-grp-box"
               >
-                <CustomButton onClick={handleCasinoRedirection}>Casino</CustomButton>
-                <CustomButton onClick={handleSportRedirection}>Sports</CustomButton>
+                <CustomButton
+                  onClick={handleCasinoRedirection}
+                  className={location.pathname === '/casino' ? 'active' : ''}
+                >
+                  Casino
+                </CustomButton>
+                <CustomButton
+                  onClick={handleSportRedirection}
+                  className={location.pathname === '/sports' ? 'active' : ''}
+                >
+                  Sports
+                </CustomButton>
               </motion.Box>
             ) : null}
           </Box>

@@ -45,6 +45,7 @@ module.exports = {
   },
   plugins: ['react', 'react-refresh', 'jsx-a11y', 'import', 'css-import-order'],
   rules: {
+    'react/no-array-index-key': 'off',
     'no-nested-ternary': 'off',
     'react/prop-types': 0,
     'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],

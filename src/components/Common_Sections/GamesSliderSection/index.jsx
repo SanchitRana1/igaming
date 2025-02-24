@@ -1,10 +1,31 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import greenDotImage from '@stock-images/green-dot-img.webp';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
+
+const cardAnimation = {
+  initial: {
+    opacity: 0,
+    x: '100vw',
+    y: '100%',
+    scale: 0,
+  },
+  animate: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+  },
+  transition: (index) => ({
+    duration: 0.5,
+    ease: 'easeOut',
+    delay: index * 0.1,
+  }),
+};
 
 const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingText, gamesSlider = [] }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -46,9 +67,15 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
                       {gamesSlider.map((gameCard, index) => (
-                        <Box className="embla__slide" key={gameCard.id || index}>
+                        <motion.div
+                          key={gameCard.id || index}
+                          className="embla__slide"
+                          initial={cardAnimation.initial}
+                          animate={cardAnimation.animate}
+                          transition={cardAnimation.transition(index)}
+                        >
                           {gameCard.gameCardContent}
-                        </Box>
+                        </motion.div>
                       ))}
                     </Box>
                   </Box>

@@ -57,6 +57,11 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
 
         button: {
           padding: `${theme.spacing(0.5, 0.75)} !important`,
+
+          '&.active': {
+            backgroundColor: `${theme.palette.primary.main} !important`,
+            pointerEvents: 'none',
+          },
         },
       },
     },
@@ -166,6 +171,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             borderRadius: theme.spacing(0),
             boxShadow: 'none',
             overflow: 'unset',
+            margin: theme.spacing(0),
 
             '.accordion-header': {
               minHeight: 'unset',

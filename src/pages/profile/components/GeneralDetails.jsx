@@ -31,23 +31,23 @@ const GeneralDetails = () => {
 
   return (
     <Stack spacing={2.5}>
-      {/* personal details */}
-      <Formik
-        enableReinitialize
-        initialValues={renderPersonalDetailsInitialValues}
-        validationSchema={renderUserSignupSchema}
-        onSubmit={(values) => handleProfileSubmit(values, formsTypes?.personalDetails)}
+      {/* PERSONAL DETAILS */}
+      <AccountContentCard
+        title={t('personalDetails')}
+        cardActions={
+          <CustomButton type="submit" buttonType="primary" disabled={isUpdateProfileLoader}>
+            {updateProfileLoader?.[formsTypes?.personalDetails] ? <ThreeDotLoader /> : t('save')}
+          </CustomButton>
+        }
       >
-        {({ values, handleChange, handleBlur, setFieldValue }) => (
-          <Form autoComplete="off">
-            <AccountContentCard
-              title={t('personalDetails')}
-              cardActions={
-                <CustomButton type="submit" buttonType="primary" disabled={isUpdateProfileLoader}>
-                  {updateProfileLoader?.[formsTypes?.personalDetails] ? <ThreeDotLoader /> : t('save')}
-                </CustomButton>
-              }
-            >
+        <Formik
+          enableReinitialize
+          initialValues={renderPersonalDetailsInitialValues}
+          validationSchema={renderUserSignupSchema}
+          onSubmit={(values) => handleProfileSubmit(values, formsTypes?.personalDetails)}
+        >
+          {({ values, handleChange, handleBlur, setFieldValue }) => (
+            <Form autoComplete="off">
               <Grid container spacing={1.5}>
                 <Grid item md={12} xs={12}>
                   <ProfileImageUpload />
@@ -117,28 +117,28 @@ const GeneralDetails = () => {
                   />
                 </Grid>
               </Grid>
-            </AccountContentCard>
-          </Form>
-        )}
-      </Formik>
+            </Form>
+          )}
+        </Formik>
+      </AccountContentCard>
 
-      {/* address */}
-      <Formik
-        enableReinitialize
-        initialValues={renderAddressInitialValue}
-        validationSchema={renderAddressSchema}
-        onSubmit={(values) => handleProfileSubmit(values, formsTypes?.address)}
+      {/* ADDRESS */}
+      <AccountContentCard
+        title={t('address')}
+        cardActions={
+          <CustomButton buttonType="primary" type="submit" disabled={isUpdateProfileLoader}>
+            {updateProfileLoader?.[formsTypes?.address] ? <ThreeDotLoader /> : t('save')}
+          </CustomButton>
+        }
       >
-        {({ values, handleChange, handleBlur }) => (
-          <Form autoComplete="off">
-            <AccountContentCard
-              title={t('address')}
-              cardActions={
-                <CustomButton buttonType="primary" type="submit" disabled={isUpdateProfileLoader}>
-                  {updateProfileLoader?.[formsTypes?.address] ? <ThreeDotLoader /> : t('save')}
-                </CustomButton>
-              }
-            >
+        <Formik
+          enableReinitialize
+          initialValues={renderAddressInitialValue}
+          validationSchema={renderAddressSchema}
+          onSubmit={(values) => handleProfileSubmit(values, formsTypes?.address)}
+        >
+          {({ values, handleChange, handleBlur }) => (
+            <Form autoComplete="off">
               <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
@@ -188,28 +188,28 @@ const GeneralDetails = () => {
                   />
                 </Grid>
               </Grid>
-            </AccountContentCard>
-          </Form>
-        )}
-      </Formik>
+            </Form>
+          )}
+        </Formik>
+      </AccountContentCard>
 
-      {/* Email */}
-      <Formik
-        enableReinitialize
-        initialValues={renderSocialInitialValue}
-        validationSchema={renderEmailSchema}
-        onSubmit={(values) => handleProfileSubmit(values, formsTypes?.email)}
+      {/* EMAIL ADDRESS */}
+      <AccountContentCard
+        title="Email"
+        cardActions={
+          <CustomButton buttonType="primary" disabled>
+            {updateProfileLoader?.[formsTypes?.email] ? <ThreeDotLoader /> : t('confirmEmail')}
+          </CustomButton>
+        }
       >
-        {({ values, handleChange, handleBlur }) => (
-          <Form autoComplete="off">
-            <AccountContentCard
-              title="Email"
-              cardActions={
-                <CustomButton buttonType="primary" disabled>
-                  {updateProfileLoader?.[formsTypes?.email] ? <ThreeDotLoader /> : t('confirmEmail')}
-                </CustomButton>
-              }
-            >
+        <Formik
+          enableReinitialize
+          initialValues={renderSocialInitialValue}
+          validationSchema={renderEmailSchema}
+          onSubmit={(values) => handleProfileSubmit(values, formsTypes?.email)}
+        >
+          {({ values, handleChange, handleBlur }) => (
+            <Form autoComplete="off">
               <Grid container spacing={1.5}>
                 <Grid item md={12} xs={12}>
                   <CustomTextField
@@ -224,28 +224,29 @@ const GeneralDetails = () => {
                   />
                 </Grid>
               </Grid>
-            </AccountContentCard>
-          </Form>
-        )}
-      </Formik>
-      {/* phone number */}
-      <Formik
-        enableReinitialize
-        initialValues={renderPhoneInitialValue}
-        validationSchema={renderPhoneNumberSchema}
-        onSubmit={(values) => handleProfileSubmit(values, formsTypes?.phoneNumber)}
+            </Form>
+          )}
+        </Formik>
+      </AccountContentCard>
+
+      {/* PHONE NUMBER */}
+      <AccountContentCard
+        title={t('phoneNumber')}
+        subheader={t('weServiceAvailableCountryCodeList')}
+        cardActions={
+          <CustomButton buttonType="primary" type="submit" disabled={isUpdateProfileLoader}>
+            {updateProfileLoader?.[formsTypes?.phoneNumber] ? <ThreeDotLoader /> : t('save')}
+          </CustomButton>
+        }
       >
-        {({ values, handleChange, handleBlur }) => (
-          <Form autoComplete="off">
-            <AccountContentCard
-              title={t('phoneNumber')}
-              subheader={t('weServiceAvailableCountryCodeList')}
-              cardActions={
-                <CustomButton buttonType="primary" type="submit" disabled={isUpdateProfileLoader}>
-                  {updateProfileLoader?.[formsTypes?.phoneNumber] ? <ThreeDotLoader /> : t('save')}
-                </CustomButton>
-              }
-            >
+        <Formik
+          enableReinitialize
+          initialValues={renderPhoneInitialValue}
+          validationSchema={renderPhoneNumberSchema}
+          onSubmit={(values) => handleProfileSubmit(values, formsTypes?.phoneNumber)}
+        >
+          {({ values, handleChange, handleBlur }) => (
+            <Form autoComplete="off">
               <Grid container spacing={1.5}>
                 <Grid item md={6} xs={12}>
                   <CustomTextField
@@ -271,10 +272,10 @@ const GeneralDetails = () => {
                   />
                 </Grid>
               </Grid>
-            </AccountContentCard>
-          </Form>
-        )}
-      </Formik>
+            </Form>
+          )}
+        </Formik>
+      </AccountContentCard>
     </Stack>
   );
 };
