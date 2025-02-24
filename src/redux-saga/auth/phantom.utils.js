@@ -48,18 +48,14 @@ export default class Phantom {
         }
       } catch (error) {
         // console.log('phantom Error', error);
-        return {
-          error,
-        };
+        throw new Error(error.message);
       }
     } else {
       // if (isMobile) {
       //   this.connectMetamaskMobile();
       //   return { data: "REDIRECTED_TO_MOBILE_APP" };
       // }
-      return {
-        error: Error('Please install the phantom extension'),
-      };
+      throw new Error('Please install the phantom extension');
     }
   }
 

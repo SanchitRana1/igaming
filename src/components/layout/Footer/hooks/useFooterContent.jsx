@@ -25,11 +25,10 @@ const useFooterContent = () => {
     const groupedData = _.groupBy(allCms, 'pageType');
     const transformedArray = Object.entries(groupedData).map(([key, items]) => ({
       category: pageTypeMap[key] || key.toUpperCase(), // Rename category using mapping or default to uppercase
-      items: items.map((item) => ({ ...item })), // Keep items as is
+      items: items.filter((item) => item.footerDisplay).map((item) => ({ ...item })), // Keep items as is
     }));
     return transformedArray;
   }, [allCms]);
-
   return {
     allCms,
     FormattedCms,

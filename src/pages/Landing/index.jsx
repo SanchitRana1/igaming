@@ -31,6 +31,7 @@ const Landing = () => {
           bgImgSrc={landingSimpleBannerContent.content[0].bgImgSrc}
           onClick={openSignUpPopup}
           isButtonVisible={!isLoggedIn}
+          buttonType="secondary"
         />
 
         <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} />
@@ -43,6 +44,7 @@ const Landing = () => {
           bgImgSrc={landingSimpleBannerContent.content[1].bgImgSrc}
           onClick={openSignUpPopup}
           isButtonVisible={!isLoggedIn}
+          buttonType="primary"
         />
 
         <VIPSection
