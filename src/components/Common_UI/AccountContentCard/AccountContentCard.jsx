@@ -1,13 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import './AccountContentCardStyle.scss';
-import { Avatar, Card, CardActions, CardContent, CardHeader, CardMedia, Typography } from '@mui/material';
+import { Avatar, CardActions, CardContent, CardHeader, CardMedia, Typography } from '@mui/material';
+import CardWrapper from './style';
 
 const AccountContentCard = (props) => {
   const { avatarContent, actionElement, title, subheader, image, altText, children, cardActions } = props;
 
   return (
-    <Card className="account-content-card">
+    <CardWrapper className="account-content-card">
       <CardHeader
         avatar={avatarContent && <Avatar className="account-content-card-header-avatar">{avatarContent}</Avatar>}
         action={actionElement}
@@ -28,7 +28,7 @@ const AccountContentCard = (props) => {
       )}
       <CardContent className="account-content-card-body">{children}</CardContent>
       {cardActions && <CardActions className="account-content-card-actions">{cardActions}</CardActions>}
-    </Card>
+    </CardWrapper>
   );
 };
 

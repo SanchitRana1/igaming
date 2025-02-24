@@ -44,6 +44,10 @@ const theme = createTheme({
       main: 'rgb(138, 144, 255)',
       mainOpacity: '138, 144, 255',
     },
+    vistaBlue: {
+      main: 'rgb(128, 164, 223)',
+      mainOpacity: '128, 164, 223',
+    },
     liberty: {
       main: 'rgb(84, 89, 183)',
       mainOpacity: '84, 89, 183',
@@ -81,8 +85,8 @@ const theme = createTheme({
       mainOpacity: '244, 67, 54',
     },
     warning: {
-      main: 'rgb(255, 122, 0)',
-      mainOpacity: '255, 122, 0',
+      main: 'rgb(255, 167, 38)',
+      mainOpacity: '255, 167, 38',
     },
     info: {
       main: 'rgb(41, 182, 246)',

@@ -1,5 +1,4 @@
 import React from 'react';
-import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
 import { Form, Formik } from 'formik';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';

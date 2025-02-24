@@ -1,5 +1,4 @@
 import React from 'react';
-import '../ProfileSectionStyle.scss';
 import { Grid, Stack } from '@mui/material';
 import dayjs from 'dayjs';
 import { Formik, Form } from 'formik';
