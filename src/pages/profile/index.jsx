@@ -7,6 +7,7 @@ import VerifyDetails from './components/VerifyDetails';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import SettingIcon from '../../assets/icons/Setting';
 import ProfileWrapper from './style';
+import CommonWrapper from '../style';
 
 const linkTabs = [
   { label: 'General', href: '/general' },
@@ -24,22 +25,24 @@ const ProfileSection = () => {
   const isSmallScreen = useMediaQuery('(max-width: 900px)');
 
   return (
-    <ProfileWrapper className="profile-wrapper">
-      <Box className="account-section">
-        <Box className="account-wrap">
-          <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Settings" />
+    <CommonWrapper className="common-wrapper">
+      <ProfileWrapper className="profile-wrapper">
+        <Box className="account-section">
+          <Box className="account-wrap">
+            <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Settings" />
 
-          <CustomTabs
-            tabs={linkTabs}
-            tabPanels={linkTabPanels}
-            defaultValue={0}
-            useButtonTabs={false}
-            orientation={isSmallScreen ? 'horizontal' : 'vertical'}
-            className="account-tabs-wrapper"
-          />
+            <CustomTabs
+              tabs={linkTabs}
+              tabPanels={linkTabPanels}
+              defaultValue={0}
+              useButtonTabs={false}
+              orientation={isSmallScreen ? 'horizontal' : 'vertical'}
+              className="account-tabs-wrapper"
+            />
+          </Box>
         </Box>
-      </Box>
-    </ProfileWrapper>
+      </ProfileWrapper>
+    </CommonWrapper>
   );
 };
 

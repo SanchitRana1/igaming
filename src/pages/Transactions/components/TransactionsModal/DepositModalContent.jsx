@@ -6,7 +6,7 @@ import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { useTranslation } from 'react-i18next';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 
-const DepositDetails = () => {
+const DepositModalContent = () => {
   const { t } = useTranslation();
   const getCoutry = false;
   const { handleSelectChange, selectedValue, handleDeposit, isDepositLoading } = usePaymentTransactionsHooks({
@@ -33,4 +33,4 @@ const DepositDetails = () => {
   );
 };
 
-export default DepositDetails;
+export default DepositModalContent;

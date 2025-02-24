@@ -20,9 +20,9 @@ const linkGamesTab = [
 ];
 const linkGamesTabPanel = [
   { content: <LobbyTabContent /> },
-  { content: 'My Bets' },
-  { content: 'Favourites' },
-  { content: 'Starting Soon' },
+  { content: <LobbyTabContent /> },
+  { content: <LobbyTabContent /> },
+  { content: <LobbyTabContent /> },
 ];
 
 const Home = () => (

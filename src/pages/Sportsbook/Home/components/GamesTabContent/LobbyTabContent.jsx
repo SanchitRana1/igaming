@@ -10,7 +10,7 @@ const LobbyTabContent = () => {
     <>
       <GamesSliderSection {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]} />
 
-      <SportsbookOdsSection />
+      <SportsbookOdsSection sportsbookAccordion={sportsbookPageTabsTextContent.sportsbookOddsData} />
     </>
   );
 };

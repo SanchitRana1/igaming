@@ -5,6 +5,7 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
   borderRadius: `${theme.spacing(0.5)} !important`,
   boxShadow: 'none',
   overflow: 'hidden',
+  margin: theme.spacing(0),
 
   '.accordion-header': {
     minHeight: 'unset',
@@ -67,6 +68,10 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
   '.accordion-body': {
     borderTop: `1px solid ${theme.palette.policeBlue.main}`,
     padding: theme.spacing(1),
+  },
+
+  '&.Mui-expanded': {
+    margin: theme.spacing(0),
   },
 }));
 

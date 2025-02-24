@@ -30,7 +30,7 @@ export const ROUTE_PATHS = Object.freeze({
   WITHDRAWALS: '/account/withdrawals',
   REFERRALS: '/account/referrals',
   SETTINGS: '/account/settings',
-  TRANSACTIONS: '/account/transactions',
+  TRANSACTIONS: '/transactions',
   CRYPTO: '/crypto',
   PROVIDERS: '/providers',
   PROVIDERS_CATEGORY: '/providers/:providerName',

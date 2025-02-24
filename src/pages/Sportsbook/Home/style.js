@@ -9,6 +9,14 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
       maxWidth: theme.layoutComponent.containerWidth,
       margin: `${theme.spacing(1.75)} auto`,
     },
+
+    '.tabs-wrapper': {
+      '.tabs-box': {
+        '.MuiTabs-root': {
+          width: 'fit-content',
+        },
+      },
+    },
   },
 }));
 

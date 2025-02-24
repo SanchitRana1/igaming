@@ -7,8 +7,8 @@ import {
   validateAddressStart,
 } from '@reduxSaga/transactions/transactions.redux';
 import { setForgotPasswordData, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
-import DepositDetails from '../components/TransactionsModal/DepositDetails';
-import WithdrawDetails from '../components/TransactionsModal/WithdrawDetails';
+import DepositDetails from '../components/TransactionsModal/DepositModalContent';
+import WithdrawDetails from '../components/TransactionsModal/WithdrawModalContent';
 
 const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
   const dispatch = useDispatch();
