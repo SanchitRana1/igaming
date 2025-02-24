@@ -6,8 +6,8 @@ import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextFiel
 // import CustomErrorComponent from '@component/Common_UI/ErrorComponent/CustomErrorComponent';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
-import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
-import { initialValues, withdrawValidationSchema } from '../schema';
+import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
+import { initialValues, withdrawValidationSchema } from '../../schema';
 
 const WithdrawalDetails = () => {
   const { t } = useTranslation();

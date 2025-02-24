@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getAllGamesStart, resetGames } from '../../../../redux-saga/casino/allGames/allGames.redux';
-import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../../constants';
-import notify from '../../../../helpers/notify.helpers';
-import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
+import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
+import { getAllGamesStart, resetGames } from '@reduxSaga/casino/allGames/allGames.redux';
+import notify from '@helpers/notify.helpers';
+import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
 
 const useFetchGames = (t) => {
   const { category = '', categoryId = '', subCategoryId = '', subCategory = '' } = useParams();
@@ -21,7 +21,7 @@ const useFetchGames = (t) => {
     return () => {
       dispatch(resetGames());
     };
-  }, [ categoryId, subCategoryId, dispatch, userData ]);
+  }, [categoryId, subCategoryId, dispatch, userData]);
 
   useEffect(() => {
     let obsTarget = null;
@@ -30,20 +30,20 @@ const useFetchGames = (t) => {
     if ((isLoggedIn && userData) || !isLoggedIn) {
       observer = new IntersectionObserver(
         (entries) => {
-          if (entries[ 0 ].isIntersecting) {
+          if (entries[0].isIntersecting) {
             page.current += 1;
             const resObject = {
               categoriesGames: true,
               initialLoading: page.current === 1,
               isTop: false,
-              category: categoryId ? [ parseInt(categoryId, 10) ] : [],
+              category: categoryId ? [parseInt(categoryId, 10)] : [],
               provider: [],
               limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
               pageNo: page.current,
               loadMoreGames: page.current !== 1,
             };
             if (subCategoryId) {
-              resObject.subCategory = [ parseInt(subCategoryId, 10) ];
+              resObject.subCategory = [parseInt(subCategoryId, 10)];
             }
             dispatch(getAllGamesStart(resObject));
           }
@@ -65,7 +65,7 @@ const useFetchGames = (t) => {
         observer.unobserve(obsTarget);
       }
     };
-  }, [ observerTarget, categoryId, dispatch, subCategoryId, count, categoriesGames, error, isLoggedIn, userData ]);
+  }, [observerTarget, categoryId, dispatch, subCategoryId, count, categoriesGames, error, isLoggedIn, userData]);
 
   const navigateToGame = (gameId, isDemo) => {
     if (!userData && !isDemo) {
@@ -76,7 +76,7 @@ const useFetchGames = (t) => {
       notify('ERROR', t('COMMON.INSUFFICIENT_BALANCE'));
       return;
     }
-    navigate(`/game/${ isDemo ? 'demo' : 'play' }/${ gameId }`);
+    navigate(`/game/${isDemo ? 'demo' : 'play'}/${gameId}`);
   };
   return {
     categoriesGames,

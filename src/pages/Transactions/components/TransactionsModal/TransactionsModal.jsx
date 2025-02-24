@@ -1,9 +1,9 @@
 import React from 'react';
 import { Box, useMediaQuery } from '@mui/material';
-import CustomTabs from '../../components/Common_UI/CustomTabs/CustomTabs';
-import usePaymentTransactionsHooks from './hooks/usePaymentTransactionHook';
-import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '../../assets/icons/Setting';
+import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
+import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import SettingIcon from '@assets/icons/Setting';
+import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 
 const TransactionsSection = ({ handleClose }) => {
   const isSmallScreen = useMediaQuery('(max-width: 900px)');
