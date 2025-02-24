@@ -3,6 +3,9 @@ import { Box, Pagination, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserNotificationStart } from '@reduxSaga/notifications/notifications.redux';
 import CustomAccordion from '../../components/Common_UI/CustomAccordion/CustomAccordion';
+import NotificationsWrapper from './style';
+import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import BellIcon from '../../assets/icons/Bell';
 
 const Notifications = () => {
   const dispatch = useDispatch();
@@ -40,30 +43,37 @@ const Notifications = () => {
   };
 
   return (
-    <Box>
-      <Typography>All Notifications:</Typography>
+    <NotificationsWrapper className="notifications-wrapper">
+      <Box className="notifications-section">
+        <Box className="notifications-wrap">
+          <Box className="notifications-box">
+            <CustomSectionHeading headingIcon={<BellIcon />} headingText="All Notifications" />
 
-      {notiArray &&
-        notiArray.length &&
-        notiArray.map((item, index) => (
-          <CustomAccordion
-            key={item?.notification_id || index}
-            expanded={expanded === item?.notification_id}
-            onChange={handleChange(item?.notification_id)}
-            titleText={<Typography component="span">{item.reference_type}</Typography>}
-            accordionContent={<Typography component="span">{item.notification_message}</Typography>}
-          />
-        ))}
-      <Box style={{ background: 'white', marginTop: '2rem' }}>
-        <Pagination
-          disabled={notificationLoading}
-          count={pageCount}
-          color="primary"
-          page={page}
-          onChange={handlePageChange}
-        />
+            {notiArray &&
+              notiArray.length &&
+              notiArray.map((item, index) => (
+                <CustomAccordion
+                  key={item?.notification_id || index}
+                  expanded={expanded === item?.notification_id}
+                  onChange={handleChange(item?.notification_id)}
+                  titleText={<Typography component="span">{item.reference_type}</Typography>}
+                  accordionContent={<Typography component="span">{item.notification_message}</Typography>}
+                />
+              ))}
+
+            <Box style={{ background: 'white', marginTop: '2rem' }}>
+              <Pagination
+                disabled={notificationLoading}
+                count={pageCount}
+                color="primary"
+                page={page}
+                onChange={handlePageChange}
+              />
+            </Box>
+          </Box>
+        </Box>
       </Box>
-    </Box>
+    </NotificationsWrapper>
   );
 };
 

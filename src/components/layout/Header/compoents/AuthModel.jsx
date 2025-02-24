@@ -27,10 +27,14 @@ const AuthModel = () => {
           <Box className="brand-logo-box">
             <img src={BrandLogo} alt="Brand Logo" />
           </Box>
-        ) : (
+        ) : modalContent === 'ForgotPassword' ? (
           <Typography variant="h1" className="dialog-title-text">
             {t('forgotPassword')}
           </Typography>
+        ) : (
+          <Box className="brand-logo-box">
+            <img src={BrandLogo} alt="Brand Logo" />
+          </Box>
         )
       }
       dialogAuthBgImage={

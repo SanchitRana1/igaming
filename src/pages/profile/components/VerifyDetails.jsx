@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import '../ProfileSectionStyle.scss';
 import { Grid, Stack, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
@@ -48,19 +47,23 @@ const VerifyDetails = () => {
           </Grid> */}
 
           <Grid item lg={12} sm={12}>
-            <Typography className="kyc-message" variant="h5">
-              <b>KYC : </b>
-              {KYC_STATUS?.[kycData.kycStatus] || ''}
+            <Typography variant="h5" className="kyc-message-text">
+              <Typography component="strong">KYC : </Typography>
+              <Typography component="span" className="status-text">
+                {KYC_STATUS?.[kycData.kycStatus] || ''}
+              </Typography>
             </Typography>
           </Grid>
+
           {kycData.reason ? (
             <Grid item lg={12} sm={12}>
-              <Typography className="kyc-message" variant="h6">
-                <b>Reason: </b>
-                {kycData.reason || ''}
+              <Typography variant="h5" className="kyc-message-text">
+                <Typography component="strong">Reason : </Typography>
+                <Typography component="span">{kycData.reason || ''}</Typography>
               </Typography>
             </Grid>
           ) : null}
+
           <Grid item lg={12} sm={12}>
             {showVerifyButton ? (
               <CustomButton disabled={loading} onClick={handleKycVerification} buttonType="primary">
@@ -68,11 +71,13 @@ const VerifyDetails = () => {
               </CustomButton>
             ) : null}
           </Grid>
+
           {loading ? (
             <Grid item lg={12} sm={12} justifyContent="center" textAlign="center">
               <ThreeDotLoader />
             </Grid>
           ) : null}
+
           {/* <Grid item md={6} xs={12}>
             <DocumentUpload inputLabel="Back Side" btnText="Upload back side" />
           </Grid> */}

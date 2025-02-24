@@ -6,7 +6,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
       backgroundColor: theme.palette.oxfordBlue.main,
       backgroundImage: 'none !important',
       border: `1px solid ${theme.palette.policeBlue.main}`,
-      borderRadius: theme.spacing(1.25),
+      borderRadius: theme.spacing(0.75),
       display: 'flex',
       flexDirection: 'row',
       overflow: 'hidden',

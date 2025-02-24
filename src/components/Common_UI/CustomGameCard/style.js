@@ -3,9 +3,9 @@ import { Box, styled } from '@mui/material';
 const GameCardWrapper = styled(Box)(({ theme }) => ({
   '&.game-card': {
     borderRadius: theme.spacing(0.375),
-    margin: theme.spacing(0),
     overflow: 'hidden',
     cursor: 'pointer',
+    margin: theme.spacing(0),
     position: 'relative',
     transition: '200ms all ease-in-out',
 
