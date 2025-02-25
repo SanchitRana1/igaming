@@ -48,6 +48,10 @@ const theme = createTheme({
       main: 'rgb(128, 164, 223)',
       mainOpacity: '128, 164, 223',
     },
+    darkElectricBlue: {
+      main: 'rgb(78, 95, 124)',
+      mainOpacity: '78, 95, 124',
+    },
     liberty: {
       main: 'rgb(84, 89, 183)',
       mainOpacity: '84, 89, 183',
@@ -75,6 +79,10 @@ const theme = createTheme({
     brightGray: {
       main: 'rgb(239, 239, 239)',
       mainOpacity: '239, 239, 239',
+    },
+    richBlack: {
+      main: 'rgb(0, 4, 33)',
+      mainOpacity: '0, 4, 33',
     },
     success: {
       main: 'rgb(0, 255, 0)',

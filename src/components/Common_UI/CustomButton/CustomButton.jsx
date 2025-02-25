@@ -1,6 +1,5 @@
 import React from 'react';
-import './CustomButtonStyle.scss';
-import { Button } from '@mui/material/index';
+import { ButtonWrapper } from './style';
 
 const CustomButton = ({
   type = 'button',
@@ -20,7 +19,7 @@ const CustomButton = ({
   switch (buttonType) {
     case 'primary': {
       return (
-        <Button
+        <ButtonWrapper
           type={type}
           disabled={disabled}
           onClick={onClick}
@@ -34,13 +33,13 @@ const CustomButton = ({
           className={`${className} base-btn primary-btn`}
         >
           {children}
-        </Button>
+        </ButtonWrapper>
       );
     }
 
     case 'secondary': {
       return (
-        <Button
+        <ButtonWrapper
           type={type}
           disabled={disabled}
           onClick={onClick}
@@ -54,13 +53,13 @@ const CustomButton = ({
           className={`${className} base-btn secondary-btn`}
         >
           {children}
-        </Button>
+        </ButtonWrapper>
       );
     }
 
     case 'tertiary': {
       return (
-        <Button
+        <ButtonWrapper
           type={type}
           disabled={disabled}
           onClick={onClick}
@@ -74,13 +73,33 @@ const CustomButton = ({
           className={`${className} base-btn tertiary-btn`}
         >
           {children}
-        </Button>
+        </ButtonWrapper>
+      );
+    }
+
+    case 'quaternary': {
+      return (
+        <ButtonWrapper
+          type={type}
+          disabled={disabled}
+          onClick={onClick}
+          loading={loading}
+          component={component}
+          disableRipple={disableRipple}
+          startIcon={startIcon}
+          endIcon={endIcon}
+          fullWidth={fullWidth}
+          sx={sx}
+          className={`${className} base-btn quaternary-btn`}
+        >
+          {children}
+        </ButtonWrapper>
       );
     }
 
     case 'textButton': {
       return (
-        <Button
+        <ButtonWrapper
           type={type}
           disabled={disabled}
           onClick={onClick}
@@ -94,13 +113,13 @@ const CustomButton = ({
           className={`${className} base-btn text-btn`}
         >
           {children}
-        </Button>
+        </ButtonWrapper>
       );
     }
 
     case 'outlineButton': {
       return (
-        <Button
+        <ButtonWrapper
           type={type}
           disabled={disabled}
           onClick={onClick}
@@ -114,13 +133,13 @@ const CustomButton = ({
           className={`${className} base-btn outline-btn`}
         >
           {children}
-        </Button>
+        </ButtonWrapper>
       );
     }
 
     default: {
       return (
-        <Button
+        <ButtonWrapper
           type={type}
           disabled={disabled}
           onClick={onClick}
@@ -134,7 +153,7 @@ const CustomButton = ({
           className={`${className} base-btn default-btn`}
         >
           {children}
-        </Button>
+        </ButtonWrapper>
       );
     }
   }

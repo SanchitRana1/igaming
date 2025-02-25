@@ -1,0 +1,290 @@
+import { Button, IconButton, styled } from '@mui/material';
+
+const ButtonWrapper = styled(Button)(({ theme }) => ({
+  minWidth: 'unset !important',
+  minHeight: `${theme.spacing(2.5)} !important`,
+  border: `1px solid transparent !important`,
+  borderRadius: `${theme.spacing(0.25)} !important`,
+  fontFamily: '"Lexend", serif !important',
+  fontSize: `${theme.spacing(0.875)} !important`,
+  fontWeight: `600 !important`,
+  lineHeight: `1.45 !important`,
+  textTransform: 'capitalize !important',
+  textDecoration: 'none !important',
+  display: 'flex !important',
+  justifyContent: 'center !important',
+  alignItems: 'center !important',
+  cursor: 'pointer !important',
+  padding: `${theme.spacing(0.5, 1.5)} !important`,
+  position: 'relative !important',
+  transition: '200ms all ease-in-out !important',
+
+  '.MuiButton-icon': {
+    transition: '200ms all ease-in-out !important',
+
+    '&.MuiButton-startIcon': {
+      marginLeft: `${theme.spacing(0)} !important`,
+      marginRight: `${theme.spacing(0.5)} !important`,
+    },
+
+    '&.MuiButton-endIcon': {
+      marginLeft: `${theme.spacing(0.5)} !important`,
+      marginRight: `${theme.spacing(0)} !important`,
+    },
+
+    'svg, img': {
+      width: `${theme.spacing(0.75)} !important`,
+      height: `${theme.spacing(0.75)} !important`,
+      transition: '200ms all ease-in-out !important',
+    },
+  },
+
+  // PRIMARY BUTTON START
+  '&.primary-btn': {
+    '--primary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.primary.main} !important`,
+    color: 'var(--primary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--primary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.white.dark} !important`,
+    },
+  },
+
+  // SECONDARY BUTTON START
+  '&.secondary-btn': {
+    '--secondary-btn-text': `${theme.palette.oxfordBlue.main} !important`,
+    backgroundColor: `${theme.palette.secondary.main} !important`,
+    color: 'var(--secondary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--secondary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.secondary.dark} !important`,
+    },
+  },
+
+  // TERTIARY BUTTON START
+  '&.tertiary-btn': {
+    '--tertiary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.tertiary.main} !important`,
+    color: 'var(--tertiary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--tertiary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.tertiary.dark} !important`,
+    },
+  },
+
+  // QUATERNARY BUTTON START
+  '&.quaternary-btn': {
+    '--quaternary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.cetaceanBlue.main} !important`,
+    color: 'var(--quaternary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--quaternary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.richBlack.main} !important`,
+    },
+  },
+
+  // TEXT BUTTON START
+  '&.text-btn': {
+    '--text-btn-text': `${theme.palette.white.main} !important`,
+    minHeight: 'unset !important',
+    backgroundColor: 'transparent !important',
+    color: 'var(--text-btn-text) !important',
+    padding: `${theme.spacing(0.125, 0.375)} !important`,
+
+    svg: {
+      fill: 'var(--text-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2) !important`,
+    },
+  },
+
+  // OUTLINE BUTTON START
+  '&.outline-btn': {
+    '--outline-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: 'transparent !important',
+    borderColor: `rgba(${theme.palette.brightGray.mainOpacity}, 0.25) !important`,
+    color: 'var(--outline-btn-text) !important',
+
+    svg: {
+      fill: 'var(--outline-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2) !important`,
+    },
+  },
+
+  // DEFAULT BUTTON START
+  '&.default-btn': {
+    '--default-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: 'transparent !important',
+    color: 'var(--default-btn-text) !important',
+
+    svg: {
+      fill: 'var(--default-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2) !important`,
+    },
+  },
+
+  '&:hover:not(:disabled)': {
+    transform: 'scale(0.95) !important',
+  },
+
+  '&:active:not(:disabled)': {
+    transform: 'scale(0.9) !important',
+  },
+
+  '&:disabled': {
+    opacity: `0.5 !important`,
+    cursor: 'not-allowed !important',
+  },
+}));
+
+const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
+  width: `${theme.spacing(2.5)} !important`,
+  minWidth: `${theme.spacing(2.5)} !important`,
+  height: `${theme.spacing(2.5)} !important`,
+  border: `0 !important`,
+  borderRadius: '100% !important',
+  textDecoration: 'none !important',
+  display: 'flex !important',
+  justifyContent: 'center !important',
+  alignItems: 'center !important',
+  cursor: 'pointer !important',
+  padding: `${theme.spacing(0.625)} !important`,
+  position: 'relative !important',
+  transition: '200ms all ease-in-out !important',
+
+  'svg, img': {
+    width: `${theme.spacing(1.125)} !important`,
+    height: `${theme.spacing(1.125)} !important`,
+    transition: '200ms all ease-in-out !important',
+  },
+
+  // ICON PRIMARY BUTTON START
+  '&.icon-primary-btn': {
+    '--primary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.primary.main} !important`,
+    color: 'var(--primary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--primary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.primary.dark} !important`,
+    },
+  },
+
+  // ICON SECONDARY BUTTON START
+  '&.icon-secondary-btn': {
+    '--secondary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.secondary.main} !important`,
+    color: 'var(--secondary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--secondary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.secondary.dark} !important`,
+    },
+  },
+
+  // ICON TERTIARY BUTTON START
+  '&.icon-tertiary-btn': {
+    '--tertiary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.tertiary.main} !important`,
+    color: 'var(--tertiary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--tertiary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.tertiary.dark} !important`,
+    },
+  },
+
+  // ICON QUATERNARY BUTTON START
+  '&.icon-quaternary-btn': {
+    '--quaternary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.cetaceanBlue.main} !important`,
+    color: 'var(--quaternary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--quaternary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `${theme.palette.richBlack.main} !important`,
+    },
+  },
+
+  // ICON OUTLINE BUTTON START
+  '&.outline-btn': {
+    '--outline-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: 'transparent !important',
+    borderColor: `rgba(${theme.palette.brightGray.mainOpacity}, 0.25) !important`,
+    color: 'var(--outline-btn-text) !important',
+
+    svg: {
+      fill: 'var(--outline-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2) !important`,
+    },
+  },
+
+  // ICON DEFAULT BUTTON START
+  '&.icon-default-btn': {
+    '--default-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: 'transparent !important',
+    color: 'var(--default-btn-text) !important',
+
+    svg: {
+      fill: 'var(--default-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2) !important`,
+    },
+  },
+
+  '&:hover:not(:disabled)': {
+    transform: 'scale(0.95) !important',
+  },
+
+  '&:active:not(:disabled)': {
+    transform: 'scale(0.9) !important',
+  },
+
+  '&:disabled': {
+    opacity: `0.5 !important`,
+    cursor: 'not-allowed !important',
+  },
+}));
+
+export { ButtonWrapper, IconButtonWrapper };

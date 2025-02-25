@@ -291,7 +291,7 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
               },
 
               '&:active:not(:disabled)': {
-                transform: 'scale(0.85) !important',
+                transform: 'scale(0.9) !important',
               },
 
               '&:disabled': {
