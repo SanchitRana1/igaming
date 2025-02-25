@@ -6,7 +6,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
     minHeight: '100dvh',
     display: 'flex',
     flexDirection: 'column',
-    paddingTop: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.75)})`,
+    paddingTop: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
     paddingLeft: theme.layoutComponent.sideNavBarWidth,
     transition: '200ms all ease-in-out',
 

@@ -23,12 +23,43 @@ const sportsbookPageTabsTextContent = {
   ],
 
   sportsbookOddsData: [
-    { title: 'WTA Brisbane, Australia Women Singles', content: '123' },
-    { title: 'WTA Brisbane, Australia Women Singles', content: '456' },
-    { title: 'WTA Brisbane, Australia Women Singles', content: '789' },
-    { title: 'WTA Brisbane, Australia Women Singles', content: '123' },
-    { title: 'WTA Brisbane, Australia Women Singles', content: '456' },
-    { title: 'WTA Brisbane, Australia Women Singles', content: '789' },
+    {
+      title: 'WTA Brisbane, Australia Women Singles',
+      oddsContent: [
+        {
+          oddsDateTimeText: 'Fri, Jan 03 10:30 AM',
+          oddsMarketName: 'Winner',
+          oddsTeamNameA: 'Rublev, Andrey',
+          oddsTeamNameB: 'Marozsan, Fabian',
+          oddsValueTeamA: '1.24',
+          oddsValueTeamB: '3.90',
+          oddsMarketCount: '+20',
+        },
+        {
+          oddsDateTimeText: 'Fri, Jan 03 10:30 AM',
+          oddsMarketName: 'Winner',
+          oddsTeamNameA: 'Rublev, Andrey',
+          oddsTeamNameB: 'Marozsan, Fabian',
+          oddsValueTeamA: '1.24',
+          oddsValueTeamB: '3.90',
+          oddsMarketCount: '+20',
+        },
+      ],
+    },
+    {
+      title: 'WTA Brisbane, Australia Women Singles',
+      oddsContent: [
+        {
+          oddsDateTimeText: 'Fri, Jan 03 10:30 AM',
+          oddsMarketName: 'Winner',
+          oddsTeamNameA: 'Rublev, Andrey',
+          oddsTeamNameB: 'Marozsan, Fabian',
+          oddsValueTeamA: '1.24',
+          oddsValueTeamB: '3.90',
+          oddsMarketCount: '+20',
+        },
+      ],
+    },
   ],
 };
 

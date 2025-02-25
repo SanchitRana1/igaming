@@ -10,7 +10,7 @@ import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaAr
 const cardAnimation = {
   initial: {
     opacity: 0,
-    x: '100vw',
+    x: '-100vw',
     y: '100%',
     scale: 0,
   },

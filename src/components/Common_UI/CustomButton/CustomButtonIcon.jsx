@@ -1,99 +1,114 @@
 import React from 'react';
-import './CustomButtonStyle.scss';
-import { IconButton } from '@mui/material';
+import { IconButtonWrapper } from './style';
 
 const CustomButtonIcon = ({
-	type = 'button',
-	buttonType,
-	className,
-	children,
-	disabled,
-	onClick,
-	loading,
-	component,
-	disableRipple = false,
+  type = 'button',
+  buttonType,
+  className,
+  children,
+  disabled,
+  onClick,
+  loading,
+  component,
+  disableRipple = false,
 }) => {
-	switch (buttonType) {
-		case 'primary': {
-			return (
-				<IconButton
-					type={type}
-					className={`${className} icon-base-btn icon-primary-btn`}
-					disabled={disabled}
-					onClick={onClick}
+  switch (buttonType) {
+    case 'primary': {
+      return (
+        <IconButtonWrapper
+          type={type}
+          className={`${className} icon-base-btn icon-primary-btn`}
+          disabled={disabled}
+          onClick={onClick}
           loading={loading}
           component={component}
-					disableRipple={disableRipple}
-				>
-					{children}
-				</IconButton>
-			);
-		}
+          disableRipple={disableRipple}
+        >
+          {children}
+        </IconButtonWrapper>
+      );
+    }
 
-		case 'secondary': {
-			return (
-				<IconButton
-					type={type}
-					className={`${className} icon-base-btn icon-secondary-btn`}
-					disabled={disabled}
-					onClick={onClick}
+    case 'secondary': {
+      return (
+        <IconButtonWrapper
+          type={type}
+          className={`${className} icon-base-btn icon-secondary-btn`}
+          disabled={disabled}
+          onClick={onClick}
           loading={loading}
           component={component}
-					disableRipple={disableRipple}
-				>
-					{children}
-				</IconButton>
-			);
-		}
+          disableRipple={disableRipple}
+        >
+          {children}
+        </IconButtonWrapper>
+      );
+    }
 
-		case 'tertiary': {
-			return (
-				<IconButton
-					type={type}
-					className={`${className} icon-base-btn icon-tertiary-btn`}
-					disabled={disabled}
-					onClick={onClick}
+    case 'tertiary': {
+      return (
+        <IconButtonWrapper
+          type={type}
+          className={`${className} icon-base-btn icon-tertiary-btn`}
+          disabled={disabled}
+          onClick={onClick}
           loading={loading}
           component={component}
-					disableRipple={disableRipple}
-				>
-					{children}
-				</IconButton>
-			);
-		}
-		
-		case 'outlineButton': {
-			return (
-				<IconButton
-					type={type}
-					className={`${className} icon-base-btn icon-tertiary-btn`}
-					disabled={disabled}
-					onClick={onClick}
-          loading={loading}
-          component={component}
-					disableRipple={disableRipple}
-				>
-					{children}
-				</IconButton>
-			);
-		}
+          disableRipple={disableRipple}
+        >
+          {children}
+        </IconButtonWrapper>
+      );
+    }
 
-		default: {
-			return (
-				<IconButton
-					type={type}
-					className={`${className} icon-base-btn icon-default-btn`}
-					disabled={disabled}
-					onClick={onClick}
+    case 'quaternary': {
+      return (
+        <IconButtonWrapper
+          type={type}
+          className={`${className} icon-base-btn icon-quaternary-btn`}
+          disabled={disabled}
+          onClick={onClick}
           loading={loading}
           component={component}
-					disableRipple={disableRipple}
-				>
-					{children}
-				</IconButton>
-			);
-		}
-	}
+          disableRipple={disableRipple}
+        >
+          {children}
+        </IconButtonWrapper>
+      );
+    }
+
+    case 'outlineButton': {
+      return (
+        <IconButtonWrapper
+          type={type}
+          className={`${className} icon-base-btn icon-tertiary-btn`}
+          disabled={disabled}
+          onClick={onClick}
+          loading={loading}
+          component={component}
+          disableRipple={disableRipple}
+        >
+          {children}
+        </IconButtonWrapper>
+      );
+    }
+
+    default: {
+      return (
+        <IconButtonWrapper
+          type={type}
+          className={`${className} icon-base-btn icon-default-btn`}
+          disabled={disabled}
+          onClick={onClick}
+          loading={loading}
+          component={component}
+          disableRipple={disableRipple}
+        >
+          {children}
+        </IconButtonWrapper>
+      );
+    }
+  }
 };
 
 export default CustomButtonIcon;
