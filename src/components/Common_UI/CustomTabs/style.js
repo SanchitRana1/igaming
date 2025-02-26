@@ -3,7 +3,6 @@ import { Box, styled } from '@mui/material';
 const TabsWrapper = styled(Box)(({ theme }) => ({
   '.tabs-box': {
     '.MuiTabs-root': {
-      width: 'fit-content',
       maxWidth: '100%',
       minHeight: theme.spacing(3),
       backgroundColor: theme.palette.oxfordBlue.main,
@@ -114,14 +113,14 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           '&.MuiTabs-scrollableX': {
             '.MuiTabs-indicator': {
               height: '100%',
-              borderBottom: `2px solid ${theme.palette.primary.main}`,
+              borderBottom: `3px solid ${theme.palette.primary.main}`,
             },
           },
 
           '&.MuiTabs-scrollableY': {
             '.MuiTabs-indicator': {
               width: '100%',
-              borderLeft: `2px solid ${theme.palette.primary.main}`,
+              borderLeft: `3px solid ${theme.palette.primary.main}`,
             },
           },
         },
@@ -138,6 +137,19 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           '&.MuiTabScrollButton-vertical': {
             height: theme.spacing(1.25),
           },
+        },
+      },
+    },
+  },
+
+  '&.transactions-modal-tabs-wrapper': {
+    '.tabs-box': {
+      '.MuiTabs-root': {
+        backgroundColor: theme.palette.cetaceanBlue.main,
+        borderRadius: theme.spacing(0.5),
+
+        '.MuiButtonBase-root.MuiTab-root, .MuiTabs-scroller .MuiTabs-indicator': {
+          borderRadius: theme.spacing(0.25),
         },
       },
     },

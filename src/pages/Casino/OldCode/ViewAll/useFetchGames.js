@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getAllGamesStart, resetGames } from '../../../../redux-saga/casino/allGames/allGames.redux';
-import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../../utils/constants';
-import notify from '../../../../helpers/notify.helpers';
-import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
+import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
+import { getAllGamesStart, resetGames } from '@reduxSaga/casino/allGames/allGames.redux';
+import notify from '@helpers/notify.helpers';
+import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
 
 const useFetchGames = (t) => {
   const { category = '', categoryId = '', subCategoryId = '', subCategory = '' } = useParams();

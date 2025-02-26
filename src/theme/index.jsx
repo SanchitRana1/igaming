@@ -44,6 +44,14 @@ const theme = createTheme({
       main: 'rgb(138, 144, 255)',
       mainOpacity: '138, 144, 255',
     },
+    vistaBlue: {
+      main: 'rgb(128, 164, 223)',
+      mainOpacity: '128, 164, 223',
+    },
+    darkElectricBlue: {
+      main: 'rgb(78, 95, 124)',
+      mainOpacity: '78, 95, 124',
+    },
     liberty: {
       main: 'rgb(84, 89, 183)',
       mainOpacity: '84, 89, 183',
@@ -72,6 +80,10 @@ const theme = createTheme({
       main: 'rgb(239, 239, 239)',
       mainOpacity: '239, 239, 239',
     },
+    richBlack: {
+      main: 'rgb(0, 4, 33)',
+      mainOpacity: '0, 4, 33',
+    },
     success: {
       main: 'rgb(0, 255, 0)',
       mainOpacity: '0, 255, 0',
@@ -81,8 +93,8 @@ const theme = createTheme({
       mainOpacity: '244, 67, 54',
     },
     warning: {
-      main: 'rgb(255, 122, 0)',
-      mainOpacity: '255, 122, 0',
+      main: 'rgb(255, 167, 38)',
+      mainOpacity: '255, 167, 38',
     },
     info: {
       main: 'rgb(41, 182, 246)',

@@ -60,7 +60,7 @@ export default defineConfig({
     allowedHosts: ['dev.betski.com', 'localhost'],
   },
   preview: {
-    port: 3000,
+    port: 3001,
   },
   build: {
     cssCodeSplit: true,

@@ -1,16 +1,24 @@
 import { Dialog, styled } from '@mui/material';
 
 const ModalDialog = styled(Dialog)(({ theme }) => ({
+  '.MuiModal-backdrop': {
+    backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.75)`,
+    backdropFilter: 'blur(4px)',
+  },
+
   '.MuiDialog-container': {
+    alignItems: 'center',
+
     '.MuiDialog-paper': {
       backgroundColor: theme.palette.oxfordBlue.main,
       backgroundImage: 'none !important',
       border: `1px solid ${theme.palette.policeBlue.main}`,
-      borderRadius: theme.spacing(1.25),
+      borderRadius: theme.spacing(0.75),
       display: 'flex',
       flexDirection: 'row',
       overflow: 'hidden',
       position: 'relative',
+      transition: '200ms all ease-in-out !important',
 
       '.close-btn': {
         width: `${theme.spacing(1.5)} !important`,
