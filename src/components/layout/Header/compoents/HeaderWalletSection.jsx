@@ -6,8 +6,7 @@ import { walletMenuList } from '../constant';
 import useAuthHooks from '../hooks/useAuthHooks';
 
 const HeaderWalletSection = () => {
-  const { t, handleOpen } = useAuthHooks();
-
+  const { t, userData, handleOpen } = useAuthHooks();
   return (
     <div className="header-wallet-wrap">
       <div className="wallet-dropdown-box">
@@ -15,7 +14,7 @@ const HeaderWalletSection = () => {
           buttonMode="customButton"
           buttonType="tertiary"
           startIcon={<img src={currencyIcon} alt="Icon" />}
-          buttonContent="$0.00"
+          buttonContent={userData?.Wallet?.amount}
           menuItems={walletMenuList()}
           transformOrigin={{ horizontal: 'center', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}

@@ -1,6 +1,7 @@
 const en = {
   // common
   save: 'Save',
+  submit: 'Submit',
   enterText: 'Enter {{name}}',
   isRequired: '{{name}} is required',
   // authentication
@@ -30,7 +31,7 @@ const en = {
     'Betski is available is several languages. Feel free to personalize your language across our site from the options below.',
   confirm: 'Confirm',
   alreadyHaveAccount: 'Already have an account',
-  userNameAllowed: 'Must Start with Alphabet. No Spaces/Special allowed.',
+  userNameAllowed: 'Must Start with Alphabet. No Spaces and Special Characters.',
   invalidPass: '"Password should be at least 8 characters, 1 lowercase, 1 uppercase, 1 number, 1 special character"',
   youMustSelectCheckbox: 'You must select the checkbox',
   loggedinSuccessfully: 'Logged in successfully',

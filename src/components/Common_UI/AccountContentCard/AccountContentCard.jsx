@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Avatar, CardActions, CardContent, CardHeader, CardMedia, Typography } from '@mui/material';
+import { Avatar, Button, CardActions, CardContent, CardHeader, CardMedia, Typography } from '@mui/material';
 import CardWrapper from './style';
 
 const AccountContentCard = (props) => {
-  const { avatarContent, actionElement, title, subheader, image, altText, children, cardActions } = props;
+  const { avatarContent, actionElement, title, verified, subheader, image, altText, children, cardActions } = props;
 
   return (
     <CardWrapper className="account-content-card">
@@ -12,9 +12,20 @@ const AccountContentCard = (props) => {
         avatar={avatarContent && <Avatar className="account-content-card-header-avatar">{avatarContent}</Avatar>}
         action={actionElement}
         title={
-          <Typography variant="h6" className="account-content-card-header-title">
-            {title}
-          </Typography>
+          <div className="flex items-center justify-between w-full">
+            <Typography variant="h6" className="account-content-card-header-title">
+              {title}
+            </Typography>
+            {verified && (
+              <Button
+                variant="contained"
+                color={verified ? 'success' : 'error'}
+                className="!text-white !text-xs !px-2 !py-1 !rounded-full"
+              >
+                {verified ? 'Verified' : 'Unverified'}
+              </Button>
+            )}
+          </div>
         }
         subheader={
           <Typography component="p" className="account-content-card-header-subtitle">
