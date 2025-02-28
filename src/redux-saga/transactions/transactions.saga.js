@@ -31,6 +31,7 @@ import {
   convertedActualAmountFailure,
   convertActualAmountSuccess,
 } from './transactions.redux';
+import { setOpenAuthPopup } from '../auth/auth.redux';
 
 function* depositWorker(action) {
   try {
@@ -88,10 +89,12 @@ function* validateAddressWorker(action) {
             },
           })
         );
+        action?.payload?.dispatch(setOpenAuthPopup(false));
       }
     }
   } catch (error) {
     yield put(validateAddressFailure(error));
+    action?.payload?.dispatch(setOpenAuthPopup(true));
     openWarningToaster({ message: translateLanguage('AddressValidationFailed') });
   }
 }

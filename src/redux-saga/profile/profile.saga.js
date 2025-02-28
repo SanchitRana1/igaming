@@ -29,6 +29,7 @@ import {
   deleteProfilePicSuccess,
   deleteProfilePicFailure,
 } from './profile.redux';
+import { removeAuthToken } from '../../utils/tokenOps';
 
 export function* fetchProfileWorker(action) {
   try {
@@ -37,6 +38,10 @@ export function* fetchProfileWorker(action) {
       yield put(fetchUserSuccess(result));
     }
   } catch (error) {
+    removeAuthToken();
+    window.location.href = '/';
+    // yield put(showErrorMessage({ msg: error.message }));
+    // yield put(getUserDataFailure());
     yield put(fetchUserFailure(error));
   }
 }
