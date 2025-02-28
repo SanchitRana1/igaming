@@ -51,6 +51,7 @@ const authenticationSlice = createSlice({
     setLoginData: (state, action) => ({ ...state, loginData: action.payload }),
 
     signupStart: (state) => ({ ...state, signupLoading: true }),
+    resetSignUp: (state) => ({ ...state, signupData: null }),
     signupSuccess: (state, action) => ({
       ...state,
       signupData: { isUserSignup: true },
@@ -184,6 +185,7 @@ export const {
   setModalContent,
   signupStart,
   signupSuccess,
+  resetSignUp,
   signupFailure,
   setOpenAuthPopup,
   setLoginData,

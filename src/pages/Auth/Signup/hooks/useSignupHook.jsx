@@ -14,9 +14,7 @@ const useSignupHook = () => {
     emailExist: false,
     resolveErrorFirst: false,
   });
-  const [success, setSuccess] = useState({
-    isRegistered: false,
-  });
+  const [success, setSuccess] = useState({ isRegistered: false });
 
   const encodePassword = (password) => {
     if (typeof window !== 'undefined') {
@@ -26,7 +24,8 @@ const useSignupHook = () => {
   };
 
   const handleSignupSubmit = (values) => {
-    if (error?.userNameExist || error?.emailExist) {
+    const hasFieldErrors = error.userNameExist || error.emailExist;
+    if (hasFieldErrors) {
       setError((prevError) => ({ ...prevError, resolveErrorFirst: true }));
       return;
     }
@@ -36,12 +35,11 @@ const useSignupHook = () => {
       return;
     }
 
-    if (error.resolveErrorFirst) {
-      setError((prevError) => ({ ...prevError, resolveErrorFirst: false }));
-    }
-    if (error.isCaptchaNotValidated) {
-      setError((prevError) => ({ ...prevError, isCaptchaNotValidated: false }));
-    }
+    setError((prevError) => ({
+      ...prevError,
+      resolveErrorFirst: false,
+      isCaptchaNotValidated: false,
+    }));
 
     const payload = {
       ...values,
@@ -71,27 +69,31 @@ const useSignupHook = () => {
   }, [captcha]);
 
   useEffect(() => {
-    if (signupData) {
-      if (signupData?.message === 'Username already exist') {
-        setError((prevError) => ({ ...prevError, userNameExist: true }));
+    if (!signupData) return;
+    setError((prevError) => ({
+      ...prevError,
+      userNameExist: signupData?.message === 'Username already exist',
+      emailExist: signupData?.message === 'Email already exist',
+      isCaptchaNotValidated: signupData?.message === 'CAPTCHA verification failed. Please try again.',
+      resolveErrorFirst: !!(
+        signupData?.message &&
+        (signupData?.message.includes('exist') || signupData?.message.includes('failed'))
+      ),
+    }));
+    setSuccess((prevSuccess) => {
+      if (!prevSuccess.isRegistered && signupData.isUserSignup) {
+        return { ...prevSuccess, isRegistered: true };
       }
-      if (signupData?.message === 'Email already exist') {
-        setError((prevError) => ({ ...prevError, emailExist: true }));
-      }
-      if (signupData?.message === 'CAPTCHA verification failed. Please try again.') {
-        setError((prevError) => ({ ...prevError, isCaptchaNotValidated: true }));
-      }
-      if (signupData?.isUserSignup) {
-        setSuccess({ ...error, isRegistered: true });
-      }
-      if (captcha) {
-        setResetCaptchaTrigger((prev) => !prev);
-      }
+      return prevSuccess;
+    });
+
+    if (signupData.isUserSignup) {
+      setResetCaptchaTrigger((prev) => !prev);
     }
-  }, [signupData, captcha, error]);
+  }, [signupData]);
 
   useEffect(() => {
-    if (error?.userNameExist && error?.emailExist && error?.captcha) {
+    if (error.userNameExist || error.emailExist || error.captchaError) {
       setError((prevError) => ({ ...prevError, resolveErrorFirst: false }));
     }
   }, [error]);

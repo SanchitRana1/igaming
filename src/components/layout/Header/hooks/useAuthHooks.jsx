@@ -7,6 +7,7 @@ import { setItem, setLocalLanguage } from '@helpers/cookie.helpers';
 import {
   logoutStart,
   setForgotPasswordData,
+  resetSignUp,
   setLogout,
   setModalContent,
   setOpenAuthPopup,
@@ -28,6 +29,7 @@ const useAuthHooks = () => {
 
   const handleClose = () => {
     dispatch(setOpenAuthPopup(false));
+    dispatch(resetSignUp());
     dispatch(setForgotPasswordData(null));
   };
 
