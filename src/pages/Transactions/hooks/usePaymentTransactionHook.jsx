@@ -6,7 +6,7 @@ import {
   convetActualAmountStart,
   validateAddressStart,
 } from '@reduxSaga/transactions/transactions.redux';
-import { setForgotPasswordData, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
+import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
 import DepositDetails from '../components/TransactionsModal/DepositModalContent';
 import WithdrawDetails from '../components/TransactionsModal/WithdrawModalContent';
 
@@ -50,7 +50,6 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
         dispatch,
       })
     );
-    dispatch(setOpenAuthPopup(false));
     dispatch(setForgotPasswordData(null));
   };
 
