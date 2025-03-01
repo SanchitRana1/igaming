@@ -18,3 +18,17 @@ export const withdrawValidationSchema = (t) =>
     actualAmount: yup.string().required(() => t('isRequired', { name: t('actualAmount') })),
     withdrawalAddress: yup.string().required(() => t('isRequired', { name: t('withdrawalAddress') })),
   });
+
+export const depositInitialValues = {
+  currencyCode: '',
+  amount: '',
+};
+
+export const depositValidationSchema = (t) =>
+  yup.object().shape({
+    currencyCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
+    amount: yup
+      .string()
+      .required(() => t('isRequired', { name: t('withdrawalAmount') }))
+      .test('is-number', t('depositShouldBeNumber'), (value) => validateNumber(value)),
+  });

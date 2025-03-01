@@ -11,7 +11,7 @@ import { initialValues, withdrawValidationSchema } from '../../schema';
 
 const WithdrawModalContent = () => {
   const { t } = useTranslation();
-  const getCoutry = true;
+  const getCoutry = false;
   const {
     currencyOptions,
     allCurrenyTypesLoading,
@@ -37,7 +37,7 @@ const WithdrawModalContent = () => {
               inputLabel="Currency"
               name="cryptoCurrencyCode"
               onChange={handleChange}
-              onBlur={handleBlur}
+              onBlur={() => getActualAmount({ values })}
               options={currencyOptions}
               InputProps={{
                 startAdornment: (

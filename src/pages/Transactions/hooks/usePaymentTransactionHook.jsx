@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   fetchAllCurrencyStart,
@@ -12,36 +12,26 @@ import WithdrawDetails from '../components/TransactionsModal/WithdrawModalConten
 
 const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
   const dispatch = useDispatch();
-  const { basicFormData } = useSelector((state) => state.auth);
   const {
     allCurrenyTypesLoading,
     allCurrencyTypes,
-    invoiceUrl,
+    payAddress,
     isDepositLoading,
     convertedAmount,
     convertAmountLoading,
   } = useSelector((state) => state.transaction);
 
   const currencyOptions = allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code })) || [];
-  // Create Different state for withdraw or use Formik
-  const [selectedValue, setSelectedValue] = useState('');
 
-  const handleSelectChange = (event) => {
-    setSelectedValue(event.target.value);
-  };
   useEffect(() => {
     if (getCoutry) dispatch(fetchAllCurrencyStart());
   }, [dispatch, getCoutry]);
 
   const getActualAmount = ({ values }) => {
-    dispatch(convetActualAmountStart({ ...values, defaultCurrency: 'USD', extraCharge: true }));
-  };
-
-  useEffect(() => {
-    if (invoiceUrl) {
-      window.location.href = invoiceUrl;
+    if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
+      dispatch(convetActualAmountStart({ ...values, extraCharge: true }));
     }
-  }, [invoiceUrl]);
+  };
 
   const handleWithdrawSubmit = (values) => {
     dispatch(
@@ -53,12 +43,10 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     dispatch(setForgotPasswordData(null));
   };
 
-  useEffect(
-    () => basicFormData?.selectedCurrency && setSelectedValue(basicFormData?.selectedCurrency),
-    [basicFormData]
-  );
-  const handleDeposit = () => {
-    dispatch(depositStart({ amount: Number(selectedValue) }));
+  const handleDeposit = (values) => {
+    if (values?.currencyCode && values?.amount) {
+      dispatch(depositStart(values));
+    }
   };
 
   const linkTabs = [
@@ -71,10 +59,9 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
 
   return {
     currencyOptions,
-    selectedValue,
-    handleSelectChange,
     allCurrenyTypesLoading,
     handleDeposit,
+    payAddress,
     isDepositLoading,
     getActualAmount,
     convertAmountLoading,
