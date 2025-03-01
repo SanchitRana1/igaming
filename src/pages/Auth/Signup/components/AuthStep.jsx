@@ -44,7 +44,12 @@ const AuthStep = () => {
                 value={values?.email}
                 onChange={(e) => {
                   handleChange(e);
-                  if (error?.emailExist) setError({ ...error, emailExist: false });
+                  setError((prevError) => {
+                    if (prevError?.emailExist) {
+                      return { ...prevError, emailExist: false };
+                    }
+                    return prevError;
+                  });
                 }}
                 onBlur={handleBlur}
                 error={error?.emailExist}
