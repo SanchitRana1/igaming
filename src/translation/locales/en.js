@@ -112,6 +112,7 @@ const en = {
   AddressValidationFailed: 'Address validation failed',
   Withdrawrequestedsuccessfully: 'Withdrawal requested successfully',
   Widhrawrequestfailed: 'Withdrawal request failed',
+  depositShouldBeNumber: 'Deposit amount should be number only',
 
   // languages
   language: 'Language',

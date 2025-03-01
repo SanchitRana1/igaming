@@ -113,7 +113,7 @@ function* withdrawalRequestWorker(action) {
 function* convertAmountWorker(action) {
   try {
     const result = yield convertActualAmoutService(action?.payload);
-    yield put(convertActualAmountSuccess(result?.data?.estimated_amount));
+    yield put(convertActualAmountSuccess(result?.estimated_amount));
   } catch (error) {
     yield put(convertedActualAmountFailure(error));
   }

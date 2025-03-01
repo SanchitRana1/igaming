@@ -4,7 +4,7 @@ const initialState = {
   allCurrencyTypes: [],
   allCurrenyTypesLoading: false,
   isDepositLoading: false,
-  invoiceUrl: null,
+  payAddress: null,
   validateAddressLoading: false,
   isAddressValidate: false,
   withdrawRequestLoading: false,
@@ -33,7 +33,7 @@ const transactionSlice = createSlice({
     },
     depositSuccess: (state, action) => {
       state.isDepositLoading = false;
-      state.invoiceUrl = action?.payload?.data?.data?.invoice_url;
+      state.payAddress = action?.payload?.data?.data?.pay_address;
     },
     depositFailure: (state) => {
       state.isDepositLoading = false;
