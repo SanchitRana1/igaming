@@ -192,6 +192,16 @@ export const logData = (data) => {
   }
   // }
 };
+// eslint-disable-next-line consistent-return
+export const copyToClipboard = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (error) {
+    console.warn('Copy failed:', error);
+    return false;
+  }
+};
 
 export const toTitleCase = (str) => str.replace(/\b\w/g, (char) => char.toUpperCase());
 
