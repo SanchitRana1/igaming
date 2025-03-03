@@ -6,9 +6,12 @@ import {
   convetActualAmountStart,
   validateAddressStart,
 } from '@reduxSaga/transactions/transactions.redux';
+import { useTranslation } from 'react-i18next';
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
 import DepositDetails from '../components/TransactionsModal/DepositModalContent';
 import WithdrawDetails from '../components/TransactionsModal/WithdrawModalContent';
+import { copyToClipboard } from '../../../helpers/helper';
+import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
   const dispatch = useDispatch();
@@ -20,6 +23,7 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     convertedAmount,
     convertAmountLoading,
   } = useSelector((state) => state.transaction);
+  const { t } = useTranslation();
 
   const currencyOptions = allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code })) || [];
 
@@ -48,6 +52,19 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
       dispatch(depositStart(values));
     }
   };
+  const handleCheckDeposit = (values) => {
+    if (payAddress) {
+      handleDeposit(values);
+    }
+  };
+
+  const handleCopyCode = (e) => {
+    const isCopySuccessfull = copyToClipboard(e);
+    if (isCopySuccessfull) {
+      openSuccessToaster({ message: t('adressCopied') });
+    }
+    return null;
+  };
 
   const linkTabs = [
     { label: 'Deposit', href: '/deposit' },
@@ -69,6 +86,8 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     handleWithdrawSubmit,
     linkTabs,
     linkTabPanels,
+    handleCopyCode,
+    handleCheckDeposit,
   };
 };
 

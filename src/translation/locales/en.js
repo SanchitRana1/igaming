@@ -113,7 +113,8 @@ const en = {
   Withdrawrequestedsuccessfully: 'Withdrawal requested successfully',
   Widhrawrequestfailed: 'Withdrawal request failed',
   depositShouldBeNumber: 'Deposit amount should be number only',
-
+  getAddress: 'Get Coin Address',
+  adressCopied: 'Address copied successfully',
   // languages
   language: 'Language',
   english: 'English',
