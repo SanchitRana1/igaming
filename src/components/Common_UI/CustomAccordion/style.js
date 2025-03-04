@@ -5,7 +5,15 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
   borderRadius: `${theme.spacing(0.5)} !important`,
   boxShadow: 'none',
   overflow: 'hidden',
-  margin: theme.spacing(0),
+  margin: theme.spacing(0.75, 0),
+
+  '&:first-child': {
+    marginTop: theme.spacing(0),
+  },
+
+  '&:last-child': {
+    marginBottom: theme.spacing(0),
+  },
 
   '.accordion-header': {
     minHeight: 'unset',

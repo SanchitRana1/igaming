@@ -8,6 +8,8 @@ import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { useTranslation } from 'react-i18next';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { depositInitialValues, depositValidationSchema } from '../../schema';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import CopyIcon from '../../../../assets/icons/Copy';
 
 const DepositModalContent = () => {
   const { t } = useTranslation();
@@ -71,16 +73,17 @@ const DepositModalContent = () => {
                     InputProps={{
                       endAdornment: (
                         <InputAdornment position="end">
-                          <Box className="icon-box">
-                            <button type="button" onClick={() => handleCopyCode(payAddress)}>
-                              <img src="/src/assets/icons/icon-copy.svg" alt="Copy" />
-                            </button>
-                          </Box>
+                          <CustomButtonIcon onClick={() => handleCopyCode(payAddress)}>
+                            <CopyIcon />
+                          </CustomButtonIcon>
                         </InputAdornment>
                       ),
                     }}
                   />
-                  <QRCodeSVG value={payAddress} size={150} />
+
+                  <Box className="qrcode-box">
+                    <QRCodeSVG value={payAddress} size={150} />
+                  </Box>
                 </>
               )
             )}

@@ -8,6 +8,84 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
         width: '100%',
         maxWidth: theme.layoutComponent.containerWidth,
         margin: `${theme.spacing(0)} auto`,
+
+        '.MuiAccordion-root.accordion': {
+          '.accordion-header': {
+            backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.5)`,
+            padding: theme.spacing(0),
+
+            '.MuiAccordionSummary-content': {
+              position: 'relative',
+
+              '&::before': {
+                content: "''",
+                width: '3px',
+                height: '100%',
+                backgroundColor: theme.palette.primary.main,
+                position: 'absolute',
+                top: theme.spacing(0),
+                left: theme.spacing(0),
+              },
+
+              '.title-text': {
+                width: '100%',
+                display: 'flex',
+                justifyContent: 'flex-start',
+                alignItems: 'stretch',
+
+                '.icon-box': {
+                  width: theme.spacing(3.5),
+                  minWidth: theme.spacing(3.5),
+                  backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.2)`,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: theme.spacing(0.5),
+
+                  svg: {
+                    width: theme.spacing(1.25),
+                    height: theme.spacing(1.25),
+                    fill: theme.palette.secondary.main,
+                  },
+                },
+
+                '.text-box': {
+                  width: '100%',
+                  display: 'flex',
+                  justifyContent: 'flex-start',
+                  alignItems: 'flex-start',
+                  flexDirection: 'column',
+                  padding: theme.spacing(0.5, 1),
+
+                  '.title-text': {
+                    color: theme.palette.secondary.main,
+                    fontSize: theme.spacing(0.875),
+                    fontWeight: 500,
+                    lineHeight: 1.4,
+                  },
+
+                  '.subtitle-text': {
+                    color: theme.palette.white.main,
+                    fontSize: theme.spacing(0.75),
+                    fontWeight: 400,
+                    lineHeight: 1.4,
+                  },
+
+                  '.time-text': {
+                    color: theme.palette.spanishGray.main,
+                    fontSize: theme.spacing(0.75),
+                    fontWeight: 400,
+                    lineHeight: 1.4,
+                    textAlign: 'right',
+                    display: 'block',
+                    marginTop: 'auto',
+                    marginLeft: 'auto',
+                  },
+                },
+              },
+            },
+          },
+        },
       },
     },
   },

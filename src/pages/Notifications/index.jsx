@@ -6,6 +6,7 @@ import CustomAccordion from '../../components/Common_UI/CustomAccordion/CustomAc
 import NotificationsWrapper from './style';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import BellIcon from '../../assets/icons/Bell';
+import EmailNotificationIcon from '../../assets/icons/Email-Notification';
 
 const Notifications = () => {
   const dispatch = useDispatch();
@@ -56,12 +57,29 @@ const Notifications = () => {
                   key={item?.notification_id || index}
                   expanded={expanded === item?.notification_id}
                   onChange={handleChange(item?.notification_id)}
-                  titleText={<Typography component="span">{item.reference_type}</Typography>}
+                  titleText={
+                    <>
+                      <Box className="icon-box">
+                        <EmailNotificationIcon />
+                      </Box>
+                      <Box className="text-box">
+                        <Typography variant="h5" className="title-text">
+                          {item.reference_type}
+                        </Typography>
+                        <Typography variant="h6" className="subtitle-text">
+                          {item.reference_type}
+                        </Typography>
+                        <Typography component="span" className="time-text">
+                          2 days ago
+                        </Typography>
+                      </Box>
+                    </>
+                  }
                   accordionContent={<Typography component="span">{item.notification_message}</Typography>}
                 />
               ))}
 
-            <Box style={{ background: 'white', marginTop: '2rem' }}>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginTop: '2rem' }}>
               <Pagination
                 disabled={notificationLoading}
                 count={pageCount}
