@@ -8,8 +8,8 @@ import {
 } from '@reduxSaga/transactions/transactions.redux';
 import { useTranslation } from 'react-i18next';
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
-import DepositDetails from '../components/TransactionsModal/DepositModalContent';
-import WithdrawDetails from '../components/TransactionsModal/WithdrawModalContent';
+import DepositDetails from '../components/DepositModalContent';
+import WithdrawDetails from '../components/WithdrawModalContent';
 import { copyToClipboard } from '../../../helpers/helper';
 import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 

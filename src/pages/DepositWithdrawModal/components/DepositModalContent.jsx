@@ -6,10 +6,10 @@ import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextFiel
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { useTranslation } from 'react-i18next';
-import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
-import { depositInitialValues, depositValidationSchema } from '../../schema';
-import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
-import CopyIcon from '../../../../assets/icons/Copy';
+import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
+import CopyIcon from '@assets/icons/Copy';
+import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
+import { depositInitialValues, depositValidationSchema } from '../schema';
 
 const DepositModalContent = () => {
   const { t } = useTranslation();

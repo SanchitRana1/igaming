@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material';
 import Login from '@page/Auth/Login/Login';
 import ForgetPassword from '@page/Auth/ForgetPassword/ForgetPassword';
 import Signup from '@page/Auth/Signup/Signup';
-import Transactions from '@page/Transactions/components/TransactionsModal/TransactionsModal';
+import DispostWithdraw from '@page/DepositWithdrawModal';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 import BrandLogo from '@stock-images/brand-logo.webp';
 import BILogo from '@stock-images/bi-logo.webp';
@@ -49,7 +49,7 @@ const AuthModel = () => {
       {modalContent === 'Login' && <Login />}
       {modalContent === 'Register' && <Signup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
-      {modalContent === 'Deposit' && <Transactions handleClose={handleClose} />}
+      {modalContent === 'Deposit' && <DispostWithdraw handleClose={handleClose} />}
     </CustomModalDialog>
   );
 };
