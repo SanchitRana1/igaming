@@ -15,6 +15,13 @@ const CardWrapper = styled(Card)(({ theme }) => ({
         borderBottom: `1px solid ${theme.palette.tertiary.main}`,
         padding: theme.spacing(0.5, 0),
 
+        '.MuiCardHeader-title': {
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          gap: theme.spacing(0.5),
+        },
+
         '.account-content-card-header-title': {
           color: theme.palette.white.main,
           fontSize: theme.spacing(1.25),
@@ -40,6 +47,27 @@ const CardWrapper = styled(Card)(({ theme }) => ({
       borderTop: `1px solid ${theme.palette.tertiary.main}`,
       justifyContent: 'flex-end',
       padding: theme.spacing(1.5, 0, 0),
+    },
+  },
+
+  '.verify-badge': {
+    width: 'fit-content',
+    minHeight: theme.spacing(1.5),
+    borderRadius: theme.spacing(1.5),
+    fontSize: theme.spacing(0.875),
+    fontWeight: 600,
+    lineHeight: 1.2,
+    textAlign: 'center',
+    padding: theme.spacing(0.25, 0.75),
+
+    '&.verified': {
+      backgroundColor: theme.palette.success.main,
+      color: theme.palette.cetaceanBlue.main,
+    },
+
+    '&.unverified': {
+      backgroundColor: theme.palette.danger.main,
+      color: theme.palette.white.main,
     },
   },
 }));
