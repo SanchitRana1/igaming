@@ -2,25 +2,25 @@ import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box } from '@mui/material';
-import { toggleSignUpModal } from '../../../redux-saga/UI/UI.redux';
+import PromoBannerSection from '@component/Common_Sections/PromoBannerSection';
+import CustomSearchField from '@component/Common_UI/CustomSearchField';
+import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
+import BetsTableSection from '@component/Common_Sections/BetsTableSection';
+import { toggleSignUpModal } from '@reduxSaga/UI/UI.redux';
+import HomeIcon from '@assets/icons/Home';
+import DiamondIcon from '@assets/icons/Diamond';
+import SlotIcon from '@assets/icons/Slot';
+import LiveCasinoIcon from '@assets/icons/Live-Casino';
+import GameShowsIcon from '@assets/icons/Game-Shows';
+import TableGamesIcon from '@assets/icons/Table-Games';
 import casinoPageTextContent from './constant';
 import CasinoHomeWrapper from './style';
-import PromoBannerSection from '../../../components/Common_Sections/PromoBannerSection';
-import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
-import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
-import HomeIcon from '../../../assets/icons/Home';
-import DiamondIcon from '../../../assets/icons/Diamond';
-import SlotIcon from '../../../assets/icons/Slot';
-import LiveCasinoIcon from '../../../assets/icons/Live-Casino';
-import GameShowsIcon from '../../../assets/icons/Game-Shows';
-import TableGamesIcon from '../../../assets/icons/Table-Games';
+import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
+import LiveCasinoTabContent from './components/GamesTabContent/LiveCasinoTabContent';
 import LobbyTabContent from './components/GamesTabContent/LobbyTabContent';
 import BetskiOriginalsTabContent from './components/GamesTabContent/BetskiOriginalsTabContent';
 import SlotsTabContent from './components/GamesTabContent/SlotsTabContent';
-import LiveCasinoTabContent from './components/GamesTabContent/LiveCasinoTabContent';
 import TableGamesTabContent from './components/GamesTabContent/TableGamesTabContent';
-import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
-import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 
 const linkGamesTab = [
   { label: 'Lobby', icon: <HomeIcon />, href: '/' },

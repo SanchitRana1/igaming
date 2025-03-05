@@ -1,6 +1,6 @@
 import React from 'react';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
-import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
+import usePaymentTransactionsHooks from './hooks/usePaymentTransactionHook';
 import TransactionsModalWrapper from './style';
 
 const TransactionsSection = ({ handleClose }) => {

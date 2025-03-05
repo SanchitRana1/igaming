@@ -1,6 +1,6 @@
 import React from 'react';
-import GamesSliderSection from '../../../../../components/Common_Sections/GamesSliderSection';
-import ProvidersSliderSection from '../../../../../components/Common_Sections/ProvidersSliderSection';
+import GamesSliderSection from '@component/Common_Sections/GamesSliderSection';
+import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
 import casinoPageTabsTextContent from './constant';
 
 const LobbyTabContent = () => {
