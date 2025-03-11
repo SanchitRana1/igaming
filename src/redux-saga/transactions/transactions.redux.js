@@ -11,6 +11,8 @@ const initialState = {
   withdrawRequestData: null,
   convertAmountLoading: false,
   convertedAmount: null,
+  userTransactionLoading: false,
+  userTransactionData: [],
 };
 
 const transactionSlice = createSlice({
@@ -71,6 +73,16 @@ const transactionSlice = createSlice({
       state.convertAmountLoading = false;
       state.convertedAmount = null;
     },
+    getUserTransactionStart: (state) => {
+      state.userTransactionLoading = true;
+    },
+    getUserTransactionSuccess: (state, action) => {
+      state.userTransactionLoading = false;
+      state.userTransactionData = action.payload;
+    },
+    getUserTransactionFailure: (state) => {
+      state.userTransactionLoading = false;
+    },
   },
 });
 export const {
@@ -89,6 +101,9 @@ export const {
   convetActualAmountStart,
   convertActualAmountSuccess,
   convertedActualAmountFailure,
+  getUserTransactionSuccess,
+  getUserTransactionStart,
+  getUserTransactionFailure,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

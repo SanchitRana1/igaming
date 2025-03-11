@@ -1,31 +1,58 @@
 import React from 'react';
-import { List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
+import { List, ListItem, ListItemIcon, ListItemText, CircularProgress, Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import dayjs from 'dayjs';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
-import transactionsPageTabsTextContent from '../constant';
+import UploadIcon from '../../../assets/icons/Upload';
 
-const DepositDetails = () => {
+dayjs.extend(localizedFormat);
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+const imgPath = 'assets/images/stock-images/';
+const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
+
+const DepositDetails = ({ transactions = [], loading, type }) => {
   const { t } = useTranslation();
-  const depositTransactions = transactionsPageTabsTextContent.transactionsTableContent.depositContent;
-
   return (
-    <AccountContentCard title={t('Deposit')}>
-      <List className="transactions-list">
-        {depositTransactions.map((transaction) => (
-          <ListItem key={transaction}>
-            <ListItemIcon>{transaction.transactionIcon}</ListItemIcon>
-            <ListItemText primary={transaction.transactionStatusText} secondary={transaction.DateTimeText} />
-            <ListItemText
-              primary={
-                <>
-                  {transaction.transactionAmountText} <img src={transaction.transactionCurrencyIcon} alt="Coin" />
-                </>
-              }
-              secondary={transaction.transactionIdText}
-            />
-          </ListItem>
-        ))}
-      </List>
+    <AccountContentCard title={t(type)}>
+      {loading ? (
+        <Box display="flex" justifyContent="center" alignItems="center" minHeight={150}>
+          <CircularProgress />
+        </Box>
+      ) : transactions.length > 0 ? (
+        <List className="transactions-list">
+          {transactions.map((transaction) => {
+            const formattedDate = transaction.createdAt
+              ? dayjs.utc(transaction.createdAt).format('YYYY-MM-DD hh:mm A')
+              : t('Invalid Date');
+
+            return (
+              <ListItem key={transaction.id}>
+                <ListItemIcon>
+                  <UploadIcon />
+                </ListItemIcon>
+                <ListItemText primary={capitalizeFirstLetter(transaction?.status)} secondary={formattedDate} />
+                <ListItemText
+                  primary={
+                    <>
+                      {transaction.amount} <img src={`${imgPath}dollar-yellow.webp`} alt="Coin" />
+                    </>
+                  }
+                  secondary={transaction?.transactionId}
+                />
+              </ListItem>
+            );
+          })}
+        </List>
+      ) : (
+        <Typography align="center" sx={{ py: 2, color: 'gray' }}>
+          {t('No transactions available')}
+        </Typography>
+      )}
     </AccountContentCard>
   );
 };

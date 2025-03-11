@@ -62,3 +62,17 @@ export const getWithdrawRequest = (payload) =>
       cache: true,
     },
   });
+
+export const getuserTransaction = (payload) =>
+  axiosInstanceService(
+    METHOD_TYPES.get,
+    'user/get-transactions',
+    {},
+    {
+      server: microServices.SERVICE_URL_1,
+      params: payload,
+      cacheConfigs: {
+        cache: true,
+      },
+    }
+  );

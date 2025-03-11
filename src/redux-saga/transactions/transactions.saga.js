@@ -1,10 +1,11 @@
-import { put, takeLatest } from 'redux-saga/effects';
+import { call, put, takeEvery, takeLatest } from 'redux-saga/effects';
 import {
   fetchAllCurrencyTypesService,
   getDepositService,
   getValidateWidrawal,
   getWithdrawRequest,
   convertActualAmoutService,
+  getuserTransaction,
 } from '@network/services/transactions.service';
 import { notifyError } from '@helpers/helper';
 import { removeAuthToken } from '@utils/tokenOps';
@@ -30,6 +31,9 @@ import {
   convetActualAmountStart,
   convertedActualAmountFailure,
   convertActualAmountSuccess,
+  getUserTransactionSuccess,
+  getUserTransactionFailure,
+  getUserTransactionStart,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 
@@ -71,6 +75,21 @@ function* fetchAllCurrencyWorker() {
     removeAuthToken();
     yield put(fetchAllCurrencyFailure());
     notifyError(error);
+  }
+}
+function* userTransactionWorker(action) {
+  try {
+    const response = yield call(getuserTransaction, action.payload);
+
+    if (response) {
+      yield put(getUserTransactionSuccess(response));
+    } else {
+      yield put(getUserTransactionFailure());
+      openErrorToaster({ message: 'User transaction not found' });
+    }
+  } catch (error) {
+    yield put(getUserTransactionFailure());
+    openErrorToaster({ message: error?.message || 'User transaction not found' });
   }
 }
 
@@ -120,6 +139,7 @@ function* convertAmountWorker(action) {
 }
 
 function* transactionWatcher() {
+  yield takeEvery(getUserTransactionStart.type, userTransactionWorker);
   yield takeLatest(fetchAllCurrencyStart.type, fetchAllCurrencyWorker);
   yield takeLatest(depositStart.type, depositWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);

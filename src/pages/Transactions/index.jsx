@@ -1,22 +1,42 @@
-import React from 'react';
-import { Box, useMediaQuery } from '@mui/material';
+/* eslint-disable jsx-a11y/label-has-associated-control */
+import React, { useMemo } from 'react';
+import { Box, useMediaQuery, Pagination, Grid } from '@mui/material';
+import { LocalizationProvider, DesktopDatePicker } from '@mui/x-date-pickers';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 import CustomTabs from '../../components/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import SettingIcon from '../../assets/icons/Setting';
 import TransactionWrapper from './style';
 import CommonWrapper from '../style';
 import DepositDetails from './components/DepositDetails';
-import WithdrawalDetails from './components/WithdrawDetails';
-
-const linkTabs = [
-  { label: 'Deposit', href: '/deposit' },
-  { label: 'Withdraw', href: '/withdraw' },
-];
-
-const linkTabPanels = [{ content: <DepositDetails /> }, { content: <WithdrawalDetails /> }];
+import useTransactions from './hooks/useTransactions';
 
 const TransactionsSection = () => {
+  const { t } = useTranslation();
   const isSmallScreen = useMediaQuery('(max-width: 900px)');
+  const {
+    activeTab,
+    transactions,
+    totalPages,
+    page,
+    userTransactionLoading,
+    linkTabs,
+    date,
+    handleTabChange,
+    handlePageChange,
+    setDate,
+  } = useTransactions();
+
+  const linkTabPanels = useMemo(
+    () =>
+      linkTabs.map((tab) => ({
+        content: <DepositDetails type={tab.label} transactions={transactions} loading={userTransactionLoading} />,
+        value: tab.value,
+      })),
+    [linkTabs, transactions, userTransactionLoading]
+  );
 
   return (
     <CommonWrapper className="common-wrapper">
@@ -25,13 +45,54 @@ const TransactionsSection = () => {
           <Box className="account-wrap">
             <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Transactions" />
 
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <Grid container spacing={2} sx={{ mb: 2 }}>
+                <Grid item xs={12} sm={3}>
+                  <label className="form-label text-uppercase">
+                    {t('startDate')} <span className="color-red">*</span>
+                  </label>
+                  <DesktopDatePicker
+                    id="start-date"
+                    value={dayjs(date.startDate)}
+                    onChange={(newDate) => setDate((prev) => ({ ...prev, startDate: new Date(newDate) }))}
+                    renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
+                    disableFuture
+                  />
+                </Grid>
+
+                <Grid item xs={12} sm={3}>
+                  <label className="form-label text-uppercase">
+                    {t('endDate')} <span className="color-red">*</span>
+                  </label>
+                  <DesktopDatePicker
+                    id="end-date"
+                    value={dayjs(date.endDate)}
+                    onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
+                    renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
+                    disableFuture
+                  />
+                </Grid>
+              </Grid>
+            </LocalizationProvider>
+
             <CustomTabs
               tabs={linkTabs}
               tabPanels={linkTabPanels}
-              defaultValue={0}
+              defaultValue={activeTab}
+              onChange={handleTabChange}
               useButtonTabs={false}
               orientation={isSmallScreen ? 'horizontal' : 'vertical'}
               className="account-tabs-wrapper"
+            />
+          </Box>
+
+          <Box className="pagination-wrapper" sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
+            <Pagination
+              disabled={userTransactionLoading || !transactions.length}
+              count={totalPages}
+              color="primary"
+              page={page}
+              onChange={handlePageChange}
             />
           </Box>
         </Box>

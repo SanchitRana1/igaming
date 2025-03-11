@@ -115,7 +115,11 @@ const en = {
   depositShouldBeNumber: 'Deposit amount should be number only',
   getAddress: 'Get Coin Address',
   adressCopied: 'Address copied successfully',
+  startDate: 'Start Date',
+  endDate: 'End Date',
   // languages
+  myBets: 'My Bets',
+  transactions: 'Transactions',
   language: 'Language',
   english: 'English',
   portuguese: 'Portuguese',
