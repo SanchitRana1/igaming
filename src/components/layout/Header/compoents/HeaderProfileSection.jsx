@@ -73,8 +73,8 @@ const HeaderProfileSection = () => {
             MenuListProps={{
               'aria-labelledby': 'common-menu-button',
             }}
-            transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-            anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+            transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             className="notification-dropdown-menu"
           >
             {notiArray &&
@@ -140,8 +140,8 @@ const HeaderProfileSection = () => {
           buttonMode="customButtonIcon"
           buttonContent={<Avatar src={userData?.profileImage || profileImg} alt="Profile" />}
           menuItems={renderProfileMenuList}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
         />
       </Box>
     </Box>

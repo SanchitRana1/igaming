@@ -1,78 +1,46 @@
-// /* eslint-disable template-curly-spacing */
-// /* eslint-disable array-bracket-spacing */
-// import React from 'react';
-// import { Box, Tab, Tabs } from '@mui/material';
-// import AffiliateWrapper from './style';
-// import CreateCode from './CreateCode';
-// import ClaimBox from './ClaimBox';
-// import RefferalCodes from './RefferalCodes';
-// import RefferedUsers from './RefferedUsers';
-// import useTableData from './useTableData';
+import React from 'react';
+import { Box } from '@mui/material';
+import AffiliateWrapper from './style';
+import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import AffiliateIcon from '../../assets/icons/Affiliate';
+import LandingSimpleBannerSection from '../../components/Common_Sections/LandingSimpleBannerSection';
+import affiliatePageTextContent from './constant';
+import ReferralLinkSection from '../../components/Common_Sections/ReferralLinkSection';
+import ReferralStepsDemoSection from '../../components/Common_Sections/ReferralStepsDemoSection';
+import FAQSection from '../../components/Common_Sections/FAQSection';
 
-// const CustomTabPanel = (props) => {
-//   const { children, value, index, ...other } = props;
+const Affiliate = () => {
+  const { landingSimpleBannerContent, referralLinkContent } = affiliatePageTextContent;
 
-//   return (
-//     <div
-//       role="tabpanel"
-//       hidden={value !== index}
-//       id={`simple-tabpanel-${index}`}
-//       aria-labelledby={`simple-tab-${index}`}
-//       // eslint-disable-next-line react/jsx-props-no-spreading
-//       {...other}
-//     >
-//       {value === index && <Box>{children}</Box>}
-//     </div>
-//   );
-// };
+  return (
+    <AffiliateWrapper>
+      <Box className="affiliate-page-wrap">
+        <Box className="affiliate-section">
+          <Box className="affiliate-wrap">
+            <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText="Affiliate" />
 
-// const Affiliate = () => {
-//   const [value, setValue] = React.useState(0);
+            <LandingSimpleBannerSection
+              titleText={landingSimpleBannerContent.content[0].titleText}
+              paraText={landingSimpleBannerContent.content[0].paraText}
+              bgImgSrc={landingSimpleBannerContent.content[0].bgImgSrc}
+              statisticsData={landingSimpleBannerContent.content[0].statisticsData}
+              isButtonVisible={false}
+            />
 
-//   const handleChange = (event, newValue) => {
-//     setValue(newValue);
-//   };
-//   const { fetchCodesLoading, fetchUsersLoading, refferedUsers, codes, userData, createCodeSuccess, claimSuccess } =
-//     useTableData();
-//   return (
-//     <AffiliateWrapper>
-//       <Box className="affiliate-wrap">
-//         <Box className="affiliate-container">
-//           <CreateCode handleChange={handleChange} affiliateStatus={userData ? userData?.isAffiliate : true} />
-//           <ClaimBox />
-//         </Box>
+            <ReferralLinkSection
+              titleText={referralLinkContent.titleText}
+              referralLinkText={referralLinkContent.referralLinkText}
+              btnText={referralLinkContent.btnText}
+            />
 
-//         <Tabs
-//           value={value}
-//           onChange={handleChange}
-//           variant="scrollable"
-//           scrollButtons
-//           allowScrollButtonsMobile
-//           aria-label="scrollable force tabs example"
-//         >
-//           <Tab label="My Codes" />
-//           <Tab label="Referred Users" />
-//         </Tabs>
+            <ReferralStepsDemoSection />
 
-//         {value === 0 ? (
-//           <CustomTabPanel value={value} index={0}>
-//             <RefferalCodes
-//               loading={fetchCodesLoading}
-//               data={codes}
-//               isAffiliateEnabled={userData ? userData?.isAffiliate : true}
-//               createCodeSuccess={createCodeSuccess}
-//               claimSuccess={claimSuccess}
-//             />
-//           </CustomTabPanel>
-//         ) : null}
+            <FAQSection />
+          </Box>
+        </Box>
+      </Box>
+    </AffiliateWrapper>
+  );
+};
 
-//         {value === 1 ? (
-//           <CustomTabPanel value={value} index={1}>
-//             <RefferedUsers loading={fetchUsersLoading} data={refferedUsers} />
-//           </CustomTabPanel>
-//         ) : null}
-//       </Box>
-//     </AffiliateWrapper>
-//   );
-// };
-// export default Affiliate;
+export default Affiliate;

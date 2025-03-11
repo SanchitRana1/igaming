@@ -52,6 +52,10 @@ const theme = createTheme({
       main: 'rgb(78, 95, 124)',
       mainOpacity: '78, 95, 124',
     },
+    queenBlue: {
+      main: 'rgb(72, 97, 138)',
+      mainOpacity: '72, 97, 138',
+    },
     liberty: {
       main: 'rgb(84, 89, 183)',
       mainOpacity: '84, 89, 183',

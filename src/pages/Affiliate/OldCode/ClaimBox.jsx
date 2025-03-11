@@ -6,13 +6,13 @@ import { Box, Skeleton, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 // import { CustomPrimaryButton } from '../../components/common-ui/CustomButtons/CustomButton';
-import notify from '../../helpers/notify.helpers';
-import ClaimForm from '../ClaimForm';
+import notify from '../../../helpers/notify.helpers';
+import ClaimForm from '../../ClaimForm';
 // import CustomDialog from '../../components/common-ui/CustomDialog/CustomDialog';
-import { claimEarningsStart, getUserRefferalReportStart } from '../../redux-saga/affiliate/affiliate.redux';
+import { claimEarningsStart, getUserRefferalReportStart } from '../../../redux-saga/affiliate/affiliate.redux';
 import useTableData from './useTableData';
 // import { SubmitLoaderWrapper } from '../Account/Transactions/style';
-import { formatCurrency } from '../../helpers/helper';
+import { formatCurrency } from '../../../helpers/helper';
 
 const ClaimBox = () => {
   const { referralReport, claimSuccess, fetchReferralReportLoading, claimLoading } = useTableData();

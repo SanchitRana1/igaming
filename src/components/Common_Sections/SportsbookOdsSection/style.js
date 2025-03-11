@@ -6,8 +6,13 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
   '.sportsbook-odds-section': {
     '.sportsbook-odds-wrap': {
       '.sportsbook-odds-box': {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.75),
+
         '.MuiAccordion-root.accordion': {
           width: '100%',
+          margin: theme.spacing(0),
 
           '.accordion-body': {
             padding: theme.spacing(0),

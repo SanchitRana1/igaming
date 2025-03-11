@@ -7,6 +7,8 @@ const LandingSimpleBannerSection = (props) => {
   const {
     bgImgSrc,
     titleText,
+    paraText,
+    statisticsData,
     btnText,
     isButtonVisible = true,
     onClick,
@@ -27,6 +29,28 @@ const LandingSimpleBannerSection = (props) => {
                   {titleText}
                 </Typography>
               )}
+
+              {paraText && (
+                <Typography component="p" className="para-text">
+                  {paraText}
+                </Typography>
+              )}
+
+              {statisticsData && statisticsData.length > 0 && (
+                <Box className="statistics-wrap">
+                  {statisticsData.map((stat, index) => (
+                    <Box key={index} className="statistics-box">
+                      <Typography variant="h3" className="statistics-text">
+                        {stat.statisticsText}
+                      </Typography>
+                      <Typography component="p" className="statistics-label-text">
+                        {stat.statisticsLabelText}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              )}
+
               {isButtonVisible && (
                 <CustomButton onClick={onClick} buttonType={buttonType}>
                   {btnText}

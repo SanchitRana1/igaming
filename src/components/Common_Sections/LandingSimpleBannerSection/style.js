@@ -36,14 +36,57 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           justifyContent: 'center',
           alignItems: 'flex-start',
           flexDirection: 'column',
-          gap: theme.spacing(1.5),
+          gap: theme.spacing(1.25),
           padding: theme.spacing(4.5, 0, 2),
 
           '.title-text': {
             color: theme.palette.white.main,
             fontSize: theme.spacing(2.25),
             fontWeight: 600,
+            lineHeight: 1.2,
+          },
+
+          '.para-text': {
+            color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
             lineHeight: 1.4,
+          },
+
+          button: {
+            marginTop: theme.spacing(0.25),
+          },
+        },
+
+        '.statistics-wrap': {
+          width: '100%',
+          backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.3)`,
+          borderRadius: theme.spacing(0.75),
+          display: 'flex',
+          justifyContent: 'space-between',
+          gap: theme.spacing(1),
+          padding: theme.spacing(0.75, 1.25),
+
+          '.statistics-box': {
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'flex-start',
+            flexDirection: 'column',
+            gap: theme.spacing(0.25),
+
+            '.statistics-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(1.25),
+              fontWeight: 600,
+              lineHeight: 1.4,
+            },
+
+            '.statistics-label-text': {
+              color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              lineHeight: 1.4,
+            },
           },
         },
 

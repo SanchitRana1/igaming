@@ -79,7 +79,7 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
   },
 
   '&.Mui-expanded': {
-    margin: theme.spacing(0),
+    margin: theme.spacing(0.75, 0),
   },
 }));
 
