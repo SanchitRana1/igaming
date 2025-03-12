@@ -75,12 +75,6 @@ const useEmailVerifyHook = () => {
     }
   }, [setResponseMessage, verifyEmailData]);
 
-  useEffect(() => {
-    if (isLoggedIn) {
-      navigate(ROUTE_PATHS.HOME);
-    }
-  }, [isLoggedIn]);
-
   return {
     t,
     handleClose,
@@ -90,6 +84,7 @@ const useEmailVerifyHook = () => {
     responseMessage,
     verifyEmailLoader,
     handleLoginPopup,
+    isLoggedIn,
   };
 };
 

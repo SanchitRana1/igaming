@@ -31,6 +31,10 @@ import {
   resetForgetPasswordStart,
   resetForgetPasswordSuccess,
   resetForgetPasswordFailure,
+  setOpenAuthPopup,
+  sendVerifyEmailStart,
+  sendVerifyEmailSuccess,
+  sendVerifyEmailFailure,
 } from './auth.redux';
 import {
   forgetPasswordService,
@@ -38,6 +42,7 @@ import {
   loginService,
   logoutService,
   resetForgetPasswordService,
+  sendVerifyEmailService,
   signupService,
   twitchService,
   verifyEmailService,
@@ -83,8 +88,14 @@ function* signupWorker(action) {
   try {
     const result = yield signupService(action.payload);
     if (result) {
-      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(signupSuccess(result));
+      const { token, user } = result;
+      if (token) {
+        signIn(token);
+        yield put(loginSuccess(user));
+        openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      }
+      yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
     yield put(signupFailure(error));
@@ -186,6 +197,19 @@ function* verifyEmailWorker(action) {
   }
 }
 
+function* sendVerifyEmailWorker() {
+  try {
+    const result = yield sendVerifyEmailService();
+    if (result) {
+      yield put(sendVerifyEmailSuccess(result));
+      openSuccessToaster({ message: translateLanguage('verficationMailSuccessFully') });
+    }
+  } catch (error) {
+    yield put(sendVerifyEmailFailure(error));
+    openErrorToaster({ message: error?.message || error?.data || '' });
+  }
+}
+
 function* resetForgetPasswordWorker(action) {
   try {
     const result = yield resetForgetPasswordService(action.payload);
@@ -207,6 +231,7 @@ function* authenticationWatcher() {
   yield takeLatest(googleLoginStart.type, googleLoginWorker);
   yield takeLatest(twitchAuthStart.type, twitchAuthWorker);
   yield takeLatest(verifyEmailStart.type, verifyEmailWorker);
+  yield takeLatest(sendVerifyEmailStart.type, sendVerifyEmailWorker);
   yield takeLatest(resetForgetPasswordStart.type, resetForgetPasswordWorker);
 }
 

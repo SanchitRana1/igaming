@@ -4,11 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { fetchCountryStart, fetchUserStart, updateProfileStart } from '@reduxSaga/profile/profile.redux';
 import { addressSchema, emailSchema, personalDetailsSchema, phoneNumberSchema } from '../schema';
 import formsTypes, { genderList } from '../constant';
+import { sendVerifyEmailStart } from '../../../redux-saga/auth/auth.redux';
 
 const useProfileHooks = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { userData, isUpdateProfileLoader, updateProfileLoader, countryData } = useSelector((state) => state.profile);
+  const { sendVerifyEmailSuccess, sendVerifyEmailLoader } = useSelector((state) => state.auth);
 
   const renderPersonalDetailsInitialValues = {
     username: userData?.username || '',
@@ -40,6 +42,10 @@ const useProfileHooks = () => {
       ...values,
     };
     dispatch(updateProfileStart(payload));
+  };
+
+  const handleEmailVerify = () => {
+    dispatch(sendVerifyEmailStart());
   };
 
   const NumberFieldValidation = (event) => {
@@ -87,10 +93,13 @@ const useProfileHooks = () => {
     updateProfileLoader,
     renderCountryData,
     NumberFieldValidation,
+    handleEmailVerify,
     renderGenderList,
     renderPhoneNumberSchema,
     renderEmailSchema,
     renderAddressSchema,
+    sendVerifyEmailLoader,
+    sendVerifyEmailSuccess,
   };
 };
 
