@@ -22,12 +22,14 @@ const GeneralDetails = () => {
     isUpdateProfileLoader,
     updateProfileLoader,
     NumberFieldValidation,
+    handleEmailVerify,
     renderCountryData,
     renderGenderList,
     renderUserSignupSchema,
     renderPhoneNumberSchema,
     renderAddressSchema,
     renderEmailSchema,
+    sendVerifyEmailLoader,
   } = useProfileHooks();
 
   return (
@@ -205,15 +207,19 @@ const GeneralDetails = () => {
         enableReinitialize
         initialValues={renderSocialInitialValue}
         validationSchema={renderEmailSchema}
-        onSubmit={(values) => handleProfileSubmit(values, formsTypes?.email)}
+        onSubmit={() => handleEmailVerify()}
       >
         {({ values, handleChange, handleBlur }) => (
           <Form autoComplete="off">
             <AccountContentCard
               title="Email"
               cardActions={
-                <CustomButton buttonType="primary" disabled>
-                  {updateProfileLoader?.[formsTypes?.email] ? <ThreeDotLoader /> : t('confirmEmail')}
+                <CustomButton
+                  buttonType="primary"
+                  disabled={userData?.emailVerified || sendVerifyEmailLoader}
+                  type="submit"
+                >
+                  {sendVerifyEmailLoader ? <ThreeDotLoader /> : t('verifyEamil')}
                 </CustomButton>
               }
               verified={userData?.emailVerified}

@@ -7,45 +7,45 @@ import useStepHook from './hooks/useStepHook';
 import BasicStep from './components/BasicStep';
 import AuthStep from './components/AuthStep';
 import ChevronLeftIcon from '../../../assets/icons/Chevron-Left';
-import RegistrationMessage from './components/RegistrationMessage';
-import useSignupHook from './hooks/useSignupHook';
+// import RegistrationMessage from './components/RegistrationMessage';
+// import useSignupHook from './hooks/useSignupHook';
 import AuthFormWrapper from '../style';
 
 const stepComponents = [BasicStep, AuthStep];
 
 const Signup = () => {
   const { step, totalSteps, handleNext, handleBack } = useStepHook();
-  const { success } = useSignupHook();
+  // const { success } = useSignupHook();
   const CurrentStep = stepComponents[step - 1];
   const { t } = useTranslation();
 
   return (
     <AuthFormWrapper>
       <Box className="auth-form-box auth-register-form-box">
-        {success?.isRegistered ? (
+        {/* {success?.isRegistered ? (
           <RegistrationMessage />
-        ) : (
-          <>
-            <Box className="form-stepper-progress-bar-box">
-              {totalSteps.map((_, index) => (
-                <LinearProgress key={uuidv4()} variant="determinate" value={step > index ? 100 : 0} />
-              ))}
-            </Box>
+        ) : ( */}
+        <>
+          <Box className="form-stepper-progress-bar-box">
+            {totalSteps.map((_, index) => (
+              <LinearProgress key={uuidv4()} variant="determinate" value={step > index ? 100 : 0} />
+            ))}
+          </Box>
 
-            <Box className="form-stepper-box">
-              {step > 1 && (
-                <CustomButton buttonType="textButton" startIcon={<ChevronLeftIcon />} onClick={handleBack}>
-                  {t('back')}
-                </CustomButton>
-              )}
-              <Typography variant="h6" className="para-text para-text-grey" sx={{ ml: 'auto !important' }}>
-                {t('stepCount', { count: `${step} / ${totalSteps.length}` })}
-              </Typography>
-            </Box>
+          <Box className="form-stepper-box">
+            {step > 1 && (
+              <CustomButton buttonType="textButton" startIcon={<ChevronLeftIcon />} onClick={handleBack}>
+                {t('back')}
+              </CustomButton>
+            )}
+            <Typography variant="h6" className="para-text para-text-grey" sx={{ ml: 'auto !important' }}>
+              {t('stepCount', { count: `${step} / ${totalSteps.length}` })}
+            </Typography>
+          </Box>
 
-            {CurrentStep && <CurrentStep handleNext={handleNext} handleBack={handleBack} />}
-          </>
-        )}
+          {CurrentStep && <CurrentStep handleNext={handleNext} handleBack={handleBack} />}
+        </>
+        {/* )} */}
       </Box>
     </AuthFormWrapper>
   );

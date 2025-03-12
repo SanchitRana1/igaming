@@ -24,6 +24,8 @@ const initialState = {
   twitchLoading: false,
   verifyEmailLoader: false,
   verifyEmailData: null,
+  sendVerifyEmailLoader: false,
+  sendVerifyEmailSuccess: false,
   resetForgetPasswordData: null,
   resetForgetPasswordLoader: false,
 };
@@ -150,6 +152,14 @@ const authenticationSlice = createSlice({
     verifyEmailSuccess: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
     verifyEmailFailure: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
 
+    sendVerifyEmailStart: (state) => ({ ...state, sendVerifyEmailLoader: true, sendVerifyEmailSuccess: false }),
+    sendVerifyEmailSuccess: (state, action) => ({
+      ...state,
+      sendVerifyEmailLoader: false,
+      sendVerifyEmailSuccess: action.payload?.resendEmail,
+    }),
+    sendVerifyEmailFailure: (state) => ({ ...state, sendVerifyEmailLoader: false, sendVerifyEmailSuccess: false }),
+
     resetForgetPasswordStart: (state) => ({ ...state, resetForgetPasswordLoader: true, resetForgetPasswordData: null }),
     resetForgetPasswordSuccess: (state, action) => ({
       ...state,
@@ -203,6 +213,10 @@ export const {
   verifyEmailStart,
   verifyEmailSuccess,
   verifyEmailFailure,
+
+  sendVerifyEmailStart,
+  sendVerifyEmailSuccess,
+  sendVerifyEmailFailure,
 
   resetForgetPasswordStart,
   resetForgetPasswordSuccess,

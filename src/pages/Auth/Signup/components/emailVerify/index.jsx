@@ -8,6 +8,7 @@ import useEmailVerifyHook from '../../hooks/useEmailVerifyHook';
 const Index = () => {
   const {
     t,
+    isLoggedIn,
     handleClose,
     openModel,
     handleverifyEmail,
@@ -39,7 +40,7 @@ const Index = () => {
         </>
       ) : (
         <>
-          {responseMessage?.isEmailVerified && (
+          {responseMessage?.isEmailVerified && !isLoggedIn && (
             <>
               <Typography>{t('emailVerifiedSuccessfully')}</Typography>
               <Typography>{t('wantLogin')}</Typography>

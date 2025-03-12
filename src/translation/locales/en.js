@@ -35,6 +35,8 @@ const en = {
   invalidPass: '"Password should be at least 8 characters, 1 lowercase, 1 uppercase, 1 number, 1 special character"',
   youMustSelectCheckbox: 'You must select the checkbox',
   loggedinSuccessfully: 'Logged in successfully',
+  verficationMailSuccessFully: 'Verfication Mail send successfully',
+
   loginFail: 'Username or password is incorrect',
   newPasswordSameAsOld: 'New password should not same as old password',
   somethingWentWrong: 'Something went wrong....',
