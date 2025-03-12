@@ -1,3 +1,4 @@
+/* eslint-disable consistent-return */
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
@@ -8,6 +9,15 @@ const initialState = {
   count: -1,
   games: [],
   categoriesGames: [],
+  casinoGamesError: false,
+  casinoGamesLoading: false,
+  casinoGamesSuccess: false,
+  casinoGames: null,
+  addToFavGamesError: true,
+  addToFavGamesSuccess: false,
+  addToFavGamesLoading: false,
+  recentGameData: null,
+  casinoFavorites: null,
 };
 
 const allGamesSlice = createSlice({
@@ -29,7 +39,7 @@ const allGamesSlice = createSlice({
       state.loadMoreLoading = false;
       if (action.payload?.categoriesGames) {
         state.categoriesGames = action.payload?.loadMoreGames
-          ? [ ...state.categoriesGames, ...action.payload.games ]
+          ? [...state.categoriesGames, ...action.payload.games]
           : action.payload?.games;
       }
       if (!action.payload?.categoriesGames) {
@@ -39,6 +49,83 @@ const allGamesSlice = createSlice({
       state.error = false;
       state.success = true;
     },
+    getCasinoGamesStart: (state) => ({
+      ...state,
+      casinoGamesError: false,
+      casinoGamesSuccess: false,
+      casinoGamesLoading: true,
+    }),
+    getCasinoGamesSuccess: (state, action) => {
+      const { data, isLoadMoreClicked } = action && action.payload;
+      return {
+        ...state,
+        casinoGamesError: false,
+        casinoGamesLoading: false,
+        casinoGames: isLoadMoreClicked
+          ? {
+              ...state.casinoGames,
+              rows: [...(state.casinoGames?.rows || []), ...(data?.rows || [])],
+            }
+          : data,
+        casinoGamesSuccess: true,
+      };
+    },
+    getCasinoGamesFailure: (state) => ({
+      ...state,
+      casinoGames: null,
+      casinoGamesLoading: false,
+      casinoGamesSuccess: false,
+      casinoGamesError: true,
+    }),
+
+    addToFavGamesStart: (state) => ({
+      ...state,
+      addToFavGamesError: false,
+      addToFavGamesSuccess: false,
+      addToFavGamesLoading: true,
+    }),
+    addToFavGamesSuccess: (state, action) => {
+      if (action.payload.isFavouritePage) {
+        const casinoFavouritRow = state?.casinoFavorites?.rows?.filter(
+          (game) => game.casinoGameId !== action.payload.casinoGameId
+        );
+        state.casinoFavorites = { ...state.casinoFavorites, rows: casinoFavouritRow };
+        return;
+      }
+
+      const casinoGameRows = state?.casinoGames?.rows?.map((game) => {
+        if (game.casinoGameId === action.payload.casinoGameId) {
+          if (action.payload.favStatus) {
+            return { ...game, favorite: [{ casinoGameId: game.casinoGameId, favStatus: action.payload.favStatus }] };
+          }
+          return { ...game, favorite: [] };
+        }
+        return game;
+      });
+      const recemtGameRows = state?.recentGameData?.recentsGames?.map((game) => {
+        if (game.casino_game_id === action.payload.casinoGameId) {
+          if (action.payload.favStatus) {
+            return { ...game, favouriteGame: action.payload.casinoGameId };
+          }
+          return { ...game, favouriteGame: null };
+        }
+        return game;
+      });
+      return {
+        ...state,
+        casinoGames: { ...state.casinoGames, rows: casinoGameRows },
+        recentGameData: { ...state.recentGameData, recentsGames: recemtGameRows },
+        addToFavGamesError: false,
+        addToFavGamesSuccess: true,
+        addToFavGamesLoading: false,
+      };
+    },
+    addToFavGamesFailure: (state) => ({
+      ...state,
+      addToFavGamesError: true,
+      addToFavGamesSuccess: false,
+      addToFavGamesLoading: false,
+    }),
     getAllGamesFailure: (state) => {
       state.loading = false;
       state.loadMoreLoading = false;
@@ -55,6 +142,17 @@ const allGamesSlice = createSlice({
   },
 });
 
-export const { getAllGamesStart, getAllGamesSuccess, getAllGamesFailure, resetGames } = allGamesSlice.actions;
+export const {
+  getAllGamesStart,
+  getAllGamesSuccess,
+  getAllGamesFailure,
+  resetGames,
+  getCasinoGamesFailure,
+  getCasinoGamesStart,
+  getCasinoGamesSuccess,
+  addToFavGamesSuccess,
+  addToFavGamesFailure,
+  addToFavGamesStart,
+} = allGamesSlice.actions;
 
 export default allGamesSlice.reducer;
