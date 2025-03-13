@@ -4,20 +4,21 @@ import useEmblaCarousel from 'embla-carousel-react';
 import ProvidersSliderWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
+import providersSliderTextContent from './constant';
 
-const ProvidersSliderSection = ({ headingIcon, headingText, viewAllBtnText, providersSlider = [] }) => {
+const ProvidersSliderSection = ({
+  headingIcon = providersSliderTextContent.headingIcon,
+  headingText = providersSliderTextContent.headingText,
+  viewAllBtnText = providersSliderTextContent.viewAllBtnText,
+  providersSlider = providersSliderTextContent.providersSlider,
+}) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     slidesToScroll: 'auto',
     align: 'start',
     loop: false,
   });
 
-  const {
-    prevBtnDisabled,
-    nextBtnDisabled,
-    onPrevButtonClick,
-    onNextButtonClick,
-  } = usePrevNextButtons(emblaApi);
+  const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
   return (
     <ProvidersSliderWrapper className="providers-slider-wrapper">
@@ -30,14 +31,14 @@ const ProvidersSliderSection = ({ headingIcon, headingText, viewAllBtnText, prov
                   {headingText && (
                     <Box className="heading-text-box">
                       <Box className="icon-box">{headingIcon}</Box>
-                      <Typography variant="h2" className="heading-text">{headingText}</Typography>
+                      <Typography variant="h2" className="heading-text">
+                        {headingText}
+                      </Typography>
                     </Box>
                   )}
 
                   <Box className="heading-btn-box">
-                    {viewAllBtnText && (
-                      <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>
-                    )}
+                    {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>}
 
                     <Box className="slider-btn-box">
                       <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />

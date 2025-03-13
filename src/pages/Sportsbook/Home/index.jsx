@@ -28,13 +28,17 @@ const linkGamesTabPanel = [
 const Home = () => (
   <SportsbookHomeWrapper>
     <Box className="sportsbook-home-page-wrap">
-      <PromoBannerSection cardContent={sportsbookPageTextContent.sportsbookPromoBannerContent.cardContent} />
+      <Box className="sportsbook-home-section">
+        <Box className="sportsbook-home-wrap">
+          <PromoBannerSection cardContent={sportsbookPageTextContent.sportsbookPromoBannerContent.cardContent} />
 
-      <CustomSearchField />
+          <CustomSearchField />
 
-      <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
+          <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
-      <BetsTableSection />
+          <BetsTableSection />
+        </Box>
+      </Box>
     </Box>
   </SportsbookHomeWrapper>
 );

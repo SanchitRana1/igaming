@@ -1,6 +1,5 @@
 import { lazy } from 'react';
 import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
-
 // const Profile = lazy(() => import('../pages/Account/Profile'));
 // const Rewards = lazy(() => import('../pages/Rewards'));
 // const Settings = lazy(() => import('../pages/Account/Settings'));
@@ -26,6 +25,7 @@ const Cms = lazy(() => import('@page/Cms'));
 const SportBookHome = lazy(() => import('@page/Sportsbook/Home'));
 const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'));
 const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetForgetPassword'));
+const ViewAll = lazy(() => import('@page/ViewAll'));
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
@@ -195,6 +195,13 @@ const routesList = [
     component: SportBookHome,
     showHeader: true,
     showFooter: true,
+  },
+  {
+    path: ROUTE_PATHS.CASINO_VIEW_ALL,
+    component: ViewAll,
+    isPrivate: false,
+    showHeader: true,
+    showFooter: false,
   },
 ];
 
