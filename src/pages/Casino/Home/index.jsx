@@ -57,13 +57,17 @@ const Home = () => {
   return (
     <CasinoHomeWrapper>
       <Box className="casino-home-page-wrap">
-        <PromoBannerSection cardContent={casinoPageTextContent.casinoPromoBannerContent.cardContent} />
+        <Box className="casino-home-section">
+          <Box className="casino-home-wrap">
+            <PromoBannerSection cardContent={casinoPageTextContent.casinoPromoBannerContent.cardContent} />
 
-        <CustomSearchField />
+            <CustomSearchField />
 
-        <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
+            <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
-        <BetsTableSection />
+            <BetsTableSection />
+          </Box>
+        </Box>
       </Box>
     </CasinoHomeWrapper>
   );

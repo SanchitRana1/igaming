@@ -4,9 +4,7 @@ import LiveCasinoIcon from '../../../../../../assets/icons/Live-Casino';
 import SlotIcon from '../../../../../../assets/icons/Slot';
 import TableGamesIcon from '../../../../../../assets/icons/Table-Games';
 import GameShowsIcon from '../../../../../../assets/icons/Game-Shows';
-import ProviderIcon from '../../../../../../assets/icons/Provider';
 import CustomGameCard from '../../../../../../components/Common_UI/CustomGameCard';
-import CustomProviderCard from '../../../../../../components/Common_UI/CustomProviderCard';
 
 const imgPath = '/assets/images/stock-images/';
 
@@ -100,65 +98,6 @@ const liveGamesSliderCards = [
   },
 ];
 
-const providersSliderCards = [
-  {
-    id: 1,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-01.webp`} />,
-  },
-  {
-    id: 2,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-02.webp`} />,
-  },
-  {
-    id: 3,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-03.webp`} />,
-  },
-  {
-    id: 4,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-04.webp`} />,
-  },
-  {
-    id: 5,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-05.webp`} />,
-  },
-  {
-    id: 6,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-06.webp`} />,
-  },
-  {
-    id: 7,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-07.webp`} />,
-  },
-  {
-    id: 8,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-01.webp`} />,
-  },
-  {
-    id: 9,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-02.webp`} />,
-  },
-  {
-    id: 10,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-03.webp`} />,
-  },
-  {
-    id: 11,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-04.webp`} />,
-  },
-  {
-    id: 12,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-05.webp`} />,
-  },
-  {
-    id: 13,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-06.webp`} />,
-  },
-  {
-    id: 14,
-    providerCardContent: <CustomProviderCard providerImgSrc={`${imgPath}provider-logo-07.webp`} />,
-  },
-];
-
 const casinoPageTabsTextContent = {
   casinoLobbyGamesContent: [
     {
@@ -197,13 +136,6 @@ const casinoPageTabsTextContent = {
       gamesSlider: betskiOriginalsGamesSliderCards,
     },
   ],
-
-  casinoLobbyProvidersContent: {
-    headingIcon: <ProviderIcon />,
-    headingText: 'Provider',
-    viewAllBtnText: 'View All',
-    providersSlider: providersSliderCards,
-  },
 };
 
 export default casinoPageTabsTextContent;

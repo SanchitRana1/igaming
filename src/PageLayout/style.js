@@ -26,6 +26,13 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
       maxWidth: theme.spacing(101),
       margin: `${theme.spacing(0)} auto`,
     },
+
+    '.page-heading-wrapper': {
+      width: `calc(100% + ${theme.spacing(4)})`,
+      padding: theme.spacing(0, 2),
+      marginTop: theme.spacing(-1.25),
+      marginLeft: theme.spacing(-2),
+    },
   },
 
   [theme.breakpoints.down('lg')]: {

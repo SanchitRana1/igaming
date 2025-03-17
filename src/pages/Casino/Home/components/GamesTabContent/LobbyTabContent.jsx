@@ -10,7 +10,7 @@ const LobbyTabContent = () => {
     <>
       <GamesSliderSection {...casinoPageTabsTextContent.casinoLobbyGamesContent[0]} />
       <GamesSliderSection {...casinoPageTabsTextContent.casinoLobbyGamesContent[1]} />
-      <ProvidersSliderSection {...casinoPageTabsTextContent.casinoLobbyProvidersContent} />
+      <ProvidersSliderSection />
       <GamesSliderSection {...casinoPageTabsTextContent.casinoLobbyGamesContent[2]} />
       <GamesSliderSection {...casinoPageTabsTextContent.casinoLobbyGamesContent[3]} />
       <GamesSliderSection {...casinoPageTabsTextContent.casinoLobbyGamesContent[4]} />
