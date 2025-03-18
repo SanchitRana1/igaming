@@ -7,6 +7,7 @@ const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
 const Profile = lazy(() => import('@page/profile/index'));
 const LaunchGame = lazy(() => import('@page/Casino/Home/components/LaunchGame'));
+const GameContainer = lazy(() => import('@page/Casino/OldCode/GameContainer'));
 const Favorites = lazy(() => import('@page/Casino/OldCode/Favorites'));
 const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
 const About = lazy(() => import('@page/About'));
@@ -54,7 +55,7 @@ const routesList = [
   },
   {
     path: ROUTE_PATHS.CASINO_PLAYGAME,
-    component: LaunchGame,
+    component: GameContainer,
     showHeader: true,
     showFooter: true,
   },

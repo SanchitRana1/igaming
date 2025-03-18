@@ -107,5 +107,5 @@ export const phoneNumberSchema = (t) =>
     phone: yup
       .string()
       .required(t('isRequired', { name: t('phoneNumber') }))
-      .nullable(),
+      .matches(/^\d{10}$/, t('invalidPhoneNumber')),
   });

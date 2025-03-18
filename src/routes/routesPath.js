@@ -18,7 +18,7 @@ export const ROUTE_PATHS = Object.freeze({
   GAME_CATAGORY: '/casino/:subCategory?/:subCategoryId?',
   TERMS_AND_CONDITION: '/terms-condition',
   SPORTS_BOOK: '/sports-book',
-  CASINO_PLAYGAME: '/casino/play-game/:gameId',
+  CASINO_PLAYGAME: '/casino/play-game/:subCategory?/:gameId',
   CRASH_GAME_DEMO: '/crash-game/demo',
   PROMOTION: '/promotions',
   PROFILE: '/account/profile',
