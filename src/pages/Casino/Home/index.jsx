@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box } from '@mui/material';
@@ -8,51 +8,142 @@ import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import BetsTableSection from '@component/Common_Sections/BetsTableSection';
 import { toggleSignUpModal } from '@reduxSaga/UI/UI.redux';
 import HomeIcon from '@assets/icons/Home';
-import DiamondIcon from '@assets/icons/Diamond';
-import SlotIcon from '@assets/icons/Slot';
-import LiveCasinoIcon from '@assets/icons/Live-Casino';
-import GameShowsIcon from '@assets/icons/Game-Shows';
-import TableGamesIcon from '@assets/icons/Table-Games';
-import casinoPageTextContent from './constant';
-import CasinoHomeWrapper from './style';
+import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import { addToFavGamesStart, getCasinoGamesStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
-import LiveCasinoTabContent from './components/GamesTabContent/LiveCasinoTabContent';
-import LobbyTabContent from './components/GamesTabContent/LobbyTabContent';
-import BetskiOriginalsTabContent from './components/GamesTabContent/BetskiOriginalsTabContent';
-import SlotsTabContent from './components/GamesTabContent/SlotsTabContent';
-import TableGamesTabContent from './components/GamesTabContent/TableGamesTabContent';
-
-const linkGamesTab = [
-  { label: 'Lobby', icon: <HomeIcon />, href: '/' },
-  { label: 'Betski Originals', icon: <DiamondIcon />, href: '/' },
-  { label: 'Slots', icon: <SlotIcon />, href: '/' },
-  { label: 'Live Casino', icon: <LiveCasinoIcon />, href: '/' },
-  { label: 'Game Shows', icon: <GameShowsIcon />, href: '/' },
-  { label: 'Table Games', icon: <TableGamesIcon />, href: '/' },
-];
-const linkGamesTabPanel = [
-  { content: <LobbyTabContent /> },
-  { content: <BetskiOriginalsTabContent /> },
-  { content: <SlotsTabContent /> },
-  { content: <LiveCasinoTabContent /> },
-  { content: <GameShowsTabContent /> },
-  { content: <TableGamesTabContent /> },
-];
+import CasinoHomeWrapper from './style';
+import casinoPageTextContent from './constant';
+import categoryIcons from '../../ViewAll/constant';
 
 const Home = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
+  const dispatch = useDispatch();
+  const [searchVal, setSearchVal] = useState('');
+
+  const { userData: userInfo, isLoggedIn } = useSelector((state) => state.user);
+  const { casinoGames } = useSelector((state) => state.casino.allGames);
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get('aff');
-  const dispatch = useDispatch();
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  // Debounce search input
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchVal);
+    }, 500);
+    return () => clearTimeout(handler);
+  }, [searchVal]);
 
   useEffect(() => {
-    if (isLoggedIn) {
-      navigate('/casino');
-    }
+    dispatch(
+      getCasinoGamesStart({
+        userId: userInfo?.id,
+        pageNo: 1,
+        limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
+        search: searchVal,
+      })
+    );
+  }, [userInfo?.id, dispatch, debouncedSearch]);
+
+  useEffect(() => {
+    if (isLoggedIn) navigate('/casino');
     if (token && !isLoggedIn) dispatch(toggleSignUpModal());
   }, [token, isLoggedIn, dispatch, navigate]);
+
+  const handleFavouriteGame = useCallback(
+    (game) => {
+      if (!isLoggedIn) {
+        openErrorToaster({ message: 'loginFirst' });
+        return; // Explicit return
+      }
+
+      dispatch(
+        addToFavGamesStart({
+          casinoGameId: game?.casinoGameId,
+          userId: userInfo?.id,
+        })
+      );
+    },
+    [isLoggedIn, dispatch, userInfo?.id]
+  );
+
+  const onGamePlayRedirect = useCallback(
+    (game) => {
+      if (isLoggedIn) {
+        navigate(`/casino/play-game/${game?.casinoGameId}`);
+        return; // Explicit return
+      }
+
+      openErrorToaster({ message: 'loginFirstPlay' });
+    },
+    [isLoggedIn, navigate]
+  );
+
+  const formattedGames = useMemo(
+    () =>
+      casinoGames?.rows?.map((game) => ({
+        ...game,
+        icon: categoryIcons[game?.gameCategoryId],
+      })) || [],
+    [casinoGames?.rows, categoryIcons]
+  );
+
+  const allGamesTabContent = useMemo(
+    () =>
+      formattedGames.length > 0 ? (
+        formattedGames.map((games, index) => (
+          <GameShowsTabContent
+            key={index}
+            games={games}
+            categoryId={Number(games?.gameCategoryId)}
+            handleFavouriteGame={handleFavouriteGame}
+            onGamePlayRedirect={onGamePlayRedirect}
+          />
+        ))
+      ) : (
+        <>No games Available</>
+      ),
+    [formattedGames, handleFavouriteGame, onGamePlayRedirect]
+  );
+
+  const linkGamesTab = useMemo(
+    () => [
+      { label: 'All Games', icon: <HomeIcon />, categoryId: 0 },
+      ...(casinoGames?.rows?.reduce((acc, game) => {
+        const { gameCategoryId, name } = game || {};
+        if (!gameCategoryId || acc.some((item) => item.categoryId === gameCategoryId)) return acc;
+
+        acc.push({
+          label: name?.en || 'Unknown',
+          icon: categoryIcons[gameCategoryId],
+          categoryId: gameCategoryId,
+        });
+
+        return acc;
+      }, []) || []),
+    ],
+    [casinoGames?.rows, categoryIcons]
+  );
+
+  const linkGamesTabPanel = useMemo(
+    () => [
+      { content: allGamesTabContent },
+      ...(formattedGames.map((games, index) => ({
+        content: (
+          <GameShowsTabContent
+            key={index}
+            games={games}
+            categoryId={Number(games?.gameCategoryId ?? 0)}
+            handleFavouriteGame={handleFavouriteGame}
+            onGamePlayRedirect={onGamePlayRedirect}
+          />
+        ),
+      })) ?? []),
+    ],
+    [formattedGames, allGamesTabContent, handleFavouriteGame, onGamePlayRedirect]
+  );
 
   return (
     <CasinoHomeWrapper>
@@ -61,7 +152,7 @@ const Home = () => {
           <Box className="casino-home-wrap">
             <PromoBannerSection cardContent={casinoPageTextContent.casinoPromoBannerContent.cardContent} />
 
-            <CustomSearchField />
+            <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
 
             <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 

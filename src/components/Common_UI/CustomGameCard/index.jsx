@@ -6,8 +6,13 @@ import PlayIcon from '../../../assets/icons/Play';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 
-const CustomGameCard = ({ gameImgSrc, gameRankNumber }) => {
-  const [isFavourite, setIsFavourite] = useState(false);
+const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game, onGamePlayRedirect }) => {
+  const [isFavourite, setIsFavourite] = useState(game?.favorite?.length > 0);
+
+  const toggleFavourite = () => {
+    handleFavouriteGame(game);
+    setIsFavourite((prev) => !prev);
+  };
 
   return (
     <GameCardWrapper className="game-card">
@@ -22,15 +27,13 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber }) => {
           </Box>
         )}
       </Box>
+
       <Box className="game-card-overlay">
-        <CustomButtonIcon
-          className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`}
-          onClick={() => setIsFavourite(!isFavourite)}
-        >
+        <CustomButtonIcon className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`} onClick={toggleFavourite}>
           {isFavourite ? <HeartFillIcon /> : <HeartStrokeIcon />}
         </CustomButtonIcon>
 
-        <CustomButtonIcon className="play-btn">
+        <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
           <PlayIcon />
         </CustomButtonIcon>
       </Box>

@@ -59,7 +59,7 @@ export const ROUTE_PATHS = Object.freeze({
   NOT_FOUND: '*',
   NOTIFICATIONS: '/notifications',
   TWITCH: '/twitch-auth',
-  CASINO_VIEW_ALL: '/view-all',
+  VIEW_ALL_PAGE: '/casino/view-all/:categoryId',
 });
 
 export const SPORT_ROUTES = Object.freeze({

@@ -131,7 +131,7 @@ const CustomTabs = ({
           {tabs.map((tab, index) =>
             useButtonTabs ? (
               <Tab
-                key={tab.label}
+                key={`${tab.label}-${index}`}
                 label={tab.label}
                 value={tab.value || index}
                 icon={tab.icon}

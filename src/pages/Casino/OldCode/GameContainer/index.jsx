@@ -1,5 +1,139 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Button, Grid, Typography } from '@mui/material';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import './GamePlay.scss';
+import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
+import { launchGameStart } from '../../../../redux-saga/casino/launchGame/launchGame.redux';
+import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
-const GameContainer = () => <div>&nbsp;</div>;
+const GameContainer = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  //   const location = useLocation();
+  const { gameId } = useParams();
+  const [showConfirm, setShowConfirm] = useState(false);
+  const { t } = useTranslation();
+  const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
+  const { userData: userInfo } = useSelector((state) => state.user);
+
+  const iframeRef = useRef();
+
+  useEffect(() => {
+    const element = document.getElementById('game-container');
+    element.scrollIntoView({ block: 'start', behavior: 'smooth', inline: 'start' });
+  }, []);
+
+  const initGame = (mode) => {
+    setShowConfirm(false);
+    dispatch(
+      launchGameStart({
+        currencyId: '1',
+        currencyCode: 'USD',
+        isDemo: mode || false,
+        gameId: Number(gameId),
+      })
+    );
+  };
+
+  useEffect(() => {
+    if (userInfo?.Wallet?.limit?.daily_bet_limit > userInfo?.Wallet?.limit?.total_todays_place_bet) {
+      openErrorToaster({ message: 'Todays bet limit is exceeded' });
+      navigate(-1);
+    }
+  }, [userInfo]);
+
+  useEffect(() => {
+    if (gameId) {
+      setShowConfirm(true);
+    }
+    // return () => dispatch(resetLaunchUrlData())
+  }, []);
+
+  const handleGamePlay = (mode) => {
+    initGame(mode);
+  };
+
+  //   useEffect(() => () => dispatch(resetInitGameData()), [location?.state]);
+
+  const fullScreenHandler = () => {
+    iframeRef.current.requestFullscreen();
+  };
+
+  //   useEffect(() => {
+  //     if (insufficientBalance) {
+  //       openErrorToaster({ message: 'Insufficient Balance' })
+  //     }
+  //   }, [insufficientBalance])
+
+  //   if (insufficientBalance) {
+  //     return (
+  //       <div className="game-container" id='game-container'>
+  //         <div className="iframe-container" ref={iframeRef}>
+  //           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
+  //             You do not have sufficient balance
+  //           </Typography>
+  //         </div>
+  //       </div>
+  //     )
+  //   }
+  return (
+    <div className="game-container" id="game-container">
+      {loading && <div className="game-loader">Loading...........</div>}
+      <div className="iframe-container" ref={iframeRef}>
+        {!gameData?.launch_url && error ? (
+          <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
+            {error || 'This game is currently unavailable'}
+          </Typography>
+        ) : (
+          <iframe
+            src={gameData?.launch_url}
+            title={t('casino')}
+            width="100%"
+            height="100%"
+            // onLoad={() => gameLoaderStatus(false)}
+          />
+        )}
+      </div>
+      {!error && (
+        <div className="game-action-container">
+          <Button onClick={fullScreenHandler}>
+            <img src="/assets/icons/Close-X.svg" alt="Full Screen" />
+          </Button>
+          <Button onClick={() => navigate(-1)}>
+            <img src="/assets/images/common/iframe-close.png" alt="Cross" />
+          </Button>
+        </div>
+      )}
+      <CustomModalDialog
+        open={showConfirm}
+        handleClose={() => null}
+        dialogTitleContent="Please select a game play mode!"
+      >
+        <Grid sx={{ display: 'flex', justifyContent: 'space-around' }}>
+          <Grid sx={4} md={4} lg={4}>
+            <Button
+              type="button"
+              className="btn btn-secondary text-uppercase w-100"
+              onClick={() => handleGamePlay(true)}
+            >
+              Demo
+            </Button>
+          </Grid>
+          <Grid sx={4} md={4} lg={4}>
+            <Button
+              type="button"
+              className="btn btn-secondary text-uppercase w-100"
+              onClick={() => handleGamePlay(false)}
+            >
+              Real
+            </Button>
+          </Grid>
+        </Grid>
+      </CustomModalDialog>
+    </div>
+  );
+};
 
 export default GameContainer;

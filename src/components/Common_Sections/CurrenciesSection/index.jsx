@@ -21,8 +21,8 @@ const CurrenciesSection = () => {
         <Box className="embla">
           <Box className="embla__viewport" ref={emblaRef}>
             <Box className="embla__container">
-              {currenciesTextContent.currenciesImageContent.map((image) => (
-                <Box className="embla__slide" key={image.imageSrc}>
+              {currenciesTextContent.currenciesImageContent.map((image, index) => (
+                <Box className="embla__slide" key={`${image.imageSrc}=${index}`}>
                   <Box className="logo-img-box">
                     <img src={image.imageSrc} alt="Currency Logo" />
                   </Box>

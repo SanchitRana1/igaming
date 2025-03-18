@@ -3,24 +3,20 @@ import axiosInstanceService from '../apis';
 import { microServices } from '../apis/microservice';
 
 export const launchGameService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/casino/launch-game',
-    {
-      server: microServices.SERVICE_URL_1,
-      cacheConfigs: {
-        cache: {
-          update: {
-            'recents-casino-games': 'delete',
-          },
+  axiosInstanceService(METHOD_TYPES.post, '/casino/v2/launch-game', data, {
+    server: microServices.SERVICE_URL_1,
+
+    cacheConfigs: {
+      cache: {
+        update: {
+          'recents-casino-games': 'delete',
         },
       },
     },
-    data
-  );
+  });
 
 export const getAllGamesGamesService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/casino/games', {
+  axiosInstanceService(METHOD_TYPES.get, '/casino/v2/games', data, {
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
@@ -29,7 +25,7 @@ export const getAllGamesGamesService = (data) =>
   });
 
 export const getAllCategoriesService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/casino/category', {
+  axiosInstanceService(METHOD_TYPES.get, '/casino/v2/category', {
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
@@ -75,7 +71,8 @@ export const getCasinoProviderService = () =>
 export const addOrRemoveFavoriteService = (data) =>
   axiosInstanceService(
     METHOD_TYPES.post,
-    '/casino/favorite',
+    '/casino/v2/favorite',
+    data,
     {
       server: microServices.SERVICE_URL_1,
       cacheConfigs: {
@@ -85,8 +82,8 @@ export const addOrRemoveFavoriteService = (data) =>
           },
         },
       },
-    },
-    data
+    }
+    // data
   );
 export const getFavoriteGamesService = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/casino/favorites', {

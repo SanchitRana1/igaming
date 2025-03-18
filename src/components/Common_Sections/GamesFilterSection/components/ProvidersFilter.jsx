@@ -1,17 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, Typography } from '@mui/material';
 import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import FilterIcon from '../../../../assets/icons/Filter';
 
-const ProvidersFilter = () => {
-  const [selectedItem, setSelectedItem] = useState(null);
-
-  const menuItems = [
-    { value: 'option1', title: 'Option 1', onClick: () => console.log('Selected Option 1') },
-    { value: 'option2', title: 'Option 2', onClick: () => console.log('Selected Option 2') },
-    { value: 'option3', title: 'Option 3', onClick: () => console.log('Selected Option 3') },
-  ];
-
+const ProvidersFilter = ({ providerFilter, selectedProvider, setSelectedProvider }) => {
+  console.log('filterOption', providerFilter);
   return (
     <Box className="filter-box">
       <Box className="label-text-box">
@@ -25,11 +18,12 @@ const ProvidersFilter = () => {
       <CustomMenuDropdown
         buttonMode="customButton"
         buttonType="tertiary"
-        buttonContent="Providers"
-        menuItems={menuItems}
-        selectedItem={selectedItem}
-        setSelectedItem={setSelectedItem}
-        onMenuItemClick={(item) => console.log('You selected:', item)}
+        buttonContent={selectedProvider?.title || 'Providers'}
+        menuItems={providerFilter}
+        selectedItem={selectedProvider}
+        setSelectedItem={setSelectedProvider}
+        // onMenuItemClick={(item) =>{
+        //   setSelectedProvider(item)}}
         transformOrigin={{ horizontal: 'center', vertical: 'top' }}
         anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
       />

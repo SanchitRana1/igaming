@@ -3,9 +3,11 @@ import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
-import greenDotImage from '@stock-images/green-dot-img.webp';
+// import greenDotImage from '@stock-images/green-dot-img.webp';
+import { useNavigate } from 'react-router-dom';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
+import CustomGameCard from '../../Common_UI/CustomGameCard';
 
 const cardAnimation = {
   initial: {
@@ -27,34 +29,39 @@ const cardAnimation = {
   }),
 };
 
-const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingText, gamesSlider = [] }) => {
+const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     slidesToScroll: 'auto',
     align: 'start',
     loop: false,
   });
+  const navigate = useNavigate();
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
-
+  const handleViewAll = () => {
+    navigate(`/casino/view-all/${games?.gameCategoryId || 1}`);
+  };
   return (
     <GamesSliderWrapper className="games-slider-wrapper">
       <Box className="games-slider-section">
         <Box className="games-slider-wrap">
           <Box className="games-slider-box">
-            {gamesSlider.length > 0 && (
+            {games?.CasinoGames.length > 0 && (
               <>
                 <Box className="heading-wrap">
-                  {headingText && (
+                  {games && (
                     <Box className="heading-text-box">
-                      <Box className="icon-box">{headingIcon}</Box>
+                      <Box className="icon-box">{games?.icon}</Box>
                       <Typography variant="h2" className="heading-text">
-                        {headingText}
+                        {games?.name?.en}
                       </Typography>
                     </Box>
                   )}
 
                   <Box className="heading-btn-box">
-                    {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>}
+                    <CustomButton buttonType="textButton" onClick={handleViewAll}>
+                      View All
+                    </CustomButton>
 
                     <Box className="slider-btn-box">
                       <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
@@ -66,7 +73,7 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
                 <Box className="embla">
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
-                      {gamesSlider.map((gameCard, index) => (
+                      {games?.CasinoGames.map((gameCard, index) => (
                         <motion.div
                           key={gameCard.id || index}
                           className="embla__slide"
@@ -74,21 +81,28 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
                           animate={cardAnimation.animate}
                           transition={cardAnimation.transition(index)}
                         >
-                          {gameCard.gameCardContent}
+                          {gameCard?.thumbnailUrl && (
+                            <CustomGameCard
+                              gameImgSrc={gameCard.thumbnailUrl.s1}
+                              game={gameCard}
+                              handleFavouriteGame={handleFavouriteGame}
+                              onGamePlayRedirect={onGamePlayRedirect}
+                            />
+                          )}
                         </motion.div>
                       ))}
                     </Box>
                   </Box>
                 </Box>
 
-                {playingText && (
+                {/* {playingText && (
                   <Box className="playing-text-box">
                     <img src={greenDotImage} alt="Icon" />
                     <Typography variant="h2" className="playing-text">
                       {playingText} Playing
                     </Typography>
                   </Box>
-                )}
+                )} */}
               </>
             )}
           </Box>

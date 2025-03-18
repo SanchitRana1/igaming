@@ -4,14 +4,19 @@ import SearchFieldWrapper from './style';
 import CustomTextField from '../CustomTextField/CustomTextField';
 import SearchIcon from '../../../assets/icons/Search';
 
-const CustomSearchField = ({ placeholder }) => {
-  console.log();
+const CustomSearchField = ({ searchVal, setSearchVal }) => {
+  const handleSearchChange = (event) => {
+    const value = event.target.value;
+    setSearchVal(value);
+  };
 
   return (
     <SearchFieldWrapper className="search-field-wrapper">
       <CustomTextField
         inputType="textField"
-        placeholder={ placeholder || "Search"}
+        placeholder="Search"
+        value={searchVal}
+        onChange={handleSearchChange}
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
