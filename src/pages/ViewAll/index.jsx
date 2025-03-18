@@ -1,15 +1,17 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import ViewAllWrapper from './style';
 import PageHeadingSection from '../../components/Common_Sections/PageHeadingSection';
-import viewAllPageTextContent from './constant';
 import CustomSearchField from '../../components/Common_UI/CustomSearchField';
 import CustomGameCard from '../../components/Common_UI/CustomGameCard';
 import CustomButton from '../../components/Common_UI/CustomButton/CustomButton';
 import BetsTableSection from '../../components/Common_Sections/BetsTableSection';
 import ProvidersSliderSection from '../../components/Common_Sections/ProvidersSliderSection';
 import GamesFilterSection from '../../components/Common_Sections/GamesFilterSection';
+import useFetchGames from './useFetchGames';
+import categoryIcons from './constant';
 
 const cardAnimation = {
   initial: {
@@ -27,45 +29,76 @@ const cardAnimation = {
 };
 
 const ViewAll = () => {
-  const imgPath = '/assets/images/stock-images/';
-
-  const gameCards = Array.from({ length: 7 }, (_, index) => (
-    <motion.div
-      key={index}
-      initial="initial"
-      animate="animate"
-      variants={cardAnimation}
-      transition={{
-        duration: 0.5,
-        ease: 'easeOut',
-        delay: index * 0.1,
-      }}
-    >
-      <CustomGameCard gameImgSrc={`${imgPath}casino-original-game-img-0${index + 1}.webp`} />
-    </motion.div>
-  ));
-
+  const { t } = useTranslation();
+  const {
+    categoriesGames,
+    loading,
+    categoryId,
+    loadMoreLoading,
+    totalCount,
+    searchVal,
+    count,
+    Providers,
+    setSearchVal,
+    handleFavouriteGame,
+    onGamePlayRedirect,
+    handleLoadMore,
+    selectedProvider,
+    setSelectedProvider,
+  } = useFetchGames(t);
   return (
     <ViewAllWrapper>
       <Box className="view-all-page-wrap">
         <PageHeadingSection
-          pageHeadingText={viewAllPageTextContent.pageHeadingText}
-          pageHeadingIcon={viewAllPageTextContent.pageHeadingIcon}
+          pageHeadingText={(categoriesGames?.length > 0 && categoriesGames[0].GameCategory?.name.en) || ''}
+          pageHeadingIcon={categoryIcons[categoryId] || categoryIcons[0]}
         />
 
         <Box className="view-all-section">
           <Box className="view-all-wrap">
-            <CustomSearchField />
-            <GamesFilterSection />
+            <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
+            <GamesFilterSection
+              providerFilter={Providers}
+              selectedProvider={selectedProvider}
+              setSelectedProvider={setSelectedProvider}
+            />
 
             <Box className="games-grid-wrap">
-              <Box className="games-grid-box">{gameCards}</Box>
+              <Box className="games-grid-box">
+                {loading
+                  ? null
+                  : // gamesLoader
+                    categoriesGames?.length
+                    ? categoriesGames?.map((game, index) => (
+                        <motion.div
+                          key={game.casinoGameId || `game-${index}`}
+                          initial="initial"
+                          animate="animate"
+                          variants={cardAnimation}
+                          transition={{
+                            duration: 0.3,
+                            ease: 'easeOut',
+                            delay: index * 0.01,
+                          }}
+                        >
+                          <CustomGameCard
+                            gameImgSrc={game.thumbnailUrl.s1}
+                            game={game}
+                            handleFavouriteGame={handleFavouriteGame}
+                            onGamePlayRedirect={onGamePlayRedirect}
+                          />
+                        </motion.div>
+                      ))
+                    : null}
+              </Box>
 
               <Box className="load-more-btn-box">
                 <Typography component="span" className="display-text">
-                  {viewAllPageTextContent.displayText}
+                  {`Displaying ${count} of ${totalCount} games`}
                 </Typography>
-                <CustomButton buttonType="tertiary">{viewAllPageTextContent.loadMoreBtnText}</CustomButton>
+                <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>
+                  Load More
+                </CustomButton>
               </Box>
             </Box>
 

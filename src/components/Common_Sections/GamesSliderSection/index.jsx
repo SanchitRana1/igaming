@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import greenDotImage from '@stock-images/green-dot-img.webp';
+import { useNavigate } from 'react-router-dom';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
@@ -34,28 +35,33 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect }) 
     align: 'start',
     loop: false,
   });
+  const navigate = useNavigate();
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
-
+  const handleViewAll = () => {
+    navigate(`/casino/view-all/${games?.gameCategoryId || 1}`);
+  };
   return (
     <GamesSliderWrapper className="games-slider-wrapper">
       <Box className="games-slider-section">
         <Box className="games-slider-wrap">
           <Box className="games-slider-box">
-            {games?.length > 0 && (
+            {games?.CasinoGames.length > 0 && (
               <>
                 <Box className="heading-wrap">
-                  {games[0] && (
+                  {games && (
                     <Box className="heading-text-box">
-                      <Box className="icon-box">{games[0].GameCategory?.name?.en}</Box>
+                      <Box className="icon-box">{games?.icon}</Box>
                       <Typography variant="h2" className="heading-text">
-                        {games[0].GameCategory?.name?.en}
+                        {games?.name?.en}
                       </Typography>
                     </Box>
                   )}
 
                   <Box className="heading-btn-box">
-                    <CustomButton buttonType="textButton">View All</CustomButton>
+                    <CustomButton buttonType="textButton" onClick={handleViewAll}>
+                      View All
+                    </CustomButton>
 
                     <Box className="slider-btn-box">
                       <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
@@ -67,7 +73,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect }) 
                 <Box className="embla">
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
-                      {games.map((gameCard, index) => (
+                      {games?.CasinoGames.map((gameCard, index) => (
                         <motion.div
                           key={gameCard.id || index}
                           className="embla__slide"

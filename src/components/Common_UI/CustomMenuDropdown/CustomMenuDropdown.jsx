@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { MenuItem } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
@@ -33,11 +33,22 @@ const CustomMenuDropdown = ({
       onMenuItemClick?.(menuItem);
     }
   };
-  useEffect(() => {
-    if (!selectedItem && menuItems.length > 0) {
-      setSelectedItem?.(menuItems[0]);
+  const handleSelect = (menuItem) => {
+    if (menuItem) {
+      if (menuItem?.onClick) {
+        menuItem?.onClick();
+        handleClose();
+        return;
+      }
+      setSelectedItem?.(menuItem);
     }
-  }, [menuItems, selectedItem, setSelectedItem]);
+    handleClose();
+  };
+  // useEffect(() => {
+  //   if (!selectedItem && menuItems.length > 0) {
+  //     setSelectedItem?.(menuItems[0]);
+  //   }
+  // }, [menuItems, selectedItem, setSelectedItem]);
 
   const renderButton = () => {
     const commonProps = {
@@ -88,10 +99,7 @@ const CustomMenuDropdown = ({
         {menuItems?.map((menuItem, index) => (
           <MenuItem
             key={menuItem?.value || index} // Fallback to index if value is not present.
-            onClick={() => {
-              menuItem?.onClick();
-              handleClose(menuItem);
-            }}
+            onClick={() => handleSelect(menuItem)}
             selected={selectedItem?.value === menuItem.value}
           >
             {menuItem?.title || `Item ${index + 1}`} {/* Fallback title */}

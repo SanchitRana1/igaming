@@ -30,8 +30,9 @@ function* allGamesWorker(action) {
     if (data) {
       yield put(
         getAllGamesSuccess({
-          count: data.categoryGames.count,
-          games: data.categoryGames.rows,
+          count: data.categoryGames?.rows.length > 0 ? data.categoryGames?.rows[0]?.CasinoGames?.length : 0,
+          games: data.categoryGames?.rows.length > 0 ? data.categoryGames?.rows[0]?.CasinoGames : [],
+          totalCount: data.categoryGames?.totalGames,
           categoriesGames: !!action.payload?.categoriesGames,
           initialLoading: !!action.payload?.initialLoading,
           loadMoreGames: !!action.payload?.loadMoreGames,
@@ -45,7 +46,7 @@ function* allGamesWorker(action) {
 
 function* addToFavGamesWorker(action) {
   try {
-    const { data, error } = yield addOrRemoveFavoriteService(action.payload);
+    const data = yield addOrRemoveFavoriteService(action.payload);
     if (data) {
       if (action.payload.isFavouritePage) {
         yield put(addToFavGamesSuccess({ ...data, isFavouritePage: true }));
@@ -60,13 +61,12 @@ function* addToFavGamesWorker(action) {
       } else {
         openSuccessToaster({ message: 'Removed from favorites successfully' });
       }
-    }
-    if (error) {
+    } else {
       // yield put(showErrorMessage({ msg: error }));
       openErrorToaster({ message: 'Not added to favorites' });
       yield put(addToFavGamesFailure());
     }
-  } catch (error) {
+  } catch (e) {
     // yield put(showErrorMessage({ msg: error }));
     yield put(addToFavGamesFailure());
     openErrorToaster({ message: 'Not added to favorites' });

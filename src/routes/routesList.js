@@ -6,15 +6,13 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
 const Profile = lazy(() => import('@page/profile/index'));
-const LaunchGame = lazy(() => import('@page/Casino/OldCode/LaunchGame'));
+const LaunchGame = lazy(() => import('@page/Casino/Home/components/LaunchGame'));
 const Favorites = lazy(() => import('@page/Casino/OldCode/Favorites'));
 const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
 const About = lazy(() => import('@page/About'));
 const CasinoHome = lazy(() => import('@page/Casino/Home'));
 const Home = lazy(() => import('@page/Home'));
-const ViewAllGames = lazy(() => import('@page/Casino/OldCode/ViewAll'));
 const Promotions = lazy(() => import('@page/Promotions'));
-const GameContainer = lazy(() => import('@page/Casino/OldCode/GameContainer'));
 const Races = lazy(() => import('@page/Races'));
 const Challenges = lazy(() => import('@page/Challenges'));
 const Airdrop = lazy(() => import('@page/Airdrop'));
@@ -56,7 +54,7 @@ const routesList = [
   },
   {
     path: ROUTE_PATHS.CASINO_PLAYGAME,
-    component: GameContainer,
+    component: LaunchGame,
     showHeader: true,
     showFooter: true,
   },
@@ -74,7 +72,7 @@ const routesList = [
   },
   {
     path: ROUTE_PATHS.GAME_CATAGORY,
-    component: ViewAllGames,
+    component: ViewAll,
     isPrivate: false,
     showHeader: true,
     showFooter: true,
@@ -110,6 +108,13 @@ const routesList = [
   {
     path: ROUTE_PATHS.CASINO_FAVOURITES,
     component: Favorites,
+    isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.VIEW_ALL_PAGE,
+    component: ViewAll,
     isPrivate: true,
     showHeader: false,
     showFooter: false,

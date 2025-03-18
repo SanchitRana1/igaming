@@ -6,7 +6,8 @@ const initialState = {
   loadMoreLoading: false,
   success: false,
   error: null,
-  count: -1,
+  count: 0,
+  totalCount: 0,
   games: [],
   categoriesGames: [],
   casinoGamesError: false,
@@ -45,7 +46,10 @@ const allGamesSlice = createSlice({
       if (!action.payload?.categoriesGames) {
         state.games = action.payload?.games;
       }
-      state.count = action.payload.count;
+      if (action.payload.count) {
+        state.count += action.payload.count || 0;
+      }
+      state.totalCount = action.payload.totalCount;
       state.error = false;
       state.success = true;
     },
@@ -93,15 +97,21 @@ const allGamesSlice = createSlice({
         return;
       }
 
-      const casinoGameRows = state?.casinoGames?.rows?.map((game) => {
-        if (game.casinoGameId === action.payload.casinoGameId) {
-          if (action.payload.favStatus) {
-            return { ...game, favorite: [{ casinoGameId: game.casinoGameId, favStatus: action.payload.favStatus }] };
+      const casinoGameRows = state?.casinoGames?.rows?.map((game) => ({
+        ...game,
+        CasinoGames: game?.CasinoGames?.map((gameRow) => {
+          if (gameRow.casinoGameId === action.payload.casinoGameId) {
+            return {
+              ...gameRow,
+              favorite: action.payload.favStatus
+                ? [{ casinoGameId: gameRow.casinoGameId, favStatus: action.payload.favStatus }]
+                : [],
+            };
           }
-          return { ...game, favorite: [] };
-        }
-        return game;
-      });
+          return gameRow;
+        }),
+      }));
+
       const recemtGameRows = state?.recentGameData?.recentsGames?.map((game) => {
         if (game.casino_game_id === action.payload.casinoGameId) {
           if (action.payload.favStatus) {
@@ -138,6 +148,7 @@ const allGamesSlice = createSlice({
       state.games = initialState.games;
       state.categoriesGames = initialState.categoriesGames;
       state.count = initialState.count;
+      state.totalCount = initialState.totalCount;
     },
   },
 });

@@ -17,17 +17,17 @@ const LaunchGame = () => {
   useEffect(() => {
     if (success !== 'LOGOUT_SUCCESS' && !userLoading) {
       const isDemo = type === 'demo' || !userData;
-      if (activeWallet?.currency?.code) {
-        gameRef.current = 1;
-        dispatch(
-          launchGameStart({
-            gameId,
-            isDemo,
-            currencyCode: activeWallet?.currency?.code,
-            currencyId: activeWallet?.currency?.id,
-          })
-        );
-      }
+      // if (activeWallet?.currency?.code) {
+      gameRef.current = 1;
+      dispatch(
+        launchGameStart({
+          gameId: Number(gameId),
+          isDemo,
+          currencyCode: activeWallet?.currency?.code || 'USD',
+          currencyId: activeWallet?.currency?.id || '1',
+        })
+      );
+      // }
     }
   }, [
     dispatch,
@@ -40,20 +40,25 @@ const LaunchGame = () => {
     activeWallet?.currency?.id,
   ]);
 
-  return loading || userLoading || gameRef.current === 0 ? null : !error && gameData?.launch_options?.game_url ? ( // <CustomLoader />
+  return (
     <LaunchGameWrapper>
-      <iframe
-        // className={classes.iframecontainer}
-        src={gameData?.launch_options?.game_url || ''}
-        // ref={iframeRef}
-        scrolling="yes"
-        frameBorder="0"
-        title="gameFrame"
-        width="100%"
-        height="100%"
-      />
+      {loading || userLoading || gameRef.current === 0 ? (
+        <div className="game-loader">Loading...........</div>
+      ) : !error && gameData?.launch_url ? (
+        <iframe
+          // className={classes.iframecontainer}
+          src={gameData?.launch_url || ''}
+          // ref={iframeRef}
+          scrolling="yes"
+          frameBorder="0"
+          title="gameFrame"
+          width="100%"
+          height="100%"
+        />
+      ) : null}
     </LaunchGameWrapper>
-  ) : null;
+  );
+
   // <NoDataFound msg="Game Not Found" />
 };
 

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import { launchGameStart } from '../../../../redux-saga/casino/launchGame/launchGame.redux';
+import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -15,6 +16,8 @@ const GameContainer = () => {
   const [showConfirm, setShowConfirm] = useState(false);
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
+  const { userData: userInfo } = useSelector((state) => state.user);
+
   const iframeRef = useRef();
 
   useEffect(() => {
@@ -27,19 +30,19 @@ const GameContainer = () => {
     dispatch(
       launchGameStart({
         currencyId: '1',
-        currencyCode: 'CAD',
+        currencyCode: 'USD',
         isDemo: mode || false,
         gameId: Number(gameId),
       })
     );
   };
 
-  // useEffect(()=> {
-  //   if(userInfo?.Wallet?.limit?.daily_bet_limit > userInfo?.Wallet?.limit?.total_todays_place_bet){
-  //     toast.error('Todays bet limit is exceeded')
-  //     navigate(-1);
-  //   }
-  // }, [userInfo])
+  useEffect(() => {
+    if (userInfo?.Wallet?.limit?.daily_bet_limit > userInfo?.Wallet?.limit?.total_todays_place_bet) {
+      openErrorToaster({ message: 'Todays bet limit is exceeded' });
+      navigate(-1);
+    }
+  }, [userInfo]);
 
   useEffect(() => {
     if (gameId) {
@@ -75,18 +78,17 @@ const GameContainer = () => {
   //       </div>
   //     )
   //   }
-
   return (
     <div className="game-container" id="game-container">
       {loading && <div className="game-loader">Loading...........</div>}
       <div className="iframe-container" ref={iframeRef}>
-        {error ? (
+        {!gameData?.launch_url && error ? (
           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
             {error || 'This game is currently unavailable'}
           </Typography>
         ) : (
           <iframe
-            src={gameData}
+            src={gameData?.launch_url}
             title={t('casino')}
             width="100%"
             height="100%"
@@ -97,7 +99,7 @@ const GameContainer = () => {
       {!error && (
         <div className="game-action-container">
           <Button onClick={fullScreenHandler}>
-            <img src="/assets/images/common/full-screen.png" alt="Full Screen" />
+            <img src="/assets/icons/Close-X.svg" alt="Full Screen" />
           </Button>
           <Button onClick={() => navigate(-1)}>
             <img src="/assets/images/common/iframe-close.png" alt="Cross" />
