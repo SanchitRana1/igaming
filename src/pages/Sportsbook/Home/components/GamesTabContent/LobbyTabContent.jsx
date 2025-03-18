@@ -1,7 +1,7 @@
 import React from 'react';
-import GamesSliderSection from '../../../../../components/Common_Sections/GamesSliderSection';
 import sportsbookPageTabsTextContent from './constant';
 import SportsbookOdsSection from '../../../../../components/Common_Sections/SportsbookOdsSection';
+import GamesSliderSection from '../GamesSliderSection';
 
 const LobbyTabContent = () => {
   console.log();

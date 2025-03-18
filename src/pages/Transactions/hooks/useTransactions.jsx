@@ -16,7 +16,7 @@ const useTransactions = () => {
   const { userTransactionData, userTransactionLoading } = useSelector((state) => state.transaction);
 
   const transactions = userTransactionData?.transactionList || [];
-  const totalPages = userTransactionData?.totalPages || 1;
+  const totalPages = userTransactionData?.totalPage || 1;
 
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);
   const [numberOfRecords, setNumberOfRecords] = useState(10);

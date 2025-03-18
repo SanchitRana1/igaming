@@ -1,13 +1,18 @@
 import React, { useEffect, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { launchGameStart } from '@reduxSaga/casino/launchGame/launchGame.redux';
 // import NoDataFound from '../../../components/common-ui/NoDataFound';
-import LaunchGameWrapper from './style';
+import './GamePlay.scss';
+import CloseXIcon from '@assets/icons/Close-X';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+// import LaunchGameWrapper from './style';
 // import CustomLoader from '../../../components/common-ui/Loader/CustomLoader';
 
 const LaunchGame = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const gameRef = useRef(0);
   const { gameId, type } = useParams();
   const { loading, gameData, error } = useSelector((state) => state.casino.launchGame);
@@ -16,13 +21,13 @@ const LaunchGame = () => {
 
   useEffect(() => {
     if (success !== 'LOGOUT_SUCCESS' && !userLoading) {
-      const isDemo = type === 'demo' || !userData;
+      // const isDemo = type === 'demo' || !userData;
       // if (activeWallet?.currency?.code) {
       gameRef.current = 1;
       dispatch(
         launchGameStart({
           gameId: Number(gameId),
-          isDemo,
+          isDemo: false,
           currencyCode: activeWallet?.currency?.code || 'USD',
           currencyId: activeWallet?.currency?.id || '1',
         })
@@ -39,24 +44,39 @@ const LaunchGame = () => {
     activeWallet?.currency?.code,
     activeWallet?.currency?.id,
   ]);
+  const fullScreenHandler = () => {
+    gameRef.current.requestFullscreen();
+  };
 
   return (
-    <LaunchGameWrapper>
+    // <LaunchGameWrapper>
+    <div className="game-container" id="game-container">
       {loading || userLoading || gameRef.current === 0 ? (
         <div className="game-loader">Loading...........</div>
       ) : !error && gameData?.launch_url ? (
-        <iframe
-          // className={classes.iframecontainer}
-          src={gameData?.launch_url || ''}
-          // ref={iframeRef}
-          scrolling="yes"
-          frameBorder="0"
-          title="gameFrame"
-          width="100%"
-          height="100%"
-        />
+        <div className="iframe-container" ref={gameRef}>
+          <iframe
+            // className={classes.iframecontainer}
+            src={gameData?.launch_url || ''}
+            // ref={iframeRef}
+            scrolling="yes"
+            frameBorder="0"
+            title="gameFrame"
+            width="100%"
+            height="100%"
+          />
+        </div>
       ) : null}
-    </LaunchGameWrapper>
+
+      <div className="game-action-container">
+        <CustomButtonIcon className="icon-btn" onClick={fullScreenHandler}>
+          <FullscreenIcon />
+        </CustomButtonIcon>
+        <CustomButtonIcon className="icon-btn" onClick={() => navigate(-1)}>
+          <CloseXIcon />
+        </CustomButtonIcon>
+      </div>
+    </div>
   );
 
   // <NoDataFound msg="Game Not Found" />

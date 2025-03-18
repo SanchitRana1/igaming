@@ -83,7 +83,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect }) 
                         >
                           {gameCard?.thumbnailUrl && (
                             <CustomGameCard
-                              gameImgSrc={gameCard.thumbnailUrl.s1}
+                              gameImgSrc={gameCard?.thumbnailUrl?.s1 || gameCard?.thumbnailUrl}
                               game={gameCard}
                               handleFavouriteGame={handleFavouriteGame}
                               onGamePlayRedirect={onGamePlayRedirect}

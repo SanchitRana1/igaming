@@ -119,6 +119,7 @@ const en = {
   adressCopied: 'Address copied successfully',
   startDate: 'Start Date',
   endDate: 'End Date',
+  invalidPhoneNumber: 'Invalid Phone Number',
   // languages
   myBets: 'My Bets',
   transactions: 'Transactions',

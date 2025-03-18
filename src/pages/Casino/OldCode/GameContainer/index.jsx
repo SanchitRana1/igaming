@@ -4,20 +4,22 @@ import { Button, Grid, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import CloseXIcon from '@assets/icons/Close-X';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import { launchGameStart } from '../../../../redux-saga/casino/launchGame/launchGame.redux';
 import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   //   const location = useLocation();
-  const { gameId } = useParams();
+  const { gameId, subCategory } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
   const { userData: userInfo } = useSelector((state) => state.user);
-
   const iframeRef = useRef();
 
   useEffect(() => {
@@ -45,7 +47,9 @@ const GameContainer = () => {
   }, [userInfo]);
 
   useEffect(() => {
-    if (gameId) {
+    if (gameId && subCategory === 'betskiOriginals') {
+      initGame(false);
+    } else {
       setShowConfirm(true);
     }
     // return () => dispatch(resetLaunchUrlData())
@@ -98,12 +102,12 @@ const GameContainer = () => {
       </div>
       {!error && (
         <div className="game-action-container">
-          <Button onClick={fullScreenHandler}>
-            <img src="/assets/icons/Close-X.svg" alt="Full Screen" />
-          </Button>
-          <Button onClick={() => navigate(-1)}>
-            <img src="/assets/images/common/iframe-close.png" alt="Cross" />
-          </Button>
+          <CustomButtonIcon className="close-btn" onClick={fullScreenHandler}>
+            <FullscreenIcon />
+          </CustomButtonIcon>
+          <CustomButtonIcon className="close-btn" onClick={() => navigate(-1)}>
+            <CloseXIcon />
+          </CustomButtonIcon>
         </div>
       )}
       <CustomModalDialog
