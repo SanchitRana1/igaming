@@ -38,6 +38,10 @@ const profileSlice = createSlice({
       userLoader: false,
       userData: action.payload,
     }),
+    updateUserBalance: (state, action) => ({
+      ...state,
+      userData: { ...state.userData, Wallet: { ...state.userData.Wallet, amount: action.payload.balance } },
+    }),
 
     changePasswordStart: (state) => ({ ...state, changePasswordLoader: true }),
     changePasswordSuccess: (state, action) => ({
@@ -141,6 +145,7 @@ export const {
   uploadProfilePicStart,
   uploadProfilePicSuccess,
   uploadProfilePicFailure,
+  updateUserBalance,
 
   deleteProfilePicStart,
   deleteProfilePicSuccess,

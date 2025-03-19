@@ -8,7 +8,7 @@ import {
   getuserTransaction,
 } from '@network/services/transactions.service';
 import { notifyError } from '@helpers/helper';
-import { removeAuthToken } from '@utils/tokenOps';
+// import { removeAuthToken } from '@utils/tokenOps';
 import {
   openWarningToaster,
   openSuccessToaster,
@@ -48,11 +48,11 @@ function* depositWorker(action) {
       );
     }
     if (data?.errors) {
-      removeAuthToken();
+      // removeAuthToken();
       yield put(depositFailure());
     }
   } catch (error) {
-    removeAuthToken();
+    // removeAuthToken();
     yield put(depositFailure());
     notifyError(error);
   }
@@ -68,11 +68,11 @@ function* fetchAllCurrencyWorker() {
       );
     }
     if (data?.errors) {
-      removeAuthToken();
+      // removeAuthToken();
       yield put(fetchAllCurrencyFailure());
     }
   } catch (error) {
-    removeAuthToken();
+    // removeAuthToken();
     yield put(fetchAllCurrencyFailure());
     notifyError(error);
   }
