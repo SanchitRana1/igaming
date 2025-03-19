@@ -16,6 +16,7 @@ import GameShowsTabContent from './components/GamesTabContent/GameShowsTabConten
 import CasinoHomeWrapper from './style';
 import casinoPageTextContent from './constant';
 import categoryIcons from '../../ViewAll/constant';
+import { formatName } from '../../../helpers/helper';
 
 const Home = () => {
   const location = useLocation();
@@ -117,7 +118,7 @@ const Home = () => {
         if (!gameCategoryId || acc.some((item) => item.categoryId === gameCategoryId)) return acc;
 
         acc.push({
-          label: name?.en || 'Unknown',
+          label: formatName(name?.en) || 'Unknown',
           icon: categoryIcons[gameCategoryId],
           categoryId: gameCategoryId,
         });

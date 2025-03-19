@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
+import { formatName } from '../../../helpers/helper';
 
 const cardAnimation = {
   initial: {
@@ -53,7 +54,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect }) 
                     <Box className="heading-text-box">
                       <Box className="icon-box">{games?.icon}</Box>
                       <Typography variant="h2" className="heading-text">
-                        {games?.name?.en}
+                        {formatName(games?.name?.en)}
                       </Typography>
                     </Box>
                   )}
