@@ -9,6 +9,7 @@ import BetsTableSection from '@component/Common_Sections/BetsTableSection';
 import { toggleSignUpModal } from '@reduxSaga/UI/UI.redux';
 import HomeIcon from '@assets/icons/Home';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
+import { useTranslation } from 'react-i18next';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { addToFavGamesStart, getCasinoGamesStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
@@ -21,12 +22,12 @@ const Home = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [searchVal, setSearchVal] = useState('');
-
-  const { userData: userInfo, isLoggedIn } = useSelector((state) => state.user);
+  const { loginData: userInfo, isLoggedIn } = useSelector((state) => state.auth);
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get('aff');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const { t } = useTranslation();
 
   // Debounce search input
   useEffect(() => {
@@ -55,7 +56,7 @@ const Home = () => {
   const handleFavouriteGame = useCallback(
     (game) => {
       if (!isLoggedIn) {
-        openErrorToaster({ message: 'loginFirst' });
+        openErrorToaster({ message: t('loginFirst') });
         return; // Explicit return
       }
 
@@ -76,7 +77,7 @@ const Home = () => {
         return; // Explicit return
       }
 
-      openErrorToaster({ message: 'loginFirstPlay' });
+      openErrorToaster({ message: t('loginFirstPlay') });
     },
     [isLoggedIn, navigate]
   );
