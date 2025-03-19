@@ -82,7 +82,7 @@ const ViewAll = () => {
                           }}
                         >
                           <CustomGameCard
-                            gameImgSrc={game.thumbnailUrl.s1}
+                            gameImgSrc={game?.thumbnailUrl?.s1 || game?.thumbnailUrl}
                             game={game}
                             handleFavouriteGame={handleFavouriteGame}
                             onGamePlayRedirect={onGamePlayRedirect}
