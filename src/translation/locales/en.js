@@ -120,6 +120,11 @@ const en = {
   startDate: 'Start Date',
   endDate: 'End Date',
   invalidPhoneNumber: 'Invalid Phone Number',
+  loginFirstPlay: 'Please login to play the game',
+  loginFirst: 'Please login first',
+  // sports
+  sportsBook: 'Sports Book',
+  live: 'Live',
   // languages
   myBets: 'My Bets',
   transactions: 'Transactions',
