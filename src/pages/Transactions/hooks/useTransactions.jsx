@@ -1,16 +1,28 @@
-/* eslint-disable no-unused-vars */
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getUserTransactionStart } from '../../../redux-saga/transactions/transactions.redux';
+import dayjs from 'dayjs';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+import {
+  getCasinoTransactionStart,
+  getUserTransactionStart,
+} from '../../../redux-saga/transactions/transactions.redux';
+
+dayjs.extend(localizedFormat);
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 const useTransactions = () => {
   const linkTabs = [
     { label: 'Deposit', value: 3 },
     { label: 'Withdraw', value: 4 },
     { label: 'SportsBook', value: 0 },
+    { label: 'Casino', value: 'casino' },
   ];
-  const initialStartDate = useMemo(() => new Date(new Date().setDate(new Date().getDate() - 7)), []);
-  const initialEndDate = useMemo(() => new Date(), []);
+
+  const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
+  const initialEndDate = useMemo(() => dayjs().endOf('day').toDate(), []);
 
   const dispatch = useDispatch();
   const { userTransactionData, userTransactionLoading } = useSelector((state) => state.transaction);
@@ -26,9 +38,15 @@ const useTransactions = () => {
     endDate: initialEndDate,
   });
 
+  const validateDate = (dateValue) => dayjs(dateValue).isValid();
+
   const handleTabChange = (_, newValue) => {
     setActiveTab(newValue);
     setPage(1);
+
+    if (!validateDate(date.startDate) || !validateDate(date.endDate) || dayjs(date.startDate).isAfter(date.endDate)) {
+      setDate({ startDate: initialStartDate, endDate: initialEndDate });
+    }
   };
 
   const handlePageChange = (_, newPage) => {
@@ -36,15 +54,27 @@ const useTransactions = () => {
   };
 
   useEffect(() => {
-    dispatch(
-      getUserTransactionStart({
-        startDate: date.startDate,
-        endDate: date.endDate,
-        limit: numberOfRecords,
-        page,
-        transactionType: activeTab,
-      })
-    );
+    if (!validateDate(date.startDate) || !validateDate(date.endDate)) return;
+    if (activeTab === 'casino') {
+      dispatch(
+        getCasinoTransactionStart({
+          startDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),
+          endDate: dayjs(date.endDate).local().format('YYYY-MM-DD HH:mm:ss'),
+          limit: numberOfRecords,
+          page,
+        })
+      );
+    } else {
+      dispatch(
+        getUserTransactionStart({
+          startDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),
+          endDate: dayjs(date.endDate).local().format('YYYY-MM-DD HH:mm:ss'),
+          limit: numberOfRecords,
+          page,
+          transactionType: activeTab,
+        })
+      );
+    }
   }, [date, page, numberOfRecords, activeTab, dispatch]);
 
   return {
@@ -55,6 +85,7 @@ const useTransactions = () => {
     userTransactionLoading,
     linkTabs,
     date,
+    setNumberOfRecords,
     setDate,
     handleTabChange,
     handlePageChange,

@@ -34,8 +34,12 @@ import {
   getUserTransactionSuccess,
   getUserTransactionFailure,
   getUserTransactionStart,
+  getCasinoTransactionStart,
+  getCasinoTransactionFailure,
+  getCasinoTransactionSuccess,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
+import { getCasinoTransaction } from '../../network/services/casino.service';
 
 function* depositWorker(action) {
   try {
@@ -93,6 +97,22 @@ function* userTransactionWorker(action) {
   }
 }
 
+function* userCasinoTransactionWorker(action) {
+  try {
+    const response = yield call(getCasinoTransaction, action.payload);
+
+    if (response) {
+      yield put(getCasinoTransactionSuccess(response));
+    } else {
+      yield put(getCasinoTransactionFailure());
+      openErrorToaster({ message: 'User transaction not found' });
+    }
+  } catch (error) {
+    yield put(getCasinoTransactionFailure());
+    openErrorToaster({ message: error?.message || 'User transaction not found' });
+  }
+}
+
 function* validateAddressWorker(action) {
   try {
     const result = yield getValidateWidrawal(action.payload?.data);
@@ -141,6 +161,7 @@ function* convertAmountWorker(action) {
 
 function* transactionWatcher() {
   yield takeEvery(getUserTransactionStart.type, userTransactionWorker);
+  yield takeEvery(getCasinoTransactionStart.type, userCasinoTransactionWorker);
   yield takeLatest(fetchAllCurrencyStart.type, fetchAllCurrencyWorker);
   yield takeLatest(depositStart.type, depositWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);

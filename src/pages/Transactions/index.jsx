@@ -32,7 +32,7 @@ const TransactionsSection = () => {
   const linkTabPanels = useMemo(
     () =>
       linkTabs.map((tab) => ({
-        content: <DepositDetails type={tab.label} transactions={transactions} loading={userTransactionLoading} />,
+        content: <DepositDetails type={tab} transactions={transactions} loading={userTransactionLoading} />,
         value: tab.value,
       })),
     [linkTabs, transactions, userTransactionLoading]

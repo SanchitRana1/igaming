@@ -122,6 +122,7 @@ const en = {
   invalidPhoneNumber: 'Invalid Phone Number',
   loginFirstPlay: 'Please login to play the game',
   loginFirst: 'Please login first',
+  onlyLettersAllowed: 'Only letters are allowed ',
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',

@@ -4,14 +4,15 @@ import usePaymentTransactionsHooks from './hooks/usePaymentTransactionHook';
 import TransactionsModalWrapper from './style';
 
 const TransactionsSection = ({ handleClose }) => {
-  const { linkTabs, linkTabPanels } = usePaymentTransactionsHooks({ handleClose });
+  const { linkTabs, linkTabPanels, activeTab, handleTabChange } = usePaymentTransactionsHooks({ handleClose });
 
   return (
     <TransactionsModalWrapper className="transactions-modal-wrapper">
       <CustomTabs
         tabs={linkTabs}
         tabPanels={linkTabPanels}
-        defaultValue={0}
+        defaultValue={activeTab}
+        onChange={handleTabChange}
         useButtonTabs={false}
         variant="fullWidth"
         className="transactions-modal-tabs-wrapper"
