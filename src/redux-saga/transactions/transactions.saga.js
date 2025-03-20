@@ -135,6 +135,7 @@ function* convertAmountWorker(action) {
     yield put(convertActualAmountSuccess(result?.estimated_amount));
   } catch (error) {
     yield put(convertedActualAmountFailure(error));
+    openErrorToaster({ message: error?.message ?? translateLanguage('ConversionFailed') });
   }
 }
 
