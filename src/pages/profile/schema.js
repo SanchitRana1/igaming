@@ -46,14 +46,20 @@ export const personalDetailsSchema = (t) =>
   yup.object().shape({
     firstName: yup
       .string()
-      .max(30, t('maxCharactersAllow', { number: 50 }))
+      .trim()
+      .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('firstName') })) // Only letters & spaces
       .min(3, t('minCharactersAllow', { number: 3 }))
+      .max(50, t('maxCharactersAllow', { number: 50 }))
       .required(t('isRequired', { name: t('firstName') })),
+
     lastName: yup
       .string()
-      .max(30, t('maxCharactersAllow', { number: 50 }))
+      .trim()
+      .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('lastName') })) // Only letters & spaces
       .min(3, t('minCharactersAllow', { number: 3 }))
+      .max(50, t('maxCharactersAllow', { number: 50 }))
       .required(t('isRequired', { name: t('lastName') })),
+
     username: yup
       .string()
       .max(50, t('maxCharactersAllow', { number: 50 }))
@@ -83,7 +89,10 @@ export const addressSchema = (t) =>
     // 	.max(100, (props) => t('max100Characters', { ...props, maxNumber: 100 }))
     // 	.required(t('isRequired', { name: t('signupCounty') })),
     // city: yup.string().required((props) => t('state', props)),
-    zipCode: yup.string().required(t('isRequired', { name: t('zipCode') })),
+    zipCode: yup
+      .string()
+      .matches(/^[A-Za-z0-9\s-]{3,10}$/, t('invalidFormat', { name: t('zipCode') }))
+      .required(t('isRequired', { name: t('zipCode') })),
     // countryCode: yup
     // 	.string()
     // 	.required(t('isRequired', { name: t('signupCounty') })),

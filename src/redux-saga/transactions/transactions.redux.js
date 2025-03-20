@@ -40,6 +40,10 @@ const transactionSlice = createSlice({
     depositFailure: (state) => {
       state.isDepositLoading = false;
     },
+    resetDeposit: (state) => {
+      state.isDepositLoading = false;
+      state.payAddress = null;
+    },
     validateAddressStart: (state) => {
       state.validateAddressLoading = true;
     },
@@ -83,6 +87,16 @@ const transactionSlice = createSlice({
     getUserTransactionFailure: (state) => {
       state.userTransactionLoading = false;
     },
+    getCasinoTransactionStart: (state) => {
+      state.userTransactionLoading = true;
+    },
+    getCasinoTransactionSuccess: (state, action) => {
+      state.userTransactionLoading = false;
+      state.userTransactionData = action.payload;
+    },
+    getCasinoTransactionFailure: (state) => {
+      state.userTransactionLoading = false;
+    },
   },
 });
 export const {
@@ -104,6 +118,10 @@ export const {
   getUserTransactionSuccess,
   getUserTransactionStart,
   getUserTransactionFailure,
+  getCasinoTransactionFailure,
+  getCasinoTransactionSuccess,
+  getCasinoTransactionStart,
+  resetDeposit,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

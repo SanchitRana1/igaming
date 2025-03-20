@@ -18,7 +18,7 @@ const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1
 const DepositDetails = ({ transactions = [], loading, type }) => {
   const { t } = useTranslation();
   return (
-    <AccountContentCard title={t(type)}>
+    <AccountContentCard title={t(type.label)}>
       {loading ? (
         <Box display="flex" justifyContent="center" alignItems="center" minHeight={150}>
           <CircularProgress />
@@ -27,7 +27,7 @@ const DepositDetails = ({ transactions = [], loading, type }) => {
         <List className="transactions-list">
           {transactions.map((transaction) => {
             const formattedDate = transaction.createdAt
-              ? dayjs.utc(transaction.createdAt).format('YYYY-MM-DD hh:mm A')
+              ? dayjs.utc(transaction.createdAt).local().format('YYYY-MM-DD hh:mm A')
               : t('Invalid Date');
 
             return (
@@ -35,7 +35,18 @@ const DepositDetails = ({ transactions = [], loading, type }) => {
                 <ListItemIcon>
                   <UploadIcon />
                 </ListItemIcon>
-                <ListItemText primary={capitalizeFirstLetter(transaction?.status)} secondary={formattedDate} />
+                <ListItemText
+                  primary={capitalizeFirstLetter(
+                    type.value === 'casino' ? transaction?.gameName?.en : transaction?.status
+                  )}
+                  secondary={formattedDate}
+                />
+                {type.value === 'casino' && (
+                  <ListItemText
+                    primary={capitalizeFirstLetter(transaction?.actionType)}
+                    secondary={transaction?.moreDetails?.type}
+                  />
+                )}
                 <ListItemText
                   primary={
                     <>

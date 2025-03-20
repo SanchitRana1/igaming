@@ -51,14 +51,9 @@ export const getCategoryGames = () =>
   });
 
 export const getCasinoTransaction = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/casino/transactions',
-    {
-      server: microServices.SERVICE_URL_1,
-    },
-    data
-  );
+  axiosInstanceService(METHOD_TYPES.post, '/casino/v2/transactions', data, {
+    server: microServices.SERVICE_URL_1,
+  });
 
 export const getCasinoProviderService = () =>
   axiosInstanceService(METHOD_TYPES.get, '/casino/provider', {

@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   fetchAllCurrencyStart,
   depositStart,
   convetActualAmountStart,
   validateAddressStart,
+  resetDeposit,
 } from '@reduxSaga/transactions/transactions.redux';
 import { useTranslation } from 'react-i18next';
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -14,6 +15,10 @@ import { copyToClipboard } from '../../../helpers/helper';
 import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
+  const linkTabs = [
+    { label: 'Deposit', value: 1 },
+    { label: 'Withdraw', value: 2 },
+  ];
   const dispatch = useDispatch();
   const {
     allCurrenyTypesLoading,
@@ -26,6 +31,7 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
   const { t } = useTranslation();
 
   const currencyOptions = allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code })) || [];
+  const [activeTab, setActiveTab] = useState(linkTabs[0].value);
 
   useEffect(() => {
     if (getCoutry) dispatch(fetchAllCurrencyStart());
@@ -65,14 +71,18 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     }
     return null;
   };
+  const handleTabChange = (_, newValue) => {
+    setActiveTab(newValue);
+  };
 
-  const linkTabs = [
-    { label: 'Deposit', href: '/deposit' },
-    { label: 'Withdraw', href: '/withdraw' },
+  useEffect(() => {
+    if (activeTab === 1) dispatch(resetDeposit());
+  }, [activeTab, dispatch]);
+
+  const linkTabPanels = [
+    { content: <DepositDetails />, value: 1 },
+    { content: <WithdrawDetails />, value: 2 },
   ];
-
-  // eslint-disable-next-line react/react-in-jsx-scope
-  const linkTabPanels = [{ content: <DepositDetails /> }, { content: <WithdrawDetails /> }];
 
   return {
     currencyOptions,
@@ -88,6 +98,8 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     linkTabPanels,
     handleCopyCode,
     handleCheckDeposit,
+    activeTab,
+    handleTabChange,
   };
 };
 
