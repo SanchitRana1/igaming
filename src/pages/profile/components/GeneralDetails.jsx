@@ -187,13 +187,13 @@ const GeneralDetails = () => {
 
                 <Grid item md={6} us={12}>
                   <CustomTextField
+                    inputType="textField"
                     placeholder={t('enterText', { name: t('city') })}
-                    inputType="selectField"
+                    inputLabel={t('city')}
+                    name="city"
                     value={values?.city}
                     onChange={handleChange}
-                    name="city"
-                    options={renderCountryData}
-                    inputLabel={t('city')}
+                    onBlur={handleBlur}
                   />
                 </Grid>
               </Grid>

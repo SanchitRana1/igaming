@@ -13,6 +13,7 @@ const initialState = {
   convertedAmount: null,
   userTransactionLoading: false,
   userTransactionData: [],
+  selectedCurrency: null,
 };
 
 const transactionSlice = createSlice({
@@ -29,6 +30,9 @@ const transactionSlice = createSlice({
     },
     fetchAllCurrencyFailure: (state) => {
       state.allCurrenyTypesLoading = false;
+    },
+    setSelectedCurrencyStart: (state, action) => {
+      state.selectedCurrency = action.payload;
     },
     depositStart: (state) => {
       state.isDepositLoading = true;
@@ -121,6 +125,7 @@ export const {
   getCasinoTransactionFailure,
   getCasinoTransactionSuccess,
   getCasinoTransactionStart,
+  setSelectedCurrencyStart,
   resetDeposit,
 } = transactionSlice.actions;
 

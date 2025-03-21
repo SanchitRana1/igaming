@@ -9,15 +9,24 @@ import { useTranslation } from 'react-i18next';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import CopyIcon from '@assets/icons/Copy';
 import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
-import { depositInitialValues, depositValidationSchema } from '../schema';
+import { depositValidationSchema } from '../schema';
 
 const DepositModalContent = () => {
+  const getCoutry = false;
   const { t } = useTranslation();
-  const getCoutry = true;
-  const { handleDeposit, handleCheckDeposit, isDepositLoading, currencyOptions, payAddress, handleCopyCode } =
-    usePaymentTransactionsHooks({
-      getCoutry,
-    });
+  const {
+    handleDeposit,
+    handleCheckDeposit,
+    isDepositLoading,
+    payAddress,
+    currencyOptions,
+    selectedCurrency,
+    handleCopyCode,
+  } = usePaymentTransactionsHooks({ getCoutry });
+  const depositInitialValues = {
+    currencyCode: selectedCurrency || '',
+    amount: '',
+  };
   return (
     <Formik
       enableReinitialize
@@ -29,7 +38,7 @@ const DepositModalContent = () => {
         <Form autoComplete="off">
           <CustomTextField
             inputType="selectField"
-            value={values?.currencyCode}
+            value={values.currencyCode || selectedCurrency}
             inputLabel="Currency"
             name="currencyCode"
             onChange={handleChange}

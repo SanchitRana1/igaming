@@ -11,14 +11,11 @@ import { KYC_STATUS } from '@utils/constants';
 
 const VerifyDetails = () => {
   const dispatch = useDispatch();
-  const { kycCompleted, loading, kycData } = useSelector((state) => state.kyc);
+  const { loading, kycData } = useSelector((state) => state.kyc);
   const showVerifyButton = kycData.kycStatus === '0' || kycData.kycStatus === '3' || kycData.kycStatus === '4';
 
   useEffect(() => {
-    if (!kycCompleted || kycCompleted === -1) {
-      dispatch(getKycDataStart());
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    dispatch(getKycDataStart());
   }, [dispatch]);
 
   const handleKycVerification = () => {
