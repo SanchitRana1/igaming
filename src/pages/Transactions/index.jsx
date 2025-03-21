@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useMemo } from 'react';
-import { Box, useMediaQuery, Pagination, Grid } from '@mui/material';
+import { Box, useMediaQuery, Pagination, Grid, useTheme } from '@mui/material';
 import { LocalizationProvider, DesktopDatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
@@ -14,8 +14,9 @@ import DepositDetails from './components/DepositDetails';
 import useTransactions from './hooks/useTransactions';
 
 const TransactionsSection = () => {
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { t } = useTranslation();
-  const isSmallScreen = useMediaQuery('(max-width: 900px)');
   const {
     activeTab,
     transactions,

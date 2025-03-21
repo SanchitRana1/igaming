@@ -31,6 +31,20 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
     padding: theme.spacing(0.5, 2),
     margin: `${theme.spacing(0)} auto`,
 
+    '.brand-logo-box': {
+      width: '100%',
+      maxWidth: theme.spacing(7.125),
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+
+      'img': {
+        width: '100%',
+        maxWidth: '100%',
+        height: 'auto',
+      }
+    },
+
     '.auth-btn-box': {
       display: 'flex',
       justifyContent: 'flex-end',
@@ -85,6 +99,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('lg')]: {
+    height: theme.layoutComponent.headerHeightSmall,
     paddingLeft: theme.layoutComponent.sideNavBarWidth,
 
     '.header-wrap': {
@@ -93,6 +108,44 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
 
     '&.sidenavbar-open': {
       paddingLeft: theme.layoutComponent.sideNavBarWidth,
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    '.header-wrap': {
+      gap: theme.spacing(0.25),
+
+      '.brand-logo-box': {
+        maxWidth: theme.spacing(6),
+      },
+
+      '.header-profile-wrap': {
+        gap: theme.spacing(0.25),
+
+        '.profile-dropdown-box': {
+          marginLeft: theme.spacing(0),
+        }
+      },
+
+      '.header-wallet-wrap': {
+        marginLeft: 'auto'
+      }
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.header-wrap': {
+      '.brand-logo-box': {
+        maxWidth: theme.spacing(5),
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.header-wrap': {
+      '.brand-logo-box': {
+        maxWidth: theme.spacing(4),
+      },
     },
   },
 }));

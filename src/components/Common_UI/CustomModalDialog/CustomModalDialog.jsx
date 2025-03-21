@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, DialogContent, DialogTitle, Slide } from '@mui/material';
+import { Box, DialogContent, DialogTitle, Slide, useMediaQuery, useTheme } from '@mui/material';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import CloseXIcon from '../../../assets/icons/Close-X';
 import ModalDialog from './style';
@@ -17,6 +17,9 @@ const CustomModalDialog = ({
   dialogAuthBgImage,
   customModalDialog,
 }) => {
+  const theme = useTheme();
+  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+
   const handleClose = () => {
     if (onClose) {
       onClose(selectedValue);
@@ -27,6 +30,7 @@ const CustomModalDialog = ({
     <ModalDialog
       onClose={handleClose}
       open={open}
+      fullScreen={fullScreen}
       fullWidth={fullWidth}
       maxWidth={maxWidth}
       TransitionComponent={Transition}

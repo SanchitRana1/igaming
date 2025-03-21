@@ -124,6 +124,42 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('md')]: {
+    '.MuiDialog-container': {
+      '.MuiDialog-paper': {
+        borderRadius: theme.spacing(0),
+      }
+    },
+
+    '&.login-modal-dialog': {
+      '.MuiDialog-container': {
+        '.MuiDialog-paper': {
+          '.dialog-auth-bg-img': {
+            maxWidth: theme.spacing(15),
+            gap: theme.spacing(1.5),
+            padding: theme.spacing(2, 1.5),
+
+            '.bi-logo': {
+              maxWidth: theme.spacing(10),
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '&.login-modal-dialog': {
+      '.MuiDialog-container': {
+        '.MuiDialog-paper': {
+          '.dialog-auth-bg-img': {
+            display: "none"
+          },
+        },
+      },
+    },
+  }
 }));
 
 export default ModalDialog;

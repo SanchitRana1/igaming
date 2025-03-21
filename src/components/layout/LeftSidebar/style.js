@@ -10,7 +10,8 @@ const LeftSidebarWrapper = styled(Box)(({ theme }) => ({
     position: 'fixed',
     top: theme.spacing(4.75),
     left: theme.spacing(0),
-    transition: '100ms all',
+    transition: '100ms all ease-in-out',
+    
     '& .toggle-btn-box': {
       zIndex: '1',
       padding: theme.spacing(0, 1),
@@ -18,7 +19,7 @@ const LeftSidebarWrapper = styled(Box)(({ theme }) => ({
       top: theme.spacing(1.875),
       right: theme.spacing(0),
       transform: 'scale(1)',
-      transition: '100ms all',
+      transition: '100ms all ease-in-out',
       '& .toggle-btn': {
         width: theme.spacing(2.625),
         minWidth: theme.spacing(2.625),
@@ -26,18 +27,18 @@ const LeftSidebarWrapper = styled(Box)(({ theme }) => ({
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        transition: '300ms all',
+        transition: '300ms all ease-in-out',
         '& svg': {
           width: theme.spacing(1.25),
           height: theme.spacing(1.25),
           fill: theme.palette.typographyText.textMain,
-          transition: '300ms all',
+          transition: '300ms all ease-in-out',
         },
         '&:hover': {
-          transition: '300ms all',
+          transition: '300ms all ease-in-out',
           '& svg': {
             fill: theme.palette.typographyText.textActive,
-            transition: '300ms all',
+            transition: '300ms all ease-in-out',
           },
         },
         '& .MuiTouchRipple-root': {
@@ -48,7 +49,7 @@ const LeftSidebarWrapper = styled(Box)(({ theme }) => ({
     '& .text': {
       width: theme.spacing(0),
       opacity: '0',
-      transition: '100ms all',
+      transition: '100ms all ease-in-out',
     },
     '& .MuiDivider-root': {
       width: `calc(100% - ${ theme.spacing(2) })`,
@@ -58,17 +59,17 @@ const LeftSidebarWrapper = styled(Box)(({ theme }) => ({
       top: theme.spacing(4.5),
       left: '50%',
       transform: 'translateX(-50%)',
-      transition: '150ms all',
+      transition: '150ms all ease-in-out',
     },
     '&.side-navbar-expand': {
       width: theme.spacing(13.75),
       paddingTop: theme.spacing(1.875),
-      transition: '100ms all',
+      transition: '100ms all ease-in-out',
       '& .toggle-btn-box': {
         padding: theme.spacing(0),
         right: theme.spacing(-0.313),
         transform: 'scale(-0.75)',
-        transition: '100ms all',
+        transition: '100ms all ease-in-out',
         '& .toggle-btn': {
           '& svg': {
             fill: theme.palette.typographyText.textLight,
@@ -83,12 +84,12 @@ const LeftSidebarWrapper = styled(Box)(({ theme }) => ({
       '& .MuiDivider-root': {
         left: '-100%',
         transform: 'translateX(auto)',
-        transition: '50ms all',
+        transition: '50ms all ease-in-out',
       },
       '& .text': {
         width: '100%',
         opacity: '1',
-        transition: '100ms all',
+        transition: '100ms all ease-in-out',
       },
     },
   },
@@ -182,12 +183,12 @@ const SidebarListWrapper = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    transition: '100ms all',
+    transition: '100ms all ease-in-out',
     '& svg': {
       width: theme.spacing(1.25),
       height: theme.spacing(1.25),
       fill: theme.palette.typographyText.textMain,
-      transition: '100ms all',
+      transition: '100ms all ease-in-out',
     },
   },
   '& .text': {
@@ -203,7 +204,7 @@ const SidebarListWrapper = styled(Box)(({ theme }) => ({
     display: 'block',
     overflow: 'hidden',
     opacity: '1',
-    transition: '100ms all',
+    transition: '100ms all ease-in-out',
   },
 }));
 

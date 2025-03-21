@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { useTheme } from '@mui/material';
+import { useMediaQuery, useTheme } from '@mui/material';
 // import './HeaderStyle.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
@@ -15,9 +15,11 @@ import HeaderProfileSection from './compoents/HeaderProfileSection';
 import AuthModel from './compoents/AuthModel';
 import HeaderWrapper from './style';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
+import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavbar';
 
 const Header = ({ className }) => {
   const theme = useTheme();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { isLoggedIn } = useAuthHooks();
   const dispatch = useDispatch();
   const { loginData } = useSelector((state) => state.auth);
@@ -70,23 +72,27 @@ const Header = ({ className }) => {
   useWebSocket(`${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`, handlePrivateSocketData, authToken);
 
   return (
-    <HeaderWrapper theme={theme} className={`header-section ${className}`}>
-      <div className="header-wrap">
-        <NavLink to="/">
-          <img src={brandLogoImg} alt="Brand Logo" />
-        </NavLink>
+    <>
+      <HeaderWrapper theme={theme} className={`header-section ${className}`}>
+        <div className="header-wrap">
+          <NavLink to="/" className="brand-logo-box">
+            <img src={brandLogoImg} alt="Brand Logo" />
+          </NavLink>
 
-        {isLoggedIn ? (
-          <>
-            <HeaderWalletSection />
-            <HeaderProfileSection />
-          </>
-        ) : (
-          <AuthSection />
-        )}
-        <AuthModel />
-      </div>
-    </HeaderWrapper>
+          {isLoggedIn ? (
+            <>
+              <HeaderWalletSection />
+              <HeaderProfileSection />
+            </>
+          ) : (
+            <AuthSection />
+          )}
+          <AuthModel />
+        </div>
+      </HeaderWrapper>
+
+      {isMobileScreen ? <MobileBottomNavbar /> : null}
+    </>
   );
 };
 

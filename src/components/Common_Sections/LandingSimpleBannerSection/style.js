@@ -43,7 +43,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             color: theme.palette.white.main,
             fontSize: theme.spacing(2.25),
             fontWeight: 600,
-            lineHeight: 1.2,
+            lineHeight: 1.3,
           },
 
           '.para-text': {
@@ -96,7 +96,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          margin: `${theme.spacing(0)} auto`,
+          margin: `auto auto ${theme.spacing(0)}`,
           position: 'relative',
 
           img: {
@@ -107,7 +107,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           },
 
           '.bg-circle': {
-            width: '140%',
+            width: '130%',
             aspectRatio: '1/1',
             borderRadius: '100%',
             zIndex: -1,
@@ -121,6 +121,103 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('lg')]: {
+    margin: `${theme.spacing(2.5, 0)}`,
+
+    '.landing-simple-banner-section': {
+      '.landing-simple-banner-wrap': {
+        '.landing-simple-banner-box': {
+          gap: theme.spacing(1),
+          padding: theme.spacing(0, 2),
+
+          '.bg-img-box': {
+            height: `calc(100% - ${theme.spacing(2)})`,
+          },
+
+          '.img-box': {
+            maxWidth: theme.spacing(14),
+
+            '.bg-circle': {
+              width: '120%',
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    margin: `${theme.spacing(2, 0)}`,
+
+    '.landing-simple-banner-section': {
+      '.landing-simple-banner-wrap': {
+        '.landing-simple-banner-box': {
+          gap: theme.spacing(1),
+          padding: theme.spacing(0, 1.5),
+
+          '.bg-img-box': {
+            height: `calc(100% - ${theme.spacing(1.5)})`,
+            borderRadius: theme.spacing(0.625),
+          },
+
+          '.text-box': {
+            maxWidth: theme.spacing(30),
+            gap: theme.spacing(1),
+            padding: theme.spacing(2.5, 0, 1.5),
+
+            '.title-text': {
+              fontSize: theme.spacing(1.75),
+            },
+
+            button: {
+              marginTop: theme.spacing(0),
+            },
+          },
+
+          '.img-box': {
+            maxWidth: theme.spacing(10),
+
+            '.bg-circle': {
+              width: '110%',
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.landing-simple-banner-section': {
+      '.landing-simple-banner-wrap': {
+        '.landing-simple-banner-box': {
+          gap: theme.spacing(0.5),
+          padding: theme.spacing(0, 1, 0, 1.5),
+
+          '.bg-img-box': {
+            height: `calc(100% - ${theme.spacing(1.25)})`,
+          },
+
+          '.text-box': {
+            gap: theme.spacing(0.75),
+            padding: theme.spacing(2, 0, 1),
+
+            '.title-text': {
+              fontSize: theme.spacing(1.125),
+            },
+          },
+
+          '.img-box': {
+            maxWidth: theme.spacing(9),
+
+            '.bg-circle': {
+              width: '90%',
+            },
+          },
+        },
+      },
+    },
+  }
 }));
 
 export default LandingSimpleBannerWrapper;

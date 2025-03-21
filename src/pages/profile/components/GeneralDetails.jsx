@@ -33,7 +33,7 @@ const GeneralDetails = () => {
   } = useProfileHooks();
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={{ us: 1, lg: 1.75, xl: 2.5 }}>
       {/* PERSONAL DETAILS */}
       <Formik
         enableReinitialize
@@ -52,10 +52,10 @@ const GeneralDetails = () => {
               }
             >
               <Grid container spacing={1.5}>
-                <Grid item md={12} xs={12}>
+                <Grid item md={12} us={12}>
                   <ProfileImageUpload />
                 </Grid>
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="textField"
                     placeholder={t('enterText', { name: t('firstName') })}
@@ -68,7 +68,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="textField"
                     placeholder={t('enterText', { name: t('lastName') })}
@@ -81,7 +81,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="textField"
                     placeholder={t('enterText', { name: t('username') })}
@@ -95,7 +95,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="dateField"
                     placeholder={t('enterText', { name: t('dateOfBirth') })}
@@ -112,7 +112,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="selectField"
                     value={values?.gender}
@@ -147,7 +147,7 @@ const GeneralDetails = () => {
               }
             >
               <Grid container spacing={1.5}>
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="textField"
                     placeholder={t('enterText', { name: t('address') })}
@@ -160,7 +160,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="textField"
                     placeholder={t('enterText', { name: t('zipCode') })}
@@ -174,7 +174,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="selectField"
                     value={values?.countryCode}
@@ -185,7 +185,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     placeholder={t('enterText', { name: t('city') })}
                     inputType="selectField"
@@ -225,7 +225,7 @@ const GeneralDetails = () => {
               verified={userData?.emailVerified}
             >
               <Grid container spacing={1.5}>
-                <Grid item md={12} xs={12}>
+                <Grid item md={12} us={12}>
                   <CustomTextField
                     inputType="textField"
                     placeholder={t('enterText', { name: t('email') })}
@@ -262,7 +262,7 @@ const GeneralDetails = () => {
               }
             >
               <Grid container spacing={1.5}>
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="selectField"
                     value={values?.countryCode}
@@ -273,7 +273,7 @@ const GeneralDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="textField"
                     placeholder={t('enterText', { name: t('phoneNumber') })}

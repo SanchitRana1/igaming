@@ -35,12 +35,55 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  [theme.breakpoints.down('lg')]: {
+  [theme.breakpoints.down('xl')]: {
     '.page-wrapper': {
       paddingLeft: theme.spacing(0),
 
       '&.sidenavbar-open': {
         paddingLeft: theme.spacing(0),
+      },
+    },
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    '.page-wrapper': {
+      paddingTop: `calc(${theme.layoutComponent.headerHeightSmall} + ${theme.spacing(1.25)})`,
+
+      '.page-wrapper-inner': {
+        padding: theme.spacing(0, 1.5),
+        margin: `${theme.spacing(0)} auto ${theme.spacing(2)}`,
+      },
+
+      '.page-heading-wrapper': {
+        width: `calc(100% + ${theme.spacing(3)})`,
+        padding: theme.spacing(0, 1.5),
+        marginLeft: theme.spacing(-1.5),
+      },
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    paddingBottom: theme.layoutComponent.mobileNavbarHeight,
+
+    '.page-wrapper': {
+      '.page-wrapper-inner': {
+        padding: theme.spacing(0, 1),
+        margin: `${theme.spacing(0)} auto ${theme.spacing(1.5)}`,
+      },
+
+      '.page-heading-wrapper': {
+        width: `calc(100% + ${theme.spacing(2)})`,
+        padding: theme.spacing(0, 1),
+        marginLeft: theme.spacing(-1),
+      },
+    },
+  },
+  
+  [theme.breakpoints.down('xs')]: {
+    '.page-wrapper': {
+      '.page-wrapper-inner': {
+        padding: theme.spacing(0, 1),
+        margin: `${theme.spacing(0)} auto ${theme.spacing(1)}`,
       },
     },
   },

@@ -22,6 +22,30 @@ const CasinoHomeWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('lg')]: {
+    '.casino-home-page-wrap': {
+      '.casino-home-section': {
+        '.casino-home-wrap': {
+          '.search-field-wrapper, .tabs-wrapper': {
+            margin: `${theme.spacing(1.25)} auto`,
+          },
+        },
+      },
+    },
+  },
+  
+  [theme.breakpoints.down('md')]: {
+    '.casino-home-page-wrap': {
+      '.casino-home-section': {
+        '.casino-home-wrap': {
+          '.search-field-wrapper, .tabs-wrapper': {
+            margin: `${theme.spacing(1)} auto`,
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default CasinoHomeWrapper;

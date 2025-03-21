@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, MenuItem, Typography } from '@mui/material';
+import { Avatar, Box, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
@@ -18,6 +18,8 @@ import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 
 const HeaderProfileSection = () => {
+  const theme = useTheme();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { renderProfileMenuList, userData } = useAuthHooks();
   const { isLoggedIn } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
@@ -131,9 +133,11 @@ const HeaderProfileSection = () => {
         </Box>
       ) : null}
 
-      <CustomButtonIcon>
-        <ChatIcon />
-      </CustomButtonIcon>
+      {isMobileScreen ? null : (
+        <CustomButtonIcon>
+          <ChatIcon />
+        </CustomButtonIcon>
+      )}
 
       <Box className="profile-dropdown-box">
         <CustomMenuDropdown

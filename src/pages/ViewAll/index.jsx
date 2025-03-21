@@ -68,27 +68,27 @@ const ViewAll = () => {
                 {loading
                   ? null
                   : // gamesLoader
-                    categoriesGames?.length
+                  categoriesGames?.length
                     ? categoriesGames?.map((game, index) => (
-                        <motion.div
-                          key={game.casinoGameId || `game-${index}`}
-                          initial="initial"
-                          animate="animate"
-                          variants={cardAnimation}
-                          transition={{
-                            duration: 0.3,
-                            ease: 'easeOut',
-                            delay: index * 0.01,
-                          }}
-                        >
-                          <CustomGameCard
-                            gameImgSrc={game?.thumbnailUrl?.s1 || game?.thumbnailUrl}
-                            game={game}
-                            handleFavouriteGame={handleFavouriteGame}
-                            onGamePlayRedirect={onGamePlayRedirect}
-                          />
-                        </motion.div>
-                      ))
+                      <motion.div
+                        key={game.casinoGameId || `game-${index}`}
+                        initial="initial"
+                        animate="animate"
+                        variants={cardAnimation}
+                        transition={{
+                          duration: 0.5,
+                          ease: 'easeOut',
+                          delay: index * 0.1,
+                        }}
+                      >
+                        <CustomGameCard
+                          gameImgSrc={game?.thumbnailUrl?.s1 || game?.thumbnailUrl}
+                          game={game}
+                          handleFavouriteGame={handleFavouriteGame}
+                          onGamePlayRedirect={onGamePlayRedirect}
+                        />
+                      </motion.div>
+                    ))
                     : null}
               </Box>
 

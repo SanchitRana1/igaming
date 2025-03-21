@@ -11,7 +11,7 @@ import useChangePasswordHooks from '../hooks/useChangePasswordHooks';
 const SecurityDetails = () => {
   const { handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader } = useChangePasswordHooks();
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={{ us: 1, lg: 1.75, xl: 2.5 }}>
       <Formik
         enableReinitialize
         initialValues={changePasswordInitialValues}
@@ -29,7 +29,7 @@ const SecurityDetails = () => {
               }
             >
               <Grid container spacing={1.5}>
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"
                     placeholder={t('enterText', { name: t('oldPassword') })}
@@ -45,7 +45,7 @@ const SecurityDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"
                     placeholder={t('enterText', { name: t('newPassword') })}
@@ -57,7 +57,7 @@ const SecurityDetails = () => {
                   />
                 </Grid>
 
-                <Grid item md={6} xs={12}>
+                <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"
                     placeholder={t('enterText', { name: t('confirmPassword') })}

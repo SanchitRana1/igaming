@@ -152,6 +152,52 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('md')]: {
+    '.sportsbook-odds-section': {
+      '.sportsbook-odds-wrap': {
+        '.sportsbook-odds-box': {
+          '.sportsbook-odds-grid': {
+            gridTemplateRows: 'repeat(6, 1fr)',
+
+            '&:not(:last-child)': {
+              borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
+            },
+
+            '.odds-date-time-text': {
+              gridColumn: 'span 11 / span 11',
+            },
+
+            '.odds-market-name-box': {
+              gridColumn: 'span 12 / span 12',
+              gridColumnStart: '1',
+              gridRowStart: '4',
+            },
+
+            '.odds-teams-name-wrap': {
+              gridColumn: 'span 12 / span 12',
+              gridRow: 'span 2 / span 2',
+              gridColumnStart: '1',
+              gridRowStart: '2',
+            },
+
+            '.odds-btn-box': {
+              gridColumn: 'span 12 / span 12',
+              gridRow: 'span 2 / span 2',
+              gridColumnStart: '1',
+              gridRowStart: '5',
+            },
+
+            '.odds-markets-count-box': {
+              gridColumnStart: '12',
+              gridRowStart: '1',
+              gridRowEnd: '2',
+            },
+          },
+        },
+      },
+    },
+  }
 }));
 
 export default SportsbookOddsWrapper;

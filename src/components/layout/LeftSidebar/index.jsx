@@ -5,7 +5,7 @@ import SidebarList from './SidebarList';
 import { ToggleMenuIcon } from '../../../assets/icons';
 
 const LeftSidebar = ({ isSidebarToggle, toggleActive }) => {
-  const isDesktop = useMediaQuery((theme) => theme.breakpoints.up('ml'));
+  const isDesktop = useMediaQuery((theme) => theme.breakpoints.up('xl'));
 
   return isDesktop ? (
     <LeftSidebarWrapper>
