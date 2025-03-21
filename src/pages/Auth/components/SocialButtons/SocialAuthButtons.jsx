@@ -71,7 +71,7 @@ const SocialAuthButtons = ({ login = false }) => {
       <Box className="social-auth-buttons-box">
         <Grid container spacing={1}>
           {buttonsList?.map((buttons) => (
-            <Grid item xs={6} key={uuidv4()}>
+            <Grid item xs={6} us={6} key={uuidv4()}>
               <CustomButton
                 buttonType="tertiary"
                 fullWidth

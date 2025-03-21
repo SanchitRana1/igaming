@@ -29,6 +29,10 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
     fontWeight: 600,
     lineHeight: 1.45,
   },
+
+  [theme.breakpoints.down('md')]: {
+    marginBottom: theme.spacing(1.25),
+  }
 }));
 
 export default SectionHeadingWrapper;

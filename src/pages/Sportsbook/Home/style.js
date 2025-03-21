@@ -22,6 +22,30 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('lg')]: {
+    '.sportsbook-home-page-wrap': {
+      '.sportsbook-home-section': {
+        '.sportsbook-home-wrap': {
+          '.search-field-wrapper, .tabs-wrapper': {
+            margin: `${theme.spacing(1.25)} auto`,
+          },
+        },
+      },
+    },
+  },
+  
+  [theme.breakpoints.down('md')]: {
+    '.sportsbook-home-page-wrap': {
+      '.sportsbook-home-section': {
+        '.sportsbook-home-wrap': {
+          '.search-field-wrapper, .tabs-wrapper': {
+            margin: `${theme.spacing(1)} auto`,
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default SportsbookHomeWrapper;

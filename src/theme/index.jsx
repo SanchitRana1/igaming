@@ -131,11 +131,13 @@ const theme = createTheme({
   shadows: ['none'],
   breakpoints: {
     values: {
-      xs: 0,
-      sm: 600,
-      md: 900,
-      lg: 1200,
-      xl: 1536,
+      us: 0,
+      xs: 480,
+      sm: 640,
+      md: 768,
+      lg: 1024,
+      xl: 1280,
+      xxl: 1536,
 
       customModal_sm: 546,
       customModal_md: 780,
@@ -146,6 +148,7 @@ const theme = createTheme({
     headerHeightSmall: '4rem',
     sideNavBarWidth: '4.25rem',
     sideNavBarWidthExpand: '15rem',
+    mobileNavbarHeight: '4rem',
     containerWidth: '86.25rem',
   },
 });

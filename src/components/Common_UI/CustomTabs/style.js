@@ -154,6 +154,28 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('lg')]: {
+    '&.account-tabs-wrapper': {
+      '.tabs-box': {
+        gap: theme.spacing(1),
+      }
+    }
+  },
+
+  [theme.breakpoints.down('md')]: {
+    '&.account-tabs-wrapper': {
+      '.tabs-box': {
+        flexDirection: 'column',
+
+        '.MuiTabs-root': {
+          maxWidth: 'unset',
+          position: 'static',
+          top: 'unset',
+        },
+      },
+    },
+  }
 }));
 
 export default TabsWrapper;

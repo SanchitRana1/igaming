@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box } from '@mui/material';
+import { Box, useTheme, useMediaQuery } from '@mui/material';
 import { Outlet } from 'react-router-dom';
 import SideNavbar from '../components/layout/SideNavbar';
 import Header from '../components/layout/Header';
@@ -7,7 +7,10 @@ import Footer from '../components/layout/Footer';
 import PageLayoutWrapper from './style';
 
 const PageLayout = ({ className }) => {
-  const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(true);
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('xl'));
+
+  const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(!isSmallScreen);
 
   return (
     <PageLayoutWrapper className="page-layout">

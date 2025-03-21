@@ -28,14 +28,14 @@ const VerifyDetails = () => {
   };
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={{ us: 1, lg: 1.75, xl: 2.5 }}>
       <AccountContentCard
         title="Upload identification"
         subheader="Please upload your identification. This step will unlock more capabilities such as higher betting limits and enhanced account security."
         // cardActions={<CustomButton buttonType="primary">Submit</CustomButton>}
       >
         <Grid container spacing={1.5}>
-          {/* <Grid item md={12} xs={12}>
+          {/* <Grid item md={12} us={12}>
             <CustomTextField
               inputType="selectField"
               value={selectedValue}
@@ -78,7 +78,7 @@ const VerifyDetails = () => {
             </Grid>
           ) : null}
 
-          {/* <Grid item md={6} xs={12}>
+          {/* <Grid item md={6} us={12}>
             <DocumentUpload inputLabel="Back Side" btnText="Upload back side" />
           </Grid> */}
         </Grid>

@@ -88,8 +88,112 @@ const PromoBannerWrapper = styled(Box)(({ theme }) => ({
             }
           },
         },
+
+        ".embla": {
+          "--embla-slide-number": "calc(100% / 3)",
+          "--embla-slide-gap": theme.spacing(0.5),
+          width: "100%",
+          borderRadius: theme.spacing(0.625),
+          overflow: "hidden",
+
+          ".embla__viewport": {
+            overflow: "hidden",
+            margin: `${theme.spacing(0)} calc(var(--embla-slide-gap) - var(--embla-slide-gap) - var(--embla-slide-gap))`,
+
+            ".embla__container": {
+              display: "flex",
+
+              ".embla__slide": {
+                minWidth: "0",
+                flex: "0 0 var(--embla-slide-number)",
+                padding: "0 var(--embla-slide-gap)",
+              }
+            }
+          }
+        }
       },
     },
+  },
+
+  [theme.breakpoints.down('xl')]: {
+    ".promo-banner-section": {
+      ".promo-banner-wrap": {
+        ".promo-banner-box": {          
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 2.5)",
+            "--embla-slide-gap": theme.spacing(0.375),
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    ".promo-banner-section": {
+      ".promo-banner-wrap": {
+        ".promo-banner-box": {
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 2.1)",
+            "--embla-slide-gap": theme.spacing(0.25),
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('md')]: {
+    ".promo-banner-section": {
+      ".promo-banner-wrap": {
+        ".promo-banner-box": {
+          ".promo-card": {
+            gap: theme.spacing(0.5),
+            
+            ".text-box": {
+              gap: theme.spacing(0.375),
+
+              ".title-text": {
+                fontSize: theme.spacing(1),
+              },
+            },
+
+            ".img-box": {
+              maxWidth: theme.spacing(8),
+            },
+          },
+
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 1.7)",
+            "--embla-slide-gap": theme.spacing(0.25),
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    ".promo-banner-section": {
+      ".promo-banner-wrap": {
+        ".promo-banner-box": {
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 1.3)",
+            "--embla-slide-gap": theme.spacing(0.25),
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    ".promo-banner-section": {
+      ".promo-banner-wrap": {
+        ".promo-banner-box": {
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 1.1)",
+            "--embla-slide-gap": theme.spacing(0.25),
+          }
+        }
+      }
+    }
   },
 }));
 

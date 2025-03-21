@@ -116,6 +116,126 @@ const GamesSliderWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('xxl')]: {
+    ".games-slider-section": {
+      ".games-slider-wrap": {
+        ".games-slider-box": {
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 8)",
+            "--embla-slide-gap": theme.spacing(0.375),
+          }
+        }
+      }
+    }
+  },
+  
+  [theme.breakpoints.down('xl')]: {
+    ".games-slider-section": {
+      ".games-slider-wrap": {
+        ".games-slider-box": {
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 7)",
+            "--embla-slide-gap": theme.spacing(0.375),
+          }
+        }
+      }
+    }
+  },
+  
+  [theme.breakpoints.down('lg')]: {
+    ".games-slider-section": {
+      ".games-slider-wrap": {
+        ".games-slider-box": {
+          ".heading-wrap": {
+            ".heading-text-box": {
+              ".icon-box": {
+                width: theme.spacing(1.125),
+                minWidth: theme.spacing(1.125),
+                height: theme.spacing(1.125),
+              },
+
+              ".heading-text": {
+                fontSize: theme.spacing(1.125),
+              }
+            },
+          },
+
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 6)",
+            "--embla-slide-gap": theme.spacing(0.25),
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('md')]: {
+    ".games-slider-section": {
+      ".games-slider-wrap": {
+        ".games-slider-box": {
+          ".heading-wrap": {
+            ".heading-text-box": {
+              gap: theme.spacing(0.5),
+
+              ".icon-box": {
+                width: theme.spacing(1),
+                minWidth: theme.spacing(1),
+                height: theme.spacing(1),
+              },
+
+              ".heading-text": {
+                fontSize: theme.spacing(1),
+              }
+            },
+
+            '.heading-btn-box': {
+              gap: theme.spacing(0.375),
+
+              ".slider-btn-box": {
+                '.MuiButtonBase-root': {
+                  width: `${theme.spacing(2)} !important`,
+                  minWidth: `${theme.spacing(2)} !important`,
+                  height: `${theme.spacing(2)} !important`,
+                }
+              }
+            }
+          },
+          
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 5)",
+            "--embla-slide-gap": theme.spacing(0.25),
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    ".games-slider-section": {
+      ".games-slider-wrap": {
+        ".games-slider-box": {
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 4)",
+            "--embla-slide-gap": theme.spacing(0.25),
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    ".games-slider-section": {
+      ".games-slider-wrap": {
+        ".games-slider-box": {
+          ".embla": {
+            "--embla-slide-number": "calc(100% / 3)",
+            "--embla-slide-gap": theme.spacing(0.188),
+          }
+        }
+      }
+    }
+  },
 }));
 
 export default GamesSliderWrapper;

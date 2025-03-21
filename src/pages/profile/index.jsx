@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, useMediaQuery } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import GeneralDetails from './components/GeneralDetails';
 import SecurityDetails from './components/SecurityDetails';
@@ -22,7 +22,8 @@ const linkTabPanels = [
 ];
 
 const ProfileSection = () => {
-  const isSmallScreen = useMediaQuery('(max-width: 900px)');
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   return (
     <CommonWrapper className="common-wrapper">

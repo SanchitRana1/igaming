@@ -455,12 +455,20 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  [theme.breakpoints.down('lg')]: {
+  [theme.breakpoints.down('xl')]: {
     left: '-100%',
 
     '&.sidenavbar-open': {
       left: theme.spacing(0),
     },
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    '.sidenavbar-wrap': {
+      '.sidenavbar-header': {
+        height: theme.layoutComponent.headerHeightSmall,
+      }
+    }
   },
 }));
 
@@ -477,8 +485,12 @@ const ResponsiveMenuButtonWrapper = styled(Box)(({ theme }) => ({
   top: theme.spacing(0),
   left: theme.spacing(0),
 
-  [theme.breakpoints.down('lg')]: {
+  [theme.breakpoints.down('xl')]: {
     display: 'flex',
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    height: theme.layoutComponent.headerHeightSmall,
   },
 }));
 

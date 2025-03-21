@@ -47,6 +47,96 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('xxl')]: {
+    '.view-all-page-wrap': {
+      '.view-all-section': {
+        '.view-all-wrap': {
+          '.games-grid-wrap': {
+            '.games-grid-box': {
+              '--games-grid-number': 8,
+              '--games-grid-gap': theme.spacing(0.75),
+            }
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('xl')]: {
+    '.view-all-page-wrap': {
+      '.view-all-section': {
+        '.view-all-wrap': {
+          '.games-grid-wrap': {
+            '.games-grid-box': {
+              '--games-grid-number': 7,
+              '--games-grid-gap': theme.spacing(0.75),
+            }
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    '.view-all-page-wrap': {
+      '.view-all-section': {
+        '.view-all-wrap': {
+          '.games-grid-wrap': {
+            '.games-grid-box': {
+              '--games-grid-number': 6,
+              '--games-grid-gap': theme.spacing(0.5),
+            }
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('md')]: {
+    '.view-all-page-wrap': {
+      '.view-all-section': {
+        '.view-all-wrap': {
+          '.games-grid-wrap': {
+            '.games-grid-box': {
+              '--games-grid-number': 5,
+              '--games-grid-gap': theme.spacing(0.5),
+            }
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.view-all-page-wrap': {
+      '.view-all-section': {
+        '.view-all-wrap': {
+          '.games-grid-wrap': {
+            '.games-grid-box': {
+              '--games-grid-number': 4,
+              '--games-grid-gap': theme.spacing(0.5),
+            }
+          }
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.view-all-page-wrap': {
+      '.view-all-section': {
+        '.view-all-wrap': {
+          '.games-grid-wrap': {
+            '.games-grid-box': {
+              '--games-grid-number': 3,
+              '--games-grid-gap': theme.spacing(0.375),
+            }
+          }
+        }
+      }
+    }
+  },
 }));
 
 export default ViewAllWrapper;
