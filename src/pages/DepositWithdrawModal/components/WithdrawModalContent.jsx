@@ -7,7 +7,7 @@ import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextFiel
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
-import { initialValues, withdrawValidationSchema } from '../schema';
+import { withdrawValidationSchema } from '../schema';
 
 const WithdrawModalContent = () => {
   const { t } = useTranslation();
@@ -19,8 +19,14 @@ const WithdrawModalContent = () => {
     convertedAmount,
     convertAmountLoading,
     handleWithdrawSubmit,
+    selectedCurrency,
   } = usePaymentTransactionsHooks({ getCoutry });
-
+  const initialValues = {
+    cryptoCurrencyCode: selectedCurrency || '',
+    withdrawalAmount: '',
+    actualAmount: '',
+    withdrawalAddress: '',
+  };
   return (
     <Box className="auth-form-box auth-login-form-box">
       <Formik
@@ -33,7 +39,7 @@ const WithdrawModalContent = () => {
           <Form autoComplete="off">
             <CustomTextField
               inputType="selectField"
-              value={values?.currency}
+              value={values?.cryptoCurrencyCode || selectedCurrency}
               inputLabel="Currency"
               name="cryptoCurrencyCode"
               onChange={handleChange}

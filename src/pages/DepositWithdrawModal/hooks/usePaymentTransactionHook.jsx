@@ -6,6 +6,7 @@ import {
   convetActualAmountStart,
   validateAddressStart,
   resetDeposit,
+  setSelectedCurrencyStart,
 } from '@reduxSaga/transactions/transactions.redux';
 import { useTranslation } from 'react-i18next';
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -14,7 +15,7 @@ import WithdrawDetails from '../components/WithdrawModalContent';
 import { copyToClipboard } from '../../../helpers/helper';
 import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
+const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const linkTabs = [
     { label: 'Deposit', value: 1 },
     { label: 'Withdraw', value: 2 },
@@ -27,15 +28,17 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     isDepositLoading,
     convertedAmount,
     convertAmountLoading,
+    selectedCurrency,
   } = useSelector((state) => state.transaction);
   const { t } = useTranslation();
-
-  const currencyOptions = allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code })) || [];
+  const currencyOptions =
+    allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code, icon: item?.symbol })) || [];
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);
+  const [showCurrencyModal, setShowCurrencyModal] = useState(true);
 
   useEffect(() => {
     if (getCoutry) dispatch(fetchAllCurrencyStart());
-  }, [dispatch, getCoutry]);
+  }, [dispatch]);
 
   const getActualAmount = ({ values }) => {
     if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
@@ -52,7 +55,10 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     );
     dispatch(setForgotPasswordData(null));
   };
-
+  const handleCurrency = (values) => {
+    dispatch(setSelectedCurrencyStart(values));
+    setShowCurrencyModal(false);
+  };
   const handleDeposit = (values) => {
     if (values?.currencyCode && values?.amount) {
       dispatch(depositStart(values));
@@ -100,6 +106,10 @@ const usePaymentTransactionsHooks = ({ getCoutry = false }) => {
     handleCheckDeposit,
     activeTab,
     handleTabChange,
+    selectedCurrency,
+    showCurrencyModal,
+    setShowCurrencyModal,
+    handleCurrency,
   };
 };
 
