@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
@@ -108,6 +108,10 @@ const CustomTabs = ({
   variant = 'scrollable',
 }) => {
   const [value, setValue] = React.useState(defaultValue);
+
+  useEffect(() => {
+    setValue(defaultValue);
+  }, [defaultValue]);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);

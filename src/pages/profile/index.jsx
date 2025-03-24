@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import GeneralDetails from './components/GeneralDetails';
@@ -9,20 +9,24 @@ import SettingIcon from '../../assets/icons/Setting';
 import ProfileWrapper from './style';
 import CommonWrapper from '../style';
 
-const linkTabs = [
-  { label: 'General', href: '/general' },
-  { label: 'Security', href: '/security' },
-  { label: 'Verify', href: '/verify' },
-];
-
-const linkTabPanels = [
-  { content: <GeneralDetails /> },
-  { content: <SecurityDetails /> },
-  { content: <VerifyDetails /> },
-];
-
 const ProfileSection = () => {
+  const linkTabs = [
+    { label: 'General', value: 0 },
+    { label: 'Security', value: 1 },
+    { label: 'Verify', value: 2 },
+  ];
   const theme = useTheme();
+  const [activeTab, setActiveTab] = useState(linkTabs[0].value);
+  const handleTabChange = (_, newValue) => {
+    setActiveTab(newValue);
+  };
+
+  const linkTabPanels = [
+    { content: <GeneralDetails />, value: 0 },
+    { content: <SecurityDetails />, value: 1 },
+    { content: <VerifyDetails handleTabChange={handleTabChange} />, value: 2 },
+  ];
+
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   return (
@@ -35,7 +39,8 @@ const ProfileSection = () => {
             <CustomTabs
               tabs={linkTabs}
               tabPanels={linkTabPanels}
-              defaultValue={0}
+              defaultValue={activeTab}
+              onChange={handleTabChange}
               useButtonTabs={false}
               orientation={isSmallScreen ? 'horizontal' : 'vertical'}
               className="account-tabs-wrapper"

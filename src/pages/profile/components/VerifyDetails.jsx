@@ -8,17 +8,27 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { getKycDataStart, getKycURLStart } from '@reduxSaga/kyc/kyc.redux';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { KYC_STATUS } from '@utils/constants';
+import { useTranslation } from 'react-i18next';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const VerifyDetails = () => {
+const VerifyDetails = ({ handleTabChange }) => {
   const dispatch = useDispatch();
   const { loading, kycData } = useSelector((state) => state.kyc);
   const showVerifyButton = kycData.kycStatus === '0' || kycData.kycStatus === '3' || kycData.kycStatus === '4';
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { userData } = useSelector((state) => state.profile);
+  const { t } = useTranslation();
 
   useEffect(() => {
     dispatch(getKycDataStart());
   }, [dispatch]);
 
   const handleKycVerification = () => {
+    if (isLoggedIn && !userData?.isProfileComplete) {
+      openErrorToaster({ message: t('completeProfile') });
+      handleTabChange('test', 0);
+      return;
+    }
     if (showVerifyButton) {
       dispatch(getKycURLStart({ dispatch }));
     }
