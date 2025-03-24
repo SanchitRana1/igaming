@@ -1,5 +1,4 @@
 import * as yup from 'yup';
-import { validateNumber } from '@utils/formValidation';
 
 export const initialValues = {
   cryptoCurrencyCode: '',
@@ -12,9 +11,11 @@ export const withdrawValidationSchema = (t) =>
   yup.object().shape({
     cryptoCurrencyCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
     withdrawalAmount: yup
-      .string()
-      .required(() => t('isRequired', { name: t('withdrawalAmount') }))
-      .test('is-number', t('withdrawalShouldBeNumber'), (value) => validateNumber(value)),
+      .number()
+      .typeError('Must be a number')
+      .positive('Must be greater than 0')
+      .required('Amount Required')
+      .nullable(),
     actualAmount: yup.string().required(() => t('isRequired', { name: t('actualAmount') })),
     withdrawalAddress: yup.string().required(() => t('isRequired', { name: t('withdrawalAddress') })),
   });
@@ -24,11 +25,14 @@ export const depositInitialValues = {
   amount: '',
 };
 
-export const depositValidationSchema = (t) =>
+export const depositValidationSchema = (t, maxRedeemableCoins) =>
   yup.object().shape({
     currencyCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
     amount: yup
-      .string()
-      .required(() => t('isRequired', { name: t('withdrawalAmount') }))
-      .test('is-number', t('depositShouldBeNumber'), (value) => validateNumber(value)),
+      .number()
+      .typeError('Must be a number')
+      .positive('Must be greater than 0')
+      .max(maxRedeemableCoins, `Amount must not exceed ${maxRedeemableCoins}`)
+      .required('Amount Required')
+      .nullable(),
   });

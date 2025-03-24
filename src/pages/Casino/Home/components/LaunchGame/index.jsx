@@ -7,6 +7,7 @@ import './GamePlay.scss';
 import CloseXIcon from '@assets/icons/Close-X';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 // import LaunchGameWrapper from './style';
 // import CustomLoader from '../../../components/common-ui/Loader/CustomLoader';
 
@@ -47,12 +48,13 @@ const LaunchGame = () => {
   const fullScreenHandler = () => {
     gameRef.current.requestFullscreen();
   };
-
   return (
     // <LaunchGameWrapper>
     <div className="game-container" id="game-container">
       {loading || userLoading || gameRef.current === 0 ? (
-        <div className="game-loader">Loading...........</div>
+        <div className="game-loader">
+          <SBLoader />
+        </div>
       ) : !error && gameData?.launch_url ? (
         <div className="iframe-container" ref={gameRef}>
           <iframe

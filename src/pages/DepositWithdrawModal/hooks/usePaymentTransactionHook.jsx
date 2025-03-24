@@ -10,10 +10,11 @@ import {
 } from '@reduxSaga/transactions/transactions.redux';
 import { useTranslation } from 'react-i18next';
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
+import { useNavigate } from 'react-router-dom';
 import DepositDetails from '../components/DepositModalContent';
 import WithdrawDetails from '../components/WithdrawModalContent';
 import { copyToClipboard } from '../../../helpers/helper';
-import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const linkTabs = [
@@ -21,6 +22,8 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     { label: 'Withdraw', value: 2 },
   ];
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const {
     allCurrenyTypesLoading,
     allCurrencyTypes,
@@ -30,6 +33,8 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     convertAmountLoading,
     selectedCurrency,
   } = useSelector((state) => state.transaction);
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { userData } = useSelector((state) => state.profile);
   const { t } = useTranslation();
   const currencyOptions =
     allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code, icon: item?.symbol })) || [];
@@ -47,6 +52,11 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   };
 
   const handleWithdrawSubmit = (values) => {
+    if (isLoggedIn && !userData?.isProfileComplete) {
+      openErrorToaster({ message: t('completeProfile') });
+      navigate('/account/profile');
+      return;
+    }
     dispatch(
       validateAddressStart({
         data: { ...values, actualAmount: convertedAmount },
@@ -60,6 +70,11 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     setShowCurrencyModal(false);
   };
   const handleDeposit = (values) => {
+    if (isLoggedIn && !userData?.isProfileComplete) {
+      openErrorToaster({ message: t('completeProfile') });
+      navigate('/account/profile');
+      return;
+    }
     if (values?.currencyCode && values?.amount) {
       dispatch(depositStart(values));
     }
@@ -91,6 +106,8 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   ];
 
   return {
+    isLoggedIn,
+    userData,
     currencyOptions,
     allCurrenyTypesLoading,
     handleDeposit,

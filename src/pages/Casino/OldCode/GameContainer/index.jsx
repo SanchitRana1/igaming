@@ -10,6 +10,7 @@ import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialo
 import { launchGameStart } from '../../../../redux-saga/casino/launchGame/launchGame.redux';
 import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import SBLoader from '../../../../components/layout/Loader-logo/SBLoader';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -84,7 +85,11 @@ const GameContainer = () => {
   //   }
   return (
     <div className="game-container" id="game-container">
-      {loading && <div className="game-loader">Loading...........</div>}
+      {loading && (
+        <div className="game-loader">
+          <SBLoader />
+        </div>
+      )}
       <div className="iframe-container" ref={iframeRef}>
         {!gameData?.launch_url && error ? (
           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
