@@ -27,6 +27,8 @@ const WithdrawModalContent = () => {
     actualAmount: '',
     withdrawalAddress: '',
   };
+  const currencyImg = currencyOptions.filter((option) => option.value === selectedCurrency);
+
   return (
     <Box className="auth-form-box auth-login-form-box">
       <Formik
@@ -49,7 +51,7 @@ const WithdrawModalContent = () => {
                 startAdornment: (
                   <InputAdornment position="start">
                     <Box className="icon-box">
-                      <img src="/assets/images/stock-images/currency-usd-img.webp" alt="Currency" />
+                      <img src={(currencyImg?.length > 0 && currencyImg[0]?.icon) || ''} alt="Currency" />
                     </Box>
                   </InputAdornment>
                 ),
