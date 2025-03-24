@@ -27,7 +27,6 @@ const DepositModalContent = () => {
     currencyCode: selectedCurrency || '',
     amount: '',
   };
-  const currencyImg = currencyOptions.filter((option) => option.value === selectedCurrency);
   return (
     <Formik
       enableReinitialize
@@ -49,7 +48,10 @@ const DepositModalContent = () => {
               startAdornment: (
                 <InputAdornment position="start">
                   <Box className="icon-box">
-                    <img src={(currencyImg?.length > 0 && currencyImg[0]?.icon) || ''} alt="Currency" />
+                    <img
+                      src={currencyOptions.filter((option) => option.value === values.currencyCode)[0]?.icon || ''}
+                      alt="Currency"
+                    />
                   </Box>
                 </InputAdornment>
               ),
