@@ -22,6 +22,7 @@ const DepositModalContent = () => {
     currencyOptions,
     selectedCurrency,
     handleCopyCode,
+    NumberFieldValidation,
   } = usePaymentTransactionsHooks({ getCoutry });
   const depositInitialValues = {
     currencyCode: selectedCurrency || '',
@@ -48,7 +49,10 @@ const DepositModalContent = () => {
               startAdornment: (
                 <InputAdornment position="start">
                   <Box className="icon-box">
-                    <img src="/assets/images/stock-images/currency-usd-img.webp" alt="Currency" />
+                    <img
+                      src={currencyOptions.filter((option) => option.value === values.currencyCode)[0]?.icon || ''}
+                      alt="Currency"
+                    />
                   </Box>
                 </InputAdornment>
               ),
@@ -61,6 +65,7 @@ const DepositModalContent = () => {
             name="amount"
             value={values.amount}
             onBlur={() => handleCheckDeposit(values)}
+            onKeyDown={NumberFieldValidation}
             onChange={handleChange}
             readOnly
           />

@@ -67,7 +67,7 @@ const CustomTextField = ({
   classCustomCheckboxField,
   classCustomCheckboxInput,
   classInputLabelText,
-
+  onKeyDown,
   // dateField
   disablePast,
   disableFuture,
@@ -122,6 +122,7 @@ const CustomTextField = ({
             multiline={multiline}
             name={name}
             onBlur={onBlur}
+            onKeyDown={onKeyDown}
             InputProps={InputProps}
             className={`custom-text-field ${classCustomTextField}`}
           />
@@ -152,7 +153,7 @@ const CustomTextField = ({
             value={value}
             defaultValue={defaultValue}
             onChange={onChange}
-            required={required}
+            // required={required}
             disabled={disabled}
             readOnly={readOnly}
             error={error}
@@ -207,7 +208,7 @@ const CustomTextField = ({
                 value={value}
                 defaultValue={defaultValue}
                 onChange={onChange}
-                required={required}
+                // required={required}
                 disabled={disabled}
                 readOnly={readOnly}
                 disablePast={disablePast}
@@ -265,7 +266,7 @@ const CustomTextField = ({
             value={value}
             defaultValue={defaultValue}
             onChange={onChange}
-            required={required}
+            // required={required}
             disabled={disabled}
             readOnly={readOnly}
             error={error}
@@ -349,7 +350,7 @@ const CustomTextField = ({
                 variant="outlined"
                 placeholder={placeholder}
                 onChange={onChange}
-                required={required}
+                // required={required}
                 disabled={disabled}
                 readOnly={readOnly}
                 error={error}

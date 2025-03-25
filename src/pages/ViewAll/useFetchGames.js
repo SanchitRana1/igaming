@@ -15,7 +15,7 @@ const useFetchGames = (t) => {
   const { loading, categoriesGames, loadMoreLoading, totalCount, count } = useSelector(
     (state) => state.casino.allGames
   );
-  const { userData, walletAmount, isLoggedIn, userInfo } = useSelector((state) => state.user);
+  const { loginData: userInfo, isLoggedIn, userData, walletAmount } = useSelector((state) => state.auth);
   const [searchVal, setSearchVal] = useState(null);
   const [debouncedSearch, setDebouncedSearch] = useState(null);
   const [selectedProvider, setSelectedProvider] = useState(null);

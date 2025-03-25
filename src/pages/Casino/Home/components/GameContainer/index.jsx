@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import CloseXIcon from '@assets/icons/Close-X';
-import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
-import { launchGameStart } from '../../../../redux-saga/casino/launchGame/launchGame.redux';
-import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
-import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
-import SBLoader from '../../../../components/layout/Loader-logo/SBLoader';
+import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
+import { launchGameStart } from '../../../../../redux-saga/casino/launchGame/launchGame.redux';
+import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
+import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 
 const GameContainer = () => {
   const dispatch = useDispatch();

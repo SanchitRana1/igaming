@@ -20,6 +20,7 @@ const WithdrawModalContent = () => {
     convertAmountLoading,
     handleWithdrawSubmit,
     selectedCurrency,
+    NumberFieldValidation,
   } = usePaymentTransactionsHooks({ getCoutry });
   const initialValues = {
     cryptoCurrencyCode: selectedCurrency || '',
@@ -49,7 +50,12 @@ const WithdrawModalContent = () => {
                 startAdornment: (
                   <InputAdornment position="start">
                     <Box className="icon-box">
-                      <img src="/assets/images/stock-images/currency-usd-img.webp" alt="Currency" />
+                      <img
+                        src={
+                          currencyOptions.filter((option) => option.value === values.cryptoCurrencyCode)[0]?.icon || ''
+                        }
+                        alt="Currency"
+                      />
                     </Box>
                   </InputAdornment>
                 ),
@@ -61,6 +67,7 @@ const WithdrawModalContent = () => {
               inputLabel={t('Amount')}
               name="withdrawalAmount"
               value={values?.amount}
+              onKeyDown={NumberFieldValidation}
               onBlur={() => getActualAmount({ values })}
               onChange={handleChange}
             />
