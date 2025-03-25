@@ -22,6 +22,7 @@ const DepositModalContent = () => {
     currencyOptions,
     selectedCurrency,
     handleCopyCode,
+    NumberFieldValidation,
   } = usePaymentTransactionsHooks({ getCoutry });
   const depositInitialValues = {
     currencyCode: selectedCurrency || '',
@@ -64,6 +65,7 @@ const DepositModalContent = () => {
             name="amount"
             value={values.amount}
             onBlur={() => handleCheckDeposit(values)}
+            onKeyDown={NumberFieldValidation}
             onChange={handleChange}
             readOnly
           />

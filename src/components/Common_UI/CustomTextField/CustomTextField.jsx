@@ -67,7 +67,7 @@ const CustomTextField = ({
   classCustomCheckboxField,
   classCustomCheckboxInput,
   classInputLabelText,
-
+  onKeyDown,
   // dateField
   disablePast,
   disableFuture,
@@ -122,6 +122,7 @@ const CustomTextField = ({
             multiline={multiline}
             name={name}
             onBlur={onBlur}
+            onKeyDown={onKeyDown}
             InputProps={InputProps}
             className={`custom-text-field ${classCustomTextField}`}
           />

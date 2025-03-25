@@ -20,6 +20,7 @@ const WithdrawModalContent = () => {
     convertAmountLoading,
     handleWithdrawSubmit,
     selectedCurrency,
+    NumberFieldValidation,
   } = usePaymentTransactionsHooks({ getCoutry });
   const initialValues = {
     cryptoCurrencyCode: selectedCurrency || '',
@@ -27,7 +28,6 @@ const WithdrawModalContent = () => {
     actualAmount: '',
     withdrawalAddress: '',
   };
-
   return (
     <Box className="auth-form-box auth-login-form-box">
       <Formik
@@ -67,6 +67,7 @@ const WithdrawModalContent = () => {
               inputLabel={t('Amount')}
               name="withdrawalAmount"
               value={values?.amount}
+              onKeyDown={NumberFieldValidation}
               onBlur={() => getActualAmount({ values })}
               onChange={handleChange}
             />

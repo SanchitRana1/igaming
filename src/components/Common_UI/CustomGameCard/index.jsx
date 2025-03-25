@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
 import GameCardWrapper from './style';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import PlayIcon from '../../../assets/icons/Play';
@@ -7,7 +8,8 @@ import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 
 const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game, onGamePlayRedirect }) => {
-  const [isFavourite, setIsFavourite] = useState(game?.favorite?.length > 0);
+  const [isFavourite, setIsFavourite] = useState(game?.isFavorite || false);
+  const { addToFavGamesLoading } = useSelector((state) => state.casino.allGames);
 
   const toggleFavourite = () => {
     handleFavouriteGame(game);
@@ -29,9 +31,14 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
       </Box>
 
       <Box className="game-card-overlay">
-        <CustomButtonIcon className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`} onClick={toggleFavourite}>
-          {isFavourite ? <HeartFillIcon /> : <HeartStrokeIcon />}
-        </CustomButtonIcon>
+        {!addToFavGamesLoading && (
+          <CustomButtonIcon
+            className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`}
+            onClick={!addToFavGamesLoading && toggleFavourite}
+          >
+            {isFavourite ? <HeartFillIcon /> : <HeartStrokeIcon />}
+          </CustomButtonIcon>
+        )}
 
         <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
           <PlayIcon />

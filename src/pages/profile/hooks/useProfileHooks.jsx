@@ -50,10 +50,16 @@ const useProfileHooks = () => {
 
   const NumberFieldValidation = (event) => {
     const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
-    const regex = /^[0-9]$/;
+    const allowedFields = ['zipCode', 'phone'];
 
+    const regex = /^[0-9]$/;
     if (!regex.test(event.key) && !allowedKeys.includes(event.key)) {
       event.preventDefault();
+    }
+    if (allowedFields.includes(event.target.name) && !allowedKeys.includes(event.key)) {
+      if (event.target.value.length > 20) {
+        event.preventDefault();
+      }
     }
   };
 

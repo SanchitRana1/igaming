@@ -84,6 +84,14 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
       handleDeposit(values);
     }
   };
+  const NumberFieldValidation = (event) => {
+    const { value } = event.target;
+
+    // Prevent input beyond 20 characters
+    if (value.length >= 16 && event.key !== 'Backspace') {
+      event.preventDefault();
+    }
+  };
 
   const handleCopyCode = (e) => {
     const isCopySuccessfull = copyToClipboard(e);
@@ -127,6 +135,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     showCurrencyModal,
     setShowCurrencyModal,
     handleCurrency,
+    NumberFieldValidation,
   };
 };
 
