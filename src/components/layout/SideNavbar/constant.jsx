@@ -15,7 +15,7 @@ const sideNavBarContent = {
   primaryLinkContent: [
     { linkIcon: <CrownVIPIcon />, linkText: 'VIP Club', route: '/vip-club' },
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
-    { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/referrals' },
+    { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
     { linkIcon: <GroupIcon />, linkText: 'Community', route: '/community' },
   ],
 

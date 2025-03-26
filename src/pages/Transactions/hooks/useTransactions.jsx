@@ -8,6 +8,7 @@ import {
   getCasinoTransactionStart,
   getUserTransactionStart,
 } from '../../../redux-saga/transactions/transactions.redux';
+import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -19,10 +20,12 @@ const useTransactions = () => {
     { label: 'Withdraw', value: 4 },
     { label: 'SportsBook', value: 0 },
     { label: 'Casino', value: 'casino' },
+    { label: 'bonus', value: 5 },
   ];
 
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
   const initialEndDate = useMemo(() => dayjs().endOf('day').toDate(), []);
+  const [transactionType, setTransactionType] = useState('all');
 
   const dispatch = useDispatch();
   const { userTransactionData, userTransactionLoading } = useSelector((state) => state.transaction);
@@ -52,6 +55,15 @@ const useTransactions = () => {
   const handlePageChange = (_, newPage) => {
     setPage(newPage);
   };
+  const renderTransactionTypeList = useMemo(() => {
+    setTransactionType('all');
+    let transactionTypeOption = [];
+    if (activeTab === 3) transactionTypeOption = [...depositOptionList];
+    if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
+    else if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
+    const result = transactionTypeOption?.map((Items) => ({ ...Items, label: Items.label }));
+    return result || [];
+  }, [activeTab]);
 
   useEffect(() => {
     if (!validateDate(date.startDate) || !validateDate(date.endDate)) return;
@@ -75,7 +87,7 @@ const useTransactions = () => {
         })
       );
     }
-  }, [date, page, numberOfRecords, activeTab, dispatch]);
+  }, [date, page, numberOfRecords, activeTab, transactionType, dispatch]);
 
   return {
     activeTab,
@@ -85,10 +97,13 @@ const useTransactions = () => {
     userTransactionLoading,
     linkTabs,
     date,
+    transactionType,
+    setTransactionType,
     setNumberOfRecords,
     setDate,
     handleTabChange,
     handlePageChange,
+    renderTransactionTypeList,
   };
 };
 

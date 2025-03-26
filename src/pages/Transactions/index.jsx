@@ -12,6 +12,7 @@ import TransactionWrapper from './style';
 import CommonWrapper from '../style';
 import DepositDetails from './components/DepositDetails';
 import useTransactions from './hooks/useTransactions';
+import CustomTextField from '../../components/Common_UI/CustomTextField/CustomTextField';
 
 const TransactionsSection = () => {
   const theme = useTheme();
@@ -23,8 +24,11 @@ const TransactionsSection = () => {
     totalPages,
     page,
     userTransactionLoading,
+    renderTransactionTypeList,
     linkTabs,
     date,
+    transactionType,
+    setTransactionType,
     handleTabChange,
     handlePageChange,
     setDate,
@@ -73,6 +77,25 @@ const TransactionsSection = () => {
                     disableFuture
                   />
                 </Grid>
+
+                {[5, 3, 'casino'].includes(activeTab) && (
+                  <Grid item xs={12} sm={3}>
+                    <label className="form-label text-uppercase">
+                      {t('transactionType')} <span className="color-red">*</span>
+                    </label>
+                    <CustomTextField
+                      inputType="selectField"
+                      value={transactionType}
+                      onChange={(e) => {
+                        setTransactionType(e.target.value);
+                      }}
+                      name="transactionType"
+                      options={renderTransactionTypeList}
+                      // inputLabel={t('transactionType')}
+                      // required
+                    />
+                  </Grid>
+                )}
               </Grid>
             </LocalizationProvider>
 

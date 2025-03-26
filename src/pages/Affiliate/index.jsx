@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import AffiliateWrapper from './style';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import AffiliateIcon from '../../assets/icons/Affiliate';
@@ -8,10 +9,20 @@ import affiliatePageTextContent from './constant';
 import ReferralLinkSection from '../../components/Common_Sections/ReferralLinkSection';
 import ReferralStepsDemoSection from '../../components/Common_Sections/ReferralStepsDemoSection';
 import FAQSection from '../../components/Common_Sections/FAQSection';
+import { openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import { copyToClipboard } from '../../helpers/helper';
 
 const Affiliate = () => {
   const { landingSimpleBannerContent, referralLinkContent } = affiliatePageTextContent;
+  const { t } = useTranslation();
 
+  const handleCopyCode = (e) => {
+    const isCopySuccessfull = copyToClipboard(e);
+    if (isCopySuccessfull) {
+      openSuccessToaster({ message: t('adressCopied') });
+    }
+    return null;
+  };
   return (
     <AffiliateWrapper>
       <Box className="affiliate-page-wrap">
@@ -31,6 +42,7 @@ const Affiliate = () => {
               titleText={referralLinkContent.titleText}
               referralLinkText={referralLinkContent.referralLinkText}
               btnText={referralLinkContent.btnText}
+              onClick={handleCopyCode}
             />
 
             <ReferralStepsDemoSection />

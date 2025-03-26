@@ -143,3 +143,56 @@ const transactionsPageTabsTextContent = {
 };
 
 export default transactionsPageTabsTextContent;
+
+export const bonusOptionList = [
+  {
+    value: 'all',
+    label: 'All',
+  },
+  {
+    value: 'joiningBonus',
+    label: 'Joining Bonus',
+  },
+  {
+    value: 'depositBonus',
+    label: 'Deposit Bonus',
+  },
+];
+
+export const casinoOptionList = [
+  {
+    value: 'all',
+    label: 'All',
+  },
+  {
+    value: 'credit',
+    label: 'Win',
+  },
+  {
+    value: 'debit',
+    label: 'Debit',
+  },
+  {
+    value: 'refund',
+    label: 'Refund',
+  },
+];
+
+export const depositOptionList = [
+  {
+    value: 'all',
+    label: 'All',
+  },
+  {
+    value: 'expired',
+    label: 'Expired',
+  },
+  {
+    value: 'pending',
+    label: 'Pending',
+  },
+  {
+    value: 'success',
+    label: 'Success',
+  },
+];

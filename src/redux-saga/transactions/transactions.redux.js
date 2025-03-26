@@ -43,6 +43,7 @@ const transactionSlice = createSlice({
     },
     depositFailure: (state) => {
       state.isDepositLoading = false;
+      state.payAddress = null;
     },
     resetDeposit: (state) => {
       state.isDepositLoading = false;
