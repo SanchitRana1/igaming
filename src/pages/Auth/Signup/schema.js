@@ -8,6 +8,7 @@ export const initialValues = {
   password: '',
   termsAndCondition: false,
   selectedLanguage: '',
+  referralCode: '',
 };
 
 export const userSignupSchema = Yup.object().shape({

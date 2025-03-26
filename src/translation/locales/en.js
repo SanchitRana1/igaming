@@ -124,6 +124,8 @@ const en = {
   loginFirst: 'Please login first',
   onlyLettersAllowed: 'Only letters are allowed ',
   completeProfile: 'Please complete your profile',
+  referralCode: 'Referral Code',
+  transactionType: 'Transaction Type',
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',

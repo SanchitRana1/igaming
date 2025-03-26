@@ -25,6 +25,8 @@ const SportBookHome = lazy(() => import('@page/Sportsbook/Home'));
 const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'));
 const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetForgetPassword'));
 const ViewAll = lazy(() => import('@page/ViewAll'));
+const Referral = lazy(() => import('@page/Referrals'));
+
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
@@ -208,6 +210,14 @@ const routesList = [
     isPrivate: false,
     showHeader: true,
     showFooter: false,
+  },
+
+  {
+    path: ROUTE_PATHS.REFERRALS,
+    component: Referral,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true,
   },
 ];
 

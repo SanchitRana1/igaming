@@ -40,7 +40,6 @@ const useSignupHook = () => {
       resolveErrorFirst: false,
       isCaptchaNotValidated: false,
     }));
-
     const payload = {
       ...values,
       password: encodePassword(values?.password),

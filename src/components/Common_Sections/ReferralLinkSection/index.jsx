@@ -4,7 +4,7 @@ import ReferralLinkWrapper from './style';
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
-const ReferralLinkSection = ({ titleText, referralLinkText, btnText }) => {
+const ReferralLinkSection = ({ titleText, referralLinkText, btnText, onClick }) => {
   console.log();
 
   return (
@@ -24,7 +24,11 @@ const ReferralLinkSection = ({ titleText, referralLinkText, btnText }) => {
               {referralLinkText && (
                 <CustomTextField inputType="textField" placeholder="Referral Link" value={referralLinkText} />
               )}
-              {btnText && <CustomButton buttonType="primary">{btnText}</CustomButton>}
+              {btnText && (
+                <CustomButton buttonType="primary" onClick={() => onClick(referralLinkText)}>
+                  {btnText}
+                </CustomButton>
+              )}
             </Box>
           </Box>
         </Box>

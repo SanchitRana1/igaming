@@ -64,6 +64,16 @@ const AuthStep = () => {
                 onChange={handleChange}
                 onBlur={handleBlur}
               />
+
+              <CustomTextField
+                inputType="textField"
+                placeholder={t('enterText', { name: t('referralCode') })}
+                inputLabel={`${t('referralCode')} (Optional)`}
+                name="referralCode"
+                value={values?.referralCode}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
               <CustomTextField
                 inputType="checkboxField"
                 name="termsAndCondition"
