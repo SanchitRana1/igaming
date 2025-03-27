@@ -150,12 +150,16 @@ export const bonusOptionList = [
     label: 'All',
   },
   {
-    value: 'joiningBonus',
+    value: 'JOINING_BONUS',
     label: 'Joining Bonus',
   },
   {
-    value: 'depositBonus',
+    value: 'DEPOSIT_BONUS_CLAIM',
     label: 'Deposit Bonus',
+  },
+  {
+    value: 'REFER_A_FRIEND_BONUS',
+    label: 'Referrel Bonus',
   },
 ];
 
@@ -175,6 +179,10 @@ export const casinoOptionList = [
   {
     value: 'refund',
     label: 'Refund',
+  },
+  {
+    value: 'rollback',
+    label: 'Rollback',
   },
 ];
 
