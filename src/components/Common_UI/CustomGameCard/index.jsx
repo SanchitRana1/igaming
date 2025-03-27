@@ -1,19 +1,26 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import GameCardWrapper from './style';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import PlayIcon from '../../../assets/icons/Play';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import HeartFillIcon from '../../../assets/icons/Heart-Fill';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game, onGamePlayRedirect }) => {
+const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game, onGamePlayRedirect, isLoggedIn }) => {
   const [isFavourite, setIsFavourite] = useState(game?.isFavorite || false);
   const { addToFavGamesLoading } = useSelector((state) => state.casino.allGames);
+  const { t } = useTranslation();
 
   const toggleFavourite = () => {
+    if (!isLoggedIn) {
+      return openErrorToaster({ message: t('loginFirst') });
+    }
     handleFavouriteGame(game);
     setIsFavourite((prev) => !prev);
+    return null;
   };
 
   return (

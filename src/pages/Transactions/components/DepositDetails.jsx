@@ -50,7 +50,10 @@ const DepositDetails = ({ transactions = [], loading, type }) => {
                 <ListItemText
                   primary={
                     <>
-                      {transaction.amount} <img src={`${imgPath}dollar-yellow.webp`} alt="Coin" />
+                      <span className={transaction?.status === 'failed' ? 'color-red' : ''}>
+                        {Number(transaction?.amount)?.toFixed(2)}
+                      </span>
+                      <img src={`${imgPath}dollar-yellow.webp`} alt="Coin" />
                     </>
                   }
                   secondary={transaction?.transactionId}

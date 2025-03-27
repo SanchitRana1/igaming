@@ -102,6 +102,7 @@ const Home = () => {
             categoryId={Number(games?.gameCategoryId)}
             handleFavouriteGame={handleFavouriteGame}
             onGamePlayRedirect={onGamePlayRedirect}
+            isLoggedIn={isLoggedIn}
           />
         ))
       ) : (
@@ -112,7 +113,7 @@ const Home = () => {
 
   const linkGamesTab = useMemo(
     () => [
-      { label: 'All Games', icon: <HomeIcon />, categoryId: 0 },
+      { label: 'Lobby', icon: <HomeIcon />, categoryId: 0 },
       ...(casinoGames?.rows?.reduce((acc, game) => {
         const { gameCategoryId, name } = game || {};
         if (!gameCategoryId || acc.some((item) => item.categoryId === gameCategoryId)) return acc;

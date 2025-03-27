@@ -78,24 +78,22 @@ const TransactionsSection = () => {
                   />
                 </Grid>
 
-                {[5, 3, 'casino'].includes(activeTab) && (
-                  <Grid item xs={12} sm={3}>
-                    <label className="form-label text-uppercase">
-                      {t('transactionType')} <span className="color-red">*</span>
-                    </label>
-                    <CustomTextField
-                      inputType="selectField"
-                      value={transactionType}
-                      onChange={(e) => {
-                        setTransactionType(e.target.value);
-                      }}
-                      name="transactionType"
-                      options={renderTransactionTypeList}
-                      // inputLabel={t('transactionType')}
-                      // required
-                    />
-                  </Grid>
-                )}
+                <Grid item xs={12} sm={3}>
+                  <label className="form-label text-uppercase">
+                    {t('transactionType')} <span className="color-red">*</span>
+                  </label>
+                  <CustomTextField
+                    inputType="selectField"
+                    value={transactionType}
+                    onChange={(e) => {
+                      setTransactionType(e.target.value);
+                    }}
+                    name="transactionType"
+                    options={renderTransactionTypeList}
+                    // inputLabel={t('transactionType')}
+                    // required
+                  />
+                </Grid>
               </Grid>
             </LocalizationProvider>
 

@@ -7,7 +7,7 @@ import './GamePlay.scss';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import CloseXIcon from '@assets/icons/Close-X';
 import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
-import { launchGameStart } from '../../../../../redux-saga/casino/launchGame/launchGame.redux';
+import { launchGameStart, resetLaunchGameData } from '../../../../../redux-saga/casino/launchGame/launchGame.redux';
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
@@ -26,6 +26,9 @@ const GameContainer = () => {
   useEffect(() => {
     const element = document.getElementById('game-container');
     element.scrollIntoView({ block: 'start', behavior: 'smooth', inline: 'start' });
+    return () => {
+      dispatch(resetLaunchGameData());
+    };
   }, []);
 
   const initGame = (mode) => {
@@ -110,7 +113,7 @@ const GameContainer = () => {
           <CustomButtonIcon className="close-btn" onClick={fullScreenHandler}>
             <FullscreenIcon />
           </CustomButtonIcon>
-          <CustomButtonIcon className="close-btn" onClick={() => navigate(-1)}>
+          <CustomButtonIcon className="close-btn" onClick={() => navigate(-1, { replace: true })}>
             <CloseXIcon />
           </CustomButtonIcon>
         </div>

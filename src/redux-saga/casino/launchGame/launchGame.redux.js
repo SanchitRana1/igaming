@@ -25,9 +25,14 @@ const launchGameSlice = createSlice({
       state.loading = false;
       state.error = action.payload?.error;
     },
+    resetLaunchGameData: (state) => {
+      state.loading = false;
+      state.gameData = null;
+      state.error = false;
+    },
   },
 });
 
-export const { launchGameStart, launchGameSuccess, launchGameFailure } = launchGameSlice.actions;
+export const { launchGameStart, launchGameSuccess, launchGameFailure, resetLaunchGameData } = launchGameSlice.actions;
 
 export default launchGameSlice.reducer;

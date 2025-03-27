@@ -58,7 +58,7 @@ const useTransactions = () => {
   const renderTransactionTypeList = useMemo(() => {
     setTransactionType('all');
     let transactionTypeOption = [];
-    if (activeTab === 3) transactionTypeOption = [...depositOptionList];
+    if (activeTab === 3 || activeTab === 4) transactionTypeOption = [...depositOptionList];
     if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
     else if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
     const result = transactionTypeOption?.map((Items) => ({ ...Items, label: Items.label }));
@@ -67,25 +67,33 @@ const useTransactions = () => {
 
   useEffect(() => {
     if (!validateDate(date.startDate) || !validateDate(date.endDate)) return;
+
+    const formattedDates = {
+      startDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),
+      endDate: dayjs(date.endDate).local().format('YYYY-MM-DD HH:mm:ss'),
+    };
+
     if (activeTab === 'casino') {
       dispatch(
         getCasinoTransactionStart({
-          startDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),
-          endDate: dayjs(date.endDate).local().format('YYYY-MM-DD HH:mm:ss'),
+          ...formattedDates,
           limit: numberOfRecords,
           page,
+          status: transactionType !== 'all' ? transactionType : '',
         })
       );
     } else {
-      dispatch(
-        getUserTransactionStart({
-          startDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),
-          endDate: dayjs(date.endDate).local().format('YYYY-MM-DD HH:mm:ss'),
-          limit: numberOfRecords,
-          page,
-          transactionType: activeTab,
-        })
-      );
+      const params = {
+        ...formattedDates,
+        limit: numberOfRecords,
+        page,
+        transactionType: activeTab,
+        ...(activeTab === 5
+          ? { bonusType: transactionType !== 'all' ? transactionType : '' }
+          : { status: transactionType !== 'all' ? transactionType : '' }),
+      };
+
+      dispatch(getUserTransactionStart(params));
     }
   }, [date, page, numberOfRecords, activeTab, transactionType, dispatch]);
 

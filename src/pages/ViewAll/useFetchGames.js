@@ -152,6 +152,7 @@ const useFetchGames = (t) => {
     searchVal,
     Providers,
     categoryId,
+    isLoggedIn,
     setSearchVal,
     navigateToGame,
     handleFavouriteGame,
