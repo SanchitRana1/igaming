@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MenuItem } from '@mui/material';
+import { Box, MenuItem } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
@@ -98,11 +98,33 @@ const CustomMenuDropdown = ({
       >
         {menuItems?.map((menuItem, index) => (
           <MenuItem
-            key={menuItem?.value || index} // Fallback to index if value is not present.
+            key={menuItem?.value || index}
             onClick={() => handleSelect(menuItem)}
             selected={selectedItem?.value === menuItem.value}
+            sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
           >
-            {menuItem?.title || `Item ${index + 1}`} {/* Fallback title */}
+            {menuItem?.icon && (
+              <Box
+                sx={{
+                  width: 24,
+                  height: 24,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <img
+                  src={menuItem.icon || ''}
+                  alt="Currency"
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    maxHeight: 20,
+                  }}
+                />
+              </Box>
+            )}
+            <span>{menuItem?.title || `Item ${index + 1}`}</span> {/* Fallback title */}
           </MenuItem>
         ))}
       </MenuDropdownWrapper>

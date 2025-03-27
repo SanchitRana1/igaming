@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   userData: null,
   userLoader: false,
-
+  selectedCurrency: 'ETH',
   changePasswordData: null,
   changePasswordLoader: false,
 
@@ -123,10 +123,15 @@ const profileSlice = createSlice({
       profilePicData: action.payload,
       profilePicLoader: false,
     }),
+    setSelectedCurrency: (state, action) => ({
+      ...state,
+      selectedCurrency: action.payload,
+    }),
   },
 });
 
 export const {
+  selectedCurrency,
   fetchUserStart,
   fetchUserSuccess,
   fetchUserFailure,
@@ -151,6 +156,7 @@ export const {
   deleteProfilePicStart,
   deleteProfilePicSuccess,
   deleteProfilePicFailure,
+  setSelectedCurrency,
 } = profileSlice.actions;
 
 export default profileSlice.reducer;
