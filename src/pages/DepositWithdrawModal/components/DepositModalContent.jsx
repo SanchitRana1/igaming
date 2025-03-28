@@ -61,7 +61,7 @@ const DepositModalContent = () => {
           <CustomTextField
             inputType="textField"
             placeholder={t('enterText', { name: t('Amount') })}
-            inputLabel={t('Amount')}
+            inputLabel={t('AmountUSD')}
             name="amount"
             value={values.amount}
             onBlur={() => handleCheckDeposit(values)}

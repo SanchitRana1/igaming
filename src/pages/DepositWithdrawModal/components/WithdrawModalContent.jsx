@@ -74,7 +74,7 @@ const WithdrawModalContent = () => {
             <CustomTextField
               inputType="textField"
               placeholder={t('enterText', { name: t('Amount') })}
-              inputLabel={t('Actual Amount')}
+              inputLabel={t('ActualAmount')}
               name="actualAmount"
               disabled
               value={convertAmountLoading ? t('loading') : values?.actualAmount}
