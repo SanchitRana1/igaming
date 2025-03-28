@@ -5,7 +5,7 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 // const Settings = lazy(() => import('../pages/Account/Settings'));
 const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
-const Profile = lazy(() => import('@page/profile/index'));
+const Profile = lazy(() => import('@page/Profile/index'));
 const LaunchGame = lazy(() => import('@page/Casino/Home/components/LaunchGame'));
 const GameContainer = lazy(() => import('@page/Casino/Home/components/GameContainer'));
 const Favorites = lazy(() => import('@page/Casino/OldCode/Favorites'));
@@ -26,6 +26,7 @@ const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'
 const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetForgetPassword'));
 const ViewAll = lazy(() => import('@page/ViewAll'));
 const Referral = lazy(() => import('@page/Referrals'));
+const ResponsibleGambling = lazy(() => import('@page/ResponsibleGambling/index'));
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
@@ -215,6 +216,14 @@ const routesList = [
   {
     path: ROUTE_PATHS.REFERRALS,
     component: Referral,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true,
+  },
+  
+  {
+    path: ROUTE_PATHS.RESPONSIBLE_GAMBLING,
+    component: ResponsibleGambling,
     isPrivate: true,
     showHeader: true,
     showFooter: true,

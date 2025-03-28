@@ -24,7 +24,7 @@ const Affiliate = () => {
     return null;
   };
   return (
-    <AffiliateWrapper>
+    <AffiliateWrapper className="affiliate-wrapper">
       <Box className="affiliate-page-wrap">
         <Box className="affiliate-section">
           <Box className="affiliate-wrap">

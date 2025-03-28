@@ -4,10 +4,18 @@ import { Avatar, Box, CardActions, CardContent, CardHeader, CardMedia, Typograph
 import CardWrapper from './style';
 
 const AccountContentCard = (props) => {
-  const { avatarContent, actionElement, title, verified, subheader, image, altText, children, cardActions } = props;
+  const { avatarContent, actionElement, bgImgSrc, heading, brandLogo, title, verified, subheader, image, altText, children, cardActions } = props;
 
   return (
     <CardWrapper className="account-content-card">
+      {bgImgSrc && <Box className="heading-text-box" sx={{ backgroundImage: `url(${bgImgSrc})` }}>
+        {heading && <Typography variant="h1" className="heading-text">
+          {heading}
+        </Typography>}
+        {brandLogo && (
+          <CardMedia component="img" width="184" height="60" image={brandLogo} alt={altText} className="heading-brand-logo-img" />
+        )}
+      </Box>}
       <CardHeader
         avatar={avatarContent && <Avatar className="account-content-card-header-avatar">{avatarContent}</Avatar>}
         action={actionElement}

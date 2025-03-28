@@ -45,6 +45,7 @@ const PageHeadingWrapper = styled(Box)(({ theme }) => ({
             height: '100%',
             objectFit: 'contain',
             objectPosition: 'center',
+            mixBlendMode: 'luminosity',
           },
 
           svg: {

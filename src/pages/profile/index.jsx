@@ -32,19 +32,21 @@ const ProfileSection = () => {
   return (
     <CommonWrapper className="common-wrapper">
       <ProfileWrapper className="profile-wrapper">
-        <Box className="account-section">
-          <Box className="account-wrap">
-            <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Settings" />
+        <Box className="profile-page-wrap">
+          <Box className="account-section">
+            <Box className="account-wrap">
+              <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Settings" />
 
-            <CustomTabs
-              tabs={linkTabs}
-              tabPanels={linkTabPanels}
-              defaultValue={activeTab}
-              onChange={handleTabChange}
-              useButtonTabs={false}
-              orientation={isSmallScreen ? 'horizontal' : 'vertical'}
-              className="account-tabs-wrapper"
-            />
+              <CustomTabs
+                tabs={linkTabs}
+                tabPanels={linkTabPanels}
+                defaultValue={activeTab}
+                onChange={handleTabChange}
+                useButtonTabs={false}
+                orientation={isSmallScreen ? 'horizontal' : 'vertical'}
+                className="account-tabs-wrapper"
+              />
+            </Box>
           </Box>
         </Box>
       </ProfileWrapper>

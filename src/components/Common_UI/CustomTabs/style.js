@@ -62,7 +62,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  '&.account-tabs-wrapper': {
+  '&.account-tabs-wrapper, &.responsible-gambling-tabs-wrapper': {
     '.tabs-box': {
       display: 'flex',
       justifyContent: 'flex-start',
@@ -156,7 +156,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('lg')]: {
-    '&.account-tabs-wrapper': {
+    '&.account-tabs-wrapper, &.responsible-gambling-tabs-wrapper': {
       '.tabs-box': {
         gap: theme.spacing(1),
       }
@@ -164,7 +164,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
-    '&.account-tabs-wrapper': {
+    '&.account-tabs-wrapper, &.responsible-gambling-tabs-wrapper': {
       '.tabs-box': {
         flexDirection: 'column',
 

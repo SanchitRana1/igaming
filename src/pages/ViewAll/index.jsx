@@ -48,7 +48,7 @@ const ViewAll = () => {
     setSelectedProvider,
   } = useFetchGames(t);
   return (
-    <ViewAllWrapper>
+    <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
         <PageHeadingSection
           pageHeadingText={(categoriesGames?.length > 0 && categoriesGames[0].GameCategory?.name.en) || ''}
