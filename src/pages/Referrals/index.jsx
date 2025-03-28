@@ -5,13 +5,13 @@ import { useTranslation } from 'react-i18next';
 import ReferralLinkSection from '../../components/Common_Sections/ReferralLinkSection';
 import ReferralStepsDemoSection from '../../components/Common_Sections/ReferralStepsDemoSection';
 import affiliatePageTextContent from '../Affiliate/constant';
-import AffiliateWrapper from '../Affiliate/style';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import AffiliateIcon from '../../assets/icons/Affiliate';
 import { copyToClipboard } from '../../helpers/helper';
 import { openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import ReferralsWrapper from './style';
 
-const Referrals = () => {
+const ReferralsSection = () => {
   const { userData } = useSelector((state) => state.profile);
   const { t } = useTranslation();
 
@@ -24,10 +24,10 @@ const Referrals = () => {
     return null;
   };
   return (
-    <AffiliateWrapper>
-      <Box className="affiliate-page-wrap">
-        <Box className="affiliate-section">
-          <Box className="affiliate-wrap">
+    <ReferralsWrapper className="referrals-wrapper">
+      <Box className="referrals-page-wrap">
+        <Box className="referrals-section">
+          <Box className="referrals-wrap">
             <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText="Refer A Friends" />
 
             <ReferralLinkSection
@@ -40,8 +40,8 @@ const Referrals = () => {
           </Box>
         </Box>
       </Box>
-    </AffiliateWrapper>
+    </ReferralsWrapper>
   );
 };
 
-export default Referrals;
+export default ReferralsSection;
