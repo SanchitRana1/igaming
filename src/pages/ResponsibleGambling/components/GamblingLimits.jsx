@@ -1,92 +1,113 @@
-import React, { useState } from 'react'
+import React from 'react';
 import { Box, Grid, InputAdornment, Typography } from '@mui/material';
-import ResponsibleGamblingContentCard from '../../../components/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard'
-import responsibleGamblingTextContent from './constant';
+import { Formik, Form } from 'formik';
+import ResponsibleGamblingContentCard from '../../../components/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-
-const limitTypeOptions = [
-  { value: 'loss', label: 'Loss' },
-  { value: 'wager', label: 'Wager' },
-];
-
-const limitPeriodOptions = [
-  { value: 'day', label: 'Day' },
-  { value: 'week', label: 'Week' },
-  { value: 'month', label: 'Month' },
-];
+import { responsibleGamblingTextContent } from './constant';
+import currencyIcon from '../../../../public/assets/images/stock-images/currency-usd-img.webp';
+import useResponsibleGambling from '../hooks/useResponsibleGambling';
+import validationSchema from '../schema';
+import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const GamblingLimits = () => {
-  const [selectedLimitTypeOption, setSelectedLimitTypeOption] = useState('loss');
-  const handleSelectChangeLimitType = (event) => {
-    setSelectedLimitTypeOption(event.target.value);
-  };
-  
-  const [selectedLimitPeriodOption, setSelectedLimitPeriodOption] = useState('day');
-  const handleSelectChangeLimitPeriod = (event) => {
-    setSelectedLimitPeriodOption(event.target.value);
-  };
+  const {
+    loading,
+    initialValues,
+    limitPeriodOptions,
+    limitTypeOptions,
+    setLimitType,
+    setLimitPeriod,
+    handleSubmitLimit,
+  } = useResponsibleGambling();
 
   return (
-    <ResponsibleGamblingContentCard
-      bgImgSrc={responsibleGamblingTextContent.bgImgSrc}
-      brandLogo={responsibleGamblingTextContent.brandLogo}
-      title="Gambling Limits"
-      cardActions={
-        <CustomButton buttonType="primary" type="submit">Add Limit</CustomButton>
-      }
+    <Formik
+      enableReinitialize
+      initialValues={initialValues}
+      validationSchema={validationSchema}
+      onSubmit={handleSubmitLimit}
     >
-      <Box className="text-box">
-        <Typography variant="h5" className="heading-text">{responsibleGamblingTextContent.gamblingLimitsContent.headingText}</Typography>
-        <Typography component="p" className="para-text">{responsibleGamblingTextContent.gamblingLimitsContent.paraText}</Typography>
-      </Box>
+      {({ values, handleChange }) => (
+        <Form>
+          <ResponsibleGamblingContentCard
+            bgImgSrc={responsibleGamblingTextContent.bgImgSrc}
+            brandLogo={responsibleGamblingTextContent.brandLogo}
+            title="Gambling Limits"
+            cardActions={
+              <CustomButton buttonType="primary" type="submit" disabled={loading}>
+                {loading ? <ThreeDotLoader /> : 'Add Limit'}
+              </CustomButton>
+            }
+          >
+            <Box className="text-box">
+              <Typography variant="h5" className="heading-text">
+                {responsibleGamblingTextContent.gamblingLimitsContent.headingText}
+              </Typography>
+              <Typography component="p" className="para-text">
+                {responsibleGamblingTextContent.gamblingLimitsContent.paraText}
+              </Typography>
+            </Box>
 
-      <Grid container spacing={1.5} mt={0}>
-        <Grid item md={12} us={12}>
-          <CustomTextField
-            inputType="selectField"
-            inputLabel="Limit Type"
-            value={selectedLimitTypeOption}
-            onChange={handleSelectChangeLimitType}
-            options={limitTypeOptions}
-            placeholder={selectedLimitTypeOption}
-          />
-        </Grid>
+            <Grid container spacing={1.5} mt={0}>
+              <Grid item md={12} xs={12}>
+                <CustomTextField
+                  inputType="selectField"
+                  inputLabel="Limit Type"
+                  name="limitType"
+                  value={values.limitType}
+                  onChange={(e) => {
+                    handleChange(e);
+                    setLimitType(e.target.value);
+                  }}
+                  options={limitTypeOptions}
+                  // error={touched.limitType && Boolean(errors.limitType)}
+                  // helperText={touched.limitType && errors.limitType}
+                />
+              </Grid>
 
-        <Grid item md={12} us={12}>
-          <CustomTextField
-            inputType="textField"
-            inputLabel="Limit Amount"
-            placeholder="Enter Limit Amount"
-            required
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Box className="icon-box">
-                    <img
-                      src="../../../../public/assets/images/stock-images/currency-usd-img.webp"
-                      alt="Currency"
-                    />
-                  </Box>
-                </InputAdornment>
-              ),
-            }}
-          />
-        </Grid>
+              <Grid item md={12} xs={12}>
+                <CustomTextField
+                  inputType="textField"
+                  inputLabel="Limit Amount"
+                  name="limitAmount"
+                  placeholder="Enter Limit Amount"
+                  value={values?.limitAmount}
+                  onChange={(e) => {
+                    handleChange(e);
+                  }}
+                  required
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Box className="icon-box">
+                          <img src={currencyIcon} alt="Currency" />
+                        </Box>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
 
-        <Grid item md={12} us={12}>
-          <CustomTextField
-            inputType="selectField"
-            inputLabel="Limit Period"
-            value={selectedLimitPeriodOption}
-            onChange={handleSelectChangeLimitPeriod}
-            options={limitPeriodOptions}
-            placeholder={selectedLimitPeriodOption}
-          />
-        </Grid>
-      </Grid>
-    </ResponsibleGamblingContentCard>
-  )
-}
+              <Grid item md={12} xs={12}>
+                <CustomTextField
+                  inputType="selectField"
+                  inputLabel="Limit Period"
+                  name="limitPeriod"
+                  value={values.limitPeriod}
+                  onChange={(e) => {
+                    handleChange(e);
+                    setLimitPeriod(e.target.value);
+                  }}
+                  options={limitPeriodOptions}
+                />
+              </Grid>
+            </Grid>
+          </ResponsibleGamblingContentCard>
+        </Form>
+      )}
+    </Formik>
+  );
+};
 
-export default GamblingLimits
+export default GamblingLimits;

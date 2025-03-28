@@ -12,6 +12,7 @@ import ProvidersSliderSection from '../../components/Common_Sections/ProvidersSl
 import GamesFilterSection from '../../components/Common_Sections/GamesFilterSection';
 import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
+import { formatName } from '../../helpers/helper';
 
 const cardAnimation = {
   initial: {
@@ -51,7 +52,7 @@ const ViewAll = () => {
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
         <PageHeadingSection
-          pageHeadingText={(categoriesGames?.length > 0 && categoriesGames[0].GameCategory?.name.en) || ''}
+          pageHeadingText={(categoriesGames?.length > 0 && formatName(categoriesGames[0].GameCategory?.name.en)) || ''}
           pageHeadingIcon={categoryIcons[categoryId] || categoryIcons[0]}
         />
 
