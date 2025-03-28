@@ -7,6 +7,7 @@ import categoryGames from '../categoryGames/categoryGames.saga';
 import favorite from '../favorite/favorite.saga';
 import launchGame from '../launchGame/launchGame.saga';
 import recentGames from '../recentGames/recentGames.saga';
+import responsibleGambling from '../responsibleGambling/responsibleGambling.saga';
 
 const casinoWatchers = [
   allGames(),
@@ -18,6 +19,7 @@ const casinoWatchers = [
   favorite(),
   launchGame(),
   recentGames(),
+  responsibleGambling(),
 ];
 
 export default casinoWatchers;

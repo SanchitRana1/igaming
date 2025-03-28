@@ -7,6 +7,7 @@ import category from '../category/category.redux';
 import categoryGames from '../categoryGames/categoryGames.redux';
 import favorite from '../favorite/favorite.redux';
 import launchGame from '../launchGame/launchGame.redux';
+import responsibleGambling from '../responsibleGambling/responsibleGambling.redux';
 import recentGames from '../recentGames/recentGames.redux';
 
 const casinoReducer = combineReducers({
@@ -18,6 +19,7 @@ const casinoReducer = combineReducers({
   categoryGames,
   favorite,
   launchGame,
+  responsibleGambling,
   recentGames,
 });
 

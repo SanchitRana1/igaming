@@ -49,6 +49,13 @@ export const getCategoryGames = () =>
       cache: true,
     },
   });
+export const getGameLimitsGames = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/responsible-gambling/get-limits', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
 
 export const getCasinoTransaction = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/casino/v2/transactions', data, {
@@ -80,6 +87,17 @@ export const addOrRemoveFavoriteService = (data) =>
     }
     // data
   );
+export const updateGamblingLimitService = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/responsible-gambling/update-limit',
+    data,
+    {
+      server: microServices.SERVICE_URL_1,
+    }
+    // data
+  );
+
 export const getFavoriteGamesService = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/casino/favorites', {
     server: microServices.SERVICE_URL_1,
