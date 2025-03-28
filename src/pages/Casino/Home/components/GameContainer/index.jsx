@@ -120,7 +120,9 @@ const GameContainer = () => {
       )}
       <CustomModalDialog
         open={showConfirm}
-        handleClose={() => null}
+        onClose={() => {
+          navigate(-1, { replace: true });
+        }}
         dialogTitleContent="Please select a game play mode!"
       >
         <Grid sx={{ display: 'flex', justifyContent: 'space-around' }}>
