@@ -14,13 +14,9 @@ export const resetForgetPasswordInitialValues = {
 export const userForgetPasswordSchema = yup.object().shape({
   email: yup
     .string()
-    .matches(/^[a-z][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,4}$/, t('invalidEmail'))
+    .matches(/^[a-zA-Z][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,4}$/, t('invalidEmail'))
     .max(100, t('maxCharactersAllow', { number: 100 }))
-    .required(
-      t('isRequired', {
-        name: t('email'),
-      })
-    ),
+    .required(t('isRequired', { name: t('email') })),
 });
 
 export const resetForgetPasswordSchema = yup.object().shape({
