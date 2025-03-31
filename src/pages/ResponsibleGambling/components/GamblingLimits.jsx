@@ -1,14 +1,14 @@
 import React from 'react';
 import { Box, Grid, InputAdornment, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
-import ResponsibleGamblingContentCard from '../../../components/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
-import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import { responsibleGamblingTextContent } from './constant';
-import currencyIcon from '../../../../public/assets/images/stock-images/currency-usd-img.webp';
+import ResponsibleGamblingContentCard from '@component/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
+import currencyIcon from '@stock-images/currency-usd-img.webp';
+import responsibleGamblingTextContent from './constant';
 import useResponsibleGambling from '../hooks/useResponsibleGambling';
 import validationSchema from '../schema';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const GamblingLimits = () => {
   const {

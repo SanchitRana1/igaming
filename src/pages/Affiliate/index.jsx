@@ -1,16 +1,16 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import AffiliateWrapper from './style';
-import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import AffiliateIcon from '../../assets/icons/Affiliate';
-import LandingSimpleBannerSection from '../../components/Common_Sections/LandingSimpleBannerSection';
+import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
+import ReferralStepsDemoSection from '@component/Common_Sections/ReferralStepsDemoSection';
+import { openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
+import ReferralLinkSection from '@component/Common_Sections/ReferralLinkSection';
+import FAQSection from '@component/Common_Sections/FAQSection';
+import AffiliateIcon from '@assets/icons/Affiliate';
+import { copyToClipboard } from '@helpers/helper';
 import affiliatePageTextContent from './constant';
-import ReferralLinkSection from '../../components/Common_Sections/ReferralLinkSection';
-import ReferralStepsDemoSection from '../../components/Common_Sections/ReferralStepsDemoSection';
-import FAQSection from '../../components/Common_Sections/FAQSection';
-import { openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
-import { copyToClipboard } from '../../helpers/helper';
+import AffiliateWrapper from './style';
 
 const Affiliate = () => {
   const { landingSimpleBannerContent, referralLinkContent } = affiliatePageTextContent;

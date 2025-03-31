@@ -5,14 +5,14 @@ import { LocalizationProvider, DesktopDatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
-import CustomTabs from '../../components/Common_UI/CustomTabs/CustomTabs';
-import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '../../assets/icons/Setting';
+import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
+import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import SettingIcon from '@assets/icons/Setting';
+import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
 import TransactionWrapper from './style';
 import CommonWrapper from '../style';
 import DepositDetails from './components/DepositDetails';
 import useTransactions from './hooks/useTransactions';
-import CustomTextField from '../../components/Common_UI/CustomTextField/CustomTextField';
 
 const TransactionsSection = () => {
   const theme = useTheme();

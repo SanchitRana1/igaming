@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
+import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import SettingIcon from '@assets/icons/Setting';
 import GeneralDetails from './components/GeneralDetails';
 import SecurityDetails from './components/SecurityDetails';
 import VerifyDetails from './components/VerifyDetails';
-import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '../../assets/icons/Setting';
 import ProfileWrapper from './style';
 import CommonWrapper from '../style';
 

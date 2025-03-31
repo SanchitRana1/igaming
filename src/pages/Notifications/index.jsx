@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Box, Pagination, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserNotificationStart } from '@reduxSaga/notifications/notifications.redux';
-import CustomAccordion from '../../components/Common_UI/CustomAccordion/CustomAccordion';
+import CustomAccordion from '@component/Common_UI/CustomAccordion/CustomAccordion';
+import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import BellIcon from '@assets/icons/Bell';
+import EmailNotificationIcon from '@assets/icons/Email-Notification';
 import NotificationsWrapper from './style';
-import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import BellIcon from '../../assets/icons/Bell';
-import EmailNotificationIcon from '../../assets/icons/Email-Notification';
 
 const Notifications = () => {
   const dispatch = useDispatch();

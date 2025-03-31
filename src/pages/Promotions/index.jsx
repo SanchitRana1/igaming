@@ -1,7 +1,7 @@
-import React from 'react'
-import { Box } from '@mui/material'
-import PageHeadingSection from '../../components/Common_Sections/PageHeadingSection';
-import PromotionsWrapper from './style'
+import React from 'react';
+import { Box } from '@mui/material';
+import PageHeadingSection from '@component/Common_Sections/PageHeadingSection';
+import PromotionsWrapper from './style';
 
 const PromotionsSection = () => {
   console.log();
@@ -15,13 +15,11 @@ const PromotionsSection = () => {
         />
 
         <Box className="promotions-section">
-          <Box className="promotions-wrap">
-          PromotionsWrapper
-          </Box>
+          <Box className="promotions-wrap">PromotionsWrapper</Box>
         </Box>
       </Box>
     </PromotionsWrapper>
-  )
-}
+  );
+};
 
-export default PromotionsSection
+export default PromotionsSection;

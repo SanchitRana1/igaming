@@ -10,13 +10,13 @@ import { toggleSignUpModal } from '@reduxSaga/UI/UI.redux';
 import HomeIcon from '@assets/icons/Home';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
 import { useTranslation } from 'react-i18next';
-import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
-import { addToFavGamesStart, getCasinoGamesStart } from '../../../redux-saga/casino/allGames/allGames.redux';
+import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
+import { addToFavGamesStart, getCasinoGamesStart } from '@reduxSaga/casino/allGames/allGames.redux';
+import categoryIcons from '@page/ViewAll/constant';
+import { formatName } from '@helpers/helper';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
 import CasinoHomeWrapper from './style';
 import casinoPageTextContent from './constant';
-import categoryIcons from '../../ViewAll/constant';
-import { formatName } from '../../../helpers/helper';
 
 const Home = () => {
   const location = useLocation();

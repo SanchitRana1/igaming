@@ -1,9 +1,9 @@
 import { Grid } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import React, { useEffect } from 'react';
-import { getQueryParam } from '../../helpers/helper';
-import { twitchAuthStart } from '../../redux-saga/auth/auth.redux';
-import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
+import { getQueryParam } from '@helpers/helper';
+import { twitchAuthStart } from '@reduxSaga/auth/auth.redux';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 
 const TwitchAuth = () => {
   const dispatch = useDispatch();

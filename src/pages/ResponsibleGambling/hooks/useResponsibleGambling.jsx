@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  gameLimitStart,
-  getUpdateLimitStart,
-} from '../../../redux-saga/casino/responsibleGambling/responsibleGambling.redux';
+import { gameLimitStart, getUpdateLimitStart } from '@reduxSaga/casino/responsibleGambling/responsibleGambling.redux';
 
 const limitTypeOptions = [
   { value: 'loss', label: 'Loss' },

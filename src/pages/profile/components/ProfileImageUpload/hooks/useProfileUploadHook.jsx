@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { openWarningToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
-import { deleteProfilePicStart, uploadProfilePicStart } from '../../../../../redux-saga/profile/profile.redux';
+import { openWarningToaster } from '@network/interceptors/handlers/toaster.helpers';
+import { deleteProfilePicStart, uploadProfilePicStart } from '@reduxSaga/profile/profile.redux';
 
 const useProfileUploadHook = () => {
   const dispatch = useDispatch();

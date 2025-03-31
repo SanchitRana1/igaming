@@ -6,7 +6,7 @@ import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
 import { getAllGamesStart, resetGames, addToFavGamesStart } from '@reduxSaga/casino/allGames/allGames.redux';
 import notify from '@helpers/notify.helpers';
 import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
-import { openErrorToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
 
 const useFetchGames = (t) => {
   const { categoryId = '', subCategoryId = '' } = useParams();
@@ -116,7 +116,7 @@ const useFetchGames = (t) => {
     } else if (selectedProvider?.value) {
       loadMoreGames(false);
     }
-  }, [debouncedSearch, selectedProvider]);
+  }, [dispatch, debouncedSearch, selectedProvider]);
 
   // Handle initial fetch when category/subcategory changes
   useEffect(() => {
@@ -127,7 +127,7 @@ const useFetchGames = (t) => {
     return () => {
       dispatch(resetGames());
     };
-  }, [categoryId, subCategoryId, dispatch, userData]);
+  }, [dispatch, categoryId, subCategoryId, dispatch, userData]);
 
   // Game navigation handler
   const navigateToGame = (gameId, isDemo) => {
