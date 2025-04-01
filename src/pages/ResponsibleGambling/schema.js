@@ -1,5 +1,13 @@
 import * as yup from 'yup';
 
+export const PasswordSchema = yup.object().shape({
+  password: yup.string().required('Password is Required'),
+});
+
+export const SelfExclusionSchema = yup.object().shape({
+  selfExclusionType: yup.string().required('Self Exclusion type is Required'),
+});
+
 const validationSchema = yup.object({
   limitType: yup.string().required('Limit Type is required'),
   limitAmount: yup

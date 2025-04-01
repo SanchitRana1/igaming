@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import ResponsibleGamblingContentCard from '@component/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
+import ResponsibleGamblingContentCard from '../../../components/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
 import responsibleGamblingTextContent from './constant';
 
 const SmartGambling = () => {

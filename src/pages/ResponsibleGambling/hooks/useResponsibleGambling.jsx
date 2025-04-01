@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { gameLimitStart, getUpdateLimitStart } from '@reduxSaga/casino/responsibleGambling/responsibleGambling.redux';
+import {
+  gameLimitStart,
+  getUpdateLimitStart,
+  getUpdateSelfExecuionStart,
+} from '../../../redux-saga/casino/responsibleGambling/responsibleGambling.redux';
 
 const limitTypeOptions = [
   { value: 'loss', label: 'Loss' },
@@ -37,27 +41,81 @@ const useResponsibleGambling = () => {
   const dispatch = useDispatch();
   const [limitPeriod, setLimitPeriod] = useState('day');
   const [limitType, setLimitType] = useState('loss');
+  const [isPasswordModalOpen, setPasswordModalOpen] = useState(false);
+  const [isSelfExclusionModalOpen, setSelfExclusionModalOpen] = useState(false);
+  const [selfExclusionId, setSelfExclusionId] = useState(null);
 
-  const { gameLimit = [], updateLimitLoading: loading } = useSelector((state) => state.casino.responsibleGambling);
+  const [formValues, setFormValues] = useState({
+    limitType,
+    limitAmount: '',
+    limitPeriod,
+  });
+  const {
+    gameLimit = [],
+    updateLimitLoading: loading,
+    selfExecutionLoading,
+  } = useSelector((state) => state.casino.responsibleGambling);
 
   const amount = useMemo(() => {
     if (!gameLimit.length) return '';
-
     const key = keyMapping[limitType]?.[limitPeriod];
-    return key ? gameLimit.find((item) => item.key === key)?.value || '' : '';
+    return key ? gameLimit.find((item) => item.key === key) || '' : '';
   }, [limitType, limitPeriod, gameLimit]);
 
-  const initialValues = useMemo(
-    () => ({
+  useEffect(() => {
+    const selfExclusionData = gameLimit.find((item) => item.key === 'selfExclusionId');
+    if (selfExclusionData?.value) {
+      setSelfExclusionId(selfExclusionData.value);
+    }
+  }, [gameLimit]);
+
+  useEffect(() => {
+    setFormValues({
       limitType,
-      limitAmount: amount,
+      limitAmount: amount?.value || '',
       limitPeriod,
-    }),
-    [limitType, amount, limitPeriod]
+    });
+  }, [amount, limitType, limitPeriod]);
+
+  const initialValues = formValues;
+
+  const handleGamblingSubmit = (values, resetForm) => {
+    setFormValues(values);
+    setPasswordModalOpen(true);
+    resetForm();
+  };
+  const handleSelfExclusion = (values) => {
+    setFormValues(values);
+    setPasswordModalOpen(true);
+    setSelfExclusionModalOpen(false);
+  };
+
+  const handleSelfExclusionSubmit = useCallback(
+    (values) => {
+      setPasswordModalOpen(false);
+      dispatch(
+        getUpdateSelfExecuionStart({
+          expireIn: formValues.selfExclusionType,
+          selfExclusionType: formValues.selfExclusionType,
+          password: btoa(values.password),
+        })
+      );
+    },
+    [dispatch, formValues.selfExclusionType]
   );
 
   const handleSubmitLimit = async (values) => {
-    dispatch(getUpdateLimitStart(values));
+    const params = {
+      limitId: amount?.id,
+      value: values.limitAmount,
+      password: values.password,
+    };
+    dispatch(getUpdateLimitStart(params));
+  };
+
+  const handlePasswordSubmit = (passwordData) => {
+    setPasswordModalOpen(false);
+    handleSubmitLimit({ ...formValues, password: btoa(passwordData.password) });
   };
 
   useEffect(() => {
@@ -70,9 +128,19 @@ const useResponsibleGambling = () => {
     limitPeriodOptions,
     limitTypeOptions,
     amount,
+    selfExclusionId,
+    isPasswordModalOpen,
+    isSelfExclusionModalOpen,
+    selfExecutionLoading,
+    setPasswordModalOpen,
     setLimitType,
     setLimitPeriod,
     handleSubmitLimit,
+    handleGamblingSubmit,
+    handlePasswordSubmit,
+    setSelfExclusionModalOpen,
+    handleSelfExclusionSubmit,
+    handleSelfExclusion,
   };
 };
 
