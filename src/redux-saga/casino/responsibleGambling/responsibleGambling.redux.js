@@ -7,6 +7,8 @@ const initialState = {
   gameLimit: [],
   updateLimitLoading: false,
   updateLimit: [],
+  selfExecutionL: [],
+  selfExecutionLoading: false,
   limitLoading: false,
 };
 
@@ -39,6 +41,16 @@ const gameLimitSlice = createSlice({
     getUpdateLimitFailure: (state) => {
       state.updateLimitLoading = false;
     },
+    getUpdateSelfExecuionStart: (state) => {
+      state.selfExecutionLoading = true;
+    },
+    getUpdateSelfExecutionSuccess: (state, action) => {
+      state.selfExecution = action.payload;
+      state.selfExecutionLoading = false;
+    },
+    getUpdateSelfExecuionFailure: (state) => {
+      state.selfExecutionLoading = false;
+    },
     resetgameLimitLimit: (state) => {
       state.loading = false;
       state.gameLimit = null;
@@ -55,6 +67,9 @@ export const {
   getUpdateLimitSuccess,
   getUpdateLimitStart,
   getUpdateLimitFailure,
+  getUpdateSelfExecuionStart,
+  getUpdateSelfExecutionSuccess,
+  getUpdateSelfExecuionFailure,
 } = gameLimitSlice.actions;
 
 export default gameLimitSlice.reducer;

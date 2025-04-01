@@ -7,14 +7,23 @@ import {
   getUpdateLimitStart,
   getUpdateLimitSuccess,
   getUpdateLimitFailure,
+  getUpdateSelfExecuionStart,
+  getUpdateSelfExecutionSuccess,
+  getUpdateSelfExecuionFailure,
 } from './responsibleGambling.redux';
-import { getGameLimitsGames, updateGamblingLimitService } from '../../../network/services/casino.service';
+import {
+  getGameLimitsGames,
+  updateGamblingLimitService,
+  updateSelfExecution,
+} from '../../../network/services/casino.service';
 import notify from '../../../helpers/notify.helpers';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import { removeAuthToken } from '../../../helpers/cookie.helpers';
 
 function* gameLimitWatcher() {
   yield takeEvery(gameLimitStart.type, gameLimitWorker);
   yield takeEvery(getUpdateLimitStart.type, updateLimitWorker);
+  yield takeEvery(getUpdateSelfExecuionStart.type, updateSelfExecutionWorker);
 }
 
 function* gameLimitWorker(action) {
@@ -44,10 +53,34 @@ function* updateLimitWorker(action) {
         openSuccessToaster({ message: 'Limit updated' });
       }
       yield put(getUpdateLimitSuccess(data));
+      yield put(gameLimitStart());
     }
   } catch (error) {
     yield put(getUpdateLimitFailure());
     openErrorToaster({ message: error.message });
+  }
+}
+
+function* updateSelfExecutionWorker(action) {
+  try {
+    const data = yield updateSelfExecution(action.payload);
+    if (data) {
+      if (data?.message) {
+        openErrorToaster({ message: data?.message });
+      } else {
+        openSuccessToaster({ message: 'Self execution succeeded' });
+      }
+      yield put(getUpdateSelfExecutionSuccess(data));
+      removeAuthToken();
+      window.location.reload();
+    }
+    // if (error) {
+    //   yield put(getUpdateSelfExecuionFailure());
+    //   openErrorToaster({ message: error });
+    // }
+  } catch (error) {
+    yield put(getUpdateSelfExecuionFailure());
+    openErrorToaster({ message: error });
   }
 }
 export default gameLimitWatcher;

@@ -98,6 +98,17 @@ export const updateGamblingLimitService = (data) =>
     // data
   );
 
+export const updateSelfExecution = (data) =>
+  axiosInstanceService(
+    METHOD_TYPES.post,
+    '/responsible-gambling/update-self-exclusion',
+    data,
+    {
+      server: microServices.SERVICE_URL_1,
+    }
+    // data
+  );
+
 export const getFavoriteGamesService = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/casino/favorites', {
     server: microServices.SERVICE_URL_1,

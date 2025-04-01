@@ -127,6 +127,7 @@ const en = {
   completeProfile: 'Please complete your profile',
   referralCode: 'Referral Code',
   transactionType: 'Transaction Type',
+  Authenticate: 'Authentication',
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',

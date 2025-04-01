@@ -141,6 +141,7 @@ const Home = () => {
             categoryId={Number(games?.gameCategoryId ?? 0)}
             handleFavouriteGame={handleFavouriteGame}
             onGamePlayRedirect={onGamePlayRedirect}
+            isLoggedIn={isLoggedIn}
           />
         ),
       })) ?? []),

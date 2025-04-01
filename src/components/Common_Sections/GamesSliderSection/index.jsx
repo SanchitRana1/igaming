@@ -30,7 +30,7 @@ const cardAnimation = {
   }),
 };
 
-const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect }) => {
+const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, isLoggedIn }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     slidesToScroll: 'auto',
     align: 'start',
@@ -88,6 +88,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect }) 
                               game={gameCard}
                               handleFavouriteGame={handleFavouriteGame}
                               onGamePlayRedirect={onGamePlayRedirect}
+                              isLoggedIn={isLoggedIn}
                             />
                           )}
                         </motion.div>
