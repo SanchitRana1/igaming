@@ -1,8 +1,8 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import ResponsibleGamblingContentCard from '../../../components/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
-import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
-import { responsibleGamblingTextContent } from './constant';
+import ResponsibleGamblingContentCard from '@component/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import responsibleGamblingTextContent from './constant';
 
 const SelfExclusion = () => {
   console.log();

@@ -2,17 +2,17 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import ViewAllWrapper from './style';
-import PageHeadingSection from '../../components/Common_Sections/PageHeadingSection';
-import CustomSearchField from '../../components/Common_UI/CustomSearchField';
-import CustomGameCard from '../../components/Common_UI/CustomGameCard';
-import CustomButton from '../../components/Common_UI/CustomButton/CustomButton';
-import BetsTableSection from '../../components/Common_Sections/BetsTableSection';
-import ProvidersSliderSection from '../../components/Common_Sections/ProvidersSliderSection';
-import GamesFilterSection from '../../components/Common_Sections/GamesFilterSection';
+import PageHeadingSection from '@component/Common_Sections/PageHeadingSection';
+import CustomSearchField from '@component/Common_UI/CustomSearchField';
+import CustomGameCard from '@component/Common_UI/CustomGameCard';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import BetsTableSection from '@component/Common_Sections/BetsTableSection';
+import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
+import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
+import { formatName } from '@helpers/helper';
 import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
-import { formatName } from '../../helpers/helper';
+import ViewAllWrapper from './style';
 
 const cardAnimation = {
   initial: {

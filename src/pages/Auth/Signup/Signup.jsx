@@ -7,24 +7,18 @@ import useStepHook from './hooks/useStepHook';
 import BasicStep from './components/BasicStep';
 import AuthStep from './components/AuthStep';
 import ChevronLeftIcon from '../../../assets/icons/Chevron-Left';
-// import RegistrationMessage from './components/RegistrationMessage';
-// import useSignupHook from './hooks/useSignupHook';
 import AuthFormWrapper from '../style';
 
 const stepComponents = [BasicStep, AuthStep];
 
 const Signup = () => {
   const { step, totalSteps, handleNext, handleBack } = useStepHook();
-  // const { success } = useSignupHook();
   const CurrentStep = stepComponents[step - 1];
   const { t } = useTranslation();
 
   return (
     <AuthFormWrapper>
       <Box className="auth-form-box auth-register-form-box">
-        {/* {success?.isRegistered ? (
-          <RegistrationMessage />
-        ) : ( */}
         <>
           <Box className="form-stepper-progress-bar-box">
             {totalSteps.map((_, index) => (
@@ -45,7 +39,6 @@ const Signup = () => {
 
           {CurrentStep && <CurrentStep handleNext={handleNext} handleBack={handleBack} />}
         </>
-        {/* )} */}
       </Box>
     </AuthFormWrapper>
   );

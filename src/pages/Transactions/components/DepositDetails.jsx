@@ -5,8 +5,8 @@ import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
-import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
-import UploadIcon from '../../../assets/icons/Upload';
+import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
+import UploadIcon from '@assets/icons/Upload';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);

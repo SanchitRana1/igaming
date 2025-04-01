@@ -1,6 +1,6 @@
-import React from 'react'
+import React from 'react';
 import { Box, Typography } from '@mui/material';
-import ResponsibleGamblingContentCard from '../../../components/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
+import ResponsibleGamblingContentCard from '@component/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
 import responsibleGamblingTextContent from './constant';
 
 const SmartGambling = () => {
@@ -13,11 +13,15 @@ const SmartGambling = () => {
       title="Smart Gambling"
     >
       <Box className="text-box">
-        <Typography variant="h5" className="heading-text">{responsibleGamblingTextContent.smartGamblingContent.headingText}</Typography>
-        <Typography component="p" className="para-text">{responsibleGamblingTextContent.smartGamblingContent.paraText}</Typography>
+        <Typography variant="h5" className="heading-text">
+          {responsibleGamblingTextContent.smartGamblingContent.headingText}
+        </Typography>
+        <Typography component="p" className="para-text">
+          {responsibleGamblingTextContent.smartGamblingContent.paraText}
+        </Typography>
       </Box>
     </ResponsibleGamblingContentCard>
-  )
-}
+  );
+};
 
-export default SmartGambling
+export default SmartGambling;

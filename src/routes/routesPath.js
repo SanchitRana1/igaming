@@ -11,7 +11,6 @@ export const ROUTE_PATHS = Object.freeze({
   VERIFY_EMAIL: '/verify-email',
   RESET_PASSWORD: 'reset-password',
   // SEND_RESET_LINK: '/reset-password',
-  ABOUT: '/about',
   SITE_INFO: '/site-info/:pageName',
   // GAME_CATAGORY: '/casino/:category?/:categoryId?/:subCategory?/:subCategoryId?',
   // API res Changed, currently using subcategory id as category id as gameCategoryId is same for all categories

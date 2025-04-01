@@ -1,7 +1,7 @@
 import React from 'react';
 import { List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
+import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
 import transactionsPageTabsTextContent from '../constant';
 
 const WithdrawalDetails = () => {

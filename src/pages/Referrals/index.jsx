@@ -2,13 +2,13 @@ import React from 'react';
 import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import ReferralLinkSection from '../../components/Common_Sections/ReferralLinkSection';
-import ReferralStepsDemoSection from '../../components/Common_Sections/ReferralStepsDemoSection';
-import affiliatePageTextContent from '../Affiliate/constant';
-import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import AffiliateIcon from '../../assets/icons/Affiliate';
-import { copyToClipboard } from '../../helpers/helper';
-import { openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import ReferralLinkSection from '@component/Common_Sections/ReferralLinkSection';
+import ReferralStepsDemoSection from '@component/Common_Sections/ReferralStepsDemoSection';
+import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import AffiliateIcon from '@assets/icons/Affiliate';
+import { copyToClipboard } from '@helpers/helper';
+import { openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
+import affiliatePageTextContent from '@page/Affiliate/constant';
 import ReferralsWrapper from './style';
 
 const ReferralsSection = () => {

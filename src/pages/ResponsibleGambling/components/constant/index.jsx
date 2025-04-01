@@ -1,6 +1,6 @@
 const imgPath = '/assets/images/stock-images/';
 
-export const responsibleGamblingTextContent = {
+const responsibleGamblingTextContent = {
   bgImgSrc: `${imgPath}cms-bg-heading-img.webp`,
   brandLogo: `${imgPath}brand-logo.webp`,
 

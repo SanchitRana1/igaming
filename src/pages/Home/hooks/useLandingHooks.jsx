@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { setModalContent, setOpenAuthPopup } from '../../../redux-saga/auth/auth.redux';
+import { setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 
 const useLandingHooks = () => {
   const { isLoggedIn } = useSelector((state) => state.auth);

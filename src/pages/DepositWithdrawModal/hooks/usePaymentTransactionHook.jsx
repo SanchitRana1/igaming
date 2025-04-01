@@ -11,10 +11,10 @@ import {
 import { useTranslation } from 'react-i18next';
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
 import { useNavigate } from 'react-router-dom';
+import { copyToClipboard } from '@helpers/helper';
+import { openErrorToaster, openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
 import DepositDetails from '../components/DepositModalContent';
 import WithdrawDetails from '../components/WithdrawModalContent';
-import { copyToClipboard } from '../../../helpers/helper';
-import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const linkTabs = [

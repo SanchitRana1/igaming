@@ -4,10 +4,7 @@ import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
-import {
-  getCasinoTransactionStart,
-  getUserTransactionStart,
-} from '../../../redux-saga/transactions/transactions.redux';
+import { getCasinoTransactionStart, getUserTransactionStart } from '@reduxSaga/transactions/transactions.redux';
 import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
 
 dayjs.extend(localizedFormat);

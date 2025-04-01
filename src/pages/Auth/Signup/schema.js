@@ -1,5 +1,5 @@
 import * as Yup from 'yup';
-import i18n from '../../../translation';
+import i18n from '@translation';
 
 const { t } = i18n;
 export const initialValues = {

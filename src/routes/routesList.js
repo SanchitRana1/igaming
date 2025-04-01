@@ -1,6 +1,5 @@
 import { lazy } from 'react';
 import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
-// const Profile = lazy(() => import('../pages/Account/Profile'));
 // const Rewards = lazy(() => import('../pages/Rewards'));
 // const Settings = lazy(() => import('../pages/Account/Settings'));
 const Transactions = lazy(() => import('@page/Transactions'));
@@ -10,14 +9,10 @@ const LaunchGame = lazy(() => import('@page/Casino/Home/components/LaunchGame'))
 const GameContainer = lazy(() => import('@page/Casino/Home/components/GameContainer'));
 const Favorites = lazy(() => import('@page/Casino/OldCode/Favorites'));
 const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
-const About = lazy(() => import('@page/About'));
 const CasinoHome = lazy(() => import('@page/Casino/Home'));
 const Home = lazy(() => import('@page/Home'));
 const Promotions = lazy(() => import('@page/Promotions'));
 const Races = lazy(() => import('@page/Races'));
-const Challenges = lazy(() => import('@page/Challenges'));
-const Airdrop = lazy(() => import('@page/Airdrop'));
-const GlobalSearchResult = lazy(() => import('@page/GlobalSearchResult'));
 const Notifications = lazy(() => import('@page/Notifications'));
 const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
 const Cms = lazy(() => import('@page/Cms'));
@@ -68,12 +63,6 @@ const routesList = [
   //   showHeader: true,
   //   showFooter: true,
   // },
-  {
-    path: ROUTE_PATHS.ABOUT,
-    component: About,
-    showHeader: true,
-    showFooter: true,
-  },
   {
     path: ROUTE_PATHS.GAME_CATAGORY,
     component: ViewAll,
@@ -161,27 +150,6 @@ const routesList = [
     path: ROUTE_PATHS.RACES,
     component: Races,
     // isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.CHALLENGES,
-    component: Challenges,
-    // isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.AIRDROP,
-    component: Airdrop,
-    // isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.GLOBAL_SEARCH,
-    component: GlobalSearchResult,
-    isPrivate: false,
     showHeader: false,
     showFooter: false,
   },
