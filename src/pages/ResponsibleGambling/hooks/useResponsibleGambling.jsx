@@ -43,7 +43,6 @@ const useResponsibleGambling = () => {
   const [limitType, setLimitType] = useState('loss');
   const [isPasswordModalOpen, setPasswordModalOpen] = useState(false);
   const [isSelfExclusionModalOpen, setSelfExclusionModalOpen] = useState(false);
-  const [selfExclusionId, setSelfExclusionId] = useState(null);
 
   const [formValues, setFormValues] = useState({
     limitType,
@@ -61,13 +60,6 @@ const useResponsibleGambling = () => {
     const key = keyMapping[limitType]?.[limitPeriod];
     return key ? gameLimit.find((item) => item.key === key) || '' : '';
   }, [limitType, limitPeriod, gameLimit]);
-
-  useEffect(() => {
-    const selfExclusionData = gameLimit.find((item) => item.key === 'selfExclusionId');
-    if (selfExclusionData?.value) {
-      setSelfExclusionId(selfExclusionData.value);
-    }
-  }, [gameLimit]);
 
   useEffect(() => {
     setFormValues({
@@ -128,7 +120,6 @@ const useResponsibleGambling = () => {
     limitPeriodOptions,
     limitTypeOptions,
     amount,
-    selfExclusionId,
     isPasswordModalOpen,
     isSelfExclusionModalOpen,
     selfExecutionLoading,
