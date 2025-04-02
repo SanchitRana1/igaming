@@ -68,11 +68,11 @@ function* updateSelfExecutionWorker(action) {
       if (data?.message) {
         openErrorToaster({ message: data?.message });
       } else {
+        removeAuthToken();
+        window.location.reload();
         openSuccessToaster({ message: 'Self execution succeeded' });
       }
       yield put(getUpdateSelfExecutionSuccess(data));
-      removeAuthToken();
-      window.location.reload();
     }
     // if (error) {
     //   yield put(getUpdateSelfExecuionFailure());
