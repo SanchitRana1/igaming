@@ -89,6 +89,7 @@ export const getUserNotification = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/user/get-notification', data, {
     server: microServices.SERVICE_URL_1,
     handlerEnabled: false,
+    params: data,
   });
 
 export const getUpdateNotification = (data) =>

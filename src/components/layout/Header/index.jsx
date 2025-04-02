@@ -22,15 +22,16 @@ const Header = ({ className }) => {
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { isLoggedIn } = useAuthHooks();
   const dispatch = useDispatch();
-  const { loginData } = useSelector((state) => state.auth);
+  const { userData } = useSelector((state) => state.profile);
   const authToken = getAuthToken();
   const token = !!authToken;
 
   useEffect(() => {
-    if (token && loginData?.id) {
-      dispatch(pusherStart(loginData?.id));
+    if (token && userData?.id) {
+      dispatch(pusherStart(userData?.id));
     }
-  }, [dispatch, token, loginData]);
+  }, [dispatch, token, userData]);
+
   useEffect(() => {
     if (isLoggedIn) {
       dispatch(fetchUserStart());

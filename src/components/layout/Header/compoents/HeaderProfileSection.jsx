@@ -12,6 +12,10 @@ import {
 import profileImg from '@stock-images/profile-img.webp';
 import ChatIcon from '@assets/icons/Chat';
 import BellIcon from '@assets/icons/Bell';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
+import timezone from 'dayjs/plugin/timezone';
 import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
@@ -29,7 +33,9 @@ const HeaderProfileSection = () => {
   const open = Boolean(anchorEl);
   const { notificationData } = useSelector((state) => state.notifications) || {};
   const notiArray = notificationData?.data || [];
-
+  dayjs.extend(localizedFormat);
+  dayjs.extend(utc);
+  dayjs.extend(timezone);
   const handleClose = (menuItem) => {
     setAnchorEl(null);
     if (menuItem) {
@@ -120,7 +126,9 @@ const HeaderProfileSection = () => {
                         {menuItem.notification_message}
                       </Typography>
                       <Typography component="span" className="time-text">
-                        2 days ago
+                        {menuItem.created_at
+                          ? dayjs.utc(menuItem.created_at).local().format('YYYY-MM-DD hh:mm A')
+                          : 'Invalid Date'}
                       </Typography>
                     </Box>
                   </Box>
