@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Pagination, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
+import timezone from 'dayjs/plugin/timezone';
 import { getUserNotificationStart } from '@reduxSaga/notifications/notifications.redux';
 import CustomAccordion from '@component/Common_UI/CustomAccordion/CustomAccordion';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
@@ -15,7 +19,9 @@ const Notifications = () => {
   const [expanded, setExpanded] = useState(notificationId);
   const pageCount = notificationData?.total ? Math.ceil((notificationData.total || 1) / 10) : 1;
   const notiArray = notificationData?.data || [];
-
+  dayjs.extend(localizedFormat);
+  dayjs.extend(utc);
+  dayjs.extend(timezone);
   useEffect(() => {
     dispatch(
       getUserNotificationStart({
@@ -70,7 +76,9 @@ const Notifications = () => {
                           {item.reference_type}
                         </Typography>
                         <Typography component="span" className="time-text">
-                          2 days ago
+                          {item.created_at
+                            ? dayjs.utc(item.created_at).local().format('YYYY-MM-DD hh:mm A')
+                            : 'Invalid Date'}{' '}
                         </Typography>
                       </Box>
                     </>
