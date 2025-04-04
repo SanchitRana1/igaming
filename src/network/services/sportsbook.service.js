@@ -12,9 +12,27 @@ export const getTournamentsService = (data) =>
   });
 
 export const getSportsService = () =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-sports', {
+  axiosInstanceService(METHOD_TYPES.get, '/sb/getSports', {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
+      cache: true,
+    },
+  });
+
+export const getTopSportService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sb/getTopSports', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      params: data,
+      cache: true,
+    },
+  });
+
+export const getTopMatchesService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sb/getTopmatches', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      params: data,
       cache: true,
     },
   });
@@ -69,7 +87,7 @@ export const getEventMarketService = (data) =>
   });
 
 export const topSportMatchesService = (data = {}) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-topMatches', {
+  axiosInstanceService(METHOD_TYPES.get, '/sb/getTopMatches', {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
       cache: false,

@@ -1,10 +1,18 @@
 import { put, takeEvery } from 'redux-saga/effects';
 
-import { getSportsStart, getSportsSuccess, getSportsFailure } from './sport.redux';
-import { getSportsService } from '../../../network/services/sportsbook.service';
+import {
+  getSportsStart,
+  getSportsSuccess,
+  getSportsFailure,
+  getTopSportSuccess,
+  getTopSportFailure,
+  getTopSportStart,
+} from './sport.redux';
+import { getSportsService, getTopSportService } from '../../../network/services/sportsbook.service';
 
 function* sportWatcher() {
   yield takeEvery(getSportsStart.type, sportWorker);
+  yield takeEvery(getTopSportStart.type, getTopSportsWorker);
 }
 
 function* sportWorker() {
@@ -20,6 +28,18 @@ function* sportWorker() {
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(getSportsFailure());
+  }
+}
+
+function* getTopSportsWorker(action) {
+  try {
+    const response = yield getTopSportService(action?.payload);
+    if (response) {
+      yield put(getTopSportSuccess(response));
+    }
+  } catch (err) {
+    // yield put(showErrorMessage({ msg: err }));
+    yield put(getTopSportFailure());
   }
 }
 

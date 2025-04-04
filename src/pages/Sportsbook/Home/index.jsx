@@ -5,7 +5,7 @@ import PromoBannerSection from '../../../components/Common_Sections/PromoBannerS
 import sportsbookPageTextContent from './constant';
 import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
-import LobbyTabContent from './components/GamesTabContent/LobbyTabContent';
+import LobbyTabContent from './components/LobbyTabContent/LobbyTabContent';
 import HomeIcon from '../../../assets/icons/Home';
 import BetIcon from '../../../assets/icons/Bet';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';

@@ -38,7 +38,7 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
       </Box>
 
       <Box className="game-card-overlay">
-        {!addToFavGamesLoading && (
+        {!addToFavGamesLoading && handleFavouriteGame && (
           <CustomButtonIcon
             className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`}
             onClick={!addToFavGamesLoading && toggleFavourite}
@@ -47,9 +47,11 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
           </CustomButtonIcon>
         )}
 
-        <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
-          <PlayIcon />
-        </CustomButtonIcon>
+        {onGamePlayRedirect && (
+          <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
+            <PlayIcon />
+          </CustomButtonIcon>
+        )}
       </Box>
     </GameCardWrapper>
   );

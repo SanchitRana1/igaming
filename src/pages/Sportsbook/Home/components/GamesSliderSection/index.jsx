@@ -6,6 +6,7 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import greenDotImage from '@stock-images/green-dot-img.webp';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
+import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
 
 const cardAnimation = {
   initial: {
@@ -33,7 +34,6 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
     align: 'start',
     loop: false,
   });
-
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
   return (
@@ -74,7 +74,7 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
                           animate={cardAnimation.animate}
                           transition={cardAnimation.transition(index)}
                         >
-                          {gameCard.gameCardContent}
+                          <CustomGameCard gameImgSrc={gameCard.imageUrl} gameRankNumber={index + 1} />
                         </motion.div>
                       ))}
                     </Box>

@@ -12,15 +12,13 @@ const sportsbookGamesSliderCards = Array.from({ length: 20 }, (_, index) => ({
 }));
 
 const sportsbookPageTabsTextContent = {
-  sportsbookLobbyGamesContent: [
-    {
-      headingIcon: <DiamondIcon />,
-      headingText: 'Top Sports',
-      viewAllBtnText: 'View All',
-      // playingText: '304',
-      gamesSlider: sportsbookGamesSliderCards,
-    },
-  ],
+  sportsbookLobbyGamesContent: {
+    headingIcon: <DiamondIcon />,
+    headingText: 'Top Sports',
+    viewAllBtnText: 'View All',
+    // playingText: '304',
+    gamesSlider: sportsbookGamesSliderCards,
+  },
 
   sportsbookOddsData: [
     {
