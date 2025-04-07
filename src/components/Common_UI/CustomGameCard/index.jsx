@@ -10,7 +10,7 @@ import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game, onGamePlayRedirect, isLoggedIn }) => {
-  const [isFavourite, setIsFavourite] = useState(game?.isFavorite || false);
+  const [isFavourite, setIsFavourite] = useState(game?.isFavorite || game?.favoriteGameId || false);
   const { addToFavGamesLoading } = useSelector((state) => state.casino.allGames);
   const { t } = useTranslation();
 

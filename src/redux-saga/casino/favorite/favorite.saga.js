@@ -1,6 +1,4 @@
 import { put, takeEvery } from 'redux-saga/effects';
-
-import i18next from 'i18next';
 import {
   addOrRemoveGameStart,
   addOrRemoveGameSuccess,
@@ -10,7 +8,7 @@ import {
   getFavGamesFailure,
 } from './favorite.redux';
 import { addOrRemoveFavoriteService, getFavoriteGamesService } from '../../../network/services/casino.service';
-import notify from '../../../helpers/notify.helpers';
+import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 // import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../constants';
 
 function* favoriteWatcher() {
@@ -21,14 +19,13 @@ function* favoriteWatcher() {
 function* favoriteWorker(action) {
   try {
     const data = yield addOrRemoveFavoriteService(action.payload);
-    if (typeof data?.favStatus === 'boolean') {
-      notify(
-        'SUCCESS',
-        data?.favStatus ? i18next.t('HOME.ADDED_FAVORITE') : i18next.t('HOME.FAVORITE_REMOVED'),
-        'bottom-left'
-      );
+    if (data?.favStatus) {
+      openSuccessToaster({ message: 'Added to favorites successfully' });
+    } else {
+      openSuccessToaster({ message: 'Removed from favorites successfully' });
     }
     yield put(addOrRemoveGameSuccess({ casinoGameId: data?.casinoGameId, favStatus: data?.favStatus }));
+    // yield put(getFavGamesStart({ initialLoading: true }));
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(addOrRemoveGameFailure());

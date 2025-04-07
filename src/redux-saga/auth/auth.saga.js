@@ -98,6 +98,7 @@ function* signupWorker(action) {
       yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
+    openErrorToaster({ message: error?.message });
     yield put(signupFailure(error));
   }
 }

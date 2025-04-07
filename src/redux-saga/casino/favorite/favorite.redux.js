@@ -8,7 +8,9 @@ const initialState = {
   error: false,
   gameStatus: { casinoGameId: '', favStatus: '' },
   favGames: [],
-  count: -1,
+  count: 0,
+  totalCount: 0,
+  loadMoreLoading: false,
   // pageNo: 0
 };
 
@@ -33,25 +35,28 @@ const favoriteSlice = createSlice({
       state.addOrRemoveloading = false;
       state.error = true;
     },
-    getFavGamesStart: (state) => {
-      // state.pageNo = action.payload?.pageNo
+    getFavGamesStart: (state, action) => {
+      state.pageNo = action.payload?.pageNo;
       state.error = initialState.error;
       state.success = initialState.success;
-      // if (action.payload.loadMoreGames) {
-      //   state.loadMoreLoading = action.payload.loadMoreGames;
-      // } else {
-      state.loading = true;
-      // }
+      if (action.payload.loadMoreGames) {
+        state.loadMoreLoading = action.payload.loadMoreGames;
+      } else {
+        state.loading = true;
+      }
     },
     getFavGamesSuccess: (state, action) => {
       state.loading = false;
       state.success = true;
       state.loadMoreLoading = false;
-      // state.favGames = action.payload?.loadMoreGames
-      //   ? [ ...state.favGames, ...action.payload.games ]
-      //   : action.payload?.games;
-      state.favGames = action.payload?.games;
-      state.count = action.payload?.count;
+      state.favGames = action.payload?.loadMoreGames
+        ? [...state.favGames, ...action.payload.games]
+        : action.payload?.games;
+      // state.favGames = [...action.payload?.games;
+      state.totalCount = action.payload?.count;
+      const countToAdd = action.payload?.games?.length || 0;
+      state.count += countToAdd;
+
       state.error = false;
       state.success = true;
     },
@@ -62,10 +67,10 @@ const favoriteSlice = createSlice({
     },
     resetFavGames: (state) => {
       state.favGames = initialState.favGames;
-      // state.count = initialState.count;
+      state.count = initialState.count;
       state.success = initialState.success;
       state.error = initialState.error;
-      // state.pageNo = initialState.pageNo
+      state.pageNo = initialState.pageNo;
     },
     resetFavGameState: (state) => {
       state.gameStatus = initialState.gameStatus;
