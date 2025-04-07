@@ -7,12 +7,14 @@ import ShareIcon from '@assets/icons/Share';
 import ShieldIcon from '@assets/icons/Shield';
 import FlagUSA from '@stock-images/flag-usa.webp';
 import FlagBrazil from '@stock-images/flag-brazil.webp';
+import { Favorite } from '@mui/icons-material';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-logo.webp',
   buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
   dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
   primaryLinkContent: [
+    { linkIcon: <Favorite />, linkText: 'Favorites', route: '/casino/favourites' },
     { linkIcon: <CrownVIPIcon />, linkText: 'VIP Club', route: '/vip-club' },
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },

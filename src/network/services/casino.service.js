@@ -110,7 +110,7 @@ export const updateSelfExecution = (data) =>
   );
 
 export const getFavoriteGamesService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/casino/favorites', {
+  axiosInstanceService(METHOD_TYPES.get, '/casino/v2/favorites', data, {
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {

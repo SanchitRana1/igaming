@@ -7,7 +7,7 @@ const Affiliate = lazy(() => import('@page/Affiliate'));
 const Profile = lazy(() => import('@page/profile/index'));
 const LaunchGame = lazy(() => import('@page/Casino/Home/components/LaunchGame'));
 const GameContainer = lazy(() => import('@page/Casino/Home/components/GameContainer'));
-const Favorites = lazy(() => import('@page/Casino/OldCode/Favorites'));
+const Favorites = lazy(() => import('@page/Casino/Favorites'));
 const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
 const CasinoHome = lazy(() => import('@page/Casino/Home'));
 const Home = lazy(() => import('@page/Home'));

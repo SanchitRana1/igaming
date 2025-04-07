@@ -19,9 +19,7 @@ function* launchGameWorker(action) {
       yield put(launchGameFailure({ error: data.message }));
     }
   } catch (error) {
-    if (error?.length) {
-      notify('ERROR', error[ 0 ]?.description);
-    }
+    notify('ERROR', error?.message);
     yield put(launchGameFailure());
   }
 }

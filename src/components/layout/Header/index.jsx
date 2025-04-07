@@ -16,6 +16,7 @@ import AuthModel from './compoents/AuthModel';
 import HeaderWrapper from './style';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavbar';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const Header = ({ className }) => {
   const theme = useTheme();
@@ -39,30 +40,24 @@ const Header = ({ className }) => {
   }, [dispatch, isLoggedIn]);
 
   const handlePrivateSocketData = (event, data) => {
-    // console.log(data);
-    // if (data?.daily_loss_limit !== null && Number(data?.total_todays_net_loss) > Number(data?.daily_loss_limit)) {
-    // setLinitMsg("You have reached todays loss limit")
-    // setShowConfirm(true)
-    // return
-    // }
-    // if (data?.weekly_loss_limit !== null && Number(data?.total_week_net_loss) > Number(data?.weekly_loss_limit)) {
-    // // setLinitMsg("You have reached weekly loss limit")
-    // setShowConfirm(true)
-    // return
-    // }
-    // if (data?.monthly_loss_limit !== null && Number(data?.total_month_net_loss) > Number(data?.monthly_loss_limit)) {
-    // setLinitMsg("You have reached monthly loss limit");
-    // setShowConfirm(true)
-    // return
-    // }
-    // setShowConfirm(true)
-    // toast.error('daily loss limit is exceeded')
+    if (data?.daily_loss_limit !== null && Number(data?.total_todays_net_loss) > Number(data?.daily_loss_limit)) {
+      openErrorToaster({ message: 'You have reached todays loss limit' });
+    }
+    if (data?.weekly_loss_limit !== null && Number(data?.total_week_net_loss) > Number(data?.weekly_loss_limit)) {
+      openErrorToaster({ message: 'You have reached weekly loss limit' });
+    }
+    if (data?.monthly_loss_limit !== null && Number(data?.total_month_net_loss) > Number(data?.monthly_loss_limit)) {
+      openErrorToaster({ message: 'You have reached monthly loss limit' });
+    }
+    if (data?.daily_bet_limit !== null && Number(data?.total_todays_place_bet) > Number(data?.daily_bet_limit)) {
+      openErrorToaster({ message: 'You have reached the daily bet limit' });
+    }
+    // openErrorToaster('daily loss limit is exceeded')
     switch (event) {
       case 'balance': {
         if (data?.balance || data?.payload?.balance) {
           dispatch(updateUserBalance({ balance: data?.balance || data?.payload?.balance }));
         }
-        // dispatch(updateUserBalance({ balance: data || data?.payload }))
         break;
       }
       default:
