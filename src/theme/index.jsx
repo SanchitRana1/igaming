@@ -132,11 +132,11 @@ const theme = createTheme({
   breakpoints: {
     values: {
       us: 0,
-      xs: 480,
-      sm: 640,
-      md: 768,
-      lg: 1024,
-      xl: 1280,
+      xs: 481,
+      sm: 641,
+      md: 769,
+      lg: 1025,
+      xl: 1281,
       xxl: 1536,
 
       customModal_sm: 546,

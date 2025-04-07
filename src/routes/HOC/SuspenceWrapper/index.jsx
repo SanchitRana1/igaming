@@ -1,8 +1,8 @@
 import React, { Suspense } from 'react';
-import { LinearProgress } from '@mui/material';
+import BrandLogoLoaderSection from '../../../components/Common_Sections/BrandLogoLoaderSection';
 
 const SuspenceWrapper = (Component) => (
-  <Suspense fallback={<LinearProgress />}>
+  <Suspense fallback={<BrandLogoLoaderSection className="inside-content-loader" />}>
     <Component />
   </Suspense>
 );
