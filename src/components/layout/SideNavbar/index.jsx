@@ -13,6 +13,7 @@ import LanguageSelector from './components/LanguageSelector';
 import useSideNavbar from './hooks/useSideNavbar';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import CustomTooltip from '../../Common_UI/CustomTooltip';
+import MyProfileDropdown from './components/MyProfileDropdown';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -208,7 +209,61 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               </Box>
 
               <Box component="ul" className="list-item-box">
+                {sideNavBarContent.gamesLinkContent.map((link) => (
+                  <Box component="li" className="list-item" key={link}>
+                    <NavLink to={link.route} className="nav-link">
+                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                        <Box component="span" className="icon-box">
+                          {link.linkIcon}
+                        </Box>
+                      </CustomTooltip>
+                      {isSideNavbarOpen ? (
+                        <motion.span
+                          initial="hidden"
+                          animate="visible"
+                          exit="hidden"
+                          variants={slideVariants}
+                          className="text"
+                        >
+                          {link.linkText}
+                        </motion.span>
+                      ) : null}
+                    </NavLink>
+                  </Box>
+                ))}
+              </Box>
+
+              <Box component="ul" className="list-item-box">
+                <Box component="li" className="list-item">
+                  <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                </Box>
+
                 {sideNavBarContent.secondaryLinkContent.map((link) => (
+                  <Box component="li" className="list-item" key={link}>
+                    <NavLink to={link.route} className="nav-link">
+                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                        <Box component="span" className="icon-box">
+                          {link.linkIcon}
+                        </Box>
+                      </CustomTooltip>
+                      {isSideNavbarOpen ? (
+                        <motion.span
+                          initial="hidden"
+                          animate="visible"
+                          exit="hidden"
+                          variants={slideVariants}
+                          className="text"
+                        >
+                          {link.linkText}
+                        </motion.span>
+                      ) : null}
+                    </NavLink>
+                  </Box>
+                ))}
+              </Box>
+
+              <Box component="ul" className="list-item-box">
+                {sideNavBarContent.otherLinkContent.map((link) => (
                   <Box component="li" className="list-item" key={link}>
                     <NavLink to={link.route} className="nav-link">
                       <CustomTooltip placement="right" title={t(`${link.linkText}`)}>

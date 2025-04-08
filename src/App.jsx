@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { CssBaseline, LinearProgress, ThemeProvider } from '@mui/material';
+import { CssBaseline, ThemeProvider } from '@mui/material';
 import { Provider } from 'react-redux';
 import { Notifications } from 'react-push-notification';
 import { I18nextProvider } from 'react-i18next';
@@ -14,6 +14,7 @@ import './assets/CommonStyle.scss';
 import './assets/GlobalStyle.scss';
 import config from '@config/app.config';
 import theme from '@theme';
+import BrandLogoLoaderSection from './components/Common_Sections/BrandLogoLoaderSection';
 import './App.scss';
 
 const App = () => (
@@ -24,7 +25,7 @@ const App = () => (
       <I18nextProvider i18n={i18n}>
         <ErrorBoundary>
           <Provider store={globalStore}>
-            <Suspense fallback={<LinearProgress />}>
+            <Suspense fallback={<BrandLogoLoaderSection />}>
               <Routes />
             </Suspense>
           </Provider>

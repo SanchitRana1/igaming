@@ -1,30 +1,63 @@
 import React from 'react';
-import CrownVIPIcon from '@assets/icons/Crown-VIP';
-import GiftBoxIcon from '@assets/icons/Gift-Box';
-import GroupIcon from '@assets/icons/Group';
-import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
-import ShareIcon from '@assets/icons/Share';
-import ShieldIcon from '@assets/icons/Shield';
 import FlagUSA from '@stock-images/flag-usa.webp';
 import FlagBrazil from '@stock-images/flag-brazil.webp';
-import { Favorite } from '@mui/icons-material';
+import HeartStrokeIcon from '@assets/icons/Heart-Stroke';
+import HomeIcon from '@assets/icons/Home';
+import AffiliateIcon from '@assets/icons/Affiliate';
+import RocketIcon from '@assets/icons/Rocket';
+import ChallengeIcon from '@assets/icons/Challenge';
+import DiamondIcon from '@assets/icons/Diamond';
+import SlotIcon from '@assets/icons/Slot';
+import LiveCasinoIcon from '@assets/icons/Live-Casino';
+import GameShowsIcon from '@assets/icons/Game-Shows';
+import TableGamesIcon from '@assets/icons/Table-Games';
+import BlackjackIcon from '@assets/icons/Blackjack';
+import BaccaratIcon from '@assets/icons/Baccarat';
+import RouletteIcon from '@assets/icons/Roulette';
+import ProviderIcon from '@assets/icons/Provider';
+import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
+import GiftBoxIcon from '../../../assets/icons/Gift-Box';
+import ShareIcon from '../../../assets/icons/Share';
+import BetIcon from '../../../assets/icons/Bet';
+import SettingIcon from '../../../assets/icons/Setting';
+import TransactionIcon from '../../../assets/icons/Transaction';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-logo.webp',
   buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
   dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
   primaryLinkContent: [
-    { linkIcon: <Favorite />, linkText: 'Favorites', route: '/casino/favourites' },
-    { linkIcon: <CrownVIPIcon />, linkText: 'VIP Club', route: '/vip-club' },
-    { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
-    { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
-    { linkIcon: <GroupIcon />, linkText: 'Community', route: '/community' },
+    { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
+    { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
+    { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/casino/affiliate' },
+    { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/casino/rewards' },
+    { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino/challenges' },
   ],
 
   secondaryLinkContent: [
-    { linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', route: '/support' },
-    { linkIcon: <ShieldIcon />, linkText: 'Responsible Gambling', route: '/responsible-gambling' },
+    { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
+    { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/referrals' },
   ],
+
+  gamesLinkContent: [
+    { linkIcon: <DiamondIcon />, linkText: 'XP Originals', route: '/xp-originals' },
+    { linkIcon: <SlotIcon />, linkText: 'Slots', route: '/slots' },
+    { linkIcon: <LiveCasinoIcon />, linkText: 'Live Casino', route: '/live-casino' },
+    { linkIcon: <GameShowsIcon />, linkText: 'Game Shows', route: '/game-shows' },
+    { linkIcon: <TableGamesIcon />, linkText: 'Table Games', route: '/table-games' },
+    { linkIcon: <BlackjackIcon />, linkText: 'Blackjack', route: '/blackjack' },
+    { linkIcon: <BaccaratIcon />, linkText: 'Baccarat', route: '/baccarat' },
+    { linkIcon: <RouletteIcon />, linkText: 'Roulette', route: '/roulette' },
+    { linkIcon: <ProviderIcon />, linkText: 'Providers', route: '/providers' },
+  ],
+
+  myProfileLinkContent: [
+    { linkIcon: <SettingIcon />, linkText: 'Profile', route: '/account/profile' },
+    { linkIcon: <BetIcon />, linkText: 'My Bets', route: '/my-bets' },
+    { linkIcon: <TransactionIcon />, linkText: 'Transactions', route: '/transactions' },
+  ],
+
+  otherLinkContent: [{ linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', route: '/support' }],
 };
 
 export default sideNavBarContent;
