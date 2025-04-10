@@ -17,6 +17,8 @@ const useFooterContent = () => {
 
   const { allCms } = useSelector((state) => state.cms);
 
+  const footerContent = allCms?.find((data) => data?.title === 'Footers');
+
   useEffect(() => {
     dispatch(getCmsListStart());
   }, [dispatch]);
@@ -32,6 +34,7 @@ const useFooterContent = () => {
   return {
     allCms,
     FormattedCms,
+    footerContent,
   };
 };
 

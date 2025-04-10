@@ -9,7 +9,7 @@ import useFooterContent from './hooks/useFooterContent';
 
 const Footer = () => {
   const theme = useTheme();
-  const { FormattedCms } = useFooterContent();
+  const { FormattedCms, footerContent } = useFooterContent();
 
   return (
     <FooterWrapper theme={theme} className="footer-wrapper">
@@ -69,12 +69,8 @@ const Footer = () => {
                 {footerTextContent.copyrightText}
               </Typography>
 
-              <Typography variant="p" className="footer-text strong-text">
-                {footerTextContent.paraText_01}
-              </Typography>
-
               <Typography variant="p" className="footer-text">
-                {footerTextContent.paraText_02}
+                <div dangerouslySetInnerHTML={{ __html: footerContent?.content }} />
               </Typography>
 
               <Box className="footer-text-link-box">
