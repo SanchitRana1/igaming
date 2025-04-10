@@ -19,8 +19,6 @@ const useFooterContent = () => {
 
   const footerContent = allCms?.find((data) => data?.title === 'Footers');
 
-  console.log(footerContent);
-
   useEffect(() => {
     dispatch(getCmsListStart());
   }, [dispatch]);
