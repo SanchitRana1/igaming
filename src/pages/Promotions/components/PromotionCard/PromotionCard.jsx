@@ -1,0 +1,24 @@
+import React from 'react'
+import { Box, Typography } from '@mui/material';
+import PromotionCardWrapper from './style';
+
+const PromotionCard = ({ promotionImgSrc, dateTimeText, amountText }) => {
+  console.log();
+
+  return (
+    <PromotionCardWrapper className="promotion-card">
+      <Box className="img-wrap">
+        <Box className="img-box">
+          <img src={promotionImgSrc || "../../../../public/assets/images/stock-images/default-game-img.webp"} alt="Thumbnail" />
+        </Box>
+      </Box>
+
+      <Box className="text-box">
+        <Typography variant="h6" className="date-time-text">{dateTimeText}</Typography>
+        <Typography variant="h5" className="amount-text">{amountText}</Typography>
+      </Box>
+    </PromotionCardWrapper>
+  )
+}
+
+export default PromotionCard

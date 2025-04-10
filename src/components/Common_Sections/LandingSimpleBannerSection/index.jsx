@@ -15,10 +15,11 @@ const LandingSimpleBannerSection = (props) => {
     characterImgSrc,
     bgCircle,
     buttonType = 'primary',
+    sx
   } = props;
 
   return (
-    <LandingSimpleBannerWrapper className="landing-simple-banner-wrapper">
+    <LandingSimpleBannerWrapper className="landing-simple-banner-wrapper" sx={sx}>
       <Box className="landing-simple-banner-section">
         <Box className="landing-simple-banner-wrap">
           <Box className="landing-simple-banner-box">

@@ -4,10 +4,10 @@ const ProviderCardWrapper = styled(Box)(({ theme }) => ({
   "&.provider-card": {
     background: `linear-gradient(160deg, rgba(${theme.palette.caribbeanGreen.mainOpacity}, 0.5), transparent)`,
     borderRadius: theme.spacing(0.625),
-    margin: theme.spacing(0),
     overflow: "hidden",
     cursor: "pointer",
     padding: "2px",
+    margin: theme.spacing(0),
     position: "relative",
     transition: "200ms all ease-in-out",
 

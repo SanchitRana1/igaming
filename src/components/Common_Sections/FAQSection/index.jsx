@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import FAQWrapper from './style';
 import CustomAccordion from '../../Common_UI/CustomAccordion/CustomAccordion';
 import faqTextContent from './constant';
+import CustomHeading from '../../Common_UI/CustomHeading/CustomHeading';
 
 const FAQSection = () => {
   const { headingText, faqAccordionData } = faqTextContent;
@@ -20,9 +21,7 @@ const FAQSection = () => {
     <FAQWrapper className="faq-wrapper">
       <Box className="faq-section">
         <Box className="faq-wrap">
-          <Typography variant="h1" className="heading-text">
-            {headingText}
-          </Typography>
+          <CustomHeading headingText={headingText} />
 
           <Box className="faq-box">
             {faqAccordionData.map(({ id, title, content }) => (

@@ -21,7 +21,7 @@ import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 
-const HeaderProfileSection = () => {
+const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { renderProfileMenuList, userData } = useAuthHooks();
@@ -142,7 +142,7 @@ const HeaderProfileSection = () => {
       ) : null}
 
       {isMobileScreen ? null : (
-        <CustomButtonIcon>
+        <CustomButtonIcon onClick={onBetSlipToggle}>
           <ChatIcon />
         </CustomButtonIcon>
       )}

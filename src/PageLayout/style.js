@@ -1,6 +1,8 @@
 import { Box, styled } from '@mui/material';
 
 const PageLayoutWrapper = styled(Box)(({ theme }) => ({
+  '--page-wrapper-inner-padding': theme.spacing(0, 2),
+
   '.page-wrapper': {
     width: '100%',
     minHeight: '100dvh',
@@ -10,14 +12,10 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
     paddingLeft: theme.layoutComponent.sideNavBarWidth,
     transition: '200ms all ease-in-out',
 
-    '&.sidenavbar-open': {
-      paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
-    },
-
     '.page-wrapper-inner': {
       width: '100%',
       flexGrow: 1,
-      padding: theme.spacing(0, 2),
+      padding: 'var(--page-wrapper-inner-padding)',
       margin: `${theme.spacing(0)} auto ${theme.spacing(4)}`,
     },
 
@@ -28,10 +26,31 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
     },
 
     '.page-heading-wrapper': {
-      width: `calc(100% + ${theme.spacing(4)})`,
-      padding: theme.spacing(0, 2),
       marginTop: theme.spacing(-1.25),
-      marginLeft: theme.spacing(-2),
+
+      '.page-heading-section': {
+        paddingLeft: theme.layoutComponent.sideNavBarWidth,
+        position: 'absolute',
+        left: 0,
+
+        '.page-heading-wrap': {
+          padding: 'var(--page-wrapper-inner-padding)',
+        }
+      }
+    },
+
+    '&.sidenavbar-open': {
+      paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
+
+      '.page-heading-wrapper': {
+        '.page-heading-section': {
+          paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
+        }
+      },
+    },
+
+    '&.bet-slip-open': {
+      paddingRight: theme.layoutComponent.betSlipWidth,
     },
   },
 
@@ -39,13 +58,31 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
     '.page-wrapper': {
       paddingLeft: theme.spacing(0),
 
+      '.page-heading-wrapper': {
+        '.page-heading-section': {
+          paddingLeft: theme.spacing(0),
+        }
+      },
+
       '&.sidenavbar-open': {
         paddingLeft: theme.spacing(0),
+
+        '.page-heading-wrapper': {
+          '.page-heading-section': {
+            paddingLeft: theme.spacing(0),
+          }
+        },
+      },
+
+      '&.bet-slip-open': {
+        paddingRight: theme.spacing(0),
       },
     },
   },
 
   [theme.breakpoints.down('lg')]: {
+    '--page-wrapper-inner-padding': theme.spacing(0, 1.5),
+
     '.page-wrapper': {
       paddingTop: `calc(${theme.layoutComponent.headerHeightSmall} + ${theme.spacing(1.25)})`,
 
@@ -55,9 +92,11 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.page-heading-wrapper': {
-        width: `calc(100% + ${theme.spacing(3)})`,
-        padding: theme.spacing(0, 1.5),
-        marginLeft: theme.spacing(-1.5),
+        '.page-heading-section': {
+          '.page-heading-wrap': {
+            padding: theme.spacing(0, 1.5),
+          }
+        }
       },
     },
   },
@@ -72,9 +111,11 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.page-heading-wrapper': {
-        width: `calc(100% + ${theme.spacing(2)})`,
-        padding: theme.spacing(0, 1),
-        marginLeft: theme.spacing(-1),
+        '.page-heading-section': {
+          '.page-heading-wrap': {
+            padding: theme.spacing(0, 1),
+          }
+        }
       },
     },
   },
@@ -84,6 +125,14 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
       '.page-wrapper-inner': {
         padding: theme.spacing(0, 1),
         margin: `${theme.spacing(0)} auto ${theme.spacing(1)}`,
+      },
+
+      '.page-heading-wrapper': {
+        '.page-heading-section': {
+          '.page-heading-wrap': {
+            padding: theme.spacing(0, 1),
+          }
+        }
       },
     },
   },

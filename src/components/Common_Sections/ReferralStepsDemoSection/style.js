@@ -5,14 +5,6 @@ const ReferralStepsDemoWrapper = styled(Box)(({ theme }) => ({
 
   '.referral-steps-demo-section': {
     '.referral-steps-demo-wrap': {
-      '.heading-text': {
-        color: theme.palette.white.main,
-        fontSize: theme.spacing(1.75),
-        fontWeight: 600,
-        lineHeight: 1.4,
-        marginBottom: theme.spacing(1.25),
-      },
-
       '.referral-steps-demo-box': {
         backgroundColor: theme.palette.oxfordBlue.main,
         borderRadius: theme.spacing(0.5),
@@ -73,6 +65,91 @@ const ReferralStepsDemoWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('lg')]: {
+    margin: theme.spacing(2.5, 0),
+
+    '.referral-steps-demo-section': {
+      '.referral-steps-demo-wrap': {
+        '.referral-steps-demo-box': {
+          padding: theme.spacing(1.25),
+
+          '.text-wrap': {
+            gap: theme.spacing(1.25),
+
+            '.text-box': {
+              '.step-label-text, .step-text': {
+                fontSize: theme.spacing(1.125),
+              },
+            },
+          },
+
+          '.referral-steps-video-box': {
+            maxWidth: theme.spacing(35),
+
+            svg: {
+              maxWidth: theme.spacing(5),
+              maxHeight: theme.spacing(5),
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    margin: theme.spacing(2, 0),
+
+    '.referral-steps-demo-section': {
+      '.referral-steps-demo-wrap': {
+        '.referral-steps-demo-box': {
+          gap: theme.spacing(1),
+          padding: theme.spacing(1),
+
+          '.text-wrap': {
+            gap: theme.spacing(1),
+
+            '.text-box': {
+              '.step-label-text, .step-text': {
+                fontSize: theme.spacing(1),
+              },
+            },
+          },
+
+          '.referral-steps-video-box': {
+            maxWidth: theme.spacing(30),
+
+            svg: {
+              maxWidth: theme.spacing(4),
+              maxHeight: theme.spacing(4),
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.referral-steps-demo-section': {
+      '.referral-steps-demo-wrap': {
+        '.referral-steps-demo-box': {
+          flexDirection: 'column',
+
+          '.text-wrap': {
+            '.text-box': {
+              '.step-label-text, .step-text': {
+                fontSize: theme.spacing(0.875),
+              },
+            },
+          },
+
+          '.referral-steps-video-box': {
+            maxWidth: 'unset',
+          },
+        },
+      },
+    },
+  }
 }));
 
 export default ReferralStepsDemoWrapper;

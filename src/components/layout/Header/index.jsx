@@ -18,7 +18,7 @@ import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const Header = ({ className }) => {
+const Header = ({ className, onBetSlipToggle }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { isLoggedIn } = useAuthHooks();
@@ -78,7 +78,7 @@ const Header = ({ className }) => {
           {isLoggedIn ? (
             <>
               <HeaderWalletSection />
-              <HeaderProfileSection />
+              <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} />
             </>
           ) : (
             <AuthSection />
@@ -87,7 +87,7 @@ const Header = ({ className }) => {
         </div>
       </HeaderWrapper>
 
-      {isMobileScreen ? <MobileBottomNavbar /> : null}
+      {isMobileScreen ? <MobileBottomNavbar onBetSlipToggle={onBetSlipToggle} /> : null}
     </>
   );
 };

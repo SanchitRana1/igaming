@@ -117,7 +117,7 @@ const en = {
   Widhrawrequestfailed: 'Withdrawal request failed',
   depositShouldBeNumber: 'Deposit amount should be number only',
   getAddress: 'Get Coin Address',
-  adressCopied: 'Address copied successfully',
+  addressCopied: 'Address copied successfully',
   startDate: 'Start Date',
   endDate: 'End Date',
   invalidPhoneNumber: 'Invalid Phone Number',

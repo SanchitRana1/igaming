@@ -23,10 +23,7 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
 
     '.MuiAccordionSummary-content': {
       width: `calc(100% - ${theme.spacing(1.75)})`,
-      whiteSpace: 'nowrap',
-      textOverflow: 'ellipsis',
       flexGrow: 'unset',
-      overflow: 'hidden',
       margin: theme.spacing(0),
 
       '.title-text': {
