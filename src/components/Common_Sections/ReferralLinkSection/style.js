@@ -21,7 +21,7 @@ const ReferralLinkWrapper = styled(Box)(({ theme }) => ({
             color: theme.palette.white.main,
             fontSize: theme.spacing(1.25),
             fontWeight: 600,
-            lineHeight: 1.2,
+            lineHeight: 1.3,
           },
         },
 
@@ -43,6 +43,46 @@ const ReferralLinkWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('lg')]: {
+    margin: theme.spacing(2.5, 0),
+
+    '.referral-link-section': {
+      '.referral-link-wrap': {
+        '.referral-link-box': {
+          flexDirection: 'column',
+          gap: theme.spacing(1.25),
+          padding: theme.spacing(1.25, 1.5),
+
+          '.text-box': {
+            '.title-text': {
+              fontSize: theme.spacing(1.125),
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    margin: theme.spacing(2, 0),
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.referral-link-section': {
+      '.referral-link-wrap': {
+        '.referral-link-box': {
+          padding: theme.spacing(1),
+
+          '.referral-link-form-box': {
+            maxWidth: 'unset',
+            flexDirection: 'column',
+            gap: theme.spacing(0.75),
+          },
+        },
+      },
+    },
+  }
 }));
 
 export default ReferralLinkWrapper;

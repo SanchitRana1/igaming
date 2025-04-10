@@ -7,7 +7,6 @@ const AffiliateWrapper = styled(Box)(({ theme }) => ({
     '.affiliate-section': {
       width: '100%',
       maxWidth: theme.layoutComponent.containerWidth,
-      paddingBottom: theme.spacing(4),
       margin: `${theme.spacing(0)} auto`,
 
       '.affiliate-wrap': {
@@ -38,6 +37,68 @@ const AffiliateWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    '.affiliate-page-wrap': {
+      '.affiliate-section': {
+        '.affiliate-wrap': {
+          '.landing-simple-banner-wrapper': {
+            '.landing-simple-banner-section': {
+              '.landing-simple-banner-wrap': {
+                '.landing-simple-banner-box': {
+                  padding: theme.spacing(0, 2),
+                },
+              },
+            },
+          },
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('md')]: {
+    '.affiliate-page-wrap': {
+      '.affiliate-section': {
+        '.affiliate-wrap': {
+          '.landing-simple-banner-wrapper': {
+            '.landing-simple-banner-section': {
+              '.landing-simple-banner-wrap': {
+                '.landing-simple-banner-box': {
+                  padding: theme.spacing(0, 1.5),
+
+                  '.text-box': {
+                    padding: theme.spacing(2.5, 0, 1.5),
+                  },
+                },
+              },
+            },
+          },
+        }
+      }
+    }
+  },
+  
+  [theme.breakpoints.down('sm')]: {
+    '.affiliate-page-wrap': {
+      '.affiliate-section': {
+        '.affiliate-wrap': {
+          '.landing-simple-banner-wrapper': {
+            '.landing-simple-banner-section': {
+              '.landing-simple-banner-wrap': {
+                '.landing-simple-banner-box': {
+                  padding: theme.spacing(0, 1),
+
+                  '.text-box': {
+                    padding: theme.spacing(1, 0),
+                  },
+                },
+              },
+            },
+          },
+        }
+      }
+    }
   },
 }));
 

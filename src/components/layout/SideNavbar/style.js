@@ -484,6 +484,7 @@ const ResponsiveMenuButtonWrapper = styled(Box)(({ theme }) => ({
   position: 'fixed',
   top: theme.spacing(0),
   left: theme.spacing(0),
+  transition: '200ms all ease-in-out',
 
   [theme.breakpoints.down('xl')]: {
     display: 'flex',

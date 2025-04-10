@@ -28,10 +28,10 @@ const sideNavBarContent = {
   dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
-    { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
-    { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/casino/affiliate' },
-    { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/casino/rewards' },
-    { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino/challenges' },
+    { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/favourites' },
+    { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
+    { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/rewards' },
+    { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/challenges' },
   ],
 
   secondaryLinkContent: [

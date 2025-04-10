@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 import ReferralStepsDemoWrapper from './style';
 import referralStepsDemoTextContent from './constant';
 import VideoIcon from '../../../assets/icons/Video';
+import CustomHeading from '../../Common_UI/CustomHeading/CustomHeading';
 
 const ReferralStepsDemoSection = () => {
   const { headingText, stepsContent } = referralStepsDemoTextContent;
@@ -11,9 +12,7 @@ const ReferralStepsDemoSection = () => {
     <ReferralStepsDemoWrapper className="referral-steps-demo-wrapper">
       <Box className="referral-steps-demo-section">
         <Box className="referral-steps-demo-wrap">
-          <Typography variant="h1" className="heading-text">
-            {headingText}
-          </Typography>
+          <CustomHeading headingText={headingText} />
 
           <Box className="referral-steps-demo-box">
             {stepsContent && stepsContent.length > 0 && (

@@ -16,7 +16,7 @@ import categoryIcons from '@page/ViewAll/constant';
 import { formatName } from '@helpers/helper';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
 import CasinoHomeWrapper from './style';
-import casinoPageTextContent from './constant';
+import promoBannerTextContent from '../../../components/Common_Sections/PromoBannerSection/constant';
 
 const Home = () => {
   const location = useLocation();
@@ -154,7 +154,7 @@ const Home = () => {
       <Box className="casino-home-page-wrap">
         <Box className="casino-home-section">
           <Box className="casino-home-wrap">
-            <PromoBannerSection cardContent={casinoPageTextContent.casinoPromoBannerContent.cardContent} />
+            <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} />
 
             <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
 

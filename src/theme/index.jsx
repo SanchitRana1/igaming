@@ -149,6 +149,7 @@ const theme = createTheme({
     sideNavBarWidth: '4.25rem',
     sideNavBarWidthExpand: '15rem',
     mobileNavbarHeight: '4rem',
+    betSlipWidth: '15rem',
     containerWidth: '86.25rem',
   },
 });

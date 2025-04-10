@@ -10,7 +10,7 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
       backgroundRepeat: "no-repeat",
       backgroundSize: "cover",
       backgroundPosition: "bottom left",
-      padding: theme.spacing(3.25, 0),
+      padding: theme.spacing(1.25, 0),
 
       ".landing-banner-box": {
         width: "100%",
@@ -28,17 +28,17 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
           justifyContent: "center",
           alignItems: "flex-start",
           flexDirection: "column",
-          gap: theme.spacing(2.75),
+          gap: theme.spacing(1.25),
 
           ".title-text": {
             color: theme.palette.white.main,
-            fontSize: `clamp(${theme.spacing(1.125)}, 3.5vw, ${theme.spacing(4)})`,
+            fontSize: `clamp(${theme.spacing(1.75)}, 2.5vw, ${theme.spacing(3)})`,
             fontWeight: 600,
-            lineHeight: 1.3
+            lineHeight: 1.3,
           }
         },
 
-        ".img-wrap": {
+        ".card-wrap": {
           width: "100%",
           maxWidth: theme.spacing(43.625),
           display: "flex",
@@ -46,13 +46,12 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
           alignItems: "center",
           gap: theme.spacing(2),
 
-          ".img-box": {
-            width: "100%",
+          ".card": {
+            backgroundColor: theme.palette.indigoRainbow.main,
             borderRadius: theme.spacing(1),
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: theme.spacing(0.25),
+            overflow: 'hidden',
+            cursor: 'pointer',
+            transition: '200ms all ease-in-out',
 
             "&:nth-child(odd)": {
               background: `linear-gradient(${theme.palette.primary.main}, transparent)`,
@@ -63,12 +62,75 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
               background: `linear-gradient(${theme.palette.secondary.main}, transparent)`,
             },
 
-            img: {
+            ".img-box": {
               width: "100%",
-              maxWidth: "100%",
-              height: "auto",
-              borderRadius: theme.spacing(0.75)
+              borderRadius: theme.spacing(1, 1, 0, 0),
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              overflow: 'hidden',
+              padding: theme.spacing(0.25, 0.25, 0),
+
+              img: {
+                width: "100%",
+                maxWidth: "100%",
+                height: "auto",
+                borderRadius: theme.spacing(0.75, 0.75, 0, 0),
+                transition: '200ms all ease-in-out',
+              },
             },
+
+            ".card-text-box": {
+              backgroundColor: theme.palette.indigoRainbow.main,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: theme.spacing(0.5),
+              padding: theme.spacing(0.625),
+
+              "svg": {
+                width: theme.spacing(1),
+                height: theme.spacing(1),
+                fill: theme.palette.white.main,
+              },
+
+              ".text": {
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.875),
+                fontWeight: 400,
+                lineHeight: 1,
+              }
+            },
+
+            "&:hover": {
+              transform: `translateY(${theme.spacing(-0.375)})`,
+
+              ".img-box": {
+                img: {
+                  transform: 'scale(1.05)',
+                },
+              },
+            }
+          }
+        },
+
+        ".social-signup-wrap": {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: theme.spacing(0.5),
+
+          ".label-text": {
+            color: theme.palette.coolGrey.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+          },
+
+          ".social-signup-box": {
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: theme.spacing(0.375),
           }
         }
       }
@@ -78,24 +140,64 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     ".landing-banner-section": {
       ".landing-banner-wrap": {
-        padding: theme.spacing(2, 0, 1),
+        padding: theme.spacing(1, 0),
 
         ".landing-banner-box": {
-          gap: theme.spacing(1),
-
           ".text-box": {
             gap: theme.spacing(1),
           },
 
-          ".img-wrap": {
-            gap: theme.spacing(0.75),
+          ".card-wrap": {
+            gap: theme.spacing(1.5),
 
-            ".img-box": {
+            ".card": {
               borderRadius: theme.spacing(0.625),
-              padding: theme.spacing(0.125),
+              
+              ".img-box": {
+                borderRadius: theme.spacing(0.625, 0.625, 0, 0),
+                padding: theme.spacing(0.125, 0.125, 0),
 
-              img: {
-                borderRadius: theme.spacing(0.5)
+                img: {
+                  borderRadius: theme.spacing(0.5, 0.5, 0, 0),
+                },
+              },
+            }
+          }
+        }
+      }
+    },
+  },
+  
+  [theme.breakpoints.down('sm')]: {
+    ".landing-banner-section": {
+      ".landing-banner-wrap": {
+        ".landing-banner-box": {
+          justifyContent: "flex-start",
+          alignItems: "flex-start",
+          flexDirection: 'column',
+
+          ".text-box": {
+            maxWidth: 'unset',
+          },
+        }
+      }
+    }
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    ".landing-banner-section": {
+      ".landing-banner-wrap": {
+        ".landing-banner-box": {
+          ".card-wrap": {
+            ".card": {         
+              borderRadius: theme.spacing(0.5),
+
+              ".img-box": {
+                borderRadius: theme.spacing(0.5, 0.5, 0, 0),
+
+                img: {
+                  borderRadius: theme.spacing(0.375, 0.375, 0, 0),
+                },
               },
             }
           }

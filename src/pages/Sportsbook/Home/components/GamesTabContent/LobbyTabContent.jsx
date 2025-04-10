@@ -1,6 +1,6 @@
 import React from 'react';
 import sportsbookPageTabsTextContent from './constant';
-import SportsbookOdsSection from '../../../../../components/Common_Sections/SportsbookOdsSection';
+import SportsbookOddsSection from '../../../../../components/Common_Sections/SportsbookOddsSection';
 import GamesSliderSection from '../GamesSliderSection';
 
 const LobbyTabContent = () => {
@@ -10,7 +10,7 @@ const LobbyTabContent = () => {
     <>
       <GamesSliderSection {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]} />
 
-      <SportsbookOdsSection sportsbookAccordion={sportsbookPageTabsTextContent.sportsbookOddsData} />
+      <SportsbookOddsSection sportsbookAccordion={sportsbookPageTabsTextContent.sportsbookOddsData} />
     </>
   );
 };

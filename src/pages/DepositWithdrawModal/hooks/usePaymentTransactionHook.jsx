@@ -96,7 +96,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const handleCopyCode = (e) => {
     const isCopySuccessfull = copyToClipboard(e);
     if (isCopySuccessfull) {
-      openSuccessToaster({ message: t('adressCopied') });
+      openSuccessToaster({ message: t('addressCopied') });
     }
     return null;
   };

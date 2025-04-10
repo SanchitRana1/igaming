@@ -64,6 +64,7 @@ export const ROUTE_PATHS = Object.freeze({
 
 export const SPORT_ROUTES = Object.freeze({
   SPORTSBOOK_HOME: '/sports',
+  SPORTSBOOK_MARKETS: '/sportsbook/sportsbook-markets',
   LEAGUES: '/sportsbook/leagues',
   EXTRA_MARKET: '/sportsbook/event',
   TEMP_MATCHES: '/sportsbook/matches',

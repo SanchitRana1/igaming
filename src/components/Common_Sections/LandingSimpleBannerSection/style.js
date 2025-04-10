@@ -207,6 +207,21 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             },
           },
 
+          '.statistics-wrap': {
+            gap: theme.spacing(0.75),
+            padding: theme.spacing(0.75, 1),
+
+            '.statistics-box': {
+              '.statistics-text': {
+                fontSize: theme.spacing(1),
+              },
+
+              '.statistics-label-text': {
+                fontSize: theme.spacing(0.75),
+              },
+            },
+          },
+
           '.img-box': {
             maxWidth: theme.spacing(9),
 

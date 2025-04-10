@@ -19,6 +19,10 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   '&.sidenavbar-open': {
     paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
   },
+  
+  '&.bet-slip-open': {
+    paddingRight: theme.layoutComponent.betSlipWidth,
+  },
 
   '.header-wrap': {
     width: '100%',
@@ -108,6 +112,10 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
 
     '&.sidenavbar-open': {
       paddingLeft: theme.layoutComponent.sideNavBarWidth,
+    },
+  
+    '&.bet-slip-open': {
+      paddingRight: theme.spacing(0),
     },
   },
 

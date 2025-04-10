@@ -5,14 +5,6 @@ const FAQWrapper = styled(Box)(({ theme }) => ({
 
   '.faq-section': {
     '.faq-wrap': {
-      '.heading-text': {
-        color: theme.palette.white.main,
-        fontSize: theme.spacing(1.75),
-        fontWeight: 600,
-        lineHeight: 1.4,
-        marginBottom: theme.spacing(1.25),
-      },
-
       '.faq-box': {
         '.MuiAccordion-root.accordion': {
           '.accordion-header': {
@@ -35,6 +27,66 @@ const FAQWrapper = styled(Box)(({ theme }) => ({
 
               svg: {
                 fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    margin: theme.spacing(2.5, 0),
+
+    '.faq-section': {
+      '.faq-wrap': {
+        '.faq-box': {
+          '.MuiAccordion-root.accordion': {
+            '.accordion-header': {
+              padding: theme.spacing(1),
+
+              '.MuiAccordionSummary-content': {
+                width: `calc(100% - ${theme.spacing(1.5)})`,
+
+                '.title-text': {
+                  fontSize: theme.spacing(1.125),
+                },
+              },
+
+              '.MuiAccordionSummary-expandIconWrapper': {
+                width: theme.spacing(1),
+                height: theme.spacing(1),
+                right: theme.spacing(1),
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    margin: theme.spacing(2, 0),
+
+    '.faq-section': {
+      '.faq-wrap': {
+        '.faq-box': {
+          '.MuiAccordion-root.accordion': {
+            '.accordion-header': {
+              padding: theme.spacing(1),
+
+              '.MuiAccordionSummary-content': {
+                width: `calc(100% - ${theme.spacing(1)})`,
+
+                '.title-text': {
+                  fontSize: theme.spacing(1),
+                },
+              },
+
+              '.MuiAccordionSummary-expandIconWrapper': {
+                width: theme.spacing(0.75),
+                height: theme.spacing(0.75),
+                right: theme.spacing(0.75),
               },
             },
           },

@@ -1,28 +1,34 @@
 import React from 'react';
 import ImageIcon from '../../../assets/icons/Image';
+import CasinoIcon from '../../../assets/icons/Casino';
+import SportsIcon from '../../../assets/icons/Sports';
 
 const imgPath = '/assets/images/stock-images/';
 
 const landingPageTextContent = {
   landingBannerContent: {
     titleText: 'The Undisputed King of Online Betting',
-    btnText: 'Sign Up',
-    imgSrcA: `${imgPath}landing-banner-img-01.webp`,
-    imgSrcB: `${imgPath}landing-banner-img-02.webp`,
+    btnText: 'Welcome Bonus',
+    imgSrcCasino: `${imgPath}landing-banner-img-01.webp`,
+    casinoIcon: <CasinoIcon />,
+    casinoText: "Casino",
+    imgSrcSports: `${imgPath}landing-banner-img-02.webp`,
+    sportsIcon: <SportsIcon />,
+    sportsText: "Sports",
   },
 
   landingSimpleBannerContent: {
     content: [
       {
         titleText: 'Watch and bet on the biggest events across sports and beyond',
-        btnText: 'Sign Up',
+        btnText: 'Register',
         characterImgSrc: `${imgPath}landing-betski-banner-character-img-01.webp`,
         bgCircle: 'var(--secondaryMain-1000)',
         bgImgSrc: `${imgPath}landing-betski-banner-bg-img-01.webp`,
       },
       {
         titleText: 'Thousands of thrilling games. Thousands of ways to win big.',
-        btnText: 'Sign Up',
+        btnText: 'Register',
         characterImgSrc: `${imgPath}landing-betski-banner-character-img-02.webp`,
         bgCircle: 'var(--primaryMain-1000)',
         bgImgSrc: `${imgPath}landing-betski-banner-bg-img-02.webp`,

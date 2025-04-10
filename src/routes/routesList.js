@@ -17,6 +17,7 @@ const Notifications = lazy(() => import('@page/Notifications'));
 const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
 const Cms = lazy(() => import('@page/Cms'));
 const SportBookHome = lazy(() => import('@page/Sportsbook/Home'));
+const SportsbookMarkets = lazy(() => import('@page/Sportsbook/SportsbookMarkets'));
 const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'));
 const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetForgetPassword'));
 const ViewAll = lazy(() => import('@page/ViewAll'));
@@ -172,6 +173,13 @@ const routesList = [
     component: SportBookHome,
     showHeader: true,
     showFooter: true,
+  },
+  {
+    path: SPORT_ROUTES.SPORTSBOOK_MARKETS,
+    component: SportsbookMarkets,
+    isPrivate: false,
+    showHeader: false,
+    showFooter: false,
   },
   {
     path: ROUTE_PATHS.CASINO_VIEW_ALL,

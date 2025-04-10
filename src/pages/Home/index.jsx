@@ -6,6 +6,9 @@ import VIPSection from '@component/Common_Sections/VIPSection';
 import landingPageTextContent from './constant';
 import useLandingHooks from './hooks/useLandingHooks';
 import LandingWrapper from './style';
+// import PromoBannerSection from '../../components/Common_Sections/PromoBannerSection';
+// import promoBannerTextContent from '../../components/Common_Sections/PromoBannerSection/constant';
+import WinningListSliderSection from '../../components/Common_Sections/WinningListSliderSection';
 
 const Landing = () => {
   const { landingBannerContent, landingSimpleBannerContent, vipContent } = landingPageTextContent;
@@ -19,8 +22,12 @@ const Landing = () => {
             <LandingBannerSection
               titleText={landingBannerContent.titleText}
               btnText={landingBannerContent.btnText}
-              imgSrcA={landingBannerContent.imgSrcA}
-              imgSrcB={landingBannerContent.imgSrcB}
+              imgSrcCasino={landingBannerContent.imgSrcCasino}
+              casinoIcon={landingBannerContent.casinoIcon}
+              casinoText={landingBannerContent.casinoText}
+              imgSrcSports={landingBannerContent.imgSrcSports}
+              sportsIcon={landingBannerContent.sportsIcon}
+              sportsText={landingBannerContent.sportsText}
               onClick={openSignUpPopup}
               isButtonVisible={!isLoggedIn}
             />
@@ -34,7 +41,12 @@ const Landing = () => {
               onClick={openSignUpPopup}
               isButtonVisible={!isLoggedIn}
               buttonType="secondary"
+              sx={{ marginTop: '0 !important' }}
             />
+
+            {/* <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} /> */}
+
+            <WinningListSliderSection />
 
             <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} />
 
