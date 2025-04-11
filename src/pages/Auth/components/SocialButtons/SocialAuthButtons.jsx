@@ -2,41 +2,20 @@ import React from 'react';
 import { Box, Grid } from '@mui/material';
 import { v4 as uuidv4 } from 'uuid';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
-import { useGoogleLogin } from '@react-oauth/google';
-import config from '@config/app.config';
-import { googleLoginStart } from '@reduxSaga/auth/auth.redux';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import useSocialHooks from './hooks/useSocialHooks';
 import AuthFormWrapper from '../../style';
 
 const SocialAuthButtons = ({ login = false }) => {
-  const dispatch = useDispatch();
-  const { handleMetaMaskLogin, handlePhantomLogin, metamaskLoading, phantomLoading } = useSocialHooks();
-
-  const handleGoogleLogin = useGoogleLogin({
-    onSuccess: (tokenResponse) => {
-      const userData = {
-        credential: tokenResponse.access_token,
-        isSignup: !login,
-        isTermsAccepted: true,
-        referralCode: '',
-      };
-      dispatch(googleLoginStart(userData));
-    },
-    onError: () => {
-      // onLoginError(errorResponse)
-    },
-  });
-
-  const handleTwitchLogin = () => {
-    const clientId = config.twitchClientId;
-    const redirectUri = `${window.location.origin}/twitch-auth`;
-    const scope = 'user:read:email';
-    const twitchAuthUrl = `https://id.twitch.tv/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${scope}`;
-    window.location.href = twitchAuthUrl;
-  };
+  const {
+    handleMetaMaskLogin,
+    handlePhantomLogin,
+    handleGoogleLogin,
+    handleTwitchLogin,
+    metamaskLoading,
+    phantomLoading,
+  } = useSocialHooks(login);
 
   const { t } = useTranslation();
   const buttonsList = [
