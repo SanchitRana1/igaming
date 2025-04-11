@@ -19,6 +19,7 @@ const en = {
   password: 'Password',
   orContinueWith: 'Or continue with',
   dontHaveAccount: 'Don’t have an account?',
+  SignUpWith: 'Sign up with',
   registerAccount: 'Register an Account',
   recoverPassword: 'Recover Password',
   maxCharactersAllow: 'Max {{number}} characters Allow',

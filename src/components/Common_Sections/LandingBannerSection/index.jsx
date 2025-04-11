@@ -1,16 +1,27 @@
 import React from 'react';
 import { Box, Typography, useTheme } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-// import { motion } from "framer-motion";
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
-import LandingBannerWrapper from './style';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
+import LandingBannerWrapper from './style';
+import useSocialHooks from '../../../pages/Auth/components/SocialButtons/hooks/useSocialHooks';
 
 const imgPath = '/assets/images/stock-images/';
-
 const LandingBannerSection = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  const {
+    handleMetaMaskLogin,
+    handlePhantomLogin,
+    handleGoogleLogin,
+    handleTwitchLogin,
+    metamaskLoading,
+    phantomLoading,
+  } = useSocialHooks({ login: false });
+
   const {
     titleText,
     btnText,
@@ -28,60 +39,51 @@ const LandingBannerSection = (props) => {
       <Box className="landing-banner-section">
         <Box className="landing-banner-wrap">
           <Box className="landing-banner-box">
+            {/* Left Side Content */}
             <Box className="text-box">
               {titleText && (
                 <Typography variant="h1" className="title-text">
                   {titleText}
                 </Typography>
               )}
-              {isButtonVisible && (
-                <CustomButton
-                  buttonType="primary"
-                  // onClick={onClick}
-                >
-                  {btnText}
-                </CustomButton>
-              )}
+
+              {isButtonVisible && <CustomButton buttonType="primary">{btnText}</CustomButton>}
+
               {isButtonVisible && (
                 <Box className="social-signup-wrap">
                   <Typography component="span" className="label-text">
-                    Sign up with
+                    {t('SignUpWith')}
                   </Typography>
 
                   <Box className="social-signup-box">
-                    <CustomButtonIcon buttonType="tertiary">
-                      <img src={`${imgPath}gmail-logo.webp`} alt="Thumbnail" />
+                    <CustomButtonIcon buttonType="tertiary" onClick={handleGoogleLogin}>
+                      <img src={`${imgPath}gmail-logo.webp`} alt="Google" />
                     </CustomButtonIcon>
-                    <CustomButtonIcon buttonType="tertiary">
-                      <img src={`${imgPath}twitch-logo.webp`} alt="Thumbnail" />
+
+                    <CustomButtonIcon buttonType="tertiary" onClick={handleTwitchLogin}>
+                      <img src={`${imgPath}twitch-logo.webp`} alt="Twitch" />
                     </CustomButtonIcon>
-                    <CustomButtonIcon buttonType="tertiary">
-                      <img src={`${imgPath}metamask-logo.webp`} alt="Thumbnail" />
+
+                    <CustomButtonIcon buttonType="tertiary" disabled={metamaskLoading} onClick={handleMetaMaskLogin}>
+                      <img src={`${imgPath}metamask-logo.webp`} alt="MetaMask" />
                     </CustomButtonIcon>
-                    <CustomButtonIcon buttonType="tertiary">
-                      <img src={`${imgPath}phantom-logo.webp`} alt="Thumbnail" />
+
+                    <CustomButtonIcon buttonType="tertiary" disabled={phantomLoading} onClick={handlePhantomLogin}>
+                      <img src={`${imgPath}phantom-logo.webp`} alt="Phantom" />
                     </CustomButtonIcon>
                   </Box>
                 </Box>
               )}
             </Box>
 
+            {/* Right Side Cards */}
             <Box className="card-wrap">
-              <Box
-                className="card"
-                // animate={{
-                //   y: [5, -5, 5], boxShadow: [
-                //     `${theme.spacing(0, 0.5, 1, 0)} rgba(${theme.palette.black.mainOpacity}, 0.5)`,
-                //     `${theme.spacing(0, 1.5, 1, 0)} rgba(${theme.palette.black.mainOpacity}, 0.2)`,
-                //     `${theme.spacing(0, 0.5, 1, 0)} rgba(${theme.palette.black.mainOpacity}, 0.5)`
-                //   ]
-                // }}
-                // transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              >
+              {/* Casino Card */}
+              <Box className="card" onClick={() => navigate('/casino')}>
                 <Box className="img-box">
-                  <img src={imgSrcCasino} alt="Thumbnail" />
+                  <img src={imgSrcCasino} alt="Casino" />
                 </Box>
-                <Box className="card-text-box" onClick={() => navigate('/casino')}>
+                <Box className="card-text-box">
                   {casinoIcon}
                   <Typography component="span" className="text">
                     {casinoText}
@@ -89,21 +91,12 @@ const LandingBannerSection = (props) => {
                 </Box>
               </Box>
 
-              <Box
-                className="card"
-                // animate={{
-                //   y: [-5, 5, -5], boxShadow: [
-                //     `${theme.spacing(0, 1.5, 1, 0)} rgba(${theme.palette.black.mainOpacity}, 0.2)`,
-                //     `${theme.spacing(0, 0.5, 1, 0)} rgba(${theme.palette.black.mainOpacity}, 0.5)`,
-                //     `${theme.spacing(0, 1.5, 1, 0)} rgba(${theme.palette.black.mainOpacity}, 0.2)`
-                //   ]
-                // }}
-                // transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              >
+              {/* Sports Card */}
+              <Box className="card" onClick={() => navigate('/sports')}>
                 <Box className="img-box">
-                  <img src={imgSrcSports} alt="Thumbnail" />
+                  <img src={imgSrcSports} alt="Sports" />
                 </Box>
-                <Box onClick={() => navigate('/sports')} className="card-text-box">
+                <Box className="card-text-box">
                   {sportsIcon}
                   <Typography component="span" className="text">
                     {sportsText}
