@@ -1,9 +1,9 @@
 import React from 'react';
 import { Button, Grid, Typography } from '@mui/material';
-import { ExtraMarketGridWrapper } from './style';
+// import { ExtraMarketGridWrapper } from './style';
 
 const ExtraMarketGrid = () => (
-  <ExtraMarketGridWrapper>
+  <>
     <Grid className="market-grid-header">
       <Typography variant="caption">F.C Barcelona</Typography>
       <Typography variant="caption">Real Madrid</Typography>
@@ -45,7 +45,7 @@ const ExtraMarketGrid = () => (
         <Typography variant="subtitle2">+120</Typography>
       </Button>
     </Grid>
-  </ExtraMarketGridWrapper>
+  </>
 );
 
 export default ExtraMarketGrid;

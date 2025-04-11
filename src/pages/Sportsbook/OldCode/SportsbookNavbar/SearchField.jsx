@@ -1,25 +1,19 @@
-import { Box, InputAdornment, TextField, debounce } from '@mui/material';
+import { Box, TextField, debounce } from '@mui/material';
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { SearchIcon } from '../../../assets/icons';
+// import { SearchIcon } from '../../../assets/icons';
 import {
   getSearchedLiveMatchesStart,
   getSearchedMatchesStart,
   resetSearchedMatches,
-} from '../../../redux-saga/sportsbook/matches/matches.redux';
+} from '../../../../redux-saga/sportsbook/matches/matches.redux';
 
 const SearchField = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const searchRef = useRef();
-
-  useEffect(() => {
-    if (pathname !== '/sportsbook/search') {
-      searchRef.current.value = '';
-    }
-  }, [ pathname ]);
 
   const handleClick = () => {
     if (pathname === '/sportsbook/search') return;
@@ -48,6 +42,13 @@ const SearchField = () => {
       dispatch(resetSearchedMatches());
     }
   };
+  useEffect(() => {
+    if (pathname !== '/sportsbook/search') {
+      searchRef.current.value = '';
+    }
+    // eslint-disable-next-line no-debugger
+    fetchData('k');
+  }, []);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleSearchChange = useCallback(
@@ -58,7 +59,7 @@ const SearchField = () => {
   );
 
   return (
-    <Box className={`search-field-box ${ pathname === '/sportsbook/search' ? 'selected' : '' }`}>
+    <Box className={`search-field-box ${pathname === '/sportsbook/search' ? 'selected' : ''}`}>
       <TextField
         inputRef={searchRef}
         name="sch"
@@ -68,13 +69,12 @@ const SearchField = () => {
         onClick={handleClick}
         onChange={handleSearchChange}
         placeholder="Search"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon />
-            </InputAdornment>
-          ),
-        }}
+        // InputProps={{
+        //   startAdornment: (
+        //     <InputAdornment position="start">
+        //     </InputAdornment>
+        //   ),
+        // }}
       />
     </Box>
   );

@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import {
   getSingleEventMarketStart,
   selectMarketCategory,
-} from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
+} from '../../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 
 const MarketFilters = ({ isLive, matchId, sportId, tournamentId }) => {
   const dispatch = useDispatch();
@@ -29,7 +29,7 @@ const MarketFilters = ({ isLive, matchId, sportId, tournamentId }) => {
           className={selectedMarketCategory === category.marketCategoryId ? 'active' : ''}
           onClick={() => handleMarketClick(category.marketCategoryId)}
         >
-          <Typography variant="subtitle1">{category?.name[ i18n.language ]}</Typography>
+          <Typography variant="subtitle1">{category?.name[i18n.language]}</Typography>
           {/* <Typography variant="subtitle2">13</Typography> */}
         </Button>
       ))}

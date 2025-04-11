@@ -5,20 +5,20 @@ import {
   Box,
   Button,
   Grid,
-  IconButton,
+  // IconButton,
   Skeleton,
   Typography,
 } from '@mui/material';
 import React from 'react';
-import { CaretDownIcon, SignalIcon } from '../../../../assets/icons';
-import { ExtraMarketGridWrapper } from '../style';
+// import { CaretDownIcon, SignalIcon } from '../../../../assets/icons';
+// import { ExtraMarketGridWrapper } from '../style';
 
 const MatchLoader = () => (
   <>
     <Box className="team-details-wrap">
-      <IconButton className="stats-btn">
+      {/* <IconButton className="stats-btn">
         <SignalIcon />
-      </IconButton>
+      </IconButton> */}
       <Box display="flex" alignItems="center" flexDirection="column">
         <Skeleton width="6rem" />
       </Box>
@@ -82,21 +82,21 @@ const MatchLoader = () => (
       </Box>
     </Box>
     <Box className="odds-filter-btn-box">
-      {[ ...Array(5).keys() ].map((item) => (
+      {[...Array(5).keys()].map((item) => (
         <Skeleton key={item} variant="rounded" width="100%" height="2rem" />
       ))}
     </Box>
-    {[ ...Array(2).keys() ].map((key) => (
+    {[...Array(2).keys()].map((key) => (
       <Accordion key={key} defaultExpanded>
         <AccordionSummary aria-controls="panel1-content" id="panel1-header">
           <Box className="text-box">
             <Skeleton width="10rem" />
-            <CaretDownIcon />
+            {/* <CaretDownIcon /> */}
           </Box>
         </AccordionSummary>
         <AccordionDetails>
-          <ExtraMarketGridWrapper>
-            {[ ...Array(3).keys() ].map((item) => (
+          <>
+            {[...Array(3).keys()].map((item) => (
               <Grid key={item} className="market-grid-body">
                 <Button>
                   <Skeleton width="100%" />
@@ -109,7 +109,7 @@ const MatchLoader = () => (
                 </Button>
               </Grid>
             ))}
-          </ExtraMarketGridWrapper>
+          </>
         </AccordionDetails>
       </Accordion>
     ))}

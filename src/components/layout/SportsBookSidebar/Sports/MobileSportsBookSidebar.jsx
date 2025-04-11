@@ -3,9 +3,9 @@ import { Box, Tab, Tabs, Typography } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 import { MobileSportsBookSidebarWrapper } from '../style';
-import { BaseballIcon, BetslipIcon, FavoritesIcon, HomeIcon, LiveIcon } from '../../../../assets/icons';
-import CustomDialog from '../../../common-ui/CustomDialog/CustomDialog';
+// import { BaseballIcon, BetslipIcon, FavoritesIcon, HomeIcon, LiveIcon } from '../../../../assets/icons';
 import SportsFilterList from '../TournamentList';
 import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import { getSportsStart, setSelectedSport } from '../../../../redux-saga/sportsbook/sport/sport.redux';
@@ -14,7 +14,7 @@ import { getTournamentStart, resetTournament } from '../../../../redux-saga/spor
 import { resetTournamentMatches } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 
 const MobileSportsBookSidebar = () => {
-  const [ dialogOpen, setSportsFilterListDialog ] = useState(false);
+  const [dialogOpen, setSportsFilterListDialog] = useState(false);
   const { sports, loading } = useSelector((state) => state.sportsbook.sport);
   const { pathname } = useLocation();
   const currLocation =
@@ -25,7 +25,7 @@ const MobileSportsBookSidebar = () => {
       ? pathname
       : '';
 
-  const [ value, setValue ] = React.useState(currLocation);
+  const [value, setValue] = React.useState(currLocation);
   const dispatch = useDispatch();
   const { i18n } = useTranslation();
   const navigate = useNavigate();
@@ -54,7 +54,7 @@ const MobileSportsBookSidebar = () => {
         ? pathname
         : '';
     setValue(path);
-  }, [ pathname ]);
+  }, [pathname]);
 
   const handleSportOnChange = (sportId) => {
     setSportsFilterListDialog(true);
@@ -64,7 +64,7 @@ const MobileSportsBookSidebar = () => {
 
   useEffect(() => {
     dispatch(getSportsStart());
-  }, [ dispatch ]);
+  }, [dispatch]);
 
   return (
     <MobileSportsBookSidebarWrapper>
@@ -79,25 +79,25 @@ const MobileSportsBookSidebar = () => {
           >
             <Tab
               onClick={() => handleChange('/sportsbook')}
-              icon={<HomeIcon />}
+              // icon={<HomeIcon />}
               label="Sports Home"
               value="/sportsbook"
             />
             <Tab
               onClick={() => handleChange('/sportsbook/live')}
-              icon={<LiveIcon />}
+              // icon={<LiveIcon />}
               label="Live Now"
               value="/sportsbook/live"
             />
             <Tab
               onClick={() => handleChange('/sportsbook/mybets')}
-              icon={<BetslipIcon />}
+              // icon={<BetslipIcon />}
               label="My Bets"
               value="/sportsbook/mybets"
             />
             <Tab
               onClick={() => handleChange('/sportsbook/favourites')}
-              icon={<FavoritesIcon />}
+              // icon={<FavoritesIcon />}
               label="Favorites"
               value="/sportsbook/favourites"
             />
@@ -113,10 +113,8 @@ const MobileSportsBookSidebar = () => {
                       key={sport?.sportId}
                       value={sport?.sportId}
                       onClick={() => handleSportOnChange(sport?.sportId)}
-                      icon={
-                        sport?.imageUrl ? <img src={sport?.imageUrl} alt="" height="24" width="24" /> : <BaseballIcon />
-                      }
-                      label={sport?.sportName?.[ i18n.language ]}
+                      icon={sport?.imageUrl ? <img src={sport?.imageUrl} alt="" height="24" width="24" /> : ''}
+                      label={sport?.sportName?.[i18n.language]}
                     />
                   ))
                 : null
@@ -125,14 +123,14 @@ const MobileSportsBookSidebar = () => {
         </Box>
       </Box>
 
-      <CustomDialog dialogOpen={dialogOpen} handleDialogClose={() => setSportsFilterListDialog()}>
+      <CustomModalDialog open={dialogOpen} onClose={() => setSportsFilterListDialog()}>
         <Typography variant="h1" className="dialog-title">
           Sportsbook Filter
         </Typography>
         <Box mb={0.5}>
           <SportsFilterList />
         </Box>
-      </CustomDialog>
+      </CustomModalDialog>
     </MobileSportsBookSidebarWrapper>
   );
 };

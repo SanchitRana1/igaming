@@ -1,276 +1,303 @@
 import { Box, styled } from '@mui/material';
 
-const SportsBookSidebarWrapper = styled(Box)(({ theme }) => ({
+const SportsBookSidebarWrapper = styled(Box)({
   width: '100%',
-  maxWidth: theme.spacing(16.25),
-  height: `calc(100dvh - ${ theme.spacing(6.375) })`,
-  borderRadius: theme.spacing(0.5),
+  maxWidth: '130px', // 16.25 * 8 = 130px
+  height: 'calc(100dvh - 51px)',
+  borderRadius: '4px',
   overflow: 'hidden auto',
-  paddingBottom: theme.spacing(1.5),
+  paddingBottom: '12px',
   position: 'sticky',
-  top: theme.spacing(6.375),
+  top: '51px',
   scrollbarWidth: 'none',
+
   '& .sportsbook-sidebar-wrap': {
-    '& .sportsbook-sidenav-box': {
-      '&:not(:last-child)': {
-        marginBottom: theme.spacing(1.75),
-      },
+    '& .sportsbook-sidenav-box:not(:last-child)': {
+      marginBottom: '14px',
     },
+
     '& .sportsbook-nav-btn': {
       width: '100%',
-      backgroundColor: theme.palette.solidColor.light,
-      borderLeft: `2px solid ${ theme.palette.border.transparent }`,
-      borderRadius: theme.spacing(0.5),
+      backgroundColor: '#F5F5F5',
+      borderLeft: '2px solid transparent',
+      borderRadius: '4px',
       textTransform: 'capitalize',
       display: 'flex',
       justifyContent: 'flex-start',
       alignItems: 'center',
-      gap: theme.spacing(0.875),
-      padding: theme.spacing(1.05, 1, 0.75, 1),
-      margin: theme.spacing(0, 0, 0.25, 0),
+      gap: '7px',
+      padding: '8px 8px 6px 8px',
+      marginBottom: '2px',
       textDecoration: 'none',
-      color: theme.palette.typographyText.textMain,
+      color: '#1C1C1C',
+
       '& .icon-box': {
-        width: theme.spacing(1.5),
-        height: theme.spacing(1.5),
+        width: '12px',
+        height: '12px',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
+
         '& svg': {
-          width: theme.spacing(1.5),
-          height: theme.spacing(1.5),
-          fill: theme.palette.typographyText.textMain,
+          width: '12px',
+          height: '12px',
+          fill: '#1C1C1C',
         },
       },
+
       '& .text': {
         fontFamily: 'Aeonik-Regular',
-        fontSize: theme.spacing(0.875),
-        lineHeight: theme.spacing(0.875),
+        fontSize: '7px',
+        lineHeight: '7px',
       },
+
       '&:hover': {
-        backgroundColor: theme.palette.solidColor.light,
-        borderLeft: `2px solid ${ theme.palette.border.transparent }`,
+        backgroundColor: '#F5F5F5',
+        borderLeft: '2px solid transparent',
       },
+
       '&.active, &.selected': {
-        color: theme.palette.typographyText.text_08,
-        backgroundColor: theme.palette.solidColor.solidColor_03,
-        borderLeft: `2px solid ${ theme.palette.typographyText.text_08 }`,
+        color: '#111',
+        backgroundColor: '#EAEAEA',
+        borderLeft: '2px solid #111',
+
         '& svg': {
-          fill: theme.palette.typographyText.text_08,
+          fill: '#111',
         },
       },
     },
+
     '& .MuiAccordion-root': {
-      backgroundColor: theme.palette.solidColor.light,
-      backgroundImage: 'none',
-      borderLeft: `2px solid ${ theme.palette.border.transparent }`,
-      borderRadius: theme.spacing(0.5),
-      boxShadow: theme.customShadows[ 0 ],
-      margin: theme.spacing(0, 0, 0.25, 0),
+      backgroundColor: '#F5F5F5',
+      borderLeft: '2px solid transparent',
+      borderRadius: '4px',
+      boxShadow: 'none',
+      marginBottom: '2px',
+
       '&::before': {
         display: 'none',
       },
+
       '&.Mui-expanded': {
-        backgroundColor: theme.palette.solidColor.solidColor_03,
-        borderLeft: `2px solid ${ theme.palette.border.border_05 }`,
-        margin: theme.spacing(0, 0, 0.25, 0),
+        backgroundColor: '#EAEAEA',
+        borderLeft: '2px solid #D0D0D0',
       },
+
       '& .MuiAccordionSummary-root': {
         minHeight: 'unset',
-        padding: theme.spacing(0.75, 1),
+        padding: '6px 8px',
+
         '&.Mui-expanded': {
           minHeight: 'unset',
         },
+
         '& .MuiAccordionSummary-content': {
           display: 'flex',
           justifyContent: 'flex-start',
           alignItems: 'center',
-          gap: theme.spacing(0.875),
-          margin: theme.spacing(0),
+          gap: '7px',
+          margin: '0',
+
           '& .icon-box': {
-            width: theme.spacing(1.5),
-            height: theme.spacing(1.5),
+            width: '12px',
+            height: '12px',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
+
             '& svg': {
-              width: theme.spacing(1.5),
-              height: theme.spacing(1.5),
-              fill: theme.palette.typographyText.textMain,
+              width: '12px',
+              height: '12px',
+              fill: '#1C1C1C',
             },
           },
+
           '& .text': {
             fontFamily: 'Aeonik-Regular',
-            color: theme.palette.typographyText.textMain,
-            fontSize: theme.spacing(0.875),
-            lineHeight: theme.spacing(0.875),
+            color: '#1C1C1C',
+            fontSize: '7px',
+            lineHeight: '7px',
           },
+
           '&.Mui-expanded': {
-            margin: theme.spacing(0),
+            margin: '0',
           },
         },
       },
+
       '& .MuiAccordionDetails-root': {
-        maxHeight: theme.spacing(21.5),
+        maxHeight: '172px',
         overflowY: 'auto',
-        padding: theme.spacing(0),
+        padding: '0',
       },
     },
   },
-  [ theme.breakpoints.down('ml') ]: {
-    top: theme.spacing(6.875),
-  },
-}));
 
-const MobileSportsBookSidebarWrapper = styled(Box)(({ theme }) => ({
+  '@media (max-width: 1400px)': {
+    top: '55px',
+  },
+});
+
+const MobileSportsBookSidebarWrapper = styled(Box)({
   '& .mobile-sportsbook-sidebar-wrap': {
-    borderBottom: `1px solid ${ theme.palette.button.dark }`,
-    padding: theme.spacing(0, 1.75),
-    margin: theme.spacing(0, -1.75),
+    borderBottom: '1px solid #2C2C2C',
+    padding: '0 14px',
+    margin: '0 -14px',
+
     '& .mobile-sportsbook-sidenav-box': {
       '& .MuiTabs-root': {
         '& .MuiTabScrollButton-root': {
-          backgroundColor: theme.palette.button.dark,
-          borderRadius: theme.spacing(0.25),
-          color: theme.palette.button.contrastTextActive,
+          backgroundColor: '#2C2C2C',
+          borderRadius: '2px',
+          color: '#FFFFFF',
+
           '&.MuiTabScrollButton-horizontal': {
-            width: theme.spacing(1.25),
-            height: theme.spacing(2.625),
-            marginTop: 'auto',
-            marginBottom: 'auto',
-            '&:first-of-type': {
-              marginRight: theme.spacing(0.5),
-            },
-            '&:last-of-type': {
-              marginLeft: theme.spacing(0.5),
-            },
+            width: '10px',
+            height: '21px',
+            margin: 'auto 0',
+            '&:first-of-type': { marginRight: '4px' },
+            '&:last-of-type': { marginLeft: '4px' },
           },
+
           '&.MuiTabScrollButton-vertical': {
-            height: theme.spacing(1.25),
-            '&:first-of-type': {
-              marginTop: theme.spacing(0.5),
-            },
-            '&:last-of-type': {
-              marginBottom: theme.spacing(0.5),
-            },
+            height: '10px',
+            '&:first-of-type': { marginTop: '4px' },
+            '&:last-of-type': { marginBottom: '4px' },
           },
+
           '&.Mui-disabled': {
             display: 'none',
           },
         },
+
         '& .MuiTabs-flexContainer': {
-          gap: theme.spacing(0.313),
+          gap: '2.5px',
         },
+
         '& .MuiTab-root': {
           minHeight: 'unset',
-          backgroundColor: theme.palette.solidColor.transparent,
+          backgroundColor: 'transparent',
           fontFamily: 'Aeonik-Bold',
-          color: theme.palette.typographyText.textLight,
-          fontSize: theme.spacing(0.75),
-          lineHeight: theme.spacing(1),
-          letterSpacing: theme.spacing(0.063),
+          color: '#888',
+          fontSize: '6px',
+          lineHeight: '8px',
+          letterSpacing: '0.5px',
           textTransform: 'uppercase',
-          padding: theme.spacing(1, 0.75),
+          padding: '8px 6px',
+
           '& svg': {
-            width: theme.spacing(1.25),
-            height: theme.spacing(1.25),
-            fill: theme.palette.typographyText.textLight,
-            marginBottom: theme.spacing(0.375),
+            width: '10px',
+            height: '10px',
+            fill: '#888',
+            marginBottom: '3px',
           },
+
           '&.Mui-selected': {
-            backgroundColor: theme.palette.solidColor.transparent,
-            color: theme.palette.typographyText.textActive,
+            backgroundColor: 'transparent',
+            color: '#FFF',
+
             '& svg': {
-              fill: theme.palette.typographyText.textActive,
+              fill: '#FFF',
             },
           },
         },
+
         '& .MuiTabs-indicator': {
-          backgroundColor: theme.palette.typographyText.textActive,
+          backgroundColor: '#FFF',
         },
       },
+
       '& .MuiDivider-root': {
-        borderColor: theme.palette.button.dark,
-        margin: theme.spacing(1),
+        borderColor: '#2C2C2C',
+        margin: '8px',
       },
     },
   },
-  [ theme.breakpoints.down('sm') ]: {
+
+  '@media (max-width: 600px)': {
     '& .mobile-sportsbook-sidebar-wrap': {
-      padding: theme.spacing(0, 1),
-      margin: theme.spacing(0, -1),
+      padding: '0 8px',
+      margin: '0 -8px',
     },
   },
-}));
+});
 
-const SportsFilterListWrapper = styled(Box)(({ theme }) => ({
+const SportsFilterListWrapper = styled(Box)({
   '& .heading-text': {
-    color: theme.palette.typographyText.textLight,
-    fontSize: theme.spacing(0.625),
+    color: '#888',
+    fontSize: '5px',
     fontWeight: '700',
-    lineHeight: theme.spacing(0.813),
-    letterSpacing: theme.spacing(0.063),
+    lineHeight: '6.5px',
+    letterSpacing: '0.5px',
     textTransform: 'uppercase',
-    margin: theme.spacing(0.625, 1.25, 0, 3.25),
+    margin: '5px 10px 0 26px',
   },
+
   '& .MuiList-root': {
-    maxHeight: 'unset',
     overflow: 'hidden',
-    padding: theme.spacing(0.625, 0),
+    padding: '5px 0',
+
     '& .MuiListItem-root': {
-      padding: theme.spacing(0),
+      padding: '0',
+
       '& .MuiListItemButton-root': {
         display: 'flex',
         alignItems: 'center',
-        gap: theme.spacing(0.75),
-        padding: theme.spacing(0.375, 1.25, 0.375, 3.25),
+        gap: '6px',
+        padding: '3px 10px 3px 26px',
+
         '& .MuiListItemAvatar-root': {
           minWidth: 'unset',
+
           '& .MuiAvatar-root': {
-            width: theme.spacing(1.25),
-            height: theme.spacing(1.25),
+            width: '10px',
+            height: '10px',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
+
             '& img': {
               width: '100%',
-              maxWidth: '100%',
               height: 'auto',
             },
           },
         },
+
         '& .MuiListItemText-root': {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: theme.spacing(0.75),
-          paddingRight: theme.spacing(2),
-          margin: theme.spacing(0),
+          gap: '6px',
+          paddingRight: '16px',
+          margin: '0',
+
           '& .MuiTypography-root': {
             fontFamily: 'Aeonik-Regular',
-            color: theme.palette.typographyText.textMain,
-            fontSize: theme.spacing(0.813),
-            lineHeight: theme.spacing(0.938),
+            color: '#1C1C1C',
+            fontSize: '6.5px',
+            lineHeight: '7.5px',
+
             '&.MuiListItemText-secondary': {
-              color: theme.palette.typographyText.textLight,
+              color: '#888',
             },
           },
         },
       },
+
       '& .MuiListItemSecondaryAction-root': {
-        right: theme.spacing(0.5),
+        right: '4px',
+
         '& .MuiFormControlLabel-root': {
-          marginRight: theme.spacing(0),
-          '& .MuiCheckbox-root': {
-            '& .svg': {
-              width: theme.spacing(1.125),
-              height: theme.spacing(1.125),
-            },
+          marginRight: '0',
+
+          '& .MuiCheckbox-root .svg': {
+            width: '9px',
+            height: '9px',
           },
         },
       },
     },
   },
-}));
+});
 
 export { SportsBookSidebarWrapper, MobileSportsBookSidebarWrapper, SportsFilterListWrapper };

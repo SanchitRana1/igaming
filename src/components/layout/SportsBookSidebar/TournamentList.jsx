@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { SportsFilterListWrapper } from './style';
-import CustomCheckbox from '../../common-ui/CustomCheckbox/CustomCheckbox';
+import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 import {
   closeEventsSocket,
   getMatchesStart,
@@ -63,15 +63,16 @@ const TournamentList = () => {
         {!loading ? (
           tournaments.length ? (
             tournaments.map((tournament) => {
-              const selectedTournament = selectedTournaments?.[ `${ tournament?.tournament_id }^${ selectedSportId }` ];
+              const selectedTournament = selectedTournaments?.[`${tournament?.tournament_id}^${selectedSportId}`];
               const isSelected = selectedTournament ? !selectedTournament?.loading : false;
 
               return (
                 <ListItem
                   key={tournament?.tournament_id}
                   secondaryAction={
-                    <CustomCheckbox
+                    <CustomTextField
                       disabled={!!selectedTournament?.loading}
+                      inputType="checkboxField"
                       checked={isSelected}
                       onChange={(e) => handleCheckboxChange(e, tournament)}
                       edge="end"
@@ -85,7 +86,11 @@ const TournamentList = () => {
                     <ListItemAvatar>
                       <Avatar src="/assets/images/stock-images/country-flags/popular.png" alt="Icon" />
                     </ListItemAvatar>
-                    <ListItemText primary={tournament?.tournament_name?.en} secondary={tournament?.count || ''} />
+                    <ListItemText
+                      className="nav-link"
+                      primary={tournament?.tournament_name?.en}
+                      secondary={tournament?.count || ''}
+                    />
                   </ListItemButton>
                 </ListItem>
               );
@@ -96,7 +101,7 @@ const TournamentList = () => {
             </Typography>
           )
         ) : (
-          [ ...Array(6).keys() ].map((item) => (
+          [...Array(6).keys()].map((item) => (
             <ListItem key={item}>
               <ListItemButton>
                 <ListItemAvatar>

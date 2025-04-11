@@ -2,7 +2,7 @@ import { Box, Button, CircularProgress, Grid, Typography } from '@mui/material';
 import React, { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Match from '../Home/Matches/Match';
-import { getSearchedMatchesStart } from '../../../redux-saga/sportsbook/matches/matches.redux';
+import { getSearchedMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 
 const Prematch = () => {
   const dispatch = useDispatch();
@@ -14,7 +14,7 @@ const Prematch = () => {
 
   useEffect(() => {
     pageNo.current = 1;
-  }, [ searchLoading ]);
+  }, [searchLoading]);
 
   const handleLoadMoreButton = () => {
     pageNo.current += 1;

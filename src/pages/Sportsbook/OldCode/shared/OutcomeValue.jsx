@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { oddConvertor } from '../../../helpers/sportsBookHelper';
+import { oddConvertor } from '../../../../helpers/sportsBookHelper';
 
 const OutcomeValue = ({ oddValue }) => {
   const oddFormat = useSelector((state) => state.UI.oddFormat);

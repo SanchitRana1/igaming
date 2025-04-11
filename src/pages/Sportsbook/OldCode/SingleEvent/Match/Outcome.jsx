@@ -2,12 +2,12 @@
 import React, { memo, useEffect, useRef } from 'react';
 import { Button, CircularProgress, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
-import { CrossCircleIcon } from '../../../../assets/icons';
-import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
+import { addOrRemoveToBetslip } from '../../../../../helpers/store-operations';
 import useOutcome from '../../hooks/useOutcome';
 import OutcomeValue from '../../shared/OutcomeValue';
 import usePrevious from '../../hooks/usePrevious';
-import { SPORT_ID_DRAW_OUTCOME } from '../../../../constants';
+import { SPORT_ID_DRAW_OUTCOME } from '../../../../../utils/constants';
+import CloseXIcon from '../../../../../assets/icons/Close-X';
 
 const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => {
   const singleEvent = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
@@ -64,7 +64,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ outcome?.odd ]);
+  }, [outcome?.odd]);
 
   if (
     SPORT_ID_DRAW_OUTCOME.includes(singleEvent?.sport?.providerSportId) &&
@@ -88,7 +88,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
     >
       {!isQuickBetLoading ? (
         quickBetError ? (
-          <CrossCircleIcon />
+          <CloseXIcon />
         ) : (
           <>
             <Typography variant="subtitle1">{oddName}</Typography>

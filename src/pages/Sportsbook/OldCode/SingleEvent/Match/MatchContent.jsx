@@ -4,23 +4,23 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import MatchDetail from './MatchDetail';
 import Markets from './Markets';
-import { compareInString, logData } from '../../../../helpers/helper';
+import { compareInString, logData } from '../../../../../helpers/helper';
 import MarketFilters from './MarketFilters';
-import { liveMatchSingleEvent, preMatchSingleEvent } from '../../../../utils/socket.config';
-import decompressSocketData from '../../../../helpers/decompressSocketData';
-import { updateSingleMatchMarket } from '../../../../helpers/sportsBookHelper';
-import sportsbookSocketInstance from '../../../../helpers/socketInstance';
-import logging from '../../../../utils/Logging';
-import { getSingleEventStart } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
-import { singleEventdisableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
+import { liveMatchSingleEvent, preMatchSingleEvent } from '../../../../../utils/socket.config';
+import decompressSocketData from '../../../../../helpers/decompressSocketData';
+import { updateSingleMatchMarket } from '../../../../../helpers/sportsBookHelper';
+import sportsbookSocketInstance from '../../../../../helpers/socketInstance';
+import logging from '../../../../../utils/Logging';
+import { getSingleEventStart } from '../../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
+import { singleEventdisableMarketAndOutcomes } from '../../../../../helpers/dashboardSocketHandler';
 
 const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
-  const [ matchDetails, setMatchDetails ] = useState(null);
+  const [matchDetails, setMatchDetails] = useState(null);
   const matchTransition = useRef(0);
-  const [ matchMarket, setMatchMarket ] = useState({
+  const [matchMarket, setMatchMarket] = useState({
     marketIds: [],
     markets: {},
   });
@@ -30,7 +30,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     socketPayload: null,
   });
   const isLive = compareInString(matchDetails?.status, '1');
-  const betStatus = isConnectionActive === false ? false : `${ matchDetails?.betStatus }` === '1';
+  const betStatus = isConnectionActive === false ? false : `${matchDetails?.betStatus}` === '1';
   const msgNumber = useRef(0);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       setMatchMarket((current) => ({ ...current, markets }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ isConnectionActive ]);
+  }, [isConnectionActive]);
 
   useEffect(() => {
     matchTransition.current = 0;
@@ -51,7 +51,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       markets: singleEventMarket,
       marketIds,
     });
-  }, [ singleEvent, singleEventMarket, marketIds ]);
+  }, [singleEvent, singleEventMarket, marketIds]);
 
   const socketHandler = useCallback((data) => {
     const decompressedData = decompressSocketData(data);
@@ -75,7 +75,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         window.history.replaceState(
           null,
           'Yeet',
-          `${ window.location.pathname }?matchId=${ singleEvent?.matchId }&isLive=true&providerMatchId=${ singleEvent?.providerMatchId }`
+          `${window.location.pathname}?matchId=${singleEvent?.matchId}&isLive=true&providerMatchId=${singleEvent?.providerMatchId}`
         );
         matchTransition.current = 1;
         return;
@@ -183,7 +183,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         socket.off(matchRoomId, () => {});
       }
     },
-    [ socketHandler ]
+    [socketHandler]
   );
 
   useEffect(() => {
@@ -193,8 +193,8 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     }
     if (singleEvent && Object.keys(singleEventMarket).length) {
       socketData.current.socket = sportsbookSocketInstance();
-      socketData.current.matchRoomId = `${ isLive ? liveMatchSingleEvent : preMatchSingleEvent }/${ singleEvent.sportId }${ singleEvent.tournamentId }${ singleEvent.matchId }`;
-      socketData.current.socketPayload = JSON.stringify([ socketData.current.matchRoomId ]);
+      socketData.current.matchRoomId = `${isLive ? liveMatchSingleEvent : preMatchSingleEvent}/${singleEvent.sportId}${singleEvent.tournamentId}${singleEvent.matchId}`;
+      socketData.current.socketPayload = JSON.stringify([socketData.current.matchRoomId]);
       socket = socketData.current.socket;
       matchRoomId = socketData.current.matchRoomId;
       socketPayload = socketData.current.socketPayload;
@@ -205,7 +205,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         roomActions(socket, matchRoomId, socketPayload, 'leaveroom');
       }
     };
-  }, [ singleEvent, isLive, singleEventMarket, roomActions ]);
+  }, [singleEvent, isLive, singleEventMarket, roomActions]);
 
   return matchDetails?.currentState !== 'ended' ? (
     <>

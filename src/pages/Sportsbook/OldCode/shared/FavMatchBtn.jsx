@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import React, { useEffect, useState } from 'react';
-import { FavoritesIcon } from '../../../assets/icons';
+// import { FavoritesIcon } from '../../../../assets/icons';
 // import session from '../../../utils/session';
 import { toggleSportsbookMatchFavBtn } from '../../../../helpers/store-operations';
 import FavMatchBtnWrapper from './style';
@@ -16,7 +16,7 @@ const FavMatchButton = ({ className = '', matchId = 0, favorite = false }) => {
     //   return checkFavMatchStatus(oldStatus, matchId) === checkFavMatchStatus(newStatus, matchId);
     // }
   );
-  const [ isFav, setIsFav ] = useState(favorite);
+  const [isFav, setIsFav] = useState(favorite);
 
   // useEffect(() => {
   //   const favGame = session.getSportsbookMatch(matchId);
@@ -26,11 +26,11 @@ const FavMatchButton = ({ className = '', matchId = 0, favorite = false }) => {
   // }, [ matchId ]);
 
   useEffect(() => {
-    if (`${ matchFavStatus?.matchId }` === `${ matchId }`) {
+    if (`${matchFavStatus?.matchId}` === `${matchId}`) {
       setIsFav(!!matchFavStatus?.favStatus);
       // session.addSportsbookMatch(matchId, status);
     }
-  }, [ dispatch, matchFavStatus, matchId ]);
+  }, [dispatch, matchFavStatus, matchId]);
 
   return (
     <FavMatchBtnWrapper
@@ -38,7 +38,7 @@ const FavMatchButton = ({ className = '', matchId = 0, favorite = false }) => {
       className={className}
       active={isFav ? 1 : 0}
     >
-      <FavoritesIcon />
+      {/* <FavoritesIcon /> */}Fav
     </FavMatchBtnWrapper>
   );
 };

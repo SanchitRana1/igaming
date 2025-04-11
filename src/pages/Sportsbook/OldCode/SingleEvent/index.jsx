@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { ExtramarketWrapper } from './style';
+// import { ExtramarketWrapper } from './style';
 // import MatchSlider from './MatchSlider/MatchSlider';
-import { getSingleEventStart } from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
+import { getSingleEventStart } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import Match from './Match';
 
 const SingleEvent = () => {
@@ -22,13 +22,12 @@ const SingleEvent = () => {
     }
     // dispatch(closeSingleEventSocket());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ matchId ]);
+  }, [matchId]);
 
   return (
-    <ExtramarketWrapper>
-      {/* <MatchSlider /> */}
-      <Match navigate={navigate} />
-    </ExtramarketWrapper>
+    // <ExtramarketWrapper>
+    <Match navigate={navigate} />
+    // </ExtramarketWrapper>
   );
 };
 

@@ -1,7 +1,7 @@
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Grid, Skeleton } from '@mui/material';
 import React from 'react';
-import { CaretDownIcon } from '../../../../assets/icons';
-import { ExtraMarketGridWrapper } from '../style';
+// import { CaretDownIcon } from '../../../../assets/icons';
+// import { ExtraMarketGridWrapper } from '../style';
 
 const MarketLoader = () => (
   <>
@@ -9,12 +9,12 @@ const MarketLoader = () => (
       <AccordionSummary aria-controls="panel1-content" id="panel1-header">
         <Box className="text-box">
           <Skeleton width="10rem" />
-          <CaretDownIcon />
+          CaretDownIcon{' '}
         </Box>
       </AccordionSummary>
       <AccordionDetails>
-        <ExtraMarketGridWrapper>
-          {[ ...Array(3).keys() ].map((item) => (
+        <>
+          {[...Array(3).keys()].map((item) => (
             <Grid key={item} className="market-grid-body">
               <Button>
                 <Skeleton width="100%" />
@@ -27,19 +27,19 @@ const MarketLoader = () => (
               </Button>
             </Grid>
           ))}
-        </ExtraMarketGridWrapper>
+        </>
       </AccordionDetails>
     </Accordion>
     <Accordion defaultExpanded>
       <AccordionSummary aria-controls="panel1-content" id="panel1-header">
         <Box className="text-box">
           <Skeleton width="10rem" />
-          <CaretDownIcon />
+          CaretDownIcon{' '}
         </Box>
       </AccordionSummary>
       <AccordionDetails>
-        <ExtraMarketGridWrapper>
-          {[ ...Array(5).keys() ].map((item) => (
+        <>
+          {[...Array(5).keys()].map((item) => (
             <Grid key={item} className="market-grid-body two-column">
               <Button>
                 <Skeleton width="100%" />
@@ -49,7 +49,7 @@ const MarketLoader = () => (
               </Button>
             </Grid>
           ))}
-        </ExtraMarketGridWrapper>
+        </>
       </AccordionDetails>
     </Accordion>
   </>

@@ -1,8 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from '@mui/material';
 import React, { memo } from 'react';
-import { getFormattedOutcomes, isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
-import { CaretDownIcon } from '../../../../assets/icons';
+import { getFormattedOutcomes, isAllOutcomesLocked } from '../../../../../helpers/sportsBookHelper';
+// import { CaretDownIcon } from '../../../../assets/icons';
 import Outcomes from './Outcomes';
 
 const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column, marketName, specifier }) => {
@@ -18,7 +18,7 @@ const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column,
       <AccordionSummary aria-controls="panel1-content" id="panel1-header">
         <Box className="text-box">
           <Typography variant="subtitle1">{marketName || ''}</Typography>
-          <CaretDownIcon />
+          CaretDownIcon{' '}
         </Box>
       </AccordionSummary>
       <AccordionDetails>
