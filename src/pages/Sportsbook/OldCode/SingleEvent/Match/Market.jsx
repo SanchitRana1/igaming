@@ -21,6 +21,7 @@ const Market = ({ market, isLive, betStatus }) => {
         is2Column={is2Column}
         marketName={marketName}
         specifier={specifier}
+        index={index}
       />
     );
   });

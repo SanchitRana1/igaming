@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { Button, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { addOrRemoveToBetslip } from '../../../../../helpers/store-operations';
 import useOutcome from '../../hooks/useOutcome';
@@ -8,14 +8,14 @@ import OutcomeValue from '../../shared/OutcomeValue';
 import usePrevious from '../../hooks/usePrevious';
 import { SPORT_ID_DRAW_OUTCOME } from '../../../../../utils/constants';
 import CloseXIcon from '../../../../../assets/icons/Close-X';
+import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
 
-const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => {
+const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, isMarketActive, outcomeslength }) => {
   const singleEvent = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(outcome, is2Column, singleEvent, isLive);
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();
-
   useEffect(() => {
     const clearClasses = () => {
       if (btnRef.current.classList.contains('animation-green')) {
@@ -72,35 +72,49 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
     market?.matchMarket?.providerMarketId === '1'
   ) {
     return (
-      <Button key={outcome?.outcomeId} className="dash-outcome-btn" disabled>
-        <Typography variant="subtitle1">—</Typography>
-      </Button>
+      <CustomButton key={outcome?.outcomeId} disabled>
+        <Typography variant="span">—</Typography>
+      </CustomButton>
     );
   }
 
   return outcome?.active && betStatus && isMarketActive ? (
-    <Button
-      disabled={quickBetError || isQuickBetLoading}
-      ref={btnRef}
-      onClick={() => addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)}
-      key={outcome?.outcomeId}
-      className={isQuickBetLoading || isActive || quickBetError ? 'selected' : ''}
-    >
-      {!isQuickBetLoading ? (
-        quickBetError ? (
-          <CloseXIcon />
-        ) : (
-          <>
-            <Typography variant="subtitle1">{oddName}</Typography>
-            <Typography variant="subtitle2">
-              <OutcomeValue oddValue={outcome?.odd} />
+    <Box className="sportsbook-markets-odds-grid">
+      <Box className="odds-btn-box">
+        {outcomeslength < 3 && (
+          <Box className="odds-labels-box">
+            <Typography variant="h6" className="odds-label-text">
+              {oddName}
             </Typography>
-          </>
-        )
-      ) : (
-        <CircularProgress />
-      )}
-    </Button>
+          </Box>
+        )}
+
+        <CustomButton
+          buttonType="quaternary"
+          fullWidth
+          disabled={quickBetError || isQuickBetLoading}
+          ref={btnRef}
+          onClick={() => addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)}
+          key={outcome?.outcomeId}
+          className={isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}
+        >
+          {!isQuickBetLoading ? (
+            quickBetError ? (
+              <CloseXIcon />
+            ) : (
+              <>
+                <Typography component="span">{oddName}</Typography>
+                <Typography component="span" className="odds-value-text">
+                  <OutcomeValue oddValue={outcome?.odd} />
+                </Typography>
+              </>
+            )
+          ) : (
+            <CircularProgress />
+          )}
+        </CustomButton>
+      </Box>
+    </Box>
   ) : null;
 };
 

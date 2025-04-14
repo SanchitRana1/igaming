@@ -1,27 +1,30 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from '@mui/material';
-import React, { memo } from 'react';
+import React, { memo, useState } from 'react';
 import { getFormattedOutcomes, isAllOutcomesLocked } from '../../../../../helpers/sportsBookHelper';
 // import { CaretDownIcon } from '../../../../assets/icons';
 import Outcomes from './Outcomes';
+import CustomAccordion from '../../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 
-const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column, marketName, specifier }) => {
+const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column, marketName, specifier, index }) => {
   const isOutcomesLocked = isAllOutcomesLocked(market.outcome);
   const formattedOutcomes = getFormattedOutcomes(market.outcome, is2Column, true, specifier);
+  const panelId = `panel_SportsbookMarkets_${index}`;
+  const [expandedPanels, setExpandedPanels] = useState([panelId]);
 
+  const handleToggle = (id) => {
+    setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
+  };
   if (!formattedOutcomes.length) {
     return null;
   }
-
   return isMarketActive && !isOutcomesLocked ? (
-    <Accordion defaultExpanded>
-      <AccordionSummary aria-controls="panel1-content" id="panel1-header">
-        <Box className="text-box">
-          <Typography variant="subtitle1">{marketName || ''}</Typography>
-          CaretDownIcon{' '}
-        </Box>
-      </AccordionSummary>
-      <AccordionDetails>
+    <CustomAccordion
+      key={panelId}
+      panelId={panelId}
+      expanded={expandedPanels.includes(panelId)}
+      onChange={() => handleToggle(panelId)}
+      titleText={marketName}
+      accordionContent={
         <Outcomes
           isMarketActive={isMarketActive}
           market={market}
@@ -31,8 +34,8 @@ const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column,
           isLive={isLive}
           betStatus={betStatus}
         />
-      </AccordionDetails>
-    </Accordion>
+      }
+    />
   ) : null;
 };
 

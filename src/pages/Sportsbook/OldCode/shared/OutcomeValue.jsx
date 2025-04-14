@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { Typography } from '@mui/material';
 import { oddConvertor } from '../../../../helpers/sportsBookHelper';
 
 const OutcomeValue = ({ oddValue }) => {
@@ -7,7 +8,11 @@ const OutcomeValue = ({ oddValue }) => {
   const oddConverted = oddConvertor(oddFormat, oddValue);
 
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  return <>{oddConverted || ''}</>;
+  return (
+    <Typography component="span" className="odds-value-text">
+      {oddConverted}
+    </Typography>
+  );
 };
 
 export default OutcomeValue;

@@ -1,15 +1,15 @@
 import React from 'react';
-import { Button, Grid, SvgIcon } from '@mui/material';
+import { Box, Button, SvgIcon } from '@mui/material';
 // import { ExtraMarketGridWrapper } from '../style';
 import Outcome from './Outcome';
 
 const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  <>
+  <Box className={`sportsbook-markets-odds-container ${is2Column ? 'two-column' : ''}`}>
     {outcomes?.length ? (
       outcomes?.map((outcomeArr, index) => (
         // eslint-disable-next-line react/no-array-index-key
-        <Grid key={index} className={`market-grid-body ${is2Column ? 'two-column' : ''}`}>
+        <React.Fragment key={index}>
           {outcomeArr?.map((outcome) => (
             <Outcome
               key={`${outcome.outcomeId}-${outcome.providerOutcomeId}-${outcome.matchMarketId}`}
@@ -20,9 +20,10 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
               betStatus={betStatus}
               isLive={isLive}
               isMarketActive={isMarketActive}
+              outcomeslength={outcomes?.length}
             />
           ))}
-        </Grid>
+        </React.Fragment>
       ))
     ) : (
       <>
@@ -37,7 +38,7 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
         </Button>
       </>
     )}
-  </>
+  </Box>
 );
 
 export default Outcomes;

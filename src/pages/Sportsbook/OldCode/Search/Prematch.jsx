@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, Grid, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Typography } from '@mui/material';
 import React, { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Match from '../Home/Matches/Match';
@@ -36,13 +36,11 @@ const Prematch = () => {
           <CircularProgress />
         </Box>
       ) : searchedMatches.length ? (
-        <Grid container>
+        <>
           {searchedMatches.map((match) => (
-            <Grid key={match?.matchId} lg={3} sm={12} md={4} padding={0.3} width="100%" item>
-              <Match match={match} />
-            </Grid>
+            <Match match={match} />
           ))}
-        </Grid>
+        </>
       ) : (
         <Typography variant="p" className="not-found">
           Matches not Found
