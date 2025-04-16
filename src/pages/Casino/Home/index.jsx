@@ -5,7 +5,7 @@ import { Box } from '@mui/material';
 import PromoBannerSection from '@component/Common_Sections/PromoBannerSection';
 import CustomSearchField from '@component/Common_UI/CustomSearchField';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
-import BetsTableSection from '@component/Common_Sections/BetsTableSection';
+// import BetsTableSection from '@component/Common_Sections/BetsTableSection';
 import { toggleSignUpModal } from '@reduxSaga/UI/UI.redux';
 import HomeIcon from '@assets/icons/Home';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
@@ -17,6 +17,8 @@ import { formatName } from '@helpers/helper';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
 import CasinoHomeWrapper from './style';
 import promoBannerTextContent from '../../../components/Common_Sections/PromoBannerSection/constant';
+// import LiveCasinoBets from './OldCode/LiveCasinoBets';
+import BetsTableSection from '../BetsTableSection';
 
 const Home = () => {
   const location = useLocation();
@@ -161,6 +163,7 @@ const Home = () => {
             <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
             <BetsTableSection />
+            {/* <LiveCasinoBets/> */}
           </Box>
         </Box>
       </Box>
