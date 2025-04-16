@@ -1,18 +1,15 @@
-import React from 'react'
-import { Box } from '@mui/material'
-import SportsbookMarketsWrapper from './style'
+import React from 'react';
+import { Box } from '@mui/material';
+import SportsbookMarketsWrapper from './style';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import MainMarketsTabContent from './components/MarketsTabContent/MainMarketsTabContent';
 
 const linkGamesTab = [
-  { label: 'Main', href: '/'},
+  { label: 'Main', href: '/' },
   { label: 'Asian Lines', href: '/' },
 ];
-const linkGamesTabPanel = [
-  { content: <MainMarketsTabContent /> },
-  { content: '456' },
-];
+const linkGamesTabPanel = [{ content: <MainMarketsTabContent /> }, { content: <MainMarketsTabContent /> }];
 
 const SportsbookMarkets = () => {
   console.log();
@@ -29,7 +26,7 @@ const SportsbookMarkets = () => {
         </Box>
       </Box>
     </SportsbookMarketsWrapper>
-  )
-}
+  );
+};
 
-export default SportsbookMarkets
+export default SportsbookMarkets;

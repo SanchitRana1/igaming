@@ -26,7 +26,7 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
   return (
     <GameCardWrapper className="game-card">
       <Box className="game-img-box">
-        <img src={gameImgSrc || "../../../../public/assets/images/stock-images/default-game-img.webp"} alt="Game" />
+        <img src={gameImgSrc || '/assets/images/stock-images/default-game-img.webp'} alt="Thumbnail" />
 
         {gameRankNumber && (
           <Box className="game-rank-box">

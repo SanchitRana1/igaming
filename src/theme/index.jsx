@@ -68,6 +68,10 @@ const theme = createTheme({
       main: 'rgb(89, 115, 158)',
       mainOpacity: '89, 115, 158',
     },
+    metallicBlue: {
+      main: 'rgb(59, 85, 128)',
+      mainOpacity: '59, 85, 128',
+    },
     caribbeanGreen: {
       main: 'rgb(24, 213, 156)',
       mainOpacity: '24, 213, 156',
@@ -149,7 +153,7 @@ const theme = createTheme({
     sideNavBarWidth: '4.25rem',
     sideNavBarWidthExpand: '15rem',
     mobileNavbarHeight: '4rem',
-    betSlipWidth: '15rem',
+    betSlipWidth: '20rem',
     containerWidth: '86.25rem',
   },
 });
