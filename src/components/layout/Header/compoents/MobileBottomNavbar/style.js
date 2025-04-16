@@ -8,7 +8,7 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
-  zIndex: 50,
+  zIndex: 53,
   position: 'fixed',
   left: theme.spacing(0),
   bottom: theme.spacing(0),
@@ -36,6 +36,7 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
         alignItems: 'center',
         flexDirection: 'column',
         gap: theme.spacing(0.25),
+        cursor: 'pointer',
         padding: theme.spacing(0.75, 0.25),
         position: 'relative',
         transition: '200ms all ease-in-out',
@@ -56,17 +57,17 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
           transform: 'translate(-50%, -50%)',
           transition: '200ms all ease-in-out',
         },
-      
+
         '.icon-box': {
           width: theme.spacing(1.125),
           height: theme.spacing(1.125),
 
-          'svg': {
+          svg: {
             width: 'inherit',
             height: 'inherit',
             fill: 'var(--nav-link-color)',
             transition: '200ms all ease-in-out',
-          }
+          },
         },
 
         '.text': {
@@ -83,13 +84,13 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
           transition: '200ms all ease-in-out',
         },
 
-        '&.active': {          
+        '&.active': {
           '&::before': {
             opacity: '0.75',
-          }
-        }
-      }
-    }
+          },
+        },
+      },
+    },
   },
 }));
 

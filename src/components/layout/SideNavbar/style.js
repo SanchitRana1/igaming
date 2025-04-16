@@ -37,13 +37,6 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         display: 'flex',
         alignItems: 'center',
         zIndex: 1,
-
-        button: {
-          width: `${theme.spacing(2.75)} !important`,
-          minWidth: `${theme.spacing(2.75)} !important`,
-          height: `${theme.spacing(2.75)} !important`,
-          borderRadius: `${theme.spacing(1.375)} !important`,
-        },
       },
 
       '.btn-grp-box': {
@@ -467,8 +460,12 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
     '.sidenavbar-wrap': {
       '.sidenavbar-header': {
         height: theme.layoutComponent.headerHeightSmall,
-      }
-    }
+      },
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    height: `calc(100dvh - ${theme.layoutComponent.mobileNavbarHeight})`,
   },
 }));
 

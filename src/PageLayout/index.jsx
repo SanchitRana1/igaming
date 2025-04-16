@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Box, useTheme, useMediaQuery } from '@mui/material';
 import { Outlet } from 'react-router-dom';
-// import BetSlip from '../components/layout/Footer/BetSlip';
+import BetSlip from '../components/layout/BetSlip';
 import SideNavbar from '../components/layout/SideNavbar';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
@@ -12,26 +12,22 @@ const PageLayout = ({ className }) => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('xl'));
 
   const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(!isSmallScreen);
-  const [isBetSlipOpen, setIsBetSlipOpen] = useState(!isSmallScreen);
+  const [isBetSlipSidebarOpen, setIsBetSlipSidebarOpen] = useState(isSmallScreen);
 
   return (
     <PageLayoutWrapper className="page-layout">
-      {/* <BetSlip 
-        isBetSlipOpen={isBetSlipOpen} 
-        setIsBetSlipOpen={setIsBetSlipOpen} 
-      /> */}
-      
-      <SideNavbar 
-        isSideNavbarOpen={isSideNavbarOpen} 
-        setIsSideNavbarOpen={setIsSideNavbarOpen} 
-      />
-      
-      <Header 
-        onBetSlipToggle={() => setIsBetSlipOpen(!isBetSlipOpen)} 
-        className={`${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${isBetSlipOpen ? '' : ''} `} 
+      <BetSlip isBetSlipSidebarOpen={isBetSlipSidebarOpen} setIsBetSlipSidebarOpen={setIsBetSlipSidebarOpen} />
+
+      <SideNavbar isSideNavbarOpen={isSideNavbarOpen} setIsSideNavbarOpen={setIsSideNavbarOpen} />
+
+      <Header
+        onBetSlipToggle={() => setIsBetSlipSidebarOpen(!isBetSlipSidebarOpen)}
+        className={`${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${isBetSlipSidebarOpen ? 'bet-slip-open' : ''} `}
       />
 
-      <Box className={`page-wrapper ${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${isBetSlipOpen ? '' : ''} ${className}`}>
+      <Box
+        className={`page-wrapper ${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${isBetSlipSidebarOpen ? 'bet-slip-open' : ''} ${className}`}
+      >
         <Box className="page-wrapper-inner">
           <Box className="page-container">
             <Outlet />
