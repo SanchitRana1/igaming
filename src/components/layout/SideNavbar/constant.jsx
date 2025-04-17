@@ -4,8 +4,8 @@ import FlagBrazil from '@stock-images/flag-brazil.webp';
 import HeartStrokeIcon from '@assets/icons/Heart-Stroke';
 import HomeIcon from '@assets/icons/Home';
 import AffiliateIcon from '@assets/icons/Affiliate';
-import RocketIcon from '@assets/icons/Rocket';
-import ChallengeIcon from '@assets/icons/Challenge';
+// import RocketIcon from '@assets/icons/Rocket';
+// import ChallengeIcon from '@assets/icons/Challenge';
 import DiamondIcon from '@assets/icons/Diamond';
 import SlotIcon from '@assets/icons/Slot';
 import LiveCasinoIcon from '@assets/icons/Live-Casino';
@@ -18,7 +18,7 @@ import ProviderIcon from '@assets/icons/Provider';
 import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
 import GiftBoxIcon from '../../../assets/icons/Gift-Box';
 import ShareIcon from '../../../assets/icons/Share';
-import BetIcon from '../../../assets/icons/Bet';
+// import BetIcon from '../../../assets/icons/Bet';
 import SettingIcon from '../../../assets/icons/Setting';
 import TransactionIcon from '../../../assets/icons/Transaction';
 
@@ -30,8 +30,8 @@ const sideNavBarContent = {
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
     { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
-    { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/rewards' },
-    { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/challenges' },
+    // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
+    // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },
   ],
 
   secondaryLinkContent: [
@@ -53,7 +53,7 @@ const sideNavBarContent = {
 
   myProfileLinkContent: [
     { linkIcon: <SettingIcon />, linkText: 'Profile', route: '/account/profile' },
-    { linkIcon: <BetIcon />, linkText: 'My Bets', route: '/my-bets' },
+    // { linkIcon: <BetIcon />, linkText: 'My Bets', route: '' },
     { linkIcon: <TransactionIcon />, linkText: 'Transactions', route: '/transactions' },
   ],
 

@@ -17,7 +17,7 @@ const useTransactions = () => {
     { label: 'Withdraw', value: 4 },
     { label: 'SportsBook', value: 0 },
     { label: 'Casino', value: 'casino' },
-    { label: 'bonus', value: 5 },
+    { label: 'Bonus', value: 5 },
   ];
 
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);

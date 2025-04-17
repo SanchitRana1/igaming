@@ -43,16 +43,27 @@ const DepositDetails = ({ transactions = [], loading, type }) => {
                 />
                 {type.value === 'casino' && (
                   <ListItemText
-                    primary={capitalizeFirstLetter(transaction?.actionType)}
+                    primary={
+                      <Typography
+                        color={
+                          ['win', 'Credit', 'Rollback'].includes(transaction?.actionType)
+                            ? 'success.main'
+                            : 'error.main'
+                        }
+                        fontWeight={300}
+                      >
+                        {capitalizeFirstLetter(transaction?.actionType)}
+                      </Typography>
+                    }
                     secondary={transaction?.moreDetails?.type}
                   />
                 )}
                 <ListItemText
                   primary={
                     <>
-                      <span className={transaction?.status === 'failed' ? 'color-red' : ''}>
+                      <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
                         {Number(transaction?.amount)?.toFixed(2)}
-                      </span>
+                      </Typography>
                       <img src={`${imgPath}dollar-yellow.webp`} alt="Coin" />
                     </>
                   }

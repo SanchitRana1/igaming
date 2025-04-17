@@ -174,12 +174,12 @@ export const casinoOptionList = [
   },
   {
     value: 'debit',
-    label: 'Debit',
+    label: 'Bet',
   },
-  {
-    value: 'refund',
-    label: 'Refund',
-  },
+  // {
+  //   value: 'refund',
+  //   label: 'Refund',
+  // },
   {
     value: 'rollback',
     label: 'Rollback',
