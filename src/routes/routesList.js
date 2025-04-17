@@ -109,7 +109,7 @@ const routesList = [
   {
     path: ROUTE_PATHS.VIEW_ALL_PAGE,
     component: ViewAll,
-    isPrivate: true,
+    isPrivate: false,
     showHeader: false,
     showFooter: false,
   },

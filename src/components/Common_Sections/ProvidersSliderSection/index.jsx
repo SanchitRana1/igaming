@@ -2,14 +2,14 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import ProvidersSliderWrapper from './style';
-import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+// import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 import providersSliderTextContent from './constant';
 
 const ProvidersSliderSection = ({
   headingIcon = providersSliderTextContent.headingIcon,
   headingText = providersSliderTextContent.headingText,
-  viewAllBtnText = providersSliderTextContent.viewAllBtnText,
+  // viewAllBtnText = providersSliderTextContent.viewAllBtnText,
   providersSlider = providersSliderTextContent.providersSlider,
 }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -38,7 +38,7 @@ const ProvidersSliderSection = ({
                   )}
 
                   <Box className="heading-btn-box">
-                    {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>}
+                    {/* {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>} */}
 
                     <Box className="slider-btn-box">
                       <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />

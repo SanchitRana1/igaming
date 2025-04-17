@@ -72,6 +72,7 @@ const profileSlice = createSlice({
         ...state.updateProfileLoader,
         [action.payload.type]: false,
       },
+      userData: { ...state.userData, ...action.payload.result },
     }),
     updateProfileFailure: (state, action) => ({
       ...state,

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -8,12 +8,15 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import SideMenuIcon from '@assets/icons/Side-Menu';
 import CasinoIcon from '@assets/icons/Casino';
 import SportsIcon from '@assets/icons/Sports';
+import { useSelector } from 'react-redux';
+import categoryIcons from '@page/ViewAll/constant';
 import sideNavBarContent from './constant';
 import LanguageSelector from './components/LanguageSelector';
 import useSideNavbar from './hooks/useSideNavbar';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import CustomTooltip from '../../Common_UI/CustomTooltip';
 import MyProfileDropdown from './components/MyProfileDropdown';
+import { formatName } from '../../../helpers/helper';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -24,12 +27,31 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const theme = useTheme();
   const { t } = useTranslation();
   const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
+  const { casinoGames } = useSelector((state) => state.casino.allGames);
+
   const location = useLocation();
 
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
   };
 
+  const casinoGamesTab = useMemo(
+    () => [
+      ...(casinoGames?.rows?.reduce((acc, game) => {
+        const { gameCategoryId, name } = game || {};
+        if (!gameCategoryId || acc.some((item) => item.categoryId === gameCategoryId)) return acc;
+
+        acc.push({
+          label: formatName(name?.en) || 'Unknown',
+          icon: categoryIcons[gameCategoryId],
+          categoryId: gameCategoryId,
+        });
+
+        return acc;
+      }, []) || []),
+    ],
+    [casinoGames?.rows, categoryIcons]
+  );
   const classNameCoinValue = coinValue < 0 ? 'minus-value' : 'plus-value';
 
   return (
@@ -209,12 +231,12 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               </Box>
 
               <Box component="ul" className="list-item-box">
-                {sideNavBarContent.gamesLinkContent.map((link) => (
-                  <Box component="li" className="list-item" key={link}>
-                    <NavLink to={link.route} className="nav-link">
-                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                {casinoGamesTab.map((category) => (
+                  <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}`}>
+                    <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
+                      <CustomTooltip placement="right" title={t(`${category.label}`)}>
                         <Box component="span" className="icon-box">
-                          {link.linkIcon}
+                          {category.icon}
                         </Box>
                       </CustomTooltip>
                       {isSideNavbarOpen ? (
@@ -225,7 +247,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           variants={slideVariants}
                           className="text"
                         >
-                          {link.linkText}
+                          {category.label}
                         </motion.span>
                       ) : null}
                     </NavLink>
