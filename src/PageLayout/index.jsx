@@ -12,7 +12,7 @@ const PageLayout = ({ className }) => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('xl'));
 
   const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(!isSmallScreen);
-  const [isBetSlipSidebarOpen, setIsBetSlipSidebarOpen] = useState(isSmallScreen);
+  const [isBetSlipSidebarOpen, setIsBetSlipSidebarOpen] = useState(false);
 
   return (
     <PageLayoutWrapper className="page-layout">
