@@ -9,9 +9,12 @@ import LandingWrapper from './style';
 // import PromoBannerSection from '../../components/Common_Sections/PromoBannerSection';
 // import promoBannerTextContent from '../../components/Common_Sections/PromoBannerSection/constant';
 import WinningListSliderSection from '../../components/Common_Sections/WinningListSliderSection';
+import LandingBannerSliderSection from '../../components/Common_Sections/LandingBannerSliderSection';
+import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
 
 const Landing = () => {
   const { landingBannerContent, landingSimpleBannerContent, vipContent } = landingPageTextContent;
+  const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
   const { openSignUpPopup, isLoggedIn } = useLandingHooks();
 
   return (
@@ -32,7 +35,9 @@ const Landing = () => {
               isButtonVisible={!isLoggedIn}
             />
 
-            <LandingSimpleBannerSection
+            <LandingBannerSliderSection bannerSlider={bannerSlider} sx={{ marginTop: '0 !important' }} />
+
+            {/* <LandingSimpleBannerSection
               titleText={landingSimpleBannerContent.content[0].titleText}
               btnText={landingSimpleBannerContent.content[0].btnText}
               characterImgSrc={landingSimpleBannerContent.content[0].characterImgSrc}
@@ -42,7 +47,7 @@ const Landing = () => {
               isButtonVisible={!isLoggedIn}
               buttonType="secondary"
               sx={{ marginTop: '0 !important' }}
-            />
+            /> */}
 
             {/* <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} /> */}
 
