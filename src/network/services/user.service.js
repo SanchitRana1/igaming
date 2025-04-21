@@ -48,7 +48,7 @@ export const deleteUsersMetaMaskId = () =>
   });
 
 export const getUserWallets = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/common/get-user-wallets', {
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-user-wallets', {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
       cache: false,

@@ -88,7 +88,7 @@ const userSlice = createSlice({
         state.activeWallet.totalAmount = action.payload?.totalBalance;
       }
       const activeWalletIndex = state.userWallets.findIndex((curr) =>
-        compareInString(curr.currency.id, action.payload?.currencyId)
+        compareInString(curr?.Currency?.id, action.payload?.currencyId)
       );
       if (activeWalletIndex !== -1) {
         state.userWallets[activeWalletIndex] = {
@@ -96,7 +96,7 @@ const userSlice = createSlice({
           totalAmount: action.payload?.totalBalance,
         };
       }
-      if (compareInString(state.activeWallet?.currency?.id, action.payload?.currencyId)) {
+      if (compareInString(state.activeWallet?.Currency?.id, action?.payload?.currencyId)) {
         state.walletAmount = convertCurrency({
           displayInFiat: state.displayInFiat,
           activeWallet: state.activeWallet,
@@ -223,11 +223,11 @@ const userSlice = createSlice({
       state.defaultCurrencyLoading = false;
       if (action.payload?.isFiat) {
         state.activeFiatWallet =
-          state.fiatWallets.find((item) => compareInString(item?.currency.id, action.payload?.currencyId)) ||
+          state.fiatWallets.find((item) => compareInString(item?.Currency?.id, action.payload?.currencyId)) ||
           initialState.activeFiatWallet;
       } else {
         state.activeWallet =
-          state.userWallets.find((item) => compareInString(item?.currency.id, action.payload?.currencyId)) ||
+          state.userWallets.find((item) => compareInString(item?.Currency?.id, action.payload?.currencyId)) ||
           initialState.activeWallet;
 
         state.walletAmount = convertCurrency({

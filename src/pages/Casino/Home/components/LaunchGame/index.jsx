@@ -23,17 +23,17 @@ const LaunchGame = () => {
   useEffect(() => {
     if (success !== 'LOGOUT_SUCCESS' && !userLoading) {
       // const isDemo = type === 'demo' || !userData;
-      // if (activeWallet?.currency?.code) {
-      gameRef.current = 1;
-      dispatch(
-        launchGameStart({
-          gameId: Number(gameId),
-          isDemo: false,
-          currencyCode: activeWallet?.currency?.code || 'USD',
-          currencyId: activeWallet?.currency?.id || '1',
-        })
-      );
-      // }
+      if (activeWallet?.Currency?.code) {
+        gameRef.current = 1;
+        dispatch(
+          launchGameStart({
+            gameId: Number(gameId),
+            isDemo: false,
+            currencyCode: activeWallet?.Currency?.code || 'USD',
+            currencyId: activeWallet?.currency?.id || '1',
+          })
+        );
+      }
     }
   }, [
     dispatch,
@@ -42,8 +42,8 @@ const LaunchGame = () => {
     type,
     userLoading,
     success,
-    activeWallet?.currency?.code,
-    activeWallet?.currency?.id,
+    activeWallet?.Currency?.code,
+    activeWallet?.Currency?.id,
   ]);
   const fullScreenHandler = () => {
     gameRef.current.requestFullscreen();

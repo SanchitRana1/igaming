@@ -17,6 +17,7 @@ import HeaderWrapper from './style';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 
 const Header = ({ className, onBetSlipToggle }) => {
   const theme = useTheme();
@@ -37,6 +38,7 @@ const Header = ({ className, onBetSlipToggle }) => {
     if (isLoggedIn) {
       dispatch(fetchUserStart());
     }
+    dispatch(getBannerListStart());
   }, [dispatch, isLoggedIn]);
 
   const handlePrivateSocketData = (event, data) => {

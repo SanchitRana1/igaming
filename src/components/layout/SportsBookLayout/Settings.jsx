@@ -13,21 +13,21 @@ const Settings = () => {
     if (settings && userWallets) {
       const maxBet =
         convertCurrency({
-          amount: Number(settings?.maxBet?.[ activeWallet?.currency?.code || '' ] || 100000),
+          amount: Number(settings?.maxBet?.[activeWallet?.Currency?.code || ''] || 100000),
           activeWallet,
           activeFiatWallet,
           displayInFiat,
         }).toFixed(9) || 0;
       const minBet =
         convertCurrency({
-          amount: Number(settings?.minBet?.[ activeWallet?.currency?.code || '' ] || 0),
+          amount: Number(settings?.minBet?.[activeWallet?.Currency?.code || ''] || 0),
           activeWallet,
           activeFiatWallet,
           displayInFiat,
         }).toFixed(9) || 0;
       const maxWin =
         convertCurrency({
-          amount: Number(settings?.maxWin?.[ activeWallet?.currency?.code || '' ] || 100000),
+          amount: Number(settings?.maxWin?.[activeWallet?.Currency?.code || ''] || 100000),
           activeWallet,
           activeFiatWallet,
           displayInFiat,
@@ -48,7 +48,7 @@ const Settings = () => {
   }, [
     settings,
     userWallets,
-    activeWallet?.currency?.code,
+    activeWallet?.Currency?.code,
     dispatch,
     activeFiatWallet,
     activeWallet,

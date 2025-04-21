@@ -199,7 +199,7 @@ function* getWalletWorker(action) {
   try {
     const data = yield getUserWallets();
     if (data) {
-      const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(data?.walletsData?.rows);
+      const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(data?.rows);
       yield put(
         getUserWalletsSuccess({
           isFiat: !!action.payload?.isFiat,
@@ -254,7 +254,7 @@ function* defaultCurrencyWorker(action) {
       );
     }
   } catch (error) {
-    yield put(setDefaultCurrencyFailure(error[ 0 ]?.description));
+    yield put(setDefaultCurrencyFailure(error[0]?.description));
     notifyError(error);
   }
 }
