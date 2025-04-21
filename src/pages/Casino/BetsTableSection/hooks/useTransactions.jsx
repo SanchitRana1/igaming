@@ -40,7 +40,7 @@ const useTransactions = () => {
   useEffect(() => {
     switch (activeTab) {
       case 0: {
-        dispatch(getAllCasinoBetsStart());
+        dispatch(getAllCasinoBetsStart({ isPage: 'bets' }));
         break;
       }
       case 1: {

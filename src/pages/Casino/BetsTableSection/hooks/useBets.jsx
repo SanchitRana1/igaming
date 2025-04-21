@@ -94,8 +94,8 @@ const useBets = ({ betData }) => {
                     el?.mapTo === 'user'
                       ? bet?.tierImage
                       : bet?.uptProviderImage
-                        ? bet?.uptProviderImage?.s1
-                        : bet?.thumbnailUrl?.s1 || '/assets/images/stock-images/table-game-thumbanil.png'
+                        ? bet?.uptProviderImage
+                        : bet?.thumbnailUrl || '/assets/images/stock-images/table-game-thumbanil.png'
                   }
                   alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                 />
