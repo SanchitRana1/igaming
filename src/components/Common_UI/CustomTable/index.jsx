@@ -1,5 +1,5 @@
 import React from 'react';
-import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import TableWrapper from './style';
 
 const CustomTable = ({ columns = [], data = [], stickyHeader }) => {
@@ -13,8 +13,8 @@ const CustomTable = ({ columns = [], data = [], stickyHeader }) => {
             <TableRow>
               {columns.length > 0 ? (
                 columns.map((column) => (
-                  <TableCell key={column.field} align={column.align || 'left'}>
-                    {column.headerName}
+                  <TableCell key={column.id} align={column?.align || 'left'}>
+                    <Stack direction="row">{column.label}</Stack>
                   </TableCell>
                 ))
               ) : (
@@ -27,8 +27,8 @@ const CustomTable = ({ columns = [], data = [], stickyHeader }) => {
               data.map((row) => (
                 <TableRow key={row}>
                   {columns.map((column) => (
-                    <TableCell key={column.field} align={column.align || 'left'}>
-                      {row[column.field] ?? '-'}
+                    <TableCell key={column.id} align={column?.align || 'left'}>
+                      <Stack direction="row">{row[column.id] ?? '-'}</Stack>
                     </TableCell>
                   ))}
                 </TableRow>

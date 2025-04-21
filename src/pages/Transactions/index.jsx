@@ -16,7 +16,7 @@ import useTransactions from './hooks/useTransactions';
 
 const TransactionsSection = () => {
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
   const { t } = useTranslation();
   const {
     activeTab,

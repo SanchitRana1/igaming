@@ -6,12 +6,12 @@ import PageHeadingSection from '@component/Common_Sections/PageHeadingSection';
 import CustomSearchField from '@component/Common_UI/CustomSearchField';
 import CustomGameCard from '@component/Common_UI/CustomGameCard';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
-import BetsTableSection from '@component/Common_Sections/BetsTableSection';
 import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
 import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import useFetchGames from './useFetchGames';
 import ViewAllWrapper from './style';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
+import BetsTableSection from '../BetsTableSection';
 
 const cardAnimation = {
   initial: {

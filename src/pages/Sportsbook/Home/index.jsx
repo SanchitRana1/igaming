@@ -8,7 +8,7 @@ import LobbyTabContent from './components/GamesTabContent/LobbyTabContent';
 import HomeIcon from '../../../assets/icons/Home';
 import BetIcon from '../../../assets/icons/Bet';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
-import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
+// import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import StartingSoonIcon from '../../../assets/icons/Starting-Soon';
 import promoBannerTextContent from '../../../components/Common_Sections/PromoBannerSection/constant';
 
@@ -36,7 +36,7 @@ const Home = () => (
 
           <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
-          <BetsTableSection />
+          {/* <BetsTableSection /> */}
         </Box>
       </Box>
     </Box>

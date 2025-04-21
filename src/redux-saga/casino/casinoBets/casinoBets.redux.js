@@ -13,6 +13,7 @@ const initialState = {
   highrollerBets: [],
   luckyBets: [],
   myBets: [],
+  transactions: [],
   newMsgByWS: null,
   highrollerBetsValuesChanged: false,
   luckyBetsValuesChanged: false,
@@ -35,24 +36,25 @@ const casinoBets = createSlice({
       state.minAmountLimit.highroller = action?.payload?.amountSetting?.value?.highroller;
       state.minAmountLimit.luckybet = action?.payload?.amountSetting?.value?.luckybet;
       state.bets = action.payload?.data || initialState.bets;
-      switch (action?.payload?.type) {
-        case 'luckybet': {
-          state.luckyBets = action.payload?.data || initialState.bets;
-          break;
-        }
-        case 'highroller': {
-          state.highrollerBets = action.payload?.data || initialState.bets;
-          break;
-        }
-        case 'mybet': {
-          state.myBets = action.payload?.data || initialState.bets;
-          break;
-        }
-        default: {
-          state.bets = action.payload?.data || initialState.bets;
-          break;
-        }
-      }
+      state.transactions = action.payload?.data || initialState.bets;
+      // switch (action?.payload?.type) {
+      //   case 'luckybet': {
+      //     state.luckyBets = action.payload?.data || initialState.bets;
+      //     break;
+      //   }
+      //   case 'highroller': {
+      //     state.highrollerBets = action.payload?.data || initialState.bets;
+      //     break;
+      //   }
+      //   case 'mybet': {
+      //     state.myBets = action.payload?.data || initialState.bets;
+      //     break;
+      //   }
+      //   default: {
+      //     state.bets = action.payload?.data || initialState.bets;
+      //     break;
+      //   }
+      // }
     },
     getAllCasinoBetsFailure: (state) => ({
       ...state,

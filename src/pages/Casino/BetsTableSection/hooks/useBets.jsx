@@ -6,10 +6,9 @@ import { Box, Typography } from '@mui/material';
 import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import Decimal from 'decimal.js-light';
-import TimeDisplay from './TimeDisplay';
 import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
+import TimeDisplay from '../components/TimeDisplay';
 
-// common hook for tabular display of bets data on all 3 sections
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
   // cloumns and their mappings (common for all)
