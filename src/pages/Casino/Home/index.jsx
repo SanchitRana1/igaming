@@ -5,7 +5,6 @@ import { Box } from '@mui/material';
 import PromoBannerSection from '@component/Common_Sections/PromoBannerSection';
 import CustomSearchField from '@component/Common_UI/CustomSearchField';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
-// import BetsTableSection from '@component/Common_Sections/BetsTableSection';
 import { toggleSignUpModal } from '@reduxSaga/UI/UI.redux';
 import HomeIcon from '@assets/icons/Home';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
