@@ -20,7 +20,7 @@ const GameContainer = () => {
   const [showConfirm, setShowConfirm] = useState(false);
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
-  const { userData: userInfo } = useSelector((state) => state.user);
+  const { userData: userInfo, activeWallet } = useSelector((state) => state.user);
   const iframeRef = useRef();
 
   useEffect(() => {
@@ -33,14 +33,16 @@ const GameContainer = () => {
 
   const initGame = (mode) => {
     setShowConfirm(false);
-    dispatch(
-      launchGameStart({
-        currencyId: '1',
-        currencyCode: 'USD',
-        isDemo: mode || false,
-        gameId: Number(gameId),
-      })
-    );
+    if (activeWallet?.Currency?.code) {
+      dispatch(
+        launchGameStart({
+          currencyId: activeWallet?.Currency?.id || '1',
+          currencyCode: activeWallet?.Currency?.code || 'USD',
+          isDemo: mode || false,
+          gameId: Number(gameId),
+        })
+      );
+    }
   };
 
   useEffect(() => {
@@ -57,7 +59,7 @@ const GameContainer = () => {
       setShowConfirm(true);
     }
     // return () => dispatch(resetLaunchUrlData())
-  }, []);
+  }, [activeWallet?.Currency?.code]);
 
   const handleGamePlay = (mode) => {
     initGame(mode);

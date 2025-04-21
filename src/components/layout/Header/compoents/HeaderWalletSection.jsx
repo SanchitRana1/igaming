@@ -9,8 +9,26 @@ import useWalletHooks from '../hooks/useHeaderWallet';
 const HeaderWalletSection = () => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { t, userData, handleOpen, handleCurrencyChange, selectedCurrency, currencyOptions } = useWalletHooks();
-  const currencyIcon = currencyOptions?.filter((info) => info.value === selectedCurrency) || 'ETH';
+  const {
+    t,
+    currencyOptions,
+    // modalContent,
+    // // openAuthPopUp,
+    // filteredWallets,
+    handleOpen,
+    // userData,
+    // walletAmount,
+    // displayInFiat,
+    // getWalletsLoading,
+    activeWallet,
+    // activeFiatWallet,
+    // handleCurrencyChange,
+    // handleNonZeroDisplay,
+    handleCurrencyItem,
+    // handleSearchChange,
+    // handleFiatChange,
+  } = useWalletHooks();
+  const currencyIcon = currencyOptions?.filter((info) => info.value === activeWallet?.Currency?.code) || 'ETH';
   return (
     <div className="header-wallet-wrap">
       <div className="wallet-dropdown-box">
@@ -18,11 +36,11 @@ const HeaderWalletSection = () => {
           buttonMode="customButton"
           buttonType="tertiary"
           startIcon={currencyIcon?.[0]?.icon && <img src={currencyIcon?.[0]?.icon} alt="Icon" />}
-          buttonContent={userData?.Wallet?.amount}
+          buttonContent={activeWallet?.amount}
           menuItems={currencyOptions}
           transformOrigin={{ horizontal: 'center', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
-          setSelectedItem={handleCurrencyChange}
+          setSelectedItem={handleCurrencyItem}
         />
       </div>
 

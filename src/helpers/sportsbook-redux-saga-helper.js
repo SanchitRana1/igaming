@@ -688,13 +688,13 @@ export const getCryptoAndFiatWallets = (walletsData) => {
 
   if (walletsData?.length) {
     walletsData.forEach((item) => {
-      if (item?.currency?.type === 'fiat') {
+      if (item?.Currency?.type === 'fiat') {
         if (item?.defaultUserCurrency) {
           activeFiatWallet = item;
         }
         fiatWallets.push(item);
       } else {
-        if (wallet && item?.currency?.code === wallet?.currency?.code) {
+        if (wallet && item?.Currency?.code === wallet?.Currency?.code) {
           activeWallet = item;
         }
         if (!wallet && item?.defaultUserCurrency) {

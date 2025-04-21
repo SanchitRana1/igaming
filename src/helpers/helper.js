@@ -130,9 +130,9 @@ export const convertCurrency = ({
   }
   if (displayInFiat) {
     tempAmount = new Decimal(1)
-      .dividedBy(Number(activeWallet?.currency?.exchangeRate))
+      .dividedBy(Number(activeWallet?.Currency?.exchangeRate))
       .times(Number(amount))
-      .times(Number(activeFiatWallet?.currency?.exchangeRate));
+      .times(Number(activeFiatWallet?.Currency?.exchangeRate));
 
     return tempAmount;
   }
@@ -146,14 +146,14 @@ export const currencyConversion = ({ amount, activeWallet, activeFiatWallet, con
   }
   if (convertToCrypto) {
     tempAmount = new Decimal(1)
-      .dividedBy(Number(activeFiatWallet?.currency?.exchangeRate))
+      .dividedBy(Number(activeFiatWallet?.Currency?.exchangeRate))
       .times(Number(amount))
-      .times(Number(activeWallet?.currency?.exchangeRate));
+      .times(Number(activeWallet?.Currency?.exchangeRate));
   } else {
     tempAmount = new Decimal(1)
-      .dividedBy(Number(activeWallet?.currency?.exchangeRate))
+      .dividedBy(Number(activeWallet?.Currency?.exchangeRate))
       .times(Number(amount))
-      .times(Number(activeFiatWallet?.currency?.exchangeRate));
+      .times(Number(activeFiatWallet?.Currency?.exchangeRate));
   }
   return tempAmount;
 };

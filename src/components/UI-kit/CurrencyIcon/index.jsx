@@ -6,7 +6,7 @@ const CurrencyIcon = () => {
   const displayInFiat = useSelector((state) => state.user.displayInFiat);
   const activeFiatWallet = useSelector((state) => state.user.activeFiatWallet);
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  return <>{(displayInFiat ? activeFiatWallet?.currency?.code : activeWallet?.currency?.code) || ''}</>;
+  return <>{(displayInFiat ? activeFiatWallet?.Currency?.code : activeWallet?.Currency?.code) || ''}</>;
 };
 
 export default CurrencyIcon;
