@@ -8,6 +8,7 @@ import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModa
 import BrandLogo from '@stock-images/brand-logo.webp';
 import BILogo from '@stock-images/bi-logo.webp';
 import useAuthHooks from '../hooks/useAuthHooks';
+import FiatCurrencyModal from './FiatCurrencyModal';
 
 const AuthModel = () => {
   const { t, modalContent, openAuthPopUp, handleClose } = useAuthHooks();
@@ -50,6 +51,7 @@ const AuthModel = () => {
       {modalContent === 'Register' && <Signup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
       {modalContent === 'Deposit' && <DispostWithdraw handleClose={handleClose} />}
+      {modalContent === 'DisplayInFiat' && <FiatCurrencyModal handleClose={handleClose} />}
     </CustomModalDialog>
   );
 };

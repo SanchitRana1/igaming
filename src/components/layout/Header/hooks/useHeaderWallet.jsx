@@ -24,13 +24,15 @@ const useWalletHooks = () => {
   const [filteredWallets, setFilteredWallets] = useState(userWallets || []);
   const [nonZeroDisplay, setNonZeroDisplay] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
 
   useEffect(() => {
     setFilteredWallets(userWallets);
   }, [userWallets, activeWallet]);
 
   const handleCurrencyItem = (selectedOption) => {
-    const walletData = filteredWallets?.filter((info) => info?.Currency?.code === selectedOption?.value);
+    const walletData = filteredWallets?.filter((info) => info?.Currency?.code === selectedOption?.Currency?.code);
     if (walletData?.length > 0) {
       setLocalStorage('currency', walletData[0]);
       if (walletData?.length > 0) {
@@ -45,14 +47,18 @@ const useWalletHooks = () => {
         dispatch(updateActiveWallet(walletData[0]));
       }
     }
+    setAnchorEl(null);
   };
-
+  const handleOpen = (content) => {
+    dispatch(setModalContent(content));
+    dispatch(setOpenAuthPopup(true));
+  };
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
     if (e.target.value) {
       const wallets = userWallets
         ?.filter((wallet) => !nonZeroDisplay || wallet?.totalAmount > 0)
-        ?.filter((wallet) => wallet.currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
+        ?.filter((wallet) => wallet.Currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
       setFilteredWallets(wallets);
     } else {
       setFilteredWallets(userWallets);
@@ -67,7 +73,7 @@ const useWalletHooks = () => {
       dispatch(updateCurrencyAmount({ displayInFiat: e?.target?.checked, activeWallet, activeFiatWallet }));
     }
     if (!localWallet && e?.target?.checked) {
-      // dispatch(toggleFiatModal());
+      handleOpen('DisplayInFiat');
     }
   };
 
@@ -84,6 +90,7 @@ const useWalletHooks = () => {
       title: item?.Currency?.name,
       value: item?.Currency.code,
       icon: item?.Currency?.symbol,
+      amount: Number(item?.totalAmount).toFixed(2),
     })) || [];
 
   useEffect(() => {
@@ -106,9 +113,8 @@ const useWalletHooks = () => {
     dispatch(setSelectedCurrency(currencyCode.value));
   };
 
-  const handleOpen = (content) => {
-    dispatch(setModalContent(content));
-    dispatch(setOpenAuthPopup(true));
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
   };
 
   return {
@@ -129,6 +135,9 @@ const useWalletHooks = () => {
     handleCurrencyItem,
     handleSearchChange,
     handleFiatChange,
+    handleClick,
+    open,
+    setAnchorEl,
   };
 };
 
