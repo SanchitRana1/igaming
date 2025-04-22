@@ -13,7 +13,7 @@ import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './compoents/HeaderWalletSection';
 import HeaderProfileSection from './compoents/HeaderProfileSection';
 import AuthModel from './compoents/AuthModel';
-import HeaderWrapper from './style';
+import { HeaderWrapper } from './style';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
