@@ -80,7 +80,7 @@ const useWalletHooks = () => {
   const handleNonZeroDisplay = (e) => {
     const wallets = userWallets
       ?.filter((wallet) => !e?.target?.checked || wallet?.totalAmount > 0)
-      ?.filter((wallet) => wallet.currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
+      ?.filter((wallet) => wallet.Currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
     setFilteredWallets(wallets);
 
     setNonZeroDisplay(e?.target?.checked);

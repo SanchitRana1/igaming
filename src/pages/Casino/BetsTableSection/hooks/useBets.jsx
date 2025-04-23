@@ -86,7 +86,8 @@ const useBets = ({ betData }) => {
             val = bet[el?.mapTo];
         }
         obj[el?.col?.toLowerCase()] =
-          el?.mapTo === 'gameName' || el?.mapTo === 'user' ? (
+          el?.mapTo === 'gameName' ? (
+            // || el?.mapTo === 'user'
             <Box className="game-cell">
               <Box className="img-box">
                 <img
