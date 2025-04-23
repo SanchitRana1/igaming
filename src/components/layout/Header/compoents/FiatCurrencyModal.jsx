@@ -10,7 +10,6 @@ import notify from '../../../../helpers/notify.helpers';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 import TransactionsModalWrapper from '../../../../pages/DepositWithdrawModal/style';
-import { FialModalWrapper } from '../style';
 
 const FiatCurrencyModal = () => {
   const dispatch = useDispatch();
@@ -48,42 +47,34 @@ const FiatCurrencyModal = () => {
   };
   return (
     <TransactionsModalWrapper className="transactions-modal-wrapper">
-      <FialModalWrapper>
-        <Typography variant="h5" sx={{ textAlign: 'center' }}>
+      <Box className="fiat-modal-content-wrap">
+        <Typography variant="h1" className="dialog-title-text">
           Select Fiat Currency
         </Typography>
 
-        <Typography
-          variant="body2"
-          sx={{
-            margin: '1rem 0 0.5rem 0',
-            display: 'flex',
-            justifyContent: 'center',
-            color: 'black',
-          }}
-        >
-          Selected Currency - {activeFiatWallet?.Currency?.code || ''}
-        </Typography>
+        <Box className="fiat-modal-content-box">
+          <Typography variant="body1" className="selected-currency-text">
+            Selected Currency - <Typography component="span">{activeFiatWallet?.Currency?.code || ''}</Typography>
+          </Typography>
 
-        <Box className="fiat-content-wrapper">
           <CustomTextField
-            fullWidth
             inputType="selectField"
             value={currencyId}
-            onChange={handleCurrencyChange}
-            name="transactionType"
             inputLabel={t('transactionType')}
+            name="transactionType"
+            onChange={handleCurrencyChange}
+            fullWidth
             required
             options={fiatWallets?.map((item) => ({
               label: item?.Currency?.code,
               value: item?.Currency?.id,
             }))}
           />
-          <CustomButton disabled={defaultCurrencyLoading} onClick={handleSubmitBtn}>
+          <CustomButton buttonType="primary" disabled={defaultCurrencyLoading} onClick={handleSubmitBtn} fullWidth>
             {defaultCurrencyLoading ? 'Loading...' : 'Submit'}
           </CustomButton>
         </Box>
-      </FialModalWrapper>
+      </Box>
     </TransactionsModalWrapper>
   );
 };

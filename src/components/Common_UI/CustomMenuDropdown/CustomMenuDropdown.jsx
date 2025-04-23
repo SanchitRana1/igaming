@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, MenuItem } from '@mui/material';
+import { Box, MenuItem, Typography } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
 import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
@@ -15,8 +15,8 @@ const CustomMenuDropdown = ({
   selectedItem,
   onMenuItemClick,
   setSelectedItem,
-  transformOrigin = { horizontal: 'left', vertical: 'top' },
-  anchorOrigin = { horizontal: 'left', vertical: 'bottom' },
+  transformOrigin,
+  anchorOrigin,
   classCustomMenuDropdown = '',
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -66,17 +66,7 @@ const CustomMenuDropdown = ({
       <CustomButtonIcon {...commonProps}>{buttonContent}</CustomButtonIcon>
     ) : (
       <CustomButton {...commonProps}>
-        {buttonContent}{' '}
-        <ChevronDownIcon
-          className="dropdown-icon"
-          sx={{
-            width: '0.625rem !important',
-            height: '0.625rem !important',
-            fill: 'var(--coolGrey-1000) !important',
-            marginLeft: '0.625rem !important',
-            transition: '200ms all ease-in-out !important',
-          }}
-        />
+        {buttonContent} <ChevronDownIcon className="dropdown-icon" />
       </CustomButton>
     );
   };
@@ -101,30 +91,13 @@ const CustomMenuDropdown = ({
             key={menuItem?.value || index}
             onClick={() => handleSelect(menuItem)}
             selected={selectedItem?.value === menuItem.value}
-            sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
           >
             {menuItem?.icon && (
-              <Box
-                sx={{
-                  width: 24,
-                  height: 24,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <img
-                  src={menuItem.icon || ''}
-                  alt="Currency"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    maxHeight: 20,
-                  }}
-                />
+              <Box>
+                <img src={menuItem.icon || ''} alt="Currency" />
               </Box>
             )}
-            <span>{menuItem?.title || `Item ${index + 1}`}</span> {/* Fallback title */}
+            <Typography component="span">{menuItem?.title || `Item ${index + 1}`}</Typography> {/* Fallback title */}
           </MenuItem>
         ))}
       </MenuDropdownWrapper>

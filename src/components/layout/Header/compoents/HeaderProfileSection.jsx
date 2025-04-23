@@ -83,7 +83,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
             }}
             transformOrigin={{ horizontal: 'left', vertical: 'top' }}
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-            className="notification-dropdown-menu"
+            classCustomMenu="notification-dropdown-menu"
           >
             {notiArray &&
               notiArray.length &&

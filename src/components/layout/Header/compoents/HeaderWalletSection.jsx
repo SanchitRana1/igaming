@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { Box, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import useWalletHooks from '../hooks/useHeaderWallet';
@@ -7,18 +7,22 @@ import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField'
 import { convertCurrency, formatCurrency } from '../../../../helpers/helper';
 import { CURRENCY_SYMBOL } from '../../../../utils/constants';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
+import SearchIcon from '../../../../assets/icons/Search';
+import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 
 const HeaderWalletSection = () => {
+  const theme = useTheme();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const {
     activeWallet,
     getWalletsLoading,
     displayInFiat,
     filteredWallets,
     activeFiatWallet,
-    handleClick,
     walletAmount,
-    anchorEl,
-    open,
+    // anchorEl,
+    // open,
+    // handleClick,
     t,
     handleCurrencyItem,
     handleSearchChange,
@@ -27,96 +31,124 @@ const HeaderWalletSection = () => {
     handleOpen,
     searchTerm,
   } = useWalletHooks();
-  const theme = useTheme();
-  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
+
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
   return (
     <Box className="header-wallet-wrap">
       {!getWalletsLoading ? (
-        <CustomButton className="active-currency-wrapper" onClick={handleClick}>
-          {activeWallet?.Currency?.symbol ? (
-            <img alt="" src={activeWallet?.Currency?.symbol} style={{ marginRight: '8px' }} />
-          ) : (
-            // <BitcoinIcon />
-            'BitcoinIcon'
-          )}
-          {displayInFiat
-            ? `${CURRENCY_SYMBOL[activeFiatWallet?.Currency?.code] || ''} ${Number(formatCurrency(walletAmount)).toFixed(2)}`
-            : formatCurrency(walletAmount)}
-        </CustomButton>
-      ) : null}
-
-      <CustomMenu
-        id="common-menu"
-        anchorEl={anchorEl}
-        open={open}
-        onClose={() => handleCurrencyItem(null)}
-        onKeyDown={(e) => e.stopPropagation()}
-        MenuListProps={{
-          'aria-labelledby': 'common-menu-button',
-        }}
-        className="notification-dropdown-menu"
-      >
-        <MenuItem
-          className="search-wrapper"
-          onKeyDown={(e) => e.stopPropagation()}
-          disableRipple
-          focusRipple={false}
-          centerRipple={false}
-          sx={{ padding: '0' }}
-        >
-          <CustomTextField
-            placeholder="Search"
-            value={searchTerm}
-            onChange={handleSearchChange}
-            InputProps={{
-              startAdornment: <InputAdornment position="start">{/* <SearchIcon /> */}</InputAdornment>,
+        <Box className="wallet-dropdown-box">
+          <CustomButton
+            buttonType="tertiary"
+            className="active-currency-wrapper"
+            onClick={handleClick}
+            startIcon={
+              activeWallet?.Currency?.symbol ? (
+                <img alt="" src={activeWallet?.Currency?.symbol} />
+              ) : (
+                <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+              )
+            }
+          >
+            {displayInFiat
+              ? `${CURRENCY_SYMBOL[activeFiatWallet?.Currency?.code] || ''} ${Number(formatCurrency(walletAmount)).toFixed(2)}`
+              : formatCurrency(walletAmount)}
+            <ChevronDownIcon className="dropdown-icon" />
+          </CustomButton>
+          <CustomMenu
+            id="customized-menu"
+            anchorEl={anchorEl}
+            open={open}
+            onClose={handleClose}
+            MenuListProps={{
+              'aria-labelledby': 'common-menu-button',
             }}
-          />
-        </MenuItem>
-        {filteredWallets?.map((wallet) => {
-          const amount = convertCurrency({
-            displayInFiat,
-            activeWallet: wallet,
-            activeFiatWallet,
-            amount: Number(wallet?.totalAmount),
-          });
-          return (
-            <MenuItem
-              key={wallet?.Currency?.code}
-              onKeyDown={(e) => e.stopPropagation()}
-              divider
-              onClick={() => handleCurrencyItem(wallet)}
-              value={wallet?.Currency?.code}
-            >
-              <Box key={wallet?.Currency?.code} className={`notification-box `}>
-                <Box className="icon-box">
-                  {wallet?.Currency?.symbol ? (
-                    <img src={wallet?.Currency?.symbol} style={{ marginRight: '10px' }} alt="currency-icon" />
-                  ) : (
-                    'BitcoinIcon'
-                    // <BitcoinIcon />
-                  )}
-                </Box>
-                <Typography className="currency-detail">{wallet?.Currency?.code}</Typography>
-                <Typography>
-                  {displayInFiat
-                    ? `${CURRENCY_SYMBOL[activeFiatWallet?.Currency?.code] || ''} ${Number(formatCurrency(amount)).toFixed(2)}`
-                    : formatCurrency(amount)}
-                </Typography>
-              </Box>
-            </MenuItem>
-          );
-        })}
-        <Box className="fiat-radio-wrapper">
-          <Typography>Display In Fiat</Typography>
-          <CustomButton buttonType="primary" value={displayInFiat} onClick={handleFiatChange} />
-          {/* <CustomSwitch onChange={handleFiatChange} checked={displayInFiat} /> */}
+            transformOrigin={{ horizontal: 'center', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
+            classCustomMenu="wallet-dropdown-menu"
+          >
+            <Box className="currency-search-box">
+              <CustomTextField
+                inputType="textField"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={handleSearchChange}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Box className="icon-box">
+                        <SearchIcon />
+                      </Box>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Box>
+
+            <Box className="list-box">
+              {filteredWallets?.map((wallet) => {
+                const amount = convertCurrency({
+                  displayInFiat,
+                  activeWallet: wallet,
+                  activeFiatWallet,
+                  amount: Number(wallet?.totalAmount),
+                });
+                return (
+                  <MenuItem
+                    key={wallet?.Currency?.code}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    divider
+                    onClick={() => handleCurrencyItem(wallet)}
+                    value={wallet?.Currency?.code}
+                    className="currency-item"
+                  >
+                    <React.Fragment key={wallet?.Currency?.code} className="">
+                      <Box className="icon-box">
+                        {wallet?.Currency?.symbol ? (
+                          <img src={wallet?.Currency?.symbol} alt="currency-icon" />
+                        ) : (
+                          <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+                        )}
+                      </Box>
+                      <Typography className="currency-detail">{wallet?.Currency?.code}</Typography>
+                      <Typography>
+                        {displayInFiat
+                          ? `${CURRENCY_SYMBOL[activeFiatWallet?.Currency?.code] || ''} ${Number(formatCurrency(amount)).toFixed(2)}`
+                          : formatCurrency(amount)}
+                      </Typography>
+                    </React.Fragment>
+                  </MenuItem>
+                );
+              })}
+            </Box>
+
+            <Box className="fiat-radio-box">
+              <CustomTextField
+                inputType="switchField"
+                switchLabel="Display In Fiat"
+                labelPlacement="start"
+                onChange={handleFiatChange}
+                checked={displayInFiat}
+              />
+
+              <CustomTextField
+                inputType="switchField"
+                switchLabel="Hide Zero Balances"
+                labelPlacement="start"
+                onChange={handleNonZeroDisplay}
+                name="DisplayInFiat"
+              />
+            </Box>
+          </CustomMenu>
         </Box>
-        <Box className="fiat-radio-wrapper">
-          <Typography>Hide Zero Balances</Typography>
-          <CustomButton buttonType="primary" name="DisplayInFiat" onChange={handleNonZeroDisplay} />
-        </Box>
-      </CustomMenu>
+      ) : null}
 
       {!isMobileScreen && (
         <CustomButton buttonType="primary" onClick={() => handleOpen('DisplayInFiat')}>

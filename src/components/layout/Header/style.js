@@ -448,36 +448,4 @@ const CurrencyWrapper = styled(Box)({
   },
 });
 
-const FialModalWrapper = styled(Box)({
-  '& .MuiTypography-root': {
-    textAlign: 'center',
-    marginBottom: 20,
-  },
-  '& .fiat-content-wrapper': {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  '& .fiat-content-wrapper .MuiSelect-select': {
-    padding: '8.8px 8px 8px 8px !important',
-  },
-  '& .fiat-content-wrapper .MuiFormControl-root': {
-    maxWidth: 120,
-  },
-  '& .fiat-content-wrapper .MuiButtonBase-root': {
-    minHeight: 25.6,
-    marginLeft: 16,
-  },
-  '& .fiat-content-wrapper .MuiButtonBase-root:hover svg': {
-    color: '#1976d2',
-  },
-});
-export {
-  HeaderWrapper,
-  SearchFieldWrapper,
-  UserNavHeaderWrapper,
-  WalletDropdownWrapper,
-  FundWrapper,
-  CurrencyWrapper,
-  FialModalWrapper,
-};
+export { HeaderWrapper, SearchFieldWrapper, UserNavHeaderWrapper, WalletDropdownWrapper, FundWrapper, CurrencyWrapper };

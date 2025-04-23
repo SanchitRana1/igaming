@@ -1,9 +1,19 @@
 import React from 'react';
 import { ButtonWrapper } from './style';
 
+const buttonClassMap = {
+  primary: 'primary-btn',
+  secondary: 'secondary-btn',
+  tertiary: 'tertiary-btn',
+  quaternary: 'quaternary-btn',
+  textButton: 'text-btn',
+  outlineButton: 'outline-btn',
+  default: 'default-btn',
+};
+
 const CustomButton = ({
   type = 'button',
-  buttonType,
+  buttonType = 'default',
   children,
   disabled,
   onClick,
@@ -14,149 +24,27 @@ const CustomButton = ({
   endIcon,
   fullWidth,
   sx,
-  className,
+  className = '',
 }) => {
-  switch (buttonType) {
-    case 'primary': {
-      return (
-        <ButtonWrapper
-          type={type}
-          disabled={disabled}
-          onClick={onClick}
-          loading={loading}
-          component={component}
-          disableRipple={disableRipple}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          fullWidth={fullWidth}
-          sx={sx}
-          className={`${className} base-btn primary-btn`}
-        >
-          {children}
-        </ButtonWrapper>
-      );
-    }
+  const buttonClass = buttonClassMap[buttonType] || buttonClassMap.default;
 
-    case 'secondary': {
-      return (
-        <ButtonWrapper
-          type={type}
-          disabled={disabled}
-          onClick={onClick}
-          loading={loading}
-          component={component}
-          disableRipple={disableRipple}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          fullWidth={fullWidth}
-          sx={sx}
-          className={`${className} base-btn secondary-btn`}
-        >
-          {children}
-        </ButtonWrapper>
-      );
-    }
-
-    case 'tertiary': {
-      return (
-        <ButtonWrapper
-          type={type}
-          disabled={disabled}
-          onClick={onClick}
-          loading={loading}
-          component={component}
-          disableRipple={disableRipple}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          fullWidth={fullWidth}
-          sx={sx}
-          className={`${className} base-btn tertiary-btn`}
-        >
-          {children}
-        </ButtonWrapper>
-      );
-    }
-
-    case 'quaternary': {
-      return (
-        <ButtonWrapper
-          type={type}
-          disabled={disabled}
-          onClick={onClick}
-          loading={loading}
-          component={component}
-          disableRipple={disableRipple}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          fullWidth={fullWidth}
-          sx={sx}
-          className={`${className} base-btn quaternary-btn`}
-        >
-          {children}
-        </ButtonWrapper>
-      );
-    }
-
-    case 'textButton': {
-      return (
-        <ButtonWrapper
-          type={type}
-          disabled={disabled}
-          onClick={onClick}
-          loading={loading}
-          component={component}
-          disableRipple={disableRipple}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          fullWidth={fullWidth}
-          sx={sx}
-          className={`${className} base-btn text-btn`}
-        >
-          {children}
-        </ButtonWrapper>
-      );
-    }
-
-    case 'outlineButton': {
-      return (
-        <ButtonWrapper
-          type={type}
-          disabled={disabled}
-          onClick={onClick}
-          loading={loading}
-          component={component}
-          disableRipple={disableRipple}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          fullWidth={fullWidth}
-          sx={sx}
-          className={`${className} base-btn outline-btn`}
-        >
-          {children}
-        </ButtonWrapper>
-      );
-    }
-
-    default: {
-      return (
-        <ButtonWrapper
-          type={type}
-          disabled={disabled}
-          onClick={onClick}
-          loading={loading}
-          component={component}
-          disableRipple={disableRipple}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          fullWidth={fullWidth}
-          sx={sx}
-          className={`${className} base-btn default-btn`}
-        >
-          {children}
-        </ButtonWrapper>
-      );
-    }
-  }
+  return (
+    <ButtonWrapper
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      loading={loading}
+      component={component}
+      disableRipple={disableRipple}
+      startIcon={startIcon}
+      endIcon={endIcon}
+      fullWidth={fullWidth}
+      sx={sx}
+      className={`${className} base-btn ${buttonClass}`}
+    >
+      {children}
+    </ButtonWrapper>
+  );
 };
 
 export default CustomButton;
