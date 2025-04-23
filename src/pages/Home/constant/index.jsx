@@ -8,13 +8,13 @@ const imgPath = '/assets/images/stock-images/';
 const landingPageTextContent = {
   landingBannerContent: {
     titleText: 'The Undisputed King of Online Betting',
-    btnText: 'Welcome Bonus',
+    btnText: 'Claim Welcome Bonus',
     imgSrcCasino: `${imgPath}landing-banner-img-01.webp`,
     casinoIcon: <CasinoIcon />,
-    casinoText: "Casino",
+    casinoText: 'Casino',
     imgSrcSports: `${imgPath}landing-banner-img-02.webp`,
     sportsIcon: <SportsIcon />,
-    sportsText: "Sports",
+    sportsText: 'Sports',
   },
 
   landingSimpleBannerContent: {
