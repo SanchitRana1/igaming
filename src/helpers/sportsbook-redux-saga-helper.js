@@ -685,7 +685,6 @@ export const getCryptoAndFiatWallets = (walletsData) => {
   let activeFiatWallet = null;
   let activeWallet = null;
   const wallet = getLocalStorage('currency');
-
   if (walletsData?.length) {
     walletsData.forEach((item) => {
       if (item?.Currency?.type === 'fiat') {

@@ -60,6 +60,7 @@ export const setDefaultCurrencyService = (data) =>
   axiosInstanceService(
     METHOD_TYPES.post,
     '/user/set-default-currency',
+    data,
     {
       server: microServices.SERVICE_URL_1,
       cacheConfigs: {

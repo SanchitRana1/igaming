@@ -1,12 +1,12 @@
-import React, { useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useCallback, useEffect, useRef } from 'react';
+import { NavLink, useParams } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
 // import './HeaderStyle.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
 import brandLogoImg from '@stock-images/brand-logo.webp';
-import { fetchUserStart, updateUserBalance } from '@reduxSaga/profile/profile.redux';
+import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import AuthSection from './compoents/AuthSection';
 import useAuthHooks from './hooks/useAuthHooks';
@@ -18,6 +18,7 @@ import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
+import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 
 const Header = ({ className, onBetSlipToggle }) => {
   const theme = useTheme();
@@ -25,9 +26,11 @@ const Header = ({ className, onBetSlipToggle }) => {
   const { isLoggedIn } = useAuthHooks();
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
+  const { gameId } = useParams();
+  const gameIdRef = useRef(gameId);
   const authToken = getAuthToken();
   const token = !!authToken;
-
+  const { userWallets } = useSelector((state) => state.user);
   useEffect(() => {
     if (token && userData?.id) {
       dispatch(pusherStart(userData?.id));
@@ -35,13 +38,19 @@ const Header = ({ className, onBetSlipToggle }) => {
   }, [dispatch, token, userData]);
 
   useEffect(() => {
+    gameIdRef.current = gameId;
+  }, [gameId]);
+  useEffect(() => {
     if (isLoggedIn) {
       dispatch(fetchUserStart());
+      dispatch(getUserWalletsStart());
     }
     dispatch(getBannerListStart());
   }, [dispatch, isLoggedIn]);
 
-  const handlePrivateSocketData = (event, data) => {
+  const handlePrivateSocketData = useCallback((event, data) => {
+    const currentGameId = gameIdRef.current;
+    console.log('currentGameId', currentGameId);
     if (data?.daily_loss_limit !== null && Number(data?.total_todays_net_loss) > Number(data?.daily_loss_limit)) {
       openErrorToaster({ message: 'You have reached todays loss limit' });
     }
@@ -54,20 +63,42 @@ const Header = ({ className, onBetSlipToggle }) => {
     if (data?.daily_bet_limit !== null && Number(data?.total_todays_place_bet) > Number(data?.daily_bet_limit)) {
       openErrorToaster({ message: 'You have reached the daily bet limit' });
     }
-    // openErrorToaster('daily loss limit is exceeded')
+    if (['179'].includes(currentGameId)) return;
     switch (event) {
       case 'balance': {
         if (data?.balance || data?.payload?.balance) {
-          dispatch(updateUserBalance({ balance: data?.balance || data?.payload?.balance }));
+          dispatch(updateWalletBalance({ ...data?.payload }));
         }
         break;
       }
       default:
         break;
     }
-  };
+  }, []);
+  useEffect(() => {
+    window.addEventListener('message', (event) => {
+      // For security, you can check event.origin here if needed
+      // if (event.origin !== allowedOrigin) return
 
-  useWebSocket(`${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`, handlePrivateSocketData, authToken);
+      const { eventName, data } = event.data || {};
+      if (eventName === 'BALANCE_UPDATED') {
+        const walletData = userWallets?.filter((info) => info?.Currency?.code === data?.currency);
+
+        console.log('Balance updated successful!', data, walletData);
+        if (walletData)
+          dispatch(updateWalletBalance({ balance: `${data?.balance}`, currencyId: walletData[0]?.Currency?.id }));
+        console.log('Balance!', data, walletData);
+      }
+    });
+
+    // return () => removeEventListener('message', () => {})
+  }, []);
+
+  useWebSocket(
+    `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`,
+    (event, data) => handlePrivateSocketData(event, data),
+    authToken
+  );
 
   return (
     <>

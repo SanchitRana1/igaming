@@ -4,11 +4,12 @@ import { Box, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } fr
 import useWalletHooks from '../hooks/useHeaderWallet';
 // import { WalletDropdownWrapper } from '../style';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
-import { convertCurrency, formatCurrency } from '../../../../helpers/helper';
-import { CURRENCY_SYMBOL } from '../../../../utils/constants';
+import { formatCurrency } from '../../../../helpers/helper';
+// import { CURRENCY_SYMBOL } from '../../../../utils/constants';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import SearchIcon from '../../../../assets/icons/Search';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
+import { getLocalStorage } from '../../../../utils/storage';
 
 const HeaderWalletSection = () => {
   const theme = useTheme();
@@ -18,8 +19,8 @@ const HeaderWalletSection = () => {
     getWalletsLoading,
     displayInFiat,
     filteredWallets,
-    activeFiatWallet,
-    walletAmount,
+    // activeFiatWallet,
+    // walletAmount,
     // anchorEl,
     // open,
     // handleClick,
@@ -40,6 +41,7 @@ const HeaderWalletSection = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+  console.log(getLocalStorage('displayInFiat'));
 
   return (
     <Box className="header-wallet-wrap">
@@ -57,9 +59,9 @@ const HeaderWalletSection = () => {
               )
             }
           >
-            {displayInFiat
-              ? `${CURRENCY_SYMBOL[activeFiatWallet?.Currency?.code] || ''} ${Number(formatCurrency(walletAmount)).toFixed(2)}`
-              : formatCurrency(walletAmount)}
+            {displayInFiat || getLocalStorage('displayInFiat')
+              ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
+              : formatCurrency(activeWallet?.totalAmount)}
             <ChevronDownIcon className="dropdown-icon" />
           </CustomButton>
           <CustomMenu
@@ -94,12 +96,16 @@ const HeaderWalletSection = () => {
 
             <Box className="list-box">
               {filteredWallets?.map((wallet) => {
-                const amount = convertCurrency({
-                  displayInFiat,
-                  activeWallet: wallet,
-                  activeFiatWallet,
-                  amount: Number(wallet?.totalAmount),
-                });
+                // const amount = convertCurrency({
+                //   displayInFiat,
+                //   activeWallet: wallet,
+                //   activeFiatWallet,
+                //   amount: Number(wallet?.totalAmount),
+                // });
+                const amount =
+                  displayInFiat || getLocalStorage('displayInFiat')
+                    ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
+                    : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(2);
                 return (
                   <MenuItem
                     key={wallet?.Currency?.code}
@@ -118,11 +124,7 @@ const HeaderWalletSection = () => {
                         )}
                       </Box>
                       <Typography className="currency-detail">{wallet?.Currency?.code}</Typography>
-                      <Typography>
-                        {displayInFiat
-                          ? `${CURRENCY_SYMBOL[activeFiatWallet?.Currency?.code] || ''} ${Number(formatCurrency(amount)).toFixed(2)}`
-                          : formatCurrency(amount)}
-                      </Typography>
+                      <Typography>{amount}</Typography>
                     </React.Fragment>
                   </MenuItem>
                 );
@@ -135,7 +137,7 @@ const HeaderWalletSection = () => {
                 switchLabel="Display In Fiat"
                 labelPlacement="start"
                 onChange={handleFiatChange}
-                checked={displayInFiat}
+                switchChecked={getLocalStorage('displayInFiat') || displayInFiat}
               />
 
               <CustomTextField
@@ -151,7 +153,7 @@ const HeaderWalletSection = () => {
       ) : null}
 
       {!isMobileScreen && (
-        <CustomButton buttonType="primary" onClick={() => handleOpen('DisplayInFiat')}>
+        <CustomButton buttonType="primary" onClick={() => handleOpen('Deposit')}>
           {t('wallet')}
         </CustomButton>
       )}

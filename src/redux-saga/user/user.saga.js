@@ -200,7 +200,6 @@ function* getWalletWorker(action) {
     const data = yield getUserWallets();
     if (data) {
       const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(data?.rows);
-      console.log('jkjkjk', activeFiatWallet);
       yield put(
         getUserWalletsSuccess({
           isFiat: !!action.payload?.isFiat,
