@@ -1,8 +1,8 @@
 import React from 'react';
 import MenuWrapper from './style';
 
-const CustomMenu = (props) => {
-  const { className, id, anchorEl, open, onClose, MenuListProps, transformOrigin, anchorOrigin, children } = props;
+const CustomMenu = ({ id, anchorEl, open, onClose, transformOrigin, anchorOrigin, children, classCustomMenu }) => {
+  console.log();
 
   return (
     <MenuWrapper
@@ -10,14 +10,22 @@ const CustomMenu = (props) => {
       anchorEl={anchorEl}
       open={open}
       onClose={onClose}
-      MenuListProps={MenuListProps}
+      MenuListProps={{
+        'aria-labelledby': 'common-menu-button',
+      }}
       transformOrigin={transformOrigin}
       anchorOrigin={anchorOrigin}
-      className={`custom-menu-wrapper ${className}`}
+      className={`custom-menu-wrapper ${classCustomMenu}`}
     >
       {children}
     </MenuWrapper>
   );
+};
+
+CustomMenu.defaultProps = {
+  transformOrigin: { horizontal: 'left', vertical: 'top' },
+  anchorOrigin: { horizontal: 'left', vertical: 'bottom' },
+  classCustomMenu: '',
 };
 
 export default CustomMenu;

@@ -1,4 +1,4 @@
-import { Box, styled } from '@mui/material';
+import { Box, Menu, styled } from '@mui/material';
 
 const HeaderWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
@@ -19,7 +19,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   '&.sidenavbar-open': {
     paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
   },
-  
+
   '&.bet-slip-open': {
     paddingRight: theme.layoutComponent.betSlipWidth,
   },
@@ -42,11 +42,11 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       justifyContent: 'center',
       alignItems: 'center',
 
-      'img': {
+      img: {
         width: '100%',
         maxWidth: '100%',
         height: 'auto',
-      }
+      },
     },
 
     '.auth-btn-box': {
@@ -113,7 +113,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
     '&.sidenavbar-open': {
       paddingLeft: theme.layoutComponent.sideNavBarWidth,
     },
-  
+
     '&.bet-slip-open': {
       paddingRight: theme.spacing(0),
     },
@@ -132,12 +132,12 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
 
         '.profile-dropdown-box': {
           marginLeft: theme.spacing(0),
-        }
+        },
       },
 
       '.header-wallet-wrap': {
-        marginLeft: 'auto'
-      }
+        marginLeft: 'auto',
+      },
     },
   },
 
@@ -158,4 +158,294 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default HeaderWrapper;
+const UserNavHeaderWrapper = styled(Box)({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  alignItems: 'center',
+  gap: 8,
+  marginLeft: 'auto',
+  '& .active-currency-wrapper svg': {
+    width: 'auto',
+    height: 'auto',
+    marginRight: 4,
+  },
+  '& .profile-menu-dropdown-box .profile-menu-btn': {
+    width: 146.5,
+    height: 38,
+    backgroundColor: '#2C2C2E',
+    borderRadius: 0,
+    justifyContent: 'flex-start',
+    overflow: 'hidden',
+    padding: '8px 16px',
+    marginRight: -36,
+    transform: 'skewX(-24deg)',
+  },
+  '& .profile-menu-dropdown-box .profile-menu-btn .MuiButton-startIcon': {
+    margin: '0 7px 0 0',
+    transform: 'skewX(24deg)',
+  },
+  '& .profile-menu-dropdown-box .profile-menu-btn .MuiButton-startIcon .MuiAvatar-root': {
+    width: 20,
+    height: 20,
+  },
+  '& .profile-menu-dropdown-box .profile-menu-btn .MuiButton-endIcon': {
+    margin: '0 0 0 7px',
+    transform: 'skewX(24deg)',
+  },
+  '& .profile-menu-dropdown-box .profile-menu-btn .MuiButton-endIcon svg': {
+    width: 5,
+    height: 5,
+    fill: '#FFFFFF',
+  },
+  '& .profile-menu-dropdown-box .profile-menu-btn .text-box': {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 1.5,
+    transform: 'skewX(24deg)',
+  },
+  '& .text-box .user-name': {
+    width: 60,
+    fontFamily: 'Aeonik-Bold',
+    color: '#FFFFFF',
+    fontSize: 14,
+    lineHeight: 14.4,
+    letterSpacing: 0.25,
+    textTransform: 'uppercase',
+    textAlign: 'left',
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  },
+  '& .text-box .subtitle-text': {
+    fontFamily: 'Aeonik-Regular',
+    color: '#00FF85',
+    fontSize: 14,
+    lineHeight: 14.4,
+    textAlign: 'left',
+  },
+  '& .profile-picture': {
+    width: 20,
+    height: 20,
+    borderRadius: 9.6,
+  },
+});
+
+const SearchFieldWrapper = styled(Box)({
+  '& .search-field-box': {
+    width: '100%',
+    maxWidth: 123.5,
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+  },
+  '& .MuiFormControl-root .MuiInputBase-root': {
+    fontFamily: 'Aeonik-Bold',
+    backgroundColor: '#1C1C1E',
+    borderRadius: 2,
+    paddingLeft: 6,
+  },
+  '& .MuiInputBase-input': {
+    fontSize: 14,
+    lineHeight: 16,
+    padding: '6px 8px 6px 4px',
+  },
+  '& .MuiInputBase-input::placeholder': {
+    fontFamily: 'Aeonik-Bold',
+    color: '#8E8E93',
+    fontSize: 14,
+    fontWeight: 500,
+    lineHeight: 16,
+    opacity: 1,
+  },
+  '& .MuiInputBase-input:-webkit-autofill': {
+    backgroundColor: 'transparent !important',
+    boxShadow: '0 0 0 1000px #1C1C1E inset',
+  },
+  '& .MuiOutlinedInput-notchedOutline': {
+    borderWidth: 1,
+    borderColor: '#3A3A3C',
+    inset: 0,
+  },
+  '& .MuiOutlinedInput-notchedOutline legend': {
+    display: 'none',
+  },
+  '& .MuiInputAdornment-root svg': {
+    width: 8,
+    height: 8,
+    fill: '#FFFFFF',
+  },
+});
+
+const WalletDropdownWrapper = styled(Menu)({
+  top: 5.6,
+  '& .MuiPaper-root': {
+    maxWidth: 'unset',
+  },
+  '& .search-wrapper': {
+    padding: 0,
+    marginBottom: 4,
+  },
+  '& .MuiFormControl-root svg': {
+    width: 8,
+    height: 8,
+    fill: '#8E8E93',
+  },
+  '& .MuiInputBase-input': {
+    padding: '7.2px 8px 4.8px 8px',
+  },
+  '& .MuiInputBase-input::placeholder': {
+    color: '#8E8E93',
+    opacity: 1,
+  },
+  '& .MuiMenuItem-root .currency-wrapper': {
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
+  '& .currency-wrapper .currency-detail': {
+    fontWeight: 500,
+    display: 'flex',
+    alignItems: 'center',
+    marginRight: 5,
+  },
+  '& .currency-wrapper .currency-detail svg': {
+    marginRight: 5,
+  },
+  '& .currency-wrapper .currency-amount': {
+    fontWeight: 600,
+    marginLeft: 5,
+  },
+  '& .fiat-radio-wrapper': {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    width: '100%',
+    justifyContent: 'space-between',
+    padding: '3px 6px',
+  },
+  '& .fiat-radio-wrapper .MuiFormControlLabel-root': {
+    justifyContent: 'end',
+    padding: 0,
+    margin: 0,
+    position: 'relative',
+    left: 6,
+  },
+});
+
+const FundWrapper = styled(Box)({
+  '& .currency-select .MuiSvgIcon-root': {
+    top: 'calc(50% - 0.7rem)',
+  },
+  '& .MuiTabs-root.fund-transfer-tabs': {
+    minHeight: 'unset',
+    marginBottom: 16,
+  },
+  '& .MuiTabScrollButton-root': {
+    backgroundColor: '#444',
+    borderRadius: 2,
+    color: '#FFFFFF',
+  },
+  '& .MuiTabs-scroller': {
+    borderBottom: '1px solid #333',
+  },
+  '& .MuiTab-root': {
+    minWidth: 'unset',
+    minHeight: 'unset',
+    fontFamily: 'Aeonik-Bold',
+    color: '#9E9E9E',
+    fontSize: 14,
+    lineHeight: 16,
+    letterSpacing: 1,
+    textTransform: 'capitalize',
+    padding: '10px 16px',
+    width: '100%',
+  },
+  '& .MuiTab-root.Mui-selected': {
+    color: '#FFFFFF',
+  },
+  '& .MuiTabs-indicator': {
+    height: 1,
+    backgroundColor: '#FFF',
+  },
+  '& .MuiSelect-select': {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    padding: '9.6px !important',
+  },
+  '& .MuiInputBase-root': {
+    backgroundColor: '#333',
+  },
+  '& .select-label': {
+    marginBottom: 2.4,
+    fontWeight: 600,
+  },
+  '& .address-wrapper': {
+    margin: '12px 0',
+  },
+  '& .deposit-address': {
+    border: '1px solid #333',
+    borderRadius: 2.5,
+    padding: '4.8px 10px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  '& .deposit-address .MuiTypography-root': {
+    overflow: 'auto',
+    fontWeight: 600,
+    fontSize: 16,
+  },
+  '& .deposit-address .MuiTypography-root::-webkit-scrollbar-thumb': {
+    backgroundColor: '#888',
+  },
+  '& .deposit-address svg': {
+    width: 12,
+    height: 12,
+    fill: '#B0B0B0',
+  },
+  '& .deposit-address .MuiIconButton-root': {
+    paddingRight: 0,
+  },
+  '& .fund-amount-wrapper': {
+    margin: '8px 0',
+  },
+  '& .converted-amount': {
+    float: 'right',
+    fontSize: 15.2,
+    color: '#AAAAAA',
+    marginBottom: 2.4,
+  },
+  '& .deposit-bar-code': {
+    textAlign: 'center',
+  },
+  '& .withdraw-btn': {
+    marginTop: 8,
+    width: '100%',
+  },
+});
+
+const CurrencyWrapper = styled(Box)({
+  width: '100%',
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  flexWrap: 'wrap',
+  '& .currency-detail': {
+    fontWeight: 500,
+    display: 'flex',
+  },
+  '& .currency-detail svg': {
+    marginRight: 5,
+  },
+  '& .currency-amount': {
+    color: '#B0B0B0',
+    fontWeight: 600,
+    marginRight: 5,
+  },
+});
+
+export { HeaderWrapper, SearchFieldWrapper, UserNavHeaderWrapper, WalletDropdownWrapper, FundWrapper, CurrencyWrapper };

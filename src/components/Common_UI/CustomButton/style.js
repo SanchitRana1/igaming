@@ -33,8 +33,8 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
 
     'svg, img': {
-      width: `${theme.spacing(0.75)} !important`,
-      height: `${theme.spacing(0.75)} !important`,
+      width: `${theme.spacing(1.125)} !important`,
+      height: `${theme.spacing(1.125)} !important`,
       transition: '200ms all ease-in-out !important',
     },
   },
@@ -145,6 +145,14 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     '&:hover': {
       backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2) !important`,
     },
+  },
+
+  'svg.dropdown-icon': {
+    width: `${theme.spacing(0.625)} !important`,
+    height: `${theme.spacing(0.625)} !important`,
+    fill: `${theme.palette.coolGrey.main} !important`,
+    marginLeft: `${theme.spacing(0.625)} !important`,
+    transition: '200ms all ease-in-out !important',
   },
 
   '&:hover:not(:disabled)': {

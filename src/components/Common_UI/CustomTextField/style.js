@@ -183,69 +183,6 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    // CHECKBOX STYLE
-    '.MuiFormControlLabel-root.custom-checkbox-field': {
-      display: 'flex',
-
-      '.MuiCheckbox-root': {
-        color: theme.palette.white.main,
-        padding: theme.spacing(0.5),
-        transition: '200ms all ease-in-out',
-
-        svg: {
-          width: theme.spacing(1.25),
-          height: theme.spacing(1.25),
-        },
-
-        '&:hover': {
-          backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2)`,
-        },
-
-        '&.Mui-checked': {
-          color: theme.palette.secondary.main,
-        },
-      },
-
-      '.MuiFormControlLabel-label': {
-        color: theme.palette.white.main,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 400,
-        lineHeight: 1.4,
-      },
-
-      '&.MuiFormControlLabel-labelPlacementStart': {
-        justifyContent: 'flex-end',
-        alignItems: 'flex-start',
-        flexDirection: 'row-reverse',
-
-        '.MuiCheckbox-root': {
-          marginTop: theme.spacing(-0.5),
-        },
-      },
-
-      '&.MuiFormControlLabel-labelPlacementEnd': {
-        justifyContent: 'flex-start',
-        alignItems: 'flex-start',
-        flexDirection: 'row',
-
-        '.MuiCheckbox-root': {
-          marginTop: theme.spacing(-0.5),
-        },
-      },
-
-      '&.MuiFormControlLabel-labelPlacementTop': {
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        flexDirection: 'column-reverse',
-      },
-
-      '&.MuiFormControlLabel-labelPlacementBottom': {
-        justifyContent: 'flex-start',
-        alignItems: 'center',
-        flexDirection: 'column',
-      },
-    },
-
     // DATE PICKER STYLE
     '.MuiStack-root': {
       overflow: 'unset',
@@ -351,6 +288,95 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
           fontWeight: 400,
           lineHeight: 1.4,
           padding: theme.spacing(0.875, 1),
+        },
+      },
+    },
+
+    // CHECKBOX STYLE
+    '.MuiFormControlLabel-root.custom-checkbox-field': {
+      display: 'flex',
+
+      '.MuiCheckbox-root': {
+        color: theme.palette.white.main,
+        padding: theme.spacing(0.5),
+        transition: '200ms all ease-in-out',
+
+        svg: {
+          width: theme.spacing(1.25),
+          height: theme.spacing(1.25),
+        },
+
+        '&:hover': {
+          backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2)`,
+        },
+
+        '&.Mui-checked': {
+          color: theme.palette.secondary.main,
+        },
+      },
+
+      '.MuiFormControlLabel-label': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+      },
+
+      '&.MuiFormControlLabel-labelPlacementStart': {
+        justifyContent: 'flex-end',
+        alignItems: 'flex-start',
+        flexDirection: 'row-reverse',
+
+        '.MuiCheckbox-root': {
+          marginTop: theme.spacing(-0.5),
+        },
+      },
+
+      '&.MuiFormControlLabel-labelPlacementEnd': {
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        flexDirection: 'row',
+
+        '.MuiCheckbox-root': {
+          marginTop: theme.spacing(-0.5),
+        },
+      },
+
+      '&.MuiFormControlLabel-labelPlacementTop': {
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        flexDirection: 'column-reverse',
+      },
+
+      '&.MuiFormControlLabel-labelPlacementBottom': {
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        flexDirection: 'column',
+      },
+    },
+
+    // SWITCH STYLE
+    '.MuiFormControlLabel-root.custom-switch-field': {
+      display: 'flex',
+
+      '.MuiFormControlLabel-label': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+      },
+
+      '.MuiSwitch-root': {
+        '.MuiSwitch-switchBase': {
+          color: theme.palette.white.main,
+
+          '&.Mui-checked': {
+            color: theme.palette.secondary.main,
+
+            '&+.MuiSwitch-track': {
+              backgroundColor: theme.palette.secondary.main,
+            },
+          },
         },
       },
     },

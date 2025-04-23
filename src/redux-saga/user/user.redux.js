@@ -2,7 +2,7 @@
 /* eslint-disable object-curly-spacing */
 import { createSlice } from '@reduxjs/toolkit';
 import { getAuthToken } from '../../utils/tokenOps';
-import { compareInString, convertCurrency } from '../../helpers/helper';
+import { compareInString } from '../../helpers/helper';
 import { getLocalLanguage, setLocalLanguage } from '../../helpers/cookie.helpers';
 import { defaultLanguage, languageOptions } from '../../components/layout/LanguageSelector/constant';
 import i18n from '../../translation/index';
@@ -85,7 +85,7 @@ const userSlice = createSlice({
     },
     updateWalletBalance: (state, action) => {
       if (state.activeWallet) {
-        state.activeWallet.totalAmount = action.payload?.totalBalance;
+        state.activeWallet.totalAmount = action.payload?.balance;
       }
       const activeWalletIndex = state.userWallets.findIndex((curr) =>
         compareInString(curr?.Currency?.id, action.payload?.currencyId)
@@ -93,16 +93,16 @@ const userSlice = createSlice({
       if (activeWalletIndex !== -1) {
         state.userWallets[activeWalletIndex] = {
           ...state.userWallets[activeWalletIndex],
-          totalAmount: action.payload?.totalBalance,
+          totalAmount: action.payload?.balance,
         };
       }
       if (compareInString(state.activeWallet?.Currency?.id, action?.payload?.currencyId)) {
-        state.walletAmount = convertCurrency({
-          displayInFiat: state.displayInFiat,
-          activeWallet: state.activeWallet,
-          activeFiatWallet: state.activeFiatWallet,
-          amount: action.payload?.totalBalance ?? 0,
-        });
+        // state.walletAmount = convertCurrency({
+        //   displayInFiat: state.displayInFiat,
+        //   activeWallet: state.activeWallet,
+        //   activeFiatWallet: state.activeFiatWallet,
+        //   amount: action.payload?.balance ?? 0,
+        // });
       }
     },
     updateActiveWallet: (state, action) => {
@@ -203,12 +203,12 @@ const userSlice = createSlice({
         state.fiatWallets = action.payload?.fiatWallets || initialState.fiatWallets;
         state.activeWallet = action.payload?.activeWallet || initialState.activeWallet;
         state.activeFiatWallet = action.payload?.activeFiatWallet || initialState.activeFiatWallet;
-        state.walletAmount = convertCurrency({
-          displayInFiat: state.displayInFiat,
-          activeWallet: state.activeWallet,
-          activeFiatWallet: state.activeFiatWallet,
-          amount: state?.activeWallet?.totalAmount ?? 0,
-        });
+        // state.walletAmount = convertCurrency({
+        //   displayInFiat: state.displayInFiat,
+        //   activeWallet: state.activeWallet,
+        //   activeFiatWallet: state.activeFiatWallet,
+        //   amount: state?.activeWallet?.totalAmount ?? 0,
+        // });
       }
       state.getWalletsLoading = false;
       state.getWalletSuccess = true;
@@ -230,12 +230,12 @@ const userSlice = createSlice({
           state.userWallets.find((item) => compareInString(item?.Currency?.id, action.payload?.currencyId)) ||
           initialState.activeWallet;
 
-        state.walletAmount = convertCurrency({
-          displayInFiat: state.displayInFiat,
-          activeWallet: state.activeWallet,
-          activeFiatWallet: state.activeFiatWallet,
-          amount: state.activeWallet.totalAmount,
-        });
+        // state.walletAmount = convertCurrency({
+        //   displayInFiat: state.displayInFiat,
+        //   activeWallet: state.activeWallet,
+        //   activeFiatWallet: state.activeFiatWallet,
+        //   amount: state.activeWallet.totalAmount,
+        // });
         // state.walletAmount = state.activeWallet.amount;
       }
     },
@@ -243,12 +243,12 @@ const userSlice = createSlice({
       state.defaultCurrencyLoading = false;
     },
     setDisplayInFiat: (state, action) => {
-      state.walletAmount = convertCurrency({
-        displayInFiat: action.payload?.checked,
-        activeWallet: state.activeWallet,
-        activeFiatWallet: state.activeFiatWallet,
-        amount: state.activeWallet.totalAmount,
-      });
+      // state.walletAmount = convertCurrency({
+      //   displayInFiat: action.payload?.checked,
+      //   activeWallet: state.activeWallet,
+      //   activeFiatWallet: state.activeFiatWallet,
+      //   amount: state.activeWallet.totalAmount,
+      // });
       state.displayInFiat = action.payload?.checked;
       localStorage.setItem('displayInFiat', action.payload?.checked);
     },

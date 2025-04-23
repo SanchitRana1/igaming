@@ -11,7 +11,7 @@ import socketOps from '../../utils/SocketOps';
 // import session from "../../../utils/session";
 
 export function connect() {
-  const manager = socketOps.getSocketPrivateManager(config.SOCKET_URL);
+  const manager = socketOps.getSocketPrivateManager(config.SOCKET_URL.BACKEND_SOCKET_URL);
   const socket = manager.socket('/private');
   return socket;
 }
@@ -50,7 +50,7 @@ function subscribe(socket) {
         return emitter(addNewWSBetInMyBets(data));
       }
     };
-    socket.on('wallet', getBalance);
+    socket.on('getBalance', getBalance);
     socket.on('player_own_bets_live', updateMyBets);
     return () => {};
   });

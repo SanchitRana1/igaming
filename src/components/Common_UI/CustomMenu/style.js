@@ -9,10 +9,11 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
     '.MuiList-root': {
       backgroundColor: 'inherit',
       borderRadius: 'inherit',
-      padding: theme.spacing(0.5),
+      padding: `${theme.spacing(0.5)} !important`,
 
       '.MuiMenuItem-root': {
-        backgroundColor: theme.palette.cetaceanBlue.main,
+        backgroundColor: theme.palette.indigoRainbow.main,
+        border: 0,
         borderRadius: theme.spacing(0.25),
         fontFamily: "'Lexend', serif",
         color: theme.palette.white.main,
@@ -28,7 +29,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
         },
 
         '&:hover': {
-          backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2)`,
+          backgroundColor: theme.palette.liberty.main,
         },
 
         '&.active, &.Mui-selected, &.Mui-focused': {
@@ -111,6 +112,109 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
                 marginTop: 'auto',
                 marginLeft: 'auto',
               },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  '&.wallet-dropdown-menu': {
+    '.MuiMenu-paper': {
+      overflow: 'hidden',
+
+      '.MuiList-root': {
+        padding: `${theme.spacing(0)} !important`,
+
+        '.list-box': {
+          width: '100%',
+          maxHeight: theme.spacing(20),
+          borderTop: `1px solid ${theme.palette.policeBlue.main}`,
+          borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItem: 'flex-start',
+          flexDirection: 'column',
+          overflowY: 'auto',
+          padding: theme.spacing(0.5),
+
+          '.MuiMenuItem-root': {
+            width: '100%',
+            minHeight: theme.spacing(2.25),
+            padding: theme.spacing(0.5, 0.625),
+
+            '&.currency-item': {
+              width: '100%',
+              display: 'flex',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+              gap: theme.spacing(0.75),
+
+              '.icon-box': {
+                width: theme.spacing(1.125),
+                minWidth: theme.spacing(1.125),
+                height: theme.spacing(1.125),
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                zIndex: 1,
+                padding: theme.spacing(0.5),
+                transition: '200ms all ease-in-out',
+
+                svg: {
+                  width: 'inherit',
+                  height: 'inherit',
+                  fill: theme.palette.white.main,
+                  transition: '200ms all ease-in-out',
+                },
+
+                img: {
+                  width: 'inherit',
+                  height: 'inherit',
+                  objectFit: 'contain',
+                  objectPosition: 'center',
+                },
+              },
+
+              '.MuiTypography-root': {
+                fontFamily: "'Lexend', serif",
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.875),
+                lineHeight: 1.4,
+              },
+            },
+          },
+        },
+
+        '.currency-search-box': {
+          padding: theme.spacing(0.5),
+
+          '.custom-input-field-box': {
+            width: '100%',
+            marginBottom: theme.spacing(0),
+          },
+        },
+
+        '.fiat-radio-box': {
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'flex-start',
+          flexDirection: 'column',
+          gap: theme.spacing(0.125),
+          padding: theme.spacing(0.5),
+
+          '.custom-input-field-box': {
+            width: '100%',
+            marginBottom: theme.spacing(0),
+
+            '.MuiFormControlLabel-root': {
+              width: '100%',
+              backgroundColor: theme.palette.indigoRainbow.main,
+              borderRadius: theme.spacing(0.25),
+              display: 'flex',
+              justifyContent: 'space-between',
+              padding: theme.spacing(0, 0, 0, 1),
+              margin: theme.spacing(0),
             },
           },
         },

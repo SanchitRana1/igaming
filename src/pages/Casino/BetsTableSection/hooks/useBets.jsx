@@ -17,7 +17,7 @@ const useBets = ({ betData }) => {
       { col: 'Game', alignment: 'left', mapTo: 'gameName' },
       { col: 'Player', alignment: 'left', mapTo: 'user' },
       { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
-      { col: 'Wager', alignment: 'right', mapTo: 'amounts' },
+      { col: 'Wager', alignment: 'right', mapTo: 'amount' },
       { col: 'Multiplier', alignment: 'right', mapTo: 'multiplier' },
       { col: 'Payout', alignment: 'right', mapTo: 'winAmount' },
     ],
@@ -32,20 +32,20 @@ const useBets = ({ betData }) => {
       })),
     [col, t]
   );
-
+  // eslint-disable-next-line no-debugger
   // as per data giving it the values and manipulating designs
   const data =
     betData.length &&
     betData?.map((bet) => {
       // win amount find from the array bet?.betInfo
-      const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionTypes?.toLowerCase().includes('bet'));
+      const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
       const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
       // bet data find from the array bet?.betInfo
-      const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionTypes?.toLowerCase().includes('win'));
+      const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
       const winObj = winIndex !== -1 ? bet?.betInfo?.[winIndex] || null : null;
 
       const multiplierVal = winObj
-        ? new Decimal(Number(winObj?.amounts || 0)).dividedBy(Number(betObj?.amounts || 1)).toFixed(2)
+        ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
         : 0;
       const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
 
@@ -60,7 +60,7 @@ const useBets = ({ betData }) => {
           case 'user':
             val = bet?.username || '';
             break;
-          case 'amounts':
+          case 'amount':
             val = betObj?.[el?.mapTo]
               ? `$ ${formatCurrency(betObj?.[el?.mapTo], 2)}` // ${betObj?.currencyCodes || 'USD'}`
               : `$ ${formatCurrency(0, 2)}`; // ${betObj?.currencyCodes || 'USD'}`;
@@ -71,10 +71,10 @@ const useBets = ({ betData }) => {
             break;
           }
           case 'winAmount': {
-            val = winObj?.amounts
-              ? `$ ${formatCurrency(winObj?.amounts, 2)}` // ${betObj?.currencyCodes || 'USD'}`
+            val = winObj?.amount
+              ? `$ ${formatCurrency(winObj?.amount, 2)}` // ${betObj?.currencyCodes || 'USD'}`
               : `$ ${formatCurrency(0, 2)}`; // ${betObj?.currencyCodes || 'USD'}`;
-            textColor = winObj?.amounts && winObj?.amounts > 0 ? '#72F238' : '';
+            textColor = winObj?.amount && winObj?.amount > 0 ? '#72F238' : '';
             break;
           }
           case 'createdAt': {

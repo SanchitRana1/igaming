@@ -7,6 +7,7 @@ import {
   InputAdornment,
   InputLabel,
   MenuItem,
+  Switch,
   TextField,
   Typography,
 } from '@mui/material';
@@ -59,6 +60,8 @@ const CustomTextField = ({
   defaultChecked,
   checkboxIcon,
   checkboxCheckedIcon,
+  switchLabel,
+  switchChecked,
   labelPlacement,
   classCustomInputFieldBox,
   classCustomTextField,
@@ -67,6 +70,8 @@ const CustomTextField = ({
   classCustomCheckboxField,
   classCustomCheckboxInput,
   classInputLabelText,
+  classCustomSwitchField,
+  classCustomSwitchInput,
   onKeyDown,
   // dateField
   disablePast,
@@ -407,6 +412,41 @@ const CustomTextField = ({
               className={`custom-checkbox-field ${classCustomCheckboxField}`}
             />
           </FormGroup>
+          {name && <ErrorComponent name={name} />}
+        </InputFieldBoxWrapper>
+      );
+    }
+
+    case 'switchField': {
+      return (
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+          {inputLabel && (
+            <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
+              {inputLabel}
+              {required && (
+                <Typography component="span" className="required-text">
+                  {requireString}
+                </Typography>
+              )}
+            </InputLabel>
+          )}
+          <FormControlLabel
+            control={
+              <Switch
+                defaultChecked={defaultChecked}
+                value={value}
+                name={name}
+                checked={switchChecked}
+                onChange={onChange}
+                className={`custom-switch-input ${classCustomSwitchInput}`}
+              />
+            }
+            label={switchLabel}
+            required={required}
+            disabled={disabled}
+            labelPlacement={labelPlacement}
+            className={`custom-switch-field ${classCustomSwitchField}`}
+          />
           {name && <ErrorComponent name={name} />}
         </InputFieldBoxWrapper>
       );

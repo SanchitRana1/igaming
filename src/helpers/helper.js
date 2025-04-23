@@ -125,9 +125,10 @@ export const convertCurrency = ({
   amount = 0,
 }) => {
   let tempAmount = Number(amount);
-  if (!activeWallet && !activeFiatWallet) {
+  if (!activeWallet) {
     return tempAmount;
   }
+  console.log('activeWallet', activeWallet, activeFiatWallet);
   if (displayInFiat) {
     tempAmount = new Decimal(1)
       .dividedBy(Number(activeWallet?.Currency?.exchangeRate))

@@ -5,7 +5,6 @@ import { openErrorToaster } from '../../network/interceptors/handlers/toaster.he
 // const MAX_RETRY = 1000;
 
 const useWebSocket = (url, handleData, token) => {
-  // const [retry, setRetry] = useState(0);
   const [isConnected, setIsConnected] = useState(false);
   const [error, setError] = useState('');
   const socket = useRef(null);

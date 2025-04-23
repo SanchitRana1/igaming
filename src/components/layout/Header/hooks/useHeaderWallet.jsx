@@ -4,33 +4,36 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 import { setSelectedCurrency } from '../../../../redux-saga/profile/profile.redux';
 import {
-  getUserWalletsStart,
+  // getUserWalletsStart,
   setDefaultCurrencyStart,
   setDisplayInFiat,
   updateActiveWallet,
   updateWalletBalance,
 } from '../../../../redux-saga/user/user.redux';
-import { getLocalStorage, setLocalStorage } from '../../../../utils/storage';
-import { updateCurrencyAmount } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
-import { EXCHANGE_RATE_POLLING_TIME } from '../../../../utils/constants';
+import { setLocalStorage } from '../../../../utils/storage';
+// import { updateCurrencyAmount } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+// import { EXCHANGE_RATE_POLLING_TIME } from '../../../../utils/constants';
 
 const useWalletHooks = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { modalContent, openAuthPopUp } = useSelector((state) => state.auth);
   const { userData } = useSelector((state) => state.profile);
-  const { userWallets, activeWallet, walletAmount, displayInFiat, activeFiatWallet, getWalletsLoading, isLoggedIn } =
-    useSelector((state) => state.user);
+  const { userWallets, activeWallet, walletAmount, displayInFiat, activeFiatWallet, getWalletsLoading } = useSelector(
+    (state) => state.user
+  );
   const [filteredWallets, setFilteredWallets] = useState(userWallets || []);
   const [nonZeroDisplay, setNonZeroDisplay] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
 
   useEffect(() => {
     setFilteredWallets(userWallets);
   }, [userWallets, activeWallet]);
 
   const handleCurrencyItem = (selectedOption) => {
-    const walletData = filteredWallets?.filter((info) => info?.Currency?.code === selectedOption?.value);
+    const walletData = filteredWallets?.filter((info) => info?.Currency?.code === selectedOption?.Currency?.code);
     if (walletData?.length > 0) {
       setLocalStorage('currency', walletData[0]);
       if (walletData?.length > 0) {
@@ -45,14 +48,18 @@ const useWalletHooks = () => {
         dispatch(updateActiveWallet(walletData[0]));
       }
     }
+    setAnchorEl(null);
   };
-
+  const handleOpen = (content) => {
+    dispatch(setModalContent(content));
+    dispatch(setOpenAuthPopup(true));
+  };
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
     if (e.target.value) {
       const wallets = userWallets
         ?.filter((wallet) => !nonZeroDisplay || wallet?.totalAmount > 0)
-        ?.filter((wallet) => wallet.currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
+        ?.filter((wallet) => wallet.Currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
       setFilteredWallets(wallets);
     } else {
       setFilteredWallets(userWallets);
@@ -61,14 +68,13 @@ const useWalletHooks = () => {
 
   const handleFiatChange = (e) => {
     dispatch(setDisplayInFiat({ checked: e?.target?.checked }));
-    const localWallet = getLocalStorage('fiatCurrency');
-
-    if (activeWallet && activeFiatWallet) {
-      dispatch(updateCurrencyAmount({ displayInFiat: e?.target?.checked, activeWallet, activeFiatWallet }));
-    }
-    if (!localWallet && e?.target?.checked) {
-      // dispatch(toggleFiatModal());
-    }
+    // const localWallet = getLocalStorage('fiatCurrency');
+    // if (activeWallet && activeFiatWallet) {
+    //   dispatch(updateCurrencyAmount({ displayInFiat: e?.target?.checked, activeWallet, activeFiatWallet }));
+    // }
+    // if (!localWallet && e?.target?.checked) {
+    //   handleOpen('DisplayInFiat');
+    // }
   };
 
   const handleNonZeroDisplay = (e) => {
@@ -84,31 +90,31 @@ const useWalletHooks = () => {
       title: item?.Currency?.name,
       value: item?.Currency.code,
       icon: item?.Currency?.symbol,
+      amount: Number(item?.totalAmount).toFixed(2),
     })) || [];
 
-  useEffect(() => {
-    let interval = 0;
-    if (userData && isLoggedIn) {
-      dispatch(getUserWalletsStart());
+  // useEffect(() => {
+  //   let interval = 0;
+  //   if (userData && isLoggedIn) {
+  //     dispatch(getUserWalletsStart());
 
-      interval = setInterval(() => {
-        dispatch(getUserWalletsStart({ polling: true }));
-      }, EXCHANGE_RATE_POLLING_TIME);
-    }
-    return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
-    };
-  }, [dispatch, userData, isLoggedIn]);
+  //     interval = setInterval(() => {
+  //       dispatch(getUserWalletsStart({ polling: true }));
+  //     }, EXCHANGE_RATE_POLLING_TIME);
+  //   }
+  //   return () => {
+  //     if (interval) {
+  //       clearInterval(interval);
+  //     }
+  //   };
+  // }, [dispatch, userData,isLoggedIn]);
 
   const handleCurrencyChange = (currencyCode) => {
     dispatch(setSelectedCurrency(currencyCode.value));
   };
 
-  const handleOpen = (content) => {
-    dispatch(setModalContent(content));
-    dispatch(setOpenAuthPopup(true));
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
   };
 
   return {
@@ -129,6 +135,9 @@ const useWalletHooks = () => {
     handleCurrencyItem,
     handleSearchChange,
     handleFiatChange,
+    handleClick,
+    open,
+    setAnchorEl,
   };
 };
 

@@ -19,10 +19,11 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
     '.MuiList-root': {
       backgroundColor: 'inherit',
       borderRadius: 'inherit',
-      padding: theme.spacing(0.5),
+      padding: `${theme.spacing(0.5)} !important`,
 
       '.MuiMenuItem-root': {
-        backgroundColor: theme.palette.cetaceanBlue.main,
+        backgroundColor: theme.palette.indigoRainbow.main,
+        border: 0,
         borderRadius: theme.spacing(0.25),
         fontFamily: "'Lexend', serif",
         color: theme.palette.white.main,
@@ -33,12 +34,19 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
         position: 'relative',
         transition: '200ms all ease-in-out',
 
+        '.MuiTypography-root': {
+          fontFamily: "'Lexend', serif",
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          lineHeight: 1.4,
+        },
+
         '&:not(:last-child)': {
           marginBottom: theme.spacing(0.125),
         },
 
         '&:hover': {
-          backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2)`,
+          backgroundColor: theme.palette.liberty.main,
         },
 
         '&.active, &.Mui-selected, &.Mui-focused': {
