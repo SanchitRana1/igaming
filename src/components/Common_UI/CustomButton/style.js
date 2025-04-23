@@ -8,7 +8,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
   fontFamily: '"Lexend", serif !important',
   fontSize: `${theme.spacing(0.875)} !important`,
   fontWeight: `600 !important`,
-  lineHeight: `1.4 !important`,
+  lineHeight: `1.3 !important`,
   textTransform: 'capitalize !important',
   textDecoration: 'none !important',
   display: 'flex !important',
@@ -162,7 +162,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
 
   [theme.breakpoints.down('md')]: {
     padding: `${theme.spacing(0.5, 0.875)} !important`,
-  }
+  },
 }));
 
 const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
