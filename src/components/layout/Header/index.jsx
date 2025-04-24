@@ -63,7 +63,7 @@ const Header = ({ className, onBetSlipToggle }) => {
     if (data?.daily_bet_limit !== null && Number(data?.total_todays_place_bet) > Number(data?.daily_bet_limit)) {
       openErrorToaster({ message: 'You have reached the daily bet limit' });
     }
-    if (['179'].includes(currentGameId)) return;
+    if (['179', '182', '186', '185', '181', '191', '180'].includes(currentGameId)) return;
     switch (event) {
       case 'balance': {
         if (data?.balance || data?.payload?.balance) {
