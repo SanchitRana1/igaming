@@ -19,6 +19,7 @@ import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavba
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
+import { customGameId } from './constant';
 
 const Header = ({ className, onBetSlipToggle }) => {
   const theme = useTheme();
@@ -50,7 +51,6 @@ const Header = ({ className, onBetSlipToggle }) => {
 
   const handlePrivateSocketData = useCallback((event, data) => {
     const currentGameId = gameIdRef.current;
-    console.log('currentGameId', currentGameId);
     if (data?.daily_loss_limit !== null && Number(data?.total_todays_net_loss) > Number(data?.daily_loss_limit)) {
       openErrorToaster({ message: 'You have reached todays loss limit' });
     }
@@ -63,7 +63,7 @@ const Header = ({ className, onBetSlipToggle }) => {
     if (data?.daily_bet_limit !== null && Number(data?.total_todays_place_bet) > Number(data?.daily_bet_limit)) {
       openErrorToaster({ message: 'You have reached the daily bet limit' });
     }
-    if (['179', '182', '186', '185', '181', '191', '180'].includes(currentGameId)) return;
+    if (customGameId.includes(currentGameId)) return;
     switch (event) {
       case 'balance': {
         if (data?.balance || data?.payload?.balance) {

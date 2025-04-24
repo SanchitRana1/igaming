@@ -9,7 +9,6 @@ import { formatCurrency } from '../../../../helpers/helper';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import SearchIcon from '../../../../assets/icons/Search';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
-import { getLocalStorage } from '../../../../utils/storage';
 
 const HeaderWalletSection = () => {
   const theme = useTheme();
@@ -19,6 +18,7 @@ const HeaderWalletSection = () => {
     getWalletsLoading,
     displayInFiat,
     filteredWallets,
+    nonZeroDisplay,
     // activeFiatWallet,
     // walletAmount,
     // anchorEl,
@@ -41,7 +41,6 @@ const HeaderWalletSection = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
-  console.log(getLocalStorage('displayInFiat'));
 
   return (
     <Box className="header-wallet-wrap">
@@ -59,7 +58,7 @@ const HeaderWalletSection = () => {
               )
             }
           >
-            {displayInFiat || getLocalStorage('displayInFiat')
+            {displayInFiat
               ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
               : formatCurrency(activeWallet?.totalAmount)}
             <ChevronDownIcon className="dropdown-icon" />
@@ -102,10 +101,9 @@ const HeaderWalletSection = () => {
                 //   activeFiatWallet,
                 //   amount: Number(wallet?.totalAmount),
                 // });
-                const amount =
-                  displayInFiat || getLocalStorage('displayInFiat')
-                    ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-                    : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(2);
+                const amount = displayInFiat
+                  ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
+                  : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(2);
                 return (
                   <MenuItem
                     key={wallet?.Currency?.code}
@@ -137,7 +135,7 @@ const HeaderWalletSection = () => {
                 switchLabel="Display In Fiat"
                 labelPlacement="start"
                 onChange={handleFiatChange}
-                switchChecked={getLocalStorage('displayInFiat') || displayInFiat}
+                switchChecked={!!displayInFiat}
               />
 
               <CustomTextField
@@ -146,6 +144,7 @@ const HeaderWalletSection = () => {
                 labelPlacement="start"
                 onChange={handleNonZeroDisplay}
                 name="DisplayInFiat"
+                switchChecked={nonZeroDisplay}
               />
             </Box>
           </CustomMenu>

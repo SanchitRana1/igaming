@@ -130,6 +130,7 @@ const useWalletHooks = () => {
     getWalletsLoading,
     activeWallet,
     activeFiatWallet,
+    nonZeroDisplay,
     handleCurrencyChange,
     handleNonZeroDisplay,
     handleCurrencyItem,
