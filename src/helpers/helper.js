@@ -118,6 +118,9 @@ export const formatCurrency = (amount, decimals = 9, fallback = '0.00') => {
   return trimmedDecimalPart ? `${integerPart}.${trimmedDecimalPart}` : `${integerPart}.00`;
 };
 
+export const filterByValue = (array, value) =>
+  array?.filter((data) => data?.page_type?.toLowerCase() === value?.toLowerCase());
+
 export const convertCurrency = ({
   displayInFiat = false,
   activeWallet = null,
