@@ -8,14 +8,14 @@ import useLandingHooks from './hooks/useLandingHooks';
 import LandingWrapper from './style';
 import WinningListSliderSection from '../../components/Common_Sections/WinningListSliderSection';
 import LandingBannerSliderSection from '../../components/Common_Sections/LandingBannerSliderSection';
-import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
+// import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
 import BetsTableSection from '../Casino/BetsTableSection';
 import CasinoHomeWrapper from '../Casino/Home/style';
 
 const Landing = () => {
   const { landingBannerContent, landingSimpleBannerContent, vipContent } = landingPageTextContent;
-  const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
-  const { openSignUpPopup, isLoggedIn } = useLandingHooks();
+  // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
+  const { openSignUpPopup, isLoggedIn, homeBanner, handleRedirectUrl } = useLandingHooks();
 
   return (
     <>
@@ -36,7 +36,12 @@ const Landing = () => {
                 isButtonVisible={!isLoggedIn}
               />
 
-              <LandingBannerSliderSection bannerSlider={bannerSlider} sx={{ marginTop: '0 !important' }} />
+              <LandingBannerSliderSection
+                bannerSlider={homeBanner}
+                handleRedirectUrl={handleRedirectUrl}
+                isLoggedIn={isLoggedIn}
+                sx={{ marginTop: '0 !important' }}
+              />
 
               {/* <LandingSimpleBannerSection
               titleText={landingSimpleBannerContent.content[0].titleText}
