@@ -114,15 +114,17 @@ const HeaderWalletSection = () => {
                     className="currency-item"
                   >
                     <React.Fragment key={wallet?.Currency?.code} className="">
-                      <Box className="icon-box">
-                        {wallet?.Currency?.symbol ? (
-                          <img src={wallet?.Currency?.symbol} alt="currency-icon" />
-                        ) : (
-                          <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
-                        )}
+                      <Box display="flex" gap={0.5}>
+                        <Box className="icon-box">
+                          {wallet?.Currency?.symbol ? (
+                            <img src={wallet?.Currency?.symbol} alt="currency-icon" />
+                          ) : (
+                            <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+                          )}
+                        </Box>
+                        <Typography className="currency-detail">{wallet?.Currency?.code}</Typography>
                       </Box>
-                      <Typography className="currency-detail">{wallet?.Currency?.code}</Typography>
-                      <Typography>{amount}</Typography>
+                      <Typography ml="auto">{amount}</Typography>
                     </React.Fragment>
                   </MenuItem>
                 );
