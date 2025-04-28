@@ -46,11 +46,8 @@ const SearchField = () => {
     if (pathname !== '/sportsbook/search') {
       searchRef.current.value = '';
     }
-    // eslint-disable-next-line no-debugger
-    fetchData('k');
   }, []);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleSearchChange = useCallback(
     debounce((e) => {
       fetchData(e.target.value);

@@ -22,7 +22,12 @@ const PlaceBetBtn = () => {
   };
 
   return (
-    <CustomButton disabled={!isLoggedIn ? false : loading || !bets.length} onClick={handlePlaceBet} fullWidth>
+    <CustomButton
+      buttonType="primary"
+      fullWidth
+      disabled={!isLoggedIn ? false : loading || !bets.length}
+      onClick={handlePlaceBet}
+    >
       {loading ? <CircularProgress /> : !isLoggedIn ? t('LOGIN_SIGNUP.LOGIN') : t('SBhome.PLACE_BET')}
     </CustomButton>
   );

@@ -7,7 +7,7 @@ import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import StatsIcon from '../../../assets/icons/Stats';
 import LiveStreamIcon from '../../../assets/icons/Live-Stream';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
-import Markets from '../../../pages/Sportsbook/OldCode/Home/Matches/Markets';
+import Markets from '../../../pages/Sportsbook/Home/Matches/Markets';
 import { navigateToPage } from '../../../helpers/store-operations';
 
 const SportsbookOddsSection = ({
@@ -64,10 +64,10 @@ const SportsbookOddsSection = ({
                     <Box className="odds-teams-name-wrap">
                       <Box className="odds-teams-name-box">
                         <Typography variant="h5" className="odds-team-name">
-                          {homeTeamName}
+                          {homeTeamName?.team?.teamName?.en}
                         </Typography>
                         <Typography variant="h5" className="odds-team-name">
-                          {awayTeamName}
+                          {awayTeamName?.team?.teamName?.en}
                         </Typography>
                       </Box>
 
@@ -89,7 +89,7 @@ const SportsbookOddsSection = ({
 
                     <Markets
                       match={matchDetails}
-                      market={matchDetails.matchMarkets}
+                      market={matchDetails?.matchMarkets}
                       betStatus={betStatus}
                       isLive={isLive}
                     />

@@ -6,7 +6,7 @@ import { SportsbookSliderWrapper } from '../../SportsbookSlider/style';
 import HeadingSportsbookSlider from '../../SportsbookSlider/HeadingSportsbookSlider';
 // import { NextButton, PrevButton, SliderButtonBox } from '../../../../components/common-ui/CarouselButtons';
 // import { SoccerIcon } from '../../../../assets/icons';
-import Match from '../Matches/Match';
+import Match from '../../../Home/Matches/Match';
 
 const TopMatch = ({ sport }) => (
   // const { i18n } = useTranslation();

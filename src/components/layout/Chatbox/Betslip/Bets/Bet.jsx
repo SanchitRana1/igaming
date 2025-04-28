@@ -1,12 +1,15 @@
-import { Box, Card, CardContent, Collapse, IconButton, SvgIcon, Typography } from '@mui/material';
+import { Box, Collapse, SvgIcon, Typography } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 // import { CloseXIcon, LockIcon } from '../../../../../assets/icons';
 import { addStakeInBet, removeOddfromBetslip } from '../../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { validateBetAmountWithDecimal } from '../../../../../utils/formValidation';
-import OutcomeValue from '../../../../../pages/Sportsbook/OldCode/shared/OutcomeValue';
+import OutcomeValue from '../../../../../pages/Sportsbook/shared/OutcomeValue';
 import BetField from './BetField';
-import usePrevious from '../../../../../pages/Sportsbook/OldCode/hooks/usePrevious';
+import usePrevious from '../../../../../pages/Sportsbook/Home/hooks/usePrevious';
+import BetSlipCardWrapper from '../../../BetSlip/components/BetSlipCard/style';
+import CloseXIcon from '../../../../../assets/icons/Close-X';
+import CustomButtonIcon from '../../../../Common_UI/CustomButton/CustomButtonIcon';
 
 const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
   const dispatch = useDispatch();
@@ -43,30 +46,38 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
   };
 
   return (
-    <Card className={`betslip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
-      <CardContent>
-        <Box className="text-box">
-          <Typography variant="subtitle1" className="text-1">
+    // <Card className={`betslip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
+    <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
+      <Box className="card-header">
+        <Typography variant="h5" className="heading-text">
+          {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
+        </Typography>
+        <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome)} className="close-btn">
+          <CloseXIcon />
+        </CustomButtonIcon>
+      </Box>
+
+      <Box className="card-body">
+        <Typography component="span" className="label-text">
+          {outcome?.marketName || ''}
+        </Typography>
+
+        <Box className="winner-team-box">
+          <Typography variant="h6" className="winner-team-name">
             {`${outcome.outcomeType}` === '1'
               ? outcome.homeTeam || ''
               : `${outcome.outcomeType}` === '2'
                 ? outcome.awayTeam || ''
-                : outcome?.outcomeType || ''}
+                : outcome?.outcomeType || ''}{' '}
           </Typography>
-          <Typography variant="subtitle1" className="text-1">
-            {outcome?.marketName || ''}
-          </Typography>
-          <Typography variant="subtitle2" className="text-2">
-            {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
-          </Typography>
-          <Typography variant="subtitle1" className="text-3">
+          <Typography component="span" className="winner-team-odd-text">
             {`${outcome?.betStatus}` === '1' && outcome?.status && outcome?.marketStatus === 'active' ? (
               <>
                 @<OutcomeValue oddValue={outcome?.odds} />
               </>
             ) : (
               <SvgIcon>Lock </SvgIcon>
-            )}
+            )}{' '}
           </Typography>
           {oddChanged ? (
             <Typography variant="subtitle2" className="odd-changed-msg">
@@ -74,26 +85,55 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
             </Typography>
           ) : null}
         </Box>
+      </Box>
 
-        <IconButton onClick={() => removeOdd(outcomeIndex, outcome)} className="close-btn">
-          Close{' '}
-        </IconButton>
-
-        {/* {bet.error ? ( */}
-
-        {/* ) : null} */}
-        <Collapse className="amount-input-wrapper" orientation="vertical" in={tabValue === 0} unmountOnExit>
-          <Box className="amount-input-box combo-input-box">
-            <BetField addStake={addStake} index={outcomeIndex} bet={outcome} />
-          </Box>
-        </Collapse>
-        <Collapse in={isCombo ? false : !!outcome.error} unmountOnExit>
-          <Typography className="error-msg" variant="body2">
-            {outcome.error || ''}&nbsp;
+      {/* 
+      <Box className="text-box">
+        <Typography variant="subtitle1" className="text-1">
+          {`${outcome.outcomeType}` === '1'
+            ? outcome.homeTeam || ''
+            : `${outcome.outcomeType}` === '2'
+              ? outcome.awayTeam || ''
+              : outcome?.outcomeType || ''}
+        </Typography>
+        <Typography variant="subtitle1" className="text-1">
+          {outcome?.marketName || ''}
+        </Typography>
+        <Typography variant="subtitle2" className="text-2">
+          {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
+        </Typography>
+        <Typography variant="subtitle1" className="text-3">
+          {`${outcome?.betStatus}` === '1' && outcome?.status && outcome?.marketStatus === 'active' ? (
+            <>
+              @<OutcomeValue oddValue={outcome?.odds} />
+            </>
+          ) : (
+            <SvgIcon>Lock </SvgIcon>
+          )}
+        </Typography>
+        {oddChanged ? (
+          <Typography variant="subtitle2" className="odd-changed-msg">
+            Odd Changed
           </Typography>
-        </Collapse>
-      </CardContent>
-    </Card>
+        ) : null}
+      </Box> */}
+
+      {/* <IconButton onClick={() => removeOdd(outcomeIndex, outcome)} className="close-btn">
+        Close{' '}
+      </IconButton> */}
+
+      {/* {bet.error ? ( */}
+
+      {/* ) : null} */}
+      <Collapse orientation="vertical" in={tabValue === 0} unmountOnExit>
+        <BetField addStake={addStake} index={outcomeIndex} bet={outcome} />
+      </Collapse>
+      <Collapse in={isCombo ? false : !!outcome.error} unmountOnExit>
+        <Typography className="error-msg" variant="body2">
+          {outcome.error || ''}&nbsp;
+        </Typography>
+      </Collapse>
+    </BetSlipCardWrapper>
   );
 };
 

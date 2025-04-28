@@ -1,79 +1,45 @@
 /* eslint-disable template-curly-spacing */
-import React, { useState } from 'react';
-import { Badge, Box, Fab, IconButton, Tab, Tabs, Zoom } from '@mui/material';
-import { useSelector } from 'react-redux';
-import { ChatboxWrapper } from './style';
+import React from 'react';
+import { Box, Typography, useTheme } from '@mui/material';
 // import { ChatIcon, CloseXIcon, SettingIcon, TicketIcon, ToggleMenuIcon } from '../../../assets/icons';
-import MessageBox from './MessageBox';
 import Betslip from './Betslip';
 import useHandleChatbox from './hooks/useHandleChatbox';
-
-const CustomTabPanel = (props) => {
-  const { children, value, index } = props;
-
-  return value === index ? (
-    <Box
-      role="tabpanel"
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      className="tab-content-wrap"
-    >
-      <Box height="100%">{children}</Box>
-    </Box>
-  ) : null;
-};
+import BetIcon from '../../../assets/icons/Bet';
+import CloseXIcon from '../../../assets/icons/Close-X';
+import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
+import BetSlipWrapper from '../BetSlip/style';
 
 const Chatbox = () => {
-  const userData = useSelector((state) => state.user.userData);
-  const { isChatBoxOpen, unseenMsg, value, handleChatboxOpen, handleChatboxClose, handleChange, handleSettingsModal } =
-    useHandleChatbox();
+  const theme = useTheme();
 
-  const [isChatExpandToggled, setIsChatExpandToggled] = useState(false);
-  const handleToggle = () => {
-    setIsChatExpandToggled((prevIsChatExpandToggled) => !prevIsChatExpandToggled);
-  };
+  const { isChatBoxOpen, handleChatboxClose } = useHandleChatbox();
+
+  // const [isChatExpandToggled, setIsChatExpandToggled] = useState(false);
+  // const handleToggle = () => {
+  //   setIsChatExpandToggled((prevIsChatExpandToggled) => !prevIsChatExpandToggled);
+  // };
 
   return (
-    <ChatboxWrapper>
-      <Fab onClick={handleChatboxOpen}>
-        <Badge badgeContent={userData?.chatNotification ? unseenMsg : 0}>Chat </Badge>
-      </Fab>
-
-      {isChatBoxOpen && (
-        <Box className={`chatbox-wrap ${isChatExpandToggled ? 'chatbox-expand' : ''}`}>
-          <Box className="tabs-nav-wrap">
-            <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-              <Tab
-                label={userData?.chatNotification ? <Badge badgeContent={unseenMsg || 0}>ChatIcon</Badge> : 'ChatIcon'}
-              />
-              <Tab label="Ticket" />
-            </Tabs>
+    <BetSlipWrapper theme={theme} className={`bet-slip-section ${isChatBoxOpen ? 'bet-slip-open' : ''}`}>
+      <Box className="bet-slip-wrap">
+        <Box className="bet-slip-header">
+          <Box className="header-text-box">
+            <BetIcon />
+            <Typography variant="h6" className="header-text">
+              Betslip
+            </Typography>
           </Box>
 
-          <CustomTabPanel value={value} index={0}>
-            <MessageBox isChatExpandToggled={isChatExpandToggled} />
-          </CustomTabPanel>
-
-          <CustomTabPanel value={value} index={1}>
-            <Betslip />
-          </CustomTabPanel>
-
-          <Zoom in={value === 1} unmountOnExit mountOnEnter>
-            <IconButton onClick={handleSettingsModal} className="setting-btn">
-              S{' '}
-            </IconButton>
-          </Zoom>
-
-          <IconButton className="toggle-btn" onClick={handleToggle}>
-            T{' '}
-          </IconButton>
-
-          <IconButton className="close-btn" onClick={handleChatboxClose}>
-            C{' '}
-          </IconButton>
+          <Box className="close-btn-box">
+            <CustomButtonIcon onClick={handleChatboxClose}>
+              <CloseXIcon />
+            </CustomButtonIcon>
+          </Box>
         </Box>
-      )}
-    </ChatboxWrapper>
+
+        <Betslip />
+      </Box>
+    </BetSlipWrapper>
   );
 };
 

@@ -8,7 +8,7 @@ import { getCashoutStart, getMyBetsStart } from '../../../../redux-saga/sportsbo
 import { BET_FILTER, BET_SETTLEMENT_STATUS, BET_STATUS } from '../../../../utils/constants';
 import { compareInString } from '../../../../helpers/helper';
 import { checkIs2Column, getOddName } from '../../../../helpers/sportsBookHelper';
-import OutcomePrice from '../../../../pages/Sportsbook/OldCode/shared/OutcomePrice';
+import OutcomePrice from '../../../../pages/Sportsbook/shared/OutcomePrice';
 // import { CheckOnlyIcon, CloseXIcon, CopyIcon } from '../../../../assets/icons';
 import notify from '../../../../helpers/notify.helpers';
 import CashoutBtn from '../../../../pages/Sportsbook/OldCode/MyBets/CashoutBtn';

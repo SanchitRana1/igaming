@@ -364,8 +364,8 @@ export const getEventTeams = (teams = null) => {
   let awayTeam = null;
   let homeTeamName = '';
   let awayTeamName = '';
-  if (!teams) return { awayTeam, homeTeam, homeTeamName, awayTeamName };
 
+  if (!teams) return { awayTeam, homeTeam, homeTeamName, awayTeamName };
   for (let count = 0; teams.length > count; count += 1) {
     if (teams[count]?.type === 'away') {
       awayTeam = teams[count];

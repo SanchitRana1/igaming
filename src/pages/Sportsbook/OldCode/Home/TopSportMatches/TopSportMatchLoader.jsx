@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Skeleton, Typography } from '@mui/material';
 // import { HeadingSportsbookSliderWrapper, SportsbookSliderWrapper } from '../../SportsbookSlider/style';
-import MatchLoaderCard from '../Matches/MatchLoaderCard';
+import MatchLoaderCard from '../../../Home/Matches/MatchLoaderCard';
 
 const TopSportMatchLoader = () =>
   [...Array(4).keys()].map(() => (

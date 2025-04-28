@@ -7,7 +7,7 @@ const TotalWageredAmount = () => {
   const totalWageredAmount = useSelector((state) => state.sportsbook.betslip.totalWageredAmount);
 
   return (
-    <Typography variant="subtitle2" className="text-2">
+    <Typography component="span" className="text-right">
       &nbsp;
       <CurrencyIcon />
       &nbsp;{Number(totalWageredAmount)?.toFixed(9) || 0}

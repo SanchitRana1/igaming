@@ -67,31 +67,22 @@ const Betslip = () => {
     <>
       {!quickBet ? (
         <>
-          <Box className="betslip-wrap">
-            <Box className="betslip-tabs-nav-wrap">
+          <Box className="bet-slip-sub-header">
+            <Box className="btn-tabs-box">
               <NavTabs value={tabValue} handleTabChange={handleTabChange} />
             </Box>
-
-            {tabValue !== 2 ? (
-              <Box
-                role="tabpanel"
-                id="simple-tabpanel-0"
-                aria-labelledby="simple-tab-0"
-                className="betslip-tab-content-wrap"
-              >
-                <BetslipContent isCombo={isCombo} tabValue={value} />
-              </Box>
-            ) : null}
-            {tabValue === 2 ? (
-              <CustomTabPanel value={tabValue} index={2}>
-                <OpenBets />
-                {/* <Transactions /> */}
-              </CustomTabPanel>
-            ) : null}
+            <Box className="bet-slip-body">
+              {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
+              {tabValue === 2 ? (
+                <CustomTabPanel value={tabValue} index={2}>
+                  <OpenBets />
+                </CustomTabPanel>
+              ) : null}
+            </Box>
           </Box>
-
           <StackField />
-          <Box className="place-bet-details-wrap">
+
+          <Box className="bet-slip-footer">
             <Box className="place-bet-details-box">
               <BetslipAmount />
               <Box className="btn-box">
@@ -100,12 +91,8 @@ const Betslip = () => {
             </Box>
           </Box>
 
-          <Box className="bet-btn-wrap">
-            <Box className="bet-btn-box">
-              <PlaceBetBtn />
-            </Box>
-            {/* <ShareBets /> */}
-          </Box>
+          <PlaceBetBtn />
+          {/* <ShareBets /> */}
         </>
       ) : (
         <QuickBet />

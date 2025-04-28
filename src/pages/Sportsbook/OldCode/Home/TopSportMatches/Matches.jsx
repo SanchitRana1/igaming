@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 // import BonusSlider from '../../BonusSlider/BonusSlider';
 import TopSportMatchLoader from './TopSportMatchLoader';
 import TopMatch from './TopMatch';
+import Match from '../../../Home/Matches/Match';
 
 const Matches = () => {
   const { topSportMatches, topSportMatchesLoading } = useSelector((state) => state.sportsbook.matches);
@@ -17,7 +18,8 @@ const Matches = () => {
       if (index === 0 || topSportMatches.length === 1) {
         return (
           <Fragment key={sport?.sportId}>
-            <TopMatch sport={sport} />
+            <Match match={sport} />
+
             {/* <BonusSlider /> */}
           </Fragment>
         );

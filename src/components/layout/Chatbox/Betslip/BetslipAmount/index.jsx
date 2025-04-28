@@ -5,17 +5,22 @@ import TotalWageredAmount from './TotalWageredAmount';
 import PotentialWin from './PottentialWin';
 
 const BetslipAmount = () => (
-  <Box className="text-box">
-    <Typography variant="subtitle1" className="text-1">
-      Total Bet
-    </Typography>
-    <TotalWageredAmount />
-    <Typography variant="subtitle1" className="text-1">
-      Potential Win
-    </Typography>
-    <PotentialWin />
-    <TotalOdds />
-  </Box>
+  <>
+    <Box className="text-box">
+      <Typography component="span" className="text-left">
+        Total Stake
+      </Typography>
+      <TotalWageredAmount />
+    </Box>
+
+    <Box className="text-box">
+      <Typography variant="subtitle1" className="text-1">
+        Est. Payout
+      </Typography>
+      <PotentialWin />
+      <TotalOdds />
+    </Box>
+  </>
 );
 
 export default BetslipAmount;

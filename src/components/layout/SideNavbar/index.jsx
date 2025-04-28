@@ -59,7 +59,6 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
     [casinoGames?.rows, categoryIcons]
   );
   const classNameCoinValue = coinValue < 0 ? 'minus-value' : 'plus-value';
-
   return (
     <>
       <SideNavbarWrapper theme={theme} className={`sidenavbar-section ${isSideNavbarOpen ? 'sidenavbar-open' : ''}`}>
@@ -303,26 +302,26 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               ) : (
                 <>
                   <Box component="ul" className="list-item-box">
-                  {casinoGamesTab.map((category) => (
-                       <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}`}>
-                       <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
-                         <CustomTooltip placement="right" title={t(`${category.label}`)}>
-                           <Box component="span" className="icon-box">
-                             {category.icon}
-                           </Box>
-                         </CustomTooltip>
-                         {isSideNavbarOpen ? (
-                           <motion.span
-                             initial="hidden"
-                             animate="visible"
-                             exit="hidden"
-                             variants={slideVariants}
-                             className="text"
-                           >
-                             {category.label}
-                           </motion.span>
-                         ) : null}
-                       </NavLink>
+                    {casinoGamesTab.map((category) => (
+                      <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}`}>
+                        <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
+                          <CustomTooltip placement="right" title={t(`${category.label}`)}>
+                            <Box component="span" className="icon-box">
+                              {category.icon}
+                            </Box>
+                          </CustomTooltip>
+                          {isSideNavbarOpen ? (
+                            <motion.span
+                              initial="hidden"
+                              animate="visible"
+                              exit="hidden"
+                              variants={slideVariants}
+                              className="text"
+                            >
+                              {category.label}
+                            </motion.span>
+                          ) : null}
+                        </NavLink>
                       </Box>
                     ))}
                   </Box>

@@ -74,7 +74,7 @@ export const getEventMarketService = (data) =>
   });
 
 export const topSportMatchesService = (data = {}) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-topMatches', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-events', {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
       cache: false,

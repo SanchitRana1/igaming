@@ -8,7 +8,7 @@ const axiosInstanceService = (method, uri, data = {}, configs = {}) => {
     errorMessage = null,
     server = microServices.SERVICE_URL_1,
     headers = {
-      'ngrok-skip-browser-warning': true,
+      'ngrok-skip-browser-warning': '69420',
     },
     params = {},
     responseType = 'json',

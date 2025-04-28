@@ -33,8 +33,6 @@ const useBets = ({ betData }) => {
       })),
     [col, t]
   );
-  // eslint-disable-next-line no-debugger
-  // as per data giving it the values and manipulating designs
   const data =
     betData.length &&
     betData?.map((bet) => {

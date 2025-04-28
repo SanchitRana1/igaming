@@ -24,7 +24,7 @@ const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetFo
 const ViewAll = lazy(() => import('@page/ViewAll'));
 const Referral = lazy(() => import('@page/Referrals'));
 const ResponsibleGambling = lazy(() => import('@page/ResponsibleGambling/index'));
-const SingleEvent = lazy(() => import('../pages/Sportsbook/OldCode/SingleEvent'));
+const SingleEvent = lazy(() => import('../pages/Sportsbook/SingleEvent'));
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(

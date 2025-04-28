@@ -11,7 +11,7 @@ const BetslipContent = ({ tabValue = 0, isCombo }) => {
   return betPlaced ? (
     <BetPlaced />
   ) : (
-    <Box height="calc(100% - 0.75rem)" ref={boxRef}>
+    <Box className="bet-slip-body-inner">
       <Bets isCombo={isCombo} tabValue={tabValue} boxRef={boxRef} />
     </Box>
   );

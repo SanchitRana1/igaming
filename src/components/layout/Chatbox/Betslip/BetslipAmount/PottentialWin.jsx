@@ -7,7 +7,7 @@ const PotentialWin = () => {
   const potentialWin = useSelector((state) => state.sportsbook.betslip.potentialWin);
 
   return (
-    <Typography variant="subtitle2" className="text-2">
+    <Typography component="span" className="text-right">
       &nbsp;
       <CurrencyIcon />
       &nbsp;{Number(potentialWin)?.toFixed(9) || 0}

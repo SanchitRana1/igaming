@@ -1,9 +1,12 @@
 import React, { useEffect } from 'react';
 // import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { Box, Card, CardContent, IconButton, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 // import { CheckMarkIcon, CloseXIcon } from '../../../../assets/icons';
 import { setBetPlaced } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
+import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
+import CloseXIcon from '../../../../assets/icons/Close-X';
 
 const BetPlaced = () => {
   // const { t } = useTranslation();
@@ -25,16 +28,16 @@ const BetPlaced = () => {
   }, [dispatch]);
 
   return (
-    <Card className="betslip-card">
-      <CardContent>
-        <Box className="check-icon">
+    <BetSlipCardWrapper className="bet-slip-card">
+      <Box className="card-header">
+        <Typography variant="h5" className="heading-text">
           CheckMarkIcon <Typography>Bet sent for Processing</Typography>
-        </Box>
-        <IconButton onClick={handleBetPlacedModal} className="close-btn">
-          CloseXIcon{' '}
-        </IconButton>
-      </CardContent>
-    </Card>
+        </Typography>
+        <CustomButtonIcon onClick={handleBetPlacedModal} className="close-btn">
+          <CloseXIcon />
+        </CustomButtonIcon>
+      </Box>
+    </BetSlipCardWrapper>
   );
 };
 

@@ -77,10 +77,10 @@ export const SPORTS_DATA = [
 ];
 
 const sportIconsMap = {
-  173: 'soccer.webp',
+  333: 'soccer.webp',
   11: 'baseball.webp',
   12: 'basketball.webp',
-  29: 'cricket.webp',
+  188: 'cricket.webp',
   193: 'tennis.webp',
 };
 

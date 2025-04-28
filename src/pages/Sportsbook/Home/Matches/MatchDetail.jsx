@@ -1,0 +1,99 @@
+/* eslint-disable react-refresh/only-export-components */
+import React, { memo, useMemo } from 'react';
+import dayjs from 'dayjs';
+// import { ArrowDotRightIcon } from '../../../../../assets/icons';
+import { useNavigate } from 'react-router-dom';
+import { Box, Typography } from '@mui/material';
+import { getEventTeams } from '../../../../helpers/sportsBookHelper';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import StatsIcon from '../../../../assets/icons/Stats';
+import LiveStreamIcon from '../../../../assets/icons/Live-Stream';
+import Markets from './Markets';
+import { navigateToPage } from '../../../../helpers/store-operations';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+
+const MatchDetail = ({
+  matchDate,
+  teams,
+  marketsLength,
+  matchId,
+  isLive,
+  // isFav,
+  providerMatchId,
+  matchTime,
+  matchStatus = '',
+  countryName = '',
+  matchDetails,
+  betStatus,
+}) => {
+  const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(teams), [teams]);
+  const formattedDate = useMemo(() => dayjs(matchDate).format('MMM DD, HH:mm'), [matchDate]);
+  const min = matchTime ? matchTime.split(':')[0] : '';
+  const navigate = useNavigate();
+  return (
+    <Box className="sportsbook-odds-grid">
+      <Typography variant="h6" className="odds-date-time-text">
+        <>
+          {isLive ? (
+            <>
+              <span className="live-text">Live</span>
+              <span className="live-status">{`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}</span>
+            </>
+          ) : (
+            formattedDate
+          )}
+          <span className="country-name">{countryName}</span>
+        </>
+      </Typography>
+
+      <Box className="odds-teams-name-wrap">
+        <Box className="odds-teams-name-box">
+          <Typography variant="h5" className="odds-team-name">
+            {homeTeamName}
+          </Typography>
+          <Typography variant="h5" className="odds-team-name">
+            {awayTeamName}
+          </Typography>
+        </Box>
+
+        <Box className="odds-options-box">
+          <CustomButtonIcon>
+            <StatsIcon />
+          </CustomButtonIcon>
+          <CustomButtonIcon>
+            <LiveStreamIcon />
+          </CustomButtonIcon>
+        </Box>
+      </Box>
+
+      {/* <Box className="odds-btn-box">
+                           <BetPlaceButton text={homeTeamName} value={4.6} />
+                           <BetPlaceButton text={awayTeamName} value={3.4} />
+                         </Box> */}
+      {/* <Box className="odds-btn-box"> */}
+
+      <Markets match={matchDetails} market={matchDetails?.matchMarkets[0]} betStatus={betStatus} isLive={isLive} />
+      {/* </Box>  */}
+
+      <Box
+        className="odds-markets-count-box"
+        onClick={() =>
+          navigateToPage(
+            '/sportsbook/event',
+            {
+              matchId,
+              // sportId,
+              isLive,
+              providerMatchId,
+            },
+            navigate
+          )
+        }
+      >
+        <CustomButton buttonType="textButton">{marketsLength === 0 ? marketsLength : `+${marketsLength}`}</CustomButton>
+      </Box>
+    </Box>
+  );
+};
+
+export default memo(MatchDetail);
