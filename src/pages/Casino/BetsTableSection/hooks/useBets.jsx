@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import Decimal from 'decimal.js-light';
 import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
 import TimeDisplay from '../components/TimeDisplay';
+import UserIcon from '../../../../assets/icons/User';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
@@ -61,9 +62,14 @@ const useBets = ({ betData }) => {
             val = bet?.username || '';
             break;
           case 'amount':
-            val = betObj?.[el?.mapTo]
-              ? `$ ${formatCurrency(betObj?.[el?.mapTo], 2)}` // ${betObj?.currencyCodes || 'USD'}`
-              : `$ ${formatCurrency(0, 2)}`; // ${betObj?.currencyCodes || 'USD'}`;
+            val = betObj?.[el?.mapTo] ? (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={betObj.currencySymbol} alt="currency" />
+                <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 2)}</Typography>
+              </Box>
+            ) : (
+              <Typography component="span">{formatCurrency(0, 2)}</Typography>
+            );
             break;
           case 'multiplier': {
             val = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
@@ -71,9 +77,14 @@ const useBets = ({ betData }) => {
             break;
           }
           case 'winAmount': {
-            val = winObj?.amount
-              ? `$ ${formatCurrency(winObj?.amount, 2)}` // ${betObj?.currencyCodes || 'USD'}`
-              : `$ ${formatCurrency(0, 2)}`; // ${betObj?.currencyCodes || 'USD'}`;
+            val = winObj?.amount ? (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={betObj.currencySymbol} alt="currency" />
+                <Typography component="span">{formatCurrency(winObj?.amount, 2)}</Typography>
+              </Box>
+            ) : (
+              <Typography component="span">{formatCurrency(0, 2)}</Typography>
+            );
             textColor = winObj?.amount && winObj?.amount > 0 ? '#72F238' : '';
             break;
           }
@@ -86,20 +97,24 @@ const useBets = ({ betData }) => {
             val = bet[el?.mapTo];
         }
         obj[el?.col?.toLowerCase()] =
-          el?.mapTo === 'gameName' ? (
+          el?.mapTo === 'gameName' || el?.mapTo === 'user' ? (
             // || el?.mapTo === 'user'
-            <Box className="game-cell">
+            <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
-                <img
-                  src={
-                    el?.mapTo === 'user'
-                      ? bet?.tierImage
-                      : bet?.uptProviderImage
-                        ? bet?.uptProviderImage
-                        : bet?.thumbnailUrl || '/assets/images/stock-images/table-game-thumbanil.png'
-                  }
-                  alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                />
+                {el?.mapTo === 'user' && !bet?.profileImage ? (
+                  <UserIcon />
+                ) : (
+                  <img
+                    src={
+                      el?.mapTo === 'user'
+                        ? bet?.profileImage
+                        : bet?.uptProviderImage
+                          ? bet?.uptProviderImage
+                          : bet?.thumbnailUrl || '/assets/images/stock-images/table-game-thumbanil.png'
+                    }
+                    alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                  />
+                )}
               </Box>
               <Typography textAlign={el?.alignment}>{val}</Typography>
             </Box>
