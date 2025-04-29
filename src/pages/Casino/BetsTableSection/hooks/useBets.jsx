@@ -49,14 +49,14 @@ const useBets = ({ betData }) => {
         ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
         : 0;
       const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
-      // eslint-disable-next-line no-debugger
+
       const obj = {};
       col.forEach((el) => {
         let val = '';
         let textColor = '';
         switch (el?.mapTo) {
           case 'gameName':
-            val = toTitleCase(bet?.gameName?.[i18next?.language]) || '';
+            val = (bet?.gameName && toTitleCase(bet?.gameName?.[i18next?.language])) || '';
             break;
           case 'user':
             val = bet?.username || '';
@@ -64,7 +64,7 @@ const useBets = ({ betData }) => {
           case 'amount':
             val = betObj?.[el?.mapTo] ? (
               <Box display="flex" alignItems="center" gap={0.5}>
-                <img src={betObj.currencySymbol} alt="currency" />
+                <img src={betObj?.currencySymbol} alt="currency" />
                 <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 2)}</Typography>
               </Box>
             ) : (
