@@ -9,21 +9,20 @@ const useTransactions = () => {
 
   const linkTabs = isLoggedIn
     ? [
-        { label: 'Bets', value: 0 },
-        { label: 'High Rollers', value: 1 },
-        { label: 'Weekly Race', value: 2 },
-        { label: 'My Bets', value: 3 },
+        { label: 'Bets', value: 0, key: '' },
+        { label: 'High Rollers', value: 1, key: 'highrollerBets' },
+        { label: 'Weekly Race', value: 2, key: 'luckyBets' },
+        { label: 'My Bets', value: 3, key: 'myBets' },
       ]
     : [
-        { label: 'Bets', value: 0 },
-        { label: 'High Rollers', value: 1 },
-        { label: 'Weekly Race', value: 2 },
+        { label: 'Bets', value: 0, key: '' },
+        { label: 'High Rollers', value: 1, key: 'highrollerBets' },
+        { label: 'Weekly Race', value: 2, key: 'luckyBets' },
       ];
 
   const [transactionType, setTransactionType] = useState('all');
 
   const dispatch = useDispatch();
-  const { transactions, loading: userTransactionLoading } = useSelector((state) => state.casino.casinoBets);
 
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);
   const [page, setPage] = useState(1);
@@ -63,9 +62,7 @@ const useTransactions = () => {
   }, [activeTab, dispatch, userData]);
   return {
     activeTab,
-    transactions,
     page,
-    userTransactionLoading,
     linkTabs,
     transactionType,
     setTransactionType,

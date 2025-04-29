@@ -4,8 +4,8 @@ import CustomTable from '../../../../components/Common_UI/CustomTable';
 import useBets from '../hooks/useBets';
 
 const BetTabContent = () => {
-  const { transactions, loading } = useSelector((state) => state.casino.casinoBets);
-  const { columns, data } = useBets({ betData: transactions });
+  const { bets, loading } = useSelector((state) => state.casino.casinoBets);
+  const { columns, data } = useBets({ betData: bets });
   return <CustomTable stickyHeader columns={columns} data={data} loading={loading} />;
 };
 

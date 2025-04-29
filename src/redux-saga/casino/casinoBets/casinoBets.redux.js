@@ -36,25 +36,24 @@ const casinoBets = createSlice({
       state.minAmountLimit.highroller = action?.payload?.amountSetting?.value?.highroller;
       state.minAmountLimit.luckybet = action?.payload?.amountSetting?.value?.luckybet;
       state.bets = action.payload?.data || initialState.bets;
-      state.transactions = action.payload?.data || initialState.bets;
-      // switch (action?.payload?.type) {
-      //   case 'luckybet': {
-      //     state.luckyBets = action.payload?.data || initialState.bets;
-      //     break;
-      //   }
-      //   case 'highroller': {
-      //     state.highrollerBets = action.payload?.data || initialState.bets;
-      //     break;
-      //   }
-      //   case 'mybet': {
-      //     state.myBets = action.payload?.data || initialState.bets;
-      //     break;
-      //   }
-      //   default: {
-      //     state.bets = action.payload?.data || initialState.bets;
-      //     break;
-      //   }
-      // }
+      switch (action?.payload?.type) {
+        case 'luckybet': {
+          state.luckyBets = action.payload?.data || initialState.bets;
+          break;
+        }
+        case 'highroller': {
+          state.highrollerBets = action.payload?.data || initialState.bets;
+          break;
+        }
+        case 'mybet': {
+          state.myBets = action.payload?.data || initialState.bets;
+          break;
+        }
+        default: {
+          state.bets = action.payload?.data || initialState.bets;
+          break;
+        }
+      }
     },
     getAllCasinoBetsFailure: (state) => ({
       ...state,
@@ -67,13 +66,15 @@ const casinoBets = createSlice({
       state.myBetsValuesChanged = false;
       state.newMsgByWS = action.payload;
       state.bets = [action.payload, ...state.bets.slice(0, 9)];
+      // eslint-disable-next-line no-debugger
+      debugger;
       switch (action?.payload?.betInfo[0]?.actionType) {
         case 'bet': {
           // if (
           //   action?.payload?.amount > (state?.minAmountLimit?.highroller || initialState?.minAmountLimit?.highroller)
           // ) {
-          //   state.highrollerBetsValuesChanged = true;
-          state.transactions = [action?.payload, ...state.transactions.slice(0, 9)];
+          state.highrollerBetsValuesChanged = true;
+          state.highrollerBets = [action?.payload, ...state.highrollerBets.slice(0, 9)];
           // }
 
           break;
@@ -83,7 +84,7 @@ const casinoBets = createSlice({
           //   action?.payload?.amount > (state?.minAmountLimit?.highroller || initialState?.minAmountLimit?.highroller)
           // ) {
           state.luckyBetsValuesChanged = true;
-          state.transactions = [action?.payload, ...state.transactions.slice(0, 9)];
+          state.luckyBets = [action?.payload, ...state.luckyBets.slice(0, 9)];
           // }
           break;
         }
