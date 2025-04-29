@@ -13,8 +13,10 @@ const DropdownWrapper = styled(Box)(({ theme }) => ({
 const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
   '.MuiMenu-paper': {
     backgroundColor: theme.palette.oxfordBlue.main,
+    backgroundImage: 'none',
     border: `1px solid ${theme.palette.policeBlue.main}`,
     borderRadius: theme.spacing(0.5),
+    marginTop: theme.spacing(0.5),
 
     '.MuiList-root': {
       backgroundColor: 'inherit',
