@@ -6,7 +6,7 @@ import { addNewBetByWS, startLiveBetsPoll } from './casinoBets.redux';
 import socketOps from '../../../utils/SocketOps';
 
 function connect() {
-  const manager = socketOps.getSocketManager(config.SOCKET_URL);
+  const manager = socketOps.getSocketManager(config.SOCKET.BACKEND_SOCKET_URL);
   const socket = manager.socket('/public');
   return socket;
 }
@@ -19,7 +19,6 @@ function subscribe(socket) {
         return emitter(addNewBetByWS(data));
       }
     };
-
     socket.on('player_live_bets', updateBets);
     return () => {};
   });

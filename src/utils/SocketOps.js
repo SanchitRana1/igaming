@@ -32,7 +32,7 @@ export class SocketOps {
   get getSportsSocket() {
     if (!this.socket) {
       this.socket = makeConnection({
-        url: `${ config.SPORTSBOOK_SOCKET_URL }/public`,
+        url: `${config.SPORTSBOOK_SOCKET_URL}/public`,
         reconnectionAttempts: 10,
         forceNew: true,
         multiplex: false,
@@ -45,7 +45,7 @@ export class SocketOps {
   getSocketManager(url) {
     if (!this.manager) {
       this.manager = new Manager(url, {
-        parser: customParser,
+        // parser: customParser,
         reconnectionAttempts: 10,
         reconnectionDelay: 5000,
       });

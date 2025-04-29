@@ -20,6 +20,7 @@ import { openErrorToaster } from '../../../network/interceptors/handlers/toaster
 import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 import { customGameId } from './constant';
+import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
 
 const Header = ({ className, onBetSlipToggle }) => {
   const theme = useTheme();
@@ -84,12 +85,11 @@ const Header = ({ className, onBetSlipToggle }) => {
       if (eventName === 'BALANCE_UPDATED') {
         const walletData = userWallets?.filter((info) => info?.Currency?.code === data?.currency);
 
-        console.log('Balance updated successful!', data, walletData);
         if (walletData)
           dispatch(updateWalletBalance({ balance: `${data?.balance}`, currencyId: walletData[0]?.Currency?.id }));
-        console.log('Balance!', data, walletData);
       }
     });
+    dispatch(startLiveBetsPoll());
 
     // return () => removeEventListener('message', () => {})
   }, []);
