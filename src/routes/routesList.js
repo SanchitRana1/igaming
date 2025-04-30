@@ -224,7 +224,6 @@ export const accountRoutes = [
 
   {
     path: ROUTE_PATHS.SETTINGS,
-    // component: Settings,
     isPrivate: true,
     showHeader: false,
     showFooter: false,
