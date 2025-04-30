@@ -3,8 +3,10 @@ import { Menu, styled } from '@mui/material';
 const MenuWrapper = styled(Menu)(({ theme }) => ({
   '.MuiMenu-paper': {
     backgroundColor: theme.palette.oxfordBlue.main,
+    backgroundImage: 'none',
     border: `1px solid ${theme.palette.policeBlue.main}`,
     borderRadius: theme.spacing(0.5),
+    marginTop: theme.spacing(0.5),
 
     '.MuiList-root': {
       backgroundColor: 'inherit',
@@ -121,6 +123,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
 
   '&.wallet-dropdown-menu': {
     '.MuiMenu-paper': {
+      width: 'fit-content',
       overflow: 'hidden',
 
       '.MuiList-root': {
@@ -136,12 +139,16 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
           alignItem: 'flex-start',
           flexDirection: 'column',
           overflowY: 'auto',
-          padding: theme.spacing(0.5),
+          scrollbarColor: `${theme.palette.policeBlue.main} ${theme.palette.oxfordBlue.main}`,
 
           '.MuiMenuItem-root': {
             width: '100%',
             minHeight: theme.spacing(2.25),
+            backgroundColor: 'transparent',
+            borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
+            borderRadius: theme.spacing(0),
             padding: theme.spacing(0.5, 0.625),
+            marginBottom: theme.spacing(0),
 
             '&.currency-item': {
               width: '100%',
@@ -151,9 +158,9 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               gap: theme.spacing(0.75),
 
               '.icon-box': {
-                width: theme.spacing(1.125),
-                minWidth: theme.spacing(1.125),
-                height: theme.spacing(1.125),
+                width: theme.spacing(1),
+                minWidth: theme.spacing(1),
+                height: theme.spacing(1),
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
@@ -178,9 +185,15 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
 
               '.MuiTypography-root': {
                 fontFamily: "'Lexend', serif",
-                color: theme.palette.white.main,
+                color: theme.palette.coolGrey.main,
                 fontSize: theme.spacing(0.875),
-                lineHeight: 1.4,
+                fontWeight: 500,
+                lineHeight: 1.2,
+
+                '&.currency-name': {
+                  color: theme.palette.white.main,
+                  fontWeight: 600,
+                },
               },
             },
           },
@@ -196,21 +209,22 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
         },
 
         '.fiat-radio-box': {
+          backgroundColor: theme.palette.indigoRainbow.main,
           display: 'flex',
           justifyContent: 'flex-start',
           alignItems: 'flex-start',
           flexDirection: 'column',
-          gap: theme.spacing(0.125),
-          padding: theme.spacing(0.5),
 
           '.custom-input-field-box': {
             width: '100%',
             marginBottom: theme.spacing(0),
 
+            '&:not(:last-child)': {
+              borderBottom: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.2)`,
+            },
+
             '.MuiFormControlLabel-root': {
               width: '100%',
-              backgroundColor: theme.palette.indigoRainbow.main,
-              borderRadius: theme.spacing(0.25),
               display: 'flex',
               justifyContent: 'space-between',
               padding: theme.spacing(0, 0, 0, 1),

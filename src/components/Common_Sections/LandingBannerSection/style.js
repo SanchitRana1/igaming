@@ -52,10 +52,11 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
             overflow: 'hidden',
             cursor: 'pointer',
             transition: '200ms all ease-in-out',
+            animation: 'float 4000ms ease-in-out infinite',
 
             '&:nth-child(odd)': {
               background: `linear-gradient(${theme.palette.primary.main}, transparent)`,
-              animationDelay: '-6000ms',
+              animationDelay: '-2000ms',
             },
 
             '&:nth-child(even)': {
@@ -109,6 +110,16 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
                 img: {
                   transform: 'scale(1.05)',
                 },
+              },
+            },
+
+            '@keyframes float': {
+              '0%, 100%': {
+                transform: `translateY(${theme.spacing(0)})`,
+              },
+
+              '50%': {
+                transform: `translateY(${theme.spacing(-0.625)})`,
               },
             },
           },

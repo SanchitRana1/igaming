@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { Box, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import useWalletHooks from '../hooks/useHeaderWallet';
-// import { WalletDropdownWrapper } from '../style';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 import { formatCurrency } from '../../../../helpers/helper';
 // import { CURRENCY_SYMBOL } from '../../../../utils/constants';
@@ -18,7 +17,7 @@ const HeaderWalletSection = () => {
     getWalletsLoading,
     displayInFiat,
     filteredWallets,
-    nonZeroDisplay,
+    // nonZeroDisplay,
     // activeFiatWallet,
     // walletAmount,
     // anchorEl,
@@ -28,7 +27,7 @@ const HeaderWalletSection = () => {
     handleCurrencyItem,
     handleSearchChange,
     handleFiatChange,
-    handleNonZeroDisplay,
+    // handleNonZeroDisplay,
     handleOpen,
     searchTerm,
   } = useWalletHooks();
@@ -63,6 +62,7 @@ const HeaderWalletSection = () => {
               : formatCurrency(activeWallet?.totalAmount)}
             <ChevronDownIcon className="dropdown-icon" />
           </CustomButton>
+
           <CustomMenu
             id="customized-menu"
             anchorEl={anchorEl}
@@ -71,8 +71,8 @@ const HeaderWalletSection = () => {
             MenuListProps={{
               'aria-labelledby': 'common-menu-button',
             }}
-            transformOrigin={{ horizontal: 'center', vertical: 'top' }}
-            anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
+            transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             classCustomMenu="wallet-dropdown-menu"
           >
             <Box className="currency-search-box">
@@ -122,7 +122,7 @@ const HeaderWalletSection = () => {
                             <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
                           )}
                         </Box>
-                        <Typography className="currency-detail">{wallet?.Currency?.code}</Typography>
+                        <Typography className="currency-name">{wallet?.Currency?.code}</Typography>
                       </Box>
                       <Typography ml="auto">{amount}</Typography>
                     </React.Fragment>
@@ -140,14 +140,14 @@ const HeaderWalletSection = () => {
                 switchChecked={!!displayInFiat}
               />
 
-              <CustomTextField
+              {/* <CustomTextField
                 inputType="switchField"
                 switchLabel="Hide Zero Balances"
                 labelPlacement="start"
                 onChange={handleNonZeroDisplay}
                 name="DisplayInFiat"
                 switchChecked={nonZeroDisplay}
-              />
+              /> */}
             </Box>
           </CustomMenu>
         </Box>
