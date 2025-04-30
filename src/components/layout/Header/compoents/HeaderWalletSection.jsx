@@ -17,7 +17,7 @@ const HeaderWalletSection = () => {
     getWalletsLoading,
     displayInFiat,
     filteredWallets,
-    nonZeroDisplay,
+    // nonZeroDisplay,
     // activeFiatWallet,
     // walletAmount,
     // anchorEl,
@@ -27,7 +27,7 @@ const HeaderWalletSection = () => {
     handleCurrencyItem,
     handleSearchChange,
     handleFiatChange,
-    handleNonZeroDisplay,
+    // handleNonZeroDisplay,
     handleOpen,
     searchTerm,
   } = useWalletHooks();
@@ -140,14 +140,14 @@ const HeaderWalletSection = () => {
                 switchChecked={!!displayInFiat}
               />
 
-              <CustomTextField
+              {/* <CustomTextField
                 inputType="switchField"
                 switchLabel="Hide Zero Balances"
                 labelPlacement="start"
                 onChange={handleNonZeroDisplay}
                 name="DisplayInFiat"
                 switchChecked={nonZeroDisplay}
-              />
+              /> */}
             </Box>
           </CustomMenu>
         </Box>
