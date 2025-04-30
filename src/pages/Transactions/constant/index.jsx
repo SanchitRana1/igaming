@@ -169,11 +169,11 @@ export const casinoOptionList = [
     label: 'All',
   },
   {
-    value: 'credit',
+    value: 'win',
     label: 'Win',
   },
   {
-    value: 'debit',
+    value: 'bet',
     label: 'Bet',
   },
   // {
