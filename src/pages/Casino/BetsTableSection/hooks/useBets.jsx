@@ -7,7 +7,7 @@ import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import Decimal from 'decimal.js-light';
 import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
-import TimeDisplay from '../components/TimeDisplay';
+// import TimeDisplay from '../components/TimeDisplay';
 import UserIcon from '../../../../assets/icons/User';
 
 const useBets = ({ betData }) => {
@@ -17,7 +17,7 @@ const useBets = ({ betData }) => {
     () => [
       { col: 'Game', alignment: 'left', mapTo: 'gameName' },
       { col: 'Player', alignment: 'left', mapTo: 'user' },
-      { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
+      // { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
       { col: 'Wager', alignment: 'right', mapTo: 'amount' },
       { col: 'Multiplier', alignment: 'right', mapTo: 'multiplier' },
       { col: 'Payout', alignment: 'right', mapTo: 'winAmount' },
@@ -48,7 +48,7 @@ const useBets = ({ betData }) => {
       const multiplierVal = winObj
         ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
         : 0;
-      const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
+      // const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
 
       const obj = {};
       col.forEach((el) => {
@@ -65,7 +65,7 @@ const useBets = ({ betData }) => {
             val = betObj?.[el?.mapTo] ? (
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={betObj?.currencySymbol} alt="currency" />
-                <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 2)}</Typography>
+                <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 5)}</Typography>
               </Box>
             ) : (
               <Typography component="span">{formatCurrency(0, 2)}</Typography>
@@ -88,10 +88,10 @@ const useBets = ({ betData }) => {
             textColor = winObj?.amount && winObj?.amount > 0 ? '#72F238' : '';
             break;
           }
-          case 'createdAt': {
-            val = <TimeDisplay utcTime={createdAt} />;
-            break;
-          }
+          // case 'createdAt': {
+          //   val = <TimeDisplay utcTime={createdAt} />;
+          //   break;
+          // }
 
           default:
             val = bet[el?.mapTo];

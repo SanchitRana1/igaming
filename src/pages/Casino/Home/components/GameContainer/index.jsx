@@ -115,7 +115,7 @@ const GameContainer = () => {
           <CustomButtonIcon className="close-btn" onClick={fullScreenHandler}>
             <FullscreenIcon />
           </CustomButtonIcon>
-          <CustomButtonIcon className="close-btn" onClick={() => navigate(-1, { replace: true })}>
+          <CustomButtonIcon className="close-btn" onClick={() => navigate('/casino', { replace: true })}>
             <CloseXIcon />
           </CustomButtonIcon>
         </div>
