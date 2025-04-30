@@ -205,6 +205,68 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 )}
               </Box>
 
+              {isSideNavbarOpen ? (
+                <>
+                  <Box className="race-wrap">
+                    <Box className="race-box">
+                      <Box className="img-box">
+                        <img src={sideNavBarContent.dashboardImg} alt="Img" />
+                      </Box>
+                      <Box className="text-box">
+                        <Typography variant="h5" className="title-text">
+                          $20,000
+                        </Typography>
+                        <Typography variant="h6" className="subtitle-text">
+                          Weekly Raffle
+                        </Typography>
+                      </Box>
+
+                      <Typography component="span" className="time-counter">
+                        3 Days
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  <Box className="race-wrap">
+                    <Box className="race-box">
+                      <Box className="img-box">
+                        <img src={sideNavBarContent.dashboardImg} alt="Img" />
+                      </Box>
+                      <Box className="text-box">
+                        <Typography variant="h5" className="title-text">
+                          $20,000
+                        </Typography>
+                        <Typography variant="h6" className="subtitle-text">
+                          Weekly Race
+                        </Typography>
+                      </Box>
+
+                      <Typography component="span" className="time-counter">
+                        2 Days
+                      </Typography>
+                    </Box>
+
+                    <Box className="race-box">
+                      <Box className="img-box">
+                        <img src={sideNavBarContent.dashboardImg} alt="Img" />
+                      </Box>
+                      <Box className="text-box">
+                        <Typography variant="h5" className="title-text">
+                          $20,000
+                        </Typography>
+                        <Typography variant="h6" className="subtitle-text">
+                          Monthly Race
+                        </Typography>
+                      </Box>
+
+                      <Typography component="span" className="time-counter">
+                        2 Days
+                      </Typography>
+                    </Box>
+                  </Box>
+                </>
+              ) : null}
+
               <Box component="ul" className="list-item-box">
                 {sideNavBarContent.primaryLinkContent.map((link) => (
                   <Box component="li" className="list-item" key={link}>
