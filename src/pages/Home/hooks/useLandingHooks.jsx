@@ -7,6 +7,7 @@ const useLandingHooks = () => {
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { banners } = useSelector((state) => state.banner);
   const homeBanner = filterByValue(banners, 'Home');
+  const homeBottomBanner = filterByValue(banners, 'HomeBottom');
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const openSignUpPopup = () => {
@@ -26,6 +27,7 @@ const useLandingHooks = () => {
     isLoggedIn,
     homeBanner,
     handleRedirectUrl,
+    homeBottomBanner,
   };
 };
 

@@ -31,7 +31,7 @@ const LandingBannerSliderSection = (props) => {
                         <LandingSimpleBannerSection
                           titleText="Watch and bet on the biggest events across sports and beyond"
                           btnText="Register"
-                          // characterImgSrc={`${imgPath}landing-betski-banner-character-img-01.webp`}
+                          characterImgSrc={bannerCard?.mobile_image_url}
                           bgCircle="var(--secondaryMain-1000)"
                           bgImgSrc={bannerCard?.image_url}
                           onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}

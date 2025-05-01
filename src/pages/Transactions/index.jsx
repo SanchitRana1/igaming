@@ -59,6 +59,7 @@ const TransactionsSection = () => {
                   <DesktopDatePicker
                     id="start-date"
                     value={dayjs(date.startDate)}
+                    maxDate={dayjs(date.endDate)}
                     onChange={(newDate) => setDate((prev) => ({ ...prev, startDate: new Date(newDate) }))}
                     renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
                     disableFuture
@@ -71,6 +72,7 @@ const TransactionsSection = () => {
                   </label>
                   <DesktopDatePicker
                     id="end-date"
+                    minDate={dayjs(date.startDate)}
                     value={dayjs(date.endDate)}
                     onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
                     renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
