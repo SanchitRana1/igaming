@@ -2,10 +2,11 @@ import React from 'react';
 import { Box } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
+import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
 import LandingBannerSliderWrapper from './style';
 
 const LandingBannerSliderSection = (props) => {
-  const { bannerSlider = [], sx } = props;
+  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
 
   const [emblaRef] = useEmblaCarousel(
     {
@@ -26,8 +27,18 @@ const LandingBannerSliderSection = (props) => {
                 <Box className="embla__viewport" ref={emblaRef}>
                   <Box className="embla__container">
                     {bannerSlider.map((bannerCard, index) => (
-                      <Box className="embla__slide" key={bannerCard.id || index}>
-                        {bannerCard.bannerCardContent}
+                      <Box className="embla__slide" key={bannerCard?.order || index}>
+                        <LandingSimpleBannerSection
+                          titleText="Watch and bet on the biggest events across sports and beyond"
+                          btnText="Register"
+                          characterImgSrc={bannerCard?.mobile_image_url}
+                          bgCircle="var(--secondaryMain-1000)"
+                          bgImgSrc={bannerCard?.image_url}
+                          onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
+                          isButtonVisible={!isLoggedIn}
+                          buttonType="secondary"
+                        />
+                        {/* {bannerCard?.image_url} */}
                       </Box>
                     ))}
                   </Box>

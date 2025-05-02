@@ -50,7 +50,12 @@ const GameContainer = () => {
       openErrorToaster({ message: 'Todays bet limit is exceeded' });
       navigate(-1);
     }
-  }, [userInfo]);
+
+    if (activeWallet?.amount <= 0) {
+      openErrorToaster({ message: 'Insufficient balance' });
+      navigate(-1);
+    }
+  }, [userInfo, activeWallet]);
 
   useEffect(() => {
     if (gameId && subCategory === 'betskiOriginals') {

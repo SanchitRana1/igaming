@@ -1,21 +1,20 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import LandingBannerSection from '@component/Common_Sections/LandingBannerSection';
-import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
 import VIPSection from '@component/Common_Sections/VIPSection';
 import landingPageTextContent from './constant';
 import useLandingHooks from './hooks/useLandingHooks';
 import LandingWrapper from './style';
 import WinningListSliderSection from '../../components/Common_Sections/WinningListSliderSection';
 import LandingBannerSliderSection from '../../components/Common_Sections/LandingBannerSliderSection';
-import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
+// import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
 import BetsTableSection from '../Casino/BetsTableSection';
 import CasinoHomeWrapper from '../Casino/Home/style';
 
 const Landing = () => {
-  const { landingBannerContent, landingSimpleBannerContent, vipContent } = landingPageTextContent;
-  const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
-  const { openSignUpPopup, isLoggedIn } = useLandingHooks();
+  const { landingBannerContent, vipContent } = landingPageTextContent;
+  // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
+  const { openSignUpPopup, isLoggedIn, homeBanner, homeBottomBanner, handleRedirectUrl } = useLandingHooks();
 
   return (
     <>
@@ -36,7 +35,12 @@ const Landing = () => {
                 isButtonVisible={!isLoggedIn}
               />
 
-              <LandingBannerSliderSection bannerSlider={bannerSlider} sx={{ marginTop: '0 !important' }} />
+              <LandingBannerSliderSection
+                bannerSlider={homeBanner}
+                handleRedirectUrl={handleRedirectUrl}
+                isLoggedIn={isLoggedIn}
+                sx={{ marginTop: '0 !important' }}
+              />
 
               {/* <LandingSimpleBannerSection
               titleText={landingSimpleBannerContent.content[0].titleText}
@@ -56,7 +60,14 @@ const Landing = () => {
 
               <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} />
 
-              <LandingSimpleBannerSection
+              <LandingBannerSliderSection
+                bannerSlider={homeBottomBanner}
+                handleRedirectUrl={handleRedirectUrl}
+                isLoggedIn={isLoggedIn}
+                sx={{ marginTop: '0 !important' }}
+              />
+
+              {/* <LandingSimpleBannerSection
                 titleText={landingSimpleBannerContent.content[1].titleText}
                 btnText={landingSimpleBannerContent.content[1].btnText}
                 characterImgSrc={landingSimpleBannerContent.content[1].characterImgSrc}
@@ -65,7 +76,7 @@ const Landing = () => {
                 onClick={openSignUpPopup}
                 isButtonVisible={!isLoggedIn}
                 buttonType="primary"
-              />
+              /> */}
 
               <VIPSection
                 vipSectionRow

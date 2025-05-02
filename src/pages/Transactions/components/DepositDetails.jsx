@@ -64,7 +64,10 @@ const DepositDetails = ({ transactions = [], loading, type }) => {
                       <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
                         {Number(transaction?.amount)?.toFixed(2)}
                       </Typography>
-                      <img src={`${imgPath}dollar-yellow.webp`} alt="Coin" />
+                      <img
+                        src={transaction?.currencySymbol ? transaction.currencySymbol : `${imgPath}dollar-yellow.webp`}
+                        alt="Coin"
+                      />
                     </>
                   }
                   secondary={transaction?.transactionId}
