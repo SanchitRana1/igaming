@@ -97,8 +97,8 @@ export const checkFavMatchStatus = (status, matchId) => {
 
 export const formatName = (input) =>
   input
-    .replace(/([a-z])([A-Z])/g, '$1 $2') // Insert space before uppercase letters
-    .replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
+    ?.replace(/([a-z])([A-Z])/g, '$1 $2') // Insert space before uppercase letters
+    ?.replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
 
 export const compareInString = (arg1, arg2) => `${arg1}` === `${arg2}`;
 

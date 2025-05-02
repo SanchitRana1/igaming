@@ -40,7 +40,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
   const handleViewAll = () => {
-    navigate(`/casino/view-all/${games?.gameCategoryId || 1}`);
+    navigate(`/casino/view-all/${games?.gameSubCategoryId || 1}`);
   };
   return (
     <GamesSliderWrapper className="games-slider-wrapper">
@@ -85,7 +85,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                           {gameCard?.thumbnailUrl && (
                             <CustomGameCard
                               gameImgSrc={gameCard?.thumbnailUrl?.s1 || gameCard?.thumbnailUrl}
-                              game={gameCard}
+                              game={{ ...gameCard, subCategory: games?.subCategory }}
                               handleFavouriteGame={handleFavouriteGame}
                               onGamePlayRedirect={onGamePlayRedirect}
                               isLoggedIn={isLoggedIn}

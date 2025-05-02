@@ -11,7 +11,11 @@ import {
   addToFavGamesStart,
   addToFavGamesFailure,
 } from './allGames.redux';
-import { addOrRemoveFavoriteService, getAllGamesGamesService } from '../../../network/services/casino.service';
+import {
+  addOrRemoveFavoriteService,
+  getAllGamesGamesService,
+  getSubcategoryGamesService,
+} from '../../../network/services/casino.service';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 function* allGamesWatcher() {
@@ -30,9 +34,9 @@ function* allGamesWorker(action) {
     if (data) {
       yield put(
         getAllGamesSuccess({
-          count: data.categoryGames?.rows.length > 0 ? data.categoryGames?.rows[0]?.CasinoGames?.length : 0,
-          games: data.categoryGames?.rows.length > 0 ? data.categoryGames?.rows[0]?.CasinoGames : [],
-          totalCount: data.categoryGames?.totalGames,
+          count: data.subCategoryList?.rows.length > 0 ? data.subCategoryList?.rows[0]?.CasinoGames?.length : 0,
+          games: data.subCategoryList?.rows.length > 0 ? data.subCategoryList?.rows[0] : [],
+          totalCount: data.subCategoryList?.totalGames,
           categoriesGames: !!action.payload?.categoriesGames,
           initialLoading: !!action.payload?.initialLoading,
           loadMoreGames: !!action.payload?.loadMoreGames,
@@ -75,10 +79,12 @@ function* addToFavGamesWorker(action) {
 
 function* getCasinoGamesWorker(action) {
   try {
-    const data = yield getAllGamesGamesService(action.payload);
+    const data = yield getSubcategoryGamesService(action.payload);
+    // const data = yield getAllGamesGamesService(action.payload);
 
     if (data) {
-      yield put(getCasinoGamesSuccess({ data: data?.categoryGames, isLoadMoreClicked: action.payload.pageNo > 1 }));
+      yield put(getCasinoGamesSuccess({ data: data?.subCategoryList, isLoadMoreClicked: action.payload.pageNo > 1 }));
+      // yield put(getCasinoGamesSuccess({ data: data?.categoryGames, isLoadMoreClicked: action.payload.pageNo > 1 }));
     }
   } catch (error) {
     yield put(getCasinoGamesFailure());

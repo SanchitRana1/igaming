@@ -9,10 +9,11 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
 import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import { formatName } from '@helpers/helper';
-import BetsTableSection from '../Casino/BetsTableSection';
+// import BetsTableSection from '../Casino/BetsTableSection';
 import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
 import ViewAllWrapper from './style';
+import BetsTableSection from '../Casino/BetsTableSection';
 
 const cardAnimation = {
   initial: {
@@ -48,11 +49,12 @@ const ViewAll = () => {
     selectedProvider,
     setSelectedProvider,
   } = useFetchGames(t);
+  console.log({ categoriesGames, name: 'Kuldeep' });
   return (
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
         <PageHeadingSection
-          pageHeadingText={(categoriesGames?.length > 0 && formatName(categoriesGames[0].GameCategory?.name.en)) || ''}
+          pageHeadingText={(categoriesGames?.CasinoGames?.length > 0 && formatName(categoriesGames.name.en)) || ''}
           pageHeadingIcon={categoryIcons[categoryId] || categoryIcons[0]}
         />
 
@@ -70,8 +72,8 @@ const ViewAll = () => {
                 {loading
                   ? null
                   : // gamesLoader
-                    categoriesGames?.length
-                    ? categoriesGames?.map((game, index) => (
+                    categoriesGames?.CasinoGames?.length
+                    ? categoriesGames?.CasinoGames?.map((game, index) => (
                         <motion.div
                           key={game.casinoGameId || `game-${index}`}
                           initial="initial"

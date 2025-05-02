@@ -16,7 +16,16 @@ export const launchGameService = (data) =>
   });
 
 export const getAllGamesGamesService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/casino/v2/games', data, {
+  axiosInstanceService(METHOD_TYPES.get, '/casino/v2/games-sub-categories', data, {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
+export const getSubcategoryGamesService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/casino/v2/games-sub-categories', data, {
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
