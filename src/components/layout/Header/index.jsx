@@ -33,6 +33,8 @@ const Header = ({ className, onBetSlipToggle }) => {
   const authToken = getAuthToken();
   const token = !!authToken;
   const { userWallets } = useSelector((state) => state.user);
+  const userWalletsRef = useRef(userWallets);
+
   useEffect(() => {
     if (token && userData?.id) {
       dispatch(pusherStart(userData?.id));
@@ -76,15 +78,16 @@ const Header = ({ className, onBetSlipToggle }) => {
         break;
     }
   }, []);
+
+  useEffect(() => {
+    userWalletsRef.current = userWallets;
+  }, [userWallets]);
+
   useEffect(() => {
     window.addEventListener('message', (event) => {
-      // For security, you can check event.origin here if needed
-      // if (event.origin !== allowedOrigin) return
-
       const { eventName, data } = event.data || {};
       if (eventName === 'BALANCE_UPDATED') {
-        const walletData = userWallets?.filter((info) => info?.Currency?.code === data?.currency);
-
+        const walletData = userWalletsRef.current?.filter((info) => info?.Currency?.code === data?.currency);
         if (walletData)
           dispatch(updateWalletBalance({ balance: `${data?.balance}`, currencyId: walletData[0]?.Currency?.id }));
       }

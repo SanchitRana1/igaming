@@ -234,7 +234,7 @@ const GeneralDetails = () => {
                     value={values?.email}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    disabled
+                    disabled={!!userData?.email}
                   />
                 </Grid>
               </Grid>
