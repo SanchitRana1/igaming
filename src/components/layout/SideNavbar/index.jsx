@@ -8,6 +8,7 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import SideMenuIcon from '@assets/icons/Side-Menu';
 import CasinoIcon from '@assets/icons/Casino';
 import SportsIcon from '@assets/icons/Sports';
+import DiamondIcon from '@assets/icons/Diamond';
 import { useSelector } from 'react-redux';
 import categoryIcons from '@page/ViewAll/constant';
 import sideNavBarContent from './constant';
@@ -38,13 +39,17 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const casinoGamesTab = useMemo(
     () => [
       ...(casinoGames?.rows?.reduce((acc, game) => {
-        const { gameCategoryId, name } = game || {};
-        if (!gameCategoryId || acc.some((item) => item.categoryId === gameCategoryId)) return acc;
+        const { gameSubCategoryId, name } = game || {};
+        if (!gameSubCategoryId || acc.some((item) => item.gameSubCategoryId === gameSubCategoryId)) return acc;
 
         acc.push({
           label: formatName(name?.en) || 'Unknown',
-          icon: categoryIcons[gameCategoryId],
-          categoryId: gameCategoryId,
+          icon: game?.imageUrl ? (
+            <img src={game?.imageUrl} alt="img" />
+          ) : (
+            categoryIcons[gameSubCategoryId] || <DiamondIcon />
+          ),
+          categoryId: gameSubCategoryId,
         });
 
         return acc;

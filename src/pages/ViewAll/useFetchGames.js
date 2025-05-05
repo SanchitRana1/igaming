@@ -25,13 +25,13 @@ const useFetchGames = (t) => {
   const Providers = [
     { value: 'all', title: 'All' }, // Default "All" option
     ...Object.values(
-      categoriesGames.reduce((acc, item) => {
+      categoriesGames?.CasinoGames?.reduce((acc, item) => {
         acc[item.casinoProviderId] = {
           value: item.casinoProviderId,
           title: item.CasinoProvider.name.en,
         };
         return acc;
-      }, {})
+      }, {}) || []
     ),
   ];
 
@@ -82,7 +82,7 @@ const useFetchGames = (t) => {
     const resObject = {
       categoriesGames: true,
       initialLoading: page.current === 1,
-      category: categoryId ? [parseInt(categoryId, 10)] : [],
+      subCategory: categoryId ? [parseInt(categoryId, 10)] : [],
       provider: selectedProvider?.value === 'all' ? '' : [selectedProvider?.value],
       limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
       pageNo: page.current,

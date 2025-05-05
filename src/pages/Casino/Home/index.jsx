@@ -75,7 +75,7 @@ const Home = () => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        navigate(`/casino/play-game/${game?.GameCategory?.name?.en}/${game?.casinoGameId}`);
+        navigate(`/casino/play-game/${game?.subCategory?.en}/${game?.casinoGameId}`);
         return; // Explicit return
       }
 
@@ -87,9 +87,10 @@ const Home = () => {
   const formattedGames = useMemo(
     () =>
       casinoGames?.rows?.map((game) => ({
-        ...game,
-        icon: categoryIcons[game?.gameCategoryId],
-      })) || [],
+          ...game,
+          subCategory: game?.name,
+          icon: game?.imageUrl ? <img src={game?.imageUrl} alt="img" /> : categoryIcons[game?.gameCategoryId],
+        })) || [],
     [casinoGames?.rows, categoryIcons]
   );
 
@@ -116,13 +117,13 @@ const Home = () => {
     () => [
       { label: 'Lobby', icon: <HomeIcon />, categoryId: 0 },
       ...(casinoGames?.rows?.reduce((acc, game) => {
-        const { gameCategoryId, name } = game || {};
-        if (!gameCategoryId || acc.some((item) => item.categoryId === gameCategoryId)) return acc;
+        const { gameSubCategoryId, name, imageUrl } = game || {};
+        if (!gameSubCategoryId || acc.some((item) => item.gameSubCategoryId === gameSubCategoryId)) return acc;
 
         acc.push({
           label: formatName(name?.en) || 'Unknown',
-          icon: categoryIcons[gameCategoryId],
-          categoryId: gameCategoryId,
+          icon: imageUrl ? <img src={imageUrl} alt="img" /> : categoryIcons[gameSubCategoryId],
+          categoryId: gameSubCategoryId,
         });
 
         return acc;
