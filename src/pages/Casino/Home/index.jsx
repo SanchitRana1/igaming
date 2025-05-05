@@ -87,10 +87,14 @@ const Home = () => {
   const formattedGames = useMemo(
     () =>
       casinoGames?.rows?.map((game) => ({
-          ...game,
-          subCategory: game?.name,
-          icon: game?.imageUrl ? <img src={game?.imageUrl} alt="img" /> : categoryIcons[game?.gameCategoryId],
-        })) || [],
+        ...game,
+        subCategory: game?.name,
+        icon: game?.imageUrl ? (
+          <Box component="img" src={game?.imageUrl} alt="subcategory-icon" sx={{ maxWidth: '100%', height: 'auto' }} />
+        ) : (
+          categoryIcons[game?.gameCategoryId]
+        ),
+      })) || [],
     [casinoGames?.rows, categoryIcons]
   );
 
