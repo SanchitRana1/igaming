@@ -19,8 +19,17 @@ export const getSportsService = () =>
     },
   });
 
+export const getSportsEventService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-sport-events', data, {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
 export const getmatches = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/events', data, {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-tournament-events', data, {
     server: microServices.SERVICE_URL_1,
     params: data,
 

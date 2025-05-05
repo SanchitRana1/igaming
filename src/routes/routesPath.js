@@ -73,4 +73,6 @@ export const SPORT_ROUTES = Object.freeze({
   MY_BETS: '/sportsbook/mybets',
   LIVE: '/sportsbook/live',
   SEARCH: '/sportsbook/search',
+  SPORTSBOOK_SPORTS: '/sportsbook/sports/:sportId',
+  SPORTSBOOK_TOURNAMENTS: '/sportsbook/tournaments/:tournamentId',
 });

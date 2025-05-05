@@ -57,10 +57,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   useEffect(() => {
     matchTransition.current = 0;
     setMatchDetails(singleEvent);
-    setMatchMarket({
-      markets: singleEventMarket,
-      marketIds,
-    });
+    setMatchMarket((current) => ({ ...current, markets: singleEventMarket, marketIds }));
   }, [singleEvent, singleEventMarket, marketIds]);
 
   const socketHandler = useCallback(
@@ -218,22 +215,24 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       dispatch(selectMarketCategory({ categoryId: selectedCategory.marketCategoryId }));
     }
   };
-
   const linkGamesTab = marketCategories.map((cat) => ({
     label: cat.name[i18n.language] || cat.name.en,
     value: cat.marketCategoryId,
   }));
-
-  const linkGamesTabPanel = marketCategories.map(() => ({
-    content: (
-      <Markets
-        singleEventMarket={matchMarket?.markets}
-        marketIds={matchMarket?.marketIds}
-        isLive={isLive}
-        betStatus={betStatus}
-      />
-    ),
-  }));
+  const linkGamesTabPanel = marketCategories.map(
+    (cat) => ({
+      content: (
+        <Markets
+          singleEventMarket={matchMarket?.markets}
+          marketIds={matchMarket?.marketIds}
+          isLive={isLive}
+          betStatus={betStatus}
+        />
+      ),
+      value: cat.marketCategoryId,
+    }),
+    [matchMarket?.markets]
+  );
 
   return matchDetails?.currentState !== 'ended' ? (
     <SportsbookMarketsOddsWrapper className="sportsbook-markets-odds-wrapper">

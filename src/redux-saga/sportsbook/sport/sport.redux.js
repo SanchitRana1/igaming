@@ -6,6 +6,9 @@ const initialState = {
   error: false,
   sports: [],
   selectedSport: 0,
+  sportsEvents: [],
+  isSportEventLoading: false,
+  isSportEventError: false,
 };
 
 const sportSlice = createSlice({
@@ -24,12 +27,36 @@ const sportSlice = createSlice({
       state.loading = false;
       state.error = true;
     },
+    getSportsEventStart: (state) => {
+      state.isSportEventLoading = true;
+    },
+    getSportsEventSuccess: (state, action) => {
+      state.isSportEventLoading = false;
+      state.success = true;
+      state.sportsEvents = action.payload;
+    },
+    getSportsEventFailure: (state) => {
+      state.isSportEventLoading = false;
+      state.error = true;
+    },
     setSelectedSport: (state, action) => {
       state.selectedSport = action.payload?.selectedSport;
+    },
+    getTournamentEventStart: (state) => {
+      state.isSportEventLoading = true;
     },
   },
 });
 
-export const { getSportsStart, getSportsSuccess, getSportsFailure, setSelectedSport } = sportSlice.actions;
+export const {
+  getSportsStart,
+  getSportsEventStart,
+  getTournamentEventStart,
+  getSportsEventSuccess,
+  getSportsEventFailure,
+  getSportsSuccess,
+  getSportsFailure,
+  setSelectedSport,
+} = sportSlice.actions;
 
 export default sportSlice.reducer;

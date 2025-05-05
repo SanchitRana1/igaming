@@ -23,7 +23,7 @@ function* singleEventWorker(action) {
     const data = yield singleEventService(action.payload);
     yield put(getSingleEventSuccess({ match: data?.matchesData || null, marketCategory: data?.marketCategory || [] }));
     if (data?.matchesData && data?.marketCategory.length) {
-      const category = data?.marketCategory.find((item) => item?.name?.en === 'Main Props') || data?.marketCategory[ 0 ];
+      const category = data?.marketCategory.find((item) => item?.name?.en === 'Main Props') || data?.marketCategory[0];
       yield put(selectMarketCategory({ categoryId: category?.marketCategoryId || 0 }));
       yield put(
         getSingleEventMarketStart({
@@ -50,7 +50,7 @@ function* singleEventMarketWorker(action) {
       isLive,
       ...(categoryId ? { marketCategoryId: categoryId } : {}),
     });
-    const { markets, marketIds } = marketTransformer(data?.matchMarkets || []);
+    const { markets, marketIds } = marketTransformer(data?.matchesData?.matchMarkets || []);
     yield put(getSingleEventMarketSuccess({ markets, marketIds }));
 
     // if (data) {

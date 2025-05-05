@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Typography } from '@mui/material';
-import React, { memo } from 'react';
+import React from 'react';
 import { useSelector } from 'react-redux';
 // import MarketFilters from './MarketFilters';
 import MarketLoader from './MarketLoader';
@@ -38,4 +38,4 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
   return marketLoading ? <MarketLoader /> : getMarkets();
 };
 
-export default memo(Markets);
+export default Markets;
