@@ -39,9 +39,14 @@ const allGamesSlice = createSlice({
       state.success = true;
       state.loadMoreLoading = false;
       if (action.payload?.categoriesGames) {
-        state.categoriesGames = action.payload?.loadMoreGames
-          ? [...state.categoriesGames, ...action.payload.games]
-          : action.payload?.games;
+        if (action.payload?.loadMoreGames) {
+          state.categoriesGames.CasinoGames = [
+            ...state.categoriesGames.CasinoGames,
+            ...action.payload.games.CasinoGames,
+          ];
+        } else {
+          state.categoriesGames = action.payload?.games;
+        }
       }
       if (!action.payload?.categoriesGames) {
         state.games = action.payload?.games;

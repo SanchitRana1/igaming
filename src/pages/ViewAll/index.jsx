@@ -49,7 +49,6 @@ const ViewAll = () => {
     selectedProvider,
     setSelectedProvider,
   } = useFetchGames(t);
-  console.log({ categoriesGames, name: 'Kuldeep' });
   return (
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">

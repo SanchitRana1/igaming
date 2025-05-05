@@ -24,13 +24,15 @@ const useFetchGames = (t) => {
   // Generate unique providers list
   const Providers = [
     { value: 'all', title: 'All' }, // Default "All" option
-    // ...categoriesGames?.CasinoGames?.reduce((acc, item) => {
-    //   acc[item.casinoProviderId] = {
-    //     value: item.casinoProviderId,
-    //     title: item.CasinoProvider.name.en,
-    //   };
-    //   return acc;
-    // }, {})
+    ...Object.values(
+      categoriesGames?.CasinoGames?.reduce((acc, item) => {
+        acc[item.casinoProviderId] = {
+          value: item.casinoProviderId,
+          title: item.CasinoProvider.name.en,
+        };
+        return acc;
+      }, {}) || []
+    ),
   ];
 
   // Handle adding to favorites
