@@ -88,7 +88,10 @@ export const addressSchema = (t) =>
     // 	.string()
     // 	.max(100, (props) => t('max100Characters', { ...props, maxNumber: 100 }))
     // 	.required(t('isRequired', { name: t('signupCounty') })),
-    // city: yup.string().required((props) => t('state', props)),
+    city: yup
+      .string()
+      .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('city') }))
+      .required(),
     zipCode: yup
       .string()
       .matches(/^[A-Za-z0-9\s-]{3,10}$/, t('invalidFormat', { name: t('zipCode') }))

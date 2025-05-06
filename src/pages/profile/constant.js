@@ -2,7 +2,7 @@ const formsTypes = {
   personalDetails: 'personalDetailsLoader',
   address: 'addressLoader',
   email: 'emailLoade',
-  phoneNumbe: 'phoneNumberLoader',
+  phoneNumber: 'phoneNumberLoader',
 };
 
 export default formsTypes;

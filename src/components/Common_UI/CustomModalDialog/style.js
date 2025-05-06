@@ -26,8 +26,8 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         height: `${theme.spacing(1.5)} !important`,
         padding: `${theme.spacing(0.375)} !important`,
         position: 'absolute !important',
-        top: theme.spacing(0.75),
-        right: theme.spacing(0.75),
+        top: theme.spacing(0.09),
+        right: theme.spacing(0.09),
         transition: '200ms all ease-in-out !important',
 
         svg: {
@@ -129,7 +129,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
     '.MuiDialog-container': {
       '.MuiDialog-paper': {
         borderRadius: theme.spacing(0),
-      }
+      },
     },
 
     '&.login-modal-dialog': {
@@ -154,12 +154,12 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
       '.MuiDialog-container': {
         '.MuiDialog-paper': {
           '.dialog-auth-bg-img': {
-            display: "none"
+            display: 'none',
           },
         },
       },
     },
-  }
+  },
 }));
 
 export default ModalDialog;

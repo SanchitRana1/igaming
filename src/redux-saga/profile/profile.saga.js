@@ -70,6 +70,7 @@ export function* updateProfileWorker(action) {
       yield put(updateProfileSuccess({ result, type }));
     }
   } catch (error) {
+    openWarningToaster({ message: error.message });
     yield put(updateProfileFailure({ error, type }));
   }
 }
