@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import _ from 'lodash';
 import { getCmsListStart } from '@reduxSaga/cms/cms.redux';
+import config from '@config/app.config';
 
 // Mapping for renaming pageType
 const pageTypeMap = {
@@ -22,6 +23,23 @@ const useFooterContent = () => {
   useEffect(() => {
     dispatch(getCmsListStart());
   }, [dispatch]);
+
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = config.licenseUrl;
+    script.async = true;
+    script.type = 'text/javascript';
+    document.body.appendChild(script);
+    script.onload = () => {
+      if (window.config.licenseKey) {
+        window.config.licenseKey.init();
+      }
+    };
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   const FormattedCms = useMemo(() => {
     const groupedData = _.groupBy(allCms, 'pageType');
