@@ -68,7 +68,12 @@ const Footer = () => {
               <Typography variant="p" className="footer-text">
                 {footerTextContent.copyrightText}
               </Typography>
-
+              <div
+                id="anj-0d7a736b-bcd0-4316-8728-256936808686"
+                data-anj-seal-id="0d7a736b-bcd0-4316-8728-256936808686"
+                data-anj-image-size="60"
+                data-anj-image-type="basic-small"
+              />
               <Typography variant="p" className="footer-text">
                 <div dangerouslySetInnerHTML={{ __html: footerContent?.content }} />
               </Typography>
