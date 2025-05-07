@@ -1,10 +1,27 @@
 import { put, takeEvery } from 'redux-saga/effects';
 
-import { getSportsStart, getSportsSuccess, getSportsFailure } from './sport.redux';
-import { getSportsService } from '../../../network/services/sportsbook.service';
+import {
+  getSportsStart,
+  getSportsSuccess,
+  getSportsFailure,
+  getSportsEventStart,
+  getSportsEventSuccess,
+  getSportsEventFailure,
+  getSportsAllSuccess,
+  getSportsAllFailure,
+  getSportsAllStart,
+} from './sport.redux';
+import {
+  getSportsAllService,
+  getSportsEventService,
+  getSportsService,
+} from '../../../network/services/sportsbook.service';
 
 function* sportWatcher() {
   yield takeEvery(getSportsStart.type, sportWorker);
+  yield takeEvery(getSportsAllStart.type, sportAllWorker);
+
+  yield takeEvery(getSportsEventStart.type, sportEventWorker);
 }
 
 function* sportWorker() {
@@ -20,6 +37,39 @@ function* sportWorker() {
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(getSportsFailure());
+  }
+}
+
+function* sportAllWorker() {
+  try {
+    const data = yield getSportsAllService();
+    if (data) {
+      yield put(getSportsAllSuccess(data));
+    }
+    if (!data) {
+      // yield put(showErrorMessage({ msg: error.message }));
+      yield put(getSportsAllFailure());
+    }
+  } catch (error) {
+    // yield put(showErrorMessage({ msg: error.message }));
+    yield put(getSportsAllFailure());
+  }
+}
+
+function* sportEventWorker(action) {
+  try {
+    const data = yield getSportsEventService(action.payload);
+
+    if (data) {
+      yield put(getSportsEventSuccess(data.matchesData));
+    }
+    if (!data) {
+      // yield put(showErrorMessage({ msg: error.message }));
+      yield put(getSportsEventFailure());
+    }
+  } catch (error) {
+    // yield put(showErrorMessage({ msg: error.message }));
+    yield put(getSportsEventFailure());
   }
 }
 

@@ -20,7 +20,7 @@ import {
   topSportMatchesService,
 } from '../../../network/services/sportsbook.service';
 import { selectRemoveTournaments } from '../tournament/tournament.redux';
-import { formatMatchesData, formatTopMatchesData } from '../../../helpers/sportsbook-redux-saga-helper';
+import { formatMatchesData } from '../../../helpers/sportsbook-redux-saga-helper';
 // import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../../../utils/socket.config';
 import { notifyError } from '../../../helpers/helper';
 
@@ -108,11 +108,13 @@ function* topSportMatchesWorker(action) {
     const data = yield topSportMatchesService(action.payload);
     // const matches = formatMatchesData(data?.rows);
     if (data) {
-      const { sportMatches } = formatTopMatchesData(data);
+      // const { sportMatches } = formatTopMatchesData(data);
+      // console.log('topSportMatchesWorker', sportMatches);
+
       // if (eventNames.length) {
       //   yield put(startEventsPolling({ eventNames, topMatches: true, isLive: !!action.payload?.isLive }));
       // }
-      yield put(getTopSportMatchesSuccess({ matches: sportMatches || [] }));
+      yield put(getTopSportMatchesSuccess({ matches: data?.matchesData || [] }));
     }
   } catch {
     yield put(getTopSportMatchesFailure());

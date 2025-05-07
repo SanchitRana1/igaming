@@ -30,7 +30,7 @@ const matchesSlice = createSlice({
       if (!action.payload?.loadMoreTournamentMatches) {
         state.loading = true;
       } else {
-        state.loadMoreTournamentMatchesLoading[ action.payload?.tournamentId ] = true;
+        state.loadMoreTournamentMatchesLoading[action.payload?.tournamentId] = true;
       }
       state.topSportMatches = initialState.topSportMatches;
     },
@@ -47,7 +47,7 @@ const matchesSlice = createSlice({
         sportId = 0,
       } = action.payload;
 
-      delete state.loadMoreTournamentMatchesLoading[ tournamentId ];
+      delete state.loadMoreTournamentMatchesLoading[tournamentId];
 
       if (tournamentId) {
         if (loadMoreTournamentMatches) {
@@ -55,8 +55,8 @@ const matchesSlice = createSlice({
             compareInString(tournament?.tournamentId, tournamentId)
           );
           if (tournamentIndex !== -1 && matches?.length) {
-            state.tournamentMatches[ tournamentIndex ].matches = [
-              ...state.tournamentMatches[ tournamentIndex ].matches,
+            state.tournamentMatches[tournamentIndex].matches = [
+              ...state.tournamentMatches[tournamentIndex].matches,
               ...matches,
             ];
           }
@@ -70,7 +70,7 @@ const matchesSlice = createSlice({
           const tempMarketObj = {};
           action.payload.matches.forEach((match) => {
             if (match?.matchId) {
-              tempMarketObj[ match?.matchId ] = match || [];
+              tempMarketObj[match?.matchId] = match || [];
             }
           });
           state.matchMarkets = tempMarketObj;
@@ -84,16 +84,16 @@ const matchesSlice = createSlice({
       state.error = true;
     },
     removeTournamentMatches: (state, action) => {
-      const currentTournaments = [ ...state.tournamentMatches ];
+      const currentTournaments = [...state.tournamentMatches];
       const tournamentIndex = currentTournaments.findIndex(
         (item) => item.tournamentId === action.payload?.tournamentId
       );
       if (tournamentIndex !== -1) {
-        const tournament = currentTournaments[ tournamentIndex ];
+        const tournament = currentTournaments[tournamentIndex];
         tournament.matches.forEach((match) => {
           // tempMarketObj[ match?.matchId ] = match?.matchMarkets
           if (match?.matchId) {
-            delete state.matchMarkets[ match?.matchId ];
+            delete state.matchMarkets[match?.matchId];
           }
         });
         currentTournaments.splice(tournamentIndex, 1);
@@ -112,19 +112,19 @@ const matchesSlice = createSlice({
     },
     removeTopSportMatch: (state, action) => {
       const sportIndex = state.topSportMatches.findIndex(
-        (sport) => `${ sport.sportId }` === `${ action.payload?.sportId }`
+        (sport) => `${sport.sportId}` === `${action.payload?.sportId}`
       );
-      const sport = state.topSportMatches[ sportIndex ];
-      const matches = sport.matches.filter((match) => `${ match.matchId }` !== `${ action.payload?.matchId }`);
-      state.topSportMatches[ sportIndex ].matches = matches;
+      const sport = state.topSportMatches[sportIndex];
+      const matches = sport.matches.filter((match) => `${match.matchId}` !== `${action.payload?.matchId}`);
+      state.topSportMatches[sportIndex].matches = matches;
     },
     removeTournamentMatch: (state, action) => {
       const tournamentIndex = state.tournamentMatches.findIndex(
-        (tournament) => `${ tournament.tournamentId }` === `${ action.payload?.tournamentId }`
+        (tournament) => `${tournament.tournamentId}` === `${action.payload?.tournamentId}`
       );
-      const tournament = state.tournamentMatches[ tournamentIndex ];
-      const matches = tournament.matches.filter((match) => `${ match.matchId }` !== `${ action.payload?.matchId }`);
-      state.topSportMatches[ tournamentIndex ].matches = matches;
+      const tournament = state.tournamentMatches[tournamentIndex];
+      const matches = tournament.matches.filter((match) => `${match.matchId}` !== `${action.payload?.matchId}`);
+      state.topSportMatches[tournamentIndex].matches = matches;
     },
     // startEventsPolling: () => {},
     // updateEvents: (state, action) => {
@@ -167,7 +167,7 @@ const matchesSlice = createSlice({
     getSearchedMatchesSuccess: (state, action) => {
       state.searchLoading = false;
       state.loadMoreSearchMatchesLoading = false;
-      state.searchedMatches = [ ...state.searchedMatches, ...(action.payload?.matches || initialState.searchedMatches) ];
+      state.searchedMatches = [...state.searchedMatches, ...(action.payload?.matches || initialState.searchedMatches)];
     },
     getSearchedMatchesFailure: (state) => {
       state.searchLoading = false;

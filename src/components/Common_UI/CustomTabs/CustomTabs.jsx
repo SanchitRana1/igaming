@@ -145,7 +145,7 @@ const CustomTabs = ({
               />
             ) : (
               <LinkTab
-                key={tab.label}
+                key={`${tab.label}-${index}`}
                 label={tab.label}
                 value={tab.value || index}
                 icon={tab.icon}
@@ -160,7 +160,7 @@ const CustomTabs = ({
         </Tabs>
         {tabPanels &&
           tabPanels.map((panel, index) => (
-            <CustomTabPanel key={panel.content} value={value} index={panel?.value || index}>
+            <CustomTabPanel key={`custom-panel-${panel.content}-${index}`} value={value} index={panel?.value || index}>
               {panel.content}
             </CustomTabPanel>
           ))}

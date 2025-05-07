@@ -1,15 +1,7 @@
 import React from 'react';
 import DiamondIcon from '../../../../../../assets/icons/Diamond';
-import CustomGameCard from '../../../../../../components/Common_UI/CustomGameCard';
 
 const imgPath = '/assets/images/stock-images/';
-
-const sportsbookGamesSliderCards = Array.from({ length: 20 }, (_, index) => ({
-  id: index + 1,
-  gameCardContent: (
-    <CustomGameCard gameImgSrc={`${imgPath}sportsbook-game-img-0${(index % 7) + 1}.webp`} gameRankNumber={index + 1} />
-  ),
-}));
 
 const sportsbookPageTabsTextContent = {
   sportsbookLobbyGamesContent: [
@@ -17,8 +9,6 @@ const sportsbookPageTabsTextContent = {
       headingIcon: <DiamondIcon />,
       headingText: 'Top Sports',
       viewAllBtnText: 'View All',
-      // playingText: '304',
-      gamesSlider: sportsbookGamesSliderCards,
     },
   ],
 
@@ -62,5 +52,39 @@ const sportsbookPageTabsTextContent = {
     },
   ],
 };
+
+export const SPORTS_DATA = [
+  {
+    sportId: '173',
+    name: 'Soccer',
+  },
+  {
+    sportId: '11',
+    name: 'Baseball',
+  },
+  {
+    sportId: '12',
+    name: 'Basketball',
+  },
+  {
+    sportId: '29',
+    name: 'Cricket',
+  },
+  {
+    sportId: '193',
+    name: 'Tennis',
+  },
+];
+
+const sportIconsMap = {
+  333: 'soccer.webp',
+  11: 'baseball.webp',
+  12: 'basketball.webp',
+  188: 'cricket.webp',
+  193: 'tennis.webp',
+};
+
+export const getSportImageById = (sportId) =>
+  `${imgPath}sportsbook-game-img-${sportIconsMap[sportId] || 'default.webp'}`;
 
 export default sportsbookPageTabsTextContent;

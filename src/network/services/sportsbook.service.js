@@ -3,15 +3,22 @@ import axiosInstanceService from '../apis';
 import { microServices } from '../apis/microservice';
 
 export const getTournamentsService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-tournaments', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-tournaments', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     cacheConfigs: {
-      params: data,
       cache: false,
     },
   });
 
 export const getSportsService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/getTopSports', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+export const getSportsAllService = () =>
   axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-sports', {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
@@ -19,9 +26,20 @@ export const getSportsService = () =>
     },
   });
 
-export const getmatches = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/events', {
+export const getSportsEventService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-sport-events', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
+export const getmatches = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-tournament-events', data, {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+
     cacheConfigs: {
       params: data,
       cache: false,
@@ -29,10 +47,12 @@ export const getmatches = (data) =>
   });
 
 export const getSearchedMatchesService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/search-matches', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/search-matches', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
+
     cacheConfigs: {
-      params: data,
+      // params: data,
       cache: false,
     },
   });
@@ -51,8 +71,9 @@ export const placeBetService = (data) =>
   );
 
 export const singleEventService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/single-event', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/single-event', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     cacheConfigs: {
       cache: false,
       params: data,
@@ -60,16 +81,16 @@ export const singleEventService = (data) =>
   });
 
 export const getEventMarketService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-event-markets', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-event-markets', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     cacheConfigs: {
       cache: false,
-      params: data,
     },
   });
 
 export const topSportMatchesService = (data = {}) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-topMatches', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-events', {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
       cache: false,

@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { Button, CircularProgress, SvgIcon, Typography } from '@mui/material';
+import { CircularProgress, SvgIcon, Typography } from '@mui/material';
 import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import { CrossCircleIcon, LockIcon } from '../../../../assets/icons';
@@ -70,13 +70,14 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
   }
   if (SPORT_ID_DRAW_OUTCOME.includes(match?.sport?.providerSportId) && oddName === 'draw') {
     return (
-      <Button key={outcome?.outcomeId} className="dash-outcome-btn" disabled>
+      <CustomButton buttonType="quaternary" key={outcome?.outcomeId} className="dash-outcome-btn" disabled>
         <Typography variant="subtitle1">—</Typography>
-      </Button>
+      </CustomButton>
     );
   }
   return outcome?.active && betStatus && market?.status === 'active' ? (
-    <Button
+    <CustomButton
+      buttonType="quaternary"
       disabled={quickBetError || isQuickBetLoading}
       ref={btnRef}
       key={outcome?.outcomeId}
@@ -111,13 +112,13 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       ) : (
         <CircularProgress size="35px" />
       )}
-    </Button>
+    </CustomButton>
   ) : (
-    <Button key={outcome?.outcomeId} className="locked-market-btn" disabled>
+    <CustomButton buttonType="quaternary" key={outcome?.outcomeId} className="locked-market-btn" disabled>
       <SvgIcon>
         <LockIcon />
       </SvgIcon>
-    </Button>
+    </CustomButton>
   );
 };
 

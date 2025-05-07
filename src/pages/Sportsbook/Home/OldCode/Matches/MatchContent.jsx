@@ -1,22 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import MatchDetail from './MatchDetail';
-import Markets from './Markets';
-import sportsbookSocketInstance from '../../../../helpers/socketInstance';
-import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../../../../utils/socket.config';
-import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
+// import Markets from './Markets';
+import sportsbookSocketInstance from '../../../../../helpers/socketInstance';
+import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../../../../../utils/socket.config';
+import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../../helpers/dashboardSocketHandler';
 
 const MatchContent = ({ match, filterType }) => {
-  const [ matchDetails, setMatchDetails ] = useState(match);
+  const [matchDetails, setMatchDetails] = useState(match);
   const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
-  const betStatus = isConnectionActive === false ? false : `${ matchDetails?.betStatus }` === '1';
-  const isLive = `${ matchDetails?.status }` === '1' && matchDetails?.isLive;
+  // const betStatus = isConnectionActive === false ? false : `${ matchDetails?.betStatus }` === '1';
+  const isLive = `${matchDetails?.status}` === '1' && matchDetails?.isLive;
   const msgNumber = useRef(0);
 
   useEffect(() => {
     const socket = sportsbookSocketInstance();
-    const matchRoomId = `${ isLive ? dashboardLiveMatchEvent : dashboardPreMatchEvent }/${ match?.sportId }${ match?.tournaments?.tournamentId }${ match?.matchId }`;
-    const socketPayload = JSON.stringify([ matchRoomId ]);
+    const matchRoomId = `${isLive ? dashboardLiveMatchEvent : dashboardPreMatchEvent}/${match?.sportId}${match?.tournaments?.tournamentId}${match?.matchId}`;
+    const socketPayload = JSON.stringify([matchRoomId]);
     socket.emit('joinroom', socketPayload, () => {});
     socket.on(matchRoomId, (data) => {
       dashboardSocketHandler(data, setMatchDetails, msgNumber, filterType);
@@ -25,7 +25,7 @@ const MatchContent = ({ match, filterType }) => {
       socket.emit('leaveroom', socketPayload, () => {});
       socket.off(matchRoomId, () => {});
     };
-  }, [ match, isLive, filterType ]);
+  }, [match, isLive, filterType]);
 
   useEffect(() => {
     if (!isConnectionActive) {
@@ -35,7 +35,7 @@ const MatchContent = ({ match, filterType }) => {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ isConnectionActive ]);
+  }, [isConnectionActive]);
 
   return (
     <>
@@ -52,7 +52,7 @@ const MatchContent = ({ match, filterType }) => {
         matchStatus={matchDetails?.currentState || ''}
         countryName={matchDetails?.country?.countryName?.en || ''}
       />
-      <Markets match={matchDetails} market={matchDetails.matchMarkets} betStatus={betStatus} isLive={isLive} />
+      {/* <Markets match={matchDetails} market={matchDetails.matchMarkets} betStatus={betStatus} isLive={isLive} /> */}
     </>
   );
 };

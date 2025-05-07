@@ -1,19 +1,36 @@
 import React, { useState } from 'react';
-import { Box, Divider, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import SportsbookOddsWrapper from './style';
 import CustomAccordion from '../../Common_UI/CustomAccordion/CustomAccordion';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import StatsIcon from '../../../assets/icons/Stats';
 import LiveStreamIcon from '../../../assets/icons/Live-Stream';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+import Markets from '../../../pages/Sportsbook/Home/Matches/Markets';
+import { navigateToPage } from '../../../helpers/store-operations';
 
-const SportsbookOddsSection = ({ sportsbookAccordion = [] }) => {
-  const [expandedPanels, setExpandedPanels] = useState(
-    sportsbookAccordion.map((_, index) => `panel_Sportsbook_${index}`)
-  );
+const SportsbookOddsSection = ({
+  title,
+  matchId,
+  marketsLength,
+  matchStatus,
+  homeTeamName,
+  awayTeamName,
+  formattedDate,
+  min,
+  countryName,
+  isLive,
+  betStatus,
+  matchDetails,
+  providerMatchId,
+}) => {
+  const panelId = `panel_Sportsbook_${matchId}`;
+  const [expandedPanels, setExpandedPanels] = useState([panelId]);
+  const navigate = useNavigate();
 
-  const handleChange = (panelId) => {
-    setExpandedPanels((prev) => (prev.includes(panelId) ? prev.filter((id) => id !== panelId) : [...prev, panelId]));
+  const handleToggle = (id) => {
+    setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
   };
 
   return (
@@ -21,66 +38,86 @@ const SportsbookOddsSection = ({ sportsbookAccordion = [] }) => {
       <Box className="sportsbook-odds-section">
         <Box className="sportsbook-odds-wrap">
           <Box className="sportsbook-odds-box">
-            {sportsbookAccordion.map((item, index) => {
-              const panelId = `panel_Sportsbook_${index}`;
-              return (
-                <CustomAccordion
-                  key={item.id || panelId}
-                  panelId={panelId}
-                  expanded={expandedPanels.includes(panelId)}
-                  onChange={() => handleChange(panelId)}
-                  titleText={item.title}
-                  accordionContent={
-                    <Box>
-                      {item.oddsContent?.map((oddsItem, oddsIndex) => (
-                        <Box key={oddsItem.id || oddsIndex} className="sportsbook-odds-grid">
-                          <Typography variant="h6" className="odds-date-time-text">
-                            {oddsItem.oddsDateTimeText}
-                          </Typography>
+            <CustomAccordion
+              key={panelId}
+              panelId={panelId}
+              expanded={expandedPanels.includes(panelId)}
+              onChange={() => handleToggle(panelId)}
+              titleText={title}
+              accordionContent={
+                <Box>
+                  <Box className="sportsbook-odds-grid">
+                    <Typography variant="h6" className="odds-date-time-text">
+                      <>
+                        {isLive ? (
+                          <>
+                            <span className="live-text">Live</span>
+                            <span className="live-status">{`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}</span>
+                          </>
+                        ) : (
+                          formattedDate
+                        )}
+                        <span className="country-name">{countryName}</span>
+                      </>
+                    </Typography>
 
-                          <Box className="odds-market-name-box">
-                            <Divider />
-                            <Typography variant="h6" className="odds-market-name">
-                              {oddsItem.oddsMarketName}
-                            </Typography>
-                            <Divider />
-                          </Box>
+                    <Box className="odds-teams-name-wrap">
+                      <Box className="odds-teams-name-box">
+                        <Typography variant="h5" className="odds-team-name">
+                          {homeTeamName?.team?.teamName?.en}
+                        </Typography>
+                        <Typography variant="h5" className="odds-team-name">
+                          {awayTeamName?.team?.teamName?.en}
+                        </Typography>
+                      </Box>
 
-                          <Box className="odds-teams-name-wrap">
-                            <Box className="odds-teams-name-box">
-                              <Typography variant="h5" className="odds-team-name">
-                                {oddsItem.oddsTeamNameA}
-                              </Typography>
-                              <Typography variant="h5" className="odds-team-name">
-                                {oddsItem.oddsTeamNameB}
-                              </Typography>
-                            </Box>
-
-                            <Box className="odds-options-box">
-                              <CustomButtonIcon>
-                                <StatsIcon />
-                              </CustomButtonIcon>
-                              <CustomButtonIcon>
-                                <LiveStreamIcon />
-                              </CustomButtonIcon>
-                            </Box>
-                          </Box>
-
-                          <Box className="odds-btn-box">
-                            <BetPlaceButton text={oddsItem.oddsTeamNameA} value={oddsItem.oddsValueTeamA} />
-                            <BetPlaceButton text={oddsItem.oddsTeamNameB} value={oddsItem.oddsValueTeamB} />
-                          </Box>
-
-                          <Box className="odds-markets-count-box">
-                            <CustomButton buttonType="textButton">{oddsItem.oddsMarketCount}</CustomButton>
-                          </Box>
-                        </Box>
-                      ))}
+                      <Box className="odds-options-box">
+                        <CustomButtonIcon>
+                          <StatsIcon />
+                        </CustomButtonIcon>
+                        <CustomButtonIcon>
+                          <LiveStreamIcon />
+                        </CustomButtonIcon>
+                      </Box>
                     </Box>
-                  }
-                />
-              );
-            })}
+
+                    {/* <Box className="odds-btn-box">
+                      <BetPlaceButton text={homeTeamName} value={4.6} />
+                      <BetPlaceButton text={awayTeamName} value={3.4} />
+                    </Box> */}
+                    {/* <Box className="odds-btn-box"> */}
+
+                    <Markets
+                      match={matchDetails}
+                      market={matchDetails?.matchMarkets}
+                      betStatus={betStatus}
+                      isLive={isLive}
+                    />
+                    {/* </Box>  */}
+
+                    <Box
+                      className="odds-markets-count-box"
+                      onClick={() =>
+                        navigateToPage(
+                          '/sportsbook/event',
+                          {
+                            matchId,
+                            // sportId,
+                            isLive,
+                            providerMatchId,
+                          },
+                          navigate
+                        )
+                      }
+                    >
+                      <CustomButton buttonType="textButton">
+                        {marketsLength === 0 ? marketsLength : `+${marketsLength}`}
+                      </CustomButton>
+                    </Box>
+                  </Box>
+                </Box>
+              }
+            />
           </Box>
         </Box>
       </Box>
@@ -88,27 +125,26 @@ const SportsbookOddsSection = ({ sportsbookAccordion = [] }) => {
   );
 };
 
-// ✅ New BetPlaceButton Component to Handle Individual Button Click State
-const BetPlaceButton = ({ text, value }) => {
-  const [isBetPlaced, setIsBetPlaced] = useState(false);
+// const BetPlaceButton = ({ text, value }) => {
+//   const [isBetPlaced, setIsBetPlaced] = useState(false);
 
-  const toggleBetPlaced = () => {
-    setIsBetPlaced((prev) => !prev);
-  };
+//   const toggleBetPlaced = () => {
+//     setIsBetPlaced((prev) => !prev);
+//   };
 
-  return (
-    <CustomButton
-      buttonType="quaternary"
-      fullWidth
-      className={isBetPlaced ? 'bet-place' : ''}
-      onClick={toggleBetPlaced}
-    >
-      <Typography component="span">{text}</Typography>
-      <Typography component="span" className="odds-value-text">
-        {value}
-      </Typography>
-    </CustomButton>
-  );
-};
+//   return (
+//     <CustomButton
+//       buttonType="quaternary"
+//       fullWidth
+//       className={isBetPlaced ? 'bet-place' : ''}
+//       onClick={toggleBetPlaced}
+//     >
+//       <Typography component="span">{text}</Typography>
+//       <Typography component="span" className="odds-value-text">
+//         {value}
+//       </Typography>
+//     </CustomButton>
+//   );
+// };
 
 export default SportsbookOddsSection;

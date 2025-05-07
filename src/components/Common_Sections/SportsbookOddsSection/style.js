@@ -137,6 +137,12 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
               '&.bet-place': {
                 backgroundColor: `${theme.palette.primary.main} !important`,
               },
+
+              '&.all-market-btn, &.locked-market-btn': {
+                justifyContent: 'center !important',
+                alignItems: 'center !important',
+                flexDirection: 'row !important',
+              }
             },
           },
 

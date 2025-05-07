@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Box, useTheme, useMediaQuery } from '@mui/material';
 import { Outlet } from 'react-router-dom';
-import BetSlip from '../components/layout/BetSlip';
+// import BetSlip from '../components/layout/BetSlip';
+import Chatbox from '../components/layout/Chatbox';
 import SideNavbar from '../components/layout/SideNavbar';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
@@ -16,7 +17,7 @@ const PageLayout = ({ className }) => {
 
   return (
     <PageLayoutWrapper className="page-layout">
-      <BetSlip isBetSlipSidebarOpen={isBetSlipSidebarOpen} setIsBetSlipSidebarOpen={setIsBetSlipSidebarOpen} />
+      {/* <BetSlip isBetSlipSidebarOpen={isBetSlipSidebarOpen} setIsBetSlipSidebarOpen={setIsBetSlipSidebarOpen} /> */}
 
       <SideNavbar isSideNavbarOpen={isSideNavbarOpen} setIsSideNavbarOpen={setIsSideNavbarOpen} />
 
@@ -35,6 +36,7 @@ const PageLayout = ({ className }) => {
         </Box>
         <Footer />
       </Box>
+      <Chatbox />
     </PageLayoutWrapper>
   );
 };

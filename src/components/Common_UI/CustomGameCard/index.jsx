@@ -26,7 +26,7 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
   return (
     <GameCardWrapper className="game-card">
       <Box className="game-img-box">
-        <img src={gameImgSrc || '/assets/images/stock-images/default-game-img.webp'} alt="Thumbnail" />
+        <img src={gameImgSrc || '../../../../public/assets/images/stock-images/default-game-img.webp'} alt="Game" />
 
         {gameRankNumber && (
           <Box className="game-rank-box">
@@ -37,20 +37,23 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
         )}
       </Box>
 
-      <Box className="game-card-overlay">
-        {!addToFavGamesLoading && (
-          <CustomButtonIcon
-            className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`}
-            onClick={!addToFavGamesLoading && toggleFavourite}
-          >
-            {isFavourite ? <HeartFillIcon /> : <HeartStrokeIcon />}
-          </CustomButtonIcon>
-        )}
+      {handleFavouriteGame ||
+        (onGamePlayRedirect && (
+          <Box className="game-card-overlay">
+            {!addToFavGamesLoading && (
+              <CustomButtonIcon
+                className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`}
+                onClick={!addToFavGamesLoading && toggleFavourite}
+              >
+                {isFavourite ? <HeartFillIcon /> : <HeartStrokeIcon />}
+              </CustomButtonIcon>
+            )}
 
-        <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
-          <PlayIcon />
-        </CustomButtonIcon>
-      </Box>
+            <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
+              <PlayIcon />
+            </CustomButtonIcon>
+          </Box>
+        ))}
     </GameCardWrapper>
   );
 };

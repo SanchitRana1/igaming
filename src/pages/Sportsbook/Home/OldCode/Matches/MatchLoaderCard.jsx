@@ -10,8 +10,8 @@ import {
   Typography,
 } from '@mui/material';
 import React from 'react';
-import { ArrowDotRightIcon, SignalIcon } from '../../../../assets/icons';
-import SportsbookCardWrapper from '../../../../components/UI-kit/SportsbookCard/style';
+// import { ArrowDotRightIcon, SignalIcon } from '../../../../assets/icons';
+import SportsbookCardWrapper from '../../../../../components/UI-kit/SportsbookCard/style';
 
 const MatchLoaderCard = () => (
   <SportsbookCardWrapper>
@@ -19,10 +19,8 @@ const MatchLoaderCard = () => (
       <CardHeader
         action={
           <>
-            <IconButton disabled>
-              <SignalIcon />
-            </IconButton>
-            <Button disabled endIcon={<ArrowDotRightIcon />}>
+            <IconButton disabled>{/* <SignalIcon /> */} SignalIcon</IconButton>
+            <Button disabled endIcon="">
               <Skeleton width={10} height={10} />
             </Button>
           </>
@@ -53,7 +51,7 @@ const MatchLoaderCard = () => (
         </Box>
       </CardContent>
       <CardActions>
-        {[ ...Array(3).keys() ].map((item) => (
+        {[...Array(3).keys()].map((item) => (
           <Button key={item} disabled>
             <Skeleton height={15} />
             <Skeleton height={15} />
