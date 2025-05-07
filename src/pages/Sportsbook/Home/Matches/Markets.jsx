@@ -1,10 +1,11 @@
-import { Box, Button, Divider, Typography } from '@mui/material';
 import React from 'react';
+import { Box, Divider, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getFormattedOutcomes } from '../../../../helpers/sportsBookHelper';
 import { navigateToPage } from '../../../../helpers/store-operations';
 import Outcome from './Outcome';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const Markets = ({ match, betStatus, isLive, market }) => {
   const navigate = useNavigate();
@@ -39,7 +40,9 @@ const Markets = ({ match, betStatus, isLive, market }) => {
             />
           ))
         ) : (
-          <Button
+          <CustomButton
+            buttonType="quaternary"
+            fullWidth
             onClick={() =>
               navigateToPage(
                 '/sportsbook/event',
@@ -53,8 +56,8 @@ const Markets = ({ match, betStatus, isLive, market }) => {
             }
             className="all-market-btn"
           >
-            <Typography variant="subtitle1">All markets</Typography>
-          </Button>
+            All markets
+          </CustomButton>
         )}
       </Box>
     </>

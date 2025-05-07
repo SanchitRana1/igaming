@@ -1,5 +1,5 @@
-import { Button, CardActions, Typography } from '@mui/material';
 import React from 'react';
+import { CardActions, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getFormattedOutcomes } from '../../../../helpers/sportsBookHelper';
@@ -31,7 +31,9 @@ const Markets = ({ match, betStatus, isLive, market }) => {
           />
         ))
       ) : (
-        <Button
+        <CustomButton
+          buttonType="quaternary"
+          fullWidth
           onClick={() =>
             navigateToPage(
               '/sportsbook/event',
@@ -45,8 +47,8 @@ const Markets = ({ match, betStatus, isLive, market }) => {
           }
           className="all-market-btn"
         >
-          <Typography variant="subtitle1">All markets</Typography>
-        </Button>
+          All markets
+        </CustomButton>
       )}
     </CardActions>
   );

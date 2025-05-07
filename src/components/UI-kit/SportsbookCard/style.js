@@ -24,7 +24,7 @@ const SportsbookCardWrapper = styled(Box)(({ theme }) => ({
       position: 'relative',
 
       '& .live-text': {
-        color: '#E82C2C',
+        color: theme.palette.danger.main,
         display: 'block',
       },
       '& .live-status': {
@@ -215,7 +215,6 @@ const SportsbookCardWrapper = styled(Box)(({ theme }) => ({
           gap: theme.spacing(0.25),
           padding: theme.spacing(1, 0.5),
           margin: theme.spacing(0),
-          // height: theme.spacing(5),
         },
         '&.locked-market-btn': {
           gap: theme.spacing(0.25),
@@ -225,68 +224,12 @@ const SportsbookCardWrapper = styled(Box)(({ theme }) => ({
           padding: theme.spacing(1, 0, 1, 0),
         },
         '& svg': {
-          color: theme.palette.lightShade.main,
-          fill: theme.palette.lightShade.main,
           width: theme.spacing(1.5),
           height: theme.spacing(1.5),
+          color: theme.palette.lightShade.main,
+          fill: theme.palette.lightShade.main,
           margin: theme.spacing(0.313),
           transform: 'scale(0.9)',
-        },
-        '&.animation-green': {
-          '&.MuiButton-root': {
-            width: '100%',
-            position: 'relative',
-            '&::before': {
-              content: "''",
-              right: '-3px',
-              top: '0',
-              width: '0',
-              height: '0',
-              position: 'absolute',
-              borderLeft: '6px solid transparent',
-              borderRight: '6px solid transparent',
-              borderTop: '6px solid green',
-              transform: 'rotate(-135deg)',
-              animation: 'blink 800ms 6',
-              opacity: 0,
-              // inset: 0,
-            },
-          },
-        },
-        '&.animation-red': {
-          '&.MuiButton-root': {
-            width: '100%',
-            position: 'relative',
-            '&::after': {
-              content: "''",
-              right: '-3px',
-              bottom: '0',
-              width: '0',
-              height: '0',
-              position: 'absolute',
-              borderLeft: '6px solid transparent',
-              borderRight: '6px solid transparent',
-              borderTop: `6px solid red`,
-              transform: 'rotate(-50deg)',
-              animation: 'blink 800ms 6',
-              opacity: 0,
-              // inset: 0,
-            },
-          },
-        },
-        '@keyframes blink': {
-          '0%': {
-            opacity: 0,
-          },
-          '49%': {
-            opacity: 0,
-          },
-          '99%': {
-            opacity: 1,
-          },
-          '100%': {
-            opacity: 0,
-          },
         },
       },
     },

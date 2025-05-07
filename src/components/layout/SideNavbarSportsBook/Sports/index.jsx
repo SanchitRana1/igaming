@@ -63,26 +63,26 @@ const Sports = () => {
     <>
       {loading
         ? [...Array(10).keys()].map((item) => (
-            <Accordion key={`skeleton-${item}`} disabled>
-              <AccordionSummary>
-                <SvgIcon component="div" className="icon-box">
-                  {/* <BaseballIcon /> */}
-                </SvgIcon>
-                <Skeleton width="100%" />
-              </AccordionSummary>
-            </Accordion>
-          ))
+          <Accordion key={`skeleton-${item}`} disabled>
+            <AccordionSummary>
+              <SvgIcon component="div" className="icon-box">
+                {/* <BaseballIcon /> */}
+              </SvgIcon>
+              <Skeleton width="100%" />
+            </AccordionSummary>
+          </Accordion>
+        ))
         : sports.length
           ? sports.map((sport) => (
-              <SportsbookOddsWrapper key={sport?.sportId} className="sportsbook-odds-wrapper">
-                <CustomAccordion
-                  expanded={selectedSport === sport?.sportId}
-                  onChange={() => handleTopSportClick(sport?.sportId)}
-                  titleText={sport?.sportName?.[i18n.language]}
-                  accordionContent={<TournamentList tournaments={sport?.tournaments} />}
-                />
-              </SportsbookOddsWrapper>
-            ))
+            <SportsbookOddsWrapper key={sport?.sportId} className="sportsbook-odds-wrapper">
+              <CustomAccordion
+                expanded={selectedSport === sport?.sportId}
+                onChange={() => handleTopSportClick(sport?.sportId)}
+                titleText={sport?.sportName?.[i18n.language]}
+                accordionContent={<TournamentList tournaments={sport?.tournaments} />}
+              />
+            </SportsbookOddsWrapper>
+          ))
           : null}
 
       <CustomAccordion

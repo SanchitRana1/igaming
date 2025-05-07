@@ -18,7 +18,7 @@ import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import CustomTooltip from '../../Common_UI/CustomTooltip';
 import MyProfileDropdown from './components/MyProfileDropdown';
 import { formatName } from '../../../helpers/helper';
-import SportsBookSidebar from '../SportsBookSidebar';
+import SportsBookSidebar from '../SideNavbarSportsBook';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -301,8 +301,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 <SportsBookSidebar />
               ) : (
                 <>
-                  <Box component="ul" className="list-item-box">
-                    {casinoGamesTab.map((category, idx) => (
+                  {casinoGamesTab.map((category, idx) => (
+                    <Box component="ul" className="list-item-box">
                       <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}-${idx}`}>
                         <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
                           <CustomTooltip placement="right" title={t(`${category.label}`)}>
@@ -323,8 +323,9 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           ) : null}
                         </NavLink>
                       </Box>
-                    ))}
-                  </Box>
+                    </Box>
+                  ))}
+
                   <Box component="ul" className="list-item-box">
                     <Box component="li" className="list-item">
                       <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} />
@@ -353,6 +354,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       </Box>
                     ))}
                   </Box>
+                  
                   <Box component="ul" className="list-item-box">
                     {sideNavBarContent.otherLinkContent.map((link, index) => (
                       <Box component="li" className="list-item" key={`{bottomLinks-${link}-${index}`}>
