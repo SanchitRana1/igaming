@@ -4,16 +4,19 @@ import { useTranslation } from 'react-i18next';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
 import ReferralStepsDemoSection from '@component/Common_Sections/ReferralStepsDemoSection';
-import { openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
+import { openSuccessToaster, openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
 import ReferralLinkSection from '@component/Common_Sections/ReferralLinkSection';
 import FAQSection from '@component/Common_Sections/FAQSection';
 import AffiliateIcon from '@assets/icons/Affiliate';
 import { copyToClipboard } from '@helpers/helper';
+import { useSelector } from 'react-redux';
 import affiliatePageTextContent from './constant';
 import AffiliateWrapper from './style';
+import { registerAffiliateService } from '../../network/services/affiliate.service';
 
 const Affiliate = () => {
-  const { landingSimpleBannerContent, referralLinkContent } = affiliatePageTextContent;
+  const profile = useSelector((state) => state.profile);
+  const { landingSimpleBannerContent, referralLinkContent, becomeAffiliatePartner } = affiliatePageTextContent;
   const { t } = useTranslation();
 
   const handleCopyCode = (e) => {
@@ -22,6 +25,15 @@ const Affiliate = () => {
       openSuccessToaster({ message: t('addressCopied') });
     }
     return null;
+  };
+
+  const handleBecomAffiliateClick = async () => {
+    try {
+      await registerAffiliateService();
+      openSuccessToaster({ message: 'Affiliation Request sent successfully' });
+    } catch (error) {
+      openErrorToaster({ message: error.message });
+    }
   };
   return (
     <AffiliateWrapper className="affiliate-wrapper">
@@ -37,14 +49,20 @@ const Affiliate = () => {
               statisticsData={landingSimpleBannerContent.content[0].statisticsData}
               isButtonVisible={false}
             />
-
-            <ReferralLinkSection
-              titleText={referralLinkContent.titleText}
-              referralLinkText={referralLinkContent.referralLinkText}
-              btnText={referralLinkContent.btnText}
-              onClick={handleCopyCode}
-            />
-
+            {profile && profile?.userData?.btag && profile?.userData?.userAffiliate?.isActive ? (
+              <ReferralLinkSection
+                titleText={referralLinkContent.titleText}
+                referralLinkText={referralLinkContent.referralLinkText}
+                btnText={referralLinkContent.btnText}
+                onClick={handleCopyCode}
+              />
+            ) : (
+              <ReferralLinkSection
+                titleText={becomeAffiliatePartner.titleText}
+                btnText={becomeAffiliatePartner.btnText}
+                onClick={handleBecomAffiliateClick}
+              />
+            )}
             <ReferralStepsDemoSection />
 
             <FAQSection />

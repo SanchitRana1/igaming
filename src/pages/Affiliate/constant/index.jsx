@@ -21,6 +21,11 @@ const affiliatePageTextContent = {
     referralLinkText: 'betski.com/hsdf0sghw498yw4kjsg',
     btnText: 'Copy Referral Link',
   },
+
+  becomeAffiliatePartner: {
+    titleText: 'Become an Affiliate Partner Today! Earn commissions by referring new users to our platform.',
+    btnText: 'Become Affiliate',
+  },
 };
 
 export default affiliatePageTextContent;
