@@ -122,12 +122,12 @@ const useFetchGames = (t) => {
   useEffect(() => {
     dispatch(resetGames());
     page.current = 0;
-    loadMoreGames(false);
+    loadMoreGames(true);
 
     return () => {
       dispatch(resetGames());
     };
-  }, [dispatch, categoryId, subCategoryId, dispatch, userData]);
+  }, [dispatch, categoryId, subCategoryId, userData]);
 
   // Game navigation handler
   const navigateToGame = (gameId, isDemo) => {
