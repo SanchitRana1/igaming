@@ -8,7 +8,7 @@ const Profile = lazy(() => import('@page/profile'));
 const LaunchGame = lazy(() => import('@page/Casino/Home/components/LaunchGame'));
 const GameContainer = lazy(() => import('@page/Casino/Home/components/GameContainer'));
 const Favorites = lazy(() => import('@page/Casino/Favorites'));
-const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
+// const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
 const CasinoHome = lazy(() => import('@page/Casino/Home'));
 const Home = lazy(() => import('@page/Home'));
 const Promotions = lazy(() => import('@page/Promotions'));
@@ -113,12 +113,12 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  {
-    path: ROUTE_PATHS.CASINO_RECENTS,
-    component: Recents,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: ROUTE_PATHS.CASINO_RECENTS,
+  //   component: Recents,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
   {
     path: ROUTE_PATHS.REWARDS,
     // component: Rewards,

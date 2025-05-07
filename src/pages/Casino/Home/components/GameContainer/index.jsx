@@ -11,6 +11,7 @@ import { launchGameStart, resetLaunchGameData } from '../../../../../redux-saga/
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
+import { resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -28,6 +29,7 @@ const GameContainer = () => {
     element.scrollIntoView({ block: 'start', behavior: 'smooth', inline: 'start' });
     return () => {
       dispatch(resetLaunchGameData());
+      dispatch(resetGames());
     };
   }, []);
 
