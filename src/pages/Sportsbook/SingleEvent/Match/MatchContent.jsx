@@ -242,7 +242,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
             <CustomTabs
               tabs={linkGamesTab}
               tabPanels={linkGamesTabPanel}
-              defaultValue={1}
+              defaultValue={6}
               onChange={handleCategoryChange}
               useButtonTabs
               loading={marketLoading}

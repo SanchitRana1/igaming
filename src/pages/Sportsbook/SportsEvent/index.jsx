@@ -66,8 +66,8 @@ const SportEvent = () => {
         <Box className="sportsbook-markets-odds-wrap">
           <Box className="sportsbook-markets-odds-box">
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <IconButton onClick={() => navigate(-1)} size="small">
-                ArrowBackIosNewIcon
+              <IconButton onClick={() => navigate(-1)} size="small" sx={{ fontWeight: 'Bold' }}>
+                Back
               </IconButton>
               <Typography variant="h9">{sportInfo?.sportName[[i18n.language]]}</Typography>
               {tournamentId && <Typography variant="h9">{tournamentInfo}</Typography>}
