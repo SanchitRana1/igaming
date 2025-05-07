@@ -129,6 +129,7 @@ const en = {
   referralCode: 'Referral Code',
   transactionType: 'Transaction Type',
   Authenticate: 'Authentication',
+  AllSportsViewAll: 'All Sports',
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',

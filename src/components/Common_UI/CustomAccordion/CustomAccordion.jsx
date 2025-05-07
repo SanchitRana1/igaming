@@ -26,7 +26,7 @@ const CustomAccordion = ({
   // };
 
   return (
-    <AccordionWrapper expanded={expanded} onChange={onChange} disabled={disabled} className="accordion">
+    <AccordionWrapper expanded={expanded} onChange={onChange} disabled={disabled} elevation={0} className="accordion">
       <AccordionSummary
         expandIcon={expandIcon}
         aria-controls={`${panelId}-content`}

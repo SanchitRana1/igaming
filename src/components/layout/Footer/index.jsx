@@ -17,15 +17,15 @@ const Footer = () => {
         <Box className="footer-wrap">
           <Box className="footer-container">
             <Box className="footer-nav-links-grid">
-              {FormattedCms?.map((section) => (
-                <Box key={section.category} className="footer-nav-link-wrap">
+              {FormattedCms?.map((section, idx) => (
+                <Box key={`fommatedCms-${section.category}-${idx}`} className="footer-nav-link-wrap">
                   <Typography variant="h6" className="title-text">
                     {section.category}
                   </Typography>
                   <Box className="footer-nav-link-box">
-                    {section.items.map((link) => (
+                    {section.items.map((link, index) => (
                       <NavLink
-                        key={link.id}
+                        key={`footer-navigation-${link.id}-${index}`}
                         to={`/cms/${link.slug}`}
                         className="link-text"
                         target={link.external ? '_blank' : '_self'}
@@ -48,9 +48,9 @@ const Footer = () => {
 
             <Box className="footer-text-box">
               <Box className="footer-social-box">
-                {footerTextContent.footerSocialContent.map((social) => (
+                {footerTextContent.footerSocialContent.map((social, idx) => (
                   <CustomButtonIcon
-                    key={social}
+                    key={social.href || idx}
                     component="a"
                     href={social.href}
                     target={social.external ? '_blank' : '_self'}
@@ -79,8 +79,8 @@ const Footer = () => {
               </Typography>
 
               <Box className="footer-text-link-box">
-                {footerTextContent.footerContactContent.map((contact) => (
-                  <Typography key={contact} variant="body1" className="footer-text">
+                {footerTextContent.footerContactContent.map((contact, idx) => (
+                  <Typography key={contact.href || idx} variant="body1" className="footer-text">
                     {contact.labelText}{' '}
                     <NavLink to={contact.href} className="footer-text-link">
                       {contact.linkText}

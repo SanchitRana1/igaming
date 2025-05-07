@@ -273,8 +273,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               ) : null}
 
               <Box component="ul" className="list-item-box">
-                {sideNavBarContent.primaryLinkContent.map((link) => (
-                  <Box component="li" className="list-item" key={link}>
+                {sideNavBarContent.primaryLinkContent.map((link, idx) => (
+                  <Box component="li" className="list-item" key={`primaryLinkContent-${link}-${idx}`}>
                     <NavLink to={link.route} className="nav-link">
                       <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                         <Box component="span" className="icon-box">
@@ -302,8 +302,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               ) : (
                 <>
                   <Box component="ul" className="list-item-box">
-                    {casinoGamesTab.map((category) => (
-                      <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}`}>
+                    {casinoGamesTab.map((category, idx) => (
+                      <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}-${idx}`}>
                         <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
                           <CustomTooltip placement="right" title={t(`${category.label}`)}>
                             <Box component="span" className="icon-box">
@@ -330,8 +330,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} />
                     </Box>
 
-                    {sideNavBarContent.secondaryLinkContent.map((link) => (
-                      <Box component="li" className="list-item" key={link}>
+                    {sideNavBarContent.secondaryLinkContent.map((link, index) => (
+                      <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
                         <NavLink to={link.route} className="nav-link">
                           <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                             <Box component="span" className="icon-box">
@@ -354,8 +354,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     ))}
                   </Box>
                   <Box component="ul" className="list-item-box">
-                    {sideNavBarContent.otherLinkContent.map((link) => (
-                      <Box component="li" className="list-item" key={link}>
+                    {sideNavBarContent.otherLinkContent.map((link, index) => (
+                      <Box component="li" className="list-item" key={`{bottomLinks-${link}-${index}`}>
                         <NavLink to={link.route} className="nav-link">
                           <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                             <Box component="span" className="icon-box">

@@ -95,15 +95,10 @@ const HeaderWalletSection = () => {
 
             <Box className="list-box">
               {filteredWallets?.map((wallet) => {
-                // const amount = convertCurrency({
-                //   displayInFiat,
-                //   activeWallet: wallet,
-                //   activeFiatWallet,
-                //   amount: Number(wallet?.totalAmount),
-                // });
                 const amount = displayInFiat
                   ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
                   : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(2);
+
                 return (
                   <MenuItem
                     key={wallet?.Currency?.code}
@@ -113,19 +108,17 @@ const HeaderWalletSection = () => {
                     value={wallet?.Currency?.code}
                     className="currency-item"
                   >
-                    <React.Fragment key={wallet?.Currency?.code} className="">
-                      <Box display="flex" gap={0.5}>
-                        <Box className="icon-box">
-                          {wallet?.Currency?.symbol ? (
-                            <img src={wallet?.Currency?.symbol} alt="currency-icon" />
-                          ) : (
-                            <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
-                          )}
-                        </Box>
-                        <Typography className="currency-name">{wallet?.Currency?.code}</Typography>
+                    <Box display="flex" gap={0.5} width="100%">
+                      <Box className="icon-box">
+                        {wallet?.Currency?.symbol ? (
+                          <img src={wallet?.Currency?.symbol} alt="currency-icon" />
+                        ) : (
+                          <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+                        )}
                       </Box>
+                      <Typography className="currency-name">{wallet?.Currency?.code}</Typography>
                       <Typography ml="auto">{amount}</Typography>
-                    </React.Fragment>
+                    </Box>
                   </MenuItem>
                 );
               })}

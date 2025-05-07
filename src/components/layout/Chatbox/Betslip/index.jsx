@@ -16,6 +16,7 @@ import QuickBet from './QuickBet';
 import Settings from './Settings';
 import OpenBets from './OpenBets';
 import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
+import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 // import Transactions from '../../../../pages/Sportsbook/MyBets/Transactions';
 
 const CustomTabPanel = (props) => {
@@ -72,15 +73,19 @@ const Betslip = () => {
               <NavTabs value={tabValue} handleTabChange={handleTabChange} />
             </Box>
             <Box className="bet-slip-body">
-              {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
-              {tabValue === 2 ? (
-                <CustomTabPanel value={tabValue} index={2}>
-                  <OpenBets />
-                </CustomTabPanel>
-              ) : null}
+              <Box className="bet-slip-body-inner">
+                <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : ''}`}>
+                  {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
+                  {tabValue === 2 ? (
+                    <CustomTabPanel value={tabValue} index={2}>
+                      <OpenBets />
+                    </CustomTabPanel>
+                  ) : null}
+                  <StackField />
+                </BetSlipCardWrapper>
+              </Box>
             </Box>
           </Box>
-          <StackField />
 
           <Box className="bet-slip-footer">
             <Box className="place-bet-details-box">

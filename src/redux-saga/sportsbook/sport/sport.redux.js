@@ -9,6 +9,7 @@ const initialState = {
   sportsEvents: [],
   isSportEventLoading: false,
   isSportEventError: false,
+  allSports: [],
 };
 
 const sportSlice = createSlice({
@@ -24,6 +25,18 @@ const sportSlice = createSlice({
       state.sports = action.payload;
     },
     getSportsFailure: (state) => {
+      state.loading = false;
+      state.error = true;
+    },
+    getSportsAllStart: (state) => {
+      state.loading = true;
+    },
+    getSportsAllSuccess: (state, action) => {
+      state.loading = false;
+      state.success = true;
+      state.allSports = action.payload;
+    },
+    getSportsAllFailure: (state) => {
       state.loading = false;
       state.error = true;
     },
@@ -50,6 +63,9 @@ const sportSlice = createSlice({
 
 export const {
   getSportsStart,
+  getSportsAllSuccess,
+  getSportsAllFailure,
+  getSportsAllStart,
   getSportsEventStart,
   getTournamentEventStart,
   getSportsEventSuccess,

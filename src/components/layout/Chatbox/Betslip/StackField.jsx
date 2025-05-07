@@ -1,4 +1,4 @@
-import { Box, Collapse, InputAdornment, TextField, Typography } from '@mui/material';
+import { Box, Collapse, InputAdornment, Typography } from '@mui/material';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setComboStake } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
@@ -6,6 +6,7 @@ import { validateBetAmountWithDecimal } from '../../../../utils/formValidation';
 // import { ComboBetAmountField } from '../style';
 // import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 import CurrencyIcon from '../../../UI-kit/CurrencyIcon';
+import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 
 const StackField = () => {
   const dispatch = useDispatch();
@@ -21,9 +22,10 @@ const StackField = () => {
   };
 
   return (
-    <Box className="amount-input-box">
+    <Box className="bet-input-box">
       <Collapse orientation="vertical" in={isCombo} mountOnEnter unmountOnExit>
-        <TextField
+        <CustomTextField
+          inputType="textField"
           error={!!stakeError}
           type="text"
           placeholder="0"

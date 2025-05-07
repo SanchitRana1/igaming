@@ -21,8 +21,8 @@ const TournamentList = ({ tournaments }) => {
     <TournamentListWrapper>
       <List>
         {!loading ? (
-          tournaments.length ? (
-            tournaments.map((tournament) => {
+          tournaments?.length ? (
+            tournaments?.map((tournament) => {
               const selectedTournament = selectedTournaments?.[`${tournament?.tournament_id}^${selectedSportId}`];
               const isLoading = !!selectedTournament?.loading;
 

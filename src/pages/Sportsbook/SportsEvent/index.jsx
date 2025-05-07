@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams } from 'react-router-dom';
-import { Box } from '@mui/material';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Box, IconButton, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import Matches from './Matches';
@@ -12,9 +12,9 @@ import SportsbookOddsWrapper from '../../../components/Common_Sections/Sportsboo
 const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId } = useParams();
-  const { sportsEvents, isSportEventLoading } = useSelector((state) => state.sportsbook.sport);
+  const { sportsEvents, isSportEventLoading, selectedSport, sports } = useSelector((state) => state.sportsbook.sport);
   const { i18n } = useTranslation();
-
+  const navigate = useNavigate();
   const filterList = useMemo(
     () => [
       { id: 1, name: 'Live & Upcoming' },
@@ -24,7 +24,8 @@ const SportEvent = () => {
     ],
     []
   );
-
+  const sportInfo = sports.find((sport) => sport.sportId === String(selectedSport));
+  const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
     if (tournamentId) {
       dispatch(getSportsEventStart({ tournamentId }));
@@ -41,7 +42,6 @@ const SportEvent = () => {
       })),
     [filterList, i18n.language]
   );
-
   const linkGamesTabPanel = useMemo(
     () =>
       filterList.map((cat) => ({
@@ -49,7 +49,9 @@ const SportEvent = () => {
         content:
           sportsEvents &&
           sportsEvents.length > 0 &&
-          sportsEvents.map((event) => <Matches key={event.id} matches={event} loading={isSportEventLoading} />),
+          sportsEvents.map((event, idx) => (
+            <Matches key={event.id || idx} matches={event} loading={isSportEventLoading} />
+          )),
       })),
     [filterList, sportsEvents, isSportEventLoading]
   );
@@ -63,6 +65,13 @@ const SportEvent = () => {
       <Box className="sportsbook-markets-odds-section">
         <Box className="sportsbook-markets-odds-wrap">
           <Box className="sportsbook-markets-odds-box">
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <IconButton onClick={() => navigate(-1)} size="small">
+                ArrowBackIosNewIcon
+              </IconButton>
+              <Typography variant="h9">{sportInfo?.sportName[[i18n.language]]}</Typography>
+              {tournamentId && <Typography variant="h9">{tournamentInfo}</Typography>}
+            </Box>
             <CustomTabs
               tabs={linkGamesTab}
               tabPanels={linkGamesTabPanel}
