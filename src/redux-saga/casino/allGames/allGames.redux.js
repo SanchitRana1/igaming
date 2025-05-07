@@ -152,7 +152,7 @@ const allGamesSlice = createSlice({
       state.success = initialState.success;
       state.games = initialState.games;
       state.categoriesGames = initialState.categoriesGames;
-      state.casinoGames = initialState.casinoGames;
+      // state.casinoGames = initialState.casinoGames;
       state.count = initialState.count;
       state.totalCount = initialState.totalCount;
     },

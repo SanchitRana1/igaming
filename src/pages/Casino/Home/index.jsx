@@ -10,7 +10,7 @@ import HomeIcon from '@assets/icons/Home';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
 import { useTranslation } from 'react-i18next';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
-import { addToFavGamesStart, getCasinoGamesStart, resetGames } from '@reduxSaga/casino/allGames/allGames.redux';
+import { addToFavGamesStart, getCasinoGamesStart } from '@reduxSaga/casino/allGames/allGames.redux';
 import categoryIcons from '@page/ViewAll/constant';
 import { formatName } from '@helpers/helper';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
@@ -47,9 +47,6 @@ const Home = () => {
         search: searchVal,
       })
     );
-    return () => {
-      dispatch(resetGames());
-    };
   }, [userInfo?.id, dispatch, debouncedSearch]);
 
   useEffect(() => {
