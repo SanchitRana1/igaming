@@ -23,12 +23,7 @@ const slideVariants = {
 
 const Sports = ({ isSideNavbarOpen }) => {
   const dispatch = useDispatch();
-  const {
-    sports,
-    allSports,
-    loading,
-    // selectedSport
-  } = useSelector((state) => state.sportsbook.sport);
+  const { sports, allSports, loading, selectedSport } = useSelector((state) => state.sportsbook.sport);
   const { i18n, t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
@@ -54,14 +49,14 @@ const Sports = ({ isSideNavbarOpen }) => {
     setIsAllSportsExpanded((prev) => !prev);
   };
 
-  // const handleTopSportClick = (sportId) => {
-  //   if (sportId === selectedSport) {
-  //     dispatch(setSelectedSport({ selectedSport: null }));
-  //     return null;
-  //   }
-  //   dispatch(setSelectedSport({ selectedSport: sportId }));
-  //   return sportId;
-  // };
+  const handleTopSportClick = (sportId) => {
+    if (sportId === selectedSport) {
+      dispatch(setSelectedSport({ selectedSport: null }));
+      return null;
+    }
+    dispatch(setSelectedSport({ selectedSport: sportId }));
+    return sportId;
+  };
 
   return (
     <>
@@ -79,13 +74,14 @@ const Sports = ({ isSideNavbarOpen }) => {
         : sports.length
           ? sports.map((sport) => (
               <React.Fragment key={sport?.sportId}>
-                <TournamentDropdown isSideNavbarOpen={isSideNavbarOpen} />
-                {/* <CustomAccordion
-                expanded={selectedSport === sport?.sportId}
-                onChange={() => handleTopSportClick(sport?.sportId)}
-                titleText={sport?.sportName?.[i18n.language]}
-                accordionContent={<TournamentList tournaments={sport?.tournaments} />}
-              /> */}
+                <TournamentDropdown
+                  isSideNavbarOpen={isSideNavbarOpen}
+                  expanded={selectedSport === sport?.sportId}
+                  onChange={() => handleTopSportClick(sport?.sportId)}
+                  titleText={sport?.sportName?.[i18n.language]}
+                  tournaments={sport?.tournaments}
+                  sport={sport}
+                />
               </React.Fragment>
             ))
           : null}
@@ -138,7 +134,7 @@ const Sports = ({ isSideNavbarOpen }) => {
                     variants={slideVariants}
                     className="text"
                   >
-                    {sport?.sportName?.[i18n.language]} secondary={sport?.count || ''}
+                    {sport?.sportName?.[i18n.language]}
                   </motion.span>
                 ) : null}
               </Box>
