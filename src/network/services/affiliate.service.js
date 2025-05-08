@@ -12,6 +12,15 @@ export const fetchUserCodesService = (data) =>
     },
   });
 
+export const registerAffiliateService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/affiliate/register', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+      params: data,
+    },
+  });
+
 export const fetchRefferedUsersListService = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/affiliate/get-refered-users', {
     server: microServices.SERVICE_URL_1,
