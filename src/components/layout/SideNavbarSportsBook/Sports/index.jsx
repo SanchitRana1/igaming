@@ -123,7 +123,7 @@ const Sports = ({ isSideNavbarOpen }) => {
                   secondary={sport?.count || ''}
                 >
                   <Box component="span" className="icon-box">
-                    <DotIcon />
+                    {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotIcon />}
                   </Box>
                 </CustomTooltip>
                 {isSideNavbarOpen ? (
