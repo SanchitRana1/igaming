@@ -298,7 +298,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               </Box>
 
               {location.pathname.includes('/sports') ? (
-                <SportsBookSidebar />
+                <SportsBookSidebar isSideNavbarOpen={isSideNavbarOpen} />
               ) : (
                 <>
                   {casinoGamesTab.map((category, idx) => (
@@ -354,7 +354,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       </Box>
                     ))}
                   </Box>
-                  
+
                   <Box component="ul" className="list-item-box">
                     {sideNavBarContent.otherLinkContent.map((link, index) => (
                       <Box component="li" className="list-item" key={`{bottomLinks-${link}-${index}`}>

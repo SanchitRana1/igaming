@@ -1,13 +1,11 @@
 import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-// import { ExtramarketWrapper } from './style';
-// import MatchSlider from './MatchSlider/MatchSlider';
 import { Box } from '@mui/material';
 import { getSingleEventStart } from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import Match from './Match';
-import SportsbookMarketsWrapper from '../SportsbookMarkets/style';
 import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
+import SingleEventWrapper from './style';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();
@@ -28,19 +26,17 @@ const SingleEvent = () => {
   }, [matchId]);
 
   return (
-    <SportsbookMarketsWrapper className="sportsbook-markets-Wrapper">
-      <Box className="sportsbook-markets-page-wrap">
-        <Box className="sportsbook-markets-section">
-          <Box className="sportsbook-markets-wrap">
+    <SingleEventWrapper className="single-event-wrapper">
+      <Box className="single-event-page-wrap">
+        <Box className="single-event-section">
+          <Box className="single-event-wrap">
             <Match navigate={navigate} />
+
             <BetsTableSection />
           </Box>
         </Box>
       </Box>
-    </SportsbookMarketsWrapper>
-    // <ExtramarketWrapper>
-    // <Match navigate={navigate} />
-    // </ExtramarketWrapper>
+    </SingleEventWrapper>
   );
 };
 

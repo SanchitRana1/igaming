@@ -1,11 +1,15 @@
 import { Box, styled } from '@mui/material';
 
 const SportsbookMarketsWrapper = styled(Box)(({ theme }) => ({
-  '.sportsbook-markets-page-wrap': {
-    margin: theme.spacing(0),
+  margin: `${theme.spacing(2)} auto`,
 
+  '.sportsbook-markets-page-wrap': {
     '.sportsbook-markets-section': {
       '.sportsbook-markets-wrap': {
+        width: '100%',
+        maxWidth: theme.layoutComponent.containerWidth,
+        margin: `${theme.spacing(0)} auto`,
+
         '.search-field-wrapper, .tabs-wrapper': {
           width: '100%',
           maxWidth: theme.layoutComponent.containerWidth,
@@ -23,11 +27,9 @@ const SportsbookMarketsWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  [theme.breakpoints.down('lg')]: {
-  },
-  
-  [theme.breakpoints.down('md')]: {
-  },
+  [theme.breakpoints.down('lg')]: {},
+
+  [theme.breakpoints.down('md')]: {},
 }));
 
 export default SportsbookMarketsWrapper;

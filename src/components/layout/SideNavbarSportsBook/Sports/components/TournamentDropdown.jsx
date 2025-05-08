@@ -1,0 +1,77 @@
+import React from 'react';
+// import '../SideNavbarStyle.scss';
+import { motion } from 'framer-motion';
+import { Box } from '@mui/material';
+import { NavLink } from 'react-router-dom';
+import CustomAccordion from '../../../../Common_UI/CustomAccordion/CustomAccordion';
+import DotIcon from '../../../../../assets/icons/Dot';
+import ChevronDownIcon from '../../../../../assets/icons/Chevron-Down';
+import sideNavBarContent from './constant';
+import CustomTooltip from '../../../../Common_UI/CustomTooltip';
+import useLanguageSelectorHooks from '../../../SideNavbar/hooks/useLanguageSelectorHooks';
+
+const slideVariants = {
+  hidden: { opacity: 0, transition: { duration: 0.5 } },
+  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
+};
+
+const TournamentDropdown = (props) => {
+  const { isSideNavbarOpen } = props;
+  const { t, expandedPanels, handleChange } = useLanguageSelectorHooks();
+
+  return (
+    <CustomAccordion
+      panelId="panel_Tournament"
+      /* eslint-disable-next-line dot-notation */
+      expanded={expandedPanels['panel_Tournament'] || false}
+      onChange={() => handleChange('panel_Tournament')}
+      expandIcon={
+        isSideNavbarOpen ? (
+          <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants}>
+            <ChevronDownIcon />
+          </motion.span>
+        ) : null
+      }
+      titleText={
+        <Box className="nav-link">
+          <Box component="span" className="icon-box">
+            <DotIcon />
+          </Box>
+          {isSideNavbarOpen ? (
+            <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
+              Sport Name
+            </motion.span>
+          ) : null}
+        </Box>
+      }
+      accordionContent={
+        <Box component="ul" className="list-item-box">
+          {sideNavBarContent.tournamentLinkContent.map((link) => (
+            <Box component="li" className="list-item" key={link}>
+              <NavLink to={link.route} className="nav-link">
+                <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                  <Box component="span" className="icon-box">
+                    {link.linkIcon}
+                  </Box>
+                </CustomTooltip>
+                {isSideNavbarOpen ? (
+                  <motion.span
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={slideVariants}
+                    className="text"
+                  >
+                    {link.linkText}
+                  </motion.span>
+                ) : null}
+              </NavLink>
+            </Box>
+          ))}
+        </Box>
+      }
+    />
+  );
+};
+
+export default TournamentDropdown;
