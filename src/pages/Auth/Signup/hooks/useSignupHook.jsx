@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { signupStart, setModalContent } from '@reduxSaga/auth/auth.redux';
+import { getQueryParam } from '../../../../helpers/helper';
 
 const useSignupHook = () => {
   const dispatch = useDispatch();
   const { signupLoading, basicFormData, signupData } = useSelector((state) => state.auth);
   const [captcha, setCaptcha] = useState(null);
   const [resetCaptchaTrigger, setResetCaptchaTrigger] = useState(false);
+  const [btag] = useState(getQueryParam('btag'));
   const [error, setError] = useState({
     captchaError: false,
     isCaptchaNotValidated: false,
@@ -42,6 +44,7 @@ const useSignupHook = () => {
     }));
     const payload = {
       ...values,
+      ...(btag ? { btag } : {}),
       password: encodePassword(values?.password),
       captcha,
       ...basicFormData,

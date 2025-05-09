@@ -68,10 +68,10 @@ const landingPageTextContent = {
         ],
       },
       {
-        titleText: 'Wager more and see your rewards grow as a Betski VIP',
+        titleText: 'Wager more and see your rewards grow as a Betski Affiliate',
         paraText:
-          'Step into a world of unique benefits, personalized service and exclusive bonuses, only as a Stake VIP.',
-        btnText: 'Become a VIP',
+          'Step into a world of unique benefits, personalized service and exclusive bonuses, only as a Betski Affiliate.',
+        btnText: 'Become an Affiliate',
         cardContent: [
           {
             headerIcon: <ImageIcon />,
