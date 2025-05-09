@@ -20,10 +20,6 @@ const useHandleChatbox = () => {
   const openBetslip = useSelector((state) => state.sportsbook.betslip.openBetslip);
   const prevMessageByWS = useRef(newMessageByWS);
 
-  // useEffect(() => {
-  //   dispatch(getPinnedMsgStart());
-  // }, [dispatch]);
-
   useEffect(() => {
     if (openBetslip) {
       dispatch(setIsChatBoxOpen(true));

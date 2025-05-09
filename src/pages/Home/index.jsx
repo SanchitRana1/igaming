@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import LandingBannerSection from '@component/Common_Sections/LandingBannerSection';
 import VIPSection from '@component/Common_Sections/VIPSection';
@@ -10,11 +10,16 @@ import LandingBannerSliderSection from '../../components/Common_Sections/Landing
 // import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
 import BetsTableSection from '../Casino/BetsTableSection';
 import CasinoHomeWrapper from '../Casino/Home/style';
+import { getQueryParam } from '../../helpers/helper';
 
 const Landing = () => {
   const { landingBannerContent, vipContent } = landingPageTextContent;
   // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
   const { openSignUpPopup, isLoggedIn, homeBanner, homeBottomBanner, handleRedirectUrl } = useLandingHooks();
+  const [btag] = useState(getQueryParam('btag'));
+  useEffect(() => {
+    if (btag && !isLoggedIn) openSignUpPopup();
+  }, [btag]);
 
   return (
     <>

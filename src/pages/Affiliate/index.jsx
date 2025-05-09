@@ -49,17 +49,20 @@ const Affiliate = () => {
               statisticsData={landingSimpleBannerContent.content[0].statisticsData}
               isButtonVisible={false}
             />
-            {profile && profile?.userData?.btag && profile?.userData?.userAffiliate?.isActive ? (
+            {profile &&
+            profile?.userData?.btag &&
+            profile?.userData?.userAffiliate?.isActive &&
+            profile?.userData?.userAffiliate?.status === 'approved' ? (
               <ReferralLinkSection
                 titleText={referralLinkContent.titleText}
-                referralLinkText={referralLinkContent.referralLinkText}
+                referralLinkText={`${window.location.origin}/?btag=${profile?.userData?.btag}`}
                 btnText={referralLinkContent.btnText}
                 onClick={handleCopyCode}
               />
             ) : (
               <ReferralLinkSection
                 titleText={becomeAffiliatePartner.titleText}
-                btnText={becomeAffiliatePartner.btnText}
+                btnText={profile && !profile?.userData?.btag ? becomeAffiliatePartner.btnText : ''}
                 onClick={handleBecomAffiliateClick}
               />
             )}

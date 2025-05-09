@@ -1,10 +1,23 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import VIPWrapper from './style';
+import { registerAffiliateService } from '../../../network/services/affiliate.service';
+import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const VIPSection = (props) => {
+  const profile = useSelector((state) => state.profile);
   const { vipSectionRow, titleText, paraText, btnText, cardContent } = props;
+
+  const handleBecomAffiliateClick = async () => {
+    try {
+      await registerAffiliateService();
+      openSuccessToaster({ message: 'Affiliation Request sent successfully' });
+    } catch (error) {
+      openErrorToaster({ message: error.message });
+    }
+  };
 
   return (
     <VIPWrapper className="vip-wrapper">
@@ -22,7 +35,11 @@ const VIPSection = (props) => {
                   {paraText}
                 </Typography>
               )}
-              {btnText && <CustomButton buttonType="primary">{btnText}</CustomButton>}
+              {btnText && profile && !profile?.userData?.btag && (
+                <CustomButton buttonType="primary" onClick={handleBecomAffiliateClick}>
+                  {btnText}
+                </CustomButton>
+              )}
             </Box>
 
             {cardContent && cardContent.length > 0 && (
