@@ -3,7 +3,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getPinnedMsgStart, setPlayerUnseenMessage } from '../../../../redux-saga/chatbox/chatbox.redux';
+import { setPlayerUnseenMessage } from '../../../../redux-saga/chatbox/chatbox.redux';
 import useHelper from '../MessageBox/hooks/useHelper';
 import { verifyIfUserIsAllowedToChatStart } from '../../../../redux-saga/user/user.redux';
 import { setOpenBetSlip } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
@@ -20,9 +20,9 @@ const useHandleChatbox = () => {
   const openBetslip = useSelector((state) => state.sportsbook.betslip.openBetslip);
   const prevMessageByWS = useRef(newMessageByWS);
 
-  useEffect(() => {
-    dispatch(getPinnedMsgStart());
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(getPinnedMsgStart());
+  // }, [dispatch]);
 
   useEffect(() => {
     if (openBetslip) {
