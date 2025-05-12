@@ -19,7 +19,7 @@ function* promotionsWorker(action) {
   try {
     const data = yield getPromotionsData(action.payload);
     if (data) {
-      yield put(getpromotionsListSuccess(data?.rows));
+      yield put(getpromotionsListSuccess(data));
     }
     if (data?.errors) {
       yield put(getpromotionsListFailure());

@@ -6,6 +6,7 @@ export const getPromotionsData = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/user/getBlogs', data, {
     server: microServices.SERVICE_URL_1,
     handlerEnabled: false,
+    params: data,
   });
 
 export const getPromotionsContent = (data) =>

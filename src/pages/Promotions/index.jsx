@@ -6,15 +6,20 @@ import PromotionCategoryButton from './components/PromotionCategoryButton/Promot
 import promotionsPageTextContent from './constant';
 import PromotionCard from './components/PromotionCard/PromotionCard';
 import CustomButton from '../../components/Common_UI/CustomButton/CustomButton';
-import usePromotionsContent from './hooks/usePromotionsContent';
+import usePromotionsList from './hooks/usePromotionsList';
 
 const PromotionsSection = () => {
   const {
-    // promotionsContent,
     allpromotions,
-    // loading,
-    // contentLoading
-  } = usePromotionsContent();
+    currentPage,
+    handlePromotionEvent,
+    handlePreviousPage,
+    handleNextPage,
+    totalPages,
+    loading,
+    handleCategory,
+  } = usePromotionsList();
+
   return (
     <PromotionsWrapper className="promotions-wrapper">
       <Box className="promotions-page-wrap">
@@ -29,7 +34,12 @@ const PromotionsSection = () => {
               <Grid container spacing={{ xxl: 2, xl: 1.5, lg: 0.75, md: 0.5, sm: 0.5, xs: 0.375, us: 0.375 }}>
                 {promotionsPageTextContent.promotionCategoryButtonContent.map((item, index) => (
                   <Grid item xs={6} us={6} key={index}>
-                    <PromotionCategoryButton categoryImg={item.categoryImg} categoryText={item.categoryText} />
+                    <PromotionCategoryButton
+                      categoryImg={item.categoryImg}
+                      categoryText={item.categoryText}
+                      categoryId={item.categoryId}
+                      handleCategory={handleCategory}
+                    />
                   </Grid>
                 ))}
               </Grid>
@@ -40,25 +50,40 @@ const PromotionsSection = () => {
                 </Typography>
 
                 <Box className="promotions-grid-box">
-                  {allpromotions?.map((item, index) => (
-                    <PromotionCard
-                      key={index}
-                      promotionImgSrc={item.imageUrl}
-                      dateTimeText={item.createdAt}
-                      amountText={item.description}
-                    />
-                  ))}
+                  {loading ? (
+                    <Box> Loading......</Box>
+                  ) : (
+                    allpromotions?.map((item, index) => (
+                      <PromotionCard
+                        key={index}
+                        promotionImgSrc={item.imageUrl}
+                        dateTimeText={item.createdAt}
+                        amountText={item.description}
+                        slug={item?.slug}
+                        handleClick={handlePromotionEvent}
+                      />
+                    ))
+                  )}
                 </Box>
               </Box>
 
-              <Box className="btn-box">
-                <CustomButton buttonType="tertiary" fullWidth>
+              <Box className="btn-box" display="flex" gap={2}>
+                <CustomButton buttonType="tertiary" fullWidth onClick={handlePreviousPage} disabled={currentPage === 1}>
                   Previous
                 </CustomButton>
-                <CustomButton buttonType="tertiary" fullWidth>
+                <CustomButton
+                  buttonType="tertiary"
+                  fullWidth
+                  onClick={handleNextPage}
+                  disabled={currentPage === totalPages}
+                >
                   Next
                 </CustomButton>
               </Box>
+
+              <Typography textAlign="center" mt={2}>
+                Page {currentPage} of {totalPages}
+              </Typography>
             </Box>
           </Box>
         </Box>

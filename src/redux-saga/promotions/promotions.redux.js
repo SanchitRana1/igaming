@@ -7,6 +7,7 @@ const initialState = {
   success: false,
   error: false,
   allpromotions: [],
+  count: 0,
   aboutUs: null,
 };
 
@@ -20,7 +21,8 @@ const promotionsSlice = createSlice({
     getpromotionsListSuccess: (state, action) => {
       state.loading = false;
       state.success = true;
-      state.allpromotions = action.payload;
+      state.count = action.payload?.count;
+      state.allpromotions = action.payload?.rows;
     },
     getpromotionsListFailure: (state) => {
       state.loading = false;
