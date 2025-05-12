@@ -28,7 +28,7 @@ const BetPlaced = () => {
   }, [dispatch]);
 
   return (
-    <BetSlipCardWrapper className="bet-slip-card">
+    <BetSlipCardWrapper className="bet-slip-card ">
       <Box className="card-header">
         <Typography variant="h5" className="heading-text">
           CheckMarkIcon <Typography>Bet sent for Processing</Typography>

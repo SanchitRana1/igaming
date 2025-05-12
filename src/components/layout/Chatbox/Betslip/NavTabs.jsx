@@ -1,6 +1,6 @@
-import { Tab, Tabs } from '@mui/material';
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { Tab, Tabs } from '@mui/material';
 
 const NavTabs = ({ value, handleTabChange }) => {
   const bets = useSelector(

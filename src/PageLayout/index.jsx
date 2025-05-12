@@ -36,7 +36,7 @@ const PageLayout = ({ className }) => {
         </Box>
         <Footer />
       </Box>
-      <Chatbox />
+      <Chatbox isBetSlipSidebarOpen={isBetSlipSidebarOpen} setIsBetSlipSidebarOpen={setIsBetSlipSidebarOpen} />
     </PageLayoutWrapper>
   );
 };

@@ -26,6 +26,7 @@ const SportsbookMarketsOddsWrapper = styled(Box)(({ theme }) => ({
           // flexDirection: 'column',
           gap: theme.spacing(0.5),
           padding: theme.spacing(1),
+
           '&.two-column': {
             gridTemplateColumns: 'repeat(2, 1fr)',
             flexDirection: 'column',
@@ -64,8 +65,9 @@ const SportsbookMarketsOddsWrapper = styled(Box)(({ theme }) => ({
 
               '.base-btn': {
                 display: 'flex',
-                justifyContent: 'space-between !important',
-                alignItems: 'center !important',
+                justifyContent: 'flex-start !important',
+                alignItems: 'flex-start !important',
+                flexDirection: 'column !important',
                 padding: `${theme.spacing(0.5, 0.75)} !important`,
 
                 span: {
@@ -81,6 +83,12 @@ const SportsbookMarketsOddsWrapper = styled(Box)(({ theme }) => ({
 
                 '&.bet-place': {
                   backgroundColor: `${theme.palette.primary.main} !important`,
+                },
+
+                '&.all-market-btn, &.locked-market-btn': {
+                  justifyContent: 'center !important',
+                  alignItems: 'center !important',
+                  flexDirection: 'row !important',
                 },
               },
             },

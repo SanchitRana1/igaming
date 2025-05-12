@@ -10,6 +10,48 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
         flexDirection: 'column',
         gap: theme.spacing(0.75),
 
+        '.back-btn-content-box': {
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          gap: theme.spacing(0.75),
+
+          '.text-box': {
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'flex-start',
+            flexDirection: 'column',
+            gap: theme.spacing(0.5),
+
+            '.heading-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(1.25),
+              fontWeight: 600,
+              lineHeight: 1.4,
+            },
+
+            '.para-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              lineHeight: 1.4,
+            },
+          },
+        },
+
+        '.tabs-wrapper': {
+          width: '100%',
+          margin: `${theme.spacing(1.75)} auto`,
+
+          '.tabs-box': {
+            '.MuiTabs-root': {
+              width: 'fit-content',
+            },
+          },
+        },
+
         '.MuiAccordion-root.accordion': {
           width: '100%',
           margin: theme.spacing(0),
@@ -142,7 +184,7 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
                 justifyContent: 'center !important',
                 alignItems: 'center !important',
                 flexDirection: 'row !important',
-              }
+              },
             },
           },
 
@@ -153,6 +195,27 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
             gridRow: 'span 2 / span 2',
             gridColumnStart: '12',
             gridRowStart: '2',
+          },
+        },
+
+        '.parent-accordion-box': {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: theme.spacing(0.75),
+
+          '.child-accordion-box': {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: theme.spacing(0.75),
+            padding: theme.spacing(1, 0.5),
+
+            '.MuiAccordion-root.accordion': {
+              border: `1px solid ${theme.palette.liberty.main}`,
+
+              '.accordion-header': {
+                backgroundColor: theme.palette.liberty.main,
+              },
+            },
           },
         },
       },
@@ -203,7 +266,7 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
-  }
+  },
 }));
 
 export default SportsbookOddsWrapper;
