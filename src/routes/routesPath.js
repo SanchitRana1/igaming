@@ -20,6 +20,7 @@ export const ROUTE_PATHS = Object.freeze({
   CASINO_PLAYGAME: '/casino/play-game/:subCategory?/:gameId',
   CRASH_GAME_DEMO: '/crash-game/demo',
   PROMOTION: '/promotions',
+  PROMOTIONCONTENT: '/promotions/:slug',
   PROFILE: '/account/profile',
   REWARDS: '/rewards',
   AFFILIATE: '/affiliate',

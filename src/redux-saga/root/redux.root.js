@@ -3,6 +3,7 @@ import UI from '../UI/UI.redux';
 import auth from '../auth/auth.redux';
 import profile from '../profile/profile.redux';
 import cms from '../cms/cms.redux';
+import promotions from '../promotions/promotions.redux';
 import kyc from '../kyc/kyc.redux';
 import user from '../user/user.redux';
 import resetPassword from '../resetPassword/resetPassword.redux';
@@ -35,6 +36,7 @@ const rootReducer = combineReducers({
   user,
   resetPassword,
   countries,
+  promotions,
   chatbox,
   affiliate,
   banner,

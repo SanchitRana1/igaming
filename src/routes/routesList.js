@@ -12,6 +12,8 @@ const Favorites = lazy(() => import('@page/Casino/Favorites'));
 const CasinoHome = lazy(() => import('@page/Casino/Home'));
 const Home = lazy(() => import('@page/Home'));
 const Promotions = lazy(() => import('@page/Promotions'));
+const PromotionsContent = lazy(() => import('@page/Promotions/components/PromotionContent'));
+
 const Races = lazy(() => import('@page/Races'));
 const Notifications = lazy(() => import('@page/Notifications'));
 const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
@@ -77,6 +79,14 @@ const routesList = [
   {
     path: ROUTE_PATHS.PROMOTION,
     component: Promotions,
+    isPrivate: false,
+    showHeader: true,
+    showFooter: true,
+  },
+
+  {
+    path: ROUTE_PATHS.PROMOTIONCONTENT,
+    component: PromotionsContent,
     isPrivate: false,
     showHeader: true,
     showFooter: true,
