@@ -10,7 +10,7 @@ const Prematches = ({ matchesRef, location }) => {
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { topSportMatches, topSportMatchesLoading } = useSelector((state) => state.sportsbook.matches);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
-  const filterAllSports = allSports.filter((sport) => sport.live_match_count > 0);
+  const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
 
   useEffect(() => {
     dispatch(getTopSportMatchesStart({ sportId: 333 }));
