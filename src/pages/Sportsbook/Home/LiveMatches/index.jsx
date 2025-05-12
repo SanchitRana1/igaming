@@ -1,0 +1,62 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { closeEventsSocket, getLiveMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
+import Matches from '../Matches';
+import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
+import i18n from '../../../../translation';
+
+const LiveMatches = ({ matchesRef, location }) => {
+  const dispatch = useDispatch();
+
+  const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
+  const { liveMatches, liveMatchesLoading } = useSelector((state) => state.sportsbook.matches);
+  const { allSports } = useSelector((state) => state.sportsbook.sport);
+
+  const [selectedSport, setSelectedSport] = useState(333);
+
+  useEffect(() => {
+    dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport) }));
+    matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+    return () => {
+      dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
+    };
+  }, [dispatch, location.pathname, isLiveMatches, selectedSport]);
+
+  const handleSportOnChange = (index, value) => {
+    setSelectedSport(value);
+  };
+
+  const linkGamesTab = useMemo(
+    () =>
+      allSports.map((cat) => ({
+        label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
+        value: Number(cat?.sportId),
+        icon: cat?.iconUrl,
+      })),
+    [allSports, i18n.language]
+  );
+
+  const linkGamesTabPanel = useMemo(
+    () =>
+      allSports.map((cat) => ({
+        content:
+          Number(cat.sportId) === selectedSport ? <Matches matches={liveMatches} loading={liveMatchesLoading} /> : null,
+        value: Number(cat.sportId),
+      })),
+    [allSports, selectedSport, liveMatches, liveMatchesLoading]
+  );
+
+  return (
+    <CustomTabs
+      tabs={linkGamesTab}
+      tabPanels={linkGamesTabPanel}
+      defaultValue={selectedSport}
+      onChange={handleSportOnChange}
+      useButtonTabs
+      loading={liveMatchesLoading}
+    />
+  );
+};
+
+export default LiveMatches;

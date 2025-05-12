@@ -5,7 +5,7 @@ import { Box, IconButton, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import Matches from './Matches';
-import { getSportsEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
+import { getSportsEventStart, getTournamentEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import SportsbookOddsWrapper from '../../../components/Common_Sections/SportsbookOddsSection/style';
 
@@ -13,6 +13,7 @@ const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId } = useParams();
   const { sportsEvents, isSportEventLoading, selectedSport, sports } = useSelector((state) => state.sportsbook.sport);
+
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const filterList = useMemo(
@@ -28,11 +29,15 @@ const SportEvent = () => {
   const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
     if (tournamentId) {
-      dispatch(getSportsEventStart({ tournamentId }));
+      dispatch(getTournamentEventStart({ tournamentId }));
     } else if (sportId) {
       dispatch(getSportsEventStart({ sportId }));
     }
   }, [dispatch, sportId, tournamentId]);
+
+  const handleTournaments = (id) => {
+    dispatch(getTournamentEventStart({ tournamentId: id }));
+  };
 
   const linkGamesTab = useMemo(
     () =>
@@ -50,7 +55,12 @@ const SportEvent = () => {
           sportsEvents &&
           sportsEvents.length > 0 &&
           sportsEvents.map((event, idx) => (
-            <Matches key={event.id || idx} matches={event} loading={isSportEventLoading} />
+            <Matches
+              key={event.id || idx}
+              matches={event}
+              loading={isSportEventLoading}
+              handleTournaments={handleTournaments}
+            />
           )),
       })),
     [filterList, sportsEvents, isSportEventLoading]

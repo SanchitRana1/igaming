@@ -5,8 +5,9 @@ import sportsbookPageTabsTextContent, { getSportImageById } from './constant';
 // import SportsbookOdsSection from '../../../../../components/Common_Sections/SportsbookOdsSection';
 import GamesSliderSection from '../GamesSliderSection';
 import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
-import TopSportMatches from '../../TopSportMatches';
 import { setSelectedSport } from '../../../../../redux-saga/sportsbook/sport/sport.redux';
+import LiveMatches from '../../LiveMatches';
+import Prematches from '../../Prematches';
 // import Search from '../../../OldCode/Search';
 
 const LobbyTabContent = () => {
@@ -43,7 +44,8 @@ const LobbyTabContent = () => {
   return (
     <>
       <GamesSliderSection {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]} gamesSlider={topSport} />
-      <TopSportMatches matchesRef={matchesRef} location={location} />
+      <LiveMatches matchesRef={matchesRef} location={location} />
+      <Prematches matchesRef={matchesRef} location={location} />
     </>
   );
 };

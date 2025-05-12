@@ -13,6 +13,9 @@ import {
   getSearchedLiveMatchesStart,
   getSearchedLiveMatchesSuccess,
   getSearchedLiveMatchesFailure,
+  getLiveMatchesSuccess,
+  getLiveMatchesStart,
+  getLiveMatchesFailure,
 } from './matches.redux';
 import {
   getmatches,
@@ -27,6 +30,7 @@ import { notifyError } from '../../../helpers/helper';
 function* matchesWatcher() {
   yield takeEvery(getMatchesStart.type, matchesWorker);
   yield takeLatest(getTopSportMatchesStart.type, topSportMatchesWorker);
+  yield takeLatest(getLiveMatchesStart.type, liveMatchesWorker);
   yield takeLatest(getSearchedMatchesStart.type, searchMatchesWorker);
   yield takeLatest(getSearchedLiveMatchesStart.type, searchLiveMatchesWorker);
 }
@@ -114,13 +118,34 @@ function* topSportMatchesWorker(action) {
       // if (eventNames.length) {
       //   yield put(startEventsPolling({ eventNames, topMatches: true, isLive: !!action.payload?.isLive }));
       // }
-      yield put(getTopSportMatchesSuccess({ matches: data?.matchesData || [] }));
+      if (action.payload?.isLive) {
+        yield put(getLiveMatchesSuccess({ matches: data?.matchesData || [] }));
+      } else {
+        yield put(getTopSportMatchesSuccess({ matches: data?.matchesData || [] }));
+      }
     }
   } catch {
     yield put(getTopSportMatchesFailure());
   }
 }
 
+function* liveMatchesWorker(action) {
+  try {
+    const data = yield topSportMatchesService(action.payload);
+    // const matches = formatMatchesData(data?.rows);
+    if (data) {
+      // const { sportMatches } = formatTopMatchesData(data);
+      // console.log('topSportMatchesWorker', sportMatches);
+
+      // if (eventNames.length) {
+      //   yield put(startEventsPolling({ eventNames, topMatches: true, isLive: !!action.payload?.isLive }));
+      // }
+      yield put(getLiveMatchesSuccess({ matches: data?.matchesData || [] }));
+    }
+  } catch {
+    yield put(getLiveMatchesFailure());
+  }
+}
 function* searchMatchesWorker(action) {
   try {
     const { isLive, limit, pageNo } = action.payload;
