@@ -12,13 +12,6 @@ const Prematches = ({ matchesRef, location }) => {
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
 
-  useEffect(() => {
-    dispatch(getTopSportMatchesStart({ sportId: 333 }));
-    matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    return () => {
-      dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
-    };
-  }, [dispatch, location.pathname, matchesRef, isLiveMatches]);
   const [selectedSport, setSelectedSport] = useState(333);
 
   useEffect(() => {

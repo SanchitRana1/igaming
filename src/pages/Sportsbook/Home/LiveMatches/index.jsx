@@ -5,7 +5,7 @@ import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
 
-const LiveMatches = ({ matchesRef, location }) => {
+const LiveMatches = ({ matchesRef }) => {
   const dispatch = useDispatch();
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
@@ -21,7 +21,7 @@ const LiveMatches = ({ matchesRef, location }) => {
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [dispatch, location.pathname, isLiveMatches, selectedSport]);
+  }, [selectedSport]);
 
   const handleSportOnChange = (index, value) => {
     setSelectedSport(value);
