@@ -11,7 +11,7 @@ const LiveMatches = ({ matchesRef, location }) => {
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { liveMatches, liveMatchesLoading } = useSelector((state) => state.sportsbook.matches);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
-
+  const filterAllSports = allSports.filter((sport) => sport.live_match_count > 0);
   const [selectedSport, setSelectedSport] = useState(333);
 
   useEffect(() => {
@@ -29,33 +29,36 @@ const LiveMatches = ({ matchesRef, location }) => {
 
   const linkGamesTab = useMemo(
     () =>
-      allSports.map((cat) => ({
+      filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
         value: Number(cat?.sportId),
         icon: cat?.iconUrl,
+        count: cat?.live_match_count,
       })),
-    [allSports, i18n.language]
+    [filterAllSports, i18n.language]
   );
 
   const linkGamesTabPanel = useMemo(
     () =>
-      allSports.map((cat) => ({
+      filterAllSports.map((cat) => ({
         content:
           Number(cat.sportId) === selectedSport ? <Matches matches={liveMatches} loading={liveMatchesLoading} /> : null,
         value: Number(cat.sportId),
       })),
-    [allSports, selectedSport, liveMatches, liveMatchesLoading]
+    [filterAllSports, selectedSport, liveMatches, liveMatchesLoading]
   );
 
   return (
-    <CustomTabs
-      tabs={linkGamesTab}
-      tabPanels={linkGamesTabPanel}
-      defaultValue={selectedSport}
-      onChange={handleSportOnChange}
-      useButtonTabs
-      loading={liveMatchesLoading}
-    />
+    filterAllSports?.length > 0 && (
+      <CustomTabs
+        tabs={linkGamesTab}
+        tabPanels={linkGamesTabPanel}
+        defaultValue={selectedSport}
+        onChange={handleSportOnChange}
+        useButtonTabs
+        loading={liveMatchesLoading}
+      />
+    )
   );
 };
 
