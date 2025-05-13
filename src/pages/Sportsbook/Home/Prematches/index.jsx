@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Box, Typography } from '@mui/material';
 import { closeEventsSocket, getTopSportMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
+import DiamondIcon from '../../../../assets/icons/Diamond';
 
 const Prematches = ({ matchesRef, location }) => {
   const dispatch = useDispatch();
@@ -52,14 +54,24 @@ const Prematches = ({ matchesRef, location }) => {
 
   return (
     filterAllSports?.length > 0 && (
-      <CustomTabs
-        tabs={linkGamesTab}
-        tabPanels={linkGamesTabPanel}
-        defaultValue={selectedSport}
-        onChange={handleSportOnChange}
-        useButtonTabs
-        loading={topSportMatchesLoading}
-      />
+      <>
+        <Box className="heading-text-box">
+          <Box className="icon-box">
+            <DiamondIcon />
+          </Box>
+          <Typography variant="h5" className="heading-text">
+            PREMATCH
+          </Typography>
+        </Box>
+        <CustomTabs
+          tabs={linkGamesTab}
+          tabPanels={linkGamesTabPanel}
+          defaultValue={selectedSport}
+          onChange={handleSportOnChange}
+          useButtonTabs
+          loading={topSportMatchesLoading}
+        />
+      </>
     )
   );
 };
