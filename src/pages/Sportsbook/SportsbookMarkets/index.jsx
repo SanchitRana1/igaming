@@ -15,7 +15,7 @@ const SportsbookMarkets = () => {
   console.log();
 
   return (
-    <SportsbookMarketsWrapper className="sportsbook-markets-Wrapper">
+    <SportsbookMarketsWrapper className="sportsbook-markets-wrapper">
       <Box className="sportsbook-markets-page-wrap">
         <Box className="sportsbook-markets-section">
           <Box className="sportsbook-markets-wrap">

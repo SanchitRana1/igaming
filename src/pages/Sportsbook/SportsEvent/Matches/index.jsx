@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Box, Grid } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
-import SportsbookOddsWrapper from '../../../../components/Common_Sections/SportsbookOddsSection/style';
 import Match from '../../Home/Matches/Match';
+import MatchLoader from '../../SingleEvent/Match/MatchLoader';
 // import MatchLoaderCard from '../../Home/Matches/MatchLoaderCard';
 
-const Matches = ({ matches = {}, loading = false, filterType }) => {
+const Matches = ({ matches = {}, loading = false, filterType, handleTournaments }) => {
   // const isMobile = useMediaQuery('(max-width: 767px)');
+  const { i18n } = useTranslation();
 
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
@@ -16,11 +18,16 @@ const Matches = ({ matches = {}, loading = false, filterType }) => {
     return initialState;
   });
 
-  const handleToggle = (panelId) => {
+  const handleToggle = (panelId, tournament, isfetch) => {
     setExpandedPanels((prev) => ({
       ...prev,
       [panelId]: !prev[panelId],
     }));
+    if (tournament?.matches?.length > 0) return;
+    if (isfetch) {
+      const id = tournament?.tournamentId;
+      handleTournaments(id);
+    }
   };
 
   const countryPanelId = `panel_country_${matches?.countryId}`;
@@ -32,34 +39,34 @@ const Matches = ({ matches = {}, loading = false, filterType }) => {
           <MatchLoaderCard key={item} />
         ))} */}
 
-      {!loading && matches?.Tournaments?.length > 0 ? (
-        <SportsbookOddsWrapper className="sportsbook-odds-wrapper">
-          <CustomAccordion
-            panelId={countryPanelId}
-            expanded={!!expandedPanels[countryPanelId]}
-            onChange={() => handleToggle(countryPanelId)}
-            titleText={matches?.countryName?.en}
-            accordionContent={matches.Tournaments.map((tournament) => {
-              const tournamentPanelId = `panel_${tournament?.tournamentId}`;
+      {matches?.Tournaments?.length > 0 ? (
+        <CustomAccordion
+          panelId={countryPanelId}
+          expanded={!!expandedPanels[countryPanelId]}
+          onChange={() => handleToggle(countryPanelId)}
+          titleText={matches?.countryName?.en}
+          accordionContent={
+            <Box className="child-accordion-box">
+              {matches.Tournaments.map((tournament) => {
+                const tournamentPanelId = `panel_${tournament?.tournamentId}`;
 
-              return (
-                <Box key={tournament.tournamentId} className="sportsbook-odds-section">
-                  <Box className="sportsbook-odds-wrap">
-                    <Box className="sportsbook-odds-box">
-                      <CustomAccordion
-                        panelId={tournamentPanelId}
-                        expanded={!!expandedPanels[tournamentPanelId]}
-                        onChange={() => handleToggle(tournamentPanelId)}
-                        titleText={tournament?.tournamentName?.en}
-                        accordionContent={<Match filterType={filterType} matchArray={tournament?.matches} />}
-                      />
-                    </Box>
-                  </Box>
-                </Box>
-              );
-            })}
-          />
-        </SportsbookOddsWrapper>
+                return (
+                  <React.Fragment key={tournament.tournamentId}>
+                    <CustomAccordion
+                      panelId={tournamentPanelId}
+                      // expanded={!!expandedPanels[tournamentPanelId]}
+                      onChange={() => handleToggle(tournamentPanelId, tournament, true)}
+                      titleText={tournament?.tournamentName?.[i18n.language]}
+                      accordionContent={
+                        loading ? <MatchLoader /> : <Match filterType={filterType} matchArray={tournament?.matches} />
+                      }
+                    />
+                  </React.Fragment>
+                );
+              })}
+            </Box>
+          }
+        />
       ) : null}
 
       {/* No Data */}

@@ -53,6 +53,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       setMatchMarket((current) => ({ ...current, markets }));
     }
   }, [isConnectionActive]);
+  console.log('matchMarket', matchMarket);
 
   useEffect(() => {
     matchTransition.current = 0;
@@ -212,7 +213,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           categoryId: selectedCategory.marketCategoryId,
         })
       );
-      dispatch(selectMarketCategory({ categoryId: selectedCategory.marketCategoryId }));
+      dispatch(selectMarketCategory({ categoryId: selectedCategory.marketCategoryId, isLive }));
     }
   };
   const linkGamesTab = marketCategories.map((cat) => ({

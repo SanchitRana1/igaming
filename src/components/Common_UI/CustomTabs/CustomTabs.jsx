@@ -136,7 +136,7 @@ const CustomTabs = ({
             useButtonTabs ? (
               <Tab
                 key={`${tab.label}-${index}`}
-                label={tab.label}
+                label={`${tab.label} ${tab?.count ? tab?.count : ''}`}
                 value={tab.value || index}
                 icon={tab.icon}
                 disabled={disabled}

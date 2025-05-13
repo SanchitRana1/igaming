@@ -1,0 +1,79 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Box, Typography } from '@mui/material';
+import { closeEventsSocket, getTopSportMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
+import Matches from '../Matches';
+import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
+import i18n from '../../../../translation';
+import DiamondIcon from '../../../../assets/icons/Diamond';
+
+const Prematches = ({ matchesRef, location }) => {
+  const dispatch = useDispatch();
+  const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
+  const { topSportMatches, topSportMatchesLoading } = useSelector((state) => state.sportsbook.matches);
+  const { allSports } = useSelector((state) => state.sportsbook.sport);
+  const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
+
+  const [selectedSport, setSelectedSport] = useState(333);
+
+  useEffect(() => {
+    dispatch(getTopSportMatchesStart({ isLive: false, sportId: Number(selectedSport) }));
+    matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+    return () => {
+      dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
+    };
+  }, [dispatch, location.pathname, isLiveMatches, selectedSport]);
+
+  const handleSportOnChange = (index, value) => {
+    setSelectedSport(value);
+  };
+
+  const linkGamesTab = useMemo(
+    () =>
+      filterAllSports.map((cat) => ({
+        label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
+        value: Number(cat?.sportId),
+        icon: cat?.iconUrl,
+        count: cat?.starting_soon_match_count,
+      })),
+    [filterAllSports, i18n.language]
+  );
+
+  const linkGamesTabPanel = useMemo(
+    () =>
+      filterAllSports.map((cat) => ({
+        content:
+          Number(cat.sportId) === selectedSport ? (
+            <Matches matches={topSportMatches} loading={topSportMatchesLoading} />
+          ) : null,
+        value: Number(cat.sportId),
+      })),
+    [filterAllSports, selectedSport, topSportMatches, topSportMatchesLoading]
+  );
+
+  return (
+    filterAllSports?.length > 0 && (
+      <>
+        <Box className="heading-text-box">
+          <Box className="icon-box">
+            <DiamondIcon />
+          </Box>
+          <Typography variant="h5" className="heading-text">
+            PREMATCH
+          </Typography>
+        </Box>
+        <CustomTabs
+          tabs={linkGamesTab}
+          tabPanels={linkGamesTabPanel}
+          defaultValue={selectedSport}
+          onChange={handleSportOnChange}
+          useButtonTabs
+          loading={topSportMatchesLoading}
+        />
+      </>
+    )
+  );
+};
+
+export default Prematches;

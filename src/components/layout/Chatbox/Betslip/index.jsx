@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
-import { Box } from '@mui/material';
+import { Box, Divider } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 // import { BetslipWrapper } from '../style';
 // import CustomRadio from '../../../common-ui/CustomRadio/CustomCheckbox';
@@ -17,6 +17,7 @@ import Settings from './Settings';
 import OpenBets from './OpenBets';
 import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
+import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 // import Transactions from '../../../../pages/Sportsbook/MyBets/Transactions';
 
 const CustomTabPanel = (props) => {
@@ -72,18 +73,25 @@ const Betslip = () => {
             <Box className="btn-tabs-box">
               <NavTabs value={tabValue} handleTabChange={handleTabChange} />
             </Box>
-            <Box className="bet-slip-body">
-              <Box className="bet-slip-body-inner">
-                <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : ''}`}>
-                  {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
-                  {tabValue === 2 ? (
-                    <CustomTabPanel value={tabValue} index={2}>
-                      <OpenBets />
-                    </CustomTabPanel>
-                  ) : null}
-                  <StackField />
-                </BetSlipCardWrapper>
-              </Box>
+
+            <Divider />
+
+            <Box className="clear-btn-box">
+              <CustomButton buttonType="textButton">Clear All</CustomButton>
+            </Box>
+          </Box>
+
+          <Box className="bet-slip-body">
+            <Box className="bet-slip-body-inner">
+              <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : ''}`}>
+                {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
+                {tabValue === 2 ? (
+                  <CustomTabPanel value={tabValue} index={2}>
+                    <OpenBets />
+                  </CustomTabPanel>
+                ) : null}
+                <StackField />
+              </BetSlipCardWrapper>
             </Box>
           </Box>
 

@@ -10,6 +10,8 @@ const initialState = {
   tournamentMatches: [],
   matchMarkets: {},
   topSportMatches: [],
+  liveMatches: [],
+  liveMatchesLoading: false,
   topSportMatchesLoading: false,
   loadMoreTournamentMatchesLoading: {},
   searchLoading: false,
@@ -99,6 +101,16 @@ const matchesSlice = createSlice({
         currentTournaments.splice(tournamentIndex, 1);
       }
       state.tournamentMatches = currentTournaments;
+    },
+    getLiveMatchesStart: (state) => {
+      state.liveMatchesLoading = true;
+    },
+    getLiveMatchesSuccess: (state, action) => {
+      state.liveMatchesLoading = false;
+      state.liveMatches = action.payload?.matches;
+    },
+    getLiveMatchesFailure: (state) => {
+      state.liveMatchesLoading = false;
     },
     getTopSportMatchesStart: (state) => {
       state.topSportMatchesLoading = true;
@@ -222,6 +234,9 @@ export const {
   getSearchedLiveMatchesStart,
   getSearchedLiveMatchesSuccess,
   getSearchedLiveMatchesFailure,
+  getLiveMatchesFailure,
+  getLiveMatchesStart,
+  getLiveMatchesSuccess,
   resetSearchedMatches,
 } = matchesSlice.actions;
 

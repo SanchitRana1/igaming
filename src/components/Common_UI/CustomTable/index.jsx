@@ -14,7 +14,7 @@ const CustomTable = ({ columns = [], data = [], stickyHeader }) => {
               {columns.length > 0 ? (
                 columns.map((column) => (
                   <TableCell key={column.id} align={column?.align || 'left'}>
-                    <Stack direction="row">{column.label}</Stack>
+                    <Stack direction="row">{column.label || '-'}</Stack>
                   </TableCell>
                 ))
               ) : (

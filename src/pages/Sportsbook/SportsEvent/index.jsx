@@ -1,18 +1,21 @@
 import React, { useEffect, useMemo, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Box, IconButton, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import Matches from './Matches';
-import { getSportsEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
+import { getSportsEventStart, getTournamentEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import SportsbookOddsWrapper from '../../../components/Common_Sections/SportsbookOddsSection/style';
+import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 
 const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId } = useParams();
   const { sportsEvents, isSportEventLoading, selectedSport, sports } = useSelector((state) => state.sportsbook.sport);
+
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const filterList = useMemo(
@@ -28,11 +31,15 @@ const SportEvent = () => {
   const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
     if (tournamentId) {
-      dispatch(getSportsEventStart({ tournamentId }));
+      dispatch(getTournamentEventStart({ tournamentId }));
     } else if (sportId) {
       dispatch(getSportsEventStart({ sportId }));
     }
   }, [dispatch, sportId, tournamentId]);
+
+  const handleTournaments = (id) => {
+    dispatch(getTournamentEventStart({ tournamentId: id }));
+  };
 
   const linkGamesTab = useMemo(
     () =>
@@ -46,12 +53,20 @@ const SportEvent = () => {
     () =>
       filterList.map((cat) => ({
         value: cat.id,
-        content:
-          sportsEvents &&
-          sportsEvents.length > 0 &&
-          sportsEvents.map((event, idx) => (
-            <Matches key={event.id || idx} matches={event} loading={isSportEventLoading} />
-          )),
+        content: (
+          <Box className="parent-accordion-box">
+            {sportsEvents &&
+              sportsEvents.length > 0 &&
+              sportsEvents.map((event, idx) => (
+                <Matches
+                  key={event.id || idx}
+                  matches={event}
+                  loading={isSportEventLoading}
+                  handleTournaments={handleTournaments}
+                />
+              ))}
+          </Box>
+        ),
       })),
     [filterList, sportsEvents, isSportEventLoading]
   );
@@ -62,16 +77,25 @@ const SportEvent = () => {
 
   return (
     <SportsbookOddsWrapper className="sportsbook-odds-wrapper">
-      <Box className="sportsbook-markets-odds-section">
-        <Box className="sportsbook-markets-odds-wrap">
-          <Box className="sportsbook-markets-odds-box">
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <IconButton onClick={() => navigate(-1)} size="small" sx={{ fontWeight: 'Bold' }}>
-                Back
-              </IconButton>
-              <Typography variant="h9">{sportInfo?.sportName[[i18n.language]]}</Typography>
-              {tournamentId && <Typography variant="h9">{tournamentInfo}</Typography>}
+      <Box className="sportsbook-odds-section">
+        <Box className="sportsbook-odds-wrap">
+          <Box className="sportsbook-odds-box">
+            <Box className="back-btn-content-box">
+              <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+                <ArrowLeftIcon />
+              </CustomButtonIcon>
+              <Box className="text-box">
+                <Typography variant="h2" className="heading-text">
+                  {sportInfo?.sportName[[i18n.language]]}
+                </Typography>
+                {tournamentId && (
+                  <Typography variant="body1" className="para-text">
+                    {tournamentInfo}
+                  </Typography>
+                )}
+              </Box>
             </Box>
+
             <CustomTabs
               tabs={linkGamesTab}
               tabPanels={linkGamesTabPanel}

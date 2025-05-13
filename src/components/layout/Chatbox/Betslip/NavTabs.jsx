@@ -1,6 +1,7 @@
-import { Tab, Tabs } from '@mui/material';
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { Box } from '@mui/material';
+import CustomButtonTabs from '../../../Common_UI/CustomButtonTabs/CustomButtonTabs';
 
 const NavTabs = ({ value, handleTabChange }) => {
   const bets = useSelector(
@@ -16,11 +17,19 @@ const NavTabs = ({ value, handleTabChange }) => {
   }, [bets.length, handleTabChange, isSingleBet]);
 
   return (
-    <Tabs value={value} onChange={handleTabChange} aria-label="basic tabs example" variant="fullWidth">
-      <Tab label="Single" />
-      <Tab disabled={isSingleBet} label="Combo" />
-      <Tab label="Open Bets" />
-    </Tabs>
+    <Box className="bet-slip-sub-header">
+      <Box className="btn-tabs-box">
+        <CustomButtonTabs
+          tabs={[
+            { label: 'Single', value: 0 },
+            { label: 'Multi', value: 1, disabled: true },
+          ]}
+          defaultValue={value}
+          onChange={handleTabChange}
+          useButtonTabs
+        />
+      </Box>
+    </Box>
   );
 };
 

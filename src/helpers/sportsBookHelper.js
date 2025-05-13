@@ -256,7 +256,7 @@ export const getMatchTime = (matchTime = '') => {
 export const checkIs2Column = (marketSpecifier = '') => {
   if (!marketSpecifier) return { is2Column: false, parsedMarketSpecifier: '' };
   let is2Column = false;
-  const parsedMarketSpecifier = JSON.parse(marketSpecifier) || null;
+  const parsedMarketSpecifier = marketSpecifier || null;
   for (let specifierCount = 0; specifierCount < parsedMarketSpecifier.length; specifierCount += 1) {
     const specifier = parsedMarketSpecifier[specifierCount];
     if (specifier) {
@@ -417,7 +417,7 @@ const groupMarketOutcomes = (market) => {
 export const formatMarkets = (markets) => {
   let tempMarkets = [...markets];
   markets.forEach((market, index) => {
-    const specifier = JSON.parse(market.matchMarket.specifier);
+    const specifier = market?.matchMarket?.specifier;
     const isStringHcp =
       market?.matchMarket?.specifier && specifier?.[0]?.name === 'hcp' && specifier?.[0]?.type === 'string';
     if (isStringHcp) {
@@ -432,7 +432,7 @@ export const formatMarkets = (markets) => {
 export const formatMarket = (market) => {
   let tempMarket = [market];
   let splitMarket = false;
-  const specifier = JSON.parse(market.matchMarket.specifier);
+  const specifier = market.matchMarket.specifier;
   // if (specifier?.[ 0 ]?.name === 'hcp' && specifier?.[ 0 ]?.type === 'string') {
   //   splitMarket = true
   // }

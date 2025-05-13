@@ -10,11 +10,15 @@ import {
   getSportsAllSuccess,
   getSportsAllFailure,
   getSportsAllStart,
+  getTournamentEventStart,
+  getTournamentEventSuccess,
+  getTournamentEventFailure,
 } from './sport.redux';
 import {
   getSportsAllService,
   getSportsEventService,
   getSportsService,
+  getTournamentEventService,
 } from '../../../network/services/sportsbook.service';
 
 function* sportWatcher() {
@@ -22,6 +26,7 @@ function* sportWatcher() {
   yield takeEvery(getSportsAllStart.type, sportAllWorker);
 
   yield takeEvery(getSportsEventStart.type, sportEventWorker);
+  yield takeEvery(getTournamentEventStart.type, getTournamentEventWorker);
 }
 
 function* sportWorker() {
@@ -70,6 +75,23 @@ function* sportEventWorker(action) {
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(getSportsEventFailure());
+  }
+}
+
+function* getTournamentEventWorker(action) {
+  try {
+    const data = yield getTournamentEventService(action.payload);
+
+    if (data) {
+      yield put(getTournamentEventSuccess(data.rows));
+    }
+    if (!data) {
+      // yield put(showErrorMessage({ msg: error.message }));
+      yield put(getTournamentEventFailure());
+    }
+  } catch (error) {
+    // yield put(showErrorMessage({ msg: error.message }));
+    yield put(getTournamentEventFailure());
   }
 }
 

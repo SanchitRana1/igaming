@@ -1,88 +1,19 @@
 import { Box, styled } from '@mui/material';
 
-const SportsbookMarketsOddsWrapper = styled(Box)(({ theme }) => ({
-  margin: `${theme.spacing(0)} auto`,
+const SingleEventWrapper = styled(Box)(({ theme }) => ({
+  margin: `${theme.spacing(2)} auto`,
 
-  '.sportsbook-markets-odds-section': {
-    '.sportsbook-markets-odds-wrap': {
-      '.sportsbook-markets-odds-box': {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: theme.spacing(0.75),
+  '.single-event-page-wrap': {
+    '.single-event-section': {
+      width: '100%',
+      maxWidth: theme.layoutComponent.containerWidth,
+      margin: `${theme.spacing(0)} auto`,
 
-        '.MuiAccordion-root.accordion': {
-          width: '100%',
-          margin: theme.spacing(0),
-
-          '.accordion-body': {
-            padding: theme.spacing(0),
-          },
-        },
-
-        '.sportsbook-markets-odds-container': {
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          // flexDirection: 'column',
-          gap: theme.spacing(0.5),
-          padding: theme.spacing(1),
-          '&.two-column': {
-            gridTemplateColumns: 'repeat(2, 1fr)',
-            flexDirection: 'column',
-          },
-
-          '.sportsbook-markets-odds-grid': {
-            width: '100%',
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: theme.spacing(0.5),
-            marginTop: 'auto',
-
-            '.odds-btn-box': {
-              width: '100%',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexDirection: 'column',
-              gap: theme.spacing(0.5),
-
-              '.odds-labels-box': {
-                width: '100%',
-                display: 'flex',
-                justifyContent: 'space-between',
-                gap: theme.spacing(0.5),
-
-                '.odds-label-text': {
-                  width: '100%',
-                  color: theme.palette.vistaBlue.main,
-                  fontSize: theme.spacing(0.875),
-                  fontWeight: 500,
-                  lineHeight: 1.4,
-                  textAlign: 'center',
-                },
-              },
-
-              '.base-btn': {
-                display: 'flex',
-                justifyContent: 'space-between !important',
-                alignItems: 'center !important',
-                padding: `${theme.spacing(0.5, 0.75)} !important`,
-
-                span: {
-                  color: theme.palette.white.main,
-                  fontSize: theme.spacing(0.875),
-                  fontWeight: 500,
-
-                  '&.odds-value-text': {
-                    color: theme.palette.secondary.main,
-                    fontWeight: 600,
-                  },
-                },
-
-                '&.bet-place': {
-                  backgroundColor: `${theme.palette.primary.main} !important`,
-                },
-              },
+      '.single-event-wrap': {
+        '.tabs-wrapper': {
+          '.tabs-box': {
+            '.MuiTabs-root': {
+              width: 'fit-content',
             },
           },
         },
@@ -91,4 +22,4 @@ const SportsbookMarketsOddsWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default SportsbookMarketsOddsWrapper;
+export default SingleEventWrapper;

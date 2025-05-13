@@ -1,221 +1,207 @@
 import { Box, styled } from '@mui/material';
 
-export const ChatboxWrapper = styled(Box)(() => ({
+const BetSlipWrapper = styled(Box)(({ theme }) => ({
+  width: '100%',
+  maxWidth: theme.layoutComponent.betSlipWidth,
+  height: '100dvh',
+  backgroundColor: theme.palette.oxfordBlue.main,
+  boxShadow: `-1px 0 ${theme.palette.policeBlue.main}`,
+  zIndex: 52,
+  overflow: 'hidden',
   position: 'fixed',
-  bottom: 80,
-  right: 24,
-  zIndex: 1000,
+  top: theme.spacing(0),
+  right: '-100%',
+  // right: theme.spacing(0),
+  transition: '200ms all ease-in-out',
 
-  '.chatbox-wrap': {
-    width: 380,
-    height: 620,
-    background: 'linear-gradient(180deg, #0d1a3b 0%, #0a1129 100%)',
-    borderRadius: 16,
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
-    overflow: 'hidden',
+  '.bet-slip-wrap': {
+    height: 'inherit',
     display: 'flex',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
     flexDirection: 'column',
-    transition: 'all 0.3s ease',
-    position: 'relative',
+    overflow: 'hidden',
 
-    '&.chatbox-expand': {
-      height: '90vh',
-    },
-  },
+    '.bet-slip-header': {
+      width: '100%',
+      height: theme.layoutComponent.headerHeight,
+      minHeight: theme.layoutComponent.headerHeight,
+      backgroundColor: theme.palette.oxfordBlue.main,
+      boxShadow: `0 1px ${theme.palette.policeBlue.main}`,
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      overflow: 'hidden',
+      zIndex: 1,
+      padding: theme.spacing(0.5, 0.75),
+      position: 'sticky',
+      top: theme.spacing(0),
 
-  '.tabs-nav-wrap': {
-    backgroundColor: '#091737',
-    padding: '10px 16px',
-    borderBottom: '1px solid #1a2d52',
+      '.header-text-box': {
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        gap: theme.spacing(0.5),
 
-    '.MuiTabs-root': {
-      minHeight: 0,
+        svg: {
+          width: theme.spacing(1.125),
+          height: theme.spacing(1.125),
+          fill: theme.palette.white.main,
+        },
 
-      '.MuiTab-root': {
-        minWidth: '50%',
-        fontSize: 14,
-        fontWeight: 600,
-        color: '#aaa',
-        padding: '6px 0',
-        borderRadius: 12,
-
-        '&.Mui-selected': {
-          color: '#fff',
-          background: '#272f51',
+        '.header-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1),
+          fontWeight: 500,
+          lineHeight: 1.4,
         },
       },
 
-      '.MuiTabs-indicator': {
-        display: 'none',
+      '.close-btn-box': {
+        height: '100%',
+        backgroundColor: theme.palette.oxfordBlue.main,
+        display: 'flex',
+        alignItems: 'center',
+        zIndex: 1,
+
+        button: {
+          svg: {
+            width: `${theme.spacing(1)} !important`,
+            height: `${theme.spacing(1)} !important`,
+          },
+        },
+      },
+    },
+
+    '.bet-slip-sub-header': {
+      width: '100%',
+
+      '.btn-tabs-box': {
+        padding: theme.spacing(0.5, 0.75),
+
+        '.tabs-wrapper': {
+          '.tabs-box': {
+            '.MuiTabs-root': {
+              width: 'fit-content',
+              backgroundColor: theme.palette.tertiary.main,
+              marginBottom: theme.spacing(0),
+            },
+          },
+        },
+      },
+
+      '.clear-btn-box': {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        padding: theme.spacing(0.5, 0.75),
+      },
+
+      '.MuiDivider-root': {
+        borderColor: theme.palette.policeBlue.main,
+      },
+    },
+
+    '.bet-slip-body': {
+      width: '100%',
+      height: `calc(100% - ${theme.layoutComponent.headerHeight})`,
+      backgroundColor: theme.palette.oxfordBlue.main,
+      flexGrow: '1',
+      overflowY: 'auto',
+      zIndex: 0,
+      margin: `${theme.spacing(0)} auto`,
+      position: 'relative',
+      // scrollbarWidth: 'none',
+
+      '.bet-slip-body-inner': {
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        flexDirection: 'column',
+        gap: theme.spacing(0.75),
+        padding: theme.spacing(0, 0.75, 1, 0.75),
+      },
+    },
+
+    '.bet-slip-footer': {
+      width: '100%',
+      backgroundColor: theme.palette.tertiary.main,
+      padding: theme.spacing(1, 0.75),
+
+      '.bet-place-list-text-wrap': {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.375),
+        marginBottom: theme.spacing(0.75),
+
+        '.text-box': {
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: theme.spacing(0.375),
+
+          '.text-left': {
+            color: theme.palette.vistaBlue.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 500,
+            lineHeight: 1.2,
+            textAlign: 'left',
+            display: 'block',
+          },
+
+          '.text-right': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 600,
+            lineHeight: 1.2,
+            textAlign: 'right',
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            gap: theme.spacing(0.375),
+
+            img: {
+              width: theme.spacing(1),
+              height: theme.spacing(1),
+              objectFix: 'contain',
+              objectPosition: 'center',
+            },
+          },
+        },
       },
     },
   },
 
-  '.tab-content-wrap': {
-    flex: 1,
-    display: 'flex',
-    flexDirection: 'column',
-    overflowY: 'auto',
-    padding: 12,
+  '&.bet-slip-open': {
+    right: theme.spacing(0),
+
+    '.bet-slip-wrap': {
+      '.bet-slip-body': {},
+    },
   },
 
-  '.setting-btn, .toggle-btn, .close-btn': {
-    position: 'absolute',
-    top: 12,
-    color: 'white',
-    zIndex: 2,
+  [theme.breakpoints.down('xl')]: {
+    right: '-100%',
+
+    '&.bet-slip-open': {
+      right: theme.spacing(0),
+    },
   },
 
-  '.setting-btn': {
-    right: 48,
+  [theme.breakpoints.down('lg')]: {
+    '.bet-slip-wrap': {
+      '.bet-slip-header': {
+        height: theme.layoutComponent.headerHeightSmall,
+        minHeight: theme.layoutComponent.headerHeightSmall,
+      },
+    },
   },
 
-  '.toggle-btn': {
-    right: 80,
-  },
-
-  '.close-btn': {
-    right: 16,
+  [theme.breakpoints.down('md')]: {
+    maxWidth: 'unset',
+    height: `calc(100dvh - ${theme.layoutComponent.mobileNavbarHeight})`,
   },
 }));
 
-export const BetslipContainer = styled(Box)(() => ({
-  display: 'flex',
-  flexDirection: 'column',
-  height: '100%',
-}));
-
-export const BetslipTypeTabs = styled(Box)(() => ({
-  display: 'flex',
-  justifyContent: 'space-around',
-  padding: 10,
-  backgroundColor: '#0f1f3d',
-  borderRadius: 8,
-  marginBottom: 10,
-
-  '.tab': {
-    flex: 1,
-    textAlign: 'center',
-    padding: '8px 0',
-    borderRadius: 12,
-    cursor: 'pointer',
-    fontSize: 14,
-    fontWeight: 600,
-    color: '#b2bcd1',
-
-    '&.active': {
-      backgroundColor: '#5d5fef',
-      color: '#fff',
-    },
-  },
-}));
-
-export const BetCard = styled(Box)(() => ({
-  backgroundColor: '#122143',
-  border: '1px solid #1f2d4d',
-  borderRadius: 12,
-  padding: 12,
-  marginBottom: 10,
-  color: '#fff',
-
-  '.match-title': {
-    fontSize: 13,
-    color: '#d5def5',
-    fontWeight: 500,
-    marginBottom: 8,
-  },
-
-  '.winner-row': {
-    display: 'flex',
-    justifyContent: 'space-between',
-    fontSize: 14,
-    fontWeight: 600,
-    marginBottom: 12,
-
-    '.odds': {
-      color: '#77f7c2',
-    },
-  },
-
-  '.stake-input': {
-    backgroundColor: '#0e1a36',
-    borderRadius: 8,
-    padding: '6px 10px',
-    border: '1px solid #1f2d4d',
-    color: '#fff',
-    width: '100%',
-    display: 'flex',
-    alignItems: 'center',
-    gap: 8,
-
-    input: {
-      background: 'transparent',
-      border: 'none',
-      outline: 'none',
-      color: '#fff',
-      fontSize: 14,
-      flex: 1,
-    },
-
-    '.btc-icon': {
-      fontSize: 16,
-      color: '#f7931a',
-    },
-  },
-
-  '.payout-info': {
-    fontSize: 12,
-    color: '#8fa0c2',
-    display: 'flex',
-    justifyContent: 'space-between',
-    marginTop: 6,
-
-    '.value': {
-      color: '#f7931a',
-      fontWeight: 600,
-      display: 'flex',
-      alignItems: 'center',
-      gap: 4,
-    },
-  },
-}));
-
-export const BetSummary = styled(Box)(() => ({
-  padding: 12,
-  background: '#101e3b',
-  borderTop: '1px solid #1f2d4d',
-
-  '.summary-row': {
-    display: 'flex',
-    justifyContent: 'space-between',
-    marginBottom: 6,
-    fontSize: 13,
-    color: '#b2bcd1',
-
-    '.value': {
-      color: '#f7931a',
-      fontWeight: 600,
-      display: 'flex',
-      alignItems: 'center',
-      gap: 4,
-    },
-  },
-
-  '.place-bet-btn': {
-    marginTop: 10,
-    background: '#5d5fef',
-    color: '#fff',
-    border: 'none',
-    width: '100%',
-    padding: '10px 0',
-    borderRadius: 12,
-    fontSize: 15,
-    fontWeight: 'bold',
-    cursor: 'pointer',
-    transition: 'background 0.2s',
-
-    '&:hover': {
-      background: '#4c4edc',
-    },
-  },
-}));
+export default BetSlipWrapper;

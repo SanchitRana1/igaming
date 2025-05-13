@@ -10,7 +10,7 @@ import {
   selectMarketCategory,
 } from './singleEvent.redux';
 import { getEventMarketService, singleEventService } from '../../../network/services/sportsbook.service';
-import { compareInString } from '../../../helpers/helper';
+// import { compareInString } from '../../../helpers/helper';
 import { marketTransformer } from '../../../helpers/sportsbook-redux-saga-helper';
 
 function* singleEventWatcher() {
@@ -27,10 +27,11 @@ function* singleEventWorker(action) {
       yield put(selectMarketCategory({ categoryId: category?.marketCategoryId || 0 }));
       yield put(
         getSingleEventMarketStart({
-          matchId: data?.matchesData?.matchId,
-          sportId: data?.matchesData?.sportId,
-          tournamentId: data?.matchesData?.tournamentId,
-          isLive: compareInString(data?.matchesData?.betStatus, '1') && data?.matchesData?.isLive,
+          // matchId: data?.matchesData?.matchId,
+          // sportId: data?.matchesData?.sportId,
+          // tournamentId: data?.matchesData?.tournamentId,
+          // isLive: compareInString(data?.matchesData?.betStatus, '1') && data?.matchesData?.isLive,
+          ...action.payload,
           categoryId: category?.marketCategoryId || null,
         })
       );
