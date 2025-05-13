@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { closeEventsSocket, getLiveMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -14,7 +14,7 @@ const LiveMatches = ({ matchesRef }) => {
   const { liveMatches, liveMatchesLoading } = useSelector((state) => state.sportsbook.matches);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.live_match_count > 0);
-  const [selectedSport, setSelectedSport] = useState(333);
+  const [selectedSport, setSelectedSport] = useState(filterAllSports?.[0]?.sportId || 176);
 
   useEffect(() => {
     dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport) }));
@@ -53,14 +53,10 @@ const LiveMatches = ({ matchesRef }) => {
   return (
     filterAllSports?.length > 0 && (
       <>
-        <Box className="heading-text-box">
-          <Box className="icon-box">
-            <DiamondIcon />
-          </Box>
-          <Typography variant="h5" className="heading-text">
-            LIVE
-          </Typography>
-        </Box>
+        <DiamondIcon />
+        <Typography variant="h6" className="heading-text">
+          LIVE
+        </Typography>
         <CustomTabs
           tabs={linkGamesTab}
           tabPanels={linkGamesTabPanel}

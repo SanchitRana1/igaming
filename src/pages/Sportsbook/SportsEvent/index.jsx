@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useCallback } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
@@ -15,7 +15,6 @@ const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId } = useParams();
   const { sportsEvents, isSportEventLoading, selectedSport, sports } = useSelector((state) => state.sportsbook.sport);
-
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const filterList = useMemo(
@@ -27,6 +26,7 @@ const SportEvent = () => {
     ],
     []
   );
+  const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
   const sportInfo = sports.find((sport) => sport.sportId === String(selectedSport));
   const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
@@ -53,27 +53,28 @@ const SportEvent = () => {
     () =>
       filterList.map((cat) => ({
         value: cat.id,
-        content: (
-          <Box className="parent-accordion-box">
-            {sportsEvents &&
-              sportsEvents.length > 0 &&
-              sportsEvents.map((event, idx) => (
-                <Matches
-                  key={event.id || idx}
-                  matches={event}
-                  loading={isSportEventLoading}
-                  handleTournaments={handleTournaments}
-                />
-              ))}
-          </Box>
-        ),
+        content:
+          cat?.id === selectedCategory ? (
+            <Box className="parent-accordion-box">
+              {sportsEvents &&
+                sportsEvents.length > 0 &&
+                sportsEvents.map((event, idx) => (
+                  <Matches
+                    key={event.id || idx}
+                    matches={event}
+                    loading={isSportEventLoading}
+                    handleTournaments={handleTournaments}
+                  />
+                ))}
+            </Box>
+          ) : null,
       })),
-    [filterList, sportsEvents, isSportEventLoading]
+    [filterList, sportsEvents, isSportEventLoading, selectedCategory]
   );
 
-  const handleCategoryChange = useCallback((val) => {
-    console.log('Tab Changed:', val);
-  }, []);
+  const handleCategoryChange = (_, value) => {
+    setSelectedCategory(value);
+  };
 
   return (
     <SportsbookOddsWrapper className="sportsbook-odds-wrapper">

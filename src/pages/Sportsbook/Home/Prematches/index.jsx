@@ -13,9 +13,7 @@ const Prematches = ({ matchesRef, location }) => {
   const { topSportMatches, topSportMatchesLoading } = useSelector((state) => state.sportsbook.matches);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
-
-  const [selectedSport, setSelectedSport] = useState(176);
-
+  const [selectedSport, setSelectedSport] = useState();
   useEffect(() => {
     dispatch(getTopSportMatchesStart({ isLive: false, sportId: Number(selectedSport) }));
     matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -24,6 +22,10 @@ const Prematches = ({ matchesRef, location }) => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
   }, [dispatch, location.pathname, isLiveMatches, selectedSport]);
+
+  useEffect(() => {
+    if (filterAllSports?.length > 0) setSelectedSport(Number(filterAllSports?.[0]?.sportId));
+  }, [filterAllSports]);
 
   const handleSportOnChange = (index, value) => {
     setSelectedSport(value);
