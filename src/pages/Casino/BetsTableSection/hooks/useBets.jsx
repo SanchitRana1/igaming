@@ -78,7 +78,7 @@ const useBets = ({ betData }) => {
             val = winObj?.amount ? (
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={betObj?.currencySymbol} alt="currency" />
-                <Typography component="span">{formatCurrency(winObj?.amount, 2)}</Typography>
+                <Typography component="span">{formatCurrency(winObj?.amount, 5)}</Typography>
               </Box>
             ) : (
               <Typography component="span">{formatCurrency(0, 2)}</Typography>

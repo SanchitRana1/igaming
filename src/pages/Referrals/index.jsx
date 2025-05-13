@@ -8,14 +8,12 @@ import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/Cust
 import AffiliateIcon from '@assets/icons/Affiliate';
 import { copyToClipboard } from '@helpers/helper';
 import { openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
-import affiliatePageTextContent from '@page/Affiliate/constant';
 import ReferralsWrapper from './style';
 
 const ReferralsSection = () => {
   const { userData } = useSelector((state) => state.profile);
   const { t } = useTranslation();
 
-  const { referralLinkContent } = affiliatePageTextContent;
   const handleCopyCode = (e) => {
     const isCopySuccessfull = copyToClipboard(e);
     if (isCopySuccessfull) {
@@ -31,9 +29,9 @@ const ReferralsSection = () => {
             <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText="Refer A Friends" />
 
             <ReferralLinkSection
-              titleText={referralLinkContent.titleText}
+              titleText={t('referralLineTitleText')}
               referralLinkText={(userData && userData?.uuid) || ''}
-              btnText={referralLinkContent.btnText}
+              btnText={t('referralLinkBtnText')}
               onClick={handleCopyCode}
             />
             <ReferralStepsDemoSection />

@@ -62,7 +62,7 @@ const DepositDetails = ({ transactions = [], loading, type }) => {
                   primary={
                     <>
                       <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
-                        {Number(transaction?.amount)?.toFixed(2)}
+                        {Number(transaction?.amount)?.toFixed(5)}
                       </Typography>
                       <img
                         src={transaction?.currencySymbol ? transaction.currencySymbol : `${imgPath}dollar-yellow.webp`}

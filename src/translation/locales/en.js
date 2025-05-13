@@ -139,6 +139,14 @@ const en = {
   language: 'Language',
   english: 'English',
   portuguese: 'Portuguese',
+
+  affiliateTitleText: 'Refer and earn big with our Affiliate Program',
+  affiliateParaText: 'Earn commission for all bets placed by your referrals across Casino and Sportsbook.',
+  referralLineTitleText:
+    'Ready to earn commission? Tap the "Copy referral link" button and share your default campaign.',
+  referralLinkBtnText: 'Copy Affiliate Link',
+  becomeAnAffiliateBtnText: 'Become An Affiliate',
+  becomeAnAffiliateText: 'Become an Affiliate Partner Today! Earn commissions by referring new users to our platform.',
 };
 
 export default en;

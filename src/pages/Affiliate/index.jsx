@@ -16,7 +16,7 @@ import { registerAffiliateService } from '../../network/services/affiliate.servi
 
 const Affiliate = () => {
   const profile = useSelector((state) => state.profile);
-  const { landingSimpleBannerContent, referralLinkContent, becomeAffiliatePartner } = affiliatePageTextContent;
+  const { statisticsData, bgImgSrc } = affiliatePageTextContent;
   const { t } = useTranslation();
 
   const handleCopyCode = (e) => {
@@ -43,10 +43,10 @@ const Affiliate = () => {
             <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText="Affiliate" />
 
             <LandingSimpleBannerSection
-              titleText={landingSimpleBannerContent.content[0].titleText}
-              paraText={landingSimpleBannerContent.content[0].paraText}
-              bgImgSrc={landingSimpleBannerContent.content[0].bgImgSrc}
-              statisticsData={landingSimpleBannerContent.content[0].statisticsData}
+              titleText={t('affiliateTitleText')}
+              paraText={t('affiliateParaText')}
+              bgImgSrc={bgImgSrc}
+              statisticsData={statisticsData}
               isButtonVisible={false}
             />
             {profile &&
@@ -54,15 +54,15 @@ const Affiliate = () => {
             profile?.userData?.userAffiliate?.isActive &&
             profile?.userData?.userAffiliate?.status === 'approved' ? (
               <ReferralLinkSection
-                titleText={referralLinkContent.titleText}
+                titleText={t('referralLineTitleText')}
                 referralLinkText={`${window.location.origin}/?btag=${profile?.userData?.btag}`}
-                btnText={referralLinkContent.btnText}
+                btnText={t('referralLinkBtnText')}
                 onClick={handleCopyCode}
               />
             ) : (
               <ReferralLinkSection
-                titleText={becomeAffiliatePartner.titleText}
-                btnText={profile && !profile?.userData?.btag ? becomeAffiliatePartner.btnText : ''}
+                titleText={t('becomeAnAffiliateText')}
+                btnText={profile && !profile?.userData?.btag ? t('becomeAnAffiliateBtnText') : ''}
                 onClick={handleBecomAffiliateClick}
               />
             )}
