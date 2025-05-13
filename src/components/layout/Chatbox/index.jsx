@@ -7,15 +7,11 @@ import CloseXIcon from '../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import BetSlipWrapper from '../BetSlip/style';
 
-const Chatbox = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
+const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
   const theme = useTheme();
 
-  const handleClickBetSlipSidebarOpen = () => {
-    setIsBetSlipSidebarOpen(!isBetSlipSidebarOpen);
-  };
-
   return (
-    <BetSlipWrapper theme={theme} className={`bet-slip-section ${isBetSlipSidebarOpen ? 'bet-slip-open' : ''}`}>
+    <BetSlipWrapper theme={theme} className={`bet-slip-section ${isChatBoxOpen ? 'bet-slip-open' : ''}`}>
       <Box className="bet-slip-wrap">
         <Box className="bet-slip-header">
           <Box className="header-text-box">
@@ -26,7 +22,7 @@ const Chatbox = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
           </Box>
 
           <Box className="close-btn-box">
-            <CustomButtonIcon onClick={handleClickBetSlipSidebarOpen}>
+            <CustomButtonIcon onClick={handleChatboxClose}>
               <CloseXIcon />
             </CustomButtonIcon>
           </Box>
