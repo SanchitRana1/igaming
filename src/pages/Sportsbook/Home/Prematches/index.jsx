@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { closeEventsSocket, getTopSportMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -14,7 +14,7 @@ const Prematches = ({ matchesRef, location }) => {
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
 
-  const [selectedSport, setSelectedSport] = useState(333);
+  const [selectedSport, setSelectedSport] = useState(176);
 
   useEffect(() => {
     dispatch(getTopSportMatchesStart({ isLive: false, sportId: Number(selectedSport) }));
@@ -34,7 +34,7 @@ const Prematches = ({ matchesRef, location }) => {
       filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
         value: Number(cat?.sportId),
-        icon: cat?.iconUrl,
+        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="images" /> : '',
         count: cat?.starting_soon_match_count,
       })),
     [filterAllSports, i18n.language]
@@ -55,14 +55,10 @@ const Prematches = ({ matchesRef, location }) => {
   return (
     filterAllSports?.length > 0 && (
       <>
-        <Box className="heading-text-box">
-          <Box className="icon-box">
-            <DiamondIcon />
-          </Box>
-          <Typography variant="h5" className="heading-text">
-            PREMATCH
-          </Typography>
-        </Box>
+        <DiamondIcon />
+        <Typography variant="h6" className="heading-text">
+          Pre Matches
+        </Typography>
         <CustomTabs
           tabs={linkGamesTab}
           tabPanels={linkGamesTabPanel}

@@ -34,7 +34,7 @@ const LiveMatches = ({ matchesRef }) => {
       filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
         value: Number(cat?.sportId),
-        icon: cat?.iconUrl,
+        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="images" /> : '',
         count: cat?.live_match_count,
       })),
     [filterAllSports, i18n.language]
