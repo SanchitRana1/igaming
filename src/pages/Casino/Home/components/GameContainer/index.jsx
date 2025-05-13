@@ -37,6 +37,7 @@ const GameContainer = () => {
   const initGame = (mode) => {
     setShowConfirm(false);
     if (activeWallet?.Currency?.code) {
+      setIframeLoaded(false);
       dispatch(
         launchGameStart({
           currencyId: activeWallet?.Currency?.id || '1',

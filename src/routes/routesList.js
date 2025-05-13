@@ -5,7 +5,6 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
 const Profile = lazy(() => import('@page/profile'));
-const LaunchGame = lazy(() => import('@page/Casino/Home/components/LaunchGame'));
 const GameContainer = lazy(() => import('@page/Casino/Home/components/GameContainer'));
 const Favorites = lazy(() => import('@page/Casino/Favorites'));
 // const Recents = lazy(() => import('@page/Casino/OldCode/Recents'));
@@ -104,13 +103,6 @@ const routesList = [
     isPrivate: false,
     showHeader: true,
     showFooter: true,
-  },
-  {
-    path: ROUTE_PATHS.GAME,
-    component: LaunchGame,
-    isPrivate: true,
-    showHeader: false,
-    showFooter: false,
   },
   {
     path: ROUTE_PATHS.CASINO_FAVOURITES,

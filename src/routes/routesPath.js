@@ -3,7 +3,6 @@ export const ROUTE_PATHS = Object.freeze({
   CASINO: '/casino',
   LOGIN: '/login',
   SIGNUP: '/signup',
-  GAME: '/game/:type/:gameId',
   CRASH_GAME: '/crash-game',
   DICE_GAME: '/dice-game',
   DICE_GAME_DEMO: '/dice-game/demo',
