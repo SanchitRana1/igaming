@@ -23,6 +23,7 @@ const GameContainer = () => {
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
   const { userData: userInfo, activeWallet } = useSelector((state) => state.user);
   const iframeRef = useRef();
+  const [iframeLoaded, setIframeLoaded] = useState(false);
 
   useEffect(() => {
     const element = document.getElementById('game-container');
@@ -97,11 +98,12 @@ const GameContainer = () => {
   //   }
   return (
     <div className="game-container" id="game-container">
-      {loading && (
-        <div className="game-loader">
-          <SBLoader />
-        </div>
-      )}
+      {loading ||
+        (!iframeLoaded && (
+          <div className="game-loader">
+            <SBLoader />
+          </div>
+        ))}
       <div className="iframe-container" ref={iframeRef}>
         {!gameData?.launch_url && error ? (
           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
@@ -113,7 +115,8 @@ const GameContainer = () => {
             title={t('casino')}
             width="100%"
             height="100%"
-            // onLoad={() => gameLoaderStatus(false)}
+            style={{ display: iframeLoaded ? 'block' : 'none' }}
+            onLoad={() => setIframeLoaded(true)}
           />
         )}
       </div>
