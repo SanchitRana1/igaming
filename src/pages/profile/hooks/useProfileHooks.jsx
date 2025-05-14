@@ -45,7 +45,7 @@ const useProfileHooks = () => {
   };
 
   const handleEmailVerify = () => {
-    dispatch(sendVerifyEmailStart());
+    dispatch(sendVerifyEmailStart({ email: userData?.email }));
   };
 
   const NumberFieldValidation = (event) => {

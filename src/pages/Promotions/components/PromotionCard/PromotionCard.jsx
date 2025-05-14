@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import convertUtcToLocal from '../../../../helpers/convertUtcToLocalTime';
 import PromotionCardWrapper from './style';
 
 const PromotionCard = ({ promotionImgSrc, dateTimeText, amountText, handleClick, slug }) => {
@@ -18,7 +19,7 @@ const PromotionCard = ({ promotionImgSrc, dateTimeText, amountText, handleClick,
 
       <Box className="text-box">
         <Typography variant="h6" className="date-time-text">
-          {dateTimeText}
+          {convertUtcToLocal(dateTimeText)}
         </Typography>
         <Typography variant="h5" className="amount-text">
           {amountText}

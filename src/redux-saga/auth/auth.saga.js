@@ -198,9 +198,9 @@ function* verifyEmailWorker(action) {
   }
 }
 
-function* sendVerifyEmailWorker() {
+function* sendVerifyEmailWorker(action) {
   try {
-    const result = yield sendVerifyEmailService();
+    const result = yield sendVerifyEmailService(action.payload);
     if (result) {
       yield put(sendVerifyEmailSuccess(result));
       openSuccessToaster({ message: translateLanguage('verficationMailSuccessFully') });

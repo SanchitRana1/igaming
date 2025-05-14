@@ -29,7 +29,9 @@ const LandingBannerSliderSection = (props) => {
                     {bannerSlider.map((bannerCard, index) => (
                       <Box className="embla__slide" key={bannerCard?.order || index}>
                         <LandingSimpleBannerSection
-                          titleText="Watch and bet on the biggest events across sports and beyond"
+                          titleText={
+                            bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
+                          }
                           btnText="Register"
                           characterImgSrc={bannerCard?.mobile_image_url}
                           bgCircle="var(--secondaryMain-1000)"
