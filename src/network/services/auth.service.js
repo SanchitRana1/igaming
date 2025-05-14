@@ -42,8 +42,8 @@ export const verifyEmailService = (data) =>
     handlerEnabled: true,
   });
 
-export const sendVerifyEmailService = () =>
-  axiosInstanceService(METHOD_TYPES.get, '/user/send-verification-mail', {
+export const sendVerifyEmailService = (data) =>
+  axiosInstanceService(METHOD_TYPES.put, '/user/send-verification-mail', data, {
     server: microServices.SERVICE_URL_1,
     handlerEnabled: true,
   });
