@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Button } from '@mui/material';
+import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 // import { CloseXIcon } from '../../../../assets/icons';
 import { clearOdds } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 
@@ -13,9 +13,9 @@ const ClearBtn = () => {
   };
 
   return (
-    <Button disabled={!bets.length} onClick={onClickClearBetsBtn} endIcon="CloseXIcon" className="clear-btn">
-      Clear
-    </Button>
+    <CustomButton buttonType="textButton" disabled={!bets.length} onClick={onClickClearBetsBtn}>
+      Clear All
+    </CustomButton>
   );
 };
 

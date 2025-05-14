@@ -17,7 +17,6 @@ import Settings from './Settings';
 import OpenBets from './OpenBets';
 import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
-import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 // import Transactions from '../../../../pages/Sportsbook/MyBets/Transactions';
 
 const CustomTabPanel = (props) => {
@@ -77,34 +76,32 @@ const Betslip = () => {
             <Divider />
 
             <Box className="clear-btn-box">
-              <CustomButton buttonType="textButton">Clear All</CustomButton>
+              <ClearBtn />
             </Box>
           </Box>
 
           <Box className="bet-slip-body">
             <Box className="bet-slip-body-inner">
-              <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : ''}`}>
+              <BetSlipCardWrapper className={`bet-slip-card-wrapper ${isCombo ? 'multiple-bets' : ''}`}>
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 ? (
                   <CustomTabPanel value={tabValue} index={2}>
                     <OpenBets />
                   </CustomTabPanel>
                 ) : null}
-                <StackField />
+                {isCombo ? <StackField /> : null}
               </BetSlipCardWrapper>
             </Box>
           </Box>
 
           <Box className="bet-slip-footer">
-            <Box className="place-bet-details-box">
+            <Box className="bet-place-list-text-wrap">
               <BetslipAmount />
-              <Box className="btn-box">
-                <ClearBtn />
-              </Box>
             </Box>
+
+            <PlaceBetBtn />
           </Box>
 
-          <PlaceBetBtn />
           {/* <ShareBets /> */}
         </>
       ) : (

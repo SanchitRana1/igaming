@@ -1,16 +1,15 @@
 import { Typography } from '@mui/material';
 import React from 'react';
 import { useSelector } from 'react-redux';
-import CurrencyIcon from '../../../../UI-kit/CurrencyIcon';
+import CurrencyName from '../../../../UI-kit/CurrencyIcon';
 
 const PotentialWin = () => {
   const potentialWin = useSelector((state) => state.sportsbook.betslip.potentialWin);
 
   return (
     <Typography component="span" className="text-right">
-      &nbsp;
-      <CurrencyIcon />
-      &nbsp;{Number(potentialWin)?.toFixed(9) || 0}
+      <CurrencyName sx={{ height: 'unset', padding: '0' }} />
+      {Number(potentialWin)?.toFixed(9) || 0}
     </Typography>
   );
 };

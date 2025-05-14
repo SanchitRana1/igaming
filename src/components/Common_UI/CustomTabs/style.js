@@ -8,7 +8,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
       backgroundColor: theme.palette.oxfordBlue.main,
       borderRadius: theme.spacing(1.5),
       padding: theme.spacing(0.25),
-      marginBottom: theme.spacing(1.75),
+      marginBottom: theme.spacing(1.25),
 
       '.MuiButtonBase-root.MuiTab-root': {
         '--tab-btn-color': theme.palette.white.main,
@@ -159,8 +159,8 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
     '&.account-tabs-wrapper, &.responsible-gambling-tabs-wrapper': {
       '.tabs-box': {
         gap: theme.spacing(1),
-      }
-    }
+      },
+    },
   },
 
   [theme.breakpoints.down('md')]: {
@@ -175,7 +175,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
-  }
+  },
 }));
 
 export default TabsWrapper;

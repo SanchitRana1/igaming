@@ -3,6 +3,18 @@ import { Box, styled } from '@mui/material';
 const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
   margin: `${theme.spacing(0)} auto`,
 
+  '.tabs-wrapper': {
+    width: '100%',
+    maxWidth: theme.layoutComponent.containerWidth,
+    margin: `${theme.spacing(1.75)} auto`,
+
+    '.tabs-box': {
+      '.MuiTabs-root': {
+        width: 'fit-content',
+      },
+    },
+  },
+
   '.sportsbook-odds-section': {
     '.sportsbook-odds-wrap': {
       '.sportsbook-odds-box': {
@@ -37,17 +49,6 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
               fontSize: theme.spacing(0.875),
               fontWeight: 400,
               lineHeight: 1.4,
-            },
-          },
-        },
-
-        '.tabs-wrapper': {
-          width: '100%',
-          margin: `${theme.spacing(1.75)} auto`,
-
-          '.tabs-box': {
-            '.MuiTabs-root': {
-              width: 'fit-content',
             },
           },
         },
@@ -222,7 +223,17 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  [theme.breakpoints.down('lg')]: {
+    '.tabs-wrapper': {
+      margin: `${theme.spacing(1.75)} auto`,
+    },
+  },
+
   [theme.breakpoints.down('md')]: {
+    '.tabs-wrapper': {
+      margin: `${theme.spacing(1)} auto`,
+    },
+
     '.sportsbook-odds-section': {
       '.sportsbook-odds-wrap': {
         '.sportsbook-odds-box': {

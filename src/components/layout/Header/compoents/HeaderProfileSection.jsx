@@ -20,6 +20,7 @@ import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
+import RewardDropdown from './RewardDropdown';
 
 const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const theme = useTheme();
@@ -66,6 +67,8 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
 
   return (
     <Box className="header-profile-wrap">
+      <RewardDropdown />
+
       {isLoggedIn ? (
         <Box className="notification-dropdown-box">
           <CustomButtonIcon onClick={handleClick}>
@@ -134,9 +137,11 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
                   </Box>
                 </MenuItem>
               ))}
-            <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate} sx={{ marginTop: '0.5rem' }}>
-              View All
-            </CustomButton>
+            <Box className="bottom-btn-box">
+              <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate}>
+                View All
+              </CustomButton>
+            </Box>
           </CustomMenu>
         </Box>
       ) : null}
