@@ -13,6 +13,7 @@ const initialState = {
   liveMatches: [],
   liveMatchesLoading: false,
   topSportMatchesLoading: false,
+  totalPage: 0,
   loadMoreTournamentMatchesLoading: {},
   searchLoading: false,
   searchLiveLoading: false,
@@ -117,7 +118,11 @@ const matchesSlice = createSlice({
     },
     getTopSportMatchesSuccess: (state, action) => {
       state.topSportMatchesLoading = false;
-      state.topSportMatches = action.payload?.matches;
+      state.topSportMatches = [
+        ...state.topSportMatches,
+        ...(action.payload?.matches?.matchesData || initialState.searchedMatches),
+      ];
+      state.totalPage = action.payload.matches.totalPage;
     },
     getTopSportMatchesFailure: (state) => {
       state.topSportMatchesLoading = false;

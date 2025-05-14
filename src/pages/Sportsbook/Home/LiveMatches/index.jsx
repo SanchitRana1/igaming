@@ -1,14 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
+import { useNavigate, useParams } from 'react-router-dom';
 import { closeEventsSocket, getLiveMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const LiveMatches = ({ matchesRef }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { sportId } = useParams();
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { liveMatches, liveMatchesLoading } = useSelector((state) => state.sportsbook.matches);
@@ -18,7 +22,9 @@ const LiveMatches = ({ matchesRef }) => {
 
   useEffect(() => {
     dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport) }));
-    matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (matchesRef) {
+      matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
 
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
@@ -29,6 +35,9 @@ const LiveMatches = ({ matchesRef }) => {
     setSelectedSport(value);
   };
 
+  const handleViewAllPAge = () => {
+    navigate(`live/${selectedSport}`);
+  };
   const linkGamesTab = useMemo(
     () =>
       filterAllSports.map((cat) => ({
@@ -49,6 +58,9 @@ const LiveMatches = ({ matchesRef }) => {
       })),
     [filterAllSports, selectedSport, liveMatches, liveMatchesLoading]
   );
+  useEffect(() => {
+    if (filterAllSports?.length > 0) setSelectedSport(Number(filterAllSports?.[0]?.sportId));
+  }, [filterAllSports]);
 
   return (
     filterAllSports?.length > 0 && (
@@ -83,6 +95,13 @@ const LiveMatches = ({ matchesRef }) => {
           useButtonTabs
           loading={liveMatchesLoading}
         />
+        {!sportId && (
+          <Box className="btn-box" display="flex" gap={2}>
+            <CustomButton buttonType="tertiary" onClick={handleViewAllPAge}>
+              View All
+            </CustomButton>
+          </Box>
+        )}
       </>
     )
   );

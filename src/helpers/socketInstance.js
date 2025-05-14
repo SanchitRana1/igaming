@@ -4,7 +4,7 @@ import socketOps from '../utils/SocketOps';
 let sportsbookManger = null;
 const sportsbookSocketInstance = () => {
   if (!sportsbookManger) {
-    const manager = socketOps.getSocketManager(config.SPORTSBOOK_SOCKET_URL);
+    const manager = socketOps.getSocketManager(config.SOCKET.SPORTSBOOK_SOCKET_URL);
     const socket = manager.socket('/public');
     sportsbookManger = socket;
   }

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import Matches from './Matches';
@@ -56,8 +56,12 @@ const SportEvent = () => {
         content:
           cat?.id === selectedCategory ? (
             <Box className="parent-accordion-box">
-              {sportsEvents &&
-                sportsEvents.length > 0 &&
+              {isSportEventLoading ? (
+                <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
+                  <CircularProgress size={32} />
+                </Box>
+              ) : (
+                sportsEvents?.length > 0 &&
                 sportsEvents.map((event, idx) => (
                   <Matches
                     key={event.id || idx}
@@ -65,7 +69,8 @@ const SportEvent = () => {
                     loading={isSportEventLoading}
                     handleTournaments={handleTournaments}
                   />
-                ))}
+                ))
+              )}
             </Box>
           ) : null,
       })),

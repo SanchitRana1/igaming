@@ -437,7 +437,7 @@ export const formatMarket = (market) => {
   //   splitMarket = true
   // }
   if (specifier) {
-    specifier.forEach((speci) => {
+    JSON.parse(specifier)?.forEach((speci) => {
       if (
         (speci?.name === 'quarternr' && speci?.type === 'integer') ||
         (speci?.name === 'score' && speci?.type === 'string') ||

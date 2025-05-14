@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { Box } from '@mui/material';
 import { getSingleEventStart } from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import Match from './Match';
-import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import SingleEventWrapper from './style';
+import BetsTableSection from '../../Casino/BetsTableSection';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();

@@ -1,27 +1,41 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
+import { useNavigate, useParams } from 'react-router-dom';
 import { closeEventsSocket, getTopSportMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
-const Prematches = ({ matchesRef, location }) => {
+const Prematches = ({ matchesRef }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { sportId } = useParams();
+  const [currentPage, setCurrentPage] = useState(1);
+
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
-  const { topSportMatches, topSportMatchesLoading } = useSelector((state) => state.sportsbook.matches);
+  const { topSportMatches, topSportMatchesLoading, totalPage } = useSelector((state) => state.sportsbook.matches);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
   const [selectedSport, setSelectedSport] = useState();
-  useEffect(() => {
-    dispatch(getTopSportMatchesStart({ isLive: false, sportId: Number(selectedSport) }));
-    matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  const totalPages = Math.ceil((totalPage || 0) / 3);
 
+  const handleLoadMore = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage((prev) => prev + 1);
+    }
+  };
+  useEffect(() => {
+    dispatch(getTopSportMatchesStart({ isLive: false, sportId: Number(selectedSport), page: currentPage }));
+    if (matchesRef) {
+      matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [dispatch, location.pathname, isLiveMatches, selectedSport]);
+  }, [dispatch, isLiveMatches, selectedSport, currentPage]);
 
   useEffect(() => {
     if (filterAllSports?.length > 0) setSelectedSport(Number(filterAllSports?.[0]?.sportId));
@@ -53,6 +67,9 @@ const Prematches = ({ matchesRef, location }) => {
       })),
     [filterAllSports, selectedSport, topSportMatches, topSportMatchesLoading]
   );
+  const handleViewAllPAge = () => {
+    navigate(`prematch/${selectedSport}`);
+  };
 
   return (
     filterAllSports?.length > 0 && (
@@ -87,6 +104,13 @@ const Prematches = ({ matchesRef, location }) => {
           useButtonTabs
           loading={topSportMatchesLoading}
         />
+        {!sportId && (
+          <Box className="btn-box" display="flex" gap={2}>
+            <CustomButton buttonType="tertiary" onClick={!sportId ? handleLoadMore : handleViewAllPAge}>
+              View All
+            </CustomButton>
+          </Box>
+        )}
       </>
     )
   );

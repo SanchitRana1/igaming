@@ -27,6 +27,8 @@ const Referral = lazy(() => import('@page/Referrals'));
 const ResponsibleGambling = lazy(() => import('@page/ResponsibleGambling/index'));
 const SingleEvent = lazy(() => import('../pages/Sportsbook/SingleEvent'));
 const SportsEvent = lazy(() => import('../pages/Sportsbook/SportsEvent'));
+const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
+const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
@@ -203,6 +205,20 @@ const routesList = [
     // component: SportsbookMarkets,
     path: SPORT_ROUTES.SPORTSBOOK_TOURNAMENTS,
     component: SportsEvent,
+    isPrivate: false,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: SPORT_ROUTES.PREMATCH,
+    component: PrematchEvent,
+    isPrivate: false,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: SPORT_ROUTES.LIVE,
+    component: LiveEvent,
     isPrivate: false,
     showHeader: false,
     showFooter: false,

@@ -1,12 +1,11 @@
-import decompressSocketData from './decompressSocketData';
+import { decodeSocketData } from './decompressSocketData';
 import { logData } from './helper';
 import { updateDashboardMatches } from './sportsBookHelper';
 import logging from '../utils/Logging';
 
 // const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
 const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
-  const decompressedData = await decompressSocketData(data);
-  // console.log(decompressedData, 'decompressedData')
+  const decompressedData = await decodeSocketData(data);
   //
   if (logging.sportsbookLog) {
     logData(decompressedData.data);
@@ -33,7 +32,7 @@ const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
   if (updateData) {
     // eslint-disable-next-line no-param-reassign
     msgNumber.current = +decompressedData.data.messageNumber;
-
+    console.log();
     if (decompressedData.data.type !== 'transition') {
       setterFunc((currentMatch) => {
         const updatedMatch = updateDashboardMatches(currentMatch, decompressedData.data);
@@ -55,11 +54,11 @@ const disableMarketAndOutcomes = (market) => {
 const singleEventdisableMarketAndOutcomes = ({ markets, marketIds }) => {
   const tempMarkets = { ...markets };
   for (let marketCount = 0; marketCount < marketIds.length; marketCount += 1) {
-    const marketId = marketIds[ marketCount ];
-    const market = { ...tempMarkets[ marketId ] };
+    const marketId = marketIds[marketCount];
+    const market = { ...tempMarkets[marketId] };
     market.status = 'inactive';
     market.outcome = market?.outcome.map((odd) => ({ ...odd, active: false }));
-    tempMarkets[ marketId ] = market;
+    tempMarkets[marketId] = market;
   }
   return tempMarkets;
 };

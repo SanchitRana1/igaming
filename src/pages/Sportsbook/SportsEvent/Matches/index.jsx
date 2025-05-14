@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Box, Grid } from '@mui/material';
+import { Box, CircularProgress, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import Match from '../../Home/Matches/Match';
-import MatchLoader from '../../SingleEvent/Match/MatchLoader';
 // import MatchLoaderCard from '../../Home/Matches/MatchLoaderCard';
 
 const Matches = ({ matches = {}, loading = false, filterType, handleTournaments }) => {
@@ -58,7 +57,13 @@ const Matches = ({ matches = {}, loading = false, filterType, handleTournaments 
                       onChange={() => handleToggle(tournamentPanelId, tournament, true)}
                       titleText={tournament?.tournamentName?.[i18n.language]}
                       accordionContent={
-                        loading ? <MatchLoader /> : <Match filterType={filterType} matchArray={tournament?.matches} />
+                        loading ? (
+                          <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
+                            <CircularProgress size={32} />
+                          </Box>
+                        ) : (
+                          <Match filterType={filterType} matchArray={tournament?.matches} />
+                        )
                       }
                     />
                   </React.Fragment>

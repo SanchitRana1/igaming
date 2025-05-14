@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import MatchDetail from './MatchDetail';
 import sportsbookSocketInstance from '../../../../helpers/socketInstance';
-import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../../../../utils/socket.config';
 import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
 
 const MatchContent = ({ match, filterType }) => {
@@ -14,8 +13,8 @@ const MatchContent = ({ match, filterType }) => {
 
   useEffect(() => {
     const socket = sportsbookSocketInstance();
-    const matchRoomId = `${isLive ? dashboardLiveMatchEvent : dashboardPreMatchEvent}/${match?.sportId}${match?.tournaments?.tournamentId}${match?.matchId}`;
-    const socketPayload = JSON.stringify([matchRoomId]);
+    const matchRoomId = `${match?.sportId}-${match?.tournamentId}-${match?.matchId}`;
+    const socketPayload = matchRoomId;
     socket.emit('joinroom', socketPayload, () => {});
     socket.on(matchRoomId, (data) => {
       dashboardSocketHandler(data, setMatchDetails, msgNumber, filterType);

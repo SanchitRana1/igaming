@@ -121,7 +121,7 @@ function* topSportMatchesWorker(action) {
       if (action.payload?.isLive) {
         yield put(getLiveMatchesSuccess({ matches: data?.matchesData || [] }));
       } else {
-        yield put(getTopSportMatchesSuccess({ matches: data?.matchesData || [] }));
+        yield put(getTopSportMatchesSuccess({ matches: data || [] }));
       }
     }
   } catch {

@@ -53,7 +53,6 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       setMatchMarket((current) => ({ ...current, markets }));
     }
   }, [isConnectionActive]);
-  console.log('matchMarket', matchMarket);
 
   useEffect(() => {
     matchTransition.current = 0;
@@ -243,7 +242,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
             <CustomTabs
               tabs={linkGamesTab}
               tabPanels={linkGamesTabPanel}
-              defaultValue={6}
+              defaultValue={linkGamesTab.length > 0 ? linkGamesTab[0]?.value : '0'}
               onChange={handleCategoryChange}
               useButtonTabs
               loading={marketLoading}
