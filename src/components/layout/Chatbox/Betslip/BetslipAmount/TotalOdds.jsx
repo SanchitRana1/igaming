@@ -8,11 +8,11 @@ const TotalOdds = () => {
   return (
     <Collapse in={isCombo} unmountOnExit mountOnEnter>
       <Box className="text-box">
-        <Typography variant="subtitle1" className="text-1">
+        <Typography component="span" className="text-left">
           Odds
         </Typography>
-        <Typography variant="subtitle2" className="text-2">
-          &nbsp;{Number(totalOdds) || 0}
+        <Typography component="span" className="text-right">
+          {Number(totalOdds) || 0}
         </Typography>
       </Box>
     </Collapse>

@@ -5,8 +5,8 @@ import { setComboStake } from '../../../../redux-saga/sportsbook/betslip/betslip
 import { validateBetAmountWithDecimal } from '../../../../utils/formValidation';
 // import { ComboBetAmountField } from '../style';
 // import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
-import CurrencyIcon from '../../../UI-kit/CurrencyIcon';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
+import CurrencyName from '../../../UI-kit/CurrencyIcon';
 
 const StackField = () => {
   const dispatch = useDispatch();
@@ -34,7 +34,7 @@ const StackField = () => {
           InputProps={{
             endAdornment: (
               <InputAdornment position="start">
-                <CurrencyIcon />
+                <CurrencyName />
               </InputAdornment>
             ),
           }}

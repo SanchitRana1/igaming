@@ -109,17 +109,18 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       flexGrow: '1',
       overflowY: 'auto',
       zIndex: 0,
+      padding: theme.spacing(0, 0.75, 1, 0.75),
       margin: `${theme.spacing(0)} auto`,
       position: 'relative',
-      // scrollbarWidth: 'none',
+      scrollbarWidth: 'none',
 
       '.bet-slip-body-inner': {
+        borderRadius: theme.spacing(0.5),
         display: 'flex',
         justifyContent: 'flex-start',
         alignItems: 'flex-start',
         flexDirection: 'column',
         gap: theme.spacing(0.75),
-        padding: theme.spacing(0, 0.75, 1, 0.75),
       },
     },
 

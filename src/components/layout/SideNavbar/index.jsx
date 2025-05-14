@@ -19,6 +19,7 @@ import CustomTooltip from '../../Common_UI/CustomTooltip';
 import MyProfileDropdown from './components/MyProfileDropdown';
 import { formatName } from '../../../helpers/helper';
 import SportsBookSidebar from '../SideNavbarSportsBook';
+import RaceSection from '../../Common_Sections/RaceSection';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -86,7 +87,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 </CustomButton>
                 <CustomButton
                   onClick={handleSportRedirection}
-                  className={location.pathname === '/sports' ? 'active' : ''}
+                  className={location.pathname === '/sportsbook' ? 'active' : ''}
                 >
                   Sports
                 </CustomButton>
@@ -213,61 +214,12 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               {isSideNavbarOpen ? (
                 <>
                   <Box className="race-wrap">
-                    <Box className="race-box">
-                      <Box className="img-box">
-                        <img src={sideNavBarContent.dashboardImg} alt="Img" />
-                      </Box>
-                      <Box className="text-box">
-                        <Typography variant="h5" className="title-text">
-                          $20,000
-                        </Typography>
-                        <Typography variant="h6" className="subtitle-text">
-                          Weekly Raffle
-                        </Typography>
-                      </Box>
-
-                      <Typography component="span" className="time-counter">
-                        3 Days
-                      </Typography>
-                    </Box>
+                    <RaceSection />
                   </Box>
 
                   <Box className="race-wrap">
-                    <Box className="race-box">
-                      <Box className="img-box">
-                        <img src={sideNavBarContent.dashboardImg} alt="Img" />
-                      </Box>
-                      <Box className="text-box">
-                        <Typography variant="h5" className="title-text">
-                          $20,000
-                        </Typography>
-                        <Typography variant="h6" className="subtitle-text">
-                          Weekly Race
-                        </Typography>
-                      </Box>
-
-                      <Typography component="span" className="time-counter">
-                        2 Days
-                      </Typography>
-                    </Box>
-
-                    <Box className="race-box">
-                      <Box className="img-box">
-                        <img src={sideNavBarContent.dashboardImg} alt="Img" />
-                      </Box>
-                      <Box className="text-box">
-                        <Typography variant="h5" className="title-text">
-                          $20,000
-                        </Typography>
-                        <Typography variant="h6" className="subtitle-text">
-                          Monthly Race
-                        </Typography>
-                      </Box>
-
-                      <Typography component="span" className="time-counter">
-                        2 Days
-                      </Typography>
-                    </Box>
+                    <RaceSection />
+                    <RaceSection />
                   </Box>
                 </>
               ) : null}
