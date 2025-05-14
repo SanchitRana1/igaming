@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { closeEventsSocket, getLiveMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -53,10 +53,28 @@ const LiveMatches = ({ matchesRef }) => {
   return (
     filterAllSports?.length > 0 && (
       <>
-        <DiamondIcon />
-        <Typography variant="h6" className="heading-text">
-          LIVE
-        </Typography>
+        <Box className="heading-wrap">
+          <Box className="heading-text-box">
+            <Box className="icon-box">
+              <DiamondIcon />
+            </Box>
+            <Typography variant="h2" className="heading-text">
+              Live
+            </Typography>
+          </Box>
+
+          {/* <Box className="heading-btn-box">
+            <CustomButton buttonType="textButton" onClick={handleViewAll}>
+              View All
+            </CustomButton>
+
+            <Box className="slider-btn-box">
+              <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
+              <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
+            </Box>
+          </Box> */}
+        </Box>
+
         <CustomTabs
           tabs={linkGamesTab}
           tabPanels={linkGamesTabPanel}

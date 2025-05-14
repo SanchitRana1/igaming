@@ -1,12 +1,31 @@
+import { Box } from '@mui/material';
 import React from 'react';
 import { useSelector } from 'react-redux';
 
-const CurrencyIcon = () => {
+const CurrencyName = ({ sx }) => {
   const activeWallet = useSelector((state) => state.user.activeWallet);
   const displayInFiat = useSelector((state) => state.user.displayInFiat);
   const activeFiatWallet = useSelector((state) => state.user.activeFiatWallet);
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  return <>{(displayInFiat ? activeFiatWallet?.Currency?.code : activeWallet?.Currency?.code) || ''}</>;
+  return (
+    <Box
+      sx={{
+        width: 'auto',
+        height: '2.5rem',
+        color: 'rgb(255, 167, 38)',
+        fontSize: '0.75rem',
+        fontWeight: '500',
+        lineHeight: '1',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: '0.625rem',
+        ...sx,
+      }}
+    >
+      {(displayInFiat ? activeFiatWallet?.Currency?.code : activeWallet?.Currency?.code) || ''}
+    </Box>
+  );
 };
 
-export default CurrencyIcon;
+export default CurrencyName;

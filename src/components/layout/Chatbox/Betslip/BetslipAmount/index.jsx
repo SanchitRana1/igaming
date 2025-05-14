@@ -14,12 +14,13 @@ const BetslipAmount = () => (
     </Box>
 
     <Box className="text-box">
-      <Typography variant="subtitle1" className="text-1">
+      <Typography component="span" className="text-left">
         Est. Payout
       </Typography>
       <PotentialWin />
-      <TotalOdds />
     </Box>
+
+    <TotalOdds />
   </>
 );
 
