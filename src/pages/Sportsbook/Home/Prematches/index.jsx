@@ -13,66 +13,74 @@ const Prematches = ({ matchesRef }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { sportId } = useParams();
+
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedSport, setSelectedSport] = useState(null);
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
-  const { topSportMatches, topSportMatchesLoading, totalPage } = useSelector((state) => state.sportsbook.matches);
+  const {
+    topSportMatches,
+    topSportMatchesLoading,
+    // totalPage
+  } = useSelector((state) => state.sportsbook.matches);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
-  const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
-  const [selectedSport, setSelectedSport] = useState();
-  const totalPages = Math.ceil((totalPage || 0) / 3);
 
-  const handleLoadMore = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage((prev) => prev + 1);
-    }
-  };
+  const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
+  // const totalPages = Math.ceil((totalPage || 0) / 3);
+
+  // Set initial selected sport when filterAllSports is available
   useEffect(() => {
-    dispatch(getTopSportMatchesStart({ isLive: false, sportId: Number(selectedSport), page: currentPage }));
-    if (matchesRef) {
-      matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (filterAllSports.length && !selectedSport) {
+      setSelectedSport(filterAllSports[0].sportId);
     }
+  }, [filterAllSports, selectedSport]);
+
+  // Fetch matches on selectedSport or currentPage change
+  useEffect(() => {
+    if (selectedSport) {
+      dispatch(getTopSportMatchesStart({ isLive: false, sportId: selectedSport, page: currentPage }));
+
+      if (matchesRef) {
+        matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }
+    }
+
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [dispatch, isLiveMatches, selectedSport, currentPage]);
-
-  useEffect(() => {
-    if (filterAllSports?.length > 0) setSelectedSport(Number(filterAllSports?.[0]?.sportId));
-  }, [filterAllSports]);
+  }, [selectedSport, currentPage]);
 
   const handleSportOnChange = (index, value) => {
     setSelectedSport(value);
+    setCurrentPage(1); // reset pagination when switching tabs
+  };
+
+  const handleViewAllPage = () => {
+    navigate(`prematch/${selectedSport}`);
   };
 
   const linkGamesTab = useMemo(
     () =>
       filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
-        value: Number(cat?.sportId),
-        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="images" /> : '',
+        value: cat?.sportId,
+        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="sport icon" /> : '',
         count: cat?.starting_soon_match_count,
       })),
     [filterAllSports, i18n.language]
   );
-
+  console.log(topSportMatches);
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({
-        content:
-          Number(cat.sportId) === selectedSport ? (
-            <Matches matches={topSportMatches} loading={topSportMatchesLoading} />
-          ) : null,
-        value: Number(cat.sportId),
+        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} />,
+        value: cat.sportId,
       })),
-    [filterAllSports, selectedSport, topSportMatches, topSportMatchesLoading]
+    [filterAllSports, topSportMatches, topSportMatchesLoading]
   );
-  const handleViewAllPAge = () => {
-    navigate(`prematch/${selectedSport}`);
-  };
 
   return (
-    filterAllSports?.length > 0 && (
+    filterAllSports.length > 0 && (
       <>
         <Box className="heading-wrap">
           <Box className="heading-text-box">
@@ -83,30 +91,21 @@ const Prematches = ({ matchesRef }) => {
               Pre Matches
             </Typography>
           </Box>
-
-          {/* <Box className="heading-btn-box">
-            <CustomButton buttonType="textButton" onClick={handleViewAll}>
-              View All
-            </CustomButton>
-
-            <Box className="slider-btn-box">
-              <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
-              <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
-            </Box>
-          </Box> */}
         </Box>
 
         <CustomTabs
           tabs={linkGamesTab}
           tabPanels={linkGamesTabPanel}
           defaultValue={selectedSport}
+          value={selectedSport} // make it a controlled tab
           onChange={handleSportOnChange}
           useButtonTabs
           loading={topSportMatchesLoading}
         />
+
         {!sportId && (
           <Box className="btn-box" display="flex" gap={2}>
-            <CustomButton buttonType="tertiary" onClick={!sportId ? handleLoadMore : handleViewAllPAge}>
+            <CustomButton buttonType="tertiary" onClick={handleViewAllPage}>
               View All
             </CustomButton>
           </Box>

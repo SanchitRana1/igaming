@@ -118,10 +118,7 @@ const matchesSlice = createSlice({
     },
     getTopSportMatchesSuccess: (state, action) => {
       state.topSportMatchesLoading = false;
-      state.topSportMatches = [
-        ...state.topSportMatches,
-        ...(action.payload?.matches?.matchesData || initialState.searchedMatches),
-      ];
+      state.topSportMatches = action.payload?.matches?.matchesData || initialState.searchedMatches;
       state.totalPage = action.payload.matches.totalPage;
     },
     getTopSportMatchesFailure: (state) => {
