@@ -4,6 +4,7 @@ import { Box, InputAdornment, Typography } from '@mui/material';
 // import CustomTextField  from '@components/Common_UI/CustomTextField';
 // import CurrencyIcon from '../../../../UI-kit/CurrencyIcon';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
+import CurrencyName from '../../../../UI-kit/CurrencyIcon';
 
 const BetField = ({ addStake, index, bet }) => {
   const displayInFiat = useSelector((state) => state.user.displayInFiat);
@@ -33,6 +34,8 @@ const BetField = ({ addStake, index, bet }) => {
           endAdornment: (
             <InputAdornment position="end">
               <Box className="icon-box">
+                <CurrencyName />
+
                 {/* {currencyIcon || <img src="/assets/images/stock-images/currency-icon.webp" alt="Currency" />} */}
               </Box>
             </InputAdornment>

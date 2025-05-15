@@ -2,8 +2,7 @@ import React from 'react';
 // import '../SideNavbarStyle.scss';
 import { motion } from 'framer-motion';
 import { Box } from '@mui/material';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import CustomAccordion from '../../../../Common_UI/CustomAccordion/CustomAccordion';
 import DotIcon from '../../../../../assets/icons/Dot';
@@ -17,18 +16,9 @@ const slideVariants = {
 
 const TournamentDropdown = (props) => {
   const { sport, isSideNavbarOpen, expanded, onChange, titleText, tournaments } = props;
-  // const { t, expandedPanels, handleChange } = useLanguageSelectorHooks();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
+
   const { i18n } = useTranslation();
 
-  const handleCheckboxChange = (tournament) => {
-    if (location.pathname !== '/sportsbook') {
-      navigate(isLiveMatches ? '/sportsbook/live' : '/sportsbook');
-    }
-    navigate(`/sportsbook/tournaments/${tournament?.tournamentId}`);
-  };
   return (
     <CustomAccordion
       expanded={expanded}
@@ -59,9 +49,9 @@ const TournamentDropdown = (props) => {
               component="li"
               className="list-item"
               key={tournament.tournamentId}
-              onClick={() => handleCheckboxChange(tournament)}
+              // onClick={() => handleCheckboxChange(tournament)}
             >
-              <NavLink className="nav-link">
+              <NavLink to={`/sportsbook/tournaments/${tournament?.tournamentId}`} className="nav-link">
                 <CustomTooltip placement="right" title={tournament?.tournamentName?.en}>
                   <Box component="span" className="icon-box">
                     {tournament?.iconUrl}

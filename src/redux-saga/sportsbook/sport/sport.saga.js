@@ -81,17 +81,15 @@ function* sportEventWorker(action) {
 function* getTournamentEventWorker(action) {
   try {
     const data = yield getTournamentEventService(action.payload);
-
-    if (data) {
+    if (data?.rows?.length) {
       yield put(getTournamentEventSuccess(data.rows));
-    }
-    if (!data) {
+    } else {
       // yield put(showErrorMessage({ msg: error.message }));
-      yield put(getTournamentEventFailure());
+      yield put(getTournamentEventFailure(action.payload));
     }
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
-    yield put(getTournamentEventFailure());
+    yield put(getTournamentEventFailure(action.payload));
   }
 }
 

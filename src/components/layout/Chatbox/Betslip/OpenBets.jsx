@@ -11,7 +11,7 @@ import { checkIs2Column, getOddName } from '../../../../helpers/sportsBookHelper
 import OutcomePrice from '../../../../pages/Sportsbook/shared/OutcomePrice';
 // import { CheckOnlyIcon, CloseXIcon, CopyIcon } from '../../../../assets/icons';
 import notify from '../../../../helpers/notify.helpers';
-import CashoutBtn from '../../../../pages/Sportsbook/OldCode/MyBets/CashoutBtn';
+// import CashoutBtn from '../../../../pages/Sportsbook/OldCode/MyBets/CashoutBtn';
 import OpenBetsLoader from './OpenBetLoader';
 
 const OpenBets = () => {
@@ -210,9 +210,9 @@ const OpenBets = () => {
                     </Typography>
                   ) : null}
                   <Box className="cashout-button-container">
-                    {transaction.settlementStatus === BET_FILTER.IN_GAME ? (
+                    {/* {transaction.settlementStatus === BET_FILTER.IN_GAME ? (
                       <CashoutBtn handleCashout={handleCashout} betslipId={transaction?.betslipId} t={t} />
-                    ) : null}
+                    ) : null} */}
                     <Button
                       onClick={() => copyBetslipId(transaction?.betslipId, false)}
                       endIcon="CopyIcon"

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Accordion, AccordionSummary, Box, Skeleton, SvgIcon } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 // import TournamentList from '../TournamentList';
 import {
   getSportsAllStart,
@@ -25,9 +25,6 @@ const Sports = ({ isSideNavbarOpen }) => {
   const dispatch = useDispatch();
   const { sports, allSports, loading, selectedSport } = useSelector((state) => state.sportsbook.sport);
   const { i18n, t } = useTranslation();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
 
   // Local state to control "AllSportsViewAll" accordion expand/collapse
   const [isAllSportsExpanded, setIsAllSportsExpanded] = useState(false);
@@ -36,14 +33,6 @@ const Sports = ({ isSideNavbarOpen }) => {
     dispatch(getSportsStart());
     dispatch(getSportsAllStart());
   }, [dispatch]);
-
-  const handleSportOnChange = (sportId) => {
-    dispatch(setSelectedSport({ selectedSport: sportId }));
-    if (location.pathname !== '/sportsbook') {
-      navigate(isLiveMatches ? '/sportsbook/live' : '/sportsbook');
-    }
-    navigate(`/sportsbook/sports/${sportId}`);
-  };
 
   const handleAllSportsToggle = () => {
     setIsAllSportsExpanded((prev) => !prev);
@@ -118,9 +107,9 @@ const Sports = ({ isSideNavbarOpen }) => {
                   component="li"
                   className="list-item"
                   key={sport?.sportId}
-                  onClick={() => handleSportOnChange(sport?.sportId)}
+                  // onClick={() => handleSportOnChange(sport?.sportId)}
                 >
-                  <NavLink className="nav-link">
+                  <NavLink to={`/sportsbook/sports/${sport?.sportId}`} className="nav-link">
                     <CustomTooltip
                       placement="right"
                       title={sport?.sportName?.[i18n.language]}

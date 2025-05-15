@@ -27,7 +27,7 @@ const Matches = ({ matches = {}, loading = false, filterType }) => {
       ...prev,
       [panelId]: !prev[panelId],
     }));
-    if ((!tournament?.matches || tournament?.matches.length === 0) && shouldFetch) {
+    if ((!tournament?.matches || tournament?.matches?.length === 0) && shouldFetch) {
       dispatch(getTournamentEventStart({ tournamentId }));
     }
   };
@@ -53,7 +53,7 @@ const Matches = ({ matches = {}, loading = false, filterType }) => {
           panelId={countryPanelId}
           expanded={!!expandedPanels[countryPanelId]}
           onChange={() => handleToggle(countryPanelId, null, false)}
-          titleText={matches?.countryName?.en}
+          titleText={matches?.countryName?.[i18n?.language || 'en']}
           accordionContent={
             <Box className="child-accordion-box">
               {matches.Tournaments.map((tournament) => {
@@ -72,8 +72,10 @@ const Matches = ({ matches = {}, loading = false, filterType }) => {
                           <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
                             <CircularProgress size={32} />
                           </Box>
-                        ) : (
+                        ) : tournament?.matches?.length > 0 ? (
                           <Match filterType={filterType} matchArray={tournament?.matches} />
+                        ) : (
+                          <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
                         )
                       }
                     />
