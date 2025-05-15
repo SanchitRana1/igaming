@@ -207,7 +207,7 @@ const GeneralDetails = () => {
         enableReinitialize
         initialValues={renderSocialInitialValue}
         validationSchema={renderEmailSchema}
-        onSubmit={() => handleEmailVerify()}
+        onSubmit={(values) => handleEmailVerify(values)}
       >
         {({ values, handleChange, handleBlur }) => (
           <Form autoComplete="off">

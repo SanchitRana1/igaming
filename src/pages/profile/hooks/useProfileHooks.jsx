@@ -44,8 +44,8 @@ const useProfileHooks = () => {
     dispatch(updateProfileStart(payload));
   };
 
-  const handleEmailVerify = () => {
-    dispatch(sendVerifyEmailStart({ email: userData?.email }));
+  const handleEmailVerify = (values) => {
+    dispatch(sendVerifyEmailStart({ email: userData?.email || values?.email }));
   };
 
   const NumberFieldValidation = (event) => {
