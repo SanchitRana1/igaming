@@ -28,14 +28,12 @@ const Prematches = ({ matchesRef }) => {
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
   // const totalPages = Math.ceil((totalPage || 0) / 3);
 
-  // Set initial selected sport when filterAllSports is available
   useEffect(() => {
     if (filterAllSports.length && !selectedSport) {
       setSelectedSport(filterAllSports[0].sportId);
     }
   }, [filterAllSports, selectedSport]);
 
-  // Fetch matches on selectedSport or currentPage change
   useEffect(() => {
     if (selectedSport) {
       dispatch(getTopSportMatchesStart({ isLive: false, sportId: selectedSport, page: currentPage }));
@@ -52,7 +50,7 @@ const Prematches = ({ matchesRef }) => {
 
   const handleSportOnChange = (index, value) => {
     setSelectedSport(value);
-    setCurrentPage(1); // reset pagination when switching tabs
+    setCurrentPage(1);
   };
 
   const handleViewAllPage = () => {
@@ -69,7 +67,6 @@ const Prematches = ({ matchesRef }) => {
       })),
     [filterAllSports, i18n.language]
   );
-  console.log(topSportMatches);
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({

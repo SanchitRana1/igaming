@@ -1,63 +1,74 @@
 import React, { useState } from 'react';
 import { Box, CircularProgress, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import Match from '../../Home/Matches/Match';
-// import MatchLoaderCard from '../../Home/Matches/MatchLoaderCard';
+import { getTournamentEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
 
-const Matches = ({ matches = {}, loading = false, filterType, handleTournaments }) => {
-  // const isMobile = useMediaQuery('(max-width: 767px)');
+const Matches = ({ matches = {}, loading = false, filterType }) => {
   const { i18n } = useTranslation();
+  const dispatch = useDispatch();
 
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
     matches?.Tournaments?.forEach((tournament) => {
-      initialState[`panel_${tournament?.tournamentId}`] = true;
+      initialState[`panel_${tournament?.tournamentId}`] = false;
     });
     return initialState;
   });
 
-  const handleToggle = (panelId, tournament, isfetch) => {
+  const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
+
+  const handleToggle = (panelId, tournament, shouldFetch) => {
+    const tournamentId = tournament?.tournamentId;
+
     setExpandedPanels((prev) => ({
       ...prev,
       [panelId]: !prev[panelId],
     }));
-    if (tournament?.matches?.length > 0) return;
-    if (isfetch) {
-      const id = tournament?.tournamentId;
-      handleTournaments(id);
+    if ((!tournament?.matches || tournament?.matches.length === 0) && shouldFetch) {
+      dispatch(getTournamentEventStart({ tournamentId }));
     }
   };
+
+  // useEffect(() => {
+  //   matches?.Tournaments?.forEach((tournament) => {
+  //     const panelId = `panel_${tournament?.tournamentId}`;
+  //     if (tournament?.matches?.length > 0 && !expandedPanels[panelId]) {
+  //       setExpandedPanels((prev) => ({
+  //         ...prev,
+  //         [panelId]: prev[panelId],
+  //       }));
+  //     }
+  //   });
+  // }, [matches?.Tournaments]);
 
   const countryPanelId = `panel_country_${matches?.countryId}`;
 
   return (
     <>
-      {/* {loading &&
-        [...Array(isMobile ? 4 : 12).keys()].map((item) => (
-          <MatchLoaderCard key={item} />
-        ))} */}
-
       {matches?.Tournaments?.length > 0 ? (
         <CustomAccordion
           panelId={countryPanelId}
           expanded={!!expandedPanels[countryPanelId]}
-          onChange={() => handleToggle(countryPanelId)}
+          onChange={() => handleToggle(countryPanelId, null, false)}
           titleText={matches?.countryName?.en}
           accordionContent={
             <Box className="child-accordion-box">
               {matches.Tournaments.map((tournament) => {
                 const tournamentPanelId = `panel_${tournament?.tournamentId}`;
+                const isLoading = tournamentLoading[tournament.tournamentId];
 
                 return (
                   <React.Fragment key={tournament.tournamentId}>
                     <CustomAccordion
                       panelId={tournamentPanelId}
-                      // expanded={!!expandedPanels[tournamentPanelId]}
+                      expanded={!!expandedPanels[tournamentPanelId]}
                       onChange={() => handleToggle(tournamentPanelId, tournament, true)}
                       titleText={tournament?.tournamentName?.[i18n.language]}
                       accordionContent={
-                        loading ? (
+                        isLoading ? (
                           <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
                             <CircularProgress size={32} />
                           </Box>
@@ -74,7 +85,6 @@ const Matches = ({ matches = {}, loading = false, filterType, handleTournaments 
         />
       ) : null}
 
-      {/* No Data */}
       {!loading && (!matches?.Tournaments || matches.Tournaments.length === 0) && (
         <Grid lg={12} sm={12} container justifyContent="center">
           {/* <NoDataFound tKey="SBhome.MATCHES_NOT_FOUND" /> */}

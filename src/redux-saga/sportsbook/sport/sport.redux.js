@@ -7,6 +7,7 @@ const initialState = {
   sports: [],
   selectedSport: 0,
   sportsEvents: [],
+  tournamentLoading: {},
   isSportEventLoading: false,
   isSportEventError: false,
   allSports: [],
@@ -55,17 +56,22 @@ const sportSlice = createSlice({
     setSelectedSport: (state, action) => {
       state.selectedSport = action.payload?.selectedSport;
     },
-    getTournamentEventStart: (state) => {
-      state.getTournamentEventLoading = true;
+    getTournamentEventStart: (state, action) => {
+      const id = action.payload.tournamentId;
+      state.tournamentLoading = {
+        ...state.tournamentLoading,
+        [id]: true,
+      };
     },
     getTournamentEventSuccess: (state, action) => {
-      state.isSportEventLoading = false;
       const payloadMatches = action.payload;
       const payloadTournamentId = payloadMatches[0]?.tournaments?.tournamentId;
+      if (!payloadTournamentId) return;
 
-      if (!payloadTournamentId) {
-        return;
-      }
+      state.tournamentLoading = {
+        ...state.tournamentLoading,
+        [payloadTournamentId]: false,
+      };
 
       state.sportsEvents = state.sportsEvents.map((event) => {
         const updatedTournaments = event.Tournaments.map((tournament) => {
@@ -85,25 +91,31 @@ const sportSlice = createSlice({
         };
       });
     },
-    getTournamentEventFailure: (state) => {
-      state.isSportEventLoading = false;
+    getTournamentEventFailure: (state, action) => {
+      const id = action.payload?.tournamentId;
+      if (id) {
+        state.tournamentLoading = {
+          ...state.tournamentLoading,
+          [id]: false,
+        };
+      }
     },
   },
 });
 
 export const {
   getSportsStart,
+  getSportsSuccess,
+  getSportsFailure,
+  getSportsAllStart,
   getSportsAllSuccess,
   getSportsAllFailure,
-  getSportsAllStart,
   getSportsEventStart,
+  getSportsEventSuccess,
+  getSportsEventFailure,
   getTournamentEventStart,
   getTournamentEventSuccess,
   getTournamentEventFailure,
-  getSportsEventSuccess,
-  getSportsEventFailure,
-  getSportsSuccess,
-  getSportsFailure,
   setSelectedSport,
 } = sportSlice.actions;
 

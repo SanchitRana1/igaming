@@ -63,12 +63,7 @@ const SportEvent = () => {
               ) : (
                 sportsEvents?.length > 0 &&
                 sportsEvents.map((event, idx) => (
-                  <Matches
-                    key={event.id || idx}
-                    matches={event}
-                    loading={isSportEventLoading}
-                    handleTournaments={handleTournaments}
-                  />
+                  <Matches key={event.id || idx} matches={event} handleTournaments={handleTournaments} />
                 ))
               )}
             </Box>
