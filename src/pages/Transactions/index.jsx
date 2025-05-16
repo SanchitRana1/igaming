@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useMemo } from 'react';
-import { Box, useMediaQuery, Pagination, Grid, useTheme } from '@mui/material';
+import { Box, useMediaQuery, Grid, useTheme } from '@mui/material';
 import { LocalizationProvider, DesktopDatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
@@ -13,6 +13,7 @@ import TransactionWrapper from './style';
 import CommonWrapper from '../style';
 import DepositDetails from './components/DepositDetails';
 import useTransactions from './hooks/useTransactions';
+import CustomPagination from '../../components/Common_UI/CustomPagination/CustomPagination';
 
 const TransactionsSection = () => {
   const theme = useTheme();
@@ -110,15 +111,12 @@ const TransactionsSection = () => {
             />
           </Box>
 
-          <Box className="pagination-wrapper" sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-            <Pagination
-              disabled={userTransactionLoading || !transactions.length}
-              count={totalPages}
-              color="primary"
-              page={page}
-              onChange={handlePageChange}
-            />
-          </Box>
+          <CustomPagination
+            count={totalPages}
+            page={page}
+            onChange={handlePageChange}
+            disabled={userTransactionLoading || !transactions.length}
+          />
         </Box>
       </TransactionWrapper>
     </CommonWrapper>

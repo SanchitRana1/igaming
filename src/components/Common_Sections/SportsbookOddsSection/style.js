@@ -24,33 +24,35 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
 
         '.back-btn-content-box': {
           width: '100%',
+          maxWidth: theme.layoutComponent.containerWidth,
+          margin: `${theme.spacing(0)} auto`,
           display: 'flex',
           justifyContent: 'flex-start',
           alignItems: 'center',
           gap: theme.spacing(0.75),
 
-          '.text-box': {
-            width: '100%',
-            display: 'flex',
-            justifyContent: 'flex-start',
-            alignItems: 'flex-start',
-            flexDirection: 'column',
-            gap: theme.spacing(0.5),
+          // '.text-box': {
+          //   width: '100%',
+          //   display: 'flex',
+          //   justifyContent: 'flex-start',
+          //   alignItems: 'flex-start',
+          //   flexDirection: 'column',
+          //   gap: theme.spacing(0.5),
 
-            '.heading-text': {
-              color: theme.palette.white.main,
-              fontSize: theme.spacing(1.25),
-              fontWeight: 600,
-              lineHeight: 1.4,
-            },
+          //   '.heading-text': {
+          //     color: theme.palette.white.main,
+          //     fontSize: theme.spacing(1.25),
+          //     fontWeight: 600,
+          //     lineHeight: 1.4,
+          //   },
 
-            '.para-text': {
-              color: theme.palette.white.main,
-              fontSize: theme.spacing(0.875),
-              fontWeight: 400,
-              lineHeight: 1.4,
-            },
-          },
+          //   '.para-text': {
+          //     color: theme.palette.white.main,
+          //     fontSize: theme.spacing(0.875),
+          //     fontWeight: 400,
+          //     lineHeight: 1.4,
+          //   },
+          // },
         },
 
         '.MuiAccordion-root.accordion': {

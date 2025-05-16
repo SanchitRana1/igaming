@@ -11,21 +11,21 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
 
         '.MuiAccordion-root.accordion': {
           '.accordion-header': {
-            backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.5)`,
+            // backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.5)`,
             padding: theme.spacing(0),
 
             '.MuiAccordionSummary-content': {
               position: 'relative',
 
-              '&::before': {
-                content: "''",
-                width: '3px',
-                height: '100%',
-                backgroundColor: theme.palette.primary.main,
-                position: 'absolute',
-                top: theme.spacing(0),
-                left: theme.spacing(0),
-              },
+              // '&::before': {
+              //   content: "''",
+              //   width: '3px',
+              //   height: '100%',
+              //   backgroundColor: theme.palette.primary.main,
+              //   position: 'absolute',
+              //   top: theme.spacing(0),
+              //   left: theme.spacing(0),
+              // },
 
               '.title-text': {
                 width: '100%',
@@ -55,6 +55,7 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
                   justifyContent: 'flex-start',
                   alignItems: 'flex-start',
                   flexDirection: 'column',
+                  gap: theme.spacing(0.125),
                   padding: theme.spacing(0.5, 1),
 
                   '.title-text': {
@@ -73,12 +74,12 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
 
                   '.time-text': {
                     color: theme.palette.spanishGray.main,
-                    fontSize: theme.spacing(0.75),
+                    fontSize: theme.spacing(0.625),
                     fontWeight: 400,
                     lineHeight: 1.4,
                     textAlign: 'right',
                     display: 'block',
-                    marginTop: 'auto',
+                    marginTop: theme.spacing(0.25),
                     marginLeft: 'auto',
                   },
                 },

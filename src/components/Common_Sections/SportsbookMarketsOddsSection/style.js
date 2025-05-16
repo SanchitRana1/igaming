@@ -12,7 +12,6 @@ const SportsbookMarketsOddsWrapper = styled(Box)(({ theme }) => ({
 
         '.MuiAccordion-root.accordion': {
           width: '100%',
-          margin: theme.spacing(0),
 
           '.accordion-body': {
             padding: theme.spacing(0),

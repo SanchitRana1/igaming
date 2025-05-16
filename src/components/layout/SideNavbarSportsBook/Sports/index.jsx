@@ -12,9 +12,9 @@ import {
 } from '../../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomAccordion from '../../../Common_UI/CustomAccordion/CustomAccordion';
 import TournamentDropdown from './components/TournamentDropdown';
-import DotIcon from '../../../../assets/icons/Dot';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
+import DotCircleIcon from '../../../../assets/icons/Dot-Circle';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -48,34 +48,32 @@ const Sports = ({ isSideNavbarOpen }) => {
   };
 
   return (
-    <Box component="ul" className="list-item-box">
-      <Box component="li" className="list-item">
-        {loading
-          ? [...Array(10).keys()].map((item) => (
-              <Accordion key={`skeleton-${item}`} disabled>
-                <AccordionSummary>
-                  <SvgIcon component="div" className="icon-box">
-                    {/* <BaseballIcon /> */}
-                  </SvgIcon>
-                  <Skeleton width="100%" />
-                </AccordionSummary>
-              </Accordion>
+    <Box component="ul" className="list-item-box QQQQQQQQ">
+      {loading
+        ? [...Array(10).keys()].map((item) => (
+            <Accordion key={`skeleton-${item}`} disabled>
+              <AccordionSummary>
+                <SvgIcon component="div" className="icon-box">
+                  {/* <BaseballIcon /> */}
+                </SvgIcon>
+                <Skeleton width="100%" />
+              </AccordionSummary>
+            </Accordion>
+          ))
+        : sports.length
+          ? sports.map((sport) => (
+              <Box component="li" className="list-item" key={sport?.sportId}>
+                <TournamentDropdown
+                  isSideNavbarOpen={isSideNavbarOpen}
+                  expanded={selectedSport === sport?.sportId}
+                  onChange={() => handleTopSportClick(sport?.sportId)}
+                  titleText={sport?.sportName?.[i18n.language]}
+                  tournaments={sport?.tournaments}
+                  sport={sport}
+                />
+              </Box>
             ))
-          : sports.length
-            ? sports.map((sport) => (
-                <React.Fragment key={sport?.sportId}>
-                  <TournamentDropdown
-                    isSideNavbarOpen={isSideNavbarOpen}
-                    expanded={selectedSport === sport?.sportId}
-                    onChange={() => handleTopSportClick(sport?.sportId)}
-                    titleText={sport?.sportName?.[i18n.language]}
-                    tournaments={sport?.tournaments}
-                    sport={sport}
-                  />
-                </React.Fragment>
-              ))
-            : null}
-      </Box>
+          : null}
 
       <Box component="li" className="list-item">
         <CustomAccordion
@@ -91,7 +89,7 @@ const Sports = ({ isSideNavbarOpen }) => {
           titleText={
             <Box className="nav-link">
               <Box component="span" className="icon-box">
-                <DotIcon />
+                <DotCircleIcon />
               </Box>
               {isSideNavbarOpen ? (
                 <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
@@ -116,7 +114,7 @@ const Sports = ({ isSideNavbarOpen }) => {
                       secondary={sport?.count || ''}
                     >
                       <Box component="span" className="icon-box">
-                        {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotIcon />}
+                        {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
                       </Box>
                     </CustomTooltip>
                     {isSideNavbarOpen ? (

@@ -50,7 +50,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
 
     '&:hover': {
-      backgroundColor: `${theme.palette.white.dark} !important`,
+      backgroundColor: `${theme.palette.primary.dark} !important`,
     },
   },
 

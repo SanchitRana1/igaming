@@ -1,5 +1,5 @@
-import { Box, Typography } from '@mui/material';
 import React from 'react';
+import { Box, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import MatchLoader from './MatchLoader';
@@ -12,7 +12,7 @@ const Match = ({ navigate }) => {
   const loading = useSelector((state) => state.sportsbook.singleEvent.loading);
   const marketIds = useSelector((state) => state.sportsbook.singleEvent.marketIds);
   return (
-    <Box className="match-market-wrap">
+    <Box>
       {!loading ? (
         singleEvent ? (
           <MatchContent

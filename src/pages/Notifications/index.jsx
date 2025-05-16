@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Pagination, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -11,6 +11,7 @@ import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/Cust
 import BellIcon from '@assets/icons/Bell';
 import EmailNotificationIcon from '@assets/icons/Email-Notification';
 import NotificationsWrapper from './style';
+import CustomPagination from '../../components/Common_UI/CustomPagination/CustomPagination';
 
 const Notifications = () => {
   const dispatch = useDispatch();
@@ -87,15 +88,12 @@ const Notifications = () => {
                 />
               ))}
 
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginTop: '2rem' }}>
-              <Pagination
-                disabled={notificationLoading}
-                count={pageCount}
-                color="primary"
-                page={page}
-                onChange={handlePageChange}
-              />
-            </Box>
+            <CustomPagination
+              count={pageCount}
+              page={page}
+              onChange={handlePageChange}
+              disabled={notificationLoading}
+            />
           </Box>
         </Box>
       </Box>

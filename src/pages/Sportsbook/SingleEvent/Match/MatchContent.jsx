@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Markets from './Markets';
@@ -15,7 +15,6 @@ import {
   selectMarketCategory,
 } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import { singleEventdisableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
-import SportsbookMarketsOddsWrapper from '../../../../components/Common_Sections/SportsbookMarketsOddsSection/style';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 
 const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
@@ -235,22 +234,14 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   );
 
   return matchDetails?.currentState !== 'ended' ? (
-    <SportsbookMarketsOddsWrapper className="sportsbook-markets-odds-wrapper">
-      <Box className="sportsbook-markets-odds-section">
-        <Box className="sportsbook-markets-odds-wrap">
-          <Box className="sportsbook-markets-odds-box">
-            <CustomTabs
-              tabs={linkGamesTab}
-              tabPanels={linkGamesTabPanel}
-              defaultValue={linkGamesTab.length > 0 ? linkGamesTab[0]?.value : '0'}
-              onChange={handleCategoryChange}
-              useButtonTabs
-              loading={marketLoading}
-            />
-          </Box>
-        </Box>
-      </Box>
-    </SportsbookMarketsOddsWrapper>
+    <CustomTabs
+      tabs={linkGamesTab}
+      tabPanels={linkGamesTabPanel}
+      defaultValue={linkGamesTab.length > 0 ? linkGamesTab[0]?.value : '0'}
+      onChange={handleCategoryChange}
+      useButtonTabs
+      loading={marketLoading}
+    />
   ) : (
     <Typography textAlign="center" variant="h6">
       {t('SBhome.MATCH_ENDED')}

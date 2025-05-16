@@ -5,9 +5,9 @@ import { Box } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import CustomAccordion from '../../../../Common_UI/CustomAccordion/CustomAccordion';
-import DotIcon from '../../../../../assets/icons/Dot';
 import ChevronDownIcon from '../../../../../assets/icons/Chevron-Down';
 import CustomTooltip from '../../../../Common_UI/CustomTooltip';
+import DotCircleIcon from '../../../../../assets/icons/Dot-Circle';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -33,7 +33,7 @@ const TournamentDropdown = (props) => {
       titleText={
         <Box className="nav-link">
           <Box component="span" className="icon-box">
-            {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotIcon />}
+            {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
           </Box>
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
@@ -54,7 +54,7 @@ const TournamentDropdown = (props) => {
               <NavLink to={`/sportsbook/tournaments/${tournament?.tournamentId}`} className="nav-link">
                 <CustomTooltip placement="right" title={tournament?.tournamentName?.en}>
                   <Box component="span" className="icon-box">
-                    {tournament?.iconUrl}
+                    {tournament?.iconUrl || <DotCircleIcon />}
                   </Box>
                 </CustomTooltip>
                 {isSideNavbarOpen ? (

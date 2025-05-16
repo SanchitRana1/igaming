@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import CopyIcon from '@stock-images/copyicon.png';
 import CopiedIcon from '@stock-images/copiedicon.png';

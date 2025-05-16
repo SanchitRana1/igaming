@@ -79,7 +79,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
   }
 
   return outcome?.active && betStatus && isMarketActive ? (
-    <Box className="sportsbook-markets-odds-grid">
+    <Box className="single-event-odds-grid">
       <Box className="odds-btn-box">
         {outcomeslength < 3 && (
           <Box className="odds-labels-box">

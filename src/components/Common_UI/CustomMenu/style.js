@@ -94,6 +94,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               justifyContent: 'flex-start',
               alignItems: 'flex-start',
               flexDirection: 'column',
+              gap: theme.spacing(0.125),
               padding: theme.spacing(0.5, 1),
 
               '.title-text': {
@@ -108,17 +109,6 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
                 fontSize: theme.spacing(0.75),
                 fontWeight: 400,
                 lineHeight: 1.4,
-              },
-
-              '.time-text': {
-                color: theme.palette.spanishGray.main,
-                fontSize: theme.spacing(0.75),
-                fontWeight: 400,
-                lineHeight: 1.4,
-                textAlign: 'right',
-                display: 'block',
-                marginTop: 'auto',
-                marginLeft: 'auto',
               },
             },
 

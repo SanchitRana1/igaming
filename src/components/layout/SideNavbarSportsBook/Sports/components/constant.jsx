@@ -1,10 +1,10 @@
 import React from 'react';
-import DotIcon from '../../../../../assets/icons/Dot';
+import DotCircleIcon from '../../../../../assets/icons/Dot-Circle';
 
 const sideNavBarContent = {
   tournamentLinkContent: [
-    { linkIcon: <DotIcon />, linkText: 'Cricket', route: '/sportsbook' },
-    { linkIcon: <DotIcon />, linkText: 'Soccer', route: '/sportsbook' },
+    { linkIcon: <DotCircleIcon />, linkText: 'Cricket', route: '/sportsbook' },
+    { linkIcon: <DotCircleIcon />, linkText: 'Soccer', route: '/sportsbook' },
   ],
 };
 

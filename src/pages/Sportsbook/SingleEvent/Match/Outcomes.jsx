@@ -5,7 +5,7 @@ import Outcome from './Outcome';
 
 const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
-  <Box className={`sportsbook-markets-odds-container ${is2Column ? 'two-column' : ''}`}>
+  <Box className={`single-event-odds-container ${is2Column ? 'two-column' : ''}`}>
     {outcomes?.length ? (
       outcomes?.map((outcomeArr, index) => (
         // eslint-disable-next-line react/no-array-index-key
