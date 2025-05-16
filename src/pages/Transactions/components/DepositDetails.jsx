@@ -7,6 +7,7 @@ import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
 import UploadIcon from '@assets/icons/Upload';
+import CopyToClipboard from '../../../components/UI-kit/CustomCopy';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -70,7 +71,12 @@ const DepositDetails = ({ transactions = [], loading, type }) => {
                       />
                     </>
                   }
-                  secondary={transaction?.transactionId}
+                  secondary={
+                    <>
+                      <Typography color="text.secondary">{transaction?.transactionId}</Typography>
+                      <CopyToClipboard data={transaction?.transactionId} />
+                    </>
+                  }
                 />
               </ListItem>
             );

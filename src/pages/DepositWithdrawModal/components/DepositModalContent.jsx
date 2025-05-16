@@ -7,9 +7,9 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { useTranslation } from 'react-i18next';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
-import CopyIcon from '@assets/icons/Copy';
 import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
 import { depositValidationSchema } from '../schema';
+import CopyToClipboard from '../../../components/UI-kit/CustomCopy';
 
 const DepositModalContent = () => {
   const getCoutry = false;
@@ -87,7 +87,7 @@ const DepositModalContent = () => {
                     endAdornment: (
                       <InputAdornment position="end">
                         <CustomButtonIcon onClick={() => handleCopyCode(payAddress)}>
-                          <CopyIcon />
+                          <CopyToClipboard />
                         </CustomButtonIcon>
                       </InputAdornment>
                     ),
