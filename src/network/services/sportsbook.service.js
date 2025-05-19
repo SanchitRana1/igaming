@@ -69,7 +69,7 @@ export const getSearchedMatchesService = (data) =>
 export const placeBetService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/sport-book/bet-placed', data, {
     server: microServices.SERVICE_URL_1,
-    params: data,
+    // params: data,
     cacheConfigs: {
       cache: false,
     },
