@@ -33,8 +33,11 @@ const StackField = () => {
           onChange={handleOnChange}
           InputProps={{
             endAdornment: (
-              <InputAdornment position="start">
-                <CurrencyName />
+              <InputAdornment position="end">
+                <Box className="icon-box">
+                  {' '}
+                  <CurrencyName />
+                </Box>
               </InputAdornment>
             ),
           }}
