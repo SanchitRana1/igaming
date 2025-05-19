@@ -39,6 +39,7 @@ const Betslip = () => {
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   const quickBet = useSelector((state) => state.sportsbook.betslip.quickBet);
   const tabValue = useSelector((state) => state.sportsbook.betslip.tabValue);
+  const bets = useSelector((state) => state.sportsbook.betslip.bets);
   const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
   const value = isCombo ? 1 : 0;
   const dispatch = useDispatch();
@@ -89,7 +90,7 @@ const Betslip = () => {
                     <OpenBets />
                   </CustomTabPanel>
                 ) : null}
-                {isCombo ? <StackField /> : null}
+                {isCombo && bets.length > 0 ? <StackField /> : null}
               </BetSlipCardWrapper>
             </Box>
           </Box>

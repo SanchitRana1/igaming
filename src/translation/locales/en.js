@@ -133,6 +133,9 @@ const en = {
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',
+  loginToBet: 'Login to place a bet',
+  placeBet: 'Place Bet',
+
   // languages
   myBets: 'My Bets',
   transactions: 'Transactions',

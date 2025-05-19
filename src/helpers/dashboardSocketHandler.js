@@ -6,6 +6,7 @@ import logging from '../utils/Logging';
 // const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
 const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
   const decompressedData = await decodeSocketData(data);
+  console.log('match ata', decompressedData.data);
   //
   if (logging.sportsbookLog) {
     logData(decompressedData.data);
@@ -32,7 +33,6 @@ const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
   if (updateData) {
     // eslint-disable-next-line no-param-reassign
     msgNumber.current = +decompressedData.data.messageNumber;
-    console.log();
     if (decompressedData.data.type !== 'transition') {
       setterFunc((currentMatch) => {
         const updatedMatch = updateDashboardMatches(currentMatch, decompressedData.data);

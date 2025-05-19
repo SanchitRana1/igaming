@@ -25,7 +25,6 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
         );
       }
     });
-
     return marketsArr.length ? (
       marketsArr
     ) : (

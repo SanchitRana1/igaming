@@ -10,6 +10,7 @@ const CustomAccordion = ({
   disabled,
   titleText,
   accordionContent,
+  count,
   expandIcon = <ChevronDownIcon />,
 }) => {
   console.log();
@@ -36,6 +37,7 @@ const CustomAccordion = ({
         <Typography variant="h6" className="title-text">
           {titleText}
         </Typography>
+        {count && <span className="count-chip">{count}</span>}
       </AccordionSummary>
       <AccordionDetails className="accordion-body">{accordionContent}</AccordionDetails>
     </AccordionWrapper>

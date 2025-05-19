@@ -14,28 +14,50 @@ import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId } = useParams();
-  const { sportsEvents, isSportEventLoading, selectedSport, sports } = useSelector((state) => state.sportsbook.sport);
+  const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport);
   const { i18n } = useTranslation();
   const navigate = useNavigate();
+
+  const sportInfo = allSports.find((sport) => sport.sportId === sportId);
   const filterList = useMemo(
     () => [
       { id: 1, name: 'Live & Upcoming' },
       { id: 2, name: 'Outrights' },
-      { id: 3, name: 'Live' },
-      { id: 4, name: 'Finished' },
+      { id: 3, name: `All ${sportInfo?.sportName[i18n.language]}` },
     ],
-    []
+    [i18n.language, sportInfo]
   );
   const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
-  const sportInfo = sports.find((sport) => sport.sportId === String(selectedSport));
   const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
+    let params;
     if (tournamentId) {
       dispatch(getTournamentEventStart({ tournamentId }));
     } else if (sportId) {
-      dispatch(getSportsEventStart({ sportId }));
+      let all = true;
+      params = {
+        all,
+        sportId,
+        isMatch: true,
+      };
+      if (selectedCategory === 2) {
+        all = false;
+        params = {
+          all,
+          sportId,
+          isMatch: false,
+        };
+      }
+      if (selectedCategory === 3) {
+        all = false;
+        params = {
+          all,
+          sportId,
+        };
+      }
+      dispatch(getSportsEventStart({ ...params }));
     }
-  }, [dispatch, sportId, tournamentId]);
+  }, [dispatch, sportId, tournamentId, selectedCategory]);
 
   const handleTournaments = (id) => {
     dispatch(getTournamentEventStart({ tournamentId: id }));
@@ -60,11 +82,12 @@ const SportEvent = () => {
                 <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
                   <CircularProgress size={32} />
                 </Box>
-              ) : (
-                sportsEvents?.length > 0 &&
+              ) : sportsEvents?.length > 0 ? (
                 sportsEvents.map((event, idx) => (
-                  <Matches key={event.id || idx} matches={event} handleTournaments={handleTournaments} />
+                  <Matches key={event.id || idx} matches={event} tab={cat.id} handleTournaments={handleTournaments} />
                 ))
+              ) : (
+                <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
               )}
             </Box>
           ) : null,

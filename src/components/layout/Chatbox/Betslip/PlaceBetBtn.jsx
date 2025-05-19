@@ -5,12 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { placeBetStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
+import useAuthHooks from '../../Header/hooks/useAuthHooks';
 
 const PlaceBetBtn = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const loading = useSelector((state) => state.sportsbook.betslip.loading);
-  const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
+  const { isLoggedIn } = useAuthHooks();
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
 
   const handlePlaceBet = () => {
@@ -28,7 +29,7 @@ const PlaceBetBtn = () => {
       disabled={!isLoggedIn ? false : loading || !bets.length}
       onClick={handlePlaceBet}
     >
-      {loading ? <CircularProgress /> : !isLoggedIn ? t('LOGIN_SIGNUP.LOGIN') : t('SBhome.PLACE_BET')}
+      {loading ? <CircularProgress /> : !isLoggedIn ? t('loginToBet') : t('placeBet')}
     </CustomButton>
   );
 };
