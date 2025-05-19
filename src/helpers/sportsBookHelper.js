@@ -437,7 +437,7 @@ export const formatMarket = (market) => {
   //   splitMarket = true
   // }
   if (specifier) {
-    specifier?.forEach((speci) => {
+    JSON.parse(specifier)?.forEach((speci) => {
       if (
         (speci?.name === 'quarternr' && speci?.type === 'integer') ||
         (speci?.name === 'score' && speci?.type === 'string') ||
@@ -471,7 +471,7 @@ export const updateMatchMarket = (
   messageNumber = ''
 ) => {
   let isMarketUpdated = false;
-  if ((!newMarket || !newMarket?.market) && !type) {
+  if (!newMarket && !type) {
     return { markets: currentMarkets, isMarketUpdated };
   }
   let currentMarket = { ...(currentMarkets || {}) };
@@ -516,8 +516,9 @@ export const updateMatchMarket = (
     return { markets: currentMarket, isMarketUpdated: true };
   }
   if (
-    `${currentMarket?.matchMarket?.marketId}` === `${newMarket?.marketId}` &&
-    `${currentMarket?.matchMarket?.providerMarketId}` === `${newMarket?.market?.providerMarketId}`
+    (`${currentMarket?.matchMarket?.marketId}` ===
+      `${newMarket?.marketId}``${currentMarket?.matchMarket?.marketId}`) ===
+    `${newMarket?.marketId?.providerMarketId}`
   ) {
     isMarketUpdated = true;
     const currentOutcomes = [...currentMarket.outcome];
@@ -529,8 +530,8 @@ export const updateMatchMarket = (
         const outcome = currentMarket?.outcome[oddCount];
         if (
           `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
-          `${outcome?.outcomeId}` === `${newOutcome?.outcomeId}` &&
-          `${outcome?.specialBetValue}` === `${newOutcome?.specialBetValue}`
+          (`${outcome?.outcomeId}` === `${newOutcome?.outcomeId}``${outcome?.specialBetValue}`) ===
+            `${newOutcome?.specialBetValue}`
         ) {
           if (Number(currentOutcomes?.[oddCount]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)) {
             currentOutcomes[oddCount] = {
@@ -569,7 +570,7 @@ export const updateDashboardMatches = (match, socketData) => {
       score,
       matchScoreResult,
       totalMarket,
-      matchMarkets = null,
+      market = null,
       matchId = 0,
       type = null,
       group = '',
@@ -577,12 +578,12 @@ export const updateDashboardMatches = (match, socketData) => {
     } = socketData;
 
     if (`${tempMatch.matchId}` === `${matchId}`) {
-      if (matchMarkets) {
+      if (market) {
         // console.log(matchMarkets, matchId, 'isMarketUpdated')
         // console.log(tempMatch.matchMarkets,matchId, 'isMarketUpdated')
         const { markets, isMarketUpdated } = updateMatchMarket(
-          tempMatch.matchMarkets,
-          matchMarkets,
+          tempMatch.matchMarkets[0],
+          market,
           type,
           group,
           messageNumber
@@ -631,14 +632,14 @@ export const updateSingleMatchMarket = (
   messageNumber = 0
 ) => {
   let isMarketUpdated = false;
-  if ((!newMarket || !newMarket?.market) && !type) {
+  if (!newMarket && !type) {
     return { tempMarkets: currentMarkets, isMarketUpdated: false, marketIds };
   }
   const tempMarketIds = [...marketIds];
   const tempMarkets = { ...currentMarkets };
 
-  if (!type) {
-    const marketKey = newMarket?.matchMarketId;
+  if (type === 'odd-change') {
+    const marketKey = Number(newMarket?.matchMarketId);
     const market = currentMarkets?.[marketKey] || null;
 
     if (market) {

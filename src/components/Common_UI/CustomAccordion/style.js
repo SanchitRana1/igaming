@@ -33,6 +33,19 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
         fontWeight: 600,
         lineHeight: 1.4,
       },
+      '.count-chip': {
+        marginLeft: 'auto',
+        padding: theme.spacing(0.25, 0.75),
+        backgroundColor: theme.palette.tertiary.main,
+        borderRadius: theme.spacing(1),
+        fontSize: theme.spacing(0.75),
+        fontWeight: 500,
+        color: theme.palette.white.main,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        lineHeight: 1.2,
+      },
     },
 
     '.MuiAccordionSummary-expandIconWrapper': {

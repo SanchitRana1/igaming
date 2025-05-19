@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Box, CircularProgress, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import Match from '../../Home/Matches/Match';
 import { getTournamentEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
-const Matches = ({ matches = {}, loading = false, filterType }) => {
+const Matches = ({ matches = {}, loading = false, filterType, tab }) => {
   const { i18n } = useTranslation();
   const dispatch = useDispatch();
-
+  const navigate = useNavigate();
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
     matches?.Tournaments?.forEach((tournament) => {
@@ -19,7 +21,9 @@ const Matches = ({ matches = {}, loading = false, filterType }) => {
   });
 
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
-
+  const handleViewAllPage = (tournamentId) => {
+    navigate(`sports/${tournamentId}`);
+  };
   const handleToggle = (panelId, tournament, shouldFetch) => {
     const tournamentId = tournament?.tournamentId;
 
@@ -56,32 +60,47 @@ const Matches = ({ matches = {}, loading = false, filterType }) => {
           titleText={matches?.countryName?.[i18n?.language || 'en']}
           accordionContent={
             <Box className="child-accordion-box">
-              {matches.Tournaments.map((tournament) => {
-                const tournamentPanelId = `panel_${tournament?.tournamentId}`;
-                const isLoading = tournamentLoading[tournament.tournamentId];
+              {tab === 3 ? (
+                <Box className="btn-box" display="flex" gap={2}>
+                  {matches.Tournaments.map((tournament) => (
+                    <CustomButton
+                      buttonType="tertiary"
+                      key={tournament.tournamentId}
+                      onClick={() => handleViewAllPage(tournament.tournamentId)}
+                    >
+                      {tournament?.tournamentName?.[i18n.language]}
+                    </CustomButton>
+                  ))}
+                </Box>
+              ) : (
+                matches.Tournaments.map((tournament) => {
+                  const tournamentPanelId = `panel_${tournament?.tournamentId}`;
+                  const isLoading = tournamentLoading[tournament.tournamentId];
 
-                return (
-                  <React.Fragment key={tournament.tournamentId}>
-                    <CustomAccordion
-                      panelId={tournamentPanelId}
-                      expanded={!!expandedPanels[tournamentPanelId]}
-                      onChange={() => handleToggle(tournamentPanelId, tournament, true)}
-                      titleText={tournament?.tournamentName?.[i18n.language]}
-                      accordionContent={
-                        isLoading ? (
-                          <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
-                            <CircularProgress size={32} />
-                          </Box>
-                        ) : tournament?.matches?.length > 0 ? (
-                          <Match filterType={filterType} matchArray={tournament?.matches} />
-                        ) : (
-                          <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
-                        )
-                      }
-                    />
-                  </React.Fragment>
-                );
-              })}
+                  return (
+                    <React.Fragment key={tournament.tournamentId}>
+                      <CustomAccordion
+                        panelId={tournamentPanelId}
+                        expanded={!!expandedPanels[tournamentPanelId]}
+                        onChange={() => handleToggle(tournamentPanelId, tournament, true)}
+                        titleText={tournament?.tournamentName?.[i18n.language]}
+                        count={tournament?.matchCount}
+                        accordionContent={
+                          isLoading ? (
+                            <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
+                              <CircularProgress size={32} />
+                            </Box>
+                          ) : tournament?.matches?.length > 0 ? (
+                            <Match filterType={filterType} matchArray={tournament?.matches} />
+                          ) : (
+                            <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
+                          )
+                        }
+                      />
+                    </React.Fragment>
+                  );
+                })
+              )}
             </Box>
           }
         />

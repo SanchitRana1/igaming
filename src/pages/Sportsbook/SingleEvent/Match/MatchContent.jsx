@@ -4,8 +4,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Markets from './Markets';
 import { compareInString, logData } from '../../../../helpers/helper';
-import { liveMatchSingleEvent, preMatchSingleEvent } from '../../../../utils/socket.config';
-import decompressSocketData from '../../../../helpers/decompressSocketData';
+// import { liveMatchSingleEvent, preMatchSingleEvent } from '../../../../utils/socket.config';
+import { decodeSocketData } from '../../../../helpers/decompressSocketData';
 import { updateSingleMatchMarket } from '../../../../helpers/sportsBookHelper';
 import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 import logging from '../../../../utils/Logging';
@@ -62,9 +62,10 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
 
   const socketHandler = useCallback(
     (data) => {
-      const decompressedData = decompressSocketData(data);
+      const decompressedData = decodeSocketData(data);
+      console.log(decompressedData);
       const {
-        matchMarkets: newMarket,
+        market: newMarket,
         betStatus: BetStatus,
         currentState,
         isLive: isMatchLive,
@@ -72,10 +73,10 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         score,
         matchScoreResult,
         totalMarket,
-        type = null,
         group = null,
         messageNumber = 0,
       } = decompressedData.data;
+      const { type = null } = decompressedData;
 
       if (type === 'transition') {
         if (matchTransition.current === 0) {
@@ -184,9 +185,8 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     }
     if (singleEvent && Object.keys(singleEventMarket).length) {
       socketData.current.socket = sportsbookSocketInstance();
-      socketData.current.matchRoomId = `${isLive ? liveMatchSingleEvent : preMatchSingleEvent}/${singleEvent.sportId}${singleEvent.tournamentId}${singleEvent.matchId}`;
-      socketData.current.socketPayload = JSON.stringify([socketData.current.matchRoomId]);
-
+      socketData.current.matchRoomId = `${singleEvent.sportId}-${singleEvent.tournamentId}-${singleEvent.matchId}`;
+      socketData.current.socketPayload = socketData.current.matchRoomId;
       socket = socketData.current.socket;
       matchRoomId = socketData.current.matchRoomId;
       socketPayload = socketData.current.socketPayload;
@@ -233,7 +233,6 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     }),
     [matchMarket?.markets]
   );
-
   return matchDetails?.currentState !== 'ended' ? (
     <SportsbookMarketsOddsWrapper className="sportsbook-markets-odds-wrapper">
       <Box className="sportsbook-markets-odds-section">
