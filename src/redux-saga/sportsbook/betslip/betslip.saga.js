@@ -24,7 +24,7 @@ function* betslipWorker() {
     const { bets, isCombo, comboStake, stakeError, limits, potentialWin } = currState.sportsbook.betslip;
     const isConnectionActive = currState.sportsbook.setting.isConnectionActive;
     validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
-    const currencyId = currState.user?.activeWallet?.currency?.id;
+    const currencyId = currState.user?.activeWallet?.Currency?.id;
     const formattedData = formatPlaceBetData(bets, isCombo, comboStake, currencyId, {
       activeWallet: currState.user.activeWallet,
       activeFiatWallet: currState.user.activeFiatWallet,
@@ -33,14 +33,14 @@ function* betslipWorker() {
     yield placeBetService(formattedData);
     yield put(placeBetSuccess());
   } catch (error) {
-    notifyError(error, true);
+    notifyError('error', true);
     yield put(placeBetFailure());
   }
 }
 
 function* quickBetWorker(action) {
   try {
-    const bets = [ action.payload?.bet ];
+    const bets = [action.payload?.bet];
     const currState = yield select((state) => state);
     const { limits, potentialWin } = currState.sportsbook.betslip;
     const currencyId = currState.user?.activeWallet?.currency?.id;

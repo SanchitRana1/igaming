@@ -23,7 +23,10 @@ const CurrencyName = ({ sx }) => {
         ...sx,
       }}
     >
-      {(displayInFiat ? activeFiatWallet?.Currency?.code : activeWallet?.Currency?.code) || ''}
+      <img
+        src={(displayInFiat ? activeFiatWallet?.Currency?.symbol : activeWallet?.Currency?.symbol) || ''}
+        alt="Currency"
+      />
     </Box>
   );
 };
