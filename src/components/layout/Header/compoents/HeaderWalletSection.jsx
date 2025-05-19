@@ -94,7 +94,8 @@ const HeaderWalletSection = () => {
             </Box>
 
             <Box className="list-box">
-              {filteredWallets?.map((wallet) => {
+              {filteredWallets?.map((filteredWallet) => {
+                const wallet = filteredWallet?.id === activeWallet?.id ? activeWallet : filteredWallet;
                 const amount = displayInFiat
                   ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
                   : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(2);
