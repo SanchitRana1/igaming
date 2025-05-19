@@ -67,17 +67,13 @@ export const getSearchedMatchesService = (data) =>
   });
 
 export const placeBetService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/sport-book/bet-placed',
-    {
-      server: microServices.SERVICE_URL_1,
-      cacheConfigs: {
-        cache: false,
-      },
+  axiosInstanceService(METHOD_TYPES.post, '/sport-book/bet-placed', data, {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+    cacheConfigs: {
+      cache: false,
     },
-    data
-  );
+  });
 
 export const singleEventService = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/sport-book/single-event', data, {
