@@ -20,7 +20,7 @@ const NavTabs = ({ value, handleTabChange }) => {
       tabs={[
         { label: 'Single', value: 0 },
         { label: 'Multi', value: 1, disabled: isSingleBet },
-        { label: 'Open Bets', value: 2, disabled: !isSingleBet },
+        { label: 'Open', value: 2, disabled: !isSingleBet },
       ]}
       defaultValue={value}
       onChange={handleTabChange}
