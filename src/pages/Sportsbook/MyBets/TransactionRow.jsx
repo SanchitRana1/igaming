@@ -1,4 +1,14 @@
-import { Box, CircularProgress, List, ListItem, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import {
+  Box,
+  CircularProgress,
+  List,
+  Typography,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Divider,
+} from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +20,7 @@ import { getCashoutStart } from '../../../redux-saga/sportsbook/myBets/myBets.re
 import CashoutBtn from './CashoutBtn';
 import { BET_FILTER, BET_STATUS, DATE_FORMAT } from '../../../utils/constants';
 import { checkIs2Column, getOddName } from '../../../helpers/sportsBookHelper';
+import TransactionWrapper from './style'; // Styled component
 
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
@@ -24,60 +35,86 @@ const TransactionRow = ({ type }) => {
     }
   };
 
-  useEffect(() => {
-    // headRef.current.scrollIntoView({
-    //   behavior: 'smooth',
-    //   block: 'end',
-    //   inline: 'nearest',
-    // });
-  }, [transactions, loading]);
+  useEffect(() => {}, [transactions, loading]);
 
   return (
     <AccountContentCard title={t(type)}>
-      {loading ? (
-        <Box display="flex" justifyContent="center" alignItems="center" minHeight={150}>
-          <CircularProgress />
-        </Box>
-      ) : transactions.length > 0 ? (
-        <List className="transactions-list">
-          {transactions?.map((transaction) => (
-            <ListItem key={`${transaction.betslipId} ${transaction?.createdAt}`}>
-              <ListItemIcon>
-                <UploadIcon />
-              </ListItemIcon>
+      <TransactionWrapper>
+        {loading ? (
+          <Box className="loading-box">
+            <CircularProgress />
+          </Box>
+        ) : transactions.length > 0 ? (
+          <List className="transactions-list">
+            {transactions.map((transaction) => (
+              <Accordion key={`${transaction.betslipId}_${transaction.createdAt}`} className="transaction-accordion">
+                <AccordionSummary expandIcon={<ExpandMoreIcon />} className="accordion-summary">
+                  <Box className="transaction-summary">
+                    <Box className="summary-left">
+                      <UploadIcon />
+                      <Box>
+                        <Typography className="status-text">
+                          {capitalizeFirstLetter(transaction?.betslipStatus || '')}
+                        </Typography>
+                        <Typography className="time-text">
+                          {dayjs(transaction.createdAt).format(`${DATE_FORMAT} HH:mm:ss`)}
+                        </Typography>
+                      </Box>
+                    </Box>
 
-              <ListItemText
-                primary={capitalizeFirstLetter(transaction?.betslipStatus || '')}
-                secondary={dayjs(transaction.createdAt).format(`${DATE_FORMAT} HH:mm:ss`)}
-              />
+                    <Box className="summary-center">
+                      <Typography>{transaction?.stake || ''}</Typography>
+                      {transaction?.currencySymbol && <img src={transaction.currencySymbol} alt="Coin" />}
+                    </Box>
 
-              <ListItemText
-                primary={
-                  <Box className="text-wrap">
+                    <Box className="summary-center">
+                      <Typography>{Number(transaction?.possibleWinAmount).toFixed(2) || '-'}</Typography>
+                      {transaction?.currencySymbol && <img src={transaction.currencySymbol} alt="Coin" />}
+                    </Box>
+
+                    <Box className="summary-right">
+                      <Typography>{transaction?.status || ''}</Typography>
+                      <Typography className="settlement-status">
+                        {BET_STATUS?.[transaction?.settlementStatus] || ''}
+                      </Typography>
+                      {transaction.settlementStatus === BET_FILTER.IN_GAME && (
+                        <CashoutBtn
+                          handleCashout={() => handleCashout(transaction?.betslipId)}
+                          betslipId={transaction?.betslipId}
+                          t={t}
+                        />
+                      )}
+                    </Box>
+                  </Box>
+                </AccordionSummary>
+
+                <AccordionDetails className="accordion-details">
+                  <Divider />
+                  <Box className="bets-section">
                     {transaction?.Bets?.map((bet) => {
                       const { is2Column } = checkIs2Column(bet?.market?.specifier);
                       const oddName = getOddName(
-                        bet?.outcome?.marketOutcome?.outcomeName[i18n.language],
+                        bet?.outcome?.marketOutcome?.outcomeName?.[i18n.language],
                         bet?.outcome?.specialBetValue,
                         is2Column
                       );
+
                       return (
-                        <Box display="flex" alignItems="center" gap={1}>
-                          <Box className="sport-cell">
-                            <Box className="img-box">BasketballIcon</Box>
-                            <Typography textAlign="left">{bet?.sport?.sportName?.[i18n.language] || ''}</Typography>
+                        <Box key={bet?.betId} className="bet-card">
+                          <Box className="bet-top">
+                            <Box className="bet-icon">BasketballIcon</Box>
+                            <Typography>{bet?.sport?.sportName?.[i18n.language] || ''}</Typography>
                           </Box>
-                          <Box className="text-box" key={bet?.betId}>
-                            <Typography textAlign="left" variant="h6">
+
+                          <Box className="bet-content">
+                            <Typography variant="subtitle2">
                               ({oddName || '-'}) <OutcomePrice oddValue={bet?.outcome?.odd} />
                             </Typography>
-                            <Typography textAlign="left" className="text-grey small-text">
-                              ID - {bet?.betId}
-                            </Typography>
-                            <Typography textAlign="left" className="text-grey small-text">
+                            <Typography className="meta">ID - {bet?.betId}</Typography>
+                            <Typography className="meta">
                               {bet?.tournament?.tournamentName?.[i18n.language] || ''}
                             </Typography>
-                            <Typography textAlign="left" className="text-grey small-text">
+                            <Typography className="meta">
                               {`${bet?.awayTeam?.teamName?.[i18n.language] || ''} @ ${bet?.homeTeam?.teamName?.[i18n.language] || ''}`}
                             </Typography>
                           </Box>
@@ -85,48 +122,16 @@ const TransactionRow = ({ type }) => {
                       );
                     })}
                   </Box>
-                }
-              />
-              <ListItemText
-                primary={<Typography textAlign="center">{transaction.currency}</Typography>}
-                secondary={
-                  <Box display="flex" alignItems="center" gap={1}>
-                    <Typography textAlign="right">{transaction?.stake || ''}</Typography>
-                    <img src={transaction?.currencySymbol ? transaction.currencySymbol : ''} alt="Coin" />
-                  </Box>
-                }
-              />
-
-              <ListItemText
-                primary={
-                  <Typography textAlign="right">{Number(transaction?.possibleWinAmount).toFixed(2) || '-'}</Typography>
-                }
-                secondary={
-                  <Box display="flex" alignItems="center" gap={1}>
-                    <Typography textAlign="right">{transaction?.possibleWinAmount || ''}</Typography>
-                    <img src={transaction?.currencySymbol ? transaction.currencySymbol : ''} alt="Coin" />
-                  </Box>
-                }
-              />
-              <ListItemText
-                primary={<Typography textAlign="right">{transaction?.status || ''}</Typography>}
-                secondary={
-                  <Box className="result-cell">
-                    <Typography textAlign="right">{BET_STATUS?.[transaction?.settlementStatus] || ''}</Typography>
-                    {transaction.settlementStatus === BET_FILTER.IN_GAME ? (
-                      <CashoutBtn handleCashout={handleCashout} betslipId={transaction?.betslipId} t={t} />
-                    ) : null}
-                  </Box>
-                }
-              />
-            </ListItem>
-          ))}
-        </List>
-      ) : (
-        <Typography align="center" sx={{ py: 2, color: 'gray' }}>
-          {t('No Bets available')}
-        </Typography>
-      )}
+                </AccordionDetails>
+              </Accordion>
+            ))}
+          </List>
+        ) : (
+          <Typography align="center" className="no-bets-text">
+            {t('No Bets available')}
+          </Typography>
+        )}
+      </TransactionWrapper>
     </AccountContentCard>
   );
 };

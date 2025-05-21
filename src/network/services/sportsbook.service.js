@@ -142,11 +142,11 @@ export const getMyBetsService = (data) =>
   });
 
 export const getCashoutAmountService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/getCashoutAmount', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/getCashoutAmount', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     cacheConfigs: {
       cache: false,
-      params: data,
     },
   });
 
