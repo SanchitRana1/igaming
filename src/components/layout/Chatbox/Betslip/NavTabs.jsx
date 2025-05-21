@@ -19,7 +19,8 @@ const NavTabs = ({ value, handleTabChange }) => {
     <CustomButtonTabs
       tabs={[
         { label: 'Single', value: 0 },
-        { label: 'Multi', value: 1, disabled: true },
+        { label: 'Multi', value: 1, disabled: isSingleBet },
+        { label: 'Open', value: 2, disabled: !isSingleBet },
       ]}
       defaultValue={value}
       onChange={handleTabChange}

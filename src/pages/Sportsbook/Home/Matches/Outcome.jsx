@@ -23,6 +23,14 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       if (btnRef.current.classList.contains('animation-red')) {
         btnRef.current.classList.remove('animation-red');
       }
+
+      // Remove the test classes
+      if (btnRef.current.classList.contains('test-green')) {
+        btnRef.current.classList.remove('test-green');
+      }
+      if (btnRef.current.classList.contains('test-red')) {
+        btnRef.current.classList.remove('test-red');
+      }
     };
     if (prevOdd < Number(outcome?.odd)) {
       if (removeTimeout.current) {
@@ -32,10 +40,12 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
         clearClasses();
         if (btnRef.current) {
           btnRef.current.classList.add('animation-green');
+          btnRef.current.classList.add('test-green'); // Add the test class for visual feedback
         }
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-green');
+            btnRef.current.classList.remove('test-green'); // Remove the test class after the animation end
           }
         }, 6000);
       }
@@ -48,11 +58,13 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
         clearClasses();
         if (btnRef.current) {
           btnRef.current.classList.add('animation-red');
+          btnRef.current.classList.add('test-red'); // Add the test class for visual feedback
         }
 
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-red');
+            btnRef.current.classList.remove('test-red'); // Remove the test class after the animation ends
           }
         }, 6000);
       }

@@ -20,3 +20,13 @@ body {
 #veriffFrame {
   color-scheme: light;
 }
+
+.test-green {
+  background-color: #00ff00 !important; /* Green background for testing */
+  border: 2px solid #008000; /* Green border */
+}
+
+.test-red {
+  background-color: #ff0000 !important; /* Red background for testing */
+  border: 2px solid #800000; /* Red border */
+}

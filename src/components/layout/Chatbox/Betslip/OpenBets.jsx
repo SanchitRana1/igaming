@@ -1,44 +1,43 @@
-/* eslint-disable no-unused-vars */
-import { Box, Button, Card, CardContent, CircularProgress, Skeleton, SvgIcon, Typography } from '@mui/material';
 import React, { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
+import { Box, CardContent, Typography, SvgIcon } from '@mui/material';
+// import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
-import { getCashoutStart, getMyBetsStart } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
-import { BET_FILTER, BET_SETTLEMENT_STATUS, BET_STATUS } from '../../../../utils/constants';
+import CopiedIcon from '@stock-images/copiedicon.png';
+import {
+  getCashoutStart,
+  // getCashoutStart,
+  getMyBetsStart,
+} from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
+import { BET_STATUS, BET_SETTLEMENT_STATUS } from '../../../../utils/constants';
 import { compareInString } from '../../../../helpers/helper';
 import { checkIs2Column, getOddName } from '../../../../helpers/sportsBookHelper';
 import OutcomePrice from '../../../../pages/Sportsbook/shared/OutcomePrice';
-// import { CheckOnlyIcon, CloseXIcon, CopyIcon } from '../../../../assets/icons';
-import notify from '../../../../helpers/notify.helpers';
-// import CashoutBtn from '../../../../pages/Sportsbook/OldCode/MyBets/CashoutBtn';
 import OpenBetsLoader from './OpenBetLoader';
+import {
+  OpenBetsWrapper,
+  BetCard,
+  BetHeader,
+  BetInfo,
+  BetStatus,
+  BetDetailsContainer,
+  BetTeams,
+  BetOdds,
+  BetWager,
+  LoadMoreContainer,
+  LoadMoreText,
+} from './StyleOpen';
+import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
+// import CopyToClipboard from '../../../UI-kit/CustomCopy';
 
 const OpenBets = () => {
   const dispatch = useDispatch();
   const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading } = useSelector(
     (state) => state.sportsbook.myBets
   );
-  const { t } = useTranslation();
+  // const { t } = useTranslation();
   const page = useRef(0);
   const observerTarget = useRef(null);
-
-  const copyBetslipId = async (id, isBet) => {
-    if (window.isSecureContext && navigator?.clipboard) {
-      await navigator.clipboard
-        .writeText(id)
-        .then(() => {
-          if (isBet) {
-            notify('SUCCESS', 'Bet Id copied', 'bottom-left');
-          } else {
-            notify('SUCCESS', 'Betslip Id copied', 'bottom-left');
-          }
-        })
-        .catch(() => {
-          notify('ERROR', 'Copy Failed', 'bottom-left');
-        });
-    }
-  };
 
   const handleCashout = (betslipId) => {
     if (betslipId) {
@@ -86,160 +85,117 @@ const OpenBets = () => {
   }, [observerTarget, dispatch, error, openBetsCount, openBets]);
 
   return (
-    <>
+    <OpenBetsWrapper>
       {openBetsLoading ? (
         <OpenBetsLoader />
       ) : (
         openBets.map((transaction) => (
-          <Card key={`${transaction?.betslipId}${transaction?.createdAt}`} className="betslip-card">
+          <BetCard key={`${transaction?.betslipId}${transaction?.createdAt}`}>
             <CardContent>
-              <Box className="text-box">
-                <Box className="text-area-head">
-                  <Box className="text-area-container">
-                    <Typography variant="body2">
-                      {compareInString(transaction?.betType, '1') ? 'Single' : 'Combo'}{' '}
-                    </Typography>
-                    <Typography className="text-area-bettype" variant="body2">
-                      {dayjs(transaction.createdAt).format('MMMM Do, YYYY HH:mm')}
-                    </Typography>
-                  </Box>
-                  <Typography className="text-area-bettype-status" variant="subtitle1">
-                    {BET_STATUS?.[transaction?.settlementStatus] || ''}
+              <BetHeader>
+                <BetInfo>
+                  <Typography variant="body2" className="bet-type">
+                    {compareInString(transaction?.betType, '1') ? 'Single' : 'Combo'}
                   </Typography>
-                </Box>
-
-                <Box>
-                  <Box className={!compareInString(transaction?.betType, '1') ? 'bets-scroll' : ''}>
-                    {transaction.bets.map((bet) => {
-                      const { is2Column } = checkIs2Column(bet?.market?.specifier);
-                      const oddName = getOddName(
-                        bet?.outcome?.marketOutcome?.outcomeName.en,
-                        bet?.outcome?.specialBetValue,
-                        is2Column
-                      );
-                      return (
-                        <Box className="game-container-head" key={`${bet.betId} ${bet?.awayTeamId} ${bet.outcomeId}`}>
-                          <Box className="game-container">
-                            <Typography variant="subtitle1" className="text-1 bet-sport-tag">
-                              <SvgIcon component="div" className="icon-box">
-                                {bet?.sport?.imageUrl ? (
-                                  <img src={bet?.sport?.imageUrl} alt="" width="14px" height="14px" />
-                                ) : null}
-                              </SvgIcon>
-
-                              <Typography>{bet?.sport?.sportName?.en}</Typography>
-                            </Typography>
-                            <Typography>{bet?.tournament?.tournamentName?.en}</Typography>
-                            <Typography className="bet-home-teams">
-                              {`${bet?.homeTeam?.teamName?.en || ''} - ${bet?.awayTeam?.teamName?.en || ''}`}
-                            </Typography>
-
-                            <Typography>
-                              {oddName}
-                              <span>
-                                <OutcomePrice oddValue={bet?.price} />
-                              </span>
-                            </Typography>
-
-                            <Typography
-                              variant="body1"
-                              className="bet-id-tag"
-                              onClick={() => copyBetslipId(bet?.betslipId, true)}
-                            >
-                              {/* <CopyIcon /> */}
-                              CopyIcon
-                              <Typography>{`ID - ${bet?.betslipId}`}</Typography>
-                            </Typography>
-
-                            {compareInString(bet?.settlementStatus, '1') ? (
-                              <SvgIcon component="div" className="icon-box">
-                                {/* <CheckOnlyIcon className="win-status" /> */}
-                                CheckOnlyIcon
-                              </SvgIcon>
-                            ) : null}
-                            {compareInString(bet?.settlementStatus, '0') ? (
-                              <SvgIcon component="div" className="icon-box">
-                                {/* <CloseXIcon className="loss-status" /> */}
-                                CloseXIcon
-                              </SvgIcon>
-                            ) : null}
-                          </Box>
-                          <Typography variant="h6" className="status-text open-status">
-                            {BET_SETTLEMENT_STATUS[`${bet?.settlementStatus}`]}
-                          </Typography>
-
-                          {/* <Typography variant="subtitle1" className="text-1">
-                  F.C Barcelona
-                </Typography>
-                <Typography variant="subtitle2" className="text-2">
-                  FC Barcelona - real madrid
-                </Typography>
-                <Typography variant="subtitle1" className="text-3">
-                  @ 1.75
-                </Typography> */}
-                        </Box>
-                      );
-                    })}
-                  </Box>
-                  <Typography className="wager-amount" variant="h6">
-                    <Typography>Wager</Typography>
-                    <Typography>{` ${Number(transaction?.stake).toFixed(9) || ''} ${transaction.currency}`}</Typography>
+                  <Typography variant="body2" className="bet-time">
+                    {dayjs(transaction.createdAt).format('MMMM Do, YYYY HH:mm')}
                   </Typography>
-                  {transaction?.cashoutAmount ? (
-                    <Typography>
-                      Cashout
-                      {`${Number(transaction?.cashoutAmount).toFixed(9) || ''} ${transaction.currency}`}
-                    </Typography>
-                  ) : null}
-                  {transaction?.settlementStatus === 'in_game' ? (
-                    <Typography className="wager-amount">
-                      <Typography>{transaction?.settlementStatus === 'won' ? 'Win' : 'Possible Win'}</Typography>
-                      <Typography>{`${Number(transaction?.possibleWinAmount).toFixed(9) || '-'} ${transaction.currency}`}</Typography>
-                    </Typography>
-                  ) : null}
-                  {transaction?.settlementStatus === 'won' ? (
-                    <Typography>
-                      Win
-                      {`${Number(transaction?.creditAmount || 0).toFixed(9) || '-'} ${transaction.currency}`}
-                    </Typography>
-                  ) : null}
-                  {transaction?.settlementStatus === 'half_lost' || transaction?.settlementStatus === 'half_won' ? (
-                    <Typography>
-                      {transaction?.settlementStatus === 'half_lost' ? 'Refund' : 'Win'}
-                      {`${Number(transaction?.creditAmount || 0).toFixed(9) || '-'} ${transaction.currency}`}
-                    </Typography>
-                  ) : null}
-                  <Box className="cashout-button-container">
-                    {/* {transaction.settlementStatus === BET_FILTER.IN_GAME ? (
-                      <CashoutBtn handleCashout={handleCashout} betslipId={transaction?.betslipId} t={t} />
-                    ) : null} */}
-                    <Button
-                      onClick={() => copyBetslipId(transaction?.betslipId, false)}
-                      endIcon="CopyIcon"
-                      className="copy-btn"
-                    >
-                      {transaction?.betslipId}
-                    </Button>
-                  </Box>
-                </Box>
+                </BetInfo>
+                <BetStatus variant="subtitle1" className="status">
+                  {BET_STATUS?.[transaction?.settlementStatus] || ''}
+                </BetStatus>
+              </BetHeader>
+
+              <BetDetailsContainer>
+                {transaction?.Bets?.map((bet) => {
+                  const { is2Column } = checkIs2Column(bet?.market?.specifier);
+                  const oddName = getOddName(
+                    bet?.outcome?.marketOutcome?.outcomeName.en,
+                    bet?.outcome?.specialBetValue,
+                    is2Column
+                  );
+                  return (
+                    <Box className="game-container-head" key={`${bet.betId} ${bet?.awayTeamId} ${bet.outcomeId}`}>
+                      <Box className="game-container">
+                        <BetTeams>{`${bet?.homeTeam?.teamName?.en || ''} - ${bet?.awayTeam?.teamName?.en || ''}`}</BetTeams>
+                        <Typography className="odd-name">{oddName}</Typography>
+                        <BetOdds>
+                          <OutcomePrice oddValue={bet?.price} />
+                        </BetOdds>
+
+                        {/* <BetIdWrapper>
+                          <Typography variant="body2" component="span">{`ID - ${bet?.betslipId}`}</Typography>
+                          <CopyToClipboard data={bet?.betslipId} className="copy-icon" />
+                        </BetIdWrapper> */}
+
+                        {compareInString(bet?.settlementStatus, '1') ? (
+                          <SvgIcon component="div" className="icon-box">
+                            {/* Uncomment Check Icon */}
+                            <img src={CopiedIcon} alt="Copied" />
+                          </SvgIcon>
+                        ) : null}
+                        {compareInString(bet?.settlementStatus, '0') ? (
+                          <SvgIcon component="div" className="icon-box">
+                            {/* Uncomment Close Icon */}
+                            CloseXIcon
+                          </SvgIcon>
+                        ) : null}
+                      </Box>
+                      <Typography variant="h6" className="status-text open-status">
+                        {BET_SETTLEMENT_STATUS[`${bet?.settlementStatus}`]}
+                      </Typography>
+                    </Box>
+                  );
+                })}
+              </BetDetailsContainer>
+
+              <BetWager>
+                <Typography>Wager</Typography>
+                <Typography>{`${Number(transaction?.stake).toFixed(9) || ''} ${transaction.currency}`}</Typography>
+              </BetWager>
+
+              {transaction?.cashoutAmount && (
+                <Typography className="cashout-amount">
+                  Cashout
+                  {`${Number(transaction?.cashoutAmount).toFixed(9) || ''} ${transaction.currency}`}
+                </Typography>
+              )}
+
+              {transaction?.settlementStatus === 'in_game' && (
+                <BetWager>
+                  <Typography>{transaction?.settlementStatus === 'won' ? 'Win' : 'Possible Win'}</Typography>
+                  <Typography>{`${Number(transaction?.possibleWinAmount).toFixed(9) || '-'} ${transaction.currency}`}</Typography>
+                </BetWager>
+              )}
+
+              {transaction?.settlementStatus === 'won' && (
+                <Typography className="win-amount">
+                  Win
+                  {`${Number(transaction?.creditAmount || 0).toFixed(9) || '-'} ${transaction.currency}`}
+                </Typography>
+              )}
+
+              {['half_lost', 'half_won'].includes(transaction?.settlementStatus) && (
+                <Typography className="partial-settlement">
+                  {transaction?.settlementStatus === 'half_lost' ? 'Refund' : 'Win'}
+                  {`${Number(transaction?.creditAmount || 0).toFixed(9) || '-'} ${transaction.currency}`}
+                </Typography>
+              )}
+
+              <Box className="cashout-button-container">
+                <CustomButton buttonType="primary" onClick={() => handleCashout(transaction?.betslipId)}>
+                  Cashout
+                </CustomButton>
               </Box>
-              {/* <Box className="amount-box">
-            <Typography variant="subtitle1" className="text-1">
-              $
-            </Typography>
-            <Typography variant="subtitle2" className="text-2">
-              24
-            </Typography>
-          </Box> */}
             </CardContent>
-          </Card>
+          </BetCard>
         ))
       )}
-      <span style={{ margin: '25px 0 25px 0' }} ref={observerTarget}>
-        &nbsp;
-      </span>
-      {loadMoreLoading ? <OpenBetsLoader /> : null}
-    </>
+
+      <LoadMoreContainer ref={observerTarget}>
+        {loadMoreLoading ? <LoadMoreText>Loading More...</LoadMoreText> : null}
+      </LoadMoreContainer>
+    </OpenBetsWrapper>
   );
 };
 

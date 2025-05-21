@@ -13,7 +13,7 @@ const Markets = ({ match, betStatus, isLive, market }) => {
   // const { is2Column } = checkIs2Column(market?.matchMarket?.specifier);
   const outcomes = getFormattedOutcomes(market?.outcome, false, false);
   // const outcomeSpecifier = market?.outcome?.[ market.outcome.length - 1 ]?.specialBetValue || '';
-
+  // const marketName = formatMarketName(market?.matchMarket?.marketName?.en, market?.matchMarket?.specifier?.[0] || null, outcomeSpecifier);
   return (
     <>
       <Box className="odds-market-name-box">

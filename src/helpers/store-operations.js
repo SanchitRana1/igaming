@@ -13,12 +13,12 @@ export const addOrRemoveToBetslip = (odd, match, oddMarket, oddName, marketName,
   const { awayTeam, homeTeam, homeTeamName, awayTeamName } = getEventTeams(match?.teams);
   const state = store.getState();
   const betDetails = {
-    countryId: match?.country?.countryId,
+    countryId: match?.countryId,
     sportId: match?.sportId,
     feedProvider: 1,
     outcomeType: oddName,
     specialBetValue: odd?.specialBetValue,
-    tournamentId: match.tournaments?.tournamentId,
+    tournamentId: match?.tournamentId,
     odds: odd?.odd,
     providerOutcomeId: odd?.providerOutcomeId,
     marketId: oddMarket?.matchMarket?.marketId,
@@ -42,7 +42,6 @@ export const addOrRemoveToBetslip = (odd, match, oddMarket, oddName, marketName,
 
   const betslipState = state.sportsbook.betslip;
   const isLoggedIn = state.user.isLoggedIn;
-
   if (betslipState.quickBet) {
     if (isLoggedIn) {
       store.dispatch(placeQuickBetStart({ bet: { ...betDetails, stake: Number(betslipState?.applyBetAmount) } }));
@@ -63,7 +62,7 @@ export const navigateToPage = (route = '', data = null, navigate = null, replace
     transformRoute += '?';
     const dataKeys = Object.keys(data);
     dataKeys.forEach((item, index) => {
-      transformRoute += `${ item }=${ data[ item ] }${ index !== dataKeys.length - 1 ? '&' : '' }`;
+      transformRoute += `${item}=${data[item]}${index !== dataKeys.length - 1 ? '&' : ''}`;
     });
   }
   if (navigate) {

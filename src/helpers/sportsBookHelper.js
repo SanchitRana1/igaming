@@ -5,7 +5,7 @@ import isTommorow from 'dayjs/plugin/isTomorrow';
 import isToday from 'dayjs/plugin/isToday';
 import { ODDS_FORMAT } from '@utils/constants';
 import Decimal from 'decimal.js-light';
-import logging from '../utils/Logging';
+// import logging from '../utils/Logging';
 
 // setnr=2|hcp=-1.5
 export const getSpecialBetValue = (specialBetValue = '') => {
@@ -436,8 +436,18 @@ export const formatMarket = (market) => {
   // if (specifier?.[ 0 ]?.name === 'hcp' && specifier?.[ 0 ]?.type === 'string') {
   //   splitMarket = true
   // }
-  if (specifier) {
-    JSON.parse(specifier)?.forEach((speci) => {
+  let parsedSpecifier = specifier;
+
+  try {
+    if (typeof specifier === 'string') {
+      parsedSpecifier = JSON.parse(specifier);
+    }
+  } catch (e) {
+    console.warn('Invalid JSON string for specifier:', e);
+  }
+
+  if (parsedSpecifier) {
+    parsedSpecifier?.forEach((speci) => {
       if (
         (speci?.name === 'quarternr' && speci?.type === 'integer') ||
         (speci?.name === 'score' && speci?.type === 'string') ||
@@ -498,28 +508,24 @@ export const updateMatchMarket = (
     }
   }
 
-  if (!currentMarkets) {
-    currentMarket = {
-      matchMarketId: newMarket?.matchMarketId,
-      status: newMarket?.status,
-      isSettled: newMarket?.isSettled,
-      isMarketActive: newMarket?.isMarketActive,
-      outcome: newMarket?.outcomes || [],
-      matchMarket: {
-        marketId: newMarket?.marketId,
-        providerMarketId: newMarket?.market?.providerMarketId,
-        marketName: newMarket?.market?.marketName,
-        specifier: newMarket?.market?.specifier,
-        isLive: newMarket?.isLive,
-      },
-    };
-    return { markets: currentMarket, isMarketUpdated: true };
-  }
-  if (
-    (`${currentMarket?.matchMarket?.marketId}` ===
-      `${newMarket?.marketId}``${currentMarket?.matchMarket?.marketId}`) ===
-    `${newMarket?.marketId?.providerMarketId}`
-  ) {
+  // if (!currentMarkets) {
+  //   currentMarket = {
+  //     matchMarketId: newMarket?.matchMarketId,
+  //     status: newMarket?.status,
+  //     isSettled: newMarket?.isSettled,
+  //     isMarketActive: newMarket?.isMarketActive,
+  //     outcome: newMarket?.outcomes || [],
+  //     matchMarket: {
+  //       marketId: newMarket?.marketId,
+  //       providerMarketId: newMarket?.market?.providerMarketId,
+  //       marketName: newMarket?.market?.marketName,
+  //       specifier: newMarket?.market?.specifier,
+  //       isLive: newMarket?.isLive,
+  //     },
+  //   };
+  //   return { markets: currentMarket, isMarketUpdated: true };
+  // }
+  if (`${currentMarket?.matchMarket?.marketId}` === `${newMarket?.marketId}`) {
     isMarketUpdated = true;
     const currentOutcomes = [...currentMarket.outcome];
     const newOutcomes = newMarket?.outcomes || [];
@@ -530,7 +536,7 @@ export const updateMatchMarket = (
         const outcome = currentMarket?.outcome[oddCount];
         if (
           `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
-          (`${outcome?.outcomeId}` === `${newOutcome?.outcomeId}``${outcome?.specialBetValue}`) ===
+          (`${outcome?.outcomeId}` === `${newOutcome?.outcomeId}` && `${outcome?.specialBetValue}`) ===
             `${newOutcome?.specialBetValue}`
         ) {
           if (Number(currentOutcomes?.[oddCount]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)) {
@@ -541,8 +547,9 @@ export const updateMatchMarket = (
               isSettled: newOutcome?.isSettled,
               isLive: newOutcome?.isLive,
               messageNumber: Number(newOutcome?.messageNumber || 0),
-              ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
+              // ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
             };
+            console.log(currentOutcomes[oddCount]);
           }
           break;
         }
@@ -551,8 +558,8 @@ export const updateMatchMarket = (
 
     currentMarket = {
       ...currentMarket,
-      status: newMarket?.status,
-      isMarketActive: newMarket?.isMarketActive,
+      status: newMarket?.status || 'active',
+      isMarketActive: newMarket?.active || true,
       outcome: currentOutcomes,
     };
   }
@@ -561,6 +568,7 @@ export const updateMatchMarket = (
 
 export const updateDashboardMatches = (match, socketData) => {
   const tempMatch = { ...match };
+  console.log(tempMatch, 'tempMatch');
   try {
     const {
       betStatus,
@@ -675,52 +683,53 @@ export const updateSingleMatchMarket = (
           //   newOutcome,
           //   'currentOutcomes'
           // );
-          if (
-            Number(currentOutcomes?.[currentOutcomeIndex]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)
-          ) {
-            currentOutcomes[currentOutcomeIndex] = {
-              ...currentOutcomes[currentOutcomeIndex],
-              active: newOutcome.active,
-              odd: newOutcome.odd,
-              isSettled: newOutcome.isSettled,
-              isLive: newOutcome.isLive,
-              messageNumber: Number(newOutcome?.messageNumber || 0),
-              ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
-            };
-          } else if (logging.sportsbookLog) {
-            // eslint-disable-next-line no-console
-            console.log('Outcome skipped', newOutcome);
-          }
+
+          // if (
+          //   Number(currentOutcomes?.[currentOutcomeIndex]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)
+          // ) {
+          currentOutcomes[currentOutcomeIndex] = {
+            ...currentOutcomes[currentOutcomeIndex],
+            active: newOutcome.active,
+            odd: newOutcome.odd,
+            isSettled: newOutcome.isSettled,
+            isLive: newOutcome.isLive,
+            messageNumber: Number(newOutcome?.messageNumber || 0),
+            ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
+          };
+          // } else if (logging.sportsbookLog) {
+          //   // eslint-disable-next-line no-console
+          //   console.log('Outcome skipped', newOutcome);
+          // }
         } else {
           currentOutcomes.push(newOutcome);
         }
       }
-
       currentMarket = {
         ...currentMarket,
-        status: newMarket?.status,
-        isMarketActive: newMarket?.isMarketActive,
+        status: newMarket?.status || 'active',
+        isMarketActive: newMarket?.isMarketActive || true,
         outcome: currentOutcomes,
       };
       tempMarkets[marketKey] = currentMarket;
-    } else {
-      isMarketUpdated = true;
-      tempMarketIds.push(marketKey);
-      tempMarkets[marketKey] = {
-        matchMarketId: newMarket?.matchMarketId,
-        status: newMarket?.status,
-        isSettled: newMarket?.isSettled,
-        isMarketActive: newMarket?.isMarketActive,
-        outcome: newMarket?.outcomes || [],
-        matchMarket: {
-          marketId: newMarket?.marketId,
-          providerMarketId: newMarket?.market?.providerMarketId,
-          marketName: newMarket?.market?.marketName,
-          specifier: newMarket?.market?.specifier,
-          isLive: newMarket?.isLive,
-        },
-      };
     }
+    //  else {
+    //   isMarketUpdated = true;
+    //   tempMarketIds.push(marketKey);
+    //   tempMarkets[marketKey] = {
+    //     matchMarketId: newMarket?.matchMarketId,
+    //     status: newMarket?.status,
+    //     isSettled: newMarket?.isSettled,
+    //     isMarketActive: newMarket?.isMarketActive,
+    //     outcome: newMarket?.outcomes || [],
+    //     matchMarket: {
+    //       marketId: newMarket?.marketId,
+    //       providerMarketId: newMarket?.market?.providerMarketId,
+    //       marketName: newMarket?.market?.marketName,
+    //       specifier: newMarket?.market?.specifier,
+    //       isLive: newMarket?.isLive,
+    //     },
+    //   };
+    // }
     return { tempMarkets, isMarketUpdated, marketIds: tempMarketIds };
   }
   if (type === 'betstop') {

@@ -132,20 +132,21 @@ export const getSettingsValuesService = () =>
     },
   });
 export const getMyBetsService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-betlist', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-betlist', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
+
     cacheConfigs: {
       cache: false,
-      params: data,
     },
   });
 
 export const getCashoutAmountService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/getCashoutAmount', {
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/getCashoutAmount', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     cacheConfigs: {
       cache: false,
-      params: data,
     },
   });
 

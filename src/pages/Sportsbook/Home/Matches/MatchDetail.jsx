@@ -72,7 +72,12 @@ const MatchDetail = ({
                          </Box> */}
       {/* <Box className="odds-btn-box"> */}
 
-      <Markets match={matchDetails} market={matchDetails?.matchMarkets[0]} betStatus={betStatus} isLive={isLive} />
+      <Markets
+        match={matchDetails}
+        market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
+        betStatus={betStatus}
+        isLive={isLive}
+      />
       {/* </Box>  */}
 
       <Box
