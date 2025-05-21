@@ -29,6 +29,7 @@ const SingleEvent = lazy(() => import('../pages/Sportsbook/SingleEvent'));
 const SportsEvent = lazy(() => import('../pages/Sportsbook/SportsEvent'));
 const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
+const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
@@ -212,6 +213,13 @@ const routesList = [
   {
     path: SPORT_ROUTES.PREMATCH,
     component: PrematchEvent,
+    isPrivate: false,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: SPORT_ROUTES.MY_BETS,
+    component: MyBets,
     isPrivate: false,
     showHeader: false,
     showFooter: false,

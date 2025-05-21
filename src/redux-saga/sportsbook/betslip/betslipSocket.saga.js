@@ -4,10 +4,10 @@ import { eventChannel } from 'redux-saga';
 
 import { addOddToBetslip, removeOddfromBetslip, updateBets } from './betslip.redux';
 import socketOps from '../../../utils/SocketOps';
-import { betslipLiveMatchEvent, betslipPreMatchEvent } from '../../../utils/socket.config';
+// import { betslipLiveMatchEvent, betslipPreMatchEvent } from '../../../utils/socket.config';
 import isBetEqual from '../../../helpers/isBetEqual';
 import config from '../../../config/app.config';
-import decompressSocketData from '../../../helpers/decompressSocketData';
+import { decodeSocketData } from '../../../helpers/decompressSocketData';
 import { getOddData } from '../../../helpers/sportsbook-redux-saga-helper';
 
 export function connect() {
@@ -21,13 +21,14 @@ function subscribe(socket, payload) {
   // let msgNumber = 0;
   return eventChannel((emitter) => {
     const handler = async (data) => {
-      const decompressedData = await decompressSocketData(data);
+      const decompressedData = await decodeSocketData(data);
       // const decompressedData = data;
       // const messageNumber = decompressedData.data?.messageNumber || 0;
       // if (+messageNumber >= msgNumber || decompressedData?.data?.type === 'betstop') {
       // if (+messageNumber !== 0) {
       //   msgNumber = +messageNumber;
       // }
+      console.log('bet data', decompressedData.data);
       const outcome = getOddData(odd, decompressedData.data);
       if (outcome) {
         try {
@@ -39,7 +40,7 @@ function subscribe(socket, payload) {
         }
       } else if (
         !decompressedData.data?.type &&
-        (`${ odd?.betStatus }` !== `${ decompressedData.data?.betStatus }` ||
+        (`${odd?.betStatus}` !== `${decompressedData.data?.betStatus}` ||
           (decompressedData.data?.matchMarkets?.matchMarketId === odd?.matchMarketId &&
             decompressedData.data?.matchMarkets?.status !== odd?.marketStatus))
       ) {
@@ -56,16 +57,16 @@ function subscribe(socket, payload) {
       }
       // }
     };
-    const matchRoomId = `${ odd.sportId }${ odd.tournamentId }${ odd.matchId }`;
-    const eventName = `${ odd.isLive ? betslipLiveMatchEvent : betslipPreMatchEvent }/${ matchRoomId }`;
-    const socketPayload = JSON.stringify([ eventName ]);
+    const matchRoomId = `betslip-${odd.sportId}-${odd.tournamentId}-${odd.matchId}`;
+    // const eventName = `${ odd.isLive ? betslipLiveMatchEvent : betslipPreMatchEvent }/${ matchRoomId }`;
+    const socketPayload = matchRoomId;
 
     socket.emit('joinroom', socketPayload, () => {});
-    socket.on(`${ eventName }`, handler);
+    socket.on(matchRoomId, handler);
 
     return () => {
       socket.emit('leaveroom', socketPayload, () => {});
-      socket.off(`${ eventName }`, handler);
+      socket.off(matchRoomId, handler);
     };
   });
 }

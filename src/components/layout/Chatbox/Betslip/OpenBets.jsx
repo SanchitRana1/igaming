@@ -110,7 +110,7 @@ const OpenBets = () => {
 
                 <Box>
                   <Box className={!compareInString(transaction?.betType, '1') ? 'bets-scroll' : ''}>
-                    {transaction.bets.map((bet) => {
+                    {transaction?.bets?.map((bet) => {
                       const { is2Column } = checkIs2Column(bet?.market?.specifier);
                       const oddName = getOddName(
                         bet?.outcome?.marketOutcome?.outcomeName.en,

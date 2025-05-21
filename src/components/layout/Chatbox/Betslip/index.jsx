@@ -19,21 +19,21 @@ import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 // import Transactions from '../../../../pages/Sportsbook/MyBets/Transactions';
 
-const CustomTabPanel = (props) => {
-  const { children, value, index } = props;
+// const CustomTabPanel = (props) => {
+//   const { children, value, index } = props;
 
-  return value === index ? (
-    <Box
-      role="tabpanel"
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      className="betslip-tab-content-wrap"
-      // className="betslip-tab-content-wrap betslip-content-error"
-    >
-      <Box height="100%">{children}</Box>
-    </Box>
-  ) : null;
-};
+//   return value === index ? (
+//     <Box
+//       role="tabpanel"
+//       id={`simple-tabpanel-${index}`}
+//       aria-labelledby={`simple-tab-${index}`}
+//       className="betslip-tab-content-wrap"
+//       // className="betslip-tab-content-wrap betslip-content-error"
+//     >
+//       <Box height="100%">{children}</Box>
+//     </Box>
+//   ) : null;
+// };
 
 const Betslip = () => {
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
@@ -64,7 +64,6 @@ const Betslip = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoggedIn]);
-
   return (
     <>
       {!quickBet ? (
@@ -86,10 +85,10 @@ const Betslip = () => {
               <BetSlipCardWrapper className={`bet-slip-card-wrapper ${isCombo ? 'multiple-bets' : ''}`}>
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 ? (
-                  <CustomTabPanel value={tabValue} index={2}>
-                    <OpenBets />
-                  </CustomTabPanel>
-                ) : null}
+                  // <CustomTabPanel value={tabValue} index={2}>
+                  <OpenBets />
+                ) : // </CustomTabPanel>
+                null}
                 {isCombo && bets.length > 0 ? <StackField /> : null}
               </BetSlipCardWrapper>
             </Box>

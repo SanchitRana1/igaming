@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import useOutcome from '../../Home/hooks/useOutcome';
@@ -18,51 +18,68 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
   const removeTimeout = useRef();
   useEffect(() => {
     const clearClasses = () => {
+      // Remove the animation classes
       if (btnRef.current.classList.contains('animation-green')) {
         btnRef.current.classList.remove('animation-green');
       }
       if (btnRef.current.classList.contains('animation-red')) {
         btnRef.current.classList.remove('animation-red');
       }
+
+      // Remove the test classes
+      if (btnRef.current.classList.contains('test-green')) {
+        btnRef.current.classList.remove('test-green');
+      }
+      if (btnRef.current.classList.contains('test-red')) {
+        btnRef.current.classList.remove('test-red');
+      }
     };
+
     if (prevOdd < Number(outcome?.odd)) {
+      // If odds are higher (green), clear any previous classes
       if (removeTimeout.current) {
         clearTimeout(removeTimeout.current);
       }
       if (btnRef.current) {
         clearClasses();
-        if (btnRef.current) {
-          btnRef.current.classList.add('animation-green');
-        }
+        btnRef.current.classList.add('animation-green');
+        btnRef.current.classList.add('test-green'); // Add the test class for visual feedback
+
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-green');
+            btnRef.current.classList.remove('test-green'); // Remove the test class after the animation ends
           }
         }, 6000);
       }
     }
+
     if (prevOdd > Number(outcome?.odd)) {
+      // If odds are lower (red), clear any previous classes
       if (removeTimeout.current) {
         clearTimeout(removeTimeout.current);
       }
       if (btnRef.current) {
         clearClasses();
-        if (btnRef.current) {
-          btnRef.current.classList.add('animation-red');
-        }
+        btnRef.current.classList.add('animation-red');
+        btnRef.current.classList.add('test-red'); // Add the test class for visual feedback
 
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-red');
+            btnRef.current.classList.remove('test-red'); // Remove the test class after the animation ends
           }
         }, 6000);
       }
     }
+
+    // Cleanup on component unmount or effect re-run
     return () => {
       if (removeTimeout.current) {
         clearTimeout(removeTimeout.current);
       }
     };
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [outcome?.odd]);
 
@@ -89,7 +106,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
           </Box>
         )}
 
-        <CustomButton
+        <Button
           buttonType="quaternary"
           fullWidth
           disabled={quickBetError || isQuickBetLoading}
@@ -112,7 +129,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
           ) : (
             <CircularProgress />
           )}
-        </CustomButton>
+        </Button>
       </Box>
     </Box>
   ) : null;
