@@ -15,7 +15,6 @@ const GamesSliderWrapper = styled(Box)(({ theme }) => ({
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: theme.spacing(1),
-          marginBottom: theme.spacing(1),
 
           '.heading-text-box': {
             '--heading-text-color': theme.palette.white.main,
@@ -98,6 +97,7 @@ const GamesSliderWrapper = styled(Box)(({ theme }) => ({
 
           '.embla__viewport': {
             overflow: 'hidden',
+            paddingTop: theme.spacing(2),
             margin: `${theme.spacing(0)} calc(var(--embla-slide-gap) - var(--embla-slide-gap) - var(--embla-slide-gap))`,
 
             '.embla__container': {

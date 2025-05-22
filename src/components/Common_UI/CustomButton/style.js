@@ -171,6 +171,85 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     padding: `${theme.spacing(0.5, 0.875)} !important`,
   },
+
+  '&::before': {
+    content: "''",
+    width: theme.spacing(0),
+    height: theme.spacing(0),
+    border: '8px solid transparent',
+    position: 'absolute',
+    right: theme.spacing(0.75),
+    animation: '1s ease-out forwards infinite',
+    animationDuration: '1s',
+    animationTimingFunction: 'ease-out',
+    animationFillMode: 'forwards',
+    animationIterationCount: 'infinite',
+  },
+
+  '&.animation-green': {
+    '&::before': {
+      borderBottomColor: theme.palette.success.main,
+      animationName: 'moveUpFade',
+
+      '@keyframes moveUpFade': {
+        '0%': {
+          opacity: 1,
+          bottom: '20%',
+        },
+
+        '25%': {
+          opacity: 1,
+          bottom: '20%',
+        },
+
+        '100%': {
+          opacity: 0,
+          bottom: '70%',
+        },
+      },
+    },
+  },
+
+  '&.animation-red': {
+    overflow: 'hidden',
+
+    '&::before': {
+      borderTopColor: theme.palette.danger.main,
+      animationName: 'moveDownFade',
+
+      '@keyframes moveDownFade': {
+        '0%': {
+          opacity: 1,
+          top: '20%',
+        },
+
+        '25%': {
+          opacity: 1,
+          top: '20%',
+        },
+
+        '100%': {
+          opacity: 0,
+          top: '70%',
+        },
+      },
+    },
+  },
+
+  '@keyframes blink': {
+    '0%': {
+      opacity: 0,
+    },
+    '49%': {
+      opacity: 0,
+    },
+    '99%': {
+      opacity: 1,
+    },
+    '100%': {
+      opacity: 0,
+    },
+  },
 }));
 
 const IconButtonWrapper = styled(IconButton)(({ theme }) => ({

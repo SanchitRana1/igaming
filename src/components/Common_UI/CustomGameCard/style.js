@@ -9,7 +9,7 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
     cursor: 'pointer',
     margin: theme.spacing(0),
     position: 'relative',
-    transition: '200ms all ease-in-out',
+    transition: '300ms all ease-in-out',
 
     '.game-img-box': {
       width: '100%',
@@ -24,7 +24,7 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
         height: '100%',
         objectFit: 'cover',
         objectPosition: 'center',
-        transition: '200ms all ease-in-out',
+        transition: '300ms all ease-in-out',
       },
 
       '.game-rank-box': {
@@ -52,7 +52,7 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
     '.game-card-overlay': {
       width: '100%',
       height: '100%',
-      background: `rgba(${theme.palette.black.mainOpacity}, 0.75)`,
+      // background: `rgba(${theme.palette.black.mainOpacity}, 0.75)`,
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
@@ -85,11 +85,12 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
         width: `${theme.spacing(5)} !important`,
         minWidth: `${theme.spacing(5)} !important`,
         height: `${theme.spacing(5)} !important`,
+        background: `rgba(${theme.palette.black.mainOpacity}, 0.5) !important`,
         opacity: 0,
         position: 'absolute !important',
-        top: '150%',
+        top: '50%',
         left: '50%',
-        transform: 'translate(-50%, -50%)',
+        transform: 'translate(-50%, -50%) scale(0)',
 
         svg: {
           width: '100% !important',
@@ -107,9 +108,11 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
     },
 
     '&:hover': {
+      transform: `translateY(${theme.spacing(-0.75)})`,
+
       '.game-img-box': {
         img: {
-          transform: 'scale(1.15)',
+          // transform: 'scale(1.15)',
         },
       },
 
@@ -118,7 +121,8 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
 
         '.play-btn': {
           opacity: 1,
-          top: '50%',
+          transform: 'translate(-50%, -50%) scale(1)',
+          transition: '1000ms all ease-in-out',
         },
       },
     },

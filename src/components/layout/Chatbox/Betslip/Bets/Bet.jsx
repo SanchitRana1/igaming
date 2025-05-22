@@ -1,4 +1,4 @@
-import { Box, Collapse, SvgIcon, Typography } from '@mui/material';
+import { Box, Collapse, Typography } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 // import { CloseXIcon, LockIcon } from '../../../../../assets/icons';
@@ -10,6 +10,7 @@ import usePrevious from '../../../../../pages/Sportsbook/Home/hooks/usePrevious'
 import BetSlipCardWrapper from '../../../BetSlip/components/BetSlipCard/style';
 import CloseXIcon from '../../../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../../../Common_UI/CustomButton/CustomButtonIcon';
+import LockIcon from '../../../../../assets/icons/Lock';
 
 const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
   const dispatch = useDispatch();
@@ -76,7 +77,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
                 @<OutcomeValue oddValue={outcome?.odds} />
               </>
             ) : (
-              <SvgIcon>Lock </SvgIcon>
+              <LockIcon />
             )}{' '}
           </Typography>
           {oddChanged ? (
@@ -108,7 +109,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
               @<OutcomeValue oddValue={outcome?.odds} />
             </>
           ) : (
-            <SvgIcon>Lock </SvgIcon>
+            <LockIcon />
           )}
         </Typography>
         {oddChanged ? (

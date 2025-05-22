@@ -91,62 +91,6 @@ const SportsbookMarketsOddsWrapper = styled(Box)(({ theme }) => ({
                   flexDirection: 'row !important',
                 },
               },
-              '&.animation-green': {
-                '&.MuiButton-root': {
-                  width: '100%',
-                  position: 'relative',
-                  '&::before': {
-                    content: "''",
-                    right: '-3px',
-                    top: '0',
-                    width: '0',
-                    height: '0',
-                    position: 'absolute',
-                    borderLeft: '8px solid transparent',
-                    borderRight: '8px solid transparent',
-                    borderTop: '6px solid green',
-                    transform: 'rotate(-135deg)',
-                    animation: 'blink 800ms 6',
-                    opacity: 0,
-                    // inset: 0,
-                  },
-                },
-              },
-              '&.animation-red': {
-                '&.MuiButton-root': {
-                  width: '100%',
-                  position: 'relative',
-                  '&::after': {
-                    content: "''",
-                    right: '-3px',
-                    bottom: '0',
-                    width: '0',
-                    height: '0',
-                    position: 'absolute',
-                    borderLeft: '8px solid transparent',
-                    borderRight: '8px solid transparent',
-                    borderTop: `6px solid red`,
-                    transform: 'rotate(-50deg)',
-                    animation: 'blink 800ms 6',
-                    opacity: 0,
-                    // inset: 0,
-                  },
-                },
-              },
-              '@keyframes blink': {
-                '0%': {
-                  opacity: 0,
-                },
-                '49%': {
-                  opacity: 0,
-                },
-                '99%': {
-                  opacity: 1,
-                },
-                '100%': {
-                  opacity: 0,
-                },
-              },
             },
           },
         },

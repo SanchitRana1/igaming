@@ -4,9 +4,9 @@ const SportsbookCardWrapper = styled(Box)(({ theme }) => ({
   margin: theme.spacing(0),
   '& .MuiCard-root': {
     background: theme.palette.gradientColor.sportsbookCard,
-    border: `1px solid ${ theme.palette.border.light }`,
+    border: `1px solid ${theme.palette.border.light}`,
     borderRadius: theme.spacing(0.5),
-    boxShadow: theme.customShadows[ 0 ],
+    boxShadow: theme.customShadows[0],
     transition: '300ms all',
     '& .MuiSkeleton-root': {
       width: '100%',
@@ -168,7 +168,7 @@ const SportsbookCardWrapper = styled(Box)(({ theme }) => ({
       padding: theme.spacing(0.75, 1.5, 1),
       '& .MuiButtonBase-root': {
         backgroundColor: theme.palette.solidColor.solidColor_03,
-        border: `1px solid ${ theme.palette.border.transparent }`,
+        border: `1px solid ${theme.palette.border.transparent}`,
         borderRadius: theme.spacing(0.5),
         display: 'flex',
         justifyContent: 'center',
@@ -199,14 +199,14 @@ const SportsbookCardWrapper = styled(Box)(({ theme }) => ({
           transition: '300ms all',
         },
         '&:hover': {
-          border: `1px solid ${ theme.palette.button.borderMain }`,
+          border: `1px solid ${theme.palette.button.borderMain}`,
         },
         '&:active': {
           transform: 'scale(0.95)',
         },
         '&.selected, &.active': {
           backgroundColor: theme.palette.button.main,
-          border: `1px solid ${ theme.palette.button.borderMain }`,
+          border: `1px solid ${theme.palette.button.borderMain}`,
           '& .MuiTypography-subtitle2': {
             color: theme.palette.typographyText.textMain,
           },
@@ -219,9 +219,6 @@ const SportsbookCardWrapper = styled(Box)(({ theme }) => ({
         '&.locked-market-btn': {
           gap: theme.spacing(0.25),
           margin: theme.spacing(0),
-        },
-        '&.dash-outcome-btn': {
-          padding: theme.spacing(1, 0, 1, 0),
         },
         '& svg': {
           width: theme.spacing(1.5),

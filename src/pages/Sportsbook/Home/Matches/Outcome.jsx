@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { Button, CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography } from '@mui/material';
 import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -8,6 +8,7 @@ import { SPORT_ID_DRAW_OUTCOME } from '../../../../utils/constants';
 import OutcomeValue from '../../shared/OutcomeValue';
 import usePrevious from '../hooks/usePrevious';
 import useOutcome from '../hooks/useOutcome';
+import LockIcon from '../../../../assets/icons/Lock';
 
 const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive }) => {
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(outcome, is2Column, match, isLive);
@@ -23,14 +24,6 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       if (btnRef.current.classList.contains('animation-red')) {
         btnRef.current.classList.remove('animation-red');
       }
-
-      // Remove the test classes
-      if (btnRef.current.classList.contains('test-green')) {
-        btnRef.current.classList.remove('test-green');
-      }
-      if (btnRef.current.classList.contains('test-red')) {
-        btnRef.current.classList.remove('test-red');
-      }
     };
     if (prevOdd < Number(outcome?.odd)) {
       if (removeTimeout.current) {
@@ -40,12 +33,10 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
         clearClasses();
         if (btnRef.current) {
           btnRef.current.classList.add('animation-green');
-          btnRef.current.classList.add('test-green'); // Add the test class for visual feedback
         }
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-green');
-            btnRef.current.classList.remove('test-green'); // Remove the test class after the animation end
           }
         }, 6000);
       }
@@ -58,13 +49,11 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
         clearClasses();
         if (btnRef.current) {
           btnRef.current.classList.add('animation-red');
-          btnRef.current.classList.add('test-red'); // Add the test class for visual feedback
         }
 
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-red');
-            btnRef.current.classList.remove('test-red'); // Remove the test class after the animation ends
           }
         }, 6000);
       }
@@ -82,9 +71,9 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
   }
   if (SPORT_ID_DRAW_OUTCOME.includes(match?.sport?.providerSportId) && oddName === 'draw') {
     return (
-      <Button key={outcome?.outcomeId} className="dash-outcome-btn" disabled>
-        <Typography variant="subtitle1">—</Typography>
-      </Button>
+      <Typography variant="subtitle1" key={outcome?.outcomeId}>
+        —
+      </Typography>
     );
   }
   return outcome?.active && betStatus && market?.status === 'active' ? (
@@ -128,10 +117,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
     </CustomButton>
   ) : (
     <CustomButton fullWidth buttonType="quaternary" key={outcome?.outcomeId} className="locked-market-btn" disabled>
-      {/* <SvgIcon> */}
-      {/* <LockIcon /> */}
-      Lock
-      {/* </SvgIcon> */}
+      <LockIcon />
     </CustomButton>
   );
 };
