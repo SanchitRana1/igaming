@@ -1,7 +1,9 @@
 import React from 'react';
-import { Box, Button, SvgIcon } from '@mui/material';
+import { Box } from '@mui/material';
 // import { ExtraMarketGridWrapper } from '../style';
 import Outcome from './Outcome';
+import LockIcon from '../../../../assets/icons/Lock';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
@@ -27,15 +29,15 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
       ))
     ) : (
       <>
-        <Button disabled>
-          <SvgIcon>Lock</SvgIcon>
-        </Button>
-        <Button disabled>
-          <SvgIcon>Lock</SvgIcon>
-        </Button>
-        <Button disabled>
-          <SvgIcon>Lock</SvgIcon>
-        </Button>
+        <CustomButton buttonType="quaternary" disabled>
+          <LockIcon />
+        </CustomButton>
+        <CustomButton buttonType="quaternary" disabled>
+          <LockIcon />
+        </CustomButton>
+        <CustomButton buttonType="quaternary" disabled>
+          <LockIcon />
+        </CustomButton>
       </>
     )}
   </Box>

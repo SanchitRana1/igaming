@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { Box, Button, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import useOutcome from '../../Home/hooks/useOutcome';
@@ -25,14 +25,6 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
       if (btnRef.current.classList.contains('animation-red')) {
         btnRef.current.classList.remove('animation-red');
       }
-
-      // Remove the test classes
-      if (btnRef.current.classList.contains('test-green')) {
-        btnRef.current.classList.remove('test-green');
-      }
-      if (btnRef.current.classList.contains('test-red')) {
-        btnRef.current.classList.remove('test-red');
-      }
     };
 
     if (prevOdd < Number(outcome?.odd)) {
@@ -43,12 +35,10 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
       if (btnRef.current) {
         clearClasses();
         btnRef.current.classList.add('animation-green');
-        btnRef.current.classList.add('test-green'); // Add the test class for visual feedback
 
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-green');
-            btnRef.current.classList.remove('test-green'); // Remove the test class after the animation ends
           }
         }, 6000);
       }
@@ -62,12 +52,10 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
       if (btnRef.current) {
         clearClasses();
         btnRef.current.classList.add('animation-red');
-        btnRef.current.classList.add('test-red'); // Add the test class for visual feedback
 
         removeTimeout.current = setTimeout(() => {
           if (btnRef.current) {
             btnRef.current.classList.remove('animation-red');
-            btnRef.current.classList.remove('test-red'); // Remove the test class after the animation ends
           }
         }, 6000);
       }
@@ -94,7 +82,6 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
       </CustomButton>
     );
   }
-
   return outcome?.active && betStatus && isMarketActive ? (
     <Box className="sportsbook-markets-odds-grid">
       <Box className="odds-btn-box">
@@ -106,7 +93,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
           </Box>
         )}
 
-        <Button
+        <CustomButton
           buttonType="quaternary"
           fullWidth
           disabled={quickBetError || isQuickBetLoading}
@@ -129,7 +116,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
           ) : (
             <CircularProgress />
           )}
-        </Button>
+        </CustomButton>
       </Box>
     </Box>
   ) : null;
