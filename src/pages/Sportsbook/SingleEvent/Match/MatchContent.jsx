@@ -63,7 +63,6 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const socketHandler = useCallback(
     (data) => {
       const decompressedData = decodeSocketData(data);
-      console.log(decompressedData);
       const {
         market: newMarket,
         betStatus: BetStatus,
@@ -252,7 +251,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     </SportsbookMarketsOddsWrapper>
   ) : (
     <Typography textAlign="center" variant="h6">
-      {t('SBhome.MATCH_ENDED')}
+      {t('MATCH_ENDED')}
     </Typography>
   );
 };

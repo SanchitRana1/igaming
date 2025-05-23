@@ -135,7 +135,8 @@ const en = {
   live: 'Live',
   loginToBet: 'Login to place a bet',
   placeBet: 'Place Bet',
-
+  MATCH_ENDED: 'Match has ended',
+  MATCH_NOT_FOUND: 'Match not found',
   // languages
   myBets: 'My Bets',
   transactions: 'Transactions',

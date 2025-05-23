@@ -12,7 +12,6 @@ const Market = ({ market, isLive, betStatus }) => {
 
     return (
       <MarketAccordian
-        // eslint-disable-next-line react/no-array-index-key
         key={`${index + marketName}`}
         market={mrkt}
         isMarketActive={mrkt?.status === 'active'}

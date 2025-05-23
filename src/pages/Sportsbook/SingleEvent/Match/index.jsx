@@ -24,7 +24,7 @@ const Match = ({ navigate }) => {
           />
         ) : (
           <Typography textAlign="center" variant="h6">
-            {t('SBhome.MATCH_NOT_FOUND')}
+            {t('MATCH_NOT_FOUND')}
           </Typography>
         )
       ) : (

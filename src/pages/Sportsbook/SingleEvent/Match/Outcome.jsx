@@ -9,8 +9,9 @@ import usePrevious from '../../Home/hooks/usePrevious';
 import { SPORT_ID_DRAW_OUTCOME } from '../../../../utils/constants';
 import CloseXIcon from '../../../../assets/icons/Close-X';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import LockIcon from '../../../../assets/icons/Lock';
 
-const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, isMarketActive, outcomeslength }) => {
+const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
   const singleEvent = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(outcome, is2Column, singleEvent, isLive);
   const prevOdd = usePrevious(Number(outcome?.odd));
@@ -82,23 +83,25 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
       </CustomButton>
     );
   }
-  return outcome?.active && betStatus && isMarketActive ? (
+  return (
     <Box className="sportsbook-markets-odds-grid">
       <Box className="odds-btn-box">
-        {outcomeslength < 3 && (
+        {/* {outcomeslength < 3 && (
           <Box className="odds-labels-box">
             <Typography variant="h6" className="odds-label-text">
               {oddName}
             </Typography>
           </Box>
-        )}
+        )} */}
 
         <CustomButton
           buttonType="quaternary"
           fullWidth
           disabled={quickBetError || isQuickBetLoading}
           ref={btnRef}
-          onClick={() => addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)}
+          onClick={() =>
+            outcome?.active && addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
+          }
           key={outcome?.outcomeId}
           className={isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}
         >
@@ -109,7 +112,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
               <>
                 <Typography component="span">{oddName}</Typography>
                 <Typography component="span" className="odds-value-text">
-                  <OutcomeValue oddValue={outcome?.odd} />
+                  {outcome?.active ? <OutcomeValue oddValue={outcome?.odd} /> : <LockIcon />}
                 </Typography>
               </>
             )
@@ -119,7 +122,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, betStatus, isLive, is
         </CustomButton>
       </Box>
     </Box>
-  ) : null;
+  );
 };
 
 export default memo(Outcome);
