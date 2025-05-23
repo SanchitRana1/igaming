@@ -2,7 +2,7 @@ import { Box, styled } from '@mui/material';
 
 const MainLayoutWrapper = styled(Box)(({ theme }) => ({
   minHeight: '100dvh !important',
-  backgroundColor: `${ theme.palette.solidColor.layoutBg } !important`,
+  backgroundColor: `${theme.palette.solidColor.layoutBg} !important`,
   background: 'url("/assets/images/stock-images/layout-bg.png") !important',
   backgroundRepeat: 'no-repeat !important',
   backgroundSize: '100% 100% !important',
@@ -23,4 +23,74 @@ const MainLayoutWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default MainLayoutWrapper;
+const OddsButtonWrapper = styled(Box)(({ theme }) => ({
+  '&.odds-button-wrapper': {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'column',
+    gap: theme.spacing(0.5),
+
+    '.odds-labels-box': {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: theme.spacing(0.5),
+
+      '.odds-label-text': {
+        width: '100%',
+        color: theme.palette.vistaBlue.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.4,
+        textAlign: 'center',
+      },
+    },
+
+    '.odds-btn-grid-box': {
+      width: '100%',
+      display: 'grid',
+      gap: theme.spacing(0.5),
+
+      '&.column-2': {
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+      },
+
+      '&.column-3': {
+        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+      },
+
+      '.base-btn': {
+        display: 'flex',
+        justifyContent: 'flex-start !important',
+        alignItems: 'flex-start !important',
+        flexDirection: 'column !important',
+        padding: `${theme.spacing(0.5, 0.75)} !important`,
+
+        span: {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+
+          '&.odds-value-text': {
+            color: theme.palette.secondary.main,
+            fontWeight: 600,
+          },
+        },
+
+        '&.bet-place': {
+          backgroundColor: `${theme.palette.primary.main} !important`,
+        },
+
+        '&.all-market-btn, &.locked-market-btn': {
+          justifyContent: 'center !important',
+          alignItems: 'center !important',
+          flexDirection: 'row !important',
+        },
+      },
+    },
+  },
+}));
+
+export { MainLayoutWrapper, OddsButtonWrapper };

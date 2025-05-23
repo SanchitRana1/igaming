@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import useOutcome from '../../Home/hooks/useOutcome';
@@ -84,44 +84,32 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
     );
   }
   return (
-    <Box className="sportsbook-markets-odds-grid">
-      <Box className="odds-btn-box">
-        {/* {outcomeslength < 3 && (
-          <Box className="odds-labels-box">
-            <Typography variant="h6" className="odds-label-text">
-              {oddName}
+    <CustomButton
+      buttonType="quaternary"
+      fullWidth
+      disabled={quickBetError || isQuickBetLoading}
+      ref={btnRef}
+      onClick={() =>
+        outcome?.active && addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
+      }
+      key={outcome?.outcomeId}
+      className={isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}
+    >
+      {!isQuickBetLoading ? (
+        quickBetError ? (
+          <CloseXIcon />
+        ) : (
+          <>
+            <Typography component="span">{oddName}</Typography>
+            <Typography component="span" className="odds-value-text">
+              {outcome?.active ? <OutcomeValue oddValue={outcome?.odd} /> : <LockIcon />}
             </Typography>
-          </Box>
-        )} */}
-
-        <CustomButton
-          buttonType="quaternary"
-          fullWidth
-          disabled={quickBetError || isQuickBetLoading}
-          ref={btnRef}
-          onClick={() =>
-            outcome?.active && addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
-          }
-          key={outcome?.outcomeId}
-          className={isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}
-        >
-          {!isQuickBetLoading ? (
-            quickBetError ? (
-              <CloseXIcon />
-            ) : (
-              <>
-                <Typography component="span">{oddName}</Typography>
-                <Typography component="span" className="odds-value-text">
-                  {outcome?.active ? <OutcomeValue oddValue={outcome?.odd} /> : <LockIcon />}
-                </Typography>
-              </>
-            )
-          ) : (
-            <CircularProgress />
-          )}
-        </CustomButton>
-      </Box>
-    </Box>
+          </>
+        )
+      ) : (
+        <CircularProgress />
+      )}
+    </CustomButton>
   );
 };
 

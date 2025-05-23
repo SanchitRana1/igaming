@@ -26,16 +26,17 @@ const SingleEvent = () => {
   }, [matchId]);
 
   return (
-    <SingleEventWrapper className="single-event-wrapper">
+    <SingleEventWrapper className="single-event-wrapper WWWWWWWWWWWWWWWWWW">
       <Box className="single-event-page-wrap">
         <Box className="single-event-section">
           <Box className="single-event-wrap">
-            <Match navigate={navigate} />
-
-            <BetsTableSection />
+            <Box className="single-event-box">
+              <Match navigate={navigate} />
+            </Box>
           </Box>
         </Box>
       </Box>
+      <BetsTableSection />
     </SingleEventWrapper>
   );
 };
