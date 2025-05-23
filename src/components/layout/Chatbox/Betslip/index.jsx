@@ -43,7 +43,6 @@ const Betslip = () => {
   const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
   const value = isCombo ? 1 : 0;
   const dispatch = useDispatch();
-
   const handleTabChange = useCallback(
     (_, newValue) => {
       if (newValue === 1 || newValue === 0) {

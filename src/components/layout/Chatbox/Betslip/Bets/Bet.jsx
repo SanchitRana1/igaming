@@ -33,7 +33,6 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
         clearTimeout(timer.current);
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [outcome?.odds]);
 
   const addStake = (e, index, bet, displayInFiat) => {
@@ -72,7 +71,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
                 : outcome?.outcomeType || ''}{' '}
           </Typography>
           <Typography component="span" className="winner-team-odd-text">
-            {`${outcome?.betStatus}` === '1' && outcome?.status && outcome?.marketStatus === 'active' ? (
+            {outcome?.status && outcome?.marketStatus === 'active' ? (
               <>
                 @<OutcomeValue oddValue={outcome?.odds} />
               </>

@@ -28,7 +28,6 @@ function subscribe(socket, payload) {
       // if (+messageNumber !== 0) {
       //   msgNumber = +messageNumber;
       // }
-      console.log('bet data', decompressedData.data);
       const outcome = getOddData(odd, decompressedData.data);
       if (outcome) {
         try {
@@ -41,11 +40,11 @@ function subscribe(socket, payload) {
       } else if (
         !decompressedData.data?.type &&
         (`${odd?.betStatus}` !== `${decompressedData.data?.betStatus}` ||
-          (decompressedData.data?.matchMarkets?.matchMarketId === odd?.matchMarketId &&
-            decompressedData.data?.matchMarkets?.status !== odd?.marketStatus))
+          (decompressedData.data?.market?.matchMarketId === odd?.matchMarketId &&
+            decompressedData.data?.market?.status !== odd?.marketStatus))
       ) {
         odd.betStatus = decompressedData.data?.betStatus || 0;
-        odd.marketStatus = decompressedData.data?.matchMarkets?.status || 'inactive';
+        odd.marketStatus = decompressedData.data?.market?.status || 'inactive';
         emitter(
           updateBets({
             data: null,

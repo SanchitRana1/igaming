@@ -5,6 +5,7 @@ import isTommorow from 'dayjs/plugin/isTomorrow';
 import isToday from 'dayjs/plugin/isToday';
 import { ODDS_FORMAT } from '@utils/constants';
 import Decimal from 'decimal.js-light';
+import logging from '../utils/Logging';
 // import logging from '../utils/Logging';
 
 // setnr=2|hcp=-1.5
@@ -568,7 +569,6 @@ export const updateMatchMarket = (
 
 export const updateDashboardMatches = (match, socketData) => {
   const tempMatch = { ...match };
-  console.log(tempMatch, 'tempMatch');
   try {
     const {
       betStatus,
@@ -589,8 +589,9 @@ export const updateDashboardMatches = (match, socketData) => {
       if (market) {
         // console.log(matchMarkets, matchId, 'isMarketUpdated')
         // console.log(tempMatch.matchMarkets,matchId, 'isMarketUpdated')
+        // eslint-disable-next-line no-debugger
         const { markets, isMarketUpdated } = updateMatchMarket(
-          tempMatch.matchMarkets[0],
+          tempMatch?.matchMarkets.length > 0 ? tempMatch?.matchMarkets[0] : tempMatch?.matchMarkets,
           market,
           type,
           group,
@@ -677,6 +678,7 @@ export const updateSingleMatchMarket = (
           }
         }
         if (currentOutcomeIndex !== -1) {
+          // eslint-disable-next-line no-debugger
           // console.log(
           //   Number(currentOutcomes?.[ currentOutcomeIndex ]?.messageNumber),
           //   currentOutcomes?.[ currentOutcomeIndex ],
@@ -684,22 +686,22 @@ export const updateSingleMatchMarket = (
           //   'currentOutcomes'
           // );
 
-          // if (
-          //   Number(currentOutcomes?.[currentOutcomeIndex]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)
-          // ) {
-          currentOutcomes[currentOutcomeIndex] = {
-            ...currentOutcomes[currentOutcomeIndex],
-            active: newOutcome.active,
-            odd: newOutcome.odd,
-            isSettled: newOutcome.isSettled,
-            isLive: newOutcome.isLive,
-            messageNumber: Number(newOutcome?.messageNumber || 0),
-            ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
-          };
-          // } else if (logging.sportsbookLog) {
-          //   // eslint-disable-next-line no-console
-          //   console.log('Outcome skipped', newOutcome);
-          // }
+          if (
+            Number(currentOutcomes?.[currentOutcomeIndex]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)
+          ) {
+            currentOutcomes[currentOutcomeIndex] = {
+              ...currentOutcomes[currentOutcomeIndex],
+              active: newOutcome.active,
+              odd: newOutcome.odd,
+              isSettled: newOutcome.isSettled,
+              isLive: newOutcome.isLive,
+              messageNumber: Number(newOutcome?.messageNumber || 0),
+              ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
+            };
+          } else if (logging.sportsbookLog) {
+            // eslint-disable-next-line no-console
+            console.log('Outcome skipped', newOutcome);
+          }
         } else {
           currentOutcomes.push(newOutcome);
         }

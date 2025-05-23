@@ -632,10 +632,10 @@ export const getOddData = (odd, socketData) => {
   if (socketData?.type === 'transition') {
     return { ...odd, marketStatus: 'inactive', status: false };
   }
-  if (!socketData?.matchMarkets?.market && !socketData?.type) {
+  if (!socketData?.market && !socketData?.type) {
     return null;
   }
-  const matchMarkets = socketData?.matchMarkets;
+  const matchMarkets = socketData?.market;
   if (socketData?.type === 'betstop') {
     if (Number(socketData?.messageNumber || 0) < Number(odd?.messageNumber || 0)) {
       return null;
@@ -665,9 +665,10 @@ export const getOddData = (odd, socketData) => {
         ) {
           if (Number(odd?.messageNumber || 0) <= Number(outcome?.messageNumber || 0)) {
             outcome.matchId = socketData.matchId;
-            outcome.betStatus = socketData.betStatus;
+            outcome.betStatus = matchMarkets?.betStatus || 0;
             outcome.marketStatus = matchMarkets.status;
             outcome.marketId = matchMarkets.marketId;
+            outcome.matchMarketId = matchMarkets.matchMarketId;
             outcome.messageNumber = Number(outcome?.messageNumber || 0);
             return outcome;
           }

@@ -1,20 +1,18 @@
 import React from 'react';
 import { Box } from '@mui/material';
-// import { ExtraMarketGridWrapper } from '../style';
 import Outcome from './Outcome';
 import LockIcon from '../../../../assets/icons/Lock';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
-const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => (
-  // eslint-disable-next-line react/jsx-no-useless-fragment
-  <Box className={`sportsbook-markets-odds-container ${is2Column ? 'two-column' : ''}`}>
-    {outcomes?.length ? (
-      outcomes?.map((outcomeArr, index) => (
-        // eslint-disable-next-line react/no-array-index-key
-        <React.Fragment key={index}>
-          {outcomeArr?.map((outcome) => (
+const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => {
+  // Flatten the nested array to simplify layout
+  const flatOutcomes = outcomes?.flat() || [];
+
+  return (
+    <Box className="sportsbook-markets-odds-container">
+      {flatOutcomes.length
+        ? flatOutcomes.map((outcome) => (
             <Outcome
-              key={`${outcome.outcomeId}-${outcome.providerOutcomeId}-${outcome.matchMarketId}`}
               outcome={outcome}
               is2Column={is2Column}
               market={market}
@@ -22,25 +20,25 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
               betStatus={betStatus}
               isLive={isLive}
               isMarketActive={isMarketActive}
-              outcomeslength={outcomes?.length}
+              outcomeslength={flatOutcomes.length}
             />
+          ))
+        : Array.from({ length: 2 }).map((_, i) => (
+            <Box
+              key={i}
+              sx={{
+                width: '50%',
+                padding: '4px',
+                boxSizing: 'border-box',
+              }}
+            >
+              <CustomButton buttonType="quaternary" disabled fullWidth>
+                <LockIcon />
+              </CustomButton>
+            </Box>
           ))}
-        </React.Fragment>
-      ))
-    ) : (
-      <>
-        <CustomButton buttonType="quaternary" disabled>
-          <LockIcon />
-        </CustomButton>
-        <CustomButton buttonType="quaternary" disabled>
-          <LockIcon />
-        </CustomButton>
-        <CustomButton buttonType="quaternary" disabled>
-          <LockIcon />
-        </CustomButton>
-      </>
-    )}
-  </Box>
-);
+    </Box>
+  );
+};
 
 export default Outcomes;
