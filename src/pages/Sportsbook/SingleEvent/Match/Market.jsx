@@ -7,7 +7,8 @@ const Market = ({ market, isLive, betStatus }) => {
 
   return formattedMarkets.map((mrkt, index) => {
     const outcomeSpecifier = mrkt?.outcome?.[mrkt.outcome.length - 1]?.specialBetValue || '';
-    const { is2Column, specifier } = checkIs2Column(mrkt?.matchMarket?.specifier);
+
+    const { is2Column, specifier } = checkIs2Column(mrkt?.matchMarket?.specifier, mrkt.outcome.length);
     const marketName = formatMarketName(mrkt?.matchMarket?.marketName?.en, specifier?.[0] || null, outcomeSpecifier);
 
     return (

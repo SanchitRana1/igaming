@@ -8,10 +8,9 @@ import { OddsButtonWrapper } from '../../../../style';
 const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => {
   // Flatten the nested array to simplify layout
   const flatOutcomes = outcomes?.flat() || [];
-
   return (
     <OddsButtonWrapper className="odds-button-wrapper">
-      <Box className={`odds-btn-grid-box ${flatOutcomes.length > 2 ? 'column-3' : 'column-2'}`}>
+      <Box className={`odds-btn-grid-box ${is2Column ? 'column-2' : 'column-3'}`}>
         {flatOutcomes.length
           ? flatOutcomes.map((outcome) => (
               <Outcome
