@@ -101,8 +101,6 @@ export const groupOddsData = (odds) => {
 };
 
 export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMarket = false, specifier = null) => {
-  // eslint-disable-next-line no-debugger
-  debugger;
   if (!Array.isArray(outcomes) || outcomes.length === 0) return [];
 
   let formattedOutcomes = [];
