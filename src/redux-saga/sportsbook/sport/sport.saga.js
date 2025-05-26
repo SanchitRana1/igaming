@@ -82,7 +82,7 @@ function* getTournamentEventWorker(action) {
   try {
     const data = yield getTournamentEventService(action.payload);
     if (data?.rows?.length) {
-      yield put(getTournamentEventSuccess(data.rows));
+      yield put(getTournamentEventSuccess(data));
     } else {
       // yield put(showErrorMessage({ msg: error.message }));
       yield put(getTournamentEventFailure(action.payload));

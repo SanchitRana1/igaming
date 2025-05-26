@@ -36,6 +36,10 @@ const Matches = ({ matches = {}, loading = false, filterType, tab }) => {
     }
   };
 
+  const handleLoadMoreMatchesClick = (tournament) => {
+    dispatch(getTournamentEventStart({ tournamentId: tournament.tournamentId, page: tournament.currentPage + 1 }));
+  };
+
   // useEffect(() => {
   //   matches?.Tournaments?.forEach((tournament) => {
   //     const panelId = `panel_${tournament?.tournamentId}`;
@@ -91,7 +95,13 @@ const Matches = ({ matches = {}, loading = false, filterType, tab }) => {
                               <CircularProgress size={32} />
                             </Box>
                           ) : tournament?.matches?.length > 0 ? (
-                            <Match filterType={filterType} matchArray={tournament?.matches} />
+                            <Match
+                              filterType={filterType}
+                              handleLoadMoreClick={() => {
+                                handleLoadMoreMatchesClick(tournament);
+                              }}
+                              matchArray={tournament?.matches}
+                            />
                           ) : (
                             <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
                           )

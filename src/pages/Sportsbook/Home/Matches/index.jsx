@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Box, Grid, useMediaQuery } from '@mui/material';
+import { Box } from '@mui/material';
+import { useDispatch } from 'react-redux';
 import Match from './Match';
-import MatchLoaderCard from './MatchLoaderCard';
+// import MatchLoaderCard from './MatchLoaderCard';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import SportsbookOddsWrapper from '../../../../components/Common_Sections/SportsbookOddsSection/style';
+import { getTournamentMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 
-const Matches = ({ matches = [], loading = false, filterType }) => {
-  const isMobile = useMediaQuery('(max-width: 767px)');
+const Matches = ({ matches = [], filterType }) => {
+  // const isMobile = useMediaQuery('(max-width: 767px)');
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
     matches.forEach((match) => {
@@ -14,6 +16,7 @@ const Matches = ({ matches = [], loading = false, filterType }) => {
     });
     return initialState;
   });
+  const dispatch = useDispatch();
 
   const handleToggle = (panelId) => {
     setExpandedPanels((prev) => ({
@@ -21,39 +24,49 @@ const Matches = ({ matches = [], loading = false, filterType }) => {
       [panelId]: !prev[panelId], // Toggle the clicked panel
     }));
   };
+
+  const handleMoreMatchesClick = (tournamentId) => {
+    const tournament = matches.find((t) => t.tournamentId === tournamentId);
+    const matchPage = tournament?.matchPage ? Number(tournament?.matchPage) + 1 : 2;
+    dispatch(getTournamentMatchesStart({ isLive: false, tournamentId, matchPage }));
+  };
   return (
     <SportsbookOddsWrapper className="sportsbook-odds-wrapper">
       <Box className="sportsbook-odds-section">
         <Box className="sportsbook-odds-wrap">
           <Box className="sportsbook-odds-box">
-            {loading
+            {/* {loading
               ? [...Array(isMobile ? 4 : 12).keys()].map(() => (
                   // <Grid key={item} lg={3} sm={12} md={4} padding={0.3} width="100%" item>
-                  <MatchLoaderCard />
+                  // <MatchLoaderCard />
+                  null
                   // </Grid>
                 ))
-              : null}
+              : null} */}
 
-            {!loading ? (
-              matches.map((match) => {
-                const panelId = `panel_Sportsbook_${match?.tournamentId}`;
-                return (
-                  <React.Fragment key={panelId}>
-                    <CustomAccordion
-                      panelId={panelId}
-                      expanded={!expandedPanels[panelId]}
-                      onChange={() => handleToggle(panelId)}
-                      titleText={match?.tournamentName?.en}
-                      accordionContent={<Match filterType={filterType} matchArray={match?.matches} />}
-                    />
-                  </React.Fragment>
-                );
-              })
-            ) : (
-              <Grid lg={12} sm={12} container justifyContent="center">
-                {/* <NoDataFound tKey="SBhome.MATCHES_NOT_FOUND" /> */}
-              </Grid>
-            )}
+            {matches.map((match) => {
+              const panelId = `panel_Sportsbook_${match?.tournamentId}`;
+              return (
+                <React.Fragment key={panelId}>
+                  <CustomAccordion
+                    panelId={panelId}
+                    expanded={!expandedPanels[panelId]}
+                    onChange={() => handleToggle(panelId)}
+                    titleText={match?.tournamentName?.en}
+                    accordionContent={
+                      <Match
+                        filterType={filterType}
+                        handleLoadMoreClick={() => {
+                          handleMoreMatchesClick(match?.tournamentId);
+                        }}
+                        matchArray={match?.matches}
+                      />
+                    }
+                    count={match?.totalCount}
+                  />
+                </React.Fragment>
+              );
+            })}
           </Box>
         </Box>
       </Box>

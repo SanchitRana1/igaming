@@ -16,6 +16,9 @@ import {
   getLiveMatchesSuccess,
   getLiveMatchesStart,
   getLiveMatchesFailure,
+  getTournamentMatchesSuccess,
+  getTournamentMatchesFailure,
+  getTournamentMatchesStart,
 } from './matches.redux';
 import {
   getmatches,
@@ -33,6 +36,7 @@ function* matchesWatcher() {
   yield takeLatest(getLiveMatchesStart.type, liveMatchesWorker);
   yield takeLatest(getSearchedMatchesStart.type, searchMatchesWorker);
   yield takeLatest(getSearchedLiveMatchesStart.type, searchLiveMatchesWorker);
+  yield takeLatest(getTournamentMatchesStart.type, getTournamentMatchesWorker);
 }
 
 function* matchesWorker(action) {
@@ -173,6 +177,20 @@ function* searchLiveMatchesWorker(action) {
     }
   } catch (error) {
     yield put(getSearchedLiveMatchesFailure());
+  }
+}
+
+function* getTournamentMatchesWorker(action) {
+  try {
+    const response = yield topSportMatchesService(action.payload);
+    const data = {
+      matches: response?.matchesData[0]?.matches || [],
+      tournamentId: action.payload?.tournamentId,
+      matchPage: action.payload?.matchPage,
+    };
+    yield put(getTournamentMatchesSuccess(data));
+  } catch {
+    yield put(getTournamentMatchesFailure());
   }
 }
 

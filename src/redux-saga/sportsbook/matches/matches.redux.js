@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import { createSlice, current } from '@reduxjs/toolkit';
 import { compareInString } from '../../../helpers/helper';
 // import { updateTopAndTournamentEvents } from '../../../helpers/sportsbook-redux-saga-helper';
@@ -13,6 +14,7 @@ const initialState = {
   liveMatches: [],
   liveMatchesLoading: false,
   topSportMatchesLoading: false,
+  currentPage: 1,
   totalPage: 0,
   loadMoreTournamentMatchesLoading: {},
   searchLoading: false,
@@ -23,6 +25,7 @@ const initialState = {
   loadMoreSearchLiveMatchesLoading: false,
   searchValue: '',
   searched: false,
+  tournamentMatchesLoading: false,
 };
 
 const matchesSlice = createSlice({
@@ -117,9 +120,15 @@ const matchesSlice = createSlice({
       state.topSportMatchesLoading = true;
     },
     getTopSportMatchesSuccess: (state, action) => {
+      const matches = action?.payload?.matches || {};
+      const { matchesData, totalPage, currentPage } = matches;
       state.topSportMatchesLoading = false;
-      state.topSportMatches = action.payload?.matches?.matchesData || initialState.searchedMatches;
-      state.totalPage = action.payload.matches.totalPage;
+      state.topSportMatches =
+        Number(currentPage) > 1
+          ? [...state.topSportMatches, ...matchesData]
+          : matchesData || initialState.searchedMatches;
+      state.totalPage = totalPage;
+      state.currentPage = Number(currentPage);
     },
     getTopSportMatchesFailure: (state) => {
       state.topSportMatchesLoading = false;
@@ -213,6 +222,19 @@ const matchesSlice = createSlice({
       state.searchValue = initialState.searchValue;
       state.searched = initialState.searched;
     },
+    getTournamentMatchesStart: (state) => {
+      state.tournamentMatchesLoading = true;
+    },
+    getTournamentMatchesSuccess: (state, action) => {
+      const { matches, tournamentId, matchPage } = action.payload;
+      const tournament = state.topSportMatches.find((t) => t.tournamentId === tournamentId);
+      tournament.matches = [...tournament.matches, ...matches];
+      tournament.matchPage = matchPage;
+      state.tournamentMatchesLoading = false;
+    },
+    getTournamentMatchesFailure: (state) => {
+      state.tournamentMatchesLoading = false;
+    },
   },
 });
 
@@ -240,6 +262,9 @@ export const {
   getLiveMatchesStart,
   getLiveMatchesSuccess,
   resetSearchedMatches,
+  getTournamentMatchesStart,
+  getTournamentMatchesSuccess,
+  getTournamentMatchesFailure,
 } = matchesSlice.actions;
 
 export default matchesSlice.reducer;
