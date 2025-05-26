@@ -41,6 +41,9 @@ export const getSpecialBetValue = (specialBetValue = '') => {
 export const getOddName = (name = '', specialBetValue = '', is2Column = false) => {
   let oddName = name;
   const specialArr = getSpecialBetValue(specialBetValue);
+  if (is2Column && specialArr.length === 0) {
+    return oddName;
+  }
 
   if (is2Column) {
     if (!name || !specialBetValue || typeof name !== 'string' || typeof specialBetValue !== 'string') return '';
@@ -118,7 +121,10 @@ export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMark
     sortedKeys.forEach((key) => {
       formattedOutcomes.unshift(oddsObj[key]);
     });
-  } else if (specifier?.name === 'hcp' && specifier?.type === 'string') {
+  } else if (
+    (specifier?.name || specifier?.[0]?.name) === 'hcp' &&
+    (specifier?.type || specifier?.[0]?.type) === 'string'
+  ) {
     const oddsObj = groupOddsData(outcomes);
     formattedOutcomes = Object.values(oddsObj);
     formattedOutcomes = formattedOutcomes.sort((ele1, ele2) => {
@@ -254,7 +260,7 @@ export const getMatchTime = (matchTime = '') => {
   };
 };
 
-export const checkIs2Column = (marketSpecifier = '') => {
+export const checkIs2Column = (marketSpecifier = '', outcomeLength = 0) => {
   if (!marketSpecifier) return { is2Column: false, parsedMarketSpecifier: '' };
   let is2Column = false;
   const parsedMarketSpecifier = marketSpecifier || null;
@@ -273,6 +279,9 @@ export const checkIs2Column = (marketSpecifier = '') => {
       //   is2Column = false;
       // }
     }
+  }
+  if (outcomeLength === 2) {
+    is2Column = true;
   }
   return { is2Column, specifier: parsedMarketSpecifier };
 };
