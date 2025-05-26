@@ -12,6 +12,7 @@ import { openErrorToaster } from '../../../../../network/interceptors/handlers/t
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 import { resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
+import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -126,7 +127,13 @@ const GameContainer = () => {
           <CustomButtonIcon className="close-btn" onClick={fullScreenHandler}>
             <FullscreenIcon />
           </CustomButtonIcon>
-          <CustomButtonIcon className="close-btn" onClick={() => navigate('/casino', { replace: true })}>
+          <CustomButtonIcon
+            className="close-btn"
+            onClick={() => {
+              dispatch(getUserWalletsStart());
+              navigate('/casino', { replace: true });
+            }}
+          >
             <CloseXIcon />
           </CustomButtonIcon>
         </div>

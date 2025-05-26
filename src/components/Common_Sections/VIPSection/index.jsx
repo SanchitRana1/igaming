@@ -35,7 +35,7 @@ const VIPSection = (props) => {
                   {paraText}
                 </Typography>
               )}
-              {btnText && profile && !profile?.userData?.btag && (
+              {btnText && profile && profile?.userData && !profile?.userData?.btag && (
                 <CustomButton buttonType="primary" onClick={handleBecomAffiliateClick}>
                   {btnText}
                 </CustomButton>
