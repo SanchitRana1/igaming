@@ -1,7 +1,7 @@
 import { put, takeEvery } from 'redux-saga/effects';
 
 import { getTournamentStart, getTournamentSuccess, getTournamentFailure } from './tournament.redux';
-import { getTournamentsService } from '../../../network/services/sportsbook.service';
+import { getTournamentEventService } from '../../../network/services/sportsbook.service';
 
 function* tournamentWatcher() {
   yield takeEvery(getTournamentStart.type, tournamentWorker);
@@ -9,9 +9,9 @@ function* tournamentWatcher() {
 
 function* tournamentWorker(action) {
   try {
-    const data = yield getTournamentsService(action.payload);
+    const data = yield getTournamentEventService(action.payload);
     if (data) {
-      yield put(getTournamentSuccess({ tournaments: data }));
+      yield put(getTournamentSuccess({ data, page: action.payload.page }));
     }
     if (!data) {
       // yield put(showErrorMessage({ msg: error.message }));

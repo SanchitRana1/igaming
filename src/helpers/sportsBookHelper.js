@@ -559,7 +559,6 @@ export const updateMatchMarket = (
               messageNumber: Number(newOutcome?.messageNumber || 0),
               // ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
             };
-            console.log(currentOutcomes[oddCount]);
           }
           break;
         }

@@ -10,6 +10,7 @@ import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import SportsbookOddsWrapper from '../../../components/Common_Sections/SportsbookOddsSection/style';
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
+import Tournament from './Tournament';
 
 const SportEvent = () => {
   const dispatch = useDispatch();
@@ -31,9 +32,7 @@ const SportEvent = () => {
   const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
     let params;
-    if (tournamentId) {
-      dispatch(getTournamentEventStart({ tournamentId }));
-    } else if (sportId) {
+    if (sportId) {
       let all = true;
       params = {
         all,
@@ -92,7 +91,7 @@ const SportEvent = () => {
             </Box>
           ) : null,
       })),
-    [filterList, sportsEvents, isSportEventLoading, selectedCategory]
+    [filterList, sportsEvents, isSportEventLoading, selectedCategory, tournamentId]
   );
 
   const handleCategoryChange = (_, value) => {
@@ -119,15 +118,18 @@ const SportEvent = () => {
                 )}
               </Box>
             </Box>
-
-            <CustomTabs
-              tabs={linkGamesTab}
-              tabPanels={linkGamesTabPanel}
-              defaultValue={linkGamesTab[0]?.value}
-              onChange={handleCategoryChange}
-              useButtonTabs
-              loading={isSportEventLoading}
-            />
+            {tournamentId ? (
+              <Tournament />
+            ) : (
+              <CustomTabs
+                tabs={linkGamesTab}
+                tabPanels={linkGamesTabPanel}
+                defaultValue={linkGamesTab[0]?.value}
+                onChange={handleCategoryChange}
+                useButtonTabs
+                loading={isSportEventLoading}
+              />
+            )}
           </Box>
         </Box>
       </Box>

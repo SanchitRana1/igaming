@@ -63,6 +63,11 @@ const sportSlice = createSlice({
         [id]: true,
       };
     },
+    getSingleTournamentEventSuccess: (state, action) => {
+      state.isSportEventLoading = false;
+      state.success = true;
+      state.sportsEvents = action.payload;
+    },
     getTournamentEventSuccess: (state, action) => {
       const payloadMatches = action.payload;
       const payloadTournamentId = payloadMatches[0]?.tournaments?.tournamentId;
@@ -116,6 +121,7 @@ export const {
   getTournamentEventStart,
   getTournamentEventSuccess,
   getTournamentEventFailure,
+  getSingleTournamentEventSuccess,
   setSelectedSport,
 } = sportSlice.actions;
 
