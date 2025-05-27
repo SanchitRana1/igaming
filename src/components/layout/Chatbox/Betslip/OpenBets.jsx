@@ -98,7 +98,7 @@ const OpenBets = () => {
                     {compareInString(transaction?.betType, '1') ? 'Single' : 'Combo'}
                   </Typography>
                   <Typography variant="body2" className="bet-time">
-                    {dayjs(transaction.createdAt).format('MMMM Do, YYYY HH:mm')}
+                    {dayjs(transaction.createdAt).format('MMMM DD, YYYY HH:mm')}
                   </Typography>
                 </BetInfo>
                 <BetStatus variant="subtitle1" className="status">

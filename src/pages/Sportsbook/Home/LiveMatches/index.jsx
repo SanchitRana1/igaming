@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Typography } from '@mui/material';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Box, CircularProgress, Typography } from '@mui/material';
+import { useParams } from 'react-router-dom';
 import { closeEventsSocket, getLiveMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -11,17 +11,18 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 
 const LiveMatches = ({ matchesRef }) => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const { sportId } = useParams();
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
-  const { liveMatches, liveMatchesLoading } = useSelector((state) => state.sportsbook.matches);
+  const { liveMatches, liveMatchesLoading, liveMatchesCurrentPage, liveMatchesTotalPage } = useSelector(
+    (state) => state.sportsbook.matches
+  );
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.live_match_count > 0);
   const [selectedSport, setSelectedSport] = useState(filterAllSports?.[0]?.sportId || 176);
 
   useEffect(() => {
-    dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport) }));
+    dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: 1 }));
     if (matchesRef) {
       matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
@@ -35,9 +36,10 @@ const LiveMatches = ({ matchesRef }) => {
     setSelectedSport(value);
   };
 
-  const handleViewAllPAge = () => {
-    navigate(`live/${selectedSport}`);
+  const handleViewAllPage = () => {
+    dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: liveMatchesCurrentPage + 1 }));
   };
+
   const linkGamesTab = useMemo(
     () =>
       filterAllSports.map((cat) => ({
@@ -53,7 +55,9 @@ const LiveMatches = ({ matchesRef }) => {
     () =>
       filterAllSports.map((cat) => ({
         content:
-          Number(cat.sportId) === selectedSport ? <Matches matches={liveMatches} loading={liveMatchesLoading} /> : null,
+          Number(cat.sportId) === selectedSport ? (
+            <Matches matches={liveMatches} loading={liveMatchesLoading} isLive />
+          ) : null,
         value: Number(cat.sportId),
       })),
     [filterAllSports, selectedSport, liveMatches, liveMatchesLoading]
@@ -96,10 +100,27 @@ const LiveMatches = ({ matchesRef }) => {
           loading={liveMatchesLoading}
         />
         {!sportId && (
-          <Box className="btn-box" display="flex" gap={2}>
-            <CustomButton buttonType="tertiary" onClick={handleViewAllPAge}>
-              View All
-            </CustomButton>
+          <Box display="flex" justifyContent="center" alignItems="center" height="100%">
+            {!liveMatchesLoading ? (
+              <Box>
+                <Box className="btn-box" display="flex" gap={2}>
+                  <CustomButton
+                    buttonType="tertiary"
+                    onClick={handleViewAllPage}
+                    disabled={liveMatchesCurrentPage >= liveMatchesTotalPage}
+                  >
+                    Load More
+                  </CustomButton>
+                </Box>
+                <Typography component="div" display="flex" className="display-text">
+                  {` ${liveMatchesCurrentPage}/${liveMatchesTotalPage} pages`}
+                </Typography>
+              </Box>
+            ) : (
+              <Box>
+                <CircularProgress />
+              </Box>
+            )}
           </Box>
         )}
       </>

@@ -65,7 +65,7 @@ const Prematches = ({ matchesRef }) => {
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({
-        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} />,
+        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} isLive={false} />,
         value: cat.sportId,
       })),
     [filterAllSports, topSportMatches, topSportMatchesLoading]

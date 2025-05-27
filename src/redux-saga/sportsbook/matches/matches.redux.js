@@ -13,6 +13,8 @@ const initialState = {
   topSportMatches: [],
   liveMatches: [],
   liveMatchesLoading: false,
+  liveMatchesCurrentPage: 1,
+  liveMatchesTotalPage: 0,
   topSportMatchesLoading: false,
   currentPage: 1,
   totalPage: 0,
@@ -110,8 +112,14 @@ const matchesSlice = createSlice({
       state.liveMatchesLoading = true;
     },
     getLiveMatchesSuccess: (state, action) => {
+      const matches = action?.payload?.matches || {};
+      const { matchesData, currentPage, totalPage } = matches;
       state.liveMatchesLoading = false;
-      state.liveMatches = action.payload?.matches;
+      if (!matchesData) return;
+
+      state.liveMatches = Number(currentPage) > 1 ? [...state.liveMatches, ...matchesData] : matchesData;
+      state.liveMatchesCurrentPage = Number(currentPage);
+      state.liveMatchesTotalPage = Number(totalPage);
     },
     getLiveMatchesFailure: (state) => {
       state.liveMatchesLoading = false;
@@ -235,6 +243,19 @@ const matchesSlice = createSlice({
     getTournamentMatchesFailure: (state) => {
       state.tournamentMatchesLoading = false;
     },
+    getLiveTournamentMatchesStart: (state) => {
+      state.tournamentMatchesLoading = true;
+    },
+    getLiveTournamentMatchesSuccess: (state, action) => {
+      const { matches, tournamentId, matchPage } = action.payload;
+      const tournament = state.liveMatches.find((t) => t.tournamentId === tournamentId);
+      tournament.matches = [...tournament.matches, ...matches];
+      tournament.matchPage = matchPage;
+      state.tournamentMatchesLoading = false;
+    },
+    getLiveTournamentMatchesFailure: (state) => {
+      state.tournamentMatchesLoading = false;
+    },
   },
 });
 
@@ -265,6 +286,9 @@ export const {
   getTournamentMatchesStart,
   getTournamentMatchesSuccess,
   getTournamentMatchesFailure,
+  getLiveTournamentMatchesStart,
+  getLiveTournamentMatchesSuccess,
+  getLiveTournamentMatchesFailure,
 } = matchesSlice.actions;
 
 export default matchesSlice.reducer;
