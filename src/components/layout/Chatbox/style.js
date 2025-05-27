@@ -91,10 +91,11 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.clear-btn-box': {
+        borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
         display: 'flex',
         justifyContent: 'flex-end',
         alignItems: 'center',
-        padding: theme.spacing(0.5, 0.75),
+        padding: theme.spacing(0.125, 0.75),
       },
 
       '.MuiDivider-root': {
@@ -126,7 +127,8 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
 
     '.bet-slip-footer': {
       width: '100%',
-      backgroundColor: theme.palette.tertiary.main,
+      backgroundColor: theme.palette.oxfordBlue.main,
+      borderTop: `1px solid ${theme.palette.policeBlue.main}`,
       padding: theme.spacing(1, 0.75),
 
       '.bet-place-list-text-wrap': {

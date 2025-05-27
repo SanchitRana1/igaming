@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, CardContent, Typography, SvgIcon } from '@mui/material';
+import { Box, Typography, Card } from '@mui/material';
 // import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
-import CopiedIcon from '@stock-images/copiedicon.png';
 import {
   getCashoutStart,
   // getCashoutStart,
@@ -14,21 +13,9 @@ import { compareInString } from '../../../../helpers/helper';
 import { checkIs2Column, getOddName } from '../../../../helpers/sportsBookHelper';
 import OutcomePrice from '../../../../pages/Sportsbook/shared/OutcomePrice';
 import OpenBetsLoader from './OpenBetLoader';
-import {
-  OpenBetsWrapper,
-  BetCard,
-  BetHeader,
-  BetInfo,
-  BetStatus,
-  BetDetailsContainer,
-  BetTeams,
-  BetOdds,
-  BetWager,
-  LoadMoreContainer,
-  LoadMoreText,
-} from './StyleOpen';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
-// import CopyToClipboard from '../../../UI-kit/CustomCopy';
+import OpenBetsCardWrapper from './style';
+import CopyIcon from '../../../../assets/icons/Copy';
 
 const OpenBets = () => {
   const dispatch = useDispatch();
@@ -85,28 +72,35 @@ const OpenBets = () => {
   }, [observerTarget, dispatch, error, openBetsCount, openBets]);
 
   return (
-    <OpenBetsWrapper>
+    <OpenBetsCardWrapper className="open-bets-card-wrapper">
       {openBetsLoading ? (
         <OpenBetsLoader />
       ) : (
         openBets.map((transaction) => (
-          <BetCard key={`${transaction?.betslipId}${transaction?.createdAt}`}>
-            <CardContent>
-              <BetHeader>
-                <BetInfo>
-                  <Typography variant="body2" className="bet-type">
-                    {compareInString(transaction?.betType, '1') ? 'Single' : 'Combo'}
-                  </Typography>
-                  <Typography variant="body2" className="bet-time">
-                    {dayjs(transaction.createdAt).format('MMMM DD, YYYY HH:mm')}
-                  </Typography>
-                </BetInfo>
-                <BetStatus variant="subtitle1" className="status">
-                  {BET_STATUS?.[transaction?.settlementStatus] || ''}
-                </BetStatus>
-              </BetHeader>
+          <Card className="open-bets-card" key={`${transaction?.betslipId}${transaction?.createdAt}`}>
+            <Box className="card-header">
+              <Typography variant="h5" className="heading-text">
+                {compareInString(transaction?.betType, '1') ? 'Single' : 'Combo'}
+              </Typography>
 
-              <BetDetailsContainer>
+              <Typography variant="h6" className="date-time-text">
+                <Typography component="span" className="date-time">
+                  {dayjs(transaction.createdAt).format('MMMM D, YYYY HH:mm')}
+                </Typography>
+                <Typography component="span" className="status">
+                  {BET_STATUS?.[transaction?.settlementStatus] || ''}
+                </Typography>
+              </Typography>
+
+              {/* {compareInString(bet?.settlementStatus, '0') ? (
+                <SvgIcon component="div" className="icon-box">
+                  CloseXIcon
+                </SvgIcon>
+              ) : null} */}
+            </Box>
+
+            <Box className="card-body">
+              <Box className="open-game-wrap">
                 {transaction?.Bets?.map((bet) => {
                   const { is2Column } = checkIs2Column(bet?.market?.specifier);
                   const oddName = getOddName(
@@ -115,87 +109,106 @@ const OpenBets = () => {
                     is2Column
                   );
                   return (
-                    <Box className="game-container-head" key={`${bet.betId} ${bet?.awayTeamId} ${bet.outcomeId}`}>
-                      <Box className="game-container">
-                        <BetTeams>{`${bet?.homeTeam?.teamName?.en || ''} - ${bet?.awayTeam?.teamName?.en || ''}`}</BetTeams>
-                        <Typography className="odd-name">{oddName}</Typography>
-                        <BetOdds>
-                          <OutcomePrice oddValue={bet?.price} />
-                        </BetOdds>
+                    <Box className="open-game-box" key={`${bet.betId} ${bet?.awayTeamId} ${bet.outcomeId}`}>
+                      <Box className="game-info-box">
+                        <Typography variant="h6" className="status-text open-status">
+                          {BET_SETTLEMENT_STATUS[`${bet?.settlementStatus}`]}
+                        </Typography>
 
-                        {/* <BetIdWrapper>
-                          <Typography variant="body2" component="span">{`ID - ${bet?.betslipId}`}</Typography>
-                          <CopyToClipboard data={bet?.betslipId} className="copy-icon" />
-                        </BetIdWrapper> */}
-
-                        {compareInString(bet?.settlementStatus, '1') ? (
-                          <SvgIcon component="div" className="icon-box">
-                            {/* Uncomment Check Icon */}
-                            <img src={CopiedIcon} alt="Copied" />
-                          </SvgIcon>
-                        ) : null}
-                        {compareInString(bet?.settlementStatus, '0') ? (
-                          <SvgIcon component="div" className="icon-box">
-                            {/* Uncomment Close Icon */}
-                            CloseXIcon
-                          </SvgIcon>
-                        ) : null}
+                        <Box className="bet-id-box">
+                          <Typography component="span" className="id-text">{`ID - ${bet?.betslipId}`}</Typography>
+                          <CopyIcon data={bet?.betslipId} className="copy-icon" />
+                        </Box>
                       </Box>
-                      <Typography variant="h6" className="status-text open-status">
-                        {BET_SETTLEMENT_STATUS[`${bet?.settlementStatus}`]}
-                      </Typography>
+
+                      <Box className="team-odds-box">
+                        <Typography variant="h6" className="team-name">
+                          {bet?.homeTeam?.teamName?.en || ''} & <br />
+                          {bet?.awayTeam?.teamName?.en || ''}
+                        </Typography>
+
+                        <Typography className="team-odd-text-box">
+                          <Typography component="span">{oddName}</Typography>
+                          <Typography component="span" className="odds-value-text">
+                            <OutcomePrice oddValue={bet?.price} />
+                          </Typography>
+                        </Typography>
+                      </Box>
                     </Box>
                   );
                 })}
-              </BetDetailsContainer>
-
-              <BetWager>
-                <Typography>Wager</Typography>
-                <Typography>{`${Number(transaction?.stake).toFixed(9) || ''} ${transaction.currency}`}</Typography>
-              </BetWager>
-
-              {transaction?.cashoutAmount && (
-                <Typography className="cashout-amount">
-                  Cashout
-                  {`${Number(transaction?.cashoutAmount).toFixed(9) || ''} ${transaction.currency}`}
-                </Typography>
-              )}
-
-              {transaction?.settlementStatus === 'in_game' && (
-                <BetWager>
-                  <Typography>{transaction?.settlementStatus === 'won' ? 'Win' : 'Possible Win'}</Typography>
-                  <Typography>{`${Number(transaction?.possibleWinAmount).toFixed(9) || '-'} ${transaction.currency}`}</Typography>
-                </BetWager>
-              )}
-
-              {transaction?.settlementStatus === 'won' && (
-                <Typography className="win-amount">
-                  Win
-                  {`${Number(transaction?.creditAmount || 0).toFixed(9) || '-'} ${transaction.currency}`}
-                </Typography>
-              )}
-
-              {['half_lost', 'half_won'].includes(transaction?.settlementStatus) && (
-                <Typography className="partial-settlement">
-                  {transaction?.settlementStatus === 'half_lost' ? 'Refund' : 'Win'}
-                  {`${Number(transaction?.creditAmount || 0).toFixed(9) || '-'} ${transaction.currency}`}
-                </Typography>
-              )}
-
-              <Box className="cashout-button-container">
-                <CustomButton buttonType="primary" onClick={() => handleCashout(transaction?.betslipId)}>
-                  Cashout
-                </CustomButton>
               </Box>
-            </CardContent>
-          </BetCard>
+
+              <Box className="cashout-list-text-wrap">
+                <Box className="text-box">
+                  <Typography component="span" className="text-left">
+                    Wager
+                  </Typography>
+                  <Typography component="span" className="text-right">
+                    {Number(transaction?.stake).toFixed(9) || ''}
+                    <Box className="currency-name-box">{transaction?.currency}</Box>
+                  </Typography>
+                </Box>
+
+                {transaction?.cashoutAmount && (
+                  <Box className="text-box">
+                    <Typography component="span" className="text-left">
+                      Cashout
+                    </Typography>
+                    <Typography component="span" className="text-right">
+                      {Number(transaction?.cashoutAmount).toFixed(9) || ''}
+                      <Box className="currency-name-box">{transaction.currency}</Box>
+                    </Typography>
+                  </Box>
+                )}
+
+                {transaction?.settlementStatus === 'in_game' && (
+                  <Box className="text-box">
+                    <Typography component="span" className="text-left">
+                      {transaction?.settlementStatus === 'won' ? 'Win' : 'Possible Win'}
+                    </Typography>
+                    <Typography component="span" className="text-right">
+                      {Number(transaction?.possibleWinAmount).toFixed(9) || '-'}
+                      <Box className="currency-name-box">{transaction.currency}</Box>
+                    </Typography>
+                  </Box>
+                )}
+
+                {transaction?.settlementStatus === 'won' && (
+                  <Box className="text-box">
+                    <Typography component="span" className="text-left">
+                      Win
+                    </Typography>
+                    <Typography component="span" className="text-right">
+                      {Number(transaction?.creditAmount || 0).toFixed(9) || '-'}
+                      <Box className="currency-name-box">{transaction.currency}</Box>
+                    </Typography>
+                  </Box>
+                )}
+
+                {['half_lost', 'half_won'].includes(transaction?.settlementStatus) && (
+                  <Box className="text-box">
+                    <Typography component="span" className="text-left">
+                      {transaction?.settlementStatus === 'half_lost' ? 'Refund' : 'Win'}
+                    </Typography>
+                    <Typography component="span" className="text-right">
+                      {Number(transaction?.creditAmount || 0).toFixed(9) || '-'}
+                      <Box className="currency-name-box">{transaction.currency}</Box>
+                    </Typography>
+                  </Box>
+                )}
+              </Box>
+
+              <CustomButton buttonType="secondary" fullWidth onClick={() => handleCashout(transaction?.betslipId)}>
+                Cashout
+              </CustomButton>
+            </Box>
+          </Card>
         ))
       )}
 
-      <LoadMoreContainer ref={observerTarget}>
-        {loadMoreLoading ? <LoadMoreText>Loading More...</LoadMoreText> : null}
-      </LoadMoreContainer>
-    </OpenBetsWrapper>
+      <Box ref={observerTarget}>{loadMoreLoading ? <Box>Loading More...</Box> : null}</Box>
+    </OpenBetsCardWrapper>
   );
 };
 
