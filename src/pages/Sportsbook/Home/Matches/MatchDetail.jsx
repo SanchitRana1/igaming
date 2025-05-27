@@ -36,13 +36,20 @@ const MatchDetail = ({
         <>
           {isLive ? (
             <>
-              <span className="live-text">Live</span>
-              <span className="live-status">{`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}</span>
+              <Typography component="span" className="live-text">
+                Live
+              </Typography>
+              <Typography
+                component="span"
+                className="live-status"
+              >{`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}</Typography>
             </>
           ) : (
             formattedDate
           )}
-          <span className="country-name">{countryName}</span>
+          <Typography component="span" className="country-name">
+            {countryName}
+          </Typography>
         </>
       </Typography>
 

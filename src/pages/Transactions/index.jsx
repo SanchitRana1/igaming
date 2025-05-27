@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useMemo } from 'react';
 import { Box, useMediaQuery, Pagination, Grid, useTheme } from '@mui/material';
-import { LocalizationProvider, DesktopDatePicker } from '@mui/x-date-pickers';
+import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
@@ -53,47 +53,39 @@ const TransactionsSection = () => {
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <Grid container spacing={2} sx={{ mb: 2 }}>
                 <Grid item xs={12} sm={3}>
-                  <label className="form-label text-uppercase">
-                    {t('startDate')} <span className="color-red">*</span>
-                  </label>
-                  <DesktopDatePicker
+                  <CustomTextField
+                    inputType="dateField"
                     id="start-date"
+                    inputLabel={t('startDate')}
                     value={dayjs(date.startDate)}
                     maxDate={dayjs(date.endDate)}
                     onChange={(newDate) => setDate((prev) => ({ ...prev, startDate: new Date(newDate) }))}
-                    renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
                     disableFuture
                   />
                 </Grid>
 
                 <Grid item xs={12} sm={3}>
-                  <label className="form-label text-uppercase">
-                    {t('endDate')} <span className="color-red">*</span>
-                  </label>
-                  <DesktopDatePicker
+                  <CustomTextField
+                    inputType="dateField"
                     id="end-date"
-                    minDate={dayjs(date.startDate)}
+                    inputLabel={t('endDate')}
                     value={dayjs(date.endDate)}
+                    minDate={dayjs(date.startDate)}
                     onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
-                    renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
                     disableFuture
                   />
                 </Grid>
 
                 <Grid item xs={12} sm={3}>
-                  <label className="form-label text-uppercase">
-                    {t('transactionType')} <span className="color-red">*</span>
-                  </label>
                   <CustomTextField
                     inputType="selectField"
+                    inputLabel={t('transactionType')}
+                    name="transactionType"
                     value={transactionType}
                     onChange={(e) => {
                       setTransactionType(e.target.value);
                     }}
-                    name="transactionType"
                     options={renderTransactionTypeList}
-                    // inputLabel={t('transactionType')}
-                    // required
                   />
                 </Grid>
               </Grid>

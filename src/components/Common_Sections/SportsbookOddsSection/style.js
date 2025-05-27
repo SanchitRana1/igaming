@@ -79,6 +79,13 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
             alignItems: 'flex-start',
             flexDirection: 'column',
             gridColumn: 'span 3 / span 3',
+
+            span: {
+              color: theme.palette.vistaBlue.main,
+              fontSize: theme.spacing(0.75),
+              fontWeight: 500,
+              lineHeight: 1.4,
+            },
           },
 
           '.odds-market-name-box': {
