@@ -7,9 +7,7 @@ const axiosInstanceService = (method, uri, data = {}, configs = {}) => {
     successMessage = null,
     errorMessage = null,
     server = microServices.SERVICE_URL_1,
-    headers = {
-      'ngrok-skip-browser-warning': '69420',
-    },
+    headers = {},
     params = {},
     responseType = 'json',
     handlerEnabled = true, // Check: Interceptors required or not

@@ -1,8 +1,7 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import MatchLoader from './MatchLoader';
 import MatchContent from './MatchContent';
 
 const Match = ({ navigate }) => {
@@ -28,7 +27,9 @@ const Match = ({ navigate }) => {
           </Typography>
         )
       ) : (
-        <MatchLoader />
+        <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
+          <CircularProgress />
+        </Box>
       )}
     </Box>
   );

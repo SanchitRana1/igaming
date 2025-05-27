@@ -22,7 +22,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab }) => {
 
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
   const handleViewAllPage = (tournamentId) => {
-    navigate(`sports/${tournamentId}`);
+    navigate(`/sportsbook/tournaments/${tournamentId}`);
   };
   const handleToggle = (panelId, tournament, shouldFetch) => {
     const tournamentId = tournament?.tournamentId;

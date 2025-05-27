@@ -81,13 +81,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               >
                 <CustomButton
                   onClick={handleCasinoRedirection}
-                  className={location.pathname === '/casino' ? 'active' : ''}
+                  className={location.pathname.includes('/casino') ? 'active' : ''}
                 >
                   Casino
                 </CustomButton>
                 <CustomButton
                   onClick={handleSportRedirection}
-                  className={location.pathname === '/sportsbook' ? 'active' : ''}
+                  className={location.pathname.includes('/sportsbook') ? 'active' : ''}
                 >
                   Sports
                 </CustomButton>

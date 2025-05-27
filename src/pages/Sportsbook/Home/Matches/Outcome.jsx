@@ -4,7 +4,6 @@ import { CircularProgress, Typography } from '@mui/material';
 import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { SPORT_ID_DRAW_OUTCOME } from '../../../../utils/constants';
 import OutcomeValue from '../../shared/OutcomeValue';
 import usePrevious from '../hooks/usePrevious';
 import useOutcome from '../hooks/useOutcome';
@@ -15,7 +14,6 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();
-
   useEffect(() => {
     const clearClasses = () => {
       if (btnRef.current.classList.contains('animation-green')) {
@@ -69,13 +67,13 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
   if ((is2Column && index >= 2) || index >= 3) {
     return null;
   }
-  if (SPORT_ID_DRAW_OUTCOME.includes(match?.sport?.providerSportId) && oddName === 'draw') {
-    return (
-      <Typography variant="subtitle1" key={outcome?.outcomeId}>
-        —
-      </Typography>
-    );
-  }
+  // if (SPORT_ID_DRAW_OUTCOME.includes(match?.sport?.providerSportId) && oddName === 'draw') {
+  //   return (
+  //     <Typography variant="subtitle1" key={outcome?.outcomeId}>
+  //       —
+  //     </Typography>
+  //   );
+  // }
   return outcome?.active && betStatus && market?.status === 'active' ? (
     <CustomButton
       buttonType="quaternary"

@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import Matches from './Matches';
 import { getSportsEventStart, getTournamentEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -11,6 +10,7 @@ import SportsbookOddsWrapper from '../../../components/Common_Sections/Sportsboo
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import Tournament from './Tournament';
+import BetsTableSection from '../../Casino/BetsTableSection';
 
 const SportEvent = () => {
   const dispatch = useDispatch();
@@ -119,7 +119,7 @@ const SportEvent = () => {
               </Box>
             </Box>
             {tournamentId ? (
-              <Tournament />
+              <Tournament serchId={tournamentId} />
             ) : (
               <CustomTabs
                 tabs={linkGamesTab}

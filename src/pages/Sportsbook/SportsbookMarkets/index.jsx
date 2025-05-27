@@ -2,8 +2,8 @@ import React from 'react';
 import { Box } from '@mui/material';
 import SportsbookMarketsWrapper from './style';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
-import BetsTableSection from '../../../components/Common_Sections/BetsTableSection';
 import MainMarketsTabContent from './components/MarketsTabContent/MainMarketsTabContent';
+import BetsTableSection from '../../Casino/BetsTableSection';
 
 const linkGamesTab = [
   { label: 'Main', href: '/' },
