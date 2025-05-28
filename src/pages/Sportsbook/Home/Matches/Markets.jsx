@@ -43,7 +43,8 @@ const Markets = ({ match, betStatus, isLive, market }) => {
           <CustomButton
             buttonType="quaternary"
             fullWidth
-            onClick={() =>
+            onClick={(e) => {
+              e.stopPropagation();
               navigateToPage(
                 '/sportsbook/event',
                 {
@@ -52,8 +53,8 @@ const Markets = ({ match, betStatus, isLive, market }) => {
                   providerMatchId: match?.providerMatchId,
                 },
                 navigate
-              )
-            }
+              );
+            }}
             className="all-market-btn"
           >
             All markets

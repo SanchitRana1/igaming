@@ -82,7 +82,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       ref={btnRef}
       key={outcome?.outcomeId}
       className={isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}
-      onClick={() =>
+      onClick={(e) => {
+        e.stopPropagation();
         addOrRemoveToBetslip(
           outcome,
           match,
@@ -95,8 +96,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
           ),
           isActive,
           isLive
-        )
-      }
+        );
+      }}
     >
       {!isQuickBetLoading ? (
         quickBetError ? (
