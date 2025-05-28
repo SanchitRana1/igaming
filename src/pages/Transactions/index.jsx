@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useMemo } from 'react';
-import { Box, useMediaQuery, Pagination, Grid, useTheme } from '@mui/material';
+import { Box, useMediaQuery, Grid, useTheme } from '@mui/material';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
@@ -13,10 +13,11 @@ import TransactionWrapper from './style';
 import CommonWrapper from '../style';
 import DepositDetails from './components/DepositDetails';
 import useTransactions from './hooks/useTransactions';
+import CustomPagination from '../../components/Common_UI/CustomPagination/CustomPagination';
 
 const TransactionsSection = () => {
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { t } = useTranslation();
   const {
     activeTab,
@@ -51,8 +52,8 @@ const TransactionsSection = () => {
             <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Transactions" />
 
             <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <Grid container spacing={2} sx={{ mb: 2 }}>
-                <Grid item xs={12} sm={3}>
+              <Grid container spacing={{ lg: 1.5, us: 1 }} sx={{ justifyContent: 'flex-end', mb: 1.5 }}>
+                <Grid item md={3} xs={4} us={6}>
                   <CustomTextField
                     inputType="dateField"
                     id="start-date"
@@ -64,7 +65,7 @@ const TransactionsSection = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={3}>
+                <Grid item md={3} xs={4} us={6}>
                   <CustomTextField
                     inputType="dateField"
                     id="end-date"
@@ -76,7 +77,7 @@ const TransactionsSection = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={3}>
+                <Grid item md={3} xs={4} us={12}>
                   <CustomTextField
                     inputType="selectField"
                     inputLabel={t('transactionType')}
@@ -102,15 +103,12 @@ const TransactionsSection = () => {
             />
           </Box>
 
-          <Box className="pagination-wrapper" sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-            <Pagination
-              disabled={userTransactionLoading || !transactions.length}
-              count={totalPages}
-              color="primary"
-              page={page}
-              onChange={handlePageChange}
-            />
-          </Box>
+          <CustomPagination
+            count={totalPages}
+            page={page}
+            onChange={handlePageChange}
+            disabled={userTransactionLoading || !transactions.length}
+          />
         </Box>
       </TransactionWrapper>
     </CommonWrapper>

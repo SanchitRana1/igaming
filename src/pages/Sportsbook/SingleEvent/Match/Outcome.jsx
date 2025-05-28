@@ -93,7 +93,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
         outcome?.active && addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
       }
       key={outcome?.outcomeId}
-      className={isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}
+      className={`odds-btn ${isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}`}
     >
       {!isQuickBetLoading ? (
         quickBetError ? (

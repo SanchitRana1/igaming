@@ -55,7 +55,7 @@ const Markets = ({ match, betStatus, isLive, market }) => {
                 navigate
               );
             }}
-            className="all-market-btn"
+            className="all-market-btn odds-btn"
           >
             All markets
           </CustomButton>

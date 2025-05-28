@@ -13,6 +13,7 @@ import LiveStreamIcon from '../../../../assets/icons/Live-Stream';
 import Markets from './Markets';
 import { navigateToPage } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import CaretLeftIcon from '../../../../assets/icons/Caret-Left';
 
 dayjs.extend(relativeTime);
 dayjs.extend(isSameOrAfter);
@@ -41,51 +42,63 @@ const MatchDetail = ({
   const min = matchTime ? matchTime.split(':')[0] : '';
   const navigate = useNavigate();
   return (
-    <Box
-      className="sportsbook-odds-grid"
-      sx={{ cursor: 'pointer' }}
-      onClick={() =>
-        navigateToPage(
-          '/sportsbook/event',
-          {
-            matchId,
-            // sportId,
-            isLive,
-            providerMatchId,
-          },
-          navigate
-        )
-      }
-    >
-      <Typography variant="h6" className="odds-date-time-text">
-        <>
-          {isLive ? (
-            <>
-              <Typography component="span" className="live-text">
-                Live
-              </Typography>
-              <Typography
-                component="span"
-                className="live-status"
-              >{`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}</Typography>
-            </>
-          ) : (
-            formattedDate
-          )}
-          <Typography component="span" className="country-name">
-            {countryName}
+    <Box className="sportsbook-odds-grid">
+      <Box className="odds-match-about-box">
+        {isLive ? (
+          <Box className="status-box">
+            <Typography component="span" className="live-label">
+              Live
+            </Typography>
+            <Typography component="span" className="score-status">
+              {`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}
+            </Typography>
+          </Box>
+        ) : (
+          <Typography component="span" className="odds-date-time-text">
+            {formattedDate}
           </Typography>
-        </>
-      </Typography>
+        )}
+
+        <Typography component="span" className="country-name">
+          {countryName}
+        </Typography>
+      </Box>
 
       <Box className="odds-teams-name-wrap">
         <Box className="odds-teams-name-box">
-          <Typography variant="h5" className="odds-team-name">
-            {homeTeamName}
-          </Typography>
-          <Typography variant="h5" className="odds-team-name">
-            {awayTeamName}
-          </Typography>
+          <Box className="text-box">
+            <Typography variant="h5" className="odds-team-name">
+              {homeTeamName}
+            </Typography>
+            <CaretLeftIcon className="odds-arrow-icon" />
+          </Box>
+
+          <Box className="text-box">
+            <Typography variant="h5" className="odds-team-name">
+              {awayTeamName}
+            </Typography>
+            <CaretLeftIcon className="odds-arrow-icon" />
+          </Box>
+        </Box>
+
+        <Box className="odds-scores-wrap">
+          <Box className="odds-score-box">
+            <Typography variant="h6" className="score-text">
+              2
+            </Typography>
+            <Typography variant="h6" className="score-text">
+              4
+            </Typography>
+          </Box>
+
+          <Box className="odds-score-box">
+            <Typography variant="h6" className="score-text highlighted-score">
+              4
+            </Typography>
+            <Typography variant="h6" className="score-text highlighted-score">
+              8
+            </Typography>
+          </Box>
         </Box>
 
         <Box className="odds-options-box">
@@ -128,7 +141,9 @@ const MatchDetail = ({
           );
         }}
       >
-        <CustomButton buttonType="quaternary">{marketsLength === 0 ? marketsLength : `+${marketsLength}`}</CustomButton>
+        <CustomButton buttonType="secondary" className="markets-count-btn">
+          {marketsLength === 0 ? marketsLength : `+${marketsLength}`}
+        </CustomButton>
       </Box>
     </Box>
   );

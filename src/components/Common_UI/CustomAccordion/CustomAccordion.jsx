@@ -1,5 +1,5 @@
 import React from 'react';
-import { AccordionDetails, AccordionSummary, Typography } from '@mui/material';
+import { AccordionDetails, AccordionSummary, Box, Typography } from '@mui/material';
 import AccordionWrapper from './style';
 import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 
@@ -37,7 +37,11 @@ const CustomAccordion = ({
         <Typography variant="h6" className="title-text">
           {titleText}
         </Typography>
-        {count && <span className="count-chip">{count}</span>}
+        {count && (
+          <Box component="span" className="count-chip">
+            {count}
+          </Box>
+        )}
       </AccordionSummary>
       <AccordionDetails className="accordion-body">{accordionContent}</AccordionDetails>
     </AccordionWrapper>

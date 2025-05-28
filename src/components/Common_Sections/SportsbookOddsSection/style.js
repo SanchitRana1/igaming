@@ -18,39 +18,51 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
   '.sportsbook-odds-section': {
     '.sportsbook-odds-wrap': {
       '.sportsbook-odds-box': {
+        width: '100%',
         display: 'flex',
         flexDirection: 'column',
         gap: theme.spacing(0.75),
 
         '.back-btn-content-box': {
           width: '100%',
+          maxWidth: theme.layoutComponent.containerWidth,
           display: 'flex',
           justifyContent: 'flex-start',
           alignItems: 'center',
           gap: theme.spacing(0.75),
+          margin: `${theme.spacing(0)} auto`,
 
-          '.text-box': {
-            width: '100%',
-            display: 'flex',
-            justifyContent: 'flex-start',
-            alignItems: 'flex-start',
-            flexDirection: 'column',
-            gap: theme.spacing(0.5),
+          // '.text-box': {
+          //   width: '100%',
+          //   display: 'flex',
+          //   justifyContent: 'flex-start',
+          //   alignItems: 'flex-start',
+          //   flexDirection: 'column',
+          //   gap: theme.spacing(0.5),
 
-            '.heading-text': {
-              color: theme.palette.white.main,
-              fontSize: theme.spacing(1.25),
-              fontWeight: 600,
-              lineHeight: 1.4,
-            },
+          //   '.heading-text': {
+          //     color: theme.palette.white.main,
+          //     fontSize: theme.spacing(1.25),
+          //     fontWeight: 600,
+          //     lineHeight: 1.4,
+          //   },
 
-            '.para-text': {
-              color: theme.palette.white.main,
-              fontSize: theme.spacing(0.875),
-              fontWeight: 400,
-              lineHeight: 1.4,
-            },
-          },
+          //   '.para-text': {
+          //     color: theme.palette.white.main,
+          //     fontSize: theme.spacing(0.875),
+          //     fontWeight: 400,
+          //     lineHeight: 1.4,
+          //   },
+          // },
+        },
+
+        '.tournaments-accordion-box': {
+          width: '100%',
+          maxWidth: theme.layoutComponent.containerWidth,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: theme.spacing(0.75),
+          margin: `${theme.spacing(1.75)} auto`,
         },
 
         '.MuiAccordion-root.accordion': {
@@ -69,15 +81,12 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
           gap: theme.spacing(0.5),
           padding: theme.spacing(1),
 
-          '.odds-date-time-text': {
-            color: theme.palette.vistaBlue.main,
-            fontSize: theme.spacing(0.75),
-            fontWeight: 500,
-            lineHeight: 1.4,
+          '.odds-match-about-box': {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'flex-start',
             flexDirection: 'column',
+            gap: theme.spacing(0.125),
             gridColumn: 'span 3 / span 3',
 
             span: {
@@ -85,6 +94,51 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
               fontSize: theme.spacing(0.75),
               fontWeight: 500,
               lineHeight: 1.4,
+            },
+
+            '.status-box': {
+              display: 'flex',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: theme.spacing(0.5),
+
+              '.live-label': {
+                width: 'fit-content',
+                minHeight: theme.spacing(1.25),
+                backgroundColor: theme.palette.danger.light,
+                borderRadius: theme.spacing(0.25),
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.75),
+                fontWeight: 500,
+                lineHeight: 1,
+                textAlign: 'center',
+                whiteSpace: 'nowrap',
+                padding: theme.spacing(0.25, 0.375),
+                animation: 'blink 3000ms linear infinite',
+
+                '@keyframes blink': {
+                  '0%, 100%': {
+                    backgroundColor: theme.palette.danger.light,
+                  },
+
+                  '33.333%': {
+                    backgroundColor: theme.palette.danger.main,
+                  },
+
+                  '66.666%': {
+                    backgroundColor: theme.palette.danger.dark,
+                  },
+                },
+              },
+
+              '.score-status': {
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.75),
+                fontWeight: 500,
+                lineHeight: 1.2,
+                whiteSpace: 'nowrap',
+              },
             },
           },
 
@@ -127,12 +181,67 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
               alignItems: 'flex-start',
               flexDirection: 'column',
               gap: theme.spacing(0.5),
+              overflow: 'hidden',
 
-              '.odds-team-name': {
-                color: theme.palette.white.main,
-                fontSize: theme.spacing(0.875),
-                fontWeight: 600,
-                lineHeight: 1.4,
+              '.text-box': {
+                width: '100%',
+                display: 'flex',
+                justifyContent: 'flex-start',
+                alignItems: 'center',
+                gap: theme.spacing(0.5),
+                overflow: 'hidden',
+
+                '.odds-team-name': {
+                  color: theme.palette.white.main,
+                  fontSize: theme.spacing(0.875),
+                  fontWeight: 600,
+                  lineHeight: 1.4,
+                  whiteSpace: 'nowrap',
+                  textOverflow: 'ellipsis',
+                  display: 'flex',
+                  justifyContent: 'flex-start',
+                  alignItems: 'center',
+                  gap: theme.spacing(0.25),
+                  overflow: 'hidden',
+                  position: 'relative',
+                },
+
+                '.odds-arrow-icon': {
+                  width: theme.spacing(0.625),
+                  minWidth: theme.spacing(0.625),
+                  height: theme.spacing(0.625),
+                  fill: theme.palette.caribbeanGreen.main,
+                },
+              },
+            },
+
+            '.odds-scores-wrap': {
+              height: '100%',
+              display: 'flex',
+              justifyContent: 'flex-end',
+              alignItems: 'center',
+              gap: theme.spacing(0.25),
+              margin: `${theme.spacing(0)} ${theme.spacing(0.5)} ${theme.spacing(0)} auto`,
+
+              '.odds-score-box': {
+                height: '100%',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+                flexDirection: 'column',
+                gap: theme.spacing(0.5),
+                padding: theme.spacing(0, 0.25),
+
+                '.score-text': {
+                  color: theme.palette.white.main,
+                  fontSize: theme.spacing(0.875),
+                  fontWeight: 600,
+                  lineHeight: 1.4,
+
+                  '&.highlighted-score': {
+                    color: theme.palette.caribbeanGreen.main,
+                  },
+                },
               },
             },
 
@@ -203,6 +312,11 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
             gridRow: 'span 2 / span 2',
             gridColumnStart: '12',
             gridRowStart: '2',
+
+            '.markets-count-btn': {
+              minHeight: 'unset !important',
+              padding: `${theme.spacing(0.125, 0.375)} !important`,
+            },
           },
         },
 
@@ -224,6 +338,22 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
                 backgroundColor: theme.palette.liberty.main,
               },
             },
+          },
+        },
+
+        '.load-more-btn-box': {
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          flexDirection: 'column',
+          gap: theme.spacing(1),
+          margin: `${theme.spacing(2)} auto`,
+
+          '.display-text': {
+            color: theme.palette.coolGrey.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 500,
+            lineHeight: 1.4,
           },
         },
       },
@@ -251,7 +381,7 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
               borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
             },
 
-            '.odds-date-time-text': {
+            '.odds-match-about-box': {
               gridColumn: 'span 11 / span 11',
             },
 

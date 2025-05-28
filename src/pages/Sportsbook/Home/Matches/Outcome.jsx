@@ -81,7 +81,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       disabled={quickBetError || isQuickBetLoading}
       ref={btnRef}
       key={outcome?.outcomeId}
-      className={isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}
+      className={`odds-btn ${isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}`}
       onClick={(e) => {
         e.stopPropagation();
         addOrRemoveToBetslip(
@@ -115,7 +115,13 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       )}
     </CustomButton>
   ) : (
-    <CustomButton fullWidth buttonType="quaternary" key={outcome?.outcomeId} className="locked-market-btn" disabled>
+    <CustomButton
+      fullWidth
+      buttonType="quaternary"
+      key={outcome?.outcomeId}
+      className="locked-market-btn odds-btn"
+      disabled
+    >
       <LockIcon />
     </CustomButton>
   );

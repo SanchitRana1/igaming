@@ -23,12 +23,62 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(0.5, 0.875),
         transition: '200ms all ease-in-out',
 
-        '.MuiTab-iconWrapper': {
+        '.icon-box': {
           width: theme.spacing(1.125),
           height: theme.spacing(1.125),
-          fill: 'var(--tab-btn-color)',
-          margin: theme.spacing(0),
-          transition: '200ms all ease-in-out',
+          position: 'relative',
+
+          svg: {
+            width: 'inherit',
+            height: 'inherit',
+            fill: 'var(--tab-btn-color)',
+            margin: theme.spacing(0),
+            transition: '200ms all ease-in-out',
+          },
+
+          img: {
+            width: 'inherit',
+            height: 'inherit',
+            objectFit: 'contain',
+            objectPosition: 'center',
+            margin: theme.spacing(0),
+            transition: '200ms all ease-in-out',
+          },
+        },
+
+        '.label-text': {
+          color: 'var(--tab-btn-color)',
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1,
+          textTransform: 'capitalize',
+          display: 'block',
+        },
+
+        '.count-chip': {
+          width: 'fit-content',
+          minWidth: theme.spacing(1),
+          minHeight: theme.spacing(1),
+          backgroundColor: theme.palette.warning.dark,
+          border: `1px solid ${theme.palette.warning.dark}`,
+          borderRadius: theme.spacing(1.5),
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.75),
+          fontWeight: 600,
+          lineHeight: 1,
+          textAlign: 'center',
+          whiteSpace: 'nowrap',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: theme.spacing(0.125, 0.25),
+          position: 'absolute',
+          top: theme.spacing(-0.75),
+          right: theme.spacing(-0.75),
+        },
+
+        '.MuiTab-iconWrapper': {
+          margin: `${theme.spacing(0)} !important`,
         },
       },
 

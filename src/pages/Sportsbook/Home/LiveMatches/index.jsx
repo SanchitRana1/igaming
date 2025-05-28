@@ -8,6 +8,7 @@ import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
 
 const LiveMatches = ({ matchesRef }) => {
   const dispatch = useDispatch();
@@ -45,7 +46,7 @@ const LiveMatches = ({ matchesRef }) => {
       filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
         value: Number(cat?.sportId),
-        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="images" /> : '',
+        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="sport icon" /> : <DotCircleIcon />,
         count: cat?.live_match_count,
       })),
     [filterAllSports, i18n.language]
@@ -78,48 +79,37 @@ const LiveMatches = ({ matchesRef }) => {
               Live
             </Typography>
           </Box>
-
-          {/* <Box className="heading-btn-box">
-            <CustomButton buttonType="textButton" onClick={handleViewAll}>
-              View All
-            </CustomButton>
-
-            <Box className="slider-btn-box">
-              <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
-              <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
-            </Box>
-          </Box> */}
         </Box>
 
-        <CustomTabs
-          tabs={linkGamesTab}
-          tabPanels={linkGamesTabPanel}
-          defaultValue={selectedSport}
-          onChange={handleSportOnChange}
-          useButtonTabs
-          loading={liveMatchesLoading}
-        />
+        <Box className="games-categories-tabs-wrap">
+          <CustomTabs
+            tabs={linkGamesTab}
+            tabPanels={linkGamesTabPanel}
+            defaultValue={selectedSport}
+            onChange={handleSportOnChange}
+            useButtonTabs
+            loading={liveMatchesLoading}
+            iconPosition="top"
+          />
+        </Box>
+
         {!sportId && (
-          <Box display="flex" justifyContent="center" alignItems="center" height="100%">
+          <Box className="load-more-btn-box">
             {!liveMatchesLoading ? (
-              <Box>
-                <Box className="btn-box" display="flex" gap={2}>
-                  <CustomButton
-                    buttonType="tertiary"
-                    onClick={handleViewAllPage}
-                    disabled={liveMatchesCurrentPage >= liveMatchesTotalPage}
-                  >
-                    Load More
-                  </CustomButton>
-                </Box>
-                <Typography component="div" display="flex" className="display-text">
+              <>
+                <Typography component="span" className="display-text">
                   {` ${liveMatchesCurrentPage}/${liveMatchesTotalPage} pages`}
                 </Typography>
-              </Box>
+                <CustomButton
+                  buttonType="tertiary"
+                  onClick={handleViewAllPage}
+                  disabled={liveMatchesCurrentPage >= liveMatchesTotalPage}
+                >
+                  Load More
+                </CustomButton>
+              </>
             ) : (
-              <Box>
-                <CircularProgress />
-              </Box>
+              <CircularProgress />
             )}
           </Box>
         )}

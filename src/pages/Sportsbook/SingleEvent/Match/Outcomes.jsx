@@ -26,18 +26,12 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
               />
             ))
           : Array.from({ length: 2 }).map((_, i) => (
-              <Box
-                key={i}
-                sx={{
-                  width: '50%',
-                  padding: '4px',
-                  boxSizing: 'border-box',
-                }}
-              >
+              <React.Fragment key={i}>
                 <CustomButton buttonType="quaternary" disabled fullWidth>
                   <LockIcon />
+                  123
                 </CustomButton>
-              </Box>
+              </React.Fragment>
             ))}
       </Box>
     </OddsButtonWrapper>

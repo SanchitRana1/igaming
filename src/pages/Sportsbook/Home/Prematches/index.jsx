@@ -8,6 +8,7 @@ import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
 
 const Prematches = ({ matchesRef }) => {
   const dispatch = useDispatch();
@@ -57,7 +58,7 @@ const Prematches = ({ matchesRef }) => {
       filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
         value: cat?.sportId,
-        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="sport icon" /> : '',
+        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="sport icon" /> : <DotCircleIcon />,
         count: cat?.starting_soon_match_count,
       })),
     [filterAllSports, i18n.language]
@@ -85,33 +86,32 @@ const Prematches = ({ matchesRef }) => {
           </Box>
         </Box>
 
-        <CustomTabs
-          tabs={linkGamesTab}
-          tabPanels={linkGamesTabPanel}
-          defaultValue={selectedSport}
-          value={selectedSport} // make it a controlled tab
-          onChange={handleSportOnChange}
-          useButtonTabs
-          loading={topSportMatchesLoading}
-        />
+        <Box className="games-categories-tabs-wrap">
+          <CustomTabs
+            tabs={linkGamesTab}
+            tabPanels={linkGamesTabPanel}
+            defaultValue={selectedSport}
+            value={selectedSport} // make it a controlled tab
+            onChange={handleSportOnChange}
+            useButtonTabs
+            loading={topSportMatchesLoading}
+            iconPosition="top"
+          />
+        </Box>
 
         {!sportId && (
-          <Box display="flex" justifyContent="center" alignItems="center" height="100%">
+          <Box className="load-more-btn-box">
             {!topSportMatchesLoading ? (
-              <Box>
-                <Box className="btn-box" display="flex" gap={2}>
-                  <CustomButton buttonType="tertiary" onClick={handleViewAllPage} disabled={currentPage >= totalPage}>
-                    Load More
-                  </CustomButton>
-                </Box>
-                <Typography component="div" display="flex" className="display-text">
+              <>
+                <Typography component="span" className="display-text">
                   {` ${currentPage}/${totalPage} pages`}
                 </Typography>
-              </Box>
+                <CustomButton buttonType="tertiary" onClick={handleViewAllPage} disabled={currentPage >= totalPage}>
+                  Load More
+                </CustomButton>
+              </>
             ) : (
-              <Box>
-                <CircularProgress />
-              </Box>
+              <CircularProgress />
             )}
           </Box>
         )}

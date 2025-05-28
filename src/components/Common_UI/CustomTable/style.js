@@ -10,7 +10,7 @@ const TableWrapper = styled(Box)(({ theme }) => ({
       backgroundColor: theme.palette.cetaceanBlue.main,
       backgroundImage: 'none !important',
       borderRadius: 'var(--table-border-radius)',
-      overFlow: 'hidden',
+      overflow: 'hidden',
 
       '.MuiTable-root': {
         '.MuiTableRow-root': {

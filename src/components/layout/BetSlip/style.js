@@ -91,7 +91,6 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.clear-btn-box': {
-        borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
         display: 'flex',
         justifyContent: 'flex-end',
         alignItems: 'center',

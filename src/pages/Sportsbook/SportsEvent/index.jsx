@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import Matches from './Matches';
 import { getSportsEventStart, getTournamentEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
@@ -11,6 +11,7 @@ import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomB
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import Tournament from './Tournament';
 import BetsTableSection from '../../Casino/BetsTableSection';
+import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
 
 const SportEvent = () => {
   const dispatch = useDispatch();
@@ -29,7 +30,7 @@ const SportEvent = () => {
     [i18n.language, sportInfo]
   );
   const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
-  const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
+  // const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
     let params;
     if (sportId) {
@@ -107,7 +108,17 @@ const SportEvent = () => {
               <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
                 <ArrowLeftIcon />
               </CustomButtonIcon>
-              <Box className="text-box">
+
+              <CustomBreadcrumbs
+                maxItems={3}
+                items={[
+                  { label: 'Home', href: '/' },
+                  { label: 'Sportsbook', href: '/sportsbook' },
+                  { label: sportInfo?.sportName?.[i18n.language] }, // last item has no href
+                ]}
+              />
+
+              {/* <Box className="text-box">
                 <Typography variant="h2" className="heading-text">
                   {sportInfo?.sportName[[i18n.language]]}
                 </Typography>
@@ -116,10 +127,12 @@ const SportEvent = () => {
                     {tournamentInfo}
                   </Typography>
                 )}
-              </Box>
+              </Box> */}
             </Box>
             {tournamentId ? (
-              <Tournament serchId={tournamentId} />
+              <Box className="tournaments-accordion-box">
+                <Tournament serchId={tournamentId} />
+              </Box>
             ) : (
               <CustomTabs
                 tabs={linkGamesTab}
