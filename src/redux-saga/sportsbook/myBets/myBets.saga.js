@@ -18,6 +18,7 @@ import {
   getMyBetsService,
 } from '../../../network/services/sportsbook.service';
 import { notifyError } from '../../../helpers/helper';
+import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 function* mybetsWatcher() {
   yield takeEvery([getMyBetsStart.type, getCashoutStart.type], myBetsWorker);
@@ -29,9 +30,11 @@ function* cashoutWorker(action) {
     const data = yield cashoutService(action.payload);
     if (data) {
       yield put(cashoutSuccess());
-      if (window?.location?.href?.includes('/sportsbook/mybets')) {
+      openSuccessToaster('SBhome.CASHOUT_SUCCESS');
+      if (window?.location?.href?.includes('/sportsbook/myBets')) {
         yield put(getMyBetsStart({ page: 1, limit: MY_BETS_TRANSACTION_LIMIT, settlementStatus: BET_FILTER.CASHOUT }));
       }
+      openSuccessToaster({ message: data?.msg || 'Cashout Successfully' });
       const isChatBoxOpen = yield select((state) => state.UI.isChatBoxOpen);
       if (isChatBoxOpen) {
         yield put(

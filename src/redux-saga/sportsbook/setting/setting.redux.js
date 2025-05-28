@@ -7,6 +7,7 @@ const initialState = {
   settings: null,
   isLiveMatches: false,
   isConnectionActive: true,
+  gridView: false,
 };
 
 const settingSlice = createSlice({
@@ -28,6 +29,9 @@ const settingSlice = createSlice({
     setLiveMatches: (state, action) => {
       state.isLiveMatches = action.payload?.isLiveMatches;
     },
+    setGridView: (state, action) => {
+      state.gridView = action.payload;
+    },
     setConnectionStatus: (state, action) => {
       state.isConnectionActive = action.payload;
     },
@@ -42,6 +46,7 @@ export const {
   setLiveMatches,
   setConnectionStatus,
   resetSettings,
+  setGridView,
 } = settingSlice.actions;
 
 export default settingSlice.reducer;

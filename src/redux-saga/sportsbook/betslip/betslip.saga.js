@@ -12,6 +12,7 @@ import { placeBetService } from '../../../network/services/sportsbook.service';
 import { formatPlaceBetData, validatePlaceBetData } from '../../../helpers/sportsbook-redux-saga-helper';
 import { notifyError } from '../../../helpers/helper';
 import notify from '../../../helpers/notify.helpers';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 function* betslipWatcher() {
   yield takeEvery(placeBetStart.type, betslipWorker);
@@ -33,7 +34,7 @@ function* betslipWorker() {
     yield placeBetService(formattedData);
     yield put(placeBetSuccess());
   } catch (error) {
-    notifyError('error', true);
+    openErrorToaster({ message: error.errorMsg || 'An error occurred while placing the bet.' });
     yield put(placeBetFailure());
   }
 }

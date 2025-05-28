@@ -8,6 +8,7 @@ import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import PageLayoutWrapper from './style';
 import useHandleChatbox from '../components/layout/Chatbox/hooks/useHandleChatbox';
+import CashoutModel from '../pages/Sportsbook/MyBets/CashoutModel';
 
 const PageLayout = ({ className }) => {
   const theme = useTheme();
@@ -37,6 +38,7 @@ const PageLayout = ({ className }) => {
         <Footer />
       </Box>
       <Chatbox isChatBoxOpen={isChatBoxOpen} handleChatboxClose={handleChatboxClose} />
+      <CashoutModel />
     </PageLayoutWrapper>
   );
 };

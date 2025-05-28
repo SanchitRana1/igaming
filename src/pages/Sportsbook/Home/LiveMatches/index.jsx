@@ -9,6 +9,7 @@ import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
+// import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 
 const LiveMatches = ({ matchesRef }) => {
   const dispatch = useDispatch();
@@ -18,6 +19,7 @@ const LiveMatches = ({ matchesRef }) => {
   const { liveMatches, liveMatchesLoading, liveMatchesCurrentPage, liveMatchesTotalPage } = useSelector(
     (state) => state.sportsbook.matches
   );
+  // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.live_match_count > 0);
   const [selectedSport, setSelectedSport] = useState(filterAllSports?.[0]?.sportId || 176);
@@ -36,6 +38,9 @@ const LiveMatches = ({ matchesRef }) => {
   const handleSportOnChange = (index, value) => {
     setSelectedSport(value);
   };
+  // const handleGridView = () => {
+  // dispatch(setGridView(!gridView));
+  // }
 
   const handleViewAllPage = () => {
     dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: liveMatchesCurrentPage + 1 }));
@@ -91,6 +96,12 @@ const LiveMatches = ({ matchesRef }) => {
             loading={liveMatchesLoading}
             iconPosition="top"
           />
+          {/* <Box className="heading-btn-box">
+            <CustomButton buttonType="textButton" onClick={handleGridView}>
+              Grid
+            </CustomButton>
+
+          </Box> */}
         </Box>
 
         {!sportId && (

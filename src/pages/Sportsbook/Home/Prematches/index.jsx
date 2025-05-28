@@ -9,22 +9,29 @@ import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
+// import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
+// import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
 const Prematches = ({ matchesRef }) => {
   const dispatch = useDispatch();
   const { sportId } = useParams();
 
   const [selectedSport, setSelectedSport] = useState(null);
+  // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { topSportMatches, topSportMatchesLoading, currentPage, totalPage } = useSelector(
     (state) => state.sportsbook.matches
   );
   const { allSports } = useSelector((state) => state.sportsbook.sport);
-
+  console.log('allSports', topSportMatches);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
-  // const totalPages = Math.ceil((totalPage || 0) / 3);
+  // const filterMarketsOption = topSportMatches.filter(({matches}) => matches.matchMarkets ||matches.matchMarkets[0].matchMarket.name?.env > 0);
 
+  // const totalPages = Math.ceil((totalPage || 0) / 3);
+  //  const handleGridView = () => {
+  //   dispatch(setGridView(!gridView));
+  //   }
   useEffect(() => {
     if (filterAllSports.length && !selectedSport) {
       setSelectedSport(filterAllSports[0].sportId);
@@ -84,6 +91,12 @@ const Prematches = ({ matchesRef }) => {
               Pre Matches
             </Typography>
           </Box>
+          {/* <Box className="heading-btn-box">
+            <CustomButton buttonType="textButton" onClick={handleGridView}>
+              Grid
+            </CustomButton>
+            <PopularFilter/>
+            </Box> */}
         </Box>
 
         <Box className="games-categories-tabs-wrap">

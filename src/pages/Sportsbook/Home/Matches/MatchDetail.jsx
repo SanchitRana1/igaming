@@ -6,6 +6,7 @@ import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 // import { ArrowDotRightIcon } from '../../../../../assets/icons';
 import { useNavigate } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
 import { getEventTeams } from '../../../../helpers/sportsBookHelper';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import StatsIcon from '../../../../assets/icons/Stats';
@@ -39,6 +40,7 @@ const MatchDetail = ({
     const base = match.format('MMM DD, hh:mm A');
     return match.isAfter(now) ? `${base} (${match.fromNow()})` : base;
   }, [matchDate]);
+  const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const min = matchTime ? matchTime.split(':')[0] : '';
   const navigate = useNavigate();
   return (
@@ -81,25 +83,27 @@ const MatchDetail = ({
           </Box>
         </Box>
 
-        <Box className="odds-scores-wrap">
-          <Box className="odds-score-box">
-            <Typography variant="h6" className="score-text">
-              2
-            </Typography>
-            <Typography variant="h6" className="score-text">
-              4
-            </Typography>
-          </Box>
+        {isLive && (
+          <Box className="odds-scores-wrap">
+            <Box className="odds-score-box">
+              <Typography variant="h6" className="score-text">
+                2
+              </Typography>
+              <Typography variant="h6" className="score-text">
+                4
+              </Typography>
+            </Box>
 
-          <Box className="odds-score-box">
-            <Typography variant="h6" className="score-text highlighted-score">
-              4
-            </Typography>
-            <Typography variant="h6" className="score-text highlighted-score">
-              8
-            </Typography>
+            <Box className="odds-score-box">
+              <Typography variant="h6" className="score-text highlighted-score">
+                4
+              </Typography>
+              <Typography variant="h6" className="score-text highlighted-score">
+                8
+              </Typography>
+            </Box>
           </Box>
-        </Box>
+        )}
 
         <Box className="odds-options-box">
           <CustomButtonIcon>
@@ -117,12 +121,24 @@ const MatchDetail = ({
                          </Box> */}
       {/* <Box className="odds-btn-box"> */}
 
-      <Markets
-        match={matchDetails}
-        market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
-        betStatus={betStatus}
-        isLive={isLive}
-      />
+      {gridView ? (
+        [1, 2, 3].map((item, idx) => (
+          <Markets
+            key={idx}
+            match={matchDetails}
+            market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
+            betStatus={betStatus}
+            isLive={isLive}
+          />
+        ))
+      ) : (
+        <Markets
+          match={matchDetails}
+          market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
+          betStatus={betStatus}
+          isLive={isLive}
+        />
+      )}
       {/* </Box>  */}
 
       <Box

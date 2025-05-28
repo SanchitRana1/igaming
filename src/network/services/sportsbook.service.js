@@ -154,7 +154,9 @@ export const cashoutService = (data) =>
   axiosInstanceService(
     METHOD_TYPES.post,
     '/sport-book/cashOut',
+    data,
     {
+      params: data,
       server: microServices.SERVICE_URL_1,
       cacheConfigs: {
         cache: false,
