@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import sportsbookPageTabsTextContent, { getSportImageById } from './constant';
+import sportsbookPageTabsTextContent from './constant';
 // import SportsbookOdsSection from '../../../../../components/Common_Sections/SportsbookOdsSection';
 import GamesSliderSection from '../GamesSliderSection';
 import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
@@ -33,7 +33,7 @@ const LobbyTabContent = () => {
       id: sport.sportId,
       gameCardContent: (
         <CustomGameCard
-          gameImgSrc={sport?.imageUrl || getSportImageById(sport.sportId)}
+          gameImgSrc={sport?.imageUrl}
           gameRankNumber={index + 1}
           game={sport}
           onGamePlayRedirect={onSelectedSports}
