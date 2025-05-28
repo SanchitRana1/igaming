@@ -1,32 +1,32 @@
 import React from 'react';
-import { Box, LinearProgress, Typography } from '@mui/material';
-import { useTranslation } from 'react-i18next';
-import { v4 as uuidv4 } from 'uuid';
-import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import { Box } from '@mui/material';
 import useStepHook from './hooks/useStepHook';
-import BasicStep from './components/BasicStep';
 import AuthStep from './components/AuthStep';
-import ChevronLeftIcon from '../../../assets/icons/Chevron-Left';
 import AuthFormWrapper from '../style';
+// import { useTranslation } from 'react-i18next';
+// import { v4 as uuidv4 } from 'uuid';
+// import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+// import BasicStep from './components/BasicStep';
+// import ChevronLeftIcon from '../../../assets/icons/Chevron-Left';
 
-const stepComponents = [BasicStep, AuthStep];
+const stepComponents = [AuthStep];
 
 const Signup = () => {
-  const { step, totalSteps, handleNext, handleBack } = useStepHook();
+  const { step, handleNext, handleBack } = useStepHook();
   const CurrentStep = stepComponents[step - 1];
-  const { t } = useTranslation();
+  // const { t } = useTranslation();
 
   return (
     <AuthFormWrapper>
       <Box className="auth-form-box auth-register-form-box">
         <>
-          <Box className="form-stepper-progress-bar-box">
+          {/* <Box className="form-stepper-progress-bar-box">
             {totalSteps.map((_, index) => (
               <LinearProgress key={uuidv4()} variant="determinate" value={step > index ? 100 : 0} />
             ))}
-          </Box>
+          </Box> */}
 
-          <Box className="form-stepper-box">
+          {/* <Box className="form-stepper-box">
             {step > 1 && (
               <CustomButton buttonType="textButton" startIcon={<ChevronLeftIcon />} onClick={handleBack}>
                 {t('back')}
@@ -35,7 +35,7 @@ const Signup = () => {
             <Typography variant="h6" className="para-text para-text-grey" sx={{ ml: 'auto !important' }}>
               {t('stepCount', { count: `${step} / ${totalSteps.length}` })}
             </Typography>
-          </Box>
+          </Box> */}
 
           {CurrentStep && <CurrentStep handleNext={handleNext} handleBack={handleBack} />}
         </>
