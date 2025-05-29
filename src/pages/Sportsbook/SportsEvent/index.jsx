@@ -17,25 +17,29 @@ const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId } = useParams();
   const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport);
+  const { tournaments } = useSelector((state) => state.sportsbook.tournament);
   const { i18n } = useTranslation();
   const navigate = useNavigate();
 
   const sportInfo = allSports.find((sport) => sport.sportId === sportId);
+  const tournamentName = useMemo(
+    () => tournaments?.[0]?.tournaments?.tournamentName?.[i18n.language] || '',
+    [tournaments, tournamentId, i18n.language]
+  );
+
   const filterList = useMemo(
     () => [
       { id: 1, name: 'Live & Upcoming' },
       { id: 2, name: 'Outrights' },
-      { id: 3, name: `All ${sportInfo?.sportName[i18n.language]}` },
+      { id: 3, name: `All ${sportInfo?.sportName?.[i18n.language] || ''}` },
     ],
     [i18n.language, sportInfo]
   );
   const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
-  // const tournamentInfo = tournamentId && sportsEvents?.[0]?.Tournaments?.[0]?.tournamentName[i18n.language];
   useEffect(() => {
-    let params;
     if (sportId) {
       let all = true;
-      params = {
+      let params = {
         all,
         sportId,
         isMatch: true,
@@ -84,7 +88,13 @@ const SportEvent = () => {
                 </Box>
               ) : sportsEvents?.length > 0 ? (
                 sportsEvents.map((event, idx) => (
-                  <Matches key={event.id || idx} matches={event} tab={cat.id} handleTournaments={handleTournaments} />
+                  <Matches
+                    key={event.id || idx}
+                    matches={event}
+                    tab={cat.id}
+                    handleTournaments={handleTournaments}
+                    sportId={sportId}
+                  />
                 ))
               ) : (
                 <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
@@ -108,27 +118,26 @@ const SportEvent = () => {
               <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
                 <ArrowLeftIcon />
               </CustomButtonIcon>
-
               <CustomBreadcrumbs
                 maxItems={3}
                 items={[
                   { label: 'Home', href: '/' },
                   { label: 'Sportsbook', href: '/sportsbook' },
-                  { label: sportInfo?.sportName?.[i18n.language] }, // last item has no href
+                  {
+                    label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || 'Sport',
+                    href: `/sportsbook/sports/${sportId}`,
+                  },
+                  ...(tournamentId
+                    ? [
+                        {
+                          label: tournamentName || 'Tournament',
+                        },
+                      ]
+                    : []),
                 ]}
               />
-
-              {/* <Box className="text-box">
-                <Typography variant="h2" className="heading-text">
-                  {sportInfo?.sportName[[i18n.language]]}
-                </Typography>
-                {tournamentId && (
-                  <Typography variant="body1" className="para-text">
-                    {tournamentInfo}
-                  </Typography>
-                )}
-              </Box> */}
             </Box>
+
             {tournamentId ? (
               <Box className="tournaments-accordion-box">
                 <Tournament serchId={tournamentId} />
