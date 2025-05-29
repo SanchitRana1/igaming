@@ -230,17 +230,25 @@ const matchesSlice = createSlice({
       state.searchValue = initialState.searchValue;
       state.searched = initialState.searched;
     },
-    getTournamentMatchesStart: (state) => {
+    getTournamentMatchesStart: (state, action) => {
       state.tournamentMatchesLoading = true;
+      const tournament = state.topSportMatches.find((t) => t.tournamentId === action?.payload?.tournamentId);
+      tournament.loadMoreBtnLoading = true;
     },
     getTournamentMatchesSuccess: (state, action) => {
-      const { matches, tournamentId, matchPage } = action.payload;
+      const { matches, tournamentId, matchPage, totalCount } = action.payload;
       const tournament = state.topSportMatches.find((t) => t.tournamentId === tournamentId);
       tournament.matches = [...tournament.matches, ...matches];
       tournament.matchPage = matchPage;
+      tournament.totalCount = Number(totalCount);
+      tournament.matchesLoading = false;
+      tournament.loadMoreBtnLoading = false;
       state.tournamentMatchesLoading = false;
     },
-    getTournamentMatchesFailure: (state) => {
+    getTournamentMatchesFailure: (state, action) => {
+      const tournamentId = action?.payload?.tournamentId;
+      const tournament = state.topSportMatches.find((t) => t.tournamentId === tournamentId);
+      tournament.loadMoreBtnLoading = false;
       state.tournamentMatchesLoading = false;
     },
     getLiveTournamentMatchesStart: (state) => {

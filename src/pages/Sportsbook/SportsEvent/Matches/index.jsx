@@ -101,6 +101,8 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                                 handleLoadMoreMatchesClick(tournament);
                               }}
                               matchArray={tournament?.matches}
+                              loadMoreButtonDisabled={Number(tournament.matchCount) <= tournament?.matches.length}
+                              loadMoreButtonLoading={tournament?.loadMoreBtnLoading}
                             />
                           ) : (
                             <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
