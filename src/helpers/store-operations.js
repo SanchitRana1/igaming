@@ -13,7 +13,7 @@ export const addOrRemoveToBetslip = (odd, match, oddMarket, oddName, marketName,
   const { awayTeam, homeTeam, homeTeamName, awayTeamName } = getEventTeams(match?.teams);
   const state = store.getState();
   const betDetails = {
-    countryId: match?.countryId,
+    countryId: match?.countryId || match?.country?.countryId,
     sportId: match?.sportId,
     feedProvider: 1,
     outcomeType: oddName,

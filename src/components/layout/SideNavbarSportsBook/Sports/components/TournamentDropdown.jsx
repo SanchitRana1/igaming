@@ -51,7 +51,7 @@ const TournamentDropdown = (props) => {
               key={tournament.tournamentId}
               // onClick={() => handleCheckboxChange(tournament)}
             >
-              <NavLink to={`/sportsbook/tournaments/${tournament?.tournamentId}`} className="nav-link">
+              <NavLink to={`/sportsbook/${sport?.sportId}/${tournament?.tournamentId}`} className="nav-link">
                 <CustomTooltip placement="right" title={tournament?.tournamentName?.en}>
                   <Box component="span" className="icon-box">
                     {tournament?.iconUrl}

@@ -8,7 +8,7 @@ import Match from '../../Home/Matches/Match';
 import { getTournamentEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
-const Matches = ({ matches = {}, loading = false, filterType, tab }) => {
+const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) => {
   const { i18n } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab }) => {
 
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
   const handleViewAllPage = (tournamentId) => {
-    navigate(`/sportsbook/tournaments/${tournamentId}`);
+    navigate(`/sportsbook/${sportId}/${tournamentId}`);
   };
   const handleToggle = (panelId, tournament, shouldFetch) => {
     const tournamentId = tournament?.tournamentId;

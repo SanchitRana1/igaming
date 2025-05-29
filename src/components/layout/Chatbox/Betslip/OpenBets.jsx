@@ -16,6 +16,7 @@ import OpenBetsLoader from './OpenBetLoader';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import OpenBetsCardWrapper from './style';
 import CopyIcon from '../../../../assets/icons/Copy';
+import { openErrorToaster, openSuccessToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
 const OpenBets = () => {
   const dispatch = useDispatch();
@@ -31,7 +32,22 @@ const OpenBets = () => {
       dispatch(getCashoutStart({ betslipId }));
     }
   };
-
+  const copyBetslipId = async (id, isBet) => {
+    if (window.isSecureContext && navigator?.clipboard) {
+      await navigator.clipboard
+        .writeText(id)
+        .then(() => {
+          if (isBet) {
+            openSuccessToaster({ message: 'Bet Id copied' });
+          } else {
+            openSuccessToaster({ message: 'Betslip Id copied' });
+          }
+        })
+        .catch(() => {
+          openErrorToaster({ message: 'Copy Failed' });
+        });
+    }
+  };
   useEffect(() => {
     let obsTarget = null;
     let observer = null;
@@ -117,7 +133,7 @@ const OpenBets = () => {
 
                         <Box className="bet-id-box">
                           <Typography component="span" className="id-text">{`ID - ${bet?.betslipId}`}</Typography>
-                          <CopyIcon data={bet?.betslipId} className="copy-icon" />
+                          <CopyIcon onClick={() => copyBetslipId(bet?.betslipId)} className="copy-icon" />
                         </Box>
                       </Box>
 

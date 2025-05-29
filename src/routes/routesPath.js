@@ -75,5 +75,5 @@ export const SPORT_ROUTES = Object.freeze({
   PREMATCH: '/sportsbook/prematch/:sportId',
   SEARCH: '/sportsbook/search',
   SPORTSBOOK_SPORTS: '/sportsbook/sports/:sportId',
-  SPORTSBOOK_TOURNAMENTS: '/sportsbook/tournaments/:tournamentId',
+  SPORTSBOOK_TOURNAMENTS: '/sportsbook/:sportId/:tournamentId',
 });
