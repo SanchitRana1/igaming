@@ -1,0 +1,128 @@
+import React from 'react';
+import { Box, Typography } from '@mui/material';
+import BetsCardWrapper from './style';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+
+const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = true }) => {
+  console.log();
+
+  return (
+    <BetsCardWrapper className="bets-card">
+      <Box className="card-header">
+        <Typography variant="h5" className="heading-text">
+          May 26, 2025 12:18
+        </Typography>
+        {showViewMoreBtn && (
+          <CustomButton buttonType="text-btn" className="view-more-btn" onClick={openCashoutModal}>
+            View More
+          </CustomButton>
+        )}
+      </Box>
+
+      <Box className="card-body">
+        <Box className="cashout-match-about-box">
+          <Box className="status-box">
+            <Typography component="span" className="live-label">
+              Live
+            </Typography>
+            <Typography component="span" className="live-status">
+              1st Set
+            </Typography>
+            <Typography component="span" className="result-text">
+              Winner
+            </Typography>
+          </Box>
+          {/* <Typography variant="h6" className="cashout-date-time-text">
+            {formattedDate}
+          </Typography>
+          <Typography component="span" className="country-name">
+            {countryName}
+          </Typography> */}
+        </Box>
+
+        <Box className="cashout-teams-name-wrap">
+          <Box className="cashout-teams-name-box">
+            <Box className="text-box">
+              <Typography variant="h5" className="cashout-team-name">
+                Nowalinski, Maciej
+              </Typography>
+            </Box>
+
+            <Box className="text-box">
+              <Typography variant="h5" className="cashout-team-name">
+                Wederlich, Damian
+              </Typography>
+            </Box>
+          </Box>
+
+          <Box className="cashout-scores-wrap">
+            <Box className="cashout-score-box">
+              <Typography variant="h6" className="score-text">
+                2
+              </Typography>
+              <Typography variant="h6" className="score-text">
+                4
+              </Typography>
+            </Box>
+
+            <Box className="cashout-score-box">
+              <Typography variant="h6" className="score-text highlighted-score">
+                4
+              </Typography>
+              <Typography variant="h6" className="score-text highlighted-score">
+                8
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+
+        <Box className="cashout-list-text-wrap">
+          <Box className="text-box">
+            <Typography component="span" className="text-left">
+              Odds
+            </Typography>
+            <Typography component="span" className="text-right text-highlight">
+              2.75
+            </Typography>
+          </Box>
+
+          <Box className="text-box">
+            <Typography component="span" className="text-left">
+              Stake
+            </Typography>
+            <Typography component="span" className="text-right">
+              10.0000
+              <Box className="currency-name-box">
+                <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" />
+              </Box>
+            </Typography>
+          </Box>
+
+          <Box className="text-box">
+            <Typography component="span" className="text-left">
+              Est. Payout
+            </Typography>
+            <Typography component="span" className="text-right">
+              10.0000
+              <Box className="currency-name-box">
+                <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" />
+              </Box>
+            </Typography>
+          </Box>
+        </Box>
+      </Box>
+
+      {showCashoutBtn && (
+        <Box className="card-footer">
+          <Box className="btn-box">
+            <CustomButton buttonType="secondary" fullWidth>
+              Cashout
+            </CustomButton>
+          </Box>
+        </Box>
+      )}
+    </BetsCardWrapper>
+  );
+};
+
+export default BetsCard;

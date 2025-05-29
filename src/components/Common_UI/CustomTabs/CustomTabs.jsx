@@ -143,16 +143,18 @@ const CustomTabs = ({
                   </Typography>
                 }
                 icon={
-                  <Box component="span" className="icon-box">
-                    {tab.icon}
-                    {tab?.count ? (
-                      <Typography component="span" className="count-chip">
-                        {tab?.count}
-                      </Typography>
-                    ) : (
-                      ''
-                    )}
-                  </Box>
+                  tab.icon && (
+                    <Box component="span" className="icon-box">
+                      {tab.icon}{' '}
+                      {tab?.count ? (
+                        <Typography component="span" className="count-chip">
+                          {tab?.count}
+                        </Typography>
+                      ) : (
+                        ''
+                      )}
+                    </Box>
+                  )
                 }
                 value={tab.value || index}
                 disabled={disabled}
@@ -168,16 +170,18 @@ const CustomTabs = ({
                   </Typography>
                 }
                 icon={
-                  <Box component="span" className="icon-box">
-                    {tab.icon}
-                    {tab?.count ? (
-                      <Typography component="span" className="count-chip">
-                        {tab?.count}
-                      </Typography>
-                    ) : (
-                      ''
-                    )}
-                  </Box>
+                  tab.icon && (
+                    <Box component="span" className="icon-box">
+                      {tab.icon}{' '}
+                      {tab?.count ? (
+                        <Typography component="span" className="count-chip">
+                          {tab?.count}
+                        </Typography>
+                      ) : (
+                        ''
+                      )}
+                    </Box>
+                  )
                 }
                 value={tab.value || index}
                 href={tab.href}
