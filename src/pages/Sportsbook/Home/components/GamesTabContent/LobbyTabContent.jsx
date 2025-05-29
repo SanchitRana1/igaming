@@ -24,7 +24,7 @@ const LobbyTabContent = () => {
 
     if (selectedSport) {
       dispatch(setSelectedSport({ selectedSport: selectedSport.sportId }));
-      navigate(`/sportsbook/sports/${selectedSport.sportId}`);
+      navigate(`/sportsbook/${selectedSport.sportId}`);
     }
   };
 

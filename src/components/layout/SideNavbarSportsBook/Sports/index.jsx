@@ -107,7 +107,7 @@ const Sports = ({ isSideNavbarOpen }) => {
                   key={sport?.sportId}
                   // onClick={() => handleSportOnChange(sport?.sportId)}
                 >
-                  <NavLink to={`/sportsbook/sports/${sport?.sportId}`} className="nav-link">
+                  <NavLink to={`/sportsbook/${sport?.sportId}`} className="nav-link">
                     <CustomTooltip
                       placement="right"
                       title={sport?.sportName?.[i18n.language]}

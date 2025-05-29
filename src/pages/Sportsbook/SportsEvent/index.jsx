@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Box, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import Matches from './Matches';
@@ -20,6 +20,7 @@ const SportEvent = () => {
   const { tournaments } = useSelector((state) => state.sportsbook.tournament);
   const { i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const sportInfo = allSports.find((sport) => sport.sportId === sportId);
   const tournamentName = useMemo(
@@ -61,7 +62,7 @@ const SportEvent = () => {
       }
       dispatch(getSportsEventStart({ ...params }));
     }
-  }, [dispatch, sportId, tournamentId, selectedCategory]);
+  }, [dispatch, sportId, selectedCategory, location.key]);
 
   const handleTournaments = (id) => {
     dispatch(getTournamentEventStart({ tournamentId: id }));
@@ -79,28 +80,27 @@ const SportEvent = () => {
     () =>
       filterList.map((cat) => ({
         value: cat.id,
-        content:
-          cat?.id === selectedCategory ? (
-            <Box className="parent-accordion-box">
-              {isSportEventLoading ? (
-                <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
-                  <CircularProgress size={32} />
-                </Box>
-              ) : sportsEvents?.length > 0 ? (
-                sportsEvents.map((event, idx) => (
-                  <Matches
-                    key={event.id || idx}
-                    matches={event}
-                    tab={cat.id}
-                    handleTournaments={handleTournaments}
-                    sportId={sportId}
-                  />
-                ))
-              ) : (
-                <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
-              )}
-            </Box>
-          ) : null,
+        content: (
+          <Box className="parent-accordion-box">
+            {isSportEventLoading ? (
+              <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
+                <CircularProgress size={32} />
+              </Box>
+            ) : sportsEvents?.length > 0 ? (
+              sportsEvents.map((event, idx) => (
+                <Matches
+                  key={event.id || idx}
+                  matches={event}
+                  tab={cat.id}
+                  handleTournaments={handleTournaments}
+                  sportId={sportId}
+                />
+              ))
+            ) : (
+              <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
+            )}
+          </Box>
+        ),
       })),
     [filterList, sportsEvents, isSportEventLoading, selectedCategory, tournamentId]
   );
@@ -125,7 +125,7 @@ const SportEvent = () => {
                   { label: 'Sportsbook', href: '/sportsbook' },
                   {
                     label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || 'Sport',
-                    href: `/sportsbook/sports/${sportId}`,
+                    href: `/sportsbook/${sportId}`,
                   },
                   ...(tournamentId
                     ? [
