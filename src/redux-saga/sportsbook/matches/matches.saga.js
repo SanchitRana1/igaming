@@ -189,12 +189,13 @@ function* getTournamentMatchesWorker(action) {
     const response = yield topSportMatchesService(action.payload);
     const data = {
       matches: response?.matchesData[0]?.matches || [],
+      totalCount: response?.matchesData[0]?.totalCount || 0,
       tournamentId: action.payload?.tournamentId,
       matchPage: action.payload?.matchPage,
     };
     yield put(getTournamentMatchesSuccess(data));
-  } catch {
-    yield put(getTournamentMatchesFailure());
+  } catch (error) {
+    yield put(getTournamentMatchesFailure({ tournamentId: action?.payload?.tournamentId || 0 }));
   }
 }
 
