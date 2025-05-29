@@ -7,7 +7,7 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import OutcomeValue from '../../shared/OutcomeValue';
 import usePrevious from '../hooks/usePrevious';
 import useOutcome from '../hooks/useOutcome';
-import LockIcon from '../../../../assets/icons/Lock';
+// import LockIcon from '../../../../assets/icons/Lock';
 
 const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive }) => {
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(outcome, is2Column, match, isLive);
@@ -122,7 +122,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       className="locked-market-btn odds-btn"
       disabled
     >
-      <LockIcon />
+      Suspended
+      {/* <LockIcon /> */}
     </CustomButton>
   );
 };

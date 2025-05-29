@@ -1,14 +1,12 @@
 import React from 'react';
 import { Box, Divider, Typography } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getFormattedOutcomes } from '../../../../helpers/sportsBookHelper';
-import { navigateToPage } from '../../../../helpers/store-operations';
 import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import LockIcon from '../../../../assets/icons/Lock';
 
 const Markets = ({ match, betStatus, isLive, market, key }) => {
-  const navigate = useNavigate();
   const { i18n } = useTranslation();
   // const { is2Column } = checkIs2Column(market?.matchMarket?.specifier);
   const outcomes = getFormattedOutcomes(market?.outcome, false, false);
@@ -40,24 +38,27 @@ const Markets = ({ match, betStatus, isLive, market, key }) => {
             />
           ))
         ) : (
-          <CustomButton
-            buttonType="quaternary"
-            fullWidth
-            onClick={(e) => {
-              e.stopPropagation();
-              navigateToPage(
-                '/sportsbook/event',
-                {
-                  matchId: match.matchId,
-                  isLive: !!match?.isLive,
-                  providerMatchId: match?.providerMatchId,
-                },
-                navigate
-              );
-            }}
-            className="all-market-btn odds-btn"
-          >
-            All markets
+          // <CustomButton
+          //   buttonType="quaternary"
+          //   fullWidth
+          //   onClick={(e) => {
+          //     e.stopPropagation();
+          //     navigateToPage(
+          //       '/sportsbook/event',
+          //       {
+          //         matchId: match.matchId,
+          //         isLive: !!match?.isLive,
+          //         providerMatchId: match?.providerMatchId,
+          //       },
+          //       navigate
+          //     );
+          //   }}
+          //   className="all-market-btn odds-btn"
+          // >
+          //   All markets
+          // </CustomButton>
+          <CustomButton fullWidth buttonType="quaternary" className="locked-market-btn odds-btn" disabled>
+            <LockIcon />
           </CustomButton>
         )}
       </Box>
