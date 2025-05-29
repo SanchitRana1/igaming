@@ -56,7 +56,7 @@ const Affiliate = () => {
               <ReferralLinkSection
                 titleText={t('referralLineTitleText')}
                 referralLinkText={`${window.location.origin}/?btag=${profile?.userData?.btag}`}
-                btnText={t('referralLinkBtnText')}
+                btnText={t('affiliateLinkBtnText')}
                 onClick={handleCopyCode}
               />
             ) : (

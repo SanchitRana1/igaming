@@ -1,9 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useMemo } from 'react';
 import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 // import { ArrowDotRightIcon } from '../../../../../assets/icons';
 import { useNavigate } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
 import { getEventTeams } from '../../../../helpers/sportsBookHelper';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import StatsIcon from '../../../../assets/icons/Stats';
@@ -11,6 +14,10 @@ import LiveStreamIcon from '../../../../assets/icons/Live-Stream';
 import Markets from './Markets';
 import { navigateToPage } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import CaretLeftIcon from '../../../../assets/icons/Caret-Left';
+
+dayjs.extend(relativeTime);
+dayjs.extend(isSameOrAfter);
 
 const MatchDetail = ({
   matchDate,
@@ -27,34 +34,76 @@ const MatchDetail = ({
   betStatus,
 }) => {
   const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(teams), [teams]);
-  const formattedDate = useMemo(() => dayjs(matchDate).format('MMM DD, HH:mm'), [matchDate]);
+  const formattedDate = useMemo(() => {
+    const now = dayjs();
+    const match = dayjs(matchDate);
+    const base = match.format('MMM DD, hh:mm A');
+    return match.isAfter(now) ? `${base} (${match.fromNow()})` : base;
+  }, [matchDate]);
+  const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const min = matchTime ? matchTime.split(':')[0] : '';
   const navigate = useNavigate();
   return (
     <Box className="sportsbook-odds-grid">
-      <Typography variant="h6" className="odds-date-time-text">
-        <>
-          {isLive ? (
-            <>
-              <span className="live-text">Live</span>
-              <span className="live-status">{`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}</span>
-            </>
-          ) : (
-            formattedDate
-          )}
-          <span className="country-name">{countryName}</span>
-        </>
-      </Typography>
+      <Box className="odds-match-about-box">
+        {isLive ? (
+          <Box className="status-box">
+            <Typography component="span" className="live-label">
+              Live
+            </Typography>
+            <Typography component="span" className="score-status">
+              {`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}
+            </Typography>
+          </Box>
+        ) : (
+          <Typography component="span" className="odds-date-time-text">
+            {formattedDate}
+          </Typography>
+        )}
+
+        <Typography component="span" className="country-name">
+          {countryName}
+        </Typography>
+      </Box>
 
       <Box className="odds-teams-name-wrap">
         <Box className="odds-teams-name-box">
-          <Typography variant="h5" className="odds-team-name">
-            {homeTeamName}
-          </Typography>
-          <Typography variant="h5" className="odds-team-name">
-            {awayTeamName}
-          </Typography>
+          <Box className="text-box">
+            <Typography variant="h5" className="odds-team-name">
+              {homeTeamName}
+            </Typography>
+            <CaretLeftIcon className="odds-arrow-icon" />
+          </Box>
+
+          <Box className="text-box">
+            <Typography variant="h5" className="odds-team-name">
+              {awayTeamName}
+            </Typography>
+            <CaretLeftIcon className="odds-arrow-icon" />
+          </Box>
         </Box>
+
+        {isLive && (
+          <Box className="odds-scores-wrap">
+            <Box className="odds-score-box">
+              <Typography variant="h6" className="score-text">
+                2
+              </Typography>
+              <Typography variant="h6" className="score-text">
+                4
+              </Typography>
+            </Box>
+
+            <Box className="odds-score-box">
+              <Typography variant="h6" className="score-text highlighted-score">
+                4
+              </Typography>
+              <Typography variant="h6" className="score-text highlighted-score">
+                8
+              </Typography>
+            </Box>
+          </Box>
+        )}
 
         <Box className="odds-options-box">
           <CustomButtonIcon>
@@ -72,17 +121,30 @@ const MatchDetail = ({
                          </Box> */}
       {/* <Box className="odds-btn-box"> */}
 
-      <Markets
-        match={matchDetails}
-        market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
-        betStatus={betStatus}
-        isLive={isLive}
-      />
+      {gridView ? (
+        [1, 2, 3].map((item, idx) => (
+          <Markets
+            key={idx}
+            match={matchDetails}
+            market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
+            betStatus={betStatus}
+            isLive={isLive}
+          />
+        ))
+      ) : (
+        <Markets
+          match={matchDetails}
+          market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
+          betStatus={betStatus}
+          isLive={isLive}
+        />
+      )}
       {/* </Box>  */}
 
       <Box
         className="odds-markets-count-box"
-        onClick={() =>
+        onClick={(e) => {
+          e.stopPropagation();
           navigateToPage(
             '/sportsbook/event',
             {
@@ -92,10 +154,12 @@ const MatchDetail = ({
               providerMatchId,
             },
             navigate
-          )
-        }
+          );
+        }}
       >
-        <CustomButton buttonType="textButton">{marketsLength === 0 ? marketsLength : `+${marketsLength}`}</CustomButton>
+        <CustomButton buttonType="secondary" className="markets-count-btn">
+          {marketsLength === 0 ? marketsLength : `+${marketsLength}`}
+        </CustomButton>
       </Box>
     </Box>
   );

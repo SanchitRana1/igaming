@@ -26,7 +26,7 @@ const SingleEvent = () => {
   }, [matchId]);
 
   return (
-    <SingleEventWrapper className="single-event-wrapper WWWWWWWWWWWWWWWWWW">
+    <SingleEventWrapper className="single-event-wrapper">
       <Box className="single-event-page-wrap">
         <Box className="single-event-section">
           <Box className="single-event-wrap">

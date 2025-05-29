@@ -1,21 +1,23 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useMemo } from 'react';
-import { Box, useMediaQuery, Pagination, Grid, useTheme } from '@mui/material';
-import { LocalizationProvider, DesktopDatePicker } from '@mui/x-date-pickers';
+import { Box, useMediaQuery, Grid, useTheme } from '@mui/material';
+import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import SettingIcon from '@assets/icons/Setting';
-import TransactionWrapper from './style';
+import MyBetsWrapper from './style';
 import useTransactions from './hooks/useTransactions';
 import CommonWrapper from '../../style';
 import TransactionRow from './TransactionRow';
+import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
+import CustomPagination from '../../../components/Common_UI/CustomPagination/CustomPagination';
 
-const TransactionsSection = () => {
+const MyBetsSection = () => {
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { t } = useTranslation();
   const {
     activeTab,
@@ -42,57 +44,36 @@ const TransactionsSection = () => {
 
   return (
     <CommonWrapper className="common-wrapper">
-      <TransactionWrapper className="profile-wrapper">
+      <MyBetsWrapper className="my-bets-wrapper">
         <Box className="account-section">
           <Box className="account-wrap">
             <CustomSectionHeading headingIcon={<SettingIcon />} headingText="My Bets" />
 
             <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <Grid container spacing={2} sx={{ mb: 2 }}>
-                <Grid item xs={12} sm={3}>
-                  <label className="form-label text-uppercase">
-                    {t('startDate')} <span className="color-red">*</span>
-                  </label>
-                  <DesktopDatePicker
+              <Grid container spacing={{ lg: 1.5, us: 1 }} sx={{ justifyContent: 'flex-end', mb: 1.5 }}>
+                <Grid item md={3} xs={6} us={6}>
+                  <CustomTextField
+                    inputType="dateField"
                     id="start-date"
+                    inputLabel={t('startDate')}
                     value={dayjs(date.startDate)}
                     maxDate={dayjs(date.endDate)}
                     onChange={(newDate) => setDate((prev) => ({ ...prev, startDate: new Date(newDate) }))}
-                    renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
                     disableFuture
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={3}>
-                  <label className="form-label text-uppercase">
-                    {t('endDate')} <span className="color-red">*</span>
-                  </label>
-                  <DesktopDatePicker
-                    id="end-date"
-                    minDate={dayjs(date.startDate)}
-                    value={dayjs(date.endDate)}
-                    onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
-                    renderInput={(params) => <input className="form-control shadow-none" {...params.inputProps} />}
-                    disableFuture
-                  />
-                </Grid>
-
-                {/* <Grid item xs={12} sm={3}>
-                  <label className="form-label text-uppercase">
-                    {t('transactionType')} <span className="color-red">*</span>
-                  </label>
+                <Grid item md={3} xs={6} us={6}>
                   <CustomTextField
-                    inputType="selectField"
-                    value={transactionType}
-                    onChange={(e) => {
-                      setTransactionType(e.target.value);
-                    }}
-                    name="transactionType"
-                    options={DATE_FILTER}
-                    // inputLabel={t('transactionType')}
-                    // required
+                    inputType="dateField"
+                    id="end-date"
+                    inputLabel={t('endDate')}
+                    value={dayjs(date.endDate)}
+                    minDate={dayjs(date.startDate)}
+                    onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
+                    disableFuture
                   />
-                </Grid> */}
+                </Grid>
               </Grid>
             </LocalizationProvider>
 
@@ -107,19 +88,16 @@ const TransactionsSection = () => {
             />
           </Box>
 
-          <Box className="pagination-wrapper" sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-            <Pagination
-              disabled={loading || !transactions.length}
-              count={totalPages}
-              color="primary"
-              page={page}
-              onChange={handlePageChange}
-            />
-          </Box>
+          <CustomPagination
+            count={totalPages}
+            page={page}
+            onChange={handlePageChange}
+            disabled={loading || !transactions.length}
+          />
         </Box>
-      </TransactionWrapper>
+      </MyBetsWrapper>
     </CommonWrapper>
   );
 };
 
-export default TransactionsSection;
+export default MyBetsSection;

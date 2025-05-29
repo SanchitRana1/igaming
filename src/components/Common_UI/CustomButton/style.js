@@ -50,7 +50,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
 
     '&:hover': {
-      backgroundColor: `${theme.palette.white.dark} !important`,
+      backgroundColor: `${theme.palette.primary.dark} !important`,
     },
   },
 
@@ -170,6 +170,20 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
 
   [theme.breakpoints.down('md')]: {
     padding: `${theme.spacing(0.5, 0.875)} !important`,
+  },
+
+  '&.odds-btn': {
+    '--quaternary-btn-text': `${theme.palette.white.main} !important`,
+    backgroundColor: `${theme.palette.cetaceanBlue.main} !important`,
+    color: 'var(--quaternary-btn-text) !important',
+
+    svg: {
+      fill: 'var(--quaternary-btn-text) !important',
+    },
+
+    '&:hover': {
+      backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.35) !important`,
+    },
   },
 
   '&::before': {

@@ -76,6 +76,12 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
           '&.odds-value-text': {
             color: theme.palette.secondary.main,
             fontWeight: 600,
+
+            svg: {
+              width: theme.spacing(1),
+              height: theme.spacing(1),
+              opacity: 0.5,
+            },
           },
         },
 

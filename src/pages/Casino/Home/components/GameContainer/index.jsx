@@ -55,16 +55,16 @@ const GameContainer = () => {
       openErrorToaster({ message: 'Todays bet limit is exceeded' });
       navigate(-1);
     }
-
-    if (activeWallet?.amount <= 0) {
-      openErrorToaster({ message: 'Insufficient balance' });
-      navigate(-1);
-    }
   }, [userInfo, activeWallet]);
 
   useEffect(() => {
-    if (gameId && subCategory === 'betskiOriginals') {
-      initGame(false);
+    if (gameId && subCategory === 'Betski Originals') {
+      if (activeWallet?.amount <= 0) {
+        openErrorToaster({ message: 'Insufficient balance' });
+        navigate(-1);
+      } else {
+        initGame(false);
+      }
     } else {
       setShowConfirm(true);
     }
@@ -72,6 +72,11 @@ const GameContainer = () => {
   }, [activeWallet?.Currency?.code]);
 
   const handleGamePlay = (mode) => {
+    if (gameId && activeWallet?.amount <= 0 && !mode) {
+      openErrorToaster({ message: 'Insufficient balance' });
+      setShowConfirm(true);
+      return;
+    }
     initGame(mode);
   };
 

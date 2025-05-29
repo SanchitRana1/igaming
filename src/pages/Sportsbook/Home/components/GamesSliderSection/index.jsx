@@ -2,7 +2,6 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
-import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import greenDotImage from '@stock-images/green-dot-img.webp';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
@@ -27,7 +26,7 @@ const cardAnimation = {
   }),
 };
 
-const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingText, gamesSlider = [] }) => {
+const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider = [] }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     slidesToScroll: 'auto',
     align: 'start',
@@ -54,7 +53,7 @@ const GamesSliderSection = ({ headingIcon, headingText, viewAllBtnText, playingT
                   )}
 
                   <Box className="heading-btn-box">
-                    {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>}
+                    {/* {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>} */}
 
                     <Box className="slider-btn-box">
                       <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />

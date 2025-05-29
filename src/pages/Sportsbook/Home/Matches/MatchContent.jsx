@@ -10,7 +10,6 @@ const MatchContent = ({ match, filterType }) => {
   const betStatus = isConnectionActive === false ? false : `${matchDetails?.betStatus}` === '1';
   const isLive = `${matchDetails?.status}` === '1' && matchDetails?.isLive;
   const msgNumber = useRef(0);
-
   useEffect(() => {
     const socket = sportsbookSocketInstance();
     const matchRoomId = `${match?.sportId}-${match?.tournamentId}-${match?.matchId}`;

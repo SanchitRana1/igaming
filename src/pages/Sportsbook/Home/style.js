@@ -22,6 +22,37 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
+    '.games-categories-tabs-wrap': {
+      '.tabs-wrapper': {
+        '.tabs-box': {
+          '.MuiTabs-root': {
+            '.MuiButtonBase-root.MuiTab-root': {
+              width: `${theme.spacing(6.25)} !important`,
+              justifyContent: 'flex-end !important',
+              padding: `${theme.spacing(1.25, 0.875, 0.5, 0.875)} !important`,
+
+              '.icon-box': {
+                width: `${theme.spacing(2)} !important`,
+                height: `${theme.spacing(2)} !important`,
+              },
+
+              '.label-text': {
+                width: '100%',
+                fontSize: theme.spacing(0.75),
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+                overflow: 'hidden',
+              },
+            },
+
+            '.MuiTabs-flexContainer': {
+              gap: `${theme.spacing(0)} !important`,
+            },
+          },
+        },
+      },
+    },
+
     '.heading-wrap': {
       display: 'flex',
       justifyContent: 'space-between',
@@ -77,6 +108,22 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
           alignItems: 'center',
           overflow: 'hidden',
         },
+      },
+    },
+
+    '.load-more-btn-box': {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      flexDirection: 'column',
+      gap: theme.spacing(1),
+      margin: `${theme.spacing(2)} auto`,
+
+      '.display-text': {
+        color: theme.palette.coolGrey.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.4,
       },
     },
   },

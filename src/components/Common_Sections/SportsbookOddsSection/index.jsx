@@ -9,6 +9,7 @@ import LiveStreamIcon from '../../../assets/icons/Live-Stream';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import Markets from '../../../pages/Sportsbook/Home/Matches/Markets';
 import { navigateToPage } from '../../../helpers/store-operations';
+import CaretLeftIcon from '../../../assets/icons/Caret-Left';
 
 const SportsbookOddsSection = ({
   title,
@@ -45,75 +46,110 @@ const SportsbookOddsSection = ({
               onChange={() => handleToggle(panelId)}
               titleText={title}
               accordionContent={
-                <Box>
-                  <Box className="sportsbook-odds-grid">
-                    <Typography variant="h6" className="odds-date-time-text">
-                      <>
-                        {isLive ? (
-                          <>
-                            <span className="live-text">Live</span>
-                            <span className="live-status">{`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}</span>
-                          </>
-                        ) : (
-                          formattedDate
-                        )}
-                        <span className="country-name">{countryName}</span>
-                      </>
-                    </Typography>
+                <Box className="sportsbook-odds-grid">
+                  <Box className="odds-match-about-box">
+                    {isLive ? (
+                      <Box className="status-box">
+                        <Typography component="span" className="live-label">
+                          Live
+                        </Typography>
+                        <Typography component="span" className="live-status">
+                          {`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}
+                        </Typography>
+                      </Box>
+                    ) : (
+                      <Typography variant="h6" className="odds-date-time-text">
+                        {formattedDate}
+                      </Typography>
+                    )}
 
-                    <Box className="odds-teams-name-wrap">
-                      <Box className="odds-teams-name-box">
+                    <Typography component="span" className="country-name">
+                      {countryName}
+                    </Typography>
+                  </Box>
+
+                  <Box className="odds-teams-name-wrap">
+                    <Box className="odds-teams-name-box">
+                      <Box className="text-box">
                         <Typography variant="h5" className="odds-team-name">
                           {homeTeamName?.team?.teamName?.en}
                         </Typography>
+                        <CaretLeftIcon className="odds-arrow-icon" />
+                      </Box>
+
+                      <Box className="text-box">
                         <Typography variant="h5" className="odds-team-name">
                           {awayTeamName?.team?.teamName?.en}
                         </Typography>
-                      </Box>
-
-                      <Box className="odds-options-box">
-                        <CustomButtonIcon>
-                          <StatsIcon />
-                        </CustomButtonIcon>
-                        <CustomButtonIcon>
-                          <LiveStreamIcon />
-                        </CustomButtonIcon>
+                        <CaretLeftIcon className="odds-arrow-icon" />
                       </Box>
                     </Box>
 
-                    {/* <Box className="odds-btn-box">
+                    <Box className="odds-scores-wrap">
+                      <Box className="odds-score-box">
+                        <Typography variant="h6" className="score-text">
+                          2
+                        </Typography>
+                        <Typography variant="h6" className="score-text">
+                          4
+                        </Typography>
+                      </Box>
+
+                      <Box className="odds-score-box">
+                        <Typography variant="h6" className="score-text highlighted-score">
+                          4
+                        </Typography>
+                        <Typography variant="h6" className="score-text highlighted-score">
+                          8
+                        </Typography>
+                      </Box>
+                    </Box>
+
+                    <Box className="odds-options-box">
+                      <CustomButtonIcon>
+                        <StatsIcon />
+                      </CustomButtonIcon>
+                      <CustomButtonIcon>
+                        <LiveStreamIcon />
+                      </CustomButtonIcon>
+                    </Box>
+                  </Box>
+
+                  {/* <Box className="odds-btn-box">
                       <BetPlaceButton text={homeTeamName} value={4.6} />
                       <BetPlaceButton text={awayTeamName} value={3.4} />
                     </Box> */}
-                    {/* <Box className="odds-btn-box"> */}
+                  {/* <Box className="odds-btn-box"> */}
 
-                    <Markets
-                      match={matchDetails}
-                      market={matchDetails?.matchMarkets}
-                      betStatus={betStatus}
-                      isLive={isLive}
-                    />
-                    {/* </Box>  */}
+                  <Markets
+                    match={matchDetails}
+                    market={matchDetails?.matchMarkets}
+                    betStatus={betStatus}
+                    isLive={isLive}
+                  />
+                  {/* </Box>  */}
 
-                    <Box
-                      className="odds-markets-count-box"
-                      onClick={() =>
-                        navigateToPage(
-                          '/sportsbook/event',
-                          {
-                            matchId,
-                            // sportId,
-                            isLive,
-                            providerMatchId,
-                          },
-                          navigate
-                        )
-                      }
+                  <Box
+                    className="odds-markets-count-box"
+                    onClick={() =>
+                      navigateToPage(
+                        '/sportsbook/event',
+                        {
+                          matchId,
+                          // sportId,
+                          isLive,
+                          providerMatchId,
+                        },
+                        navigate
+                      )
+                    }
+                  >
+                    <CustomButton
+                      buttonType="secondary"
+                      sx={{ minHeight: 'unset !important', padding: '0.125rem 0.375rem!important' }}
                     >
-                      <CustomButton buttonType="textButton">
-                        {marketsLength === 0 ? marketsLength : `+${marketsLength}`}
-                      </CustomButton>
-                    </Box>
+                      {marketsLength === 0 ? marketsLength : `+${marketsLength}`}
+                    </CustomButton>
                   </Box>
                 </Box>
               }

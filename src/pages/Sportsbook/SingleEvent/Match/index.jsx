@@ -1,8 +1,7 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import MatchLoader from './MatchLoader';
 import MatchContent from './MatchContent';
 
 const Match = ({ navigate }) => {
@@ -11,6 +10,8 @@ const Match = ({ navigate }) => {
   const singleEventMarket = useSelector((state) => state.sportsbook.singleEvent.singleEventMarket);
   const loading = useSelector((state) => state.sportsbook.singleEvent.loading);
   const marketIds = useSelector((state) => state.sportsbook.singleEvent.marketIds);
+  console.log('singleEventMarket', singleEventMarket);
+  console.log('singleEvent', singleEvent);
   return (
     <Box className="match-market-wrap">
       {!loading ? (
@@ -28,7 +29,9 @@ const Match = ({ navigate }) => {
           </Typography>
         )
       ) : (
-        <MatchLoader />
+        <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
+          <CircularProgress />
+        </Box>
       )}
     </Box>
   );

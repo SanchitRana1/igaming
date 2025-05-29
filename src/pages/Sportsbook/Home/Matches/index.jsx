@@ -5,9 +5,12 @@ import Match from './Match';
 // import MatchLoaderCard from './MatchLoaderCard';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import SportsbookOddsWrapper from '../../../../components/Common_Sections/SportsbookOddsSection/style';
-import { getTournamentMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
+import {
+  getLiveTournamentMatchesStart,
+  getTournamentMatchesStart,
+} from '../../../../redux-saga/sportsbook/matches/matches.redux';
 
-const Matches = ({ matches = [], filterType }) => {
+const Matches = ({ matches = [], filterType, isLive }) => {
   // const isMobile = useMediaQuery('(max-width: 767px)');
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
@@ -28,7 +31,11 @@ const Matches = ({ matches = [], filterType }) => {
   const handleMoreMatchesClick = (tournamentId) => {
     const tournament = matches.find((t) => t.tournamentId === tournamentId);
     const matchPage = tournament?.matchPage ? Number(tournament?.matchPage) + 1 : 2;
-    dispatch(getTournamentMatchesStart({ isLive: false, tournamentId, matchPage }));
+    if (isLive) {
+      dispatch(getLiveTournamentMatchesStart({ isLive: true, tournamentId, matchPage }));
+    } else {
+      dispatch(getTournamentMatchesStart({ isLive: false, tournamentId, matchPage }));
+    }
   };
   return (
     <SportsbookOddsWrapper className="sportsbook-odds-wrapper">

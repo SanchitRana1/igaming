@@ -4,6 +4,7 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import { motion } from 'framer-motion';
+import { Typography } from '@mui/material';
 import TabsWrapper from './style';
 
 function samePageLinkNavigation(event) {
@@ -136,9 +137,24 @@ const CustomTabs = ({
             useButtonTabs ? (
               <Tab
                 key={`${tab.label}-${index}`}
-                label={`${tab.label} ${tab?.count ? tab?.count : ''}`}
+                label={
+                  <Typography component="span" className="label-text">
+                    {tab.label}
+                  </Typography>
+                }
+                icon={
+                  <Box component="span" className="icon-box">
+                    {tab.icon}
+                    {tab?.count ? (
+                      <Typography component="span" className="count-chip">
+                        {tab?.count}
+                      </Typography>
+                    ) : (
+                      ''
+                    )}
+                  </Box>
+                }
                 value={tab.value || index}
-                icon={tab.icon}
                 disabled={disabled}
                 iconPosition={iconPosition}
                 {...tab.props}
@@ -146,9 +162,24 @@ const CustomTabs = ({
             ) : (
               <LinkTab
                 key={`${tab.label}-${index}`}
-                label={tab.label}
+                label={
+                  <Typography component="span" className="label-text">
+                    {tab.label}
+                  </Typography>
+                }
+                icon={
+                  <Box component="span" className="icon-box">
+                    {tab.icon}
+                    {tab?.count ? (
+                      <Typography component="span" className="count-chip">
+                        {tab?.count}
+                      </Typography>
+                    ) : (
+                      ''
+                    )}
+                  </Box>
+                }
                 value={tab.value || index}
-                icon={tab.icon}
                 href={tab.href}
                 selected={value === tab?.value || index}
                 disabled={disabled}

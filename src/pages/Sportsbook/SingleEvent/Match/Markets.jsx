@@ -1,9 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import React from 'react';
 import { useSelector } from 'react-redux';
 // import MarketFilters from './MarketFilters';
-import MarketLoader from './MarketLoader';
 import Market from './Market';
 
 const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
@@ -34,7 +33,13 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
     );
   };
 
-  return marketLoading ? <MarketLoader /> : getMarkets();
+  return marketLoading ? (
+    <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
+      <CircularProgress />
+    </Box>
+  ) : (
+    getMarkets()
+  );
 };
 
 export default Markets;

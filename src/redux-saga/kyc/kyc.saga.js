@@ -15,6 +15,8 @@ import {
   getKycURLFailure,
 } from './kyc.redux';
 import { getUserKycData, getVerifyURL } from '../../network/services/kyc.service';
+import { openWarningToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import { translateLanguage } from '../../translation';
 
 function* kycWatcher() {
   yield takeLatest(getKycDataStart.type, kycDataWorker);
@@ -111,6 +113,7 @@ function* kycVerifyWorker(action) {
       }
     }
   } catch (error) {
+    openWarningToaster({ message: error?.message ?? translateLanguage('somethingWentWrong') });
     yield put(getKycURLFailure());
   }
 }

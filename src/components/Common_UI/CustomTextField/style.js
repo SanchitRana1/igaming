@@ -23,6 +23,8 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
 
     // INPUT & SELECT STYLE
     '.MuiFormControl-root.custom-text-field': {
+      minWidth: 'unset',
+
       '.MuiInputBase-root': {
         backgroundColor: theme.palette.tertiary.main,
         borderRadius: theme.spacing(0.25),

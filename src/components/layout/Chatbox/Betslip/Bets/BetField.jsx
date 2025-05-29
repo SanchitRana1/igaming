@@ -48,7 +48,7 @@ const BetField = ({ addStake, index, bet }) => {
           Est. Payout
         </Typography>
         <Typography component="span" className="estimated-payout-text">
-          0.00000 <CurrencyName />
+          0.00000 <CurrencyName sx={{ height: 'unset', padding: '0' }} />
         </Typography>
       </Box>
     </Box>

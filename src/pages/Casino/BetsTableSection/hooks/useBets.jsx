@@ -1,11 +1,11 @@
 /* eslint-disable array-bracket-spacing */
 /* eslint-disable computed-property-spacing */
 /* eslint-disable template-curly-spacing */
-import React, { useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
-import i18next from 'i18next';
-import { useTranslation } from 'react-i18next';
 import Decimal from 'decimal.js-light';
+import i18next from 'i18next';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
 // import TimeDisplay from '../components/TimeDisplay';
 import UserIcon from '../../../../assets/icons/User';

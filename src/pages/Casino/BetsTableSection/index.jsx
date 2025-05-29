@@ -40,7 +40,7 @@ const BetsTableSection = () => {
               tabPanels={linkTabPanels}
               defaultValue={activeTab}
               onChange={handleTabChange}
-              orientation={isSmallScreen ? 'vertical' : 'horizontal'}
+              orientation={isSmallScreen ? 'horizontal' : 'horizontal'}
               useButtonTabs={false}
             />
           </Box>

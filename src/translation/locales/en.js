@@ -137,6 +137,22 @@ const en = {
   placeBet: 'Place Bet',
   MATCH_ENDED: 'Match has ended',
   MATCH_NOT_FOUND: 'Match not found',
+  CASHOUT: 'Cashout',
+  CANCEL: 'Cancel',
+  CASHOUT_CONFIRMATION: 'Cashout Confirmation',
+  CASHOUT_MSG: 'Are you sure you want to cash out?',
+  CASHOUT_SUCCESS: 'Cashout successful',
+  BET_PLACED_SUCCESS: 'Bet placed successfully',
+  BET_PLACED_FAILED: 'Bet placed failed',
+  BET_PLACED: 'Bet Placed',
+  BET_PLACED_FAILED_MSG: 'Bet placed failed. Please try again later.',
+  BET_PLACED_SUCCESS_MSG: 'Bet placed successfully. You can view your bet in My Bets section.',
+  BETS: 'Bets',
+  BETS_PLACED: 'Bets Placed',
+  BETS_PLACED_SUCCESS: 'Bets placed successfully',
+  BETS_PLACED_FAILED: 'Bets placed failed',
+  BETS_PLACED_FAILED_MSG: 'Bets placed failed. Please try again later.',
+  BETS_PLACED_SUCCESS_MSG: 'Bets placed successfully. You can view your bets in My Bets section.',
   // languages
   myBets: 'My Bets',
   transactions: 'Transactions',
@@ -148,9 +164,10 @@ const en = {
   affiliateParaText: 'Earn commission for all bets placed by your referrals across Casino and Sportsbook.',
   referralLineTitleText:
     'Ready to earn commission? Tap the "Copy referral link" button and share your default campaign.',
-  referralLinkBtnText: 'Copy Affiliate Link',
+  referralLinkBtnText: 'Copy Referral Link',
   becomeAnAffiliateBtnText: 'Become An Affiliate',
   becomeAnAffiliateText: 'Become an Affiliate Partner Today! Earn commissions by referring new users to our platform.',
+  affiliateLinkBtnText: 'Copy Affiliate Link',
 };
 
 export default en;

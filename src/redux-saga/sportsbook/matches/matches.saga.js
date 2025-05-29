@@ -19,6 +19,9 @@ import {
   getTournamentMatchesSuccess,
   getTournamentMatchesFailure,
   getTournamentMatchesStart,
+  getLiveTournamentMatchesStart,
+  getLiveTournamentMatchesSuccess,
+  getLiveTournamentMatchesFailure,
 } from './matches.redux';
 import {
   getmatches,
@@ -37,6 +40,7 @@ function* matchesWatcher() {
   yield takeLatest(getSearchedMatchesStart.type, searchMatchesWorker);
   yield takeLatest(getSearchedLiveMatchesStart.type, searchLiveMatchesWorker);
   yield takeLatest(getTournamentMatchesStart.type, getTournamentMatchesWorker);
+  yield takeLatest(getLiveTournamentMatchesStart.type, getLiveTournamentMatchesWorker);
 }
 
 function* matchesWorker(action) {
@@ -123,7 +127,7 @@ function* topSportMatchesWorker(action) {
       //   yield put(startEventsPolling({ eventNames, topMatches: true, isLive: !!action.payload?.isLive }));
       // }
       if (action.payload?.isLive) {
-        yield put(getLiveMatchesSuccess({ matches: data?.matchesData || [] }));
+        yield put(getLiveMatchesSuccess({ matches: data || {} }));
       } else {
         yield put(getTopSportMatchesSuccess({ matches: data || [] }));
       }
@@ -144,7 +148,7 @@ function* liveMatchesWorker(action) {
       // if (eventNames.length) {
       //   yield put(startEventsPolling({ eventNames, topMatches: true, isLive: !!action.payload?.isLive }));
       // }
-      yield put(getLiveMatchesSuccess({ matches: data?.matchesData || [] }));
+      yield put(getLiveMatchesSuccess({ matches: data || {} }));
     }
   } catch {
     yield put(getLiveMatchesFailure());
@@ -191,6 +195,20 @@ function* getTournamentMatchesWorker(action) {
     yield put(getTournamentMatchesSuccess(data));
   } catch {
     yield put(getTournamentMatchesFailure());
+  }
+}
+
+function* getLiveTournamentMatchesWorker(action) {
+  try {
+    const response = yield topSportMatchesService(action.payload);
+    const data = {
+      matches: response?.matchesData[0]?.matches || [],
+      tournamentId: action.payload?.tournamentId,
+      matchPage: action.payload?.matchPage,
+    };
+    yield put(getLiveTournamentMatchesSuccess(data));
+  } catch {
+    yield put(getLiveTournamentMatchesFailure());
   }
 }
 

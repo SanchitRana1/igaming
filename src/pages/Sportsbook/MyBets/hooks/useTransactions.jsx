@@ -36,8 +36,8 @@ const useTransactions = () => {
   const [numberOfRecords, setNumberOfRecords] = useState(10);
   const [page, setPage] = useState(1);
   const [date, setDate] = useState({
-    startDate: initialStartDate,
-    endDate: initialEndDate,
+    fromDate: initialStartDate,
+    toDate: initialEndDate,
   });
 
   const validateDate = (dateValue) => dayjs(dateValue).isValid();
@@ -46,8 +46,8 @@ const useTransactions = () => {
     setActiveTab(newValue);
     setPage(1);
 
-    if (!validateDate(date.startDate) || !validateDate(date.endDate) || dayjs(date.startDate).isAfter(date.endDate)) {
-      setDate({ startDate: initialStartDate, endDate: initialEndDate });
+    if (!validateDate(date.fromDate) || !validateDate(date.toDate) || dayjs(date.fromDate).isAfter(date.toDate)) {
+      setDate({ fromDate: initialStartDate, toDate: initialEndDate });
     }
   };
 
@@ -86,11 +86,11 @@ const useTransactions = () => {
   // }, [activeTab]);
 
   useEffect(() => {
-    if (!validateDate(date.startDate) || !validateDate(date.endDate)) return;
+    if (!validateDate(date.fromDate) || !validateDate(date.toDate)) return;
 
     const formattedDates = {
-      fromDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),
-      toDate: dayjs(date.endDate).local().format('YYYY-MM-DD HH:mm:ss'),
+      fromDate: dayjs(date.fromDate).local().format('YYYY-MM-DD HH:mm:ss'),
+      toDate: dayjs(date.toDate).local().format('YYYY-MM-DD HH:mm:ss'),
     };
     const params = {
       ...formattedDates,

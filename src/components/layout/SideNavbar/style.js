@@ -324,13 +324,14 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
 
               span: {
                 fontSize: theme.spacing(0.625),
+                fontWeight: 500,
 
                 '&.minus-value': {
-                  color: theme.palette.danger.main,
+                  color: theme.palette.danger.light,
                 },
 
                 '&.plus-value': {
-                  color: theme.palette.success.main,
+                  color: theme.palette.success.light,
                 },
               },
             },

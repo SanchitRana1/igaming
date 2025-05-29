@@ -1,18 +1,8 @@
-import {
-  Box,
-  CircularProgress,
-  List,
-  Typography,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Divider,
-} from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import React, { useEffect, useState } from 'react';
+import { Box, CircularProgress, List, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
-import React, { useEffect } from 'react';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
 import UploadIcon from '@assets/icons/Upload';
 import OutcomePrice from '../shared/OutcomePrice';
@@ -20,7 +10,7 @@ import { getCashoutStart } from '../../../redux-saga/sportsbook/myBets/myBets.re
 import CashoutBtn from './CashoutBtn';
 import { BET_FILTER, BET_STATUS, DATE_FORMAT } from '../../../utils/constants';
 import { checkIs2Column, getOddName } from '../../../helpers/sportsBookHelper';
-import TransactionWrapper from './style'; // Styled component
+import CustomAccordion from '../../../components/Common_UI/CustomAccordion/CustomAccordion';
 
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
@@ -37,18 +27,32 @@ const TransactionRow = ({ type }) => {
 
   useEffect(() => {}, [transactions, loading]);
 
+  const [expandedPanels, setExpandedPanels] = useState(
+    // transactions.map((_, index) => `panel_Transactions_${index}`)
+    []
+  );
+
+  const handleChange = (panelId) => {
+    setExpandedPanels((prev) => (prev.includes(panelId) ? prev.filter((id) => id !== panelId) : [...prev, panelId]));
+  };
+
   return (
     <AccountContentCard title={t(type)}>
-      <TransactionWrapper>
-        {loading ? (
-          <Box className="loading-box">
-            <CircularProgress />
-          </Box>
-        ) : transactions.length > 0 ? (
-          <List className="transactions-list">
-            {transactions.map((transaction) => (
-              <Accordion key={`${transaction.betslipId}_${transaction.createdAt}`} className="transaction-accordion">
-                <AccordionSummary expandIcon={<ExpandMoreIcon />} className="accordion-summary">
+      {loading ? (
+        <Box className="loading-box">
+          <CircularProgress />
+        </Box>
+      ) : transactions.length > 0 ? (
+        <List className="transactions-list">
+          {transactions.map((transaction, index) => {
+            const panelId = `panel_Transactions_${index}`;
+            return (
+              <CustomAccordion
+                key={`${transaction.betslipId}_${transaction.createdAt}`}
+                panelId={panelId}
+                expanded={expandedPanels.includes(panelId)}
+                onChange={() => handleChange(panelId)}
+                titleText={
                   <Box className="transaction-summary">
                     <Box className="summary-left">
                       <UploadIcon />
@@ -86,10 +90,8 @@ const TransactionRow = ({ type }) => {
                       )}
                     </Box>
                   </Box>
-                </AccordionSummary>
-
-                <AccordionDetails className="accordion-details">
-                  <Divider />
+                }
+                accordionContent={
                   <Box className="bets-section">
                     {transaction?.Bets?.map((bet) => {
                       const { is2Column } = checkIs2Column(bet?.market?.specifier);
@@ -122,16 +124,16 @@ const TransactionRow = ({ type }) => {
                       );
                     })}
                   </Box>
-                </AccordionDetails>
-              </Accordion>
-            ))}
-          </List>
-        ) : (
-          <Typography align="center" className="no-bets-text">
-            {t('No Bets available')}
-          </Typography>
-        )}
-      </TransactionWrapper>
+                }
+              />
+            );
+          })}
+        </List>
+      ) : (
+        <Typography align="center" className="no-bets-text">
+          {t('No Bets available')}
+        </Typography>
+      )}
     </AccountContentCard>
   );
 };

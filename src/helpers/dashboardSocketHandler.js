@@ -6,8 +6,7 @@ import logging from '../utils/Logging';
 // const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
 const dashboardSocketHandler = async (data, setterFunc, msgNumber) => {
   const decompressedData = await decodeSocketData(data);
-  console.log('match ata', decompressedData.data);
-  //
+
   if (logging.sportsbookLog) {
     logData(decompressedData.data);
   }

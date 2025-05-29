@@ -8,22 +8,30 @@ import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
+// import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
+// import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
 const Prematches = ({ matchesRef }) => {
   const dispatch = useDispatch();
   const { sportId } = useParams();
 
   const [selectedSport, setSelectedSport] = useState(null);
+  // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { topSportMatches, topSportMatchesLoading, currentPage, totalPage } = useSelector(
     (state) => state.sportsbook.matches
   );
   const { allSports } = useSelector((state) => state.sportsbook.sport);
-
+  console.log('allSports', topSportMatches);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
-  // const totalPages = Math.ceil((totalPage || 0) / 3);
+  // const filterMarketsOption = topSportMatches.filter(({matches}) => matches.matchMarkets ||matches.matchMarkets[0].matchMarket.name?.env > 0);
 
+  // const totalPages = Math.ceil((totalPage || 0) / 3);
+  //  const handleGridView = () => {
+  //   dispatch(setGridView(!gridView));
+  //   }
   useEffect(() => {
     if (filterAllSports.length && !selectedSport) {
       setSelectedSport(filterAllSports[0].sportId);
@@ -57,7 +65,7 @@ const Prematches = ({ matchesRef }) => {
       filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
         value: cat?.sportId,
-        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="sport icon" /> : '',
+        icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="sport icon" /> : <DotCircleIcon />,
         count: cat?.starting_soon_match_count,
       })),
     [filterAllSports, i18n.language]
@@ -65,7 +73,7 @@ const Prematches = ({ matchesRef }) => {
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({
-        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} />,
+        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} isLive={false} />,
         value: cat.sportId,
       })),
     [filterAllSports, topSportMatches, topSportMatchesLoading]
@@ -83,35 +91,40 @@ const Prematches = ({ matchesRef }) => {
               Pre Matches
             </Typography>
           </Box>
+          {/* <Box className="heading-btn-box">
+            <CustomButton buttonType="textButton" onClick={handleGridView}>
+              Grid
+            </CustomButton>
+            <PopularFilter/>
+            </Box> */}
         </Box>
 
-        <CustomTabs
-          tabs={linkGamesTab}
-          tabPanels={linkGamesTabPanel}
-          defaultValue={selectedSport}
-          value={selectedSport} // make it a controlled tab
-          onChange={handleSportOnChange}
-          useButtonTabs
-          loading={topSportMatchesLoading}
-        />
+        <Box className="games-categories-tabs-wrap">
+          <CustomTabs
+            tabs={linkGamesTab}
+            tabPanels={linkGamesTabPanel}
+            defaultValue={selectedSport}
+            value={selectedSport} // make it a controlled tab
+            onChange={handleSportOnChange}
+            useButtonTabs
+            loading={topSportMatchesLoading}
+            iconPosition="top"
+          />
+        </Box>
 
         {!sportId && (
-          <Box display="flex" justifyContent="center" alignItems="center" height="100%">
+          <Box className="load-more-btn-box">
             {!topSportMatchesLoading ? (
-              <Box>
-                <Box className="btn-box" display="flex" gap={2}>
-                  <CustomButton buttonType="tertiary" onClick={handleViewAllPage} disabled={currentPage >= totalPage}>
-                    Load More
-                  </CustomButton>
-                </Box>
-                <Typography component="div" display="flex" className="display-text">
+              <>
+                <Typography component="span" className="display-text">
                   {` ${currentPage}/${totalPage} pages`}
                 </Typography>
-              </Box>
+                <CustomButton buttonType="tertiary" onClick={handleViewAllPage} disabled={currentPage >= totalPage}>
+                  Load More
+                </CustomButton>
+              </>
             ) : (
-              <Box>
-                <CircularProgress />
-              </Box>
+              <CircularProgress />
             )}
           </Box>
         )}

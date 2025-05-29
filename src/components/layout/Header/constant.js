@@ -7,7 +7,7 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
   {
     title: t('myBets'),
     value: 'myBets',
-    onClick: () => changePath('/myBets'),
+    onClick: () => changePath('/sportsbook/myBets'),
   },
   {
     title: t('transactions'),

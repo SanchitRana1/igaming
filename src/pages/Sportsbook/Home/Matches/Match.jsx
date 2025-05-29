@@ -9,7 +9,7 @@ const Match = ({ matchArray, handleLoadMoreClick, filterType = '' }) => (
     {matchArray?.map((match) => (
       <MatchContent match={match} filterType={filterType} />
     ))}
-    <Box className="btn-box" display="flex" gap={2} m={1}>
+    <Box className="load-more-btn-box" sx={{ padding: '1rem', margin: '0 !important' }}>
       <CustomButton buttonType="tertiary" onClick={handleLoadMoreClick}>
         Load More
       </CustomButton>

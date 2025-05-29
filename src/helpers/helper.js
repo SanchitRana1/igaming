@@ -57,6 +57,8 @@ export const notifyError = (error = null, showCustomError = false) => {
     notify('ERROR', error?.[0]?.fields?.body?.[0]);
   } else if (error && error?.[0]?.description) {
     notify('ERROR', error?.[0]?.description);
+  } else if (error && error?.errorMsg) {
+    notify('ERROR', error?.errorMsg);
   } else {
     notify('ERROR', i18next.t('COMMON.ERROR'));
   }
