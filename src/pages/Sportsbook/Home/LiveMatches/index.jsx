@@ -107,10 +107,7 @@ const LiveMatches = ({ matchesRef }) => {
         {!sportId && (
           <Box className="load-more-btn-box">
             {!liveMatchesLoading ? (
-              <>
-                <Typography component="span" className="display-text">
-                  {` ${liveMatchesCurrentPage}/${liveMatchesTotalPage} pages`}
-                </Typography>
+              liveMatchesCurrentPage < liveMatchesTotalPage ? (
                 <CustomButton
                   buttonType="tertiary"
                   onClick={handleViewAllPage}
@@ -118,7 +115,7 @@ const LiveMatches = ({ matchesRef }) => {
                 >
                   Load More
                 </CustomButton>
-              </>
+              ) : null
             ) : (
               <CircularProgress />
             )}

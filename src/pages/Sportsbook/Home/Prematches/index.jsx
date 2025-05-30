@@ -24,7 +24,6 @@ const Prematches = ({ matchesRef }) => {
     (state) => state.sportsbook.matches
   );
   const { allSports } = useSelector((state) => state.sportsbook.sport);
-  console.log('allSports', topSportMatches);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
   // const filterMarketsOption = topSportMatches.filter(({matches}) => matches.matchMarkets ||matches.matchMarkets[0].matchMarket.name?.env > 0);
 
@@ -115,14 +114,11 @@ const Prematches = ({ matchesRef }) => {
         {!sportId && (
           <Box className="load-more-btn-box">
             {!topSportMatchesLoading ? (
-              <>
-                <Typography component="span" className="display-text">
-                  {` ${currentPage}/${totalPage} pages`}
-                </Typography>
+              currentPage < totalPage ? (
                 <CustomButton buttonType="tertiary" onClick={handleViewAllPage} disabled={currentPage >= totalPage}>
                   Load More
                 </CustomButton>
-              </>
+              ) : null
             ) : (
               <CircularProgress />
             )}

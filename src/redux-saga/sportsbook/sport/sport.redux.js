@@ -57,12 +57,30 @@ const sportSlice = createSlice({
       state.selectedSport = action.payload?.selectedSport;
     },
     getTournamentEventStart: (state, action) => {
-      if (action.payload.page) return;
       const id = action.payload.tournamentId;
-      state.tournamentLoading = {
-        ...state.tournamentLoading,
-        [id]: true,
-      };
+      if (!action.payload.page) {
+        state.tournamentLoading = {
+          ...state.tournamentLoading,
+          [id]: true,
+        };
+      }
+
+      state.sportsEvents = state.sportsEvents.map((event) => {
+        const updatedTournaments = event.Tournaments.map((tournament) => {
+          if (tournament.tournamentId === id) {
+            return {
+              ...tournament,
+              loadMoreBtnLoading: true,
+            };
+          }
+          return tournament;
+        });
+
+        return {
+          ...event,
+          Tournaments: updatedTournaments,
+        };
+      });
     },
     getSingleTournamentEventSuccess: (state, action) => {
       state.isSportEventLoading = false;
@@ -85,9 +103,11 @@ const sportSlice = createSlice({
             return {
               ...tournament,
               matches: tournament.matches ? [...tournament.matches, ...payloadMatches] : payloadMatches,
-              matchCount: String(payloadMatches.length),
+              // matchCount: String(payloadMatches.length),
               currentPage: action?.payload?.currentPage,
               totalPage: action?.payload?.totalPage,
+              matchCount: action?.payload?.count,
+              loadMoreBtnLoading: false,
             };
           }
           return tournament;

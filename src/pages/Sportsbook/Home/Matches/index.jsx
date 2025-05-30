@@ -67,6 +67,8 @@ const Matches = ({ matches = [], filterType, isLive }) => {
                           handleMoreMatchesClick(match?.tournamentId);
                         }}
                         matchArray={match?.matches}
+                        loadMoreButtonDisabled={match?.matches?.length >= Number(match.totalCount)}
+                        loadMoreButtonLoading={match?.loadMoreBtnLoading}
                       />
                     }
                     count={match?.totalCount}
