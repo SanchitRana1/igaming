@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import BetsCardWrapper from './style';
+import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = true }) => {

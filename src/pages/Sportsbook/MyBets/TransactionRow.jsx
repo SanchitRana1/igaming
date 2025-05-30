@@ -17,6 +17,7 @@ import CustomTextField from '../../../components/Common_UI/CustomTextField/Custo
 import useTransactions from './hooks/useTransactions';
 import BetsCard from './components/BetsCard';
 import CustomModalDialog from '../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
+import BetsModalDialog from './components/BetsModalDialog';
 
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
@@ -203,9 +204,13 @@ const TransactionRow = ({ type }) => {
         maxWidth="sm"
         open={open}
         onClose={handleClose}
-        dialogTitleContent={<Typography variant="h6">Welcome!</Typography>}
+        dialogTitleContent={
+          <Typography variant="h1" className="dialog-title-text">
+            Bet
+          </Typography>
+        }
       >
-        <BetsCard showViewMoreBtn={false} showCashoutBtn={false} />
+        <BetsModalDialog />
       </CustomModalDialog>
     </>
   );

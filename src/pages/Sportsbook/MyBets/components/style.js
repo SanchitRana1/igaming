@@ -1,4 +1,4 @@
-import { Card, styled } from '@mui/material';
+import { Box, Card, styled } from '@mui/material';
 
 const BetsCardWrapper = styled(Card)(({ theme }) => ({
   '&.bets-card': {
@@ -289,4 +289,67 @@ const BetsCardWrapper = styled(Card)(({ theme }) => ({
   },
 }));
 
-export default BetsCardWrapper;
+const BetsModalDialogWrapper = styled(Box)(({ theme }) => ({
+  '&.bets-modal-dialog': {
+    '.text-wrap': {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+      marginBottom: theme.spacing(1.5),
+
+      '.text-box': {
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        flexDirection: 'column',
+        gap: theme.spacing(0.25),
+
+        '.bet-type-text': {
+          width: '100%',
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1),
+          fontWeight: 600,
+          lineHeight: 1.4,
+        },
+
+        '.date-time-text': {
+          width: '100%',
+          color: theme.palette.vistaBlue.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.4,
+
+          span: {
+            color: theme.palette.secondary.main,
+            fontSize: theme.spacing(0.75),
+            fontWeight: 500,
+            lineHeight: 1.4,
+          },
+        },
+
+        '.custom-input-field-box': {
+          marginTop: theme.spacing(1),
+          marginBottom: theme.spacing(0),
+
+          '.MuiInputBase-root .MuiInputAdornment-root .MuiButtonBase-root.id-copied': {
+            svg: {
+              fill: `${theme.palette.success.light} !important`,
+            },
+          },
+        },
+      },
+    },
+
+    '.btn-box': {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: theme.spacing(0.5),
+      marginTop: theme.spacing(1),
+    },
+  },
+}));
+
+export { BetsCardWrapper, BetsModalDialogWrapper };
