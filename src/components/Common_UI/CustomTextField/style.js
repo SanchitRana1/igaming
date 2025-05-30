@@ -32,6 +32,7 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
         fontSize: theme.spacing(0.875),
         fontWeight: 400,
         lineHeight: 1.4,
+        overflow: 'hidden',
         padding: theme.spacing(0),
         transition: '200ms all ease-in-out',
 
@@ -129,10 +130,42 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
           },
 
           '.MuiButtonBase-root': {
-            borderRadius: `${theme.spacing(0)} !important`,
-
             svg: {
               fill: 'var(--icon-btn-color) !important',
+            },
+          },
+
+          '.MuiTypography-root': {
+            width: 'unset',
+            minWidth: theme.spacing(2.5),
+            height: theme.spacing(2.5),
+            color: 'var(--icon-btn-color) !important',
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: theme.spacing(0.5),
+          },
+
+          '&.MuiInputAdornment-positionStart': {
+            '.MuiButtonBase-root': {
+              borderRadius: `${theme.spacing(0.25, 0, 0, 0.25)} !important`,
+            },
+
+            '.MuiTypography-root': {
+              borderRadius: `${theme.spacing(0.25, 0, 0, 0.25)} !important`,
+            },
+          },
+
+          '&.MuiInputAdornment-positionEnd': {
+            '.MuiButtonBase-root': {
+              borderRadius: `${theme.spacing(0, 0.25, 0.25, 0)} !important`,
+            },
+
+            '.MuiTypography-root': {
+              borderRadius: `${theme.spacing(0, 0.25, 0.25, 0)} !important`,
             },
           },
         },
