@@ -29,7 +29,6 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
               <React.Fragment key={i}>
                 <CustomButton buttonType="quaternary" disabled fullWidth>
                   <LockIcon />
-                  123
                 </CustomButton>
               </React.Fragment>
             ))}

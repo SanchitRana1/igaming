@@ -39,8 +39,6 @@ const Tracker = ({ matchId = '' }) => {
   // eslint-disable-next-line consistent-return
   useEffect(() => {
     if (matchId) {
-      // eslint-disable-next-line no-debugger
-      debugger;
       SBCallback(matchId);
       return () => {
         if (window?.SBWidget && window?.SBWidget?.ctm) {

@@ -42,9 +42,12 @@ export const getOddName = (name = '', specialBetValue = '', is2Column = false) =
   let oddName = name;
   const specialArr = getSpecialBetValue(specialBetValue);
   if (is2Column && specialArr.length === 0) {
+    oddName = oddName.replaceAll('{$competitor1}', '1');
+    oddName = oddName.replaceAll('{$competitor2}', '2');
+    oddName = oddName.replaceAll('{', '');
+    oddName = oddName.replaceAll('}', '');
     return oddName;
   }
-
   if (is2Column) {
     if (!name || !specialBetValue || typeof name !== 'string' || typeof specialBetValue !== 'string') return '';
     for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
@@ -625,6 +628,7 @@ export const updateDashboardMatches = (match, socketData) => {
         tempMatch.matchTime = matchTime;
       }
       if (score) {
+        console.log(score, 'score');
         tempMatch.score = score;
       }
       if (totalMarket) {

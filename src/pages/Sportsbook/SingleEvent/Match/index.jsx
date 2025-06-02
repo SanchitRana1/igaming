@@ -10,8 +10,6 @@ const Match = ({ navigate }) => {
   const singleEventMarket = useSelector((state) => state.sportsbook.singleEvent.singleEventMarket);
   const loading = useSelector((state) => state.sportsbook.singleEvent.loading);
   const marketIds = useSelector((state) => state.sportsbook.singleEvent.marketIds);
-  console.log('singleEventMarket', singleEventMarket);
-  console.log('singleEvent', singleEvent);
   return (
     <Box className="match-market-wrap">
       {!loading ? (
