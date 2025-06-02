@@ -22,7 +22,13 @@ const LiveMatches = ({ matchesRef }) => {
   // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.live_match_count > 0);
-  const [selectedSport, setSelectedSport] = useState(filterAllSports?.[0]?.sportId || 176);
+  const [selectedSport, setSelectedSport] = useState(null);
+
+  useEffect(() => {
+    if (filterAllSports.length && !selectedSport) {
+      setSelectedSport(filterAllSports[0].sportId);
+    }
+  }, [filterAllSports, selectedSport]);
 
   useEffect(() => {
     dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: 1 }));
@@ -50,7 +56,7 @@ const LiveMatches = ({ matchesRef }) => {
     () =>
       filterAllSports.map((cat) => ({
         label: cat?.sportName?.[i18n.language] || cat?.sportName?.en,
-        value: Number(cat?.sportId),
+        value: cat?.sportId,
         icon: cat?.iconUrl ? <img src={cat?.iconUrl} alt="sport icon" /> : <DotCircleIcon />,
         count: cat?.live_match_count,
       })),
@@ -60,17 +66,11 @@ const LiveMatches = ({ matchesRef }) => {
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({
-        content:
-          Number(cat.sportId) === selectedSport ? (
-            <Matches matches={liveMatches} loading={liveMatchesLoading} isLive />
-          ) : null,
-        value: Number(cat.sportId),
+        content: <Matches matches={liveMatches} loading={liveMatchesLoading} isLive />,
+        value: cat.sportId,
       })),
-    [filterAllSports, selectedSport, liveMatches, liveMatchesLoading]
+    [filterAllSports, liveMatches, liveMatchesLoading]
   );
-  useEffect(() => {
-    if (filterAllSports?.length > 0) setSelectedSport(Number(filterAllSports?.[0]?.sportId));
-  }, [filterAllSports]);
 
   return (
     filterAllSports?.length > 0 && (

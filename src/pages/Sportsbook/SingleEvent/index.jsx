@@ -6,12 +6,14 @@ import { getSingleEventStart } from '../../../redux-saga/sportsbook/singleEvent/
 import Match from './Match';
 import SingleEventWrapper from './style';
 import BetsTableSection from '../../Casino/BetsTableSection';
+import Tracker from './Tracker';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const urlParams = new URLSearchParams(window.location.search);
   const matchId = urlParams.get('matchId');
+  const providerMatchId = urlParams.get('providerMatchId');
   const isLive = urlParams.get('isLive');
 
   useEffect(() => {
@@ -31,6 +33,7 @@ const SingleEvent = () => {
         <Box className="single-event-section">
           <Box className="single-event-wrap">
             <Box className="single-event-box">
+              <Tracker matchId={providerMatchId} />
               <Match navigate={navigate} />
             </Box>
           </Box>
