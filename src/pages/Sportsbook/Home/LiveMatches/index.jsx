@@ -2,7 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
-import { closeEventsSocket, getLiveMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
+import {
+  closeEventsSocket,
+  getLiveMatchesStart,
+  liveMatchesTabChangeLoadingStart,
+} from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
@@ -16,9 +20,8 @@ const LiveMatches = ({ matchesRef }) => {
   const { sportId } = useParams();
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
-  const { liveMatches, liveMatchesLoading, liveMatchesCurrentPage, liveMatchesTotalPage } = useSelector(
-    (state) => state.sportsbook.matches
-  );
+  const { liveMatches, liveMatchesLoading, liveMatchesCurrentPage, liveMatchesTabChangeLoading, liveMatchesTotalPage } =
+    useSelector((state) => state.sportsbook.matches);
   // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.live_match_count > 0);
@@ -42,6 +45,7 @@ const LiveMatches = ({ matchesRef }) => {
   }, [selectedSport]);
 
   const handleSportOnChange = (index, value) => {
+    dispatch(liveMatchesTabChangeLoadingStart());
     setSelectedSport(value);
   };
   // const handleGridView = () => {
@@ -71,6 +75,9 @@ const LiveMatches = ({ matchesRef }) => {
       })),
     [filterAllSports, liveMatches, liveMatchesLoading]
   );
+  // useEffect(() => {
+  //   if (filterAllSports?.length > 0 && !selectedSport) setSelectedSport(Number(filterAllSports?.[0]?.sportId));
+  // }, [filterAllSports, selectedSport]);
 
   return (
     filterAllSports?.length > 0 && (
@@ -106,7 +113,7 @@ const LiveMatches = ({ matchesRef }) => {
 
         {!sportId && (
           <Box className="load-more-btn-box">
-            {!liveMatchesLoading ? (
+            {!liveMatchesLoading && !liveMatchesTabChangeLoading ? (
               liveMatchesCurrentPage < liveMatchesTotalPage ? (
                 <CustomButton
                   buttonType="tertiary"
