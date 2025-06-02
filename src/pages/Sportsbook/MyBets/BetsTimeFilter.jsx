@@ -15,7 +15,7 @@ const BetsTimeFilter = () => {
 
   const handleDateFilter = (filter = '') => {
     if (filter) {
-      dispatch(getMyBetsStart({ page: 1, limit: MY_BETS_TRANSACTION_LIMIT, dateFilter: filter }));
+      dispatch(getMyBetsStart({ page: 100, limit: MY_BETS_TRANSACTION_LIMIT, dateFilter: filter }));
     }
     setAnchorEl(null);
   };

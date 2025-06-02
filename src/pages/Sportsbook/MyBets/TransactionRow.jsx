@@ -45,50 +45,58 @@ const TransactionRow = ({ type }) => {
   };
 
   const [open, setOpen] = useState(false);
-  const handleOpen = () => setOpen(true);
+  const [openTransaction, setOpenTransaction] = useState(null);
+  const handleOpen = (transaction) => {
+    setOpen(true);
+    setOpenTransaction(transaction);
+  };
   const handleClose = () => {
     setOpen(false);
   };
 
   return (
     <>
-      <AccountContentCard title={t(type)}>
+      <AccountContentCard title={`${t(type)}`}>
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <Grid container spacing={{ sm: 1, us: 0.5 }} sx={{ mb: 1.5 }}>
+            <Grid item md={3} xs={6} us={6}>
+              <CustomTextField
+                inputType="dateField"
+                id="start-date"
+                inputLabel={t('startDate')}
+                value={dayjs(date.fromDate)}
+                maxDate={dayjs(date.toDate)}
+                onChange={(newDate) => setDate((prev) => ({ ...prev, fromDate: new Date(newDate) }))}
+                disableFuture
+              />
+            </Grid>
+
+            <Grid item md={3} xs={6} us={6}>
+              <CustomTextField
+                inputType="dateField"
+                id="end-date"
+                inputLabel={t('endDate')}
+                value={dayjs(date.toDate)}
+                minDate={dayjs(date.fromDate)}
+                onChange={(newDate) => setDate((prev) => ({ ...prev, toDate: new Date(newDate) }))}
+                disableFuture
+              />
+            </Grid>
+          </Grid>
+        </LocalizationProvider>
         {loading ? (
-          <Box className="loading-box">
+          <Box className="loading-box" sx={{ display: 'flex', justifyContent: 'center' }}>
             <CircularProgress />
           </Box>
         ) : transactions.length > 0 ? (
           <>
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <Grid container spacing={{ sm: 1, us: 0.5 }} sx={{ mb: 1.5 }}>
-                <Grid item md={3} xs={6} us={6}>
-                  <CustomTextField
-                    inputType="dateField"
-                    id="start-date"
-                    inputLabel={t('startDate')}
-                    value={dayjs(date.startDate)}
-                    maxDate={dayjs(date.endDate)}
-                    onChange={(newDate) => setDate((prev) => ({ ...prev, startDate: new Date(newDate) }))}
-                    disableFuture
-                  />
-                </Grid>
-
-                <Grid item md={3} xs={6} us={6}>
-                  <CustomTextField
-                    inputType="dateField"
-                    id="end-date"
-                    inputLabel={t('endDate')}
-                    value={dayjs(date.endDate)}
-                    minDate={dayjs(date.startDate)}
-                    onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
-                    disableFuture
-                  />
-                </Grid>
-              </Grid>
-            </LocalizationProvider>
-
             <Grid container spacing={{ sm: 1, us: 0.5 }}>
-              <Grid item md={6} xs={12} us={12}>
+              {transactions.map((transaction) => (
+                <Grid item md={6} xs={12} us={12}>
+                  <BetsCard openCashoutModal={handleOpen} transaction={transaction} handleCashout={handleCashout} />
+                </Grid>
+              ))}
+              {/* <Grid item md={6} xs={12} us={12}>
                 <BetsCard openCashoutModal={handleOpen} />
               </Grid>
 
@@ -102,7 +110,7 @@ const TransactionRow = ({ type }) => {
 
               <Grid item md={6} xs={12} us={12}>
                 <BetsCard openCashoutModal={handleOpen} />
-              </Grid>
+              </Grid> */}
             </Grid>
 
             <List className="transactions-list" sx={{ display: 'none' }}>
@@ -210,7 +218,7 @@ const TransactionRow = ({ type }) => {
           </Typography>
         }
       >
-        <BetsModalDialog />
+        <BetsModalDialog transaction={openTransaction} />
       </CustomModalDialog>
     </>
   );
