@@ -50,7 +50,7 @@ const betslipSlice = createSlice({
       const minBet = Number(state?.limits?.minBet || 0);
       state.bets = tempBets.filter((item) => item.matchMarketId !== bet.matchMarketId && item.matchId !== bet.matchId);
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
-        [{ ...bet, stake: minBet.toFixed(9), error: '' }, ...state.bets],
+        [{ ...bet, stake: minBet.toFixed(1), error: '' }, ...state.bets],
         state.isCombo,
         state.comboStake
       );
@@ -59,14 +59,14 @@ const betslipSlice = createSlice({
       state.totalOdds = totalOdds;
       const error = validateLimits(
         {
-          betStake: minBet.toFixed(9),
+          betStake: minBet.toFixed(1),
           oddValue: bet?.odds,
           winAmount: new Decimal(minBet).times(Number(bet?.odds)).toFixed(9),
         },
         state.limits,
         state.oddFormat
       );
-      state.bets.push({ ...bet, stake: minBet.toFixed(9), error });
+      state.bets.push({ ...bet, stake: minBet.toFixed(1), error });
       if (state.tabValue === 2) {
         if (state.isCombo) {
           state.tabValue = 1;

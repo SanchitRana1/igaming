@@ -66,12 +66,13 @@ const Betslip = () => {
               <BetSlipCardWrapper className={`bet-slip-card-wrapper ${isCombo ? 'multiple-bets' : ''}`}>
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 ? <OpenBets /> : null}
-                {isCombo && bets.length > 0 ? <StackField /> : null}
+                {bets.length === 0 && 'Bet Slip is Empty Start Betting Now!'}
               </BetSlipCardWrapper>
             </Box>
           </Box>
 
           <Box className="bet-slip-footer">
+            {isCombo && bets.length > 0 ? <StackField /> : null}
             <Box className="bet-place-list-text-wrap">
               <BetslipAmount />
             </Box>

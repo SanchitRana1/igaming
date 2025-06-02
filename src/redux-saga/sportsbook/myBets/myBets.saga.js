@@ -1,6 +1,5 @@
 import { put, select, takeEvery, takeLatest } from 'redux-saga/effects';
 import { BET_FILTER, MY_BETS_TRANSACTION_LIMIT } from '@utils/constants';
-import { formatDateFilter } from '../../../helpers/sportsbook-redux-saga-helper';
 import {
   getMyBetsStart,
   getMyBetsSuccess,
@@ -61,12 +60,12 @@ function* myBetsWorker(action) {
   try {
     switch (action.type) {
       case getMyBetsStart.type: {
-        const { betFilter, dateFilter } = yield select((state) => state.sportsbook.myBets);
-        const dates = formatDateFilter(dateFilter);
+        const { betFilter } = yield select((state) => state.sportsbook.myBets);
+        // const dates = formatDateFilter(dateFilter);
         const payload = {
           ...action.payload,
           settlementStatus: !action.payload?.openBets ? betFilter : BET_FILTER.IN_GAME,
-          ...dates,
+          // ...dates,
         };
         delete payload.openBets;
         delete payload.dateFilter;

@@ -1,19 +1,31 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import dayjs from 'dayjs';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
+import i18n from '../../../../translation';
 
-const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = true }) => {
+dayjs.extend(localizedFormat);
+
+const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = true, transaction, handleCashout }) => {
   console.log();
 
   return (
     <BetsCardWrapper className="bets-card">
       <Box className="card-header">
         <Typography variant="h5" className="heading-text">
-          May 26, 2025 12:18
+          {`${dayjs(transaction.createdAt).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`}
         </Typography>
         {showViewMoreBtn && (
-          <CustomButton buttonType="text-btn" className="view-more-btn" onClick={openCashoutModal}>
+          <CustomButton
+            buttonType="text-btn"
+            className="view-more-btn"
+            onClick={() => {
+              openCashoutModal(transaction);
+            }}
+          >
             View More
           </CustomButton>
         )}
@@ -22,9 +34,11 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
       <Box className="card-body">
         <Box className="cashout-match-about-box">
           <Box className="status-box">
-            <Typography component="span" className="live-label">
-              Live
-            </Typography>
+            {transaction?.Bets[0]?.Match?.isLive && (
+              <Typography component="span" className="live-label">
+                Live
+              </Typography>
+            )}
             <Typography component="span" className="live-status">
               1st Set
             </Typography>
@@ -44,13 +58,13 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
           <Box className="cashout-teams-name-box">
             <Box className="text-box">
               <Typography variant="h5" className="cashout-team-name">
-                Nowalinski, Maciej
+                {transaction?.Bets[0]?.homeTeam?.teamName?.[i18n?.language] || ''}
               </Typography>
             </Box>
 
             <Box className="text-box">
               <Typography variant="h5" className="cashout-team-name">
-                Wederlich, Damian
+                {transaction?.Bets[0]?.awayTeam?.teamName?.[i18n?.language] || ''}
               </Typography>
             </Box>
           </Box>
@@ -82,7 +96,7 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
               Odds
             </Typography>
             <Typography component="span" className="text-right text-highlight">
-              2.75
+              {transaction?.Bets[0]?.outcome?.odd}
             </Typography>
           </Box>
 
@@ -91,9 +105,10 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
               Stake
             </Typography>
             <Typography component="span" className="text-right">
-              10.0000
+              {transaction?.stake}
               <Box className="currency-name-box">
-                <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" />
+                <CurrencyName sx={{ height: 'unset', padding: '0' }} />
+                {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}
               </Box>
             </Typography>
           </Box>
@@ -103,19 +118,26 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
               Est. Payout
             </Typography>
             <Typography component="span" className="text-right">
-              10.0000
+              {transaction?.possibleWinAmount}
               <Box className="currency-name-box">
-                <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" />
+                <CurrencyName sx={{ height: 'unset', padding: '0' }} />
+                {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}
               </Box>
             </Typography>
           </Box>
         </Box>
       </Box>
 
-      {showCashoutBtn && (
+      {showCashoutBtn && !transaction.cashoutAmount && (
         <Box className="card-footer">
           <Box className="btn-box">
-            <CustomButton buttonType="secondary" fullWidth>
+            <CustomButton
+              buttonType="secondary"
+              fullWidth
+              onClick={() => {
+                handleCashout(transaction.betslipId);
+              }}
+            >
               Cashout
             </CustomButton>
           </Box>

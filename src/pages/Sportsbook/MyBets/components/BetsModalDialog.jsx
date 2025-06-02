@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Box, InputAdornment, Typography } from '@mui/material';
+import dayjs from 'dayjs';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { BetsModalDialogWrapper } from './style';
 import BetsCard from './BetsCard';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -8,9 +10,11 @@ import CustomTextField from '../../../../components/Common_UI/CustomTextField/Cu
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 
-const BetsModalDialog = () => {
+dayjs.extend(localizedFormat);
+
+const BetsModalDialog = ({ transaction }) => {
   const [copied, setCopied] = useState(false);
-  const value = '7F3C9A20250530';
+  const value = transaction.betslipId;
 
   const handleClick = async () => {
     try {
@@ -30,7 +34,7 @@ const BetsModalDialog = () => {
             Sports
           </Typography>
           <Typography variant="h6" className="date-time-text">
-            This bet was placed by User01 on May 26, 2025, at 12:18 PM.
+            {`This bet was placed by user on ${dayjs(transaction.createdAt).format('MMM D, YYYY')} at ${dayjs(transaction.createdAt).format('h:mm A')}.`}
           </Typography>
 
           <CustomTextField
@@ -52,7 +56,7 @@ const BetsModalDialog = () => {
         </Box>
       </Box>
 
-      <BetsCard showViewMoreBtn={false} showCashoutBtn={false} />
+      <BetsCard showViewMoreBtn={false} showCashoutBtn={false} transaction={transaction} />
 
       <Box className="btn-box">
         <CustomButton buttonType="primary" fullWidth>
