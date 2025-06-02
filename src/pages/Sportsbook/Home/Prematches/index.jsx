@@ -2,7 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import { useParams } from 'react-router-dom';
-import { closeEventsSocket, getTopSportMatchesStart } from '../../../../redux-saga/sportsbook/matches/matches.redux';
+import {
+  closeEventsSocket,
+  getTopSportMatchesStart,
+  preMatchesTabChangeLoadingStart,
+} from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import i18n from '../../../../translation';
@@ -17,11 +21,10 @@ const Prematches = ({ matchesRef }) => {
   const { sportId } = useParams();
 
   const [selectedSport, setSelectedSport] = useState(null);
-  // const [tabChanged, setTabChanged] = useState(false);
   // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
-  const { topSportMatches, topSportMatchesLoading, currentPage, totalPage } = useSelector(
+  const { topSportMatches, topSportMatchesLoading, preMatchesTabChangeLoading, currentPage, totalPage } = useSelector(
     (state) => state.sportsbook.matches
   );
   const { allSports } = useSelector((state) => state.sportsbook.sport);
@@ -53,8 +56,8 @@ const Prematches = ({ matchesRef }) => {
   }, [selectedSport]);
 
   const handleSportOnChange = (index, value) => {
+    dispatch(preMatchesTabChangeLoadingStart());
     setSelectedSport(value);
-    // setTabChanged(true);
   };
 
   const handleViewAllPage = () => {
@@ -115,7 +118,7 @@ const Prematches = ({ matchesRef }) => {
 
         {!sportId && (
           <Box className="load-more-btn-box">
-            {!topSportMatchesLoading ? (
+            {!topSportMatchesLoading && !preMatchesTabChangeLoading ? (
               currentPage < totalPage ? (
                 <CustomButton buttonType="tertiary" onClick={handleViewAllPage} disabled={currentPage >= totalPage}>
                   Load More

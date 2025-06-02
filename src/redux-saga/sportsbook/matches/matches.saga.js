@@ -209,7 +209,7 @@ function* getLiveTournamentMatchesWorker(action) {
     };
     yield put(getLiveTournamentMatchesSuccess(data));
   } catch {
-    yield put(getLiveTournamentMatchesFailure());
+    yield put(getLiveTournamentMatchesFailure({ tournamentId: action?.payload?.tournamentId || 0 }));
   }
 }
 
