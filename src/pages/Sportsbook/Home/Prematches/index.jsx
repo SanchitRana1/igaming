@@ -17,7 +17,7 @@ const Prematches = ({ matchesRef }) => {
   const { sportId } = useParams();
 
   const [selectedSport, setSelectedSport] = useState(null);
-  const [tabChanged, setTabChanged] = useState(false);
+  // const [tabChanged, setTabChanged] = useState(false);
   // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
 
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
@@ -54,7 +54,7 @@ const Prematches = ({ matchesRef }) => {
 
   const handleSportOnChange = (index, value) => {
     setSelectedSport(value);
-    setTabChanged(true);
+    // setTabChanged(true);
   };
 
   const handleViewAllPage = () => {
@@ -74,12 +74,10 @@ const Prematches = ({ matchesRef }) => {
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({
-        content: (
-          <Matches matches={tabChanged ? [] : topSportMatches} loading={topSportMatchesLoading} isLive={false} />
-        ),
+        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} isLive={false} />,
         value: cat.sportId,
       })),
-    [filterAllSports, topSportMatches, topSportMatchesLoading, selectedSport]
+    [filterAllSports, topSportMatches, topSportMatchesLoading]
   );
 
   return (
