@@ -122,14 +122,8 @@ const MatchDetail = ({
       {/* <Box className="odds-btn-box"> */}
 
       {gridView ? (
-        [1, 2, 3].map((item, idx) => (
-          <Markets
-            key={idx}
-            match={matchDetails}
-            market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
-            betStatus={betStatus}
-            isLive={isLive}
-          />
+        matchDetails?.matchMarkets.map((item, idx) => (
+          <Markets key={idx} match={matchDetails} market={item} betStatus={betStatus} isLive={isLive} />
         ))
       ) : (
         <Markets
