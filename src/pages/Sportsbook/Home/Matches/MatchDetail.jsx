@@ -32,6 +32,7 @@ const MatchDetail = ({
   countryName = '',
   matchDetails,
   betStatus,
+  matchScore,
 }) => {
   const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(teams), [teams]);
   const formattedDate = useMemo(() => {
@@ -42,6 +43,7 @@ const MatchDetail = ({
   }, [matchDate]);
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const min = matchTime ? matchTime.split(':')[0] : '';
+  const parsedScore = typeof matchScore === 'string' ? JSON.parse(matchScore) : matchScore;
   const navigate = useNavigate();
   return (
     <Box className="sportsbook-odds-grid">
@@ -83,24 +85,30 @@ const MatchDetail = ({
           </Box>
         </Box>
 
-        {isLive && (
+        {isLive && parsedScore && (
           <Box className="odds-scores-wrap">
-            <Box className="odds-score-box">
-              <Typography variant="h6" className="score-text">
-                2
-              </Typography>
-              <Typography variant="h6" className="score-text">
-                4
-              </Typography>
-            </Box>
+            {parsedScore?.periods?.map((set, index) => (
+              <Box className="odds-score-box " key={index}>
+                <Typography variant="h6" className="score-text ">
+                  {set.homeScore}
+                </Typography>
+                <Typography variant="h6" className="score-text">
+                  {set.awayScore}
+                </Typography>
+              </Box>
+            ))}
 
-            <Box className="odds-score-box">
-              <Typography variant="h6" className="score-text highlighted-score">
-                4
-              </Typography>
-              <Typography variant="h6" className="score-text highlighted-score">
-                8
-              </Typography>
+            <Box className="odds-score-box ">
+              {parsedScore?.ft && (
+                <>
+                  <Typography variant="h6" className="score-text highlighted-score">
+                    {parsedScore.ft.split(':')[0]}
+                  </Typography>
+                  <Typography variant="h6" className="score-text highlighted-score">
+                    {parsedScore.ft.split(':')[1]}
+                  </Typography>
+                </>
+              )}
             </Box>
           </Box>
         )}

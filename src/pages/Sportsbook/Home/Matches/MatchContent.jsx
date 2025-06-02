@@ -49,6 +49,7 @@ const MatchContent = ({ match, filterType }) => {
         countryName={matchDetails?.country?.countryName?.en || ''}
         matchDetails={matchDetails}
         betStatus={betStatus}
+        matchScore={matchDetails?.score}
       />
 
       {/* <Markets match={matchDetails} market={matchDetails.matchMarkets} betStatus={betStatus} isLive={isLive} /> */}
