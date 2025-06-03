@@ -14,16 +14,16 @@ import { BET_FILTER, BET_STATUS, DATE_FORMAT } from '../../../utils/constants';
 import { checkIs2Column, getOddName } from '../../../helpers/sportsBookHelper';
 import CustomAccordion from '../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import useTransactions from './hooks/useTransactions';
+// import useTransactions from './hooks/useTransactions';
 import BetsCard from './components/BetsCard';
 import CustomModalDialog from '../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import BetsModalDialog from './components/BetsModalDialog';
 
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
-const TransactionRow = ({ type }) => {
+const TransactionRow = ({ type, date, setDate }) => {
   const { loading, transactions } = useSelector((state) => state.sportsbook.myBets);
-  const { date, setDate } = useTransactions();
+  // const { date, setDate } = useTransactions();
   const { i18n, t } = useTranslation();
   const dispatch = useDispatch();
 

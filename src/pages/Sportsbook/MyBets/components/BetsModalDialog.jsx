@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { BetsModalDialogWrapper } from './style';
 import BetsCard from './BetsCard';
-import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+// import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CopyIcon from '../../../../assets/icons/Copy';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
@@ -57,12 +57,11 @@ const BetsModalDialog = ({ transaction }) => {
       </Box>
 
       <BetsCard showViewMoreBtn={false} showCashoutBtn={false} transaction={transaction} />
-
-      <Box className="btn-box">
+      {/* <Box className="btn-box">
         <CustomButton buttonType="primary" fullWidth>
           Place 1 bet in my Bet Slip
         </CustomButton>
-      </Box>
+      </Box> */}
     </BetsModalDialogWrapper>
   );
 };

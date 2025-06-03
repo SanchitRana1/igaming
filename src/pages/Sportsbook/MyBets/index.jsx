@@ -23,12 +23,14 @@ const MyBetsSection = () => {
     linkTabs,
     handleTabChange,
     handlePageChange,
+    date,
+    setDate,
   } = useTransactions();
 
   const linkTabPanels = useMemo(
     () =>
       linkTabs.map((tab) => ({
-        content: <TransactionRow type={tab.label} />,
+        content: <TransactionRow type={tab.label} date={date} setDate={setDate} />,
         value: tab.value,
       })),
     []
