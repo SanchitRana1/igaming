@@ -7,6 +7,11 @@ import Match from './Match';
 import SingleEventWrapper from './style';
 import BetsTableSection from '../../Casino/BetsTableSection';
 import Tracker from './Tracker';
+import { BackButtonWrapper } from '../../../style';
+import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
+import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
+import ScoreCard from '../../../components/Common_Sections/ScoreCardSection';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();
@@ -34,6 +39,22 @@ const SingleEvent = () => {
           <Box className="single-event-wrap">
             <Box className="single-event-box">
               <Tracker matchId={providerMatchId} />
+
+              <BackButtonWrapper className="back-btn-wrapper">
+                <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+                  <ArrowLeftIcon />
+                </CustomButtonIcon>
+                <CustomBreadcrumbs
+                  maxItems={3}
+                  items={[
+                    { label: 'Home', href: '/' },
+                    { label: 'Sportsbook', href: '/sportsbook' },
+                  ]}
+                />
+              </BackButtonWrapper>
+
+              <ScoreCard />
+
               <Match navigate={navigate} />
             </Box>
           </Box>
