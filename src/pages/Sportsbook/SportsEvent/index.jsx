@@ -12,6 +12,9 @@ import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import Tournament from './Tournament';
 import BetsTableSection from '../../Casino/BetsTableSection';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
+import { BackButtonWrapper } from '../../../style';
+import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
+import ScoreCard from '../../../components/Common_Sections/ScoreCardSection';
 
 const SportEvent = () => {
   const dispatch = useDispatch();
@@ -97,7 +100,7 @@ const SportEvent = () => {
                 />
               ))
             ) : (
-              <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
+              <DataNotFound label="No Matches Found" />
             )}
           </Box>
         ),
@@ -114,7 +117,7 @@ const SportEvent = () => {
       <Box className="sportsbook-odds-section">
         <Box className="sportsbook-odds-wrap">
           <Box className="sportsbook-odds-box">
-            <Box className="back-btn-content-box">
+            <BackButtonWrapper className="back-btn-wrapper">
               <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
                 <ArrowLeftIcon />
               </CustomButtonIcon>
@@ -136,7 +139,9 @@ const SportEvent = () => {
                     : []),
                 ]}
               />
-            </Box>
+            </BackButtonWrapper>
+
+            <ScoreCard />
 
             {tournamentId ? (
               <Box className="tournaments-accordion-box">

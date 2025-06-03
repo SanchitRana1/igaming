@@ -7,23 +7,32 @@ import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/Cu
 import Match from '../../Home/Matches/Match';
 import { getTournamentEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 
 const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) => {
   const { i18n } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
-    matches?.Tournaments?.forEach((tournament) => {
-      initialState[`panel_${tournament?.tournamentId}`] = false;
+    // Open the main country accordion by default
+    initialState[`panel_country_${matches?.countryId}`] = true;
+
+    // Open the first tournament accordion by default
+    matches?.Tournaments?.forEach((tournament, index) => {
+      initialState[`panel_${tournament?.tournamentId}`] = index === 0;
     });
+
     return initialState;
   });
 
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
+
   const handleViewAllPage = (tournamentId) => {
     navigate(`/sportsbook/${sportId}/${tournamentId}`);
   };
+
   const handleToggle = (panelId, tournament, shouldFetch) => {
     const tournamentId = tournament?.tournamentId;
 
@@ -31,6 +40,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
       ...prev,
       [panelId]: !prev[panelId],
     }));
+
     if ((!tournament?.matches || tournament?.matches?.length === 0) && shouldFetch) {
       dispatch(getTournamentEventStart({ tournamentId }));
     }
@@ -39,18 +49,6 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
   const handleLoadMoreMatchesClick = (tournament) => {
     dispatch(getTournamentEventStart({ tournamentId: tournament.tournamentId, page: tournament.currentPage + 1 }));
   };
-
-  // useEffect(() => {
-  //   matches?.Tournaments?.forEach((tournament) => {
-  //     const panelId = `panel_${tournament?.tournamentId}`;
-  //     if (tournament?.matches?.length > 0 && !expandedPanels[panelId]) {
-  //       setExpandedPanels((prev) => ({
-  //         ...prev,
-  //         [panelId]: prev[panelId],
-  //       }));
-  //     }
-  //   });
-  // }, [matches?.Tournaments]);
 
   const countryPanelId = `panel_country_${matches?.countryId}`;
 
@@ -105,7 +103,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                               loadMoreButtonLoading={tournament?.loadMoreBtnLoading}
                             />
                           ) : (
-                            <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>
+                            <DataNotFound label="No Matches Found" />
                           )
                         }
                       />

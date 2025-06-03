@@ -8,6 +8,7 @@ import { formatCurrency } from '../../../../helpers/helper';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import SearchIcon from '../../../../assets/icons/Search';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
+import DepositModal from '../../../Common_Sections/DepositModalSection';
 
 const HeaderWalletSection = () => {
   const theme = useTheme();
@@ -148,9 +149,13 @@ const HeaderWalletSection = () => {
       ) : null}
 
       {!isMobileScreen && (
-        <CustomButton buttonType="primary" onClick={() => handleOpen('Deposit')}>
-          {t('wallet')}
-        </CustomButton>
+        <>
+          <CustomButton buttonType="primary" onClick={() => handleOpen('Deposit')}>
+            {t('wallet')}
+          </CustomButton>
+
+          <DepositModal />
+        </>
       )}
     </Box>
   );

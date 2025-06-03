@@ -1,11 +1,12 @@
 import { Box, styled } from '@mui/material';
 
 const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
+  width: '100%',
+  maxWidth: theme.layoutComponent.containerWidth,
   margin: `${theme.spacing(0)} auto`,
 
   '.tabs-wrapper': {
     width: '100%',
-    maxWidth: theme.layoutComponent.containerWidth,
     margin: `${theme.spacing(1.75)} auto`,
 
     '.tabs-box': {
@@ -22,39 +23,6 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
         display: 'flex',
         flexDirection: 'column',
         gap: theme.spacing(0.75),
-
-        '.back-btn-content-box': {
-          width: '100%',
-          maxWidth: theme.layoutComponent.containerWidth,
-          display: 'flex',
-          justifyContent: 'flex-start',
-          alignItems: 'center',
-          gap: theme.spacing(0.75),
-          margin: `${theme.spacing(0)} auto`,
-
-          // '.text-box': {
-          //   width: '100%',
-          //   display: 'flex',
-          //   justifyContent: 'flex-start',
-          //   alignItems: 'flex-start',
-          //   flexDirection: 'column',
-          //   gap: theme.spacing(0.5),
-
-          //   '.heading-text': {
-          //     color: theme.palette.white.main,
-          //     fontSize: theme.spacing(1.25),
-          //     fontWeight: 600,
-          //     lineHeight: 1.4,
-          //   },
-
-          //   '.para-text': {
-          //     color: theme.palette.white.main,
-          //     fontSize: theme.spacing(0.875),
-          //     fontWeight: 400,
-          //     lineHeight: 1.4,
-          //   },
-          // },
-        },
 
         '.tournaments-accordion-box': {
           width: '100%',
@@ -332,10 +300,10 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
             padding: theme.spacing(1, 0.5),
 
             '.MuiAccordion-root.accordion': {
-              border: `1px solid ${theme.palette.liberty.main}`,
+              border: `1px solid ${theme.palette.indigoRainbow.main}`,
 
               '.accordion-header': {
-                backgroundColor: theme.palette.liberty.main,
+                backgroundColor: theme.palette.indigoRainbow.main,
               },
             },
           },

@@ -1,11 +1,12 @@
 import { Box, styled } from '@mui/material';
 
 const SingleEventWrapper = styled(Box)(({ theme }) => ({
+  width: '100%',
+  maxWidth: theme.layoutComponent.containerWidth,
   margin: `${theme.spacing(0)} auto`,
 
   '.tabs-wrapper': {
     width: '100%',
-    maxWidth: theme.layoutComponent.containerWidth,
     margin: `${theme.spacing(1.75)} auto`,
 
     '.tabs-box': {
@@ -21,10 +22,6 @@ const SingleEventWrapper = styled(Box)(({ theme }) => ({
         display: 'flex',
         flexDirection: 'column',
         gap: theme.spacing(0.75),
-
-        '.tabs-wrapper': {
-          marginTop: theme.spacing(0),
-        },
       },
     },
   },
