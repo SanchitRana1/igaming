@@ -1,8 +1,9 @@
 import React from 'react';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import MatchContent from './MatchContent';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 
 const Match = ({ navigate }) => {
   const { t } = useTranslation();
@@ -22,9 +23,7 @@ const Match = ({ navigate }) => {
             navigate={navigate}
           />
         ) : (
-          <Typography textAlign="center" variant="h6">
-            {t('MATCH_NOT_FOUND')}
-          </Typography>
+          <DataNotFound label={t('MATCH_NOT_FOUND')} />
         )
       ) : (
         <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">

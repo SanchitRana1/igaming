@@ -37,7 +37,7 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
         transition: '200ms all ease-in-out',
 
         '.MuiInputBase-input': {
-          height: 'unset',
+          height: 'unset !important',
           minHeight: theme.spacing(2.5),
           boxSizing: 'border-box',
           fontSize: 'inherit',
@@ -213,6 +213,10 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
         '&.MuiInputBase-adornedEnd': {
           '.MuiInputBase-input': {
             paddingRight: theme.spacing(0),
+          },
+
+          '.MuiAutocomplete-popupIndicator': {
+            borderRadius: theme.spacing(0.25),
           },
         },
       },

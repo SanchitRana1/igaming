@@ -125,6 +125,17 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
     },
   },
 
+  '&.deposit-modal-dialog': {
+    '.MuiDialog-container': {
+      '.MuiDialog-paper': {
+        '.MuiDialogContent-root': {
+          padding: theme.spacing(0),
+          marginBottom: theme.spacing(0),
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('md')]: {
     '.MuiDialog-container': {
       '.MuiDialog-paper': {

@@ -1,0 +1,39 @@
+import React from 'react';
+import { FiatTabContentWrapper } from './style';
+import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
+import Deposit from './sub-components/Deposit';
+import Withdraw from './sub-components/Withdraw';
+
+const tabs = [
+  {
+    value: 0,
+    label: 'Deposit',
+  },
+  {
+    value: 1,
+    label: 'Withdraw',
+  },
+];
+
+const tabPanels = [
+  {
+    value: 0,
+    content: <Deposit />,
+  },
+  {
+    value: 1,
+    content: <Withdraw />,
+  },
+];
+
+const FiatTabContent = () => {
+  console.log();
+
+  return (
+    <FiatTabContentWrapper className="fiat-tab-content-wrapper">
+      <CustomTabs tabs={tabs} tabPanels={tabPanels} defaultValue={0} useButtonTabs className="child-tabs" />
+    </FiatTabContentWrapper>
+  );
+};
+
+export default FiatTabContent;

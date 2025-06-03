@@ -1,6 +1,8 @@
 import { Box, styled } from '@mui/material';
 
 const BreadcrumbsWrapper = styled(Box)(({ theme }) => ({
+  width: 'fit-content',
+
   '.breadcrumbs-box': {
     '.MuiBreadcrumbs-ol': {
       minHeight: theme.spacing(2.5),

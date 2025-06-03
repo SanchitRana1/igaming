@@ -99,4 +99,15 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export { MainLayoutWrapper, OddsButtonWrapper };
+const BackButtonWrapper = styled(Box)(({ theme }) => ({
+  '&.back-btn-wrapper': {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    gap: theme.spacing(0.75),
+    margin: `${theme.spacing(0)} auto ${theme.spacing(1.75)} `,
+  },
+}));
+
+export { MainLayoutWrapper, OddsButtonWrapper, BackButtonWrapper };

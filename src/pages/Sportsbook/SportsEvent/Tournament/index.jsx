@@ -6,6 +6,7 @@ import { useParams } from 'react-router-dom';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import MatchContent from '../../Home/Matches/MatchContent';
 import { getTournamentStart } from '../../../../redux-saga/sportsbook/tournament/tournament.redux';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 
 const Tournament = () => {
   const { i18n } = useTranslation();
@@ -65,7 +66,7 @@ const Tournament = () => {
     );
   }
 
-  return <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>No Matches Found</Box>;
+  return <DataNotFound label="No Matches Found" />;
 };
 
 export default Tournament;
