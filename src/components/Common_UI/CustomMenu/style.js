@@ -348,6 +348,34 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
       },
     },
   },
+
+  '&.currency-dropdown-menu': {
+    '.MuiMenu-paper': {
+      '.MuiList-root': {
+        '.MuiMenuItem-root': {
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          gap: theme.spacing(0.5),
+
+          img: {
+            width: theme.spacing(1.125),
+            minWidth: theme.spacing(1.125),
+            height: theme.spacing(1.125),
+            objectFit: 'contain',
+            objectPosition: 'center',
+          },
+
+          '.MuiTypography-root': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default MenuWrapper;

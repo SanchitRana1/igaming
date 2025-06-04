@@ -1,7 +1,7 @@
 import React from 'react';
 import { FiatTabContentWrapper } from './style';
 import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
-import Deposit from './sub-components/Deposit';
+import DepositFiat from './sub-components/DepositFiat';
 import Withdraw from './sub-components/Withdraw';
 
 const tabs = [
@@ -18,7 +18,7 @@ const tabs = [
 const tabPanels = [
   {
     value: 0,
-    content: <Deposit />,
+    content: <DepositFiat />,
   },
   {
     value: 1,
