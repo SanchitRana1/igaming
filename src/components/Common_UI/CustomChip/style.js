@@ -2,10 +2,12 @@ import { Chip, styled } from '@mui/material';
 
 const ChipWrapper = styled(Chip)(({ theme }) => ({
   margin: theme.spacing(0),
+
   '&.MuiChip-root': {
     width: 'fit-content',
     height: 'unset',
-    minHeight: theme.spacing(2),
+    minHeight: theme.spacing(2.125),
+    borderRadius: theme.spacing(2.125),
     border: `1px solid`,
     display: 'flex',
     position: 'relative',
@@ -46,9 +48,9 @@ const ChipWrapper = styled(Chip)(({ theme }) => ({
 
     // PRIMARY CHIP START
     '&.primary-chip': {
-      '--primary-chip-text': theme.palette.primary.main,
+      '--primary-chip-text': theme.palette.white.main,
       backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.25)`,
-      borderColor: 'var(--primary-chip-text)',
+      borderColor: theme.palette.primary.main,
 
       '.MuiChip-label': {
         color: 'var(--primary-chip-text)',
@@ -69,9 +71,9 @@ const ChipWrapper = styled(Chip)(({ theme }) => ({
 
     // SECONDARY CHIP START
     '&.secondary-chip': {
-      '--secondary-chip-text': theme.palette.secondary.main,
+      '--secondary-chip-text': theme.palette.white.main,
       backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25)`,
-      borderColor: 'var(--secondary-chip-text)',
+      borderColor: theme.palette.secondary.main,
 
       '.MuiChip-label': {
         color: 'var(--secondary-chip-text)',
@@ -92,9 +94,9 @@ const ChipWrapper = styled(Chip)(({ theme }) => ({
 
     // TERTIARY CHIP START
     '&.tertiary-chip': {
-      '--tertiary-chip-text': theme.palette.tertiary.main,
+      '--tertiary-chip-text': theme.palette.white.main,
       backgroundColor: `rgba(${theme.palette.tertiary.mainOpacity}, 0.25)`,
-      borderColor: 'var(--tertiary-chip-text)',
+      borderColor: theme.palette.tertiary.main,
 
       '.MuiChip-label': {
         color: 'var(--tertiary-chip-text)',
@@ -115,9 +117,9 @@ const ChipWrapper = styled(Chip)(({ theme }) => ({
 
     // QUATERNARY CHIP START
     '&.quaternary-chip': {
-      '--quaternary-chip-text': theme.palette.cetaceanBlue.main,
+      '--quaternary-chip-text': theme.palette.white.main,
       backgroundColor: `rgba(${theme.palette.cetaceanBlue.mainOpacity}, 0.25)`,
-      borderColor: 'var(--quaternary-chip-text)',
+      borderColor: theme.palette.cetaceanBlue.main,
 
       '.MuiChip-label': {
         color: 'var(--quaternary-chip-text)',
@@ -164,7 +166,7 @@ const ChipWrapper = styled(Chip)(({ theme }) => ({
     '&.outline-chip': {
       '--outline-chip-text': theme.palette.white.main,
       backgroundColor: 'transparent',
-      borderColor: 'var(--outline-chip-text)',
+      borderColor: theme.palette.white.main,
 
       '.MuiChip-label': {
         color: 'var(--outline-chip-text)',
