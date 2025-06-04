@@ -74,7 +74,7 @@ const Home = () => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        navigate(`/casino/play-game/${game?.subCategory?.en}/${game?.casinoGameId}`);
+        navigate(`/casino/play-game/${game?.gameSubCategoryId}/${game?.casinoGameId}`);
         return; // Explicit return
       }
 

@@ -13,12 +13,13 @@ import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/C
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 import { resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
 import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
+import { RESTRICTED_PROVIDERS } from '../GamesTabContent/constant';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   //   const location = useLocation();
-  const { gameId, subCategory } = useParams();
+  const { gameId, subCategoryId } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
@@ -58,7 +59,7 @@ const GameContainer = () => {
   }, [userInfo, activeWallet]);
 
   useEffect(() => {
-    if (gameId && subCategory === 'Betski Originals') {
+    if (gameId && RESTRICTED_PROVIDERS.includes(Number(subCategoryId) || 0)) {
       if (activeWallet?.amount <= 0) {
         openErrorToaster({ message: 'Insufficient balance' });
         navigate(-1);

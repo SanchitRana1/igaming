@@ -56,7 +56,7 @@ const useFetchGames = (t) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        navigate(`/casino/play-game/${game?.casinoGameId}`);
+        navigate(`/casino/play-game/${game?.CasinoGame?.gameSubCategoryId}/${game?.casinoGameId}`);
       } else {
         openErrorToaster({ message: 'loginFirstPlay' });
       }
