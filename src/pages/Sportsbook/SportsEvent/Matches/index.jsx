@@ -17,11 +17,11 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
     // Open the main country accordion by default
-    initialState[`panel_country_${matches?.countryId}`] = true;
+    // initialState[`panel_country_${matches?.countryId}`] = true;
 
     // Open the first tournament accordion by default
-    matches?.Tournaments?.forEach((tournament, index) => {
-      initialState[`panel_${tournament?.tournamentId}`] = index === 0;
+    matches?.Tournaments?.forEach((tournament) => {
+      initialState[`panel_${tournament?.tournamentId}`] = false;
     });
 
     return initialState;
