@@ -10,6 +10,9 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
       fontSize: theme.spacing(0.875),
       fontWeight: 400,
       lineHeight: 1.4,
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: theme.spacing(0.5),
       marginBottom: theme.spacing(0.25),
 
       '.required-text': {
@@ -17,7 +20,23 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
         fontSize: '120%',
         fontWeight: 700,
         lineHeight: 1,
-        marginLeft: theme.spacing(0.25),
+        marginLeft: theme.spacing(-0.25),
+        marginRight: 'auto',
+      },
+
+      '.input-sub-label-text': {
+        color: theme.palette.coolGrey.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        marginLeft: 'auto',
+
+        '.highlight-text': {
+          color: theme.palette.success.light,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.4,
+        },
       },
     },
 
@@ -391,6 +410,10 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
         justifyContent: 'flex-start',
         alignItems: 'center',
         flexDirection: 'column',
+      },
+
+      '.text-btn': {
+        color: `${theme.palette.secondary.main} !important`,
       },
     },
 

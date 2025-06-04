@@ -56,6 +56,7 @@ const CustomTextField = ({
   limitTags,
   renderOption,
   inputLabel,
+  inputSubLabel,
   checkboxLabel,
   defaultChecked,
   checkboxIcon,
@@ -106,6 +107,11 @@ const CustomTextField = ({
                   {requireString}
                 </Typography>
               )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
+                </Typography>
+              )}
             </InputLabel>
           )}
           <TextField
@@ -145,6 +151,11 @@ const CustomTextField = ({
               {required && (
                 <Typography component="span" className="required-text">
                   {requireString}
+                </Typography>
+              )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
                 </Typography>
               )}
             </InputLabel>
@@ -199,6 +210,11 @@ const CustomTextField = ({
               {required && (
                 <Typography component="span" className="required-text">
                   {requireString}
+                </Typography>
+              )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
                 </Typography>
               )}
             </InputLabel>
@@ -259,6 +275,11 @@ const CustomTextField = ({
               {required && (
                 <Typography component="span" className="required-text">
                   {requireString}
+                </Typography>
+              )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
                 </Typography>
               )}
             </InputLabel>
@@ -326,6 +347,11 @@ const CustomTextField = ({
                   {requireString}
                 </Typography>
               )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
+                </Typography>
+              )}
             </InputLabel>
           )}
           <Autocomplete
@@ -387,6 +413,11 @@ const CustomTextField = ({
                   {requireString}
                 </Typography>
               )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
+                </Typography>
+              )}
             </InputLabel>
           )}
           <FormGroup>
@@ -426,6 +457,11 @@ const CustomTextField = ({
               {required && (
                 <Typography component="span" className="required-text">
                   {requireString}
+                </Typography>
+              )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
                 </Typography>
               )}
             </InputLabel>
