@@ -7,10 +7,57 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     justifyContent: 'flex-start',
     alignItems: 'center',
     gap: theme.spacing(0.5),
-    marginBottom: theme.spacing(1.5),
+    overflowX: 'auto',
+    overflowY: 'hidden',
+    marginBottom: theme.spacing(1),
 
     '.MuiChip-root': {
       cursor: 'pointer',
+    },
+
+    '.more-currencies-chip': {
+      '.img-box': {
+        width: theme.spacing(3),
+
+        img: {
+          marginLeft: theme.spacing(0),
+          position: 'relative',
+
+          '&:not(:last-child)': {
+            marginRight: theme.spacing(-1),
+          },
+
+          '&:nth-child(1)': {
+            zIndex: 4,
+          },
+
+          '&:nth-child(2)': {
+            zIndex: 3,
+          },
+
+          '&:nth-child(3)': {
+            zIndex: 2,
+          },
+
+          '&:nth-child(4)': {
+            zIndex: 1,
+          },
+        },
+      },
+
+      '.MuiChip-label': {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+
+        'svg.dropdown-icon': {
+          width: theme.spacing(0.625),
+          height: theme.spacing(0.625),
+          fill: theme.palette.coolGrey.main,
+          marginLeft: theme.spacing(0.625),
+          transition: '200ms all ease-in-out',
+        },
+      },
     },
   },
 
@@ -31,73 +78,103 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     '.add-new-currency-dropdown-box': {
       '.text-btn': {
         color: `${theme.palette.secondary.main} !important`,
-      },
-    },
-  },
 
-  '.custom-input-field-box': {
-    marginBottom: theme.spacing(0),
+        '.MuiButton-icon': {
+          display: 'none !important',
+        },
 
-    '.MuiFormControl-root.custom-text-field': {
-      '.MuiInputBase-root': {
-        backgroundColor: `${theme.palette.oxfordBlue.main} !important`,
-
-        '.MuiOutlinedInput-notchedOutline': {
-          borderColor: `${theme.palette.oxfordBlue.main} !important`,
+        '&:hover:not(:disabled), &.active:not(:disabled)': {
+          transform: 'scale(1) !important',
         },
       },
     },
   },
 
-  '.bonus-text-box': {
+  '.currency-dropdown-box, .network-dropdown-box, .accordion-box': {
     width: '100%',
-    backgroundColor: `rgba(${theme.palette.warning.lightOpacity}, 0.35)`,
-    borderRadius: theme.spacing(0.75),
     display: 'flex',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    gap: theme.spacing(0.75),
-    padding: theme.spacing(0.75),
+    flexDirection: 'column',
 
-    '.img-box': {
-      width: theme.spacing(2.5),
-      height: theme.spacing(2.5),
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-
-      img: {
-        width: '100%',
-        height: '100%',
-        objectFit: 'contain',
-        objectPosition: 'center',
-      },
-    },
-
-    '.text': {
+    '.label-text': {
       color: theme.palette.white.main,
       fontSize: theme.spacing(0.875),
       fontWeight: 400,
-      lineHeight: 1.3,
+      lineHeight: 1.4,
+      marginBottom: theme.spacing(0.25),
+    },
 
-      span: {
-        color: theme.palette.warning.light,
-        fontWeight: 500,
+    '.dropdown-btn': {
+      width: '100% !important',
+      backgroundColor: `${theme.palette.tertiary.main} !important`,
+      borderRadius: `${theme.spacing(0.25)} !important`,
+      color: `${theme.palette.white.main} !important`,
+      fontSize: `${theme.spacing(0.875)} !important`,
+      fontWeight: '400 !important',
+      lineHeight: '1.4 !important',
+      justifyContent: 'flex-start !important',
+      gap: `${theme.spacing(0.5)} !important`,
+      padding: `${theme.spacing(0.5, 0.75)} !important`,
+
+      img: {
+        width: theme.spacing(1.125),
+        minWidth: theme.spacing(1.125),
+        height: theme.spacing(1.125),
+        objectFit: 'contain',
+        objectPosition: 'center',
+      },
+
+      '.MuiButton-endIcon': {
+        marginLeft: 'auto !important',
+
+        '.dropdown-icon': {
+          width: `${theme.spacing(0.5)} !important`,
+          height: `${theme.spacing(0.5)} !important`,
+          fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+        },
+      },
+
+      '&:hover:not(:disabled)': {
+        backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.25) !important`,
+        borderColor: `${theme.palette.primary.main} !important`,
+        transform: 'scale(1) !important',
+      },
+
+      '&.active:not(:disabled)': {
+        backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25) !important`,
+        borderColor: `${theme.palette.secondary.main} !important`,
+        transform: 'scale(1) !important',
+      },
+    },
+
+    '.MuiAccordion-root.accordion': {
+      marginTop: theme.spacing(0),
+
+      '&:not(:last-child)': {
+        marginBottom: theme.spacing(0.5),
+      },
+
+      '.accordion-body': {
+        padding: theme.spacing(0.5),
       },
     },
   },
 
   '.qr-code-box': {
     width: '100%',
+    maxWidth: theme.spacing(10),
     backgroundColor: theme.palette.white.main,
-    borderRadius: theme.spacing(0.75),
+    borderRadius: theme.spacing(0.5),
     aspectRatio: '1/1',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: theme.spacing(0.5),
+    margin: 'auto',
   },
 
   '.deposit-address-box': {
     height: '100%',
     display: 'flex',
-    justifyContent: 'space-between',
     flexDirection: 'column',
 
     '.label-text': {
@@ -110,7 +187,7 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
 
     '.address-text': {
       width: '100%',
-      backgroundColor: theme.palette.oxfordBlue.main,
+      backgroundColor: theme.palette.tertiary.main,
       borderRadius: theme.spacing(0.25),
       color: theme.palette.white.main,
       fontSize: theme.spacing(0.875),
@@ -123,6 +200,197 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
 
     button: {
       marginTop: 'auto',
+    },
+  },
+
+  '.note-text-box': {
+    width: '100%',
+    backgroundColor: `rgba(${theme.palette.info.lightOpacity}, 0.35)`,
+    borderRadius: theme.spacing(0.5),
+    display: 'flex',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
+    gap: theme.spacing(0.75),
+    padding: theme.spacing(0.75),
+
+    img: {
+      width: theme.spacing(2.5),
+      minWidth: theme.spacing(2.5),
+      height: theme.spacing(2.5),
+      objectFit: 'contain',
+      objectPosition: 'center',
+    },
+
+    svg: {
+      width: theme.spacing(1.25),
+      minWidth: theme.spacing(1.25),
+      height: theme.spacing(1.25),
+      fill: theme.palette.info.light,
+    },
+
+    '.text': {
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 400,
+      lineHeight: 1.3,
+
+      span: {
+        color: theme.palette.info.light,
+        fontWeight: 500,
+        lineHeight: 1.2,
+      },
+    },
+
+    '&.danger-box': {
+      backgroundColor: `rgba(${theme.palette.danger.lightOpacity}, 0.35)`,
+
+      svg: {
+        fill: theme.palette.danger.light,
+      },
+
+      '.text': {
+        span: {
+          color: theme.palette.danger.light,
+        },
+      },
+    },
+
+    '&.success-box': {
+      backgroundColor: `rgba(${theme.palette.success.lightOpacity}, 0.35)`,
+
+      svg: {
+        fill: theme.palette.success.light,
+      },
+
+      '.text': {
+        span: {
+          color: theme.palette.success.light,
+        },
+      },
+    },
+
+    '&.warning-box': {
+      backgroundColor: `rgba(${theme.palette.warning.lightOpacity}, 0.35)`,
+
+      svg: {
+        fill: theme.palette.warning.light,
+      },
+
+      '.text': {
+        span: {
+          color: theme.palette.warning.light,
+        },
+      },
+    },
+  },
+
+  '.custom-input-field-box': {
+    marginBottom: `${theme.spacing(0)} !important`,
+  },
+
+  '.withdraw-amount-btn-box': {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: theme.spacing(0.25),
+    marginTop: theme.spacing(0.25),
+  },
+
+  '.withdraw-amount-text-box': {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: theme.spacing(0.5),
+    marginTop: theme.spacing(0.25),
+
+    '.sub-label-text': {
+      color: theme.palette.coolGrey.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 500,
+      lineHeight: 1.4,
+
+      '.highlight-danger': {
+        color: theme.palette.danger.light,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.4,
+      },
+
+      '.highlight-success': {
+        color: theme.palette.success.light,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.4,
+      },
+
+      '.highlight-warning': {
+        color: theme.palette.warning.light,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.4,
+      },
+    },
+  },
+
+  '.card-deposit-method': {
+    width: '100%',
+    backgroundColor: theme.palette.cetaceanBlue.main,
+    borderRadius: theme.spacing(0.5),
+    cursor: 'pointer',
+    padding: theme.spacing(0.5),
+    position: 'relative',
+
+    '.img-box': {
+      width: '100%',
+      backgroundColor: theme.palette.oxfordBlue.main,
+      borderRadius: theme.spacing(0.375),
+      aspectRatio: '2/1',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: theme.spacing(0.75),
+      marginBottom: theme.spacing(0.5),
+
+      img: {
+        width: '80%',
+        maxWidth: '80%',
+        height: 'auto',
+      },
+    },
+
+    '.text-box': {
+      '.method-name': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.4,
+        marginBottom: theme.spacing(0.125),
+      },
+
+      '.amount-range, .eta-text': {
+        color: theme.palette.coolGrey.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 500,
+        lineHeight: 1.4,
+        marginBottom: theme.spacing(0.125),
+      },
+
+      '.eta-text': {
+        marginBottom: theme.spacing(0),
+      },
+    },
+
+    '.card-label': {
+      background: `linear-gradient(to bottom left, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+      borderRadius: theme.spacing(0.5, 0, 0.5, 0),
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(0.75),
+      fontWeight: 500,
+      lineHeight: 1.4,
+      padding: theme.spacing(0.125, 0.5),
+      position: 'absolute',
+      top: theme.spacing(0),
+      left: theme.spacing(0),
     },
   },
 }));

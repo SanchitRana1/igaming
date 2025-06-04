@@ -77,7 +77,7 @@ const DepositModalWrapper = styled(Box)(({ theme }) => ({
   },
 
   '.crypto-tab-content-wrapper, .fiat-tab-content-wrapper': {
-    backgroundColor: theme.palette.tertiary.main,
+    backgroundColor: theme.palette.cetaceanBlue.main,
     borderRadius: theme.spacing(0.5),
     padding: theme.spacing(1),
   },

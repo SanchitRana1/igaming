@@ -2,36 +2,36 @@ import React from 'react';
 import { CryptoTabContentWrapper } from './style';
 import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import BuyCrypto from './sub-components/BuyCrypto';
-import Deposit from './sub-components/Deposit';
+import DepositCrypto from './sub-components/DepositCrypto';
 import Withdraw from './sub-components/Withdraw';
 
 const tabs = [
   {
     value: 0,
-    label: 'Buy Crypto',
-  },
-  {
-    value: 1,
     label: 'Deposit',
   },
   {
-    value: 2,
+    value: 1,
     label: 'Withdraw',
+  },
+  {
+    value: 2,
+    label: 'Buy Crypto',
   },
 ];
 
 const tabPanels = [
   {
     value: 0,
-    content: <BuyCrypto />,
+    content: <DepositCrypto />,
   },
   {
     value: 1,
-    content: <Deposit />,
+    content: <Withdraw />,
   },
   {
     value: 2,
-    content: <Withdraw />,
+    content: <BuyCrypto />,
   },
 ];
 
