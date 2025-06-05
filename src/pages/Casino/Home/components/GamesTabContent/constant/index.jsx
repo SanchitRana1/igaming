@@ -138,4 +138,5 @@ const casinoPageTabsTextContent = {
   ],
 };
 
+export const RESTRICTED_PROVIDERS = [53];
 export default casinoPageTabsTextContent;
