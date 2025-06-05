@@ -14,7 +14,7 @@ const LandingBannerSliderSection = (props) => {
       align: 'start',
       loop: true,
     },
-    [Autoplay({ playOnInit: true, delay: 3000, stopOnInteraction: false })]
+    [Autoplay({ playOnInit: true, stopOnInteraction: false, delay: 3000 })]
   );
 
   return (

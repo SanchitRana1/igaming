@@ -102,60 +102,83 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       lineHeight: 1.4,
       marginBottom: theme.spacing(0.25),
     },
+  },
 
-    '.dropdown-btn': {
-      width: '100% !important',
-      backgroundColor: `${theme.palette.tertiary.main} !important`,
-      borderRadius: `${theme.spacing(0.25)} !important`,
+  '.dropdown-btn:not(.text-btn)': {
+    width: '100% !important',
+    backgroundColor: `${theme.palette.tertiary.main} !important`,
+    borderRadius: `${theme.spacing(0.25)} !important`,
+    color: `${theme.palette.white.main} !important`,
+    fontSize: `${theme.spacing(0.875)} !important`,
+    fontWeight: '400 !important',
+    lineHeight: '1.4 !important',
+    justifyContent: 'flex-start !important',
+    gap: `${theme.spacing(0.5)} !important`,
+    padding: `${theme.spacing(0.5, 0.75)} !important`,
+
+    '.btn-inner-box': {
+      whiteSpace: 'nowrap',
+      textOverflow: 'ellipsis',
+      display: 'flex',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      gap: theme.spacing(0.5),
+      overflow: 'hidden',
+    },
+
+    img: {
+      width: theme.spacing(1.125),
+      minWidth: theme.spacing(1.125),
+      height: theme.spacing(1.125),
+      objectFit: 'contain',
+      objectPosition: 'center',
+    },
+
+    '.btn-text, .MuiTypography-root': {
+      minWidth: 'unset !important',
+      height: 'unset !important',
       color: `${theme.palette.white.main} !important`,
       fontSize: `${theme.spacing(0.875)} !important`,
       fontWeight: '400 !important',
       lineHeight: '1.4 !important',
-      justifyContent: 'flex-start !important',
-      gap: `${theme.spacing(0.5)} !important`,
-      padding: `${theme.spacing(0.5, 0.75)} !important`,
+      whiteSpace: 'nowrap',
+      textOverflow: 'ellipsis',
+      overflow: 'hidden',
+      padding: `${theme.spacing(0)} !important`,
+    },
 
-      img: {
-        width: theme.spacing(1.125),
-        minWidth: theme.spacing(1.125),
-        height: theme.spacing(1.125),
-        objectFit: 'contain',
-        objectPosition: 'center',
-      },
+    '.MuiButton-endIcon': {
+      marginLeft: 'auto !important',
 
-      '.MuiButton-endIcon': {
-        marginLeft: 'auto !important',
-
-        '.dropdown-icon': {
-          width: `${theme.spacing(0.5)} !important`,
-          height: `${theme.spacing(0.5)} !important`,
-          fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
-        },
-      },
-
-      '&:hover:not(:disabled)': {
-        backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.25) !important`,
-        borderColor: `${theme.palette.primary.main} !important`,
-        transform: 'scale(1) !important',
-      },
-
-      '&.active:not(:disabled)': {
-        backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25) !important`,
-        borderColor: `${theme.palette.secondary.main} !important`,
-        transform: 'scale(1) !important',
+      '.dropdown-icon': {
+        width: `${theme.spacing(0.5)} !important`,
+        height: `${theme.spacing(0.5)} !important`,
+        fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
       },
     },
 
-    '.MuiAccordion-root.accordion': {
-      marginTop: theme.spacing(0),
+    '&:hover:not(:disabled)': {
+      backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.25) !important`,
+      borderColor: `${theme.palette.primary.main} !important`,
+      transform: 'scale(1) !important',
+    },
 
-      '&:not(:last-child)': {
-        marginBottom: theme.spacing(0.5),
-      },
+    '&.active:not(:disabled)': {
+      backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25) !important`,
+      borderColor: `${theme.palette.secondary.main} !important`,
+      transform: 'scale(1) !important',
+    },
+  },
 
-      '.accordion-body': {
-        padding: theme.spacing(0.5),
-      },
+  '.MuiAccordion-root.accordion': {
+    marginTop: theme.spacing(0),
+
+    '&:not(:last-child)': {
+      marginBottom: theme.spacing(0.5),
+    },
+
+    '.accordion-body': {
+      padding: theme.spacing(0.5),
     },
   },
 
@@ -286,9 +309,34 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
 
   '.custom-input-field-box': {
     marginBottom: `${theme.spacing(0)} !important`,
+
+    '.MuiFormControl-root.custom-text-field': {
+      '.MuiInputBase-root': {
+        '.MuiInputAdornment-root.MuiInputAdornment-positionEnd': {
+          '.dropdown-btn': {
+            maxWidth: `${theme.spacing(8)} !important`,
+            minHeight: `${theme.spacing(2.25)} !important`,
+            backgroundColor: `${theme.palette.oxfordBlue.main} !important`,
+            borderRadius: `${theme.spacing(0.25)} !important`,
+            padding: `${theme.spacing(0.375, 0.75)} !important`,
+            marginRight: `${theme.spacing(0.125)} !important`,
+
+            '&:hover:not(:disabled)': {
+              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.25) !important`,
+              borderColor: `${theme.palette.primary.main} !important`,
+            },
+
+            '&.active:not(:disabled)': {
+              backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25) !important`,
+              borderColor: `${theme.palette.secondary.main} !important`,
+            },
+          },
+        },
+      },
+    },
   },
 
-  '.withdraw-amount-btn-box': {
+  '.currency-amount-btn-box': {
     width: '100%',
     display: 'flex',
     justifyContent: 'space-between',
@@ -296,7 +344,7 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     marginTop: theme.spacing(0.25),
   },
 
-  '.withdraw-amount-text-box': {
+  '.currency-amount-text-box': {
     width: '100%',
     display: 'flex',
     justifyContent: 'space-between',
@@ -309,21 +357,28 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       fontWeight: 500,
       lineHeight: 1.4,
 
-      '.highlight-danger': {
+      '&.highlight, .highlight': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.4,
+      },
+
+      '&.highlight-danger, .highlight-danger': {
         color: theme.palette.danger.light,
         fontSize: theme.spacing(0.875),
         fontWeight: 500,
         lineHeight: 1.4,
       },
 
-      '.highlight-success': {
+      '&.highlight-success, .highlight-success': {
         color: theme.palette.success.light,
         fontSize: theme.spacing(0.875),
         fontWeight: 500,
         lineHeight: 1.4,
       },
 
-      '.highlight-warning': {
+      '&.highlight-warning, .highlight-warning': {
         color: theme.palette.warning.light,
         fontSize: theme.spacing(0.875),
         fontWeight: 500,

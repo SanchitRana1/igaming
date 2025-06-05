@@ -310,12 +310,14 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.load-more-btn-box': {
+          borderTop: `1px solid ${theme.palette.policeBlue.main}`,
           display: 'flex',
-          justifyContent: 'center',
+          justifyContent: 'flex-start',
           alignItems: 'center',
-          flexDirection: 'column',
+          flexDirection: 'row',
           gap: theme.spacing(1),
-          margin: `${theme.spacing(2)} auto`,
+          padding: theme.spacing(1),
+          margin: theme.spacing(0),
 
           '.display-text': {
             color: theme.palette.coolGrey.main,

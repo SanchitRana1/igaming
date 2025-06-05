@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-import { Grid } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { isMobile } from 'react-device-detect';
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
@@ -55,17 +55,17 @@ const Tracker = ({ matchId = '' }) => {
           <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1-content" id="panel1-header" />
           <AccordionDetails>
             <Grid className="sports-wizard-wrap">
-              <div className="statistics-content">
-                <div className="statistics__wrap" />
-              </div>
+              <Box className="statistics-content">
+                <Box className="statistics__wrap" />
+              </Box>
             </Grid>
           </AccordionDetails>
         </Accordion>
       ) : (
         <Grid className="sports-wizard-wrap">
-          <div className="statistics-content">
-            <div className="statistics__wrap" />
-          </div>
+          <Box className="statistics-content">
+            <Box className="statistics__wrap" />
+          </Box>
         </Grid>
       )}
     </TrackerWrapper>
