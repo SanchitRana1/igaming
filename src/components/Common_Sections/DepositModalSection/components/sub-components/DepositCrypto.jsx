@@ -13,7 +13,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-bitcoin-img.webp" alt="Currency" />
-        BTC
+        <span className="btn-text">BTC</span>
       </>
     ),
     value: 'btc',
@@ -22,7 +22,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-solana-img.webp" alt="Currency" />
-        Solana
+        <span className="btn-text">Solana</span>
       </>
     ),
     value: 'sol',
@@ -31,7 +31,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-sui-img.webp" alt="Currency" />
-        SUI
+        <span className="btn-text">SUI</span>
       </>
     ),
     value: 'sui',
@@ -40,7 +40,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-usd-img.webp" alt="Currency" />
-        USD
+        <span className="btn-text">USD</span>
       </>
     ),
     value: 'usd',
@@ -48,10 +48,10 @@ const currencies = [
 ];
 
 const networks = [
-  { label: 'Bitcoin', value: 'btc' },
-  { label: 'Solana', value: 'solana' },
-  { label: 'Sui Network', value: 'sui' },
-  { label: 'United States Dollar', value: 'usd' },
+  { label: <span className="btn-text">Bitcoin</span>, value: 'btc' },
+  { label: <span className="btn-text">Solana</span>, value: 'solana' },
+  { label: <span className="btn-text">Sui Network</span>, value: 'sui' },
+  { label: <span className="btn-text">United States Dollar</span>, value: 'usd' },
 ];
 
 const DepositCrypto = () => {

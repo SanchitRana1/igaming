@@ -128,7 +128,7 @@ const Message = ({ chat }) => {
           >
             {modifyMessage(userMsg)}{' '}
             {chat?.status === 'Failed' ? (
-              <p style={{ clear: 'both', color: 'red', fontSize: '0.625rem' }}>{chat?.status}</p>
+              <Typography style={{ clear: 'both', color: 'red', fontSize: '0.625rem' }}>{chat?.status}</Typography>
             ) : (
               ''
             )}
@@ -159,7 +159,7 @@ const Message = ({ chat }) => {
             />
           </Box>
           {chat?.status === 'Failed' ? (
-            <p
+            <Typography
               style={{
                 clear: 'both',
                 color: '#ff0000',
@@ -170,7 +170,7 @@ const Message = ({ chat }) => {
               }}
             >
               {chat?.status}
-            </p>
+            </Typography>
           ) : (
             ''
           )}
@@ -247,7 +247,7 @@ const Message = ({ chat }) => {
                   style={{ marginRight: '5px' }}
                 />
                 {chat?.status ? (
-                  <p style={{ clear: 'both', color: 'red', fontSize: '10px' }}>{chat?.status}</p>
+                  <Typography style={{ clear: 'both', color: 'red', fontSize: '10px' }}>{chat?.status}</Typography>
                 ) : (
                   ''
                 )}

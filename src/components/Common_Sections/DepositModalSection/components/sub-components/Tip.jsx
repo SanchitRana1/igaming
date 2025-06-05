@@ -10,7 +10,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-bitcoin-img.webp" alt="Currency" />
-        BTC
+        <span className="btn-text">BTC</span>
       </>
     ),
     value: 'btc',
@@ -19,7 +19,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-solana-img.webp" alt="Currency" />
-        Solana
+        <span className="btn-text">Solana</span>
       </>
     ),
     value: 'sol',
@@ -28,7 +28,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-sui-img.webp" alt="Currency" />
-        SUI
+        <span className="btn-text">SUI</span>
       </>
     ),
     value: 'sui',
@@ -37,7 +37,7 @@ const currencies = [
     label: (
       <>
         <img src="/assets/images/stock-images/currency-usd-img.webp" alt="Currency" />
-        USD
+        <span className="btn-text">USD</span>
       </>
     ),
     value: 'usd',

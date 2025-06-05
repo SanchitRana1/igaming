@@ -13,7 +13,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
       align: 'start',
       loop: true,
     },
-    [AutoScroll({ playOnInit: true, stopOnInteraction: false, speed: 1.5, startDelay: 0 })]
+    [AutoScroll({ playOnInit: true, stopOnInteraction: false, stopOnMouseEnter: true, speed: 1.5, startDelay: 0 })]
   );
 
   return (

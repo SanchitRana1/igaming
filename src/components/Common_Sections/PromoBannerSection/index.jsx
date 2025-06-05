@@ -1,15 +1,18 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import Autoplay from 'embla-carousel-autoplay';
 import PromoBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
 const PromoBannerSection = ({ cardContent = [] }) => {
-  const [emblaRef] = useEmblaCarousel({
-    slidesToScroll: 'auto',
-    align: 'start',
-    loop: false,
-  });
+  const [emblaRef] = useEmblaCarousel(
+    {
+      align: 'start',
+      loop: true,
+    },
+    [Autoplay({ playOnInit: true, stopOnInteraction: false, stopOnMouseEnter: true, delay: 3000 })]
+  );
 
   return (
     <PromoBannerWrapper className="promo-banner-wrapper">
@@ -39,7 +42,9 @@ const PromoBannerSection = ({ cardContent = [] }) => {
                                 {card.paraText}
                               </Typography>
                             )}
-                            {card.textBtnText && <CustomButton buttonType="textButton">{card.textBtnText}</CustomButton>}
+                            {card.textBtnText && (
+                              <CustomButton buttonType="textButton">{card.textBtnText}</CustomButton>
+                            )}
                             {card.btnText && <CustomButton buttonType="outlineButton">{card.btnText}</CustomButton>}
                           </Box>
 

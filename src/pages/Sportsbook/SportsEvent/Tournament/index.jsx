@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, CircularProgress } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
@@ -7,6 +7,7 @@ import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/Cu
 import MatchContent from '../../Home/Matches/MatchContent';
 import { getTournamentStart } from '../../../../redux-saga/sportsbook/tournament/tournament.redux';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const Tournament = () => {
   const { i18n } = useTranslation();
@@ -55,9 +56,9 @@ const Tournament = () => {
             ))}
             {hasMore && (
               <Box sx={{ textAlign: 'center', mt: 2 }}>
-                <Button variant="outlined" onClick={handleLoadMore} disabled={loading || !hasMore}>
+                <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loading || !hasMore}>
                   {loading ? 'Loading...' : 'Load More'}
-                </Button>
+                </CustomButton>
               </Box>
             )}
           </>
