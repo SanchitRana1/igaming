@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { MenuItem } from '@mui/material';
+import { Box, MenuItem } from '@mui/material';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CustomMenu from '../../../../Common_UI/CustomMenu/CustomMenu';
 import CaretDownIcon from '../../../../../assets/icons/Caret-Down';
 import CaretUpIcon from '../../../../../assets/icons/Caret-Up';
+import CustomSearchField from '../../../../Common_UI/CustomSearchField';
 
 const CurrencyDropdown = ({
   buttonType = 'default',
@@ -48,7 +49,7 @@ const CurrencyDropdown = ({
         disableRipple
         className={`dropdown-btn ${open ? 'active' : ''}`}
       >
-        {showSelectedText ? selectedItem?.label || btnText : btnText}
+        <Box className="btn-inner-box">{showSelectedText ? selectedItem?.label || btnText : btnText}</Box>
       </CustomButton>
 
       <CustomMenu
@@ -63,6 +64,10 @@ const CurrencyDropdown = ({
         anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
         classCustomMenu="currency-dropdown-menu"
       >
+        <Box className="search-box">
+          <CustomSearchField />
+        </Box>
+
         {menuItems.map((item, index) => (
           <MenuItem
             key={index}

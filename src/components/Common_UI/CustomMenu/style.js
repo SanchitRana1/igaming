@@ -9,9 +9,10 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
     marginTop: theme.spacing(0.5),
 
     '.MuiList-root': {
+      '--padding-MuiList-root': theme.spacing(0.5),
       backgroundColor: 'inherit',
       borderRadius: 'inherit',
-      padding: `${theme.spacing(0.5)} !important`,
+      padding: 'var(--padding-MuiList-root) !important',
 
       '.MuiMenuItem-root': {
         backgroundColor: theme.palette.indigoRainbow.main,
@@ -45,6 +46,44 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             position: 'absolute',
             top: theme.spacing(0),
             left: theme.spacing(0),
+          },
+        },
+      },
+
+      '.search-box': {
+        width: 'calc(100% + var(--padding-MuiList-root) * 2)',
+        backgroundColor: theme.palette.oxfordBlue.main,
+        marginTop: 'calc(-0px - var(--padding-MuiList-root))',
+        marginLeft: 'calc(-0px - var(--padding-MuiList-root))',
+        padding: 'var(--padding-MuiList-root)',
+        zIndex: 1,
+        position: 'sticky',
+        top: theme.spacing(0),
+        left: theme.spacing(0),
+
+        '.search-field-wrapper': {
+          '.custom-input-field-box': {
+            '.MuiFormControl-root.custom-text-field': {
+              '.MuiInputBase-root': {
+                borderRadius: `${theme.spacing(0.25)} !important`,
+
+                '&:hover': {
+                  backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.25) !important`,
+
+                  '.MuiOutlinedInput-notchedOutline': {
+                    borderColor: `${theme.palette.primary.main} !important`,
+                  },
+                },
+
+                '&.Mui-focused': {
+                  backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25) !important`,
+
+                  '.MuiOutlinedInput-notchedOutline': {
+                    borderColor: `${theme.palette.secondary.main} !important`,
+                  },
+                },
+              },
+            },
           },
         },
       },

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 // import './HeaderStyle.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
@@ -106,7 +106,7 @@ const Header = ({ className, onBetSlipToggle }) => {
   return (
     <>
       <HeaderWrapper theme={theme} className={`header-section ${className}`}>
-        <div className="header-wrap">
+        <Box className="header-wrap">
           <NavLink to="/" className="brand-logo-box">
             <img src={brandLogoImg} alt="Brand Logo" />
           </NavLink>
@@ -120,7 +120,7 @@ const Header = ({ className, onBetSlipToggle }) => {
             <AuthSection />
           )}
           <AuthModel />
-        </div>
+        </Box>
       </HeaderWrapper>
 
       {isMobileScreen ? <MobileBottomNavbar onBetSlipToggle={onBetSlipToggle} /> : null}

@@ -1,5 +1,6 @@
 import React from 'react';
+import { Box } from '@mui/material';
 
-const ComingSoon = () => <div>&nbsp;</div>;
+const ComingSoon = () => <Box>&nbsp;</Box>;
 
 export default ComingSoon;

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Button, Grid, Typography } from '@mui/material';
+import { Box, Button, Grid, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
@@ -95,24 +95,24 @@ const GameContainer = () => {
 
   //   if (insufficientBalance) {
   //     return (
-  //       <div className="game-container" id='game-container'>
-  //         <div className="iframe-container" ref={iframeRef}>
+  //       <Box className="game-container" id='game-container'>
+  //         <Box className="iframe-container" ref={iframeRef}>
   //           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
   //             You do not have sufficient balance
   //           </Typography>
-  //         </div>
-  //       </div>
+  //         </Box>
+  //       </Box>
   //     )
   //   }
   return (
-    <div className="game-container" id="game-container">
+    <Box className="game-container" id="game-container">
       {loading ||
         (!iframeLoaded && (
-          <div className="game-loader">
+          <Box className="game-loader">
             <SBLoader />
-          </div>
+          </Box>
         ))}
-      <div className="iframe-container" ref={iframeRef}>
+      <Box className="iframe-container" ref={iframeRef}>
         {!gameData?.launch_url && error ? (
           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
             {error || 'This game is currently unavailable'}
@@ -127,9 +127,9 @@ const GameContainer = () => {
             onLoad={() => setIframeLoaded(true)}
           />
         )}
-      </div>
+      </Box>
       {!error && (
-        <div className="game-action-container">
+        <Box className="game-action-container">
           <CustomButtonIcon className="close-btn" onClick={fullScreenHandler}>
             <FullscreenIcon />
           </CustomButtonIcon>
@@ -142,7 +142,7 @@ const GameContainer = () => {
           >
             <CloseXIcon />
           </CustomButtonIcon>
-        </div>
+        </Box>
       )}
       <CustomModalDialog
         open={showConfirm}
@@ -172,7 +172,7 @@ const GameContainer = () => {
           </Grid>
         </Grid>
       </CustomModalDialog>
-    </div>
+    </Box>
   );
 };
 
