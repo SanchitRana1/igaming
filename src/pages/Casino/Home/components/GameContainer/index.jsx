@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Button, Grid, Typography } from '@mui/material';
+import {Box,  Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
@@ -21,11 +21,15 @@ const GameContainer = () => {
   //   const location = useLocation();
   const { gameId, subCategoryId } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
+  const theme = useTheme();
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
   const { userData: userInfo, activeWallet } = useSelector((state) => state.user);
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
+
   const iframeRef = useRef();
   const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [iframeHeigth, setIframeHeigth] = useState('100%');
 
   useEffect(() => {
     const element = document.getElementById('game-container');
@@ -87,6 +91,21 @@ const GameContainer = () => {
     iframeRef.current.requestFullscreen();
   };
 
+  useEffect(() => {
+    window.addEventListener('message', (event) => {
+      const { eventName, data } = event.data || {};
+      if (eventName === 'GAME_CONTAINER_HEIGHT') {
+        setIframeHeigth(data?.gameContainerHeight)
+      }
+    })
+  }, [])
+
+  useEffect(() => {
+    console.log('iframeHeigth', iframeHeigth)
+    if (gameId === '179' && isMobileScreen) setIframeHeigth(iframeHeigth + 2)
+    else setIframeHeigth('100%')
+  }, [gameId, isMobileScreen])
+
   //   useEffect(() => {
   //     if (insufficientBalance) {
   //       openErrorToaster({ message: 'Insufficient Balance' })
@@ -95,34 +114,34 @@ const GameContainer = () => {
 
   //   if (insufficientBalance) {
   //     return (
-  //       <Box className="game-container" id='game-container'>
-  //         <Box className="iframe-container" ref={iframeRef}>
+  //       <div className="game-container" id='game-container'>
+  //         <div className="iframe-container" ref={iframeRef}>
   //           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
   //             You do not have sufficient balance
   //           </Typography>
-  //         </Box>
-  //       </Box>
+  //         </div>
+  //       </div>
   //     )
   //   }
   return (
     <Box className="game-container" id="game-container">
-      {loading ||
-        (!iframeLoaded && (
-          <Box className="game-loader">
-            <SBLoader />
-          </Box>
-        ))}
-      <Box className="iframe-container" ref={iframeRef}>
+    {loading ||
+      (!iframeLoaded && (
+        <Box className="game-loader">
+          <SBLoader />
+        </Box>
+      ))}
+    <Box className="iframe-container" ref={iframeRef}>
         {!gameData?.launch_url && error ? (
           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
             {error || 'This game is currently unavailable'}
           </Typography>
         ) : (
           <iframe
-            src={gameData?.launch_url}
+            src={((gameData?.launch_url?? '')?.replace('https://games-dev.betski.com','http://localhost:3001'))}
             title={t('casino')}
             width="100%"
-            height="100%"
+            height={gameId === '179' && isMobileScreen ? iframeHeigth + 2 : '100%'}
             style={{ display: iframeLoaded ? 'block' : 'none' }}
             onLoad={() => setIframeLoaded(true)}
           />
@@ -140,7 +159,7 @@ const GameContainer = () => {
               navigate('/casino', { replace: true });
             }}
           >
-            <CloseXIcon />
+          <CloseXIcon />
           </CustomButtonIcon>
         </Box>
       )}
