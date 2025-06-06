@@ -41,6 +41,35 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
         gap: theme.spacing(0.75),
         padding: theme.spacing(0.5, 0.75),
 
+        '.live-label': {
+          width: 'fit-content',
+          minHeight: theme.spacing(1.25),
+          backgroundColor: theme.palette.danger.light,
+          borderRadius: theme.spacing(0.25),
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.75),
+          fontWeight: 500,
+          lineHeight: 1,
+          textAlign: 'center',
+          whiteSpace: 'nowrap',
+          padding: theme.spacing(0.25, 0.375),
+          animation: 'blink 3000ms linear infinite',
+
+          '@keyframes blink': {
+            '0%, 100%': {
+              backgroundColor: theme.palette.danger.light,
+            },
+
+            '33.333%': {
+              backgroundColor: theme.palette.danger.main,
+            },
+
+            '66.666%': {
+              backgroundColor: theme.palette.danger.dark,
+            },
+          },
+        },
+
         '.heading-text': {
           color: theme.palette.white.main,
           fontSize: theme.spacing(0.875),
@@ -91,6 +120,7 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
             fontWeight: 600,
             lineHeight: 1.4,
             textAlign: 'left',
+            textTransform: 'capitalize',
           },
 
           '.winner-team-odd-text': {

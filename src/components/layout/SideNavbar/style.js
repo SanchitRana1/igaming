@@ -53,7 +53,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
 
           '&.active': {
             backgroundColor: `${theme.palette.primary.main} !important`,
-            pointerEvents: 'none',
+            // pointerEvents: 'none',
           },
         },
       },

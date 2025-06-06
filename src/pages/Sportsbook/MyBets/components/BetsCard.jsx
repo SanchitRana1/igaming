@@ -128,7 +128,7 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
         </Box>
       </Box>
 
-      {showCashoutBtn && !transaction.cashoutAmount && (
+      {showCashoutBtn && transaction.settlementStatus === 'in_game' && (
         <Box className="card-footer">
           <Box className="btn-box">
             <CustomButton

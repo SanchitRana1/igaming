@@ -92,7 +92,7 @@ const LandingBannerSection = (props) => {
               </Box>
 
               {/* Sports Card */}
-              <Box className="card" onClick={() => navigate('/sports')}>
+              <Box className="card" onClick={() => navigate('/sportsbook')}>
                 <Box className="img-box">
                   <img src={imgSrcSports} alt="Sports" />
                 </Box>
