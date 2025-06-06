@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { Box, InputAdornment, Typography } from '@mui/material';
+import Decimal from 'decimal.js-light';
 // import CustomTextField  from '@components/Common_UI/CustomTextField';
 // import CurrencyIcon from '../../../../UI-kit/CurrencyIcon';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
@@ -48,7 +49,8 @@ const BetField = ({ addStake, index, bet }) => {
           Est. Payout
         </Typography>
         <Typography component="span" className="estimated-payout-text">
-          0.00000 <CurrencyName sx={{ height: 'unset', padding: '0' }} />
+          {new Decimal(Number(bet?.odds)).times(Number(bet.stake)).toString() || 0.0}{' '}
+          <CurrencyName sx={{ height: 'unset', padding: '0' }} />
         </Typography>
       </Box>
     </Box>

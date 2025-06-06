@@ -2,18 +2,23 @@ import React, { useState } from 'react';
 import { Box, InputAdornment, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
+import { useTranslation } from 'react-i18next';
+import i18next from 'i18next';
 import { BetsModalDialogWrapper } from './style';
 import BetsCard from './BetsCard';
+// import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 // import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CopyIcon from '../../../../assets/icons/Copy';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
+import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 
 dayjs.extend(localizedFormat);
 
 const BetsModalDialog = ({ transaction }) => {
   const [copied, setCopied] = useState(false);
+  const { t } = useTranslation();
   const value = transaction.betslipId;
 
   const handleClick = async () => {
@@ -31,10 +36,14 @@ const BetsModalDialog = ({ transaction }) => {
       <Box className="text-wrap">
         <Box className="text-box">
           <Typography variant="h6" className="bet-type-text">
-            Sports
+            {transaction?.Bets[0]?.Sport?.sportName?.[i18next.language]}
           </Typography>
           <Typography variant="h6" className="date-time-text">
-            {`This bet was placed by user on ${dayjs(transaction.createdAt).format('MMM D, YYYY')} at ${dayjs(transaction.createdAt).format('h:mm A')}.`}
+            {t('betPlacedByUser', {
+              userName: transaction.userName,
+              date: dayjs(transaction.createdAt).format('MMM D, YYYY'),
+              time: dayjs(transaction.createdAt).format('h:mm A'),
+            })}
           </Typography>
 
           <CustomTextField
@@ -46,9 +55,11 @@ const BetsModalDialog = ({ transaction }) => {
               startAdornment: <InputAdornment position="start">ID :</InputAdornment>,
               endAdornment: (
                 <InputAdornment position="end">
-                  <CustomButtonIcon onClick={handleClick} className={copied ? 'id-copied' : ''}>
-                    {copied ? <CircleCheckIcon /> : <CopyIcon />}
-                  </CustomButtonIcon>
+                  <CustomTooltip placement="top" title={t('copy')}>
+                    <CustomButtonIcon onClick={handleClick} className={copied ? 'id-copied' : ''}>
+                      {copied ? <CircleCheckIcon /> : <CopyIcon />}
+                    </CustomButtonIcon>
+                  </CustomTooltip>
                 </InputAdornment>
               ),
             }}
@@ -57,7 +68,6 @@ const BetsModalDialog = ({ transaction }) => {
       </Box>
 
       <BetsCard showViewMoreBtn={false} showCashoutBtn={false} transaction={transaction} />
-
       {/* <Box className="btn-box">
         <CustomButton buttonType="primary" fullWidth>
           Place 1 bet in my Bet Slip
