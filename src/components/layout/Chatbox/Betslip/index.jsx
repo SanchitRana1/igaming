@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { Box, Divider } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 // import { BetslipWrapper } from '../style';
 // import CustomRadio from '../../../common-ui/CustomRadio/CustomCheckbox';
 import BetslipAmount from './BetslipAmount';
@@ -26,6 +27,7 @@ const Betslip = () => {
   const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
   const value = isCombo ? 1 : 0;
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const handleTabChange = useCallback(
     (_, newValue) => {
       if (newValue === 1 || newValue === 0) {
@@ -66,7 +68,7 @@ const Betslip = () => {
               <BetSlipCardWrapper className={`bet-slip-card-wrapper ${isCombo ? 'multiple-bets' : ''}`}>
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 ? <OpenBets /> : null}
-                {bets.length === 0 && 'Bet Slip is Empty Start Betting Now!'}
+                {tabValue !== 2 && bets.length === 0 && t('emptyBetSlipText')}
               </BetSlipCardWrapper>
             </Box>
           </Box>

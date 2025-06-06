@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography, Card } from '@mui/material';
-// import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import {
   getCashoutStart,
@@ -23,7 +23,7 @@ const OpenBets = () => {
   const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading } = useSelector(
     (state) => state.sportsbook.myBets
   );
-  // const { t } = useTranslation();
+  const { t } = useTranslation();
   const page = useRef(0);
   const observerTarget = useRef(null);
 
@@ -91,6 +91,8 @@ const OpenBets = () => {
     <OpenBetsCardWrapper className="open-bets-card-wrapper">
       {openBetsLoading ? (
         <OpenBetsLoader />
+      ) : openBets.length === 0 ? (
+        t('emptyBetSlipText')
       ) : (
         openBets.map((transaction) => (
           <Card className="open-bets-card" key={`${transaction?.betslipId}${transaction?.createdAt}`}>

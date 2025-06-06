@@ -49,6 +49,11 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
     // <Card className={`betslip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
     <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
       <Box className="card-header">
+        {outcome?.isLive ? (
+          <Typography component="span" className="live-label">
+            Live
+          </Typography>
+        ) : null}
         <Typography variant="h5" className="heading-text">
           {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
         </Typography>
@@ -72,9 +77,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
           </Typography>
           <Typography component="span" className="winner-team-odd-text">
             {outcome?.status && outcome?.marketStatus === 'active' ? (
-              <>
-                @<OutcomeValue oddValue={outcome?.odds} />
-              </>
+              <OutcomeValue oddValue={outcome?.odds} />
             ) : (
               <LockIcon />
             )}{' '}

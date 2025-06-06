@@ -168,6 +168,9 @@ const en = {
   becomeAnAffiliateBtnText: 'Become An Affiliate',
   becomeAnAffiliateText: 'Become an Affiliate Partner Today! Earn commissions by referring new users to our platform.',
   affiliateLinkBtnText: 'Copy Affiliate Link',
+
+  emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
+  betPlacedByUser: 'This bet was placed by {{userName}} on {{date}} at {{time}}.',
 };
 
 export default en;
