@@ -138,7 +138,7 @@ const GameContainer = () => {
           </Typography>
         ) : (
           <iframe
-            src={((gameData?.launch_url?? '')?.replace('https://games-dev.betski.com','http://localhost:3001'))}
+            src={gameData?.launch_url}
             title={t('casino')}
             width="100%"
             height={gameId === '179' && isMobileScreen ? iframeHeigth + 2 : '100%'}
