@@ -130,6 +130,7 @@ const en = {
   transactionType: 'Transaction Type',
   Authenticate: 'Authentication',
   AllSportsViewAll: 'All Sports',
+  minAge: 'You must be at least 18 years old to play',
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',

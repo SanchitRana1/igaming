@@ -17,9 +17,16 @@ export const fetchAllCurrencyTypesService = () =>
   });
 
 export const getDepositService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.get, `payment/generateAddress?&currencyCode=${payload?.currencyCode}`, payload, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+export const getDepositFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    `payment/generateAddress?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}`,
+    `payment/getUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,
@@ -28,6 +35,13 @@ export const getDepositService = (payload) =>
       },
     }
   );
+export const getDepositSolutionListFiatService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.get, `payment/getSolutions?currencyCode=${payload?.currencyCode}`, payload, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
 
 export const convertActualAmoutService = (payload) =>
   axiosInstanceService(

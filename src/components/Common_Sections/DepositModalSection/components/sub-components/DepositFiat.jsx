@@ -1,84 +1,149 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
+import { Formik, Form } from 'formik';
+import { useDispatch } from 'react-redux';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-import { CommonStyleWrapper, DepositWrapper } from './style';
 import CurrencyAccordion from '../child-components/CurrencyAccordion';
-
-const currencies = [
-  {
-    label: (
-      <>
-        <img src="/assets/images/stock-images/currency-bitcoin-img.webp" alt="Currency" />
-        <span className="btn-text">BTC</span>
-      </>
-    ),
-    value: 'btc',
-  },
-  {
-    label: (
-      <>
-        <img src="/assets/images/stock-images/currency-solana-img.webp" alt="Currency" />
-        <span className="btn-text">Solana</span>
-      </>
-    ),
-    value: 'sol',
-  },
-  {
-    label: (
-      <>
-        <img src="/assets/images/stock-images/currency-sui-img.webp" alt="Currency" />
-        <span className="btn-text">SUI</span>
-      </>
-    ),
-    value: 'sui',
-  },
-  {
-    label: (
-      <>
-        <img src="/assets/images/stock-images/currency-usd-img.webp" alt="Currency" />
-        <span className="btn-text">USD</span>
-      </>
-    ),
-    value: 'usd',
-  },
-];
+import { CommonStyleWrapper, DepositWrapper } from './style';
+import useFiatDeposit from '../../hooks/useFiatDeposit';
+import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
+import { depositFiatvalidationSchema } from '../../schema';
+import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
+import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 
 const DepositFiat = () => {
-  console.log();
+  const {
+    currencyOptions,
+    selectedCurrency,
+    handleFiatDeposit,
+    solutionList,
+    isDepositSolutionListLoading,
+    handleCurrencyChange,
+    selectedSolutionId,
+    setSelectedSolutionId,
+    isDepositFiatLoading,
+  } = useFiatDeposit();
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD' }));
+  }, [selectedCurrency]);
+
+  const initialValues = {
+    currency: selectedCurrency || '',
+    method: selectedSolutionId || '',
+    amount: '',
+  };
+
+  const handleSubmit = (values) => {
+    const payload = {
+      currencyCode: values.currency,
+      amount: values.amount,
+      solutionId: selectedSolutionId,
+    };
+    handleFiatDeposit(payload);
+  };
 
   return (
-    <CommonStyleWrapper className="common-style-wrapper">
-      <DepositWrapper className="deposit-wrapper">
-        <Grid container spacing={1}>
-          <Grid item md={12} sm={12} xs={12} us={12}>
-            <Box className="currency-dropdown-box">
-              <Typography component="label" className="label-text">
-                Deposit Currency
-              </Typography>
-              <CurrencyDropdown btnText="Select Currency" menuItems={currencies} defaultSelected={currencies[2]} />
-            </Box>
-          </Grid>
+    <CommonStyleWrapper>
+      <DepositWrapper>
+        <Formik
+          initialValues={initialValues}
+          enableReinitialize
+          validationSchema={depositFiatvalidationSchema}
+          onSubmit={handleSubmit}
+        >
+          {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
+            <Form>
+              <Grid container spacing={1}>
+                {/* Currency Dropdown */}
+                <Grid item xs={12}>
+                  <Box className="currency-dropdown-box">
+                    <Typography component="label" className="label-text">
+                      Deposit Currency
+                    </Typography>
+                    <CurrencyDropdown
+                      btnText="Select Currency"
+                      menuItems={currencyOptions}
+                      defaultSelected={currencyOptions.find((cur) => cur.value === values.currency)}
+                      onSelect={(option) => {
+                        setFieldValue('currency', option.value);
+                        handleCurrencyChange(option.value);
+                      }}
+                    />
+                    {touched.currency && errors.currency && (
+                      <Typography className="error-text">{errors.currency}</Typography>
+                    )}
+                  </Box>
+                </Grid>
 
-          <Grid item md={12} sm={12} xs={12} us={12}>
-            <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
-              <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Currency" />
-              <Typography variant="body1" className="text">
-                Get extra <Typography component="span">100%</Typography> bonus on minimum of{' '}
-                <Typography component="span">₹1,048.25</Typography> deposit.
-              </Typography>
-            </Box>
-          </Grid>
+                <Grid item xs={12}>
+                  <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
+                    <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Bonus" />
+                    <Typography variant="body1" className="text">
+                      Get extra <Typography component="span">100%</Typography> bonus on minimum of{' '}
+                      <Typography component="span">₹1,048.25</Typography> deposit.
+                    </Typography>
+                  </Box>
+                </Grid>
 
-          <Grid item md={12} sm={12} xs={12} us={12}>
-            <Box className="currency-dropdown-box">
-              <Typography component="label" className="label-text">
-                Deposit Method
-              </Typography>
+                <Grid item xs={12}>
+                  <Box className="currency-dropdown-box">
+                    {selectedSolutionId ? (
+                      <CustomTextField
+                        name="amount"
+                        inputType="textField"
+                        inputLabel="Amount"
+                        // inputSubLabel="0.00000000 BTC"
+                        placeholder="Enter Value"
+                        value={values.amount}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        required
+                        // InputProps={{
+                        //   startAdornment: (
+                        //     <InputAdornment position="start">
+                        //       <Box className="icon-box">
+                        //         <img
+                        //           src="/assets/images/stock-images/currency-bitcoin-img.webp"
+                        //           alt="Currency"
+                        //         />
+                        //       </Box>
+                        //     </InputAdornment>
+                        //   ),
+                        // }}
+                      />
+                    ) : (
+                      <>
+                        <Typography component="label" className="label-text">
+                          Deposit Method
+                        </Typography>
 
-              <CurrencyAccordion />
-            </Box>
-          </Grid>
-        </Grid>
+                        <CurrencyAccordion
+                          solutionList={solutionList}
+                          isLoading={isDepositSolutionListLoading}
+                          setSelectedSolutionId={(id) => {
+                            setSelectedSolutionId(id);
+                            setFieldValue('method', id);
+                          }}
+                        />
+                      </>
+                    )}
+                  </Box>
+                </Grid>
+
+                {selectedSolutionId && (
+                  <Grid item xs={12}>
+                    <CustomButton buttonType="primary" type="submit" disabled={isDepositFiatLoading} fullWidth>
+                      {isDepositFiatLoading ? 'Processing...' : 'Continue to Deposit'}
+                    </CustomButton>
+                  </Grid>
+                )}
+              </Grid>
+            </Form>
+          )}
+        </Formik>
       </DepositWrapper>
     </CommonStyleWrapper>
   );
