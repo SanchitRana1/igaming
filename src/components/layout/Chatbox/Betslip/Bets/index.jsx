@@ -14,8 +14,9 @@ const Bets = ({ tabValue = 0, isCombo = false, boxRef }) => {
     betsCount.current = bets.length;
   }, [bets.length, boxRef]);
 
-  return bets.length
-    ? bets.map((bet, index) => (
+  return bets.length ? (
+    <div ref={boxRef}>
+      {bets.map((bet, index) => (
         <Bet
           key={`${bet?.matchId}${bet?.outcomeId}`}
           outcome={bet}
@@ -23,8 +24,9 @@ const Bets = ({ tabValue = 0, isCombo = false, boxRef }) => {
           isCombo={isCombo}
           outcomeIndex={index}
         />
-      ))
-    : null;
+      ))}
+    </div>
+  ) : null;
 };
 
 export default Bets;
