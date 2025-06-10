@@ -1,32 +1,26 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 
-const CardDepositMethod = () => {
-  console.log();
+const CardDepositMethod = ({ event }) => (
+  <Box className="card-deposit-method" onclick={() => {}}>
+    <Box className="img-box">{event?.logo ? <img src={event?.logo} alt="Deposit Method" /> : null}</Box>
 
-  return (
-    <Box className="card-deposit-method">
-      <Box className="img-box">
-        <img src="/assets/images/stock-images/deposit-methods-img.webp" alt="Deposit Method" />
-      </Box>
-
-      <Box className="text-box">
-        <Typography variant="h5" className="method-name">
-          Method Name
-        </Typography>
-        <Typography variant="h6" className="amount-range">
-          100 - 1000
-        </Typography>
-        <Typography variant="h6" className="eta-text">
-          EAT: 5 min
-        </Typography>
-      </Box>
-
-      <Typography component="span" className="card-label">
-        Label Name
+    <Box className="text-box">
+      <Typography variant="h5" className="method-name">
+        {event?.name}
       </Typography>
+      {/* <Typography variant="h6" className="amount-range">
+          100 - 1000
+        </Typography> */}
+      {/* <Typography variant="h6" className="eta-text">
+          EAT: 5 min
+        </Typography> */}
     </Box>
-  );
-};
+
+    <Typography component="span" className="card-label">
+      {event?.name}
+    </Typography>
+  </Box>
+);
 
 export default CardDepositMethod;

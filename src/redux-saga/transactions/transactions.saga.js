@@ -6,6 +6,8 @@ import {
   getWithdrawRequest,
   convertActualAmoutService,
   getuserTransaction,
+  getDepositFiatService,
+  getDepositSolutionListFiatService,
 } from '@network/services/transactions.service';
 import { notifyError } from '@helpers/helper';
 // import { removeAuthToken } from '@utils/tokenOps';
@@ -37,6 +39,12 @@ import {
   getCasinoTransactionStart,
   getCasinoTransactionFailure,
   getCasinoTransactionSuccess,
+  depositFiatStart,
+  depositFiatSuccess,
+  depositFiatFailure,
+  depositSolutionListFiatStart,
+  depositSolutionListFiatSuccess,
+  depositSolutionListFiatFailure,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
@@ -61,6 +69,50 @@ function* depositWorker(action) {
     notifyError(error);
   }
 }
+function* depositFiatWorker(action) {
+  try {
+    const data = yield getDepositFiatService(action?.payload);
+    if (data) {
+      if (data?.payment_url) {
+        window.open(data?.payment_url, '_blank');
+      }
+      yield put(
+        depositFiatSuccess({
+          data,
+        })
+      );
+    }
+    if (data?.errors) {
+      // removeAuthToken();
+      yield put(depositFiatFailure());
+    }
+  } catch (error) {
+    // removeAuthToken();
+    yield put(depositFiatFailure());
+    notifyError(error);
+  }
+}
+function* depositSolutionListFiatWorker(action) {
+  try {
+    const data = yield getDepositSolutionListFiatService(action?.payload);
+    if (data) {
+      yield put(
+        depositSolutionListFiatSuccess({
+          data,
+        })
+      );
+    }
+    if (data?.errors) {
+      // removeAuthToken();
+      yield put(depositSolutionListFiatFailure());
+    }
+  } catch (error) {
+    // removeAuthToken();
+    yield put(depositSolutionListFiatFailure());
+    notifyError(error);
+  }
+}
+
 function* fetchAllCurrencyWorker() {
   try {
     const data = yield fetchAllCurrencyTypesService();
@@ -133,7 +185,7 @@ function* validateAddressWorker(action) {
     }
   } catch (error) {
     yield put(validateAddressFailure(error));
-    action?.payload?.dispatch(setOpenAuthPopup(true));
+    // action?.payload?.dispatch(setOpenAuthPopup(true));
     openWarningToaster({ message: translateLanguage('AddressValidationFailed') });
   }
 }
@@ -164,6 +216,8 @@ function* transactionWatcher() {
   yield takeEvery(getCasinoTransactionStart.type, userCasinoTransactionWorker);
   yield takeLatest(fetchAllCurrencyStart.type, fetchAllCurrencyWorker);
   yield takeLatest(depositStart.type, depositWorker);
+  yield takeLatest(depositFiatStart.type, depositFiatWorker);
+  yield takeLatest(depositSolutionListFiatStart.type, depositSolutionListFiatWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);
   yield takeLatest(withdrawalRequestStart.type, withdrawalRequestWorker);
   yield takeLatest(convetActualAmountStart.type, convertAmountWorker);
