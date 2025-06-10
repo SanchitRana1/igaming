@@ -65,9 +65,6 @@ const Footer = () => {
                 <img src={footerTextContent.brandLogo} alt="Brand Logo" />
               </NavLink>
 
-              <Typography variant="p" className="footer-text">
-                {footerTextContent.copyrightText}
-              </Typography>
               <Box
                 id="anj-0d7a736b-bcd0-4316-8728-256936808686"
                 data-anj-seal-id="0d7a736b-bcd0-4316-8728-256936808686"
@@ -88,6 +85,9 @@ const Footer = () => {
                   </Typography>
                 ))}
               </Box>
+              <Typography variant="p" className="footer-text">
+                {footerTextContent.copyrightText}
+              </Typography>
             </Box>
           </Box>
         </Box>

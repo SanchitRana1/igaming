@@ -1,7 +1,7 @@
 import React from 'react';
 import ImageIcon from '../../../assets/icons/Image';
 import CasinoIcon from '../../../assets/icons/Casino';
-import SportsIcon from '../../../assets/icons/Sports';
+import NewSportIcon from '../../../assets/icons/New-Sport';
 
 const imgPath = '/assets/images/stock-images/';
 
@@ -13,7 +13,7 @@ const landingPageTextContent = {
     casinoIcon: <CasinoIcon />,
     casinoText: 'Casino',
     imgSrcSports: `${imgPath}landing-banner-img-02.webp`,
-    sportsIcon: <SportsIcon />,
+    sportsIcon: <NewSportIcon />,
     sportsText: 'Sports',
   },
 
@@ -21,14 +21,14 @@ const landingPageTextContent = {
     content: [
       {
         titleText: 'Watch and bet on the biggest events across sports and beyond',
-        btnText: 'Register',
+        btnText: 'Sign Up',
         characterImgSrc: `${imgPath}landing-betski-banner-character-img-01.webp`,
         bgCircle: 'var(--secondaryMain-1000)',
         bgImgSrc: `${imgPath}landing-betski-banner-bg-img-01.webp`,
       },
       {
         titleText: 'Thousands of thrilling games. Thousands of ways to win big.',
-        btnText: 'Register',
+        btnText: 'Sign Up',
         characterImgSrc: `${imgPath}landing-betski-banner-character-img-02.webp`,
         bgCircle: 'var(--primaryMain-1000)',
         bgImgSrc: `${imgPath}landing-betski-banner-bg-img-02.webp`,
