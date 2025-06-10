@@ -24,7 +24,7 @@ const Betslip = () => {
   const quickBet = useSelector((state) => state.sportsbook.betslip.quickBet);
   const tabValue = useSelector((state) => state.sportsbook.betslip.tabValue);
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
-  const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
+  const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
   const value = isCombo ? 1 : 0;
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -53,7 +53,7 @@ const Betslip = () => {
         <>
           <Box className="bet-slip-sub-header">
             <Box className="btn-tabs-box">
-              <NavTabs value={tabValue} handleTabChange={handleTabChange} />
+              <NavTabs value={tabValue} handleTabChange={handleTabChange} isLoggedIn={isLoggedIn} />
             </Box>
 
             <Divider />
@@ -74,7 +74,7 @@ const Betslip = () => {
           </Box>
 
           <Box className="bet-slip-footer">
-            {isCombo && bets.length > 0 ? <StackField /> : null}
+            {tabValue === 1 && bets.length > 0 ? <StackField /> : null}
             <Box className="bet-place-list-text-wrap">
               <BetslipAmount />
             </Box>

@@ -32,7 +32,7 @@ const LandingBannerSliderSection = (props) => {
                           titleText={
                             bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
                           }
-                          btnText="Register"
+                          btnText="Sign Up"
                           characterImgSrc={bannerCard?.mobile_image_url}
                           bgCircle="var(--secondaryMain-1000)"
                           bgImgSrc={bannerCard?.image_url}

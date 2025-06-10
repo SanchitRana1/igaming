@@ -142,7 +142,7 @@ const GameContainer = () => {
             title={t('casino')}
             width="100%"
             height={gameId === '179' && isMobileScreen ? iframeHeigth + 2 : '100%'}
-            style={{ display: iframeLoaded ? 'block' : 'none' }}
+            style={{ display: iframeLoaded ? 'block' : 'none', ...(isMobileScreen ? { border: 'none' } : {}) }}
             onLoad={() => setIframeLoaded(true)}
           />
         )}
