@@ -14,6 +14,10 @@ const initialState = {
   userTransactionLoading: false,
   userTransactionData: [],
   selectedCurrency: null,
+  isDepositFiatLoading: false,
+  paymentURL: null,
+  solutionList: [],
+  isDepositSolutionListLoading: false,
 };
 
 const transactionSlice = createSlice({
@@ -44,6 +48,27 @@ const transactionSlice = createSlice({
     depositFailure: (state) => {
       state.isDepositLoading = false;
       state.payAddress = null;
+    },
+    depositFiatStart: (state) => {
+      state.isDepositFiatLoading = true;
+    },
+    depositFiatSuccess: (state) => {
+      state.isDepositFiatLoading = false;
+    },
+    depositFiatFailure: (state) => {
+      state.isDepositFiatLoading = false;
+      state.paymentURL = null;
+    },
+    depositSolutionListFiatStart: (state) => {
+      state.isDepositSolutionListLoading = true;
+    },
+    depositSolutionListFiatSuccess: (state, action) => {
+      state.isDepositSolutionListLoading = false;
+      state.solutionList = action?.payload?.data?.data || [];
+    },
+    depositSolutionListFiatFailure: (state) => {
+      state.isDepositSolutionListLoading = false;
+      state.solutionList = null;
     },
     resetDeposit: (state) => {
       state.isDepositLoading = false;
@@ -108,7 +133,13 @@ export const {
   fetchAllCurrencyStart,
   fetchAllCurrencySuccess,
   fetchAllCurrencyFailure,
+  depositFiatStart,
+  depositSolutionListFiatStart,
+  depositSolutionListFiatSuccess,
+  depositSolutionListFiatFailure,
   depositStart,
+  depositFiatSuccess,
+  depositFiatFailure,
   depositSuccess,
   depositFailure,
   validateAddressStart,

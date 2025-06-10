@@ -14,6 +14,7 @@ const CurrencyDropdown = ({
   onSelect = () => {},
   showSelectedText = true,
   defaultSelected = null,
+  onBlur = () => {},
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(defaultSelected);
@@ -44,12 +45,16 @@ const CurrencyDropdown = ({
       <CustomButton
         buttonType={buttonType}
         onClick={handleOpen}
+        onBlur={onBlur}
         startIcon={startIcon}
         endIcon={open ? <CaretUpIcon className="dropdown-icon" /> : <CaretDownIcon className="dropdown-icon" />}
         disableRipple
         className={`dropdown-btn ${open ? 'active' : ''}`}
       >
-        <Box className="btn-inner-box">{showSelectedText ? selectedItem?.label || btnText : btnText}</Box>
+        <Box className="btn-inner-box">
+          {selectedItem?.icon && <img src={selectedItem?.icon} alt={selectedItem?.label || ''} />}
+          {showSelectedText ? selectedItem?.label || btnText : btnText}
+        </Box>
       </CustomButton>
 
       <CustomMenu
@@ -74,7 +79,10 @@ const CurrencyDropdown = ({
             onClick={() => handleItemClick(item)}
             className={selectedItem?.value === item.value ? 'active' : ''}
           >
-            {item.label}
+            <>
+              {item?.icon && <img src={item?.icon} alt={item?.label || ''} />}
+              {item.label}
+            </>
           </MenuItem>
         ))}
       </CustomMenu>
