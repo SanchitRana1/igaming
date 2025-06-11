@@ -78,6 +78,7 @@ function* myBetsWorker(action) {
               transactions: data?.rows || [],
               page: action.payload?.page,
               count: data?.count || 0,
+              totalPage: data?.totalPage,
               openBets: !!action.payload?.openBets,
             })
           );
