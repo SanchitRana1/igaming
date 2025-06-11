@@ -6,10 +6,9 @@ import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-
 import { useTranslation } from 'react-i18next';
-import useExternalScript from './hooks/useExternalScript';
-import TrackerWrapper from './ExternalStyle';
+import useExternalScript from '../hooks/useExternalScript';
+import TrackerWrapper from './style';
 
 const SBCallback = (statisticsEventId) => {
   let retryCount = 0;
@@ -49,7 +48,7 @@ const Tracker = ({ matchId = '' }) => {
   }, [matchId, i18n.language]);
 
   return (
-    <TrackerWrapper>
+    <TrackerWrapper className="tracker-wrapper">
       {isMobile ? (
         <Accordion className="tracker-accordion">
           <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1-content" id="panel1-header" />

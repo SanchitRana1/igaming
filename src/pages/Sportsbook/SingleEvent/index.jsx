@@ -6,8 +6,8 @@ import { getSingleEventStart } from '../../../redux-saga/sportsbook/singleEvent/
 import Match from './Match';
 import SingleEventWrapper from './style';
 import BetsTableSection from '../../Casino/BetsTableSection';
-import Tracker from './Tracker';
-import { BackButtonWrapper } from '../../../style';
+import Tracker from './Tracker/Tracker';
+import { BackButtonWrapper, TrackerHolderWrapper } from '../../../style';
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
@@ -33,35 +33,37 @@ const SingleEvent = () => {
   }, [matchId]);
 
   return (
-    <SingleEventWrapper className="single-event-wrapper">
-      <Box className="single-event-page-wrap">
-        <Box className="single-event-section">
-          <Box className="single-event-wrap">
-            <Box className="single-event-box">
-              <Tracker matchId={providerMatchId} />
+    <TrackerHolderWrapper className="tracker-holder-wrapper">
+      <Tracker matchId={providerMatchId} />
 
-              <BackButtonWrapper className="back-btn-wrapper">
-                <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
-                  <ArrowLeftIcon />
-                </CustomButtonIcon>
-                <CustomBreadcrumbs
-                  maxItems={3}
-                  items={[
-                    { label: 'Home', href: '/' },
-                    { label: 'Sportsbook', href: '/sportsbook' },
-                  ]}
-                />
-              </BackButtonWrapper>
+      <SingleEventWrapper className="single-event-wrapper">
+        <Box className="single-event-page-wrap">
+          <Box className="single-event-section">
+            <Box className="single-event-wrap">
+              <Box className="single-event-box">
+                <BackButtonWrapper className="back-btn-wrapper">
+                  <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+                    <ArrowLeftIcon />
+                  </CustomButtonIcon>
+                  <CustomBreadcrumbs
+                    maxItems={3}
+                    items={[
+                      { label: 'Home', href: '/' },
+                      { label: 'Sportsbook', href: '/sportsbook' },
+                    ]}
+                  />
+                </BackButtonWrapper>
 
-              <ScoreCard />
+                <ScoreCard />
 
-              <Match navigate={navigate} />
+                <Match navigate={navigate} />
+              </Box>
             </Box>
           </Box>
         </Box>
-      </Box>
-      <BetsTableSection />
-    </SingleEventWrapper>
+        <BetsTableSection />
+      </SingleEventWrapper>
+    </TrackerHolderWrapper>
   );
 };
 
