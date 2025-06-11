@@ -6,7 +6,6 @@ const TableWrapper = styled(Box)(({ theme }) => ({
 
     '.MuiTableContainer-root': {
       '--table-border-radius': theme.spacing(0.25),
-      maxHeight: '80dvh',
       backgroundColor: theme.palette.cetaceanBlue.main,
       backgroundImage: 'none !important',
       borderRadius: 'var(--table-border-radius)',
