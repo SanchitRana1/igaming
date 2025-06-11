@@ -11,7 +11,6 @@ import { BackButtonWrapper, TrackerHolderWrapper } from '../../../style';
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
-import ScoreCard from '../../../components/Common_Sections/ScoreCardSection';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();
@@ -53,9 +52,6 @@ const SingleEvent = () => {
                     ]}
                   />
                 </BackButtonWrapper>
-
-                <ScoreCard />
-
                 <Match navigate={navigate} />
               </Box>
             </Box>
