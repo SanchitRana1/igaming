@@ -28,9 +28,7 @@ const useTransactions = () => {
   const [transactionType, setTransactionType] = useState('all');
 
   const dispatch = useDispatch();
-  const { loading, transactions } = useSelector((state) => state.sportsbook.myBets);
-
-  const totalPages = transactions?.totalPage || 1;
+  const { loading, transactions, totalPage } = useSelector((state) => state.sportsbook.myBets);
 
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);
   const [numberOfRecords, setNumberOfRecords] = useState(10);
@@ -105,7 +103,7 @@ const useTransactions = () => {
   return {
     activeTab,
     transactions,
-    totalPages,
+    totalPage,
     page,
     loading,
     linkTabs,

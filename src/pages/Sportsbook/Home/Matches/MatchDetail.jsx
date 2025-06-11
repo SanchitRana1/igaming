@@ -14,7 +14,7 @@ import LiveStreamIcon from '../../../../assets/icons/Live-Stream';
 import Markets from './Markets';
 import { navigateToPage } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import CaretLeftIcon from '../../../../assets/icons/Caret-Left';
+// import CaretLeftIcon from '../../../../assets/icons/Caret-Left';
 
 dayjs.extend(relativeTime);
 dayjs.extend(isSameOrAfter);
@@ -74,14 +74,14 @@ const MatchDetail = ({
             <Typography variant="h5" className="odds-team-name">
               {homeTeamName}
             </Typography>
-            <CaretLeftIcon className="odds-arrow-icon" />
+            {/* <CaretLeftIcon className="odds-arrow-icon" /> */}
           </Box>
 
           <Box className="text-box">
             <Typography variant="h5" className="odds-team-name">
               {awayTeamName}
             </Typography>
-            <CaretLeftIcon className="odds-arrow-icon" />
+            {/* <CaretLeftIcon className="odds-arrow-icon" /> */}
           </Box>
         </Box>
 

@@ -4,13 +4,14 @@ import CurrencyNameWrapper from './style';
 
 const CurrencyName = ({ sx }) => {
   const activeWallet = useSelector((state) => state.user.activeWallet);
-  const displayInFiat = useSelector((state) => state.user.displayInFiat);
-  const activeFiatWallet = useSelector((state) => state.user.activeFiatWallet);
+  // const displayInFiat = useSelector((state) => state.user.displayInFiat);
+  // const activeFiatWallet = useSelector((state) => state.user.activeFiatWallet);
   // eslint-disable-next-line react/jsx-no-useless-fragment
   return (
     <CurrencyNameWrapper sx={sx}>
       <img
-        src={(displayInFiat ? activeFiatWallet?.Currency?.symbol : activeWallet?.Currency?.symbol) || ''}
+        // src={(displayInFiat ? activeFiatWallet?.Currency?.symbol : activeWallet?.Currency?.symbol) || ''}
+        src={activeWallet?.Currency?.symbol || ''}
         alt="Currency"
       />
     </CurrencyNameWrapper>

@@ -13,6 +13,7 @@ const initialState = {
   cashoutLoading: false,
   getCashoutLoading: '',
   page: 0,
+  totalPage: 0,
   dateFilter: DATE_FILTER.ALL.val,
   openBets: [],
   openBetsLoading: false,
@@ -52,6 +53,7 @@ const myBetsSlice = createSlice({
       if (!action.payload?.openBets) {
         state.transactions = action.payload?.transactions;
         state.page = action.payload?.page;
+        state.totalPage = action.payload?.totalPage;
         state.count = action.payload?.count;
         if (action.payload?.page === 1 && !state.transactions?.length) {
           state.notFound = true;

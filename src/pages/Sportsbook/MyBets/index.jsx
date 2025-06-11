@@ -15,8 +15,7 @@ const MyBetsSection = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const {
     activeTab,
-    transactions,
-    totalPages,
+    totalPage,
     page,
     loading,
     // renderTransactionTypeList,
@@ -33,7 +32,7 @@ const MyBetsSection = () => {
         content: <TransactionRow type={tab.label} date={date} setDate={setDate} />,
         value: tab.value,
       })),
-    []
+    [linkTabs, date, setDate]
   );
 
   return (
@@ -54,12 +53,7 @@ const MyBetsSection = () => {
             />
           </Box>
 
-          <CustomPagination
-            count={totalPages}
-            page={page}
-            onChange={handlePageChange}
-            disabled={loading || !transactions.length}
-          />
+          <CustomPagination count={totalPage} page={page} onChange={handlePageChange} disabled={loading} />
         </Box>
       </MyBetsWrapper>
     </CommonWrapper>

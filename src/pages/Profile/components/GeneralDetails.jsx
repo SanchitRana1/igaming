@@ -182,6 +182,7 @@ const GeneralDetails = () => {
                     name="countryCode"
                     options={renderCountryData}
                     inputLabel="Country"
+                    required
                   />
                 </Grid>
 
@@ -270,6 +271,7 @@ const GeneralDetails = () => {
                     name="countryCode"
                     options={renderCountryData}
                     inputLabel="Country"
+                    required
                   />
                 </Grid>
 

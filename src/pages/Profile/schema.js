@@ -73,7 +73,7 @@ export const personalDetailsSchema = (t) =>
         new Date(
           new Date().setFullYear(new Date().getFullYear() - 18, new Date().getMonth(), new Date().getDate() + 1)
         ),
-        t('minAge')
+        t('minAge', { age: 18 })
       ),
     gender: yup.string().required(t('isRequired', { name: t('gender') })),
   });
@@ -91,14 +91,12 @@ export const addressSchema = (t) =>
     city: yup
       .string()
       .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('city') }))
-      .required(),
+      .required(t('isRequired', { name: t('city') })),
     zipCode: yup
       .string()
       .matches(/^[A-Za-z0-9\s-]{3,10}$/, t('invalidFormat', { name: t('zipCode') }))
       .required(t('isRequired', { name: t('zipCode') })),
-    // countryCode: yup
-    // 	.string()
-    // 	.required(t('isRequired', { name: t('signupCounty') })),
+    countryCode: yup.string().required(t('isRequired', { name: t('countryCode') })),
   });
 
 export const emailSchema = (t) =>
@@ -120,4 +118,5 @@ export const phoneNumberSchema = (t) =>
       .string()
       .required(t('isRequired', { name: t('phoneNumber') }))
       .matches(/^\d{10}$/, t('invalidPhoneNumber')),
+    countryCode: yup.string().required(t('isRequired', { name: t('countryCode') })),
   });
