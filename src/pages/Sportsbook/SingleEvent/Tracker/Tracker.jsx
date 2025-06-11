@@ -9,6 +9,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useTranslation } from 'react-i18next';
 import useExternalScript from '../hooks/useExternalScript';
 import TrackerWrapper from './style';
+import NewTracker from './index';
 
 const SBCallback = (statisticsEventId) => {
   let retryCount = 0;
@@ -32,6 +33,8 @@ const SBCallback = (statisticsEventId) => {
 };
 
 const Tracker = ({ matchId = '' }) => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const providerMatchId = urlParams.get('providerMatchId');
   const { i18n } = useTranslation();
   useExternalScript(i18n.language);
 
@@ -63,6 +66,7 @@ const Tracker = ({ matchId = '' }) => {
       ) : (
         <Grid className="sports-wizard-wrap">
           <Box className="statistics-content">
+            <NewTracker matchId={providerMatchId} />
             <Box className="statistics__wrap" />
           </Box>
         </Grid>
