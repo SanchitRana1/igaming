@@ -16,6 +16,7 @@ import {
 } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import { singleEventdisableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
+import ScoreCard from '../../../../components/Common_Sections/ScoreCardSection';
 
 const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const { t, i18n } = useTranslation();
@@ -232,14 +233,17 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     [matchMarket?.markets]
   );
   return matchDetails?.currentState !== 'ended' ? (
-    <CustomTabs
-      tabs={linkGamesTab}
-      tabPanels={linkGamesTabPanel}
-      defaultValue={linkGamesTab.length > 0 ? linkGamesTab[0]?.value : '0'}
-      onChange={handleCategoryChange}
-      useButtonTabs
-      loading={marketLoading}
-    />
+    <>
+      <ScoreCard matchDetails={matchDetails} />
+      <CustomTabs
+        tabs={linkGamesTab}
+        tabPanels={linkGamesTabPanel}
+        defaultValue={linkGamesTab.length > 0 ? linkGamesTab[0]?.value : '0'}
+        onChange={handleCategoryChange}
+        useButtonTabs
+        loading={marketLoading}
+      />
+    </>
   ) : (
     <Typography textAlign="center" variant="h6">
       {t('MATCH_ENDED')}

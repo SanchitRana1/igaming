@@ -1,12 +1,16 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Box, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import ScoreCardWrapper from './style';
+import { getEventTeams } from '../../../helpers/sportsBookHelper';
 
-const ScoreCard = () => {
-  console.log();
+const ScoreCard = ({ matchDetails }) => {
+  const parsedScore = typeof matchDetails?.score === 'string' ? JSON.parse(matchDetails?.score) : matchDetails?.score;
+  const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(matchDetails?.teams), [matchDetails?.teams]);
 
+  const periods = parsedScore?.periods || [];
+  console.log('parsedScore', parsedScore);
   return (
-    <ScoreCardWrapper classname="score-card-wrapper">
+    <ScoreCardWrapper className="score-card-wrapper">
       <Box className="score-card-section">
         <Box className="score-card-wrap">
           <Box className="score-card-box">
@@ -15,47 +19,67 @@ const ScoreCard = () => {
                 <TableHead>
                   <TableRow>
                     <TableCell>
-                      <Stack direction="row">Heading</Stack>
+                      <Stack direction="row">{matchDetails?.currentState}</Stack>
                     </TableCell>
-                    <TableCell>
-                      <Stack direction="row">1st</Stack>
-                    </TableCell>
-                    <TableCell>
-                      <Stack direction="row">2nd</Stack>
-                    </TableCell>
-                    <TableCell>
-                      <Stack direction="row">3rd</Stack>
-                    </TableCell>
+                    {periods?.map((info, index) => (
+                      <TableCell key={index}>
+                        <Stack direction="row">{info?.matchStatusCode?.split(' ')?.[0]}</Stack>
+                      </TableCell>
+                    ))}
+                    {parsedScore?.ft && (
+                      <TableCell>
+                        <Stack direction="row">Final</Stack>
+                      </TableCell>
+                    )}
+                    {!parsedScore && (
+                      <TableCell>
+                        <Stack direction="row">Final</Stack>
+                      </TableCell>
+                    )}
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   <TableRow>
                     <TableCell>
-                      <Stack direction="row">Team Name 1</Stack>
+                      <Stack direction="row">{homeTeamName}</Stack>
                     </TableCell>
-                    <TableCell>
-                      <Stack direction="row">4</Stack>
-                    </TableCell>
-                    <TableCell>
-                      <Stack direction="row">6</Stack>
-                    </TableCell>
-                    <TableCell>
-                      <Stack direction="row">8</Stack>
-                    </TableCell>
+                    {periods.map((period, idx) => (
+                      <TableCell key={idx}>
+                        <Stack direction="row">{period.homeScore}</Stack>
+                      </TableCell>
+                    ))}
+                    {parsedScore?.ft && (
+                      <TableCell>
+                        <Stack direction="row" className="highlighted-score">
+                          {parsedScore.ft.split(':')[0]}
+                        </Stack>
+                      </TableCell>
+                    )}
+                    {!parsedScore && (
+                      <TableCell>
+                        <Stack direction="row" className="highlighted-score">
+                          -
+                        </Stack>
+                      </TableCell>
+                    )}
                   </TableRow>
+
                   <TableRow>
                     <TableCell>
-                      <Stack direction="row">Team Name 2</Stack>
+                      <Stack direction="row">{awayTeamName}</Stack>
                     </TableCell>
-                    <TableCell>
-                      <Stack direction="row">5</Stack>
-                    </TableCell>
-                    <TableCell>
-                      <Stack direction="row">7</Stack>
-                    </TableCell>
-                    <TableCell>
-                      <Stack direction="row">9</Stack>
-                    </TableCell>
+                    {periods.map((period, idx) => (
+                      <TableCell key={idx}>
+                        <Stack direction="row">{period.awayScore}</Stack>
+                      </TableCell>
+                    ))}
+                    {!parsedScore && (
+                      <TableCell>
+                        <Stack direction="row" className="highlighted-score">
+                          -
+                        </Stack>
+                      </TableCell>
+                    )}
                   </TableRow>
                 </TableBody>
               </Table>
