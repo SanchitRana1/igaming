@@ -8,7 +8,6 @@ const ScoreCard = ({ matchDetails }) => {
   const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(matchDetails?.teams), [matchDetails?.teams]);
 
   const periods = parsedScore?.periods || [];
-  console.log('parsedScore', parsedScore);
   return (
     <ScoreCardWrapper className="score-card-wrapper">
       <Box className="score-card-section">
