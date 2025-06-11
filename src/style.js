@@ -106,8 +106,37 @@ const BackButtonWrapper = styled(Box)(({ theme }) => ({
     justifyContent: 'flex-start',
     alignItems: 'center',
     gap: theme.spacing(0.75),
-    margin: `${theme.spacing(0)} auto ${theme.spacing(1.75)} `,
+    margin: `${theme.spacing(0)} auto ${theme.spacing(1.75)}`,
   },
 }));
 
-export { MainLayoutWrapper, OddsButtonWrapper, BackButtonWrapper };
+const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
+  width: '100%',
+  maxWidth: '100%',
+  display: 'flex',
+  // justifyContent: 'flex-start',
+  // alignItems: 'flex-start',
+  flexDirection: 'row-reverse',
+  gap: theme.spacing(2),
+  margin: `${theme.spacing(0)} auto`,
+
+  '.tracker-wrapper': {
+    width: theme.spacing(18.75),
+    minWidth: theme.spacing(18.75),
+    position: 'sticky',
+    top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
+  },
+
+  [theme.breakpoints.down('xl')]: {
+    flexDirection: 'column',
+
+    '.tracker-wrapper': {
+      width: '100%',
+      minWidth: '100%',
+      position: 'static',
+      top: 'unset',
+    },
+  },
+}));
+
+export { MainLayoutWrapper, OddsButtonWrapper, BackButtonWrapper, TrackerHolderWrapper };
