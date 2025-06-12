@@ -67,7 +67,7 @@ const BetsModalDialog = ({ transaction }) => {
         </Box>
       </Box>
 
-      <BetsCard showViewMoreBtn={false} showCashoutBtn={false} transaction={transaction} />
+      <BetsCard showViewMoreBtn={false} showCashoutBtn={false} transaction={transaction} showAllBets />
       {/* <Box className="btn-box">
         <CustomButton buttonType="primary" fullWidth>
           Place 1 bet in my Bet Slip

@@ -1,6 +1,7 @@
-import React from 'react';
-import { Box, Typography } from '@mui/material';
+import React, { useMemo } from 'react';
+import { Box, Divider, Typography } from '@mui/material';
 import dayjs from 'dayjs';
+import Decimal from 'decimal.js-light';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -9,14 +10,28 @@ import i18n from '../../../../translation';
 
 dayjs.extend(localizedFormat);
 
-const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = true, transaction, handleCashout }) => {
-  console.log();
+const BetsCard = ({
+  openCashoutModal,
+  showViewMoreBtn = true,
+  showCashoutBtn = true,
+  transaction,
+  handleCashout,
+  showAllBets = false,
+}) => {
+  const totalOdd = useMemo(() => {
+    let totalOdds = 1;
+    transaction?.Bets?.forEach((bet) => {
+      const odd = new Decimal(bet?.outcome?.odd || 1);
+      totalOdds = new Decimal(totalOdds).times(odd);
+    });
+    return totalOdds.toFixed(3);
+  }, [transaction]);
 
   return (
     <BetsCardWrapper className="bets-card">
       <Box className="card-header">
         <Typography variant="h5" className="heading-text">
-          {`${dayjs(transaction?.Bets[0]?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`}
+          {`${dayjs(transaction?.createdAt).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`}
         </Typography>
         {showViewMoreBtn && (
           <CustomButton
@@ -43,7 +58,7 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
               1st Set
             </Typography>
             <Typography component="span" className="result-text">
-              Winner
+              {transaction?.Bets.length <= 1 ? 'Single' : 'Multi'}
             </Typography>
           </Box>
           {/* <Typography variant="h6" className="cashout-date-time-text">
@@ -54,41 +69,67 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
           </Typography> */}
         </Box>
 
-        <Box className="cashout-teams-name-wrap">
-          <Box className="cashout-teams-name-box">
-            <Box className="text-box">
-              <Typography variant="h5" className="cashout-team-name">
-                {transaction?.Bets[0]?.homeTeam?.teamName?.[i18n?.language] || ''}
+        {showAllBets ? (
+          transaction?.Bets?.map((bet) => (
+            <Box className="bet-wrap">
+              <Divider className="heading-text">{bet?.Market?.marketName?.[i18n.language]}</Divider>
+              <Typography variant="h5" className="heading-text">
+                {bet?.Sport?.sportName[i18n.language]}
               </Typography>
+              <Typography variant="h5" className="heading-text">
+                {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`}
+              </Typography>
+
+              <Box className="cashout-teams-name-wrap">
+                <Box className="cashout-teams-name-box">
+                  <Box className="text-box">
+                    <Typography variant="h5" className="cashout-team-name">
+                      {bet?.homeTeam?.teamName?.[i18n?.language] || ''}
+                    </Typography>
+                  </Box>
+
+                  <Box className="text-box">
+                    <Typography variant="h5" className="cashout-team-name">
+                      {bet?.awayTeam?.teamName?.[i18n?.language] || ''}
+                    </Typography>
+                  </Box>
+                </Box>
+
+                <Box className="cashout-scores-wrap">
+                  <Box className="cashout-score-box">
+                    <Typography variant="h6" className="score-text highlighted-score">
+                      {bet?.outcome?.odd}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+            </Box>
+          ))
+        ) : (
+          <Box className="cashout-teams-name-wrap">
+            <Box className="cashout-teams-name-box">
+              <Box className="text-box">
+                <Typography variant="h5" className="cashout-team-name">
+                  {transaction?.Bets[0]?.homeTeam?.teamName?.[i18n?.language] || ''}
+                </Typography>
+              </Box>
+
+              <Box className="text-box">
+                <Typography variant="h5" className="cashout-team-name">
+                  {transaction?.Bets[0]?.awayTeam?.teamName?.[i18n?.language] || ''}
+                </Typography>
+              </Box>
             </Box>
 
-            <Box className="text-box">
-              <Typography variant="h5" className="cashout-team-name">
-                {transaction?.Bets[0]?.awayTeam?.teamName?.[i18n?.language] || ''}
-              </Typography>
+            <Box className="cashout-scores-wrap">
+              <Box className="cashout-score-box">
+                <Typography variant="h6" className="score-text highlighted-score">
+                  {transaction?.Bets[0]?.outcome?.odd}
+                </Typography>
+              </Box>
             </Box>
           </Box>
-
-          <Box className="cashout-scores-wrap">
-            <Box className="cashout-score-box">
-              <Typography variant="h6" className="score-text">
-                2
-              </Typography>
-              <Typography variant="h6" className="score-text">
-                4
-              </Typography>
-            </Box>
-
-            <Box className="cashout-score-box">
-              <Typography variant="h6" className="score-text highlighted-score">
-                4
-              </Typography>
-              <Typography variant="h6" className="score-text highlighted-score">
-                8
-              </Typography>
-            </Box>
-          </Box>
-        </Box>
+        )}
 
         <Box className="cashout-list-text-wrap">
           <Box className="text-box">
@@ -96,7 +137,8 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
               Odds
             </Typography>
             <Typography component="span" className="text-right text-highlight">
-              {transaction?.Bets[0]?.outcome?.odd}
+              {/* {transaction?.Bets[0]?.outcome?.odd} */}
+              {totalOdd}
             </Typography>
           </Box>
 

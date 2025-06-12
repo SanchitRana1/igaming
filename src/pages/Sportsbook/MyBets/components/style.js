@@ -124,12 +124,24 @@ const BetsCardWrapper = styled(Card)(({ theme }) => ({
           },
         },
       },
+      '.bet-wrap': {
+        '.heading-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+        },
+      },
 
       '.cashout-teams-name-wrap': {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         gap: theme.spacing(0.5),
+        marginTop: theme.spacing(1.5),
 
         '.cashout-teams-name-box': {
           height: '100%',
