@@ -123,7 +123,7 @@ const MatchDetail = ({
         </Box>
       </Box>
 
-      {!gridView ? (
+      {gridView ? (
         <Box className="three-view-wrap">
           {matchDetails?.matchMarkets?.map((item, idx) => (
             <Box key={idx} className={`three-view-box three-view-count-${idx + 1}`}>
