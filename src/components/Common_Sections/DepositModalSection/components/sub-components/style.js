@@ -355,34 +355,53 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       color: theme.palette.coolGrey.main,
       fontSize: theme.spacing(0.875),
       fontWeight: 500,
-      lineHeight: 1.4,
+      lineHeight: 1.2,
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: theme.spacing(0.25),
 
       '&.highlight, .highlight': {
         color: theme.palette.white.main,
         fontSize: theme.spacing(0.875),
         fontWeight: 500,
-        lineHeight: 1.4,
+        lineHeight: 1.2,
       },
 
       '&.highlight-danger, .highlight-danger': {
         color: theme.palette.danger.light,
         fontSize: theme.spacing(0.875),
         fontWeight: 500,
-        lineHeight: 1.4,
+        lineHeight: 1.2,
       },
 
       '&.highlight-success, .highlight-success': {
         color: theme.palette.success.light,
         fontSize: theme.spacing(0.875),
         fontWeight: 500,
-        lineHeight: 1.4,
+        lineHeight: 1.2,
       },
 
       '&.highlight-warning, .highlight-warning': {
         color: theme.palette.warning.light,
         fontSize: theme.spacing(0.875),
         fontWeight: 500,
-        lineHeight: 1.4,
+        lineHeight: 1.2,
+      },
+
+      '.highlight, .highlight-danger, .highlight-success, .highlight-warning': {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: theme.spacing(0.25),
+      },
+
+      img: {
+        width: theme.spacing(1.125),
+        minWidth: theme.spacing(1.125),
+        height: theme.spacing(1.125),
+        objectFit: 'contain',
+        objectPosition: 'center',
       },
     },
   },

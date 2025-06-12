@@ -304,7 +304,7 @@ const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
 
   // ICON SECONDARY BUTTON START
   '&.icon-secondary-btn': {
-    '--secondary-btn-text': `${theme.palette.white.main} !important`,
+    '--secondary-btn-text': `${theme.palette.oxfordBlue.main} !important`,
     backgroundColor: `${theme.palette.secondary.main} !important`,
     color: 'var(--secondary-btn-text) !important',
 

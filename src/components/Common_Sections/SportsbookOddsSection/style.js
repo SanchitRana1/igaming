@@ -45,17 +45,17 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
         '.sportsbook-odds-grid': {
           display: 'grid',
           gridTemplateColumns: 'repeat(12, 1fr)',
-          gridTemplateRows: 'repeat(3, 1fr)',
+          gridTemplateRows: 'auto auto auto',
           gap: theme.spacing(0.5),
           padding: theme.spacing(1),
 
           '.odds-match-about-box': {
             display: 'flex',
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             alignItems: 'flex-start',
             flexDirection: 'column',
             gap: theme.spacing(0.125),
-            gridColumn: 'span 3 / span 3',
+            gridColumn: 'span 4 / span 4',
 
             span: {
               color: theme.palette.vistaBlue.main,
@@ -110,35 +110,13 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
             },
           },
 
-          '.odds-market-name-box': {
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gridColumn: 'span 9 / span 9',
-            gridColumnStart: '4',
-            gap: theme.spacing(1),
-            overflow: 'hidden',
-
-            '.odds-market-name': {
-              color: theme.palette.vistaBlue.main,
-              fontSize: theme.spacing(0.75),
-              fontWeight: 500,
-              lineHeight: 1.4,
-              textAlign: 'center',
-            },
-
-            '.MuiDivider-root': {
-              borderColor: theme.palette.darkElectricBlue.main,
-              flexGrow: 1,
-            },
-          },
-
           '.odds-teams-name-wrap': {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             gridColumn: 'span 4 / span 4',
             gridRow: 'span 2 / span 2',
+            gridColumnStart: '1',
             gridRowStart: '2',
             gap: theme.spacing(0.5),
 
@@ -233,9 +211,33 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
             },
           },
 
+          '.odds-market-name-box': {
+            minHeight: theme.spacing(1.125),
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gridColumn: 'span 7 / span 7',
+            gridColumnStart: '5',
+            gridRowStart: '1',
+            gap: theme.spacing(0.5),
+            overflow: 'hidden',
+
+            '.odds-market-name': {
+              color: theme.palette.vistaBlue.main,
+              fontSize: theme.spacing(0.75),
+              fontWeight: 500,
+              lineHeight: 1.4,
+              textAlign: 'center',
+            },
+
+            '.MuiDivider-root': {
+              borderColor: theme.palette.darkElectricBlue.main,
+              flexGrow: 1,
+            },
+          },
+
           '.odds-btn-box': {
             display: 'flex',
-            justifyContent: 'space-between',
             alignItems: 'center',
             gridColumn: 'span 7 / span 7',
             gridRow: 'span 2 / span 2',
@@ -284,6 +286,62 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
             '.markets-count-btn': {
               minHeight: 'unset !important',
               padding: `${theme.spacing(0.125, 0.375)} !important`,
+            },
+          },
+
+          '.three-view-wrap': {
+            display: 'grid',
+            gridTemplateColumns: 'repeat(12, 1fr)',
+            gridTemplateRows: 'auto',
+            gap: theme.spacing(0.5),
+            gridColumn: 'span 7 / span 7',
+            gridRow: 'span 3 / span 3',
+            gridColumnStart: '5',
+            gridRowStart: '1',
+
+            '.three-view-box': {
+              display: 'flex',
+              flexDirection: 'column',
+              gap: theme.spacing(0.5),
+
+              '&.three-view-count-1': {
+                gridColumn: 'span 4 / span 4',
+              },
+
+              '&.three-view-count-2': {
+                gridColumn: 'span 4 / span 4',
+                gridColumnStart: '5',
+              },
+
+              '&.three-view-count-3': {
+                gridColumn: 'span 4 / span 4',
+                gridColumnStart: '9',
+              },
+
+              '.odds-market-name-box': {
+                gridColumn: 'span 4 / span 4',
+                marginBottom: 'auto',
+              },
+
+              '.odds-btn-box': {
+                height: '100%',
+                flexDirection: 'column',
+                gridColumn: 'span 4 / span 4',
+                gridRow: 'span 2 / span 2',
+                gridRowStart: '2',
+
+                '.base-btn': {
+                  height: '100%',
+                  justifyContent: 'space-between !important',
+                  alignItems: 'center !important',
+                  flexDirection: 'row !important',
+                  gap: theme.spacing(0.5),
+
+                  '&.locked-market-btn': {
+                    justifyContent: 'center !important',
+                  },
+                },
+              },
             },
           },
         },
@@ -345,7 +403,7 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
       '.sportsbook-odds-wrap': {
         '.sportsbook-odds-box': {
           '.sportsbook-odds-grid': {
-            gridTemplateRows: 'repeat(6, 1fr)',
+            gridTemplateRows: 'auto auto auto auto auto auto',
 
             '&:not(:last-child)': {
               borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
@@ -355,17 +413,17 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
               gridColumn: 'span 11 / span 11',
             },
 
-            '.odds-market-name-box': {
-              gridColumn: 'span 12 / span 12',
-              gridColumnStart: '1',
-              gridRowStart: '4',
-            },
-
             '.odds-teams-name-wrap': {
               gridColumn: 'span 12 / span 12',
               gridRow: 'span 2 / span 2',
               gridColumnStart: '1',
               gridRowStart: '2',
+            },
+
+            '.odds-market-name-box': {
+              gridColumn: 'span 12 / span 12',
+              gridColumnStart: '1',
+              gridRowStart: '4',
             },
 
             '.odds-btn-box': {
@@ -379,6 +437,34 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
               gridColumnStart: '12',
               gridRowStart: '1',
               gridRowEnd: '2',
+            },
+
+            '.three-view-wrap': {
+              gridTemplateRows: 'auto auto auto',
+              gap: theme.spacing(1),
+              gridColumn: 'span 12 / span 12',
+              gridRow: 'span 2 / span 2',
+              gridColumnStart: '1',
+              gridRowStart: '4',
+              gridRowEnd: '7',
+
+              '.three-view-box': {
+                '&.three-view-count-1': {
+                  gridColumn: 'span 12 / span 12',
+                },
+
+                '&.three-view-count-2': {
+                  gridColumn: 'span 12 / span 12',
+                },
+
+                '&.three-view-count-3': {
+                  gridColumn: 'span 12 / span 12',
+                },
+
+                '.odds-btn-box': {
+                  flexDirection: 'row',
+                },
+              },
             },
           },
         },

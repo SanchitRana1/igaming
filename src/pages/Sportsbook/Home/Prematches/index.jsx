@@ -13,6 +13,9 @@ import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import GridThreeIcon from '../../../../assets/icons/Grid-Three';
+import GridSingleIcon from '../../../../assets/icons/Grid-Single';
 // import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 // import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
@@ -95,12 +98,15 @@ const Prematches = ({ matchesRef }) => {
               Pre Matches
             </Typography>
           </Box>
-          {/* <Box className="heading-btn-box">
-            <CustomButton buttonType="textButton" onClick={handleGridView}>
-              Grid
-            </CustomButton>
-            <PopularFilter/>
-            </Box> */}
+          <Box className="heading-btn-box">
+            <CustomButtonIcon buttonType="tertiary">
+              <GridThreeIcon />
+            </CustomButtonIcon>
+            <CustomButtonIcon buttonType="tertiary">
+              <GridSingleIcon />
+            </CustomButtonIcon>
+            {/* <PopularFilter/> */}
+          </Box>
         </Box>
 
         <Box className="games-categories-tabs-wrap">

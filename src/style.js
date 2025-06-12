@@ -114,8 +114,8 @@ const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
   maxWidth: '100%',
   display: 'flex',
-  // justifyContent: 'flex-start',
-  // alignItems: 'flex-start',
+  justifyContent: 'flex-start',
+  alignItems: 'flex-start',
   flexDirection: 'row-reverse',
   gap: theme.spacing(2),
   margin: `${theme.spacing(0)} auto`,
@@ -127,12 +127,13 @@ const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
     top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
   },
 
-  [theme.breakpoints.down('xl')]: {
+  [theme.breakpoints.down('lg')]: {
     flexDirection: 'column',
 
     '.tracker-wrapper': {
       width: '100%',
       minWidth: '100%',
+      margin: `${theme.spacing(0)} auto`,
       position: 'static',
       top: 'unset',
     },
