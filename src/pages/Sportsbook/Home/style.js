@@ -26,6 +26,8 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
       '.tabs-wrapper': {
         '.tabs-box': {
           '.MuiTabs-root': {
+            width: '100% !important',
+
             '.MuiButtonBase-root.MuiTab-root': {
               width: `${theme.spacing(6.25)} !important`,
               justifyContent: 'flex-end !important',

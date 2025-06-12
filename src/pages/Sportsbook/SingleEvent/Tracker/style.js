@@ -5,6 +5,7 @@ const TrackerWrapper = styled(Box)(({ theme }) => ({
   maxHeight: '100dvh',
   backgroundColor: theme.palette.oxfordBlue.main,
   borderRadius: theme.spacing(0.5),
+  overflow: 'hidden',
 }));
 
 export default TrackerWrapper;

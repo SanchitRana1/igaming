@@ -123,25 +123,22 @@ const MatchDetail = ({
         </Box>
       </Box>
 
-      {/* <Box className="odds-btn-box">
-                           <BetPlaceButton text={homeTeamName} value={4.6} />
-                           <BetPlaceButton text={awayTeamName} value={3.4} />
-                         </Box> */}
-      {/* <Box className="odds-btn-box"> */}
-
-      {gridView ? (
-        matchDetails?.matchMarkets.map((item, idx) => (
-          <Markets key={idx} match={matchDetails} market={item} betStatus={betStatus} isLive={isLive} />
-        ))
+      {!gridView ? (
+        <Box className="three-view-wrap">
+          {matchDetails?.matchMarkets?.map((item, idx) => (
+            <Box key={idx} className={`three-view-box three-view-count-${idx + 1}`}>
+              <Markets match={matchDetails} market={item} betStatus={betStatus} isLive={isLive} />
+            </Box>
+          ))}
+        </Box>
       ) : (
         <Markets
           match={matchDetails}
-          market={matchDetails?.matchMarkets[0] || matchDetails?.matchMarkets}
+          market={matchDetails?.matchMarkets?.[0] || matchDetails?.matchMarkets}
           betStatus={betStatus}
           isLive={isLive}
         />
       )}
-      {/* </Box>  */}
 
       <Box
         className="odds-markets-count-box"
