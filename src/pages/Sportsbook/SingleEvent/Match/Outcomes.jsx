@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import Outcome from './Outcome';
-import LockIcon from '../../../../assets/icons/Lock';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { OddsButtonWrapper } from '../../../../style';
 
@@ -27,8 +26,8 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
             ))
           : Array.from({ length: 2 }).map((_, i) => (
               <React.Fragment key={i}>
-                <CustomButton buttonType="quaternary" disabled fullWidth>
-                  <LockIcon />
+                <CustomButton buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
+                  Suspended
                 </CustomButton>
               </React.Fragment>
             ))}

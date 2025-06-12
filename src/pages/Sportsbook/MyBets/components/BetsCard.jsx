@@ -16,7 +16,7 @@ const BetsCard = ({ openCashoutModal, showViewMoreBtn = true, showCashoutBtn = t
     <BetsCardWrapper className="bets-card">
       <Box className="card-header">
         <Typography variant="h5" className="heading-text">
-          {`${dayjs(transaction.createdAt).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`}
+          {`${dayjs(transaction?.Bets[0]?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`}
         </Typography>
         {showViewMoreBtn && (
           <CustomButton

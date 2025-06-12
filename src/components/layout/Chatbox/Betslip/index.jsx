@@ -24,6 +24,7 @@ const Betslip = () => {
   const quickBet = useSelector((state) => state.sportsbook.betslip.quickBet);
   const tabValue = useSelector((state) => state.sportsbook.betslip.tabValue);
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
+  const betPlaced = useSelector((state) => state.sportsbook.betslip.betPlaced);
   const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
   const value = isCombo ? 1 : 0;
   const dispatch = useDispatch();
@@ -68,7 +69,7 @@ const Betslip = () => {
               <BetSlipCardWrapper className={`bet-slip-card-wrapper ${isCombo ? 'multiple-bets' : ''}`}>
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 ? <OpenBets /> : null}
-                {tabValue !== 2 && bets.length === 0 && t('emptyBetSlipText')}
+                {tabValue !== 2 && !betPlaced && bets.length === 0 && t('emptyBetSlipText')}
               </BetSlipCardWrapper>
             </Box>
           </Box>

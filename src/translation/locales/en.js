@@ -4,6 +4,7 @@ const en = {
   submit: 'Submit',
   enterText: 'Enter {{name}}',
   isRequired: '{{name}} is required',
+  minAge: 'Minimum age of {{age}} years is required',
   // authentication
   emailUserName: 'Email/Username',
   invalidCredentials: 'Invalid Credentials',
@@ -98,6 +99,7 @@ const en = {
   profileUpdatedSuccessfully: 'Profile updated successfully',
   address: 'Address',
   zipCode: 'Zip Code',
+  countryCode: 'Country Code',
   confirmEmail: 'Confirm Email',
   phoneNumber: 'Phone Number',
   city: 'City',
@@ -130,7 +132,6 @@ const en = {
   transactionType: 'Transaction Type',
   Authenticate: 'Authentication',
   AllSportsViewAll: 'All Sports',
-  minAge: 'You must be at least 18 years old to play',
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',
