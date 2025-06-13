@@ -41,6 +41,7 @@ const CustomMenuDropdown = ({
         return;
       }
       setSelectedItem?.(menuItem);
+      onMenuItemClick?.(menuItem);
     }
     handleClose();
   };

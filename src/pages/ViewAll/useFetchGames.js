@@ -28,7 +28,7 @@ const useFetchGames = (t) => {
       categoriesGames?.CasinoGames?.reduce((acc, item) => {
         acc[item.casinoProviderId] = {
           value: item.casinoProviderId,
-          title: item.CasinoProvider.name.en,
+          title: item.CasinoProvider?.name?.en,
         };
         return acc;
       }, {}) || []

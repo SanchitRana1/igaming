@@ -13,12 +13,16 @@ import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import GridSingleIcon from '../../../../assets/icons/Grid-Single';
+import GridThreeIcon from '../../../../assets/icons/Grid-Three';
+import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 // import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 
 const LiveMatches = ({ matchesRef }) => {
   const dispatch = useDispatch();
   const { sportId } = useParams();
-
+  const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { liveMatches, liveMatchesLoading, liveMatchesCurrentPage, liveMatchesTabChangeLoading, liveMatchesTotalPage } =
     useSelector((state) => state.sportsbook.matches);
@@ -43,6 +47,10 @@ const LiveMatches = ({ matchesRef }) => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
   }, [selectedSport]);
+
+  const handleGridView = (viewType) => {
+    dispatch(setGridView(viewType));
+  };
 
   const handleSportOnChange = (index, value) => {
     dispatch(liveMatchesTabChangeLoadingStart());
@@ -90,6 +98,17 @@ const LiveMatches = ({ matchesRef }) => {
             <Typography variant="h2" className="heading-text">
               Live
             </Typography>
+          </Box>
+          <Box className="heading-btn-box">
+            <CustomButtonIcon buttonType="tertiary" onClick={() => handleGridView(!gridView)}>
+              {gridView ? <GridSingleIcon /> : <GridThreeIcon />}
+            </CustomButtonIcon>
+            {/* <CustomButtonIcon buttonType="tertiary" onClick={() => handleGridView(false)}>
+              <GridSingleIcon />
+            </CustomButtonIcon> */}
+            {/* <CustomButtonIcon buttonType="tertiary">
+              <PopularFilter menuItems={uniqueMarkets} labelText='' onSelect={handleSelectMarketView} />
+            </CustomButtonIcon> */}
           </Box>
         </Box>
 

@@ -16,28 +16,70 @@ import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import GridThreeIcon from '../../../../assets/icons/Grid-Three';
 import GridSingleIcon from '../../../../assets/icons/Grid-Single';
-// import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
+import { setGridView, setSelectMarketView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
+import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 // import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
 const Prematches = ({ matchesRef }) => {
   const dispatch = useDispatch();
   const { sportId } = useParams();
-
   const [selectedSport, setSelectedSport] = useState(null);
-  // const gridView = useSelector((state) => state.sportsbook.setting.gridView);
-
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { topSportMatches, topSportMatchesLoading, preMatchesTabChangeLoading, currentPage, totalPage } = useSelector(
     (state) => state.sportsbook.matches
   );
   const { allSports } = useSelector((state) => state.sportsbook.sport);
   const filterAllSports = allSports.filter((sport) => sport.starting_soon_match_count > 0);
-  // const filterMarketsOption = topSportMatches.filter(({matches}) => matches.matchMarkets ||matches.matchMarkets[0].matchMarket.name?.env > 0);
+  const gridView = useSelector((state) => state.sportsbook.setting.gridView);
+  const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
 
+  const uniqueMarketMap = new Map();
+
+  topSportMatches?.forEach((event) => {
+    event?.matches?.forEach((match) => {
+      match?.matchMarkets?.forEach((info) => {
+        const name = info?.matchMarket?.marketName?.en;
+        const id = info?.matchMarket?.marketId;
+
+        if (name && !uniqueMarketMap.has(name)) {
+          uniqueMarketMap.set(name, {
+            value: id,
+            title: name,
+          });
+        }
+      });
+    });
+  });
+
+  const uniqueMarkets = [{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())];
+  const getFilteredMatches = () => {
+    if (!selectedMarketView) return topSportMatches;
+
+    return topSportMatches
+      ?.map((event) => {
+        const filteredMatches = event?.matches
+          ?.map((match) => {
+            const filteredMarkets = match?.matchMarkets?.filter(
+              (info) => info?.matchMarket?.marketId === selectedMarketView
+            );
+
+            return filteredMarkets?.length ? { ...match, matchMarkets: filteredMarkets } : null;
+          })
+          .filter(Boolean);
+
+        return filteredMatches?.length ? { ...event, matches: filteredMatches } : null;
+      })
+      .filter(Boolean);
+  };
+
+  const filteredSportMatches = useMemo(getFilteredMatches, [topSportMatches, selectedMarketView]);
   // const totalPages = Math.ceil((totalPage || 0) / 3);
-  //  const handleGridView = () => {
-  //   dispatch(setGridView(!gridView));
-  //   }
+  const handleGridView = (viewType) => {
+    dispatch(setGridView(viewType));
+  };
+  const handleSelectMarketView = (marketId) => {
+    dispatch(setSelectMarketView(marketId));
+  };
   useEffect(() => {
     if (filterAllSports.length && !selectedSport) {
       setSelectedSport(filterAllSports[0].sportId);
@@ -80,7 +122,7 @@ const Prematches = ({ matchesRef }) => {
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({
-        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} isLive={false} />,
+        content: <Matches matches={filteredSportMatches} loading={topSportMatchesLoading} isLive={false} />,
         value: cat.sportId,
       })),
     [filterAllSports, topSportMatches, topSportMatchesLoading]
@@ -99,13 +141,22 @@ const Prematches = ({ matchesRef }) => {
             </Typography>
           </Box>
           <Box className="heading-btn-box">
-            <CustomButtonIcon buttonType="tertiary">
-              <GridThreeIcon />
+            <CustomButtonIcon buttonType="tertiary" onClick={() => handleGridView(!gridView)}>
+              {gridView ? <GridSingleIcon /> : <GridThreeIcon />}
             </CustomButtonIcon>
-            <CustomButtonIcon buttonType="tertiary">
+            <PopularFilter
+              menuItems={uniqueMarkets}
+              labelText=""
+              onSelect={handleSelectMarketView}
+              buttonContent="All"
+            />
+
+            {/* <CustomButtonIcon buttonType="tertiary" onClick={() => handleGridView(false)}>
               <GridSingleIcon />
-            </CustomButtonIcon>
-            {/* <PopularFilter/> */}
+            </CustomButtonIcon> */}
+            {/* <CustomButtonIcon buttonType="tertiary">
+              <PopularFilter menuItems={uniqueMarkets} labelText='' onSelect={handleSelectMarketView} />
+            </CustomButtonIcon> */}
           </Box>
         </Box>
 
