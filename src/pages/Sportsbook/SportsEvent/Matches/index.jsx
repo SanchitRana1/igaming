@@ -86,7 +86,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                         expanded={!!expandedPanels[tournamentPanelId]}
                         onChange={() => handleToggle(tournamentPanelId, tournament, true)}
                         titleText={tournament?.tournamentName?.[i18n.language]}
-                        count={tournament?.matchCount}
+                        // count={tournament?.matchCount}
                         accordionContent={
                           isLoading ? (
                             <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>

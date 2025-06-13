@@ -71,7 +71,7 @@ const Matches = ({ matches = [], filterType, isLive }) => {
                         loadMoreButtonLoading={match?.loadMoreBtnLoading}
                       />
                     }
-                    count={match?.totalCount}
+                    // count={match?.totalCount}
                   />
                 </React.Fragment>
               );

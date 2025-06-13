@@ -35,6 +35,7 @@ const AuthStep = () => {
                 onBlur={handleBlur}
                 error={error?.userNameExist}
                 helperText={error?.userNameExist && t('alreadyExist', { name: t('username') })}
+                required
               />
               <CustomTextField
                 inputType="textField"
@@ -54,6 +55,7 @@ const AuthStep = () => {
                 onBlur={handleBlur}
                 error={error?.emailExist}
                 helperText={error?.emailExist && t('alreadyExist', { name: t('email') })}
+                required
               />
               <CustomTextField
                 inputType="passwordField"
@@ -63,6 +65,7 @@ const AuthStep = () => {
                 value={values?.password}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                required
               />
 
               <CustomTextField

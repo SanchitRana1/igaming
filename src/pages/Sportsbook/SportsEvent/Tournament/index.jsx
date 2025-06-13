@@ -48,7 +48,7 @@ const Tournament = () => {
         key={tournament?.tournamentId}
         panelId={`panel_country_${tournament?.tournamentId}`}
         titleText={tournament?.tournamentName?.[i18n.language]}
-        count={tournament?.matchCount}
+        // count={tournament?.matchCount}
         accordionContent={
           <>
             {matches.map((event) => (

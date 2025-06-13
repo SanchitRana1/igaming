@@ -46,7 +46,21 @@ const MatchDetail = ({
   const parsedScore = typeof matchScore === 'string' ? JSON.parse(matchScore) : matchScore;
   const navigate = useNavigate();
   return (
-    <Box className="sportsbook-odds-grid">
+    <Box
+      className="sportsbook-odds-grid"
+      sx={{ cursor: 'pointer' }}
+      onClick={() =>
+        navigateToPage(
+          '/sportsbook/event',
+          {
+            matchId,
+            isLive,
+            providerMatchId,
+          },
+          navigate
+        )
+      }
+    >
       <Box className="odds-match-about-box">
         {isLive ? (
           <Box className="status-box">

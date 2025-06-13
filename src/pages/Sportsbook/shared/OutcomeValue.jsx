@@ -9,7 +9,7 @@ const OutcomeValue = ({ oddValue }) => {
 
   // eslint-disable-next-line react/jsx-no-useless-fragment
   return (
-    <Typography component="span" className="odds-value-text">
+    <Typography component="span" className="odds-value-text" fontWeight="bold">
       {oddConverted}
     </Typography>
   );
