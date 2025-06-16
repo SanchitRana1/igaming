@@ -73,6 +73,7 @@ const transactionSlice = createSlice({
     resetDeposit: (state) => {
       state.isDepositLoading = false;
       state.payAddress = null;
+      state.selectedCurrency = null;
     },
     validateAddressStart: (state) => {
       state.validateAddressLoading = true;

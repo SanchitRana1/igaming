@@ -42,6 +42,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
   const [withdrawCurrency, setWithdrawCurrency] = useState('');
+  const [networkOptions, setNetworkOptions] = useState([]);
 
   const currencyOptions =
     allCurrencyTypes?.map((item) => ({
@@ -80,7 +81,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
       navigate('/account/profile');
       return;
     }
-    if (values?.currencyCode) {
+    if (values?.currencyCode && values?.networkCode) {
       dispatch(depositStart(values));
     }
   };
@@ -114,15 +115,38 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     }
   };
 
-  const handleCurrency = (currencyCode) => {
-    if (currencyCode === selectedCurrency) {
-      return;
+  const getNetworkOptionsByCurrencyCode = (currencyCode) => {
+    const selected = allCurrencyTypes?.find((c) => c.code === currencyCode);
+    if (!selected) return [];
+
+    if (selected.CurrencyNetworks?.length > 0) {
+      return selected.CurrencyNetworks.map((n) => ({
+        label: n.name,
+        value: n.code,
+        icon: n.symbol,
+      }));
     }
-    if (currencyCode !== selectedCurrency && payAddress) {
-      dispatch(depositStart({ currencyCode: selectedCurrency }));
-    }
+
+    return [
+      {
+        label: selected.name,
+        value: selected.code,
+        icon: selected.symbol,
+      },
+    ];
+  };
+
+  const handleCurrency = (currencyCode, setFieldValue) => {
+    if (currencyCode === selectedCurrency) return;
+
+    // if (currencyCode !== selectedCurrency && payAddress) {
+    //   dispatch(depositStart({ currencyCode }));
+    // }
+
+    const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
+    setNetworkOptions(filteredNetworks);
+    setFieldValue('networkCode', filteredNetworks?.[0]?.value);
     dispatch(setSelectedCurrencyStart(currencyCode));
-    setShowCurrencyModal(false);
   };
 
   const NumberFieldValidation = (event) => {
@@ -159,6 +183,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     selectedCurrency,
 
     currencyOptions,
+    networkOptions,
     activeTab,
     linkTabs,
     linkTabPanels,
