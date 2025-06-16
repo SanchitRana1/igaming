@@ -18,7 +18,7 @@ const Withdraw = () => {
 
   const {
     currencyOptions,
-    // networkOptions,
+    networkOptions,
     allCurrenyTypesLoading,
     getActualAmount,
     convertedAmount,
@@ -28,11 +28,12 @@ const Withdraw = () => {
     NumberFieldValidation,
     withdrawCurrency,
     setWithdrawCurrency,
+    handleCurrency,
   } = usePaymentTransactionsHooks({ getCoutry });
 
   const initialValues = {
-    cryptoCurrencyCode: selectedCurrency || currencyOptions?.[0]?.value || '',
-    // networkCode: networkOptions?.[0]?.value || '',
+    cryptoCurrencyCode: selectedCurrency || '',
+    networkCode: networkOptions?.[0]?.value || '',
     withdrawalAddress: '',
     withdrawalAmount: '',
     actualAmount: '',
@@ -62,6 +63,7 @@ const Withdraw = () => {
                       onSelect={(option) => {
                         setFieldValue('cryptoCurrencyCode', option.value);
                         setWithdrawCurrency(option.value);
+                        handleCurrency(option.value, setFieldValue);
                       }}
                     />
                     {touched.cryptoCurrencyCode && errors.cryptoCurrencyCode && (
@@ -70,7 +72,7 @@ const Withdraw = () => {
                   </Box>
                 </Grid>
 
-                {/* <Grid item xs={12}>
+                <Grid item xs={12}>
                   <Box className="network-dropdown-box">
                     <Typography component="label" className="label-text">
                       {t('Choose Coin Network')}
@@ -78,14 +80,14 @@ const Withdraw = () => {
                     <CurrencyDropdown
                       btnText="Select Network"
                       menuItems={networkOptions}
-                      defaultSelected={networkOptions?.find(n => n.value === values.networkCode)}
+                      defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
                       onSelect={(option) => setFieldValue('networkCode', option.value)}
                     />
                     {touched.networkCode && errors.networkCode && (
                       <Typography className="error-text">{errors.networkCode}</Typography>
                     )}
                   </Box>
-                </Grid> */}
+                </Grid>
 
                 <Grid item xs={12}>
                   <CustomTextField

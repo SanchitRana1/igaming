@@ -147,7 +147,7 @@ export const convertCurrency = ({
 
 export const currencyConversion = ({ amount, activeWallet, activeFiatWallet, convertToCrypto = false }) => {
   let tempAmount = Number(amount);
-  if (!activeWallet && !activeFiatWallet) {
+  if (!activeWallet || !activeFiatWallet) {
     return tempAmount;
   }
   if (convertToCrypto) {

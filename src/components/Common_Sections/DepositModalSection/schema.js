@@ -11,9 +11,7 @@ export const withdrawValidationSchema = (t) =>
   yup.object().shape({
     cryptoCurrencyCode: yup.string().required(() => t('Withdraw Currency is required')),
 
-    // networkCode: yup
-    //   .string()
-    //   .required(() => t('Withdraw Network is required')),
+    networkCode: yup.string().required(() => t('Withdraw Network is required')),
 
     withdrawalAddress: yup.string().required(() => t('Withdraw Address is required')),
 
@@ -24,7 +22,7 @@ export const withdrawValidationSchema = (t) =>
       .required(() => t('Withdraw Amount is required'))
       .nullable(),
 
-    actualAmount: yup.string().required(() => t('Withdraw Actual Amount is required')),
+    // actualAmount: yup.string().required(() => t('Withdraw Actual Amount is required')),
   });
 
 export const depositInitialValues = {
@@ -41,7 +39,7 @@ export const depositFiatvalidationSchema = yup.object().shape({
 export const depositValidationSchema = (t) =>
   yup.object().shape({
     currencyCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
-    // networkCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
+    networkCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
 
     // amount: yup
     //   .number()

@@ -117,7 +117,8 @@ const DepositCrypto = () => {
                       onSelect={(option) => {
                         setFieldValue('currencyCode', option.value);
                         setFieldTouched('currencyCode', true);
-                        handleCurrency(option.value);
+                        handleCurrency(option.value, setFieldValue);
+                        setFieldValue('networkCode', '', false);
                       }}
                     />
                     {touched.currencyCode && errors.currencyCode && (
@@ -126,7 +127,7 @@ const DepositCrypto = () => {
                   </Box>
                 </Grid>
 
-                {/* <Grid item xs={12} md={6}>
+                <Grid item xs={12} md={6}>
                   <Box className="network-dropdown-box">
                     <Typography component="label" className="label-text">
                       {t('Choose Coin Network')}
@@ -134,17 +135,12 @@ const DepositCrypto = () => {
                     <CurrencyDropdown
                       btnText="Select Network"
                       menuItems={networkOptions}
-                      defaultSelected={networkOptions?.find(n => n.value === values.networkCode)}
-                      onSelect={(option) => {
-                        setFieldValue('networkCode', option.value);
-                        setFieldTouched('networkCode', true);
-                      }}
+                      defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
+                      onSelect={(option) => setFieldValue('networkCode', option.value)}
                     />
-                    {touched.networkCode && errors.networkCode && (
-                      <Typography className="error-text">{errors.networkCode}</Typography>
-                    )}
+                    {errors.networkCode && <Typography className="error-text">{errors.networkCode}</Typography>}
                   </Box>
-                </Grid> */}
+                </Grid>
 
                 <Grid item xs={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
