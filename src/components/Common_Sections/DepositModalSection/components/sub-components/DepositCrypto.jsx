@@ -27,6 +27,7 @@ const DepositCrypto = () => {
     selectedCurrency,
     handleCopyCode,
     handleCurrency,
+    handleNetworkCurrency,
   } = usePaymentTransactionsHooks({ getCoutry });
 
   const depositInitialValues = {
@@ -45,7 +46,7 @@ const DepositCrypto = () => {
           validationSchema={depositValidationSchema(t)}
           onSubmit={(values) => handleDeposit(values)}
         >
-          {({ values, setFieldValue, setFieldTouched, touched, errors }) => (
+          {({ values, setFieldValue, setFieldTouched, validateForm, touched, errors }) => (
             <Form autoComplete="off">
               <Box className="multi-currencies-box">
                 {currencyOptions.slice(0, 3).map((currency) => (
@@ -54,10 +55,10 @@ const DepositCrypto = () => {
                     chipType={currency.value === values.currencyCode ? 'secondary' : 'primary'}
                     avatar={<img src={currency.icon} alt={currency.label} />}
                     label={currency.label}
-                    onClick={() => {
-                      setFieldValue('currencyCode', currency.value);
-                      setFieldTouched('currencyCode', true);
-                      handleCurrency(currency.value);
+                    onClick={async () => {
+                      setFieldTouched('currencyCode', true, false);
+                      await handleCurrency(currency.value, values, setFieldValue);
+                      await validateForm();
                     }}
                   />
                 ))}
@@ -95,10 +96,10 @@ const DepositCrypto = () => {
                         btnText="Add here"
                         menuItems={currencyOptions}
                         showSelectedText={false}
-                        onSelect={(option) => {
-                          setFieldValue('currencyCode', option.value);
-                          setFieldTouched('currencyCode', true);
-                          handleCurrency(option.value);
+                        onSelect={async (option) => {
+                          setFieldTouched('currencyCode', true, false);
+                          await handleCurrency(option.value, values, setFieldValue);
+                          await validateForm();
                         }}
                       />
                     </Box>
@@ -110,37 +111,42 @@ const DepositCrypto = () => {
                     <Typography component="label" className="label-text">
                       {t('Deposit Currency')}
                     </Typography>
+
                     <CurrencyDropdown
                       btnText="Select Currency"
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
-                      onSelect={(option) => {
-                        setFieldValue('currencyCode', option.value);
-                        setFieldTouched('currencyCode', true);
-                        handleCurrency(option.value, setFieldValue);
-                        setFieldValue('networkCode', '', false);
+                      onSelect={async (option) => {
+                        setFieldTouched('currencyCode', true, false);
+                        await handleCurrency(option.value, values, setFieldValue);
+                        await validateForm();
                       }}
                     />
+
                     {touched.currencyCode && errors.currencyCode && (
                       <Typography className="error-text">{errors.currencyCode}</Typography>
                     )}
                   </Box>
                 </Grid>
 
-                <Grid item xs={12} md={6}>
-                  <Box className="network-dropdown-box">
-                    <Typography component="label" className="label-text">
-                      {t('Choose Coin Network')}
-                    </Typography>
-                    <CurrencyDropdown
-                      btnText="Select Network"
-                      menuItems={networkOptions}
-                      defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
-                      onSelect={(option) => setFieldValue('networkCode', option.value)}
-                    />
-                    {errors.networkCode && <Typography className="error-text">{errors.networkCode}</Typography>}
-                  </Box>
-                </Grid>
+                {networkOptions.length > 0 && (
+                  <Grid item xs={12} md={6}>
+                    <Box className="network-dropdown-box">
+                      <Typography component="label" className="label-text">
+                        {t('Choose Coin Network')}
+                      </Typography>
+                      <CurrencyDropdown
+                        btnText="Select Network"
+                        menuItems={networkOptions}
+                        defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
+                        onSelect={(option) => {
+                          handleNetworkCurrency(option.value, values, setFieldValue);
+                        }}
+                      />
+                      {errors.networkCode && <Typography className="error-text">{errors.networkCode}</Typography>}
+                    </Box>
+                  </Grid>
+                )}
 
                 <Grid item xs={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>

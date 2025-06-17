@@ -39,8 +39,7 @@ export const depositFiatvalidationSchema = yup.object().shape({
 export const depositValidationSchema = (t) =>
   yup.object().shape({
     currencyCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
-    networkCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),
-
+    networkCode: yup.string().nullable(),
     // amount: yup
     //   .number()
     //   .typeError('Must be a number')
