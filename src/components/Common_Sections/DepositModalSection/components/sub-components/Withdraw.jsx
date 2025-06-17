@@ -23,16 +23,16 @@ const Withdraw = () => {
     getActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
-    selectedCurrency,
+    // selectedCurrency,
     userWallets,
     NumberFieldValidation,
     withdrawCurrency,
     setWithdrawCurrency,
-    handleCurrency,
+    handleWithdrawCurrency,
   } = usePaymentTransactionsHooks({ getCoutry });
 
   const initialValues = {
-    cryptoCurrencyCode: selectedCurrency || '',
+    cryptoCurrencyCode: '',
     networkCode: networkOptions?.[0]?.value || '',
     withdrawalAddress: '',
     withdrawalAmount: '',
@@ -61,9 +61,9 @@ const Withdraw = () => {
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions?.find((c) => c.value === values.cryptoCurrencyCode)}
                       onSelect={(option) => {
-                        setFieldValue('cryptoCurrencyCode', option.value);
+                        setFieldValue('cryptoCurrencyCode', option.value, true);
                         setWithdrawCurrency(option.value);
-                        handleCurrency(option.value, setFieldValue);
+                        handleWithdrawCurrency(option.value, setFieldValue);
                       }}
                     />
                     {touched.cryptoCurrencyCode && errors.cryptoCurrencyCode && (

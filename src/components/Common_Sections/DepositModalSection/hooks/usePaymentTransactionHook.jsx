@@ -46,7 +46,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
 
   const currencyOptions =
     allCurrencyTypes?.map((item) => ({
-      label: item?.name,
+      label: item?.code,
       value: item?.code,
       icon: item?.symbol,
     })) || [];
@@ -81,8 +81,12 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
       navigate('/account/profile');
       return;
     }
-    if (values?.currencyCode && values?.networkCode) {
-      dispatch(depositStart(values));
+    if (values?.currencyCode) {
+      if (values?.networkCode) {
+        dispatch(depositStart({ currencyCode: values?.networkCode }));
+      } else {
+        dispatch(depositStart({ currencyCode: values?.currencyCode }));
+      }
     }
   };
 
@@ -128,15 +132,15 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     }
 
     return [
-      {
-        label: selected.name,
-        value: selected.code,
-        icon: selected.symbol,
-      },
+      // {
+      //   label: selected.name,
+      //   value: selected.code,
+      //   icon: selected.symbol,
+      // },
     ];
   };
 
-  const handleCurrency = (currencyCode, setFieldValue) => {
+  const handleWithdrawCurrency = (currencyCode, setFieldValue) => {
     if (currencyCode === selectedCurrency) return;
 
     // if (currencyCode !== selectedCurrency && payAddress) {
@@ -147,6 +151,29 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     setNetworkOptions(filteredNetworks);
     setFieldValue('networkCode', filteredNetworks?.[0]?.value);
     dispatch(setSelectedCurrencyStart(currencyCode));
+  };
+  const handleCurrency = async (currencyCode, values, setFieldValue) => {
+    if (currencyCode === selectedCurrency) return;
+    const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
+    setNetworkOptions(filteredNetworks);
+
+    await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
+
+    if (payAddress) {
+      await setFieldValue('currencyCode', currencyCode, false);
+      dispatch(setSelectedCurrencyStart(currencyCode));
+      dispatch(depositStart({ ...values, currencyCode, networkCode: filteredNetworks?.[0]?.value || '' }));
+    } else {
+      dispatch(setSelectedCurrencyStart(currencyCode));
+    }
+  };
+
+  const handleNetworkCurrency = (currentCode, values, setFieldValue) => {
+    if (!currentCode || currentCode === values?.networkCode) return;
+    if (currentCode !== values?.networkCode && payAddress) {
+      setFieldValue('networkCode', currentCode);
+      dispatch(depositStart({ currencyCode: currentCode || '' }));
+    }
   };
 
   const NumberFieldValidation = (event) => {
@@ -167,9 +194,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   };
 
   useEffect(() => {
-    if (activeTab === 1) {
-      dispatch(resetDeposit());
-    }
+    dispatch(resetDeposit());
   }, [activeTab, dispatch]);
 
   return {
@@ -192,7 +217,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
 
     setShowCurrencyModal,
     setWithdrawCurrency,
-
+    handleWithdrawCurrency,
     handleCurrency,
     handleDeposit,
     handleCheckDeposit,
@@ -201,6 +226,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     handleCopyCode,
     handleTabChange,
     NumberFieldValidation,
+    handleNetworkCurrency,
     userWallets,
   };
 };
