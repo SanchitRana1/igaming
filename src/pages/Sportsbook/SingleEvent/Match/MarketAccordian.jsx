@@ -6,7 +6,7 @@ import Outcomes from './Outcomes';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 
 const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column, marketName, specifier, index }) => {
-  const isOutcomesLocked = isAllOutcomesLocked(market.outcome);
+  const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
   const formattedOutcomes = getFormattedOutcomes(market.outcome, is2Column, true, specifier);
   const panelId = `panel_SportsbookMarkets_${index}`;
   const [expandedPanels, setExpandedPanels] = useState([panelId]);

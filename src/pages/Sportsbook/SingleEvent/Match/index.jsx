@@ -7,10 +7,10 @@ import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotF
 
 const Match = ({ navigate }) => {
   const { t } = useTranslation();
-  const singleEvent = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
-  const singleEventMarket = useSelector((state) => state.sportsbook.singleEvent.singleEventMarket);
-  const loading = useSelector((state) => state.sportsbook.singleEvent.loading);
-  const marketIds = useSelector((state) => state.sportsbook.singleEvent.marketIds);
+  const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
+  const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
+  const loading = useSelector((state) => state?.sportsbook?.singleEvent?.loading);
+  const marketIds = useSelector((state) => state?.sportsbook?.singleEvent?.marketIds);
   return (
     <Box className="match-market-wrap">
       {!loading ? (
