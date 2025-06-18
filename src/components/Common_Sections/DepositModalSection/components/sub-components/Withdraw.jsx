@@ -79,25 +79,27 @@ const Withdraw = () => {
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
-                  <Box className="network-dropdown-box">
-                    <Typography component="label" className="label-text">
-                      {t('Choose Coin Network')}
-                    </Typography>
-                    <CurrencyDropdown
-                      btnText="Select Network"
-                      menuItems={networkOptions}
-                      defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
-                      onSelect={(option) => {
-                        setFieldValue('networkCode', option.value, true);
-                        setFieldTouched('networkCode', true, true);
-                      }}
-                    />
-                    {touched.networkCode && errors.networkCode && (
-                      <Typography className="error-text">{errors.networkCode}</Typography>
-                    )}
-                  </Box>
-                </Grid>
+                {networkOptions?.length > 0 && (
+                  <Grid item xs={12}>
+                    <Box className="network-dropdown-box">
+                      <Typography component="label" className="label-text">
+                        {t('Choose Coin Network')}
+                      </Typography>
+                      <CurrencyDropdown
+                        btnText="Select Network"
+                        menuItems={networkOptions}
+                        defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
+                        onSelect={(option) => {
+                          setFieldValue('networkCode', option.value, true);
+                          setFieldTouched('networkCode', true, true);
+                        }}
+                      />
+                      {touched.networkCode && errors.networkCode && (
+                        <Typography className="error-text">{errors.networkCode}</Typography>
+                      )}
+                    </Box>
+                  </Grid>
+                )}
 
                 <Grid item xs={12}>
                   <CustomTextField

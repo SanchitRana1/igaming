@@ -10,9 +10,7 @@ export const initialValues = {
 export const withdrawValidationSchema = (t) =>
   yup.object().shape({
     cryptoCurrencyCode: yup.string().required(t('Currency is required')),
-
-    networkCode: yup.string().required(() => t('Withdraw Network is required')),
-
+    networkCode: yup.string().nullable(),
     withdrawalAddress: yup.string().required(() => t('Withdraw Address is required')),
 
     withdrawalAmount: yup

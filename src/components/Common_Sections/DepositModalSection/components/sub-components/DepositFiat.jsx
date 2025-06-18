@@ -6,10 +6,10 @@ import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 import useFiatDeposit from '../../hooks/useFiatDeposit';
-import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import { depositFiatvalidationSchema } from '../../schema';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
+import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 
 const DepositFiat = () => {
   const {

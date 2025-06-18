@@ -15,6 +15,7 @@ const initialState = {
   userTransactionData: [],
   selectedCurrency: null,
   isDepositFiatLoading: false,
+  isWithDrawFiatLoading: false,
   paymentURL: null,
   solutionList: [],
   isDepositSolutionListLoading: false,
@@ -58,6 +59,23 @@ const transactionSlice = createSlice({
     depositFiatFailure: (state) => {
       state.isDepositFiatLoading = false;
       state.paymentURL = null;
+    },
+    withDrawFiatStart: (state) => {
+      state.isWithDrawFiatLoading = true;
+    },
+    withDrawFiatSuccess: (state, action) => {
+      state.isWithDrawFiatLoading = false;
+      state.paymentURL = action?.payload?.data?.payout_url || null;
+    },
+    withDrawFiatFailure: (state) => {
+      state.isWithDrawFiatLoading = false;
+      state.paymentURL = null;
+    },
+    resetFiat: (state) => {
+      state.isWithDrawFiatLoading = false;
+      state.paymentURL = null;
+      state.solutionList = [];
+      state.isDepositSolutionListLoading = false;
     },
     depositSolutionListFiatStart: (state) => {
       state.isDepositSolutionListLoading = true;
@@ -141,6 +159,9 @@ export const {
   depositStart,
   depositFiatSuccess,
   depositFiatFailure,
+  withDrawFiatSuccess,
+  withDrawFiatFailure,
+  withDrawFiatStart,
   depositSuccess,
   depositFailure,
   validateAddressStart,
@@ -160,6 +181,7 @@ export const {
   getCasinoTransactionStart,
   setSelectedCurrencyStart,
   resetDeposit,
+  resetFiat,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;
