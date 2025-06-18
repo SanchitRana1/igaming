@@ -35,6 +35,19 @@ export const getDepositFiatService = (payload) =>
       },
     }
   );
+export const getwithdrawFiatService = (payload) =>
+  axiosInstanceService(
+    METHOD_TYPES.get,
+    `payment/withdrawUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}`,
+    payload,
+    {
+      server: microServices.SERVICE_URL_1,
+      cacheConfigs: {
+        cache: false,
+      },
+    }
+  );
+
 export const getDepositSolutionListFiatService = (payload) =>
   axiosInstanceService(METHOD_TYPES.get, `payment/getSolutions?currencyCode=${payload?.currencyCode}`, payload, {
     server: microServices.SERVICE_URL_1,
