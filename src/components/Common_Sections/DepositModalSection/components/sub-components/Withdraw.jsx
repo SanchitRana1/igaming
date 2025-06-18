@@ -2,12 +2,14 @@ import React, { useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { useFormikContext, Formik, Form } from 'formik';
 import { useTranslation } from 'react-i18next';
+
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import ExclamationCircleIcon from '../../../../../assets/icons/Exclamation-Circle';
 import AlertIcon from '../../../../../assets/icons/Alert';
+
 import { CommonStyleWrapper, WithdrawWrapper } from './style';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
@@ -23,7 +25,6 @@ const Withdraw = () => {
     getActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
-    // selectedCurrency,
     userWallets,
     NumberFieldValidation,
     withdrawCurrency,
@@ -32,13 +33,18 @@ const Withdraw = () => {
   } = usePaymentTransactionsHooks({ getCoutry });
 
   const initialValues = {
-    cryptoCurrencyCode: '',
+    cryptoCurrencyCode: withdrawCurrency || '',
     networkCode: networkOptions?.[0]?.value || '',
     withdrawalAddress: '',
     withdrawalAmount: '',
     actualAmount: '',
   };
+
   const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === withdrawCurrency);
+  const availableAmount = Number(filteredWallets?.[0]?.totalAmount || 0);
+  const currencyIcon =
+    filteredWallets?.[0]?.Currency?.symbol || '/assets/images/stock-images/currency-bitcoin-img.webp';
+
   return (
     <CommonStyleWrapper className="common-style-wrapper">
       <WithdrawWrapper className="withdraw-wrapper">
@@ -46,9 +52,9 @@ const Withdraw = () => {
           enableReinitialize
           initialValues={initialValues}
           validationSchema={withdrawValidationSchema(t)}
-          onSubmit={(values) => handleWithdrawSubmit(values)}
+          onSubmit={handleWithdrawSubmit}
         >
-          {({ values, setFieldValue, handleChange, handleBlur, touched, errors }) => (
+          {({ values, setFieldValue, handleChange, handleBlur, setFieldTouched, touched, errors }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
                 <Grid item xs={12}>
@@ -62,6 +68,7 @@ const Withdraw = () => {
                       defaultSelected={currencyOptions?.find((c) => c.value === values.cryptoCurrencyCode)}
                       onSelect={(option) => {
                         setFieldValue('cryptoCurrencyCode', option.value, true);
+                        setFieldTouched('cryptoCurrencyCode', true, true);
                         setWithdrawCurrency(option.value);
                         handleWithdrawCurrency(option.value, setFieldValue);
                       }}
@@ -81,7 +88,10 @@ const Withdraw = () => {
                       btnText="Select Network"
                       menuItems={networkOptions}
                       defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
-                      onSelect={(option) => setFieldValue('networkCode', option.value)}
+                      onSelect={(option) => {
+                        setFieldValue('networkCode', option.value, true);
+                        setFieldTouched('networkCode', true, true);
+                      }}
                     />
                     {touched.networkCode && errors.networkCode && (
                       <Typography className="error-text">{errors.networkCode}</Typography>
@@ -125,94 +135,38 @@ const Withdraw = () => {
                   />
 
                   <Box className="currency-amount-btn-box">
-                    <CustomButton
-                      buttonType="tertiary"
-                      fullWidth
-                      onClick={() =>
-                        setFieldValue(
-                          'withdrawalAmount',
-                          (Number(filteredWallets[0]?.totalAmount || 0) * 0.2).toFixed(8)
-                        )
-                      }
-                    >
-                      Min
-                    </CustomButton>
-                    <CustomButton
-                      buttonType="tertiary"
-                      fullWidth
-                      onClick={() =>
-                        setFieldValue(
-                          'withdrawalAmount',
-                          (Number(filteredWallets[0]?.totalAmount || 0) * 0.25).toFixed(8)
-                        )
-                      }
-                    >
-                      25%
-                    </CustomButton>
-                    <CustomButton
-                      buttonType="tertiary"
-                      fullWidth
-                      onClick={() =>
-                        setFieldValue(
-                          'withdrawalAmount',
-                          (Number(filteredWallets[0]?.totalAmount || 0) * 0.5).toFixed(8)
-                        )
-                      }
-                    >
-                      50%
-                    </CustomButton>
-                    <CustomButton
-                      buttonType="tertiary"
-                      fullWidth
-                      onClick={() =>
-                        setFieldValue('withdrawalAmount', Number(filteredWallets[0]?.totalAmount)?.toFixed(8))
-                      }
-                    >
-                      Max
-                    </CustomButton>
+                    {['Min', '25%', '50%', 'Max'].map((label, idx) => {
+                      const percent = label === 'Min' ? 0.2 : label === '25%' ? 0.25 : label === '50%' ? 0.5 : 1;
+                      return (
+                        <CustomButton
+                          key={idx}
+                          buttonType="tertiary"
+                          fullWidth
+                          onClick={() => setFieldValue('withdrawalAmount', (availableAmount * percent).toFixed(8))}
+                        >
+                          {label}
+                        </CustomButton>
+                      );
+                    })}
                   </Box>
 
                   <Box className="currency-amount-text-box">
                     <Typography component="span" className="sub-label-text">
                       {t('Min')}:{' '}
                       <Typography component="span" className="highlight-danger">
-                        {Number(filteredWallets[0]?.totalAmount)}
-                        {filteredWallets[0]?.Currency?.symbol ? (
-                          <img alt="" src={filteredWallets[0]?.Currency?.symbol} />
-                        ) : (
-                          <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
-                        )}
+                        {availableAmount}
+                        <img alt="" src={currencyIcon} />
                       </Typography>
                     </Typography>
                     <Typography component="span" className="sub-label-text">
                       {t('Available')}:{' '}
                       <Typography component="span" className="highlight-success">
-                        {Number(filteredWallets[0]?.totalAmount)}
-
-                        <Typography component="span" className="highlight-success">
-                          {' '}
-                          {filteredWallets[0]?.Currency?.symbol ? (
-                            <img alt="" src={filteredWallets[0]?.Currency?.symbol} />
-                          ) : (
-                            <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
-                          )}
-                        </Typography>
+                        {availableAmount}
+                        <img alt="" src={currencyIcon} />
                       </Typography>
                     </Typography>
                   </Box>
                 </Grid>
-
-                {/* <Grid item xs={12}>
-                  <CustomTextField
-                    inputType="textField"
-                    name="actualAmount"
-                    inputLabel={t('Actual Amount')}
-                    placeholder={t('Actual Amount')}
-                    value={convertAmountLoading ? t('loading') : values.actualAmount}
-                    onChange={handleChange}
-                    disabled
-                  />
-                </Grid> */}
 
                 <Grid item xs={12}>
                   <CustomButton buttonType="primary" type="submit" fullWidth disabled={allCurrenyTypesLoading}>

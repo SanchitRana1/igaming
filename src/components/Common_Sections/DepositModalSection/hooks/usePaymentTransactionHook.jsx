@@ -45,11 +45,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const [networkOptions, setNetworkOptions] = useState([]);
 
   const currencyOptions =
-    allCurrencyTypes?.map((item) => ({
-      label: item?.code,
-      value: item?.code,
-      icon: item?.symbol,
-    })) || [];
+    allCurrencyTypes?.map(({ code, symbol }) => ({ label: code, value: code, icon: symbol })) || [];
 
   useEffect(() => {
     if (currencyOptions.length && !withdrawCurrency) {
@@ -63,6 +59,10 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     }
   }, [dispatch, getCoutry]);
 
+  useEffect(() => {
+    dispatch(resetDeposit());
+  }, [activeTab, dispatch]);
+
   const linkTabs = [
     { value: 0, label: 'Deposit' },
     { value: 1, label: 'Withdraw' },
@@ -75,18 +75,21 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     { value: 2, content: <BuyCrypto /> },
   ];
 
-  const handleDeposit = (values) => {
+  const ensureProfileComplete = () => {
     if (!isLoggedIn || !userData?.isProfileComplete) {
       openErrorToaster({ message: t('completeProfile') });
       navigate('/account/profile');
-      return;
+      return false;
     }
-    if (values?.currencyCode) {
-      if (values?.networkCode) {
-        dispatch(depositStart({ currencyCode: values?.networkCode }));
-      } else {
-        dispatch(depositStart({ currencyCode: values?.currencyCode }));
-      }
+    return true;
+  };
+
+  const handleDeposit = (values) => {
+    if (!ensureProfileComplete()) return;
+
+    const currencyCode = values?.networkCode || values?.currencyCode;
+    if (currencyCode) {
+      dispatch(depositStart({ currencyCode }));
     }
   };
 
@@ -97,11 +100,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   };
 
   const handleWithdrawSubmit = (values) => {
-    if (!isLoggedIn || !userData?.isProfileComplete) {
-      openErrorToaster({ message: t('completeProfile') });
-      navigate('/account/profile');
-      return;
-    }
+    if (!ensureProfileComplete()) return;
 
     dispatch(
       validateAddressStart({
@@ -109,7 +108,6 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
         dispatch,
       })
     );
-
     dispatch(setForgotPasswordData(null));
   };
 
@@ -121,59 +119,41 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
 
   const getNetworkOptionsByCurrencyCode = (currencyCode) => {
     const selected = allCurrencyTypes?.find((c) => c.code === currencyCode);
-    if (!selected) return [];
-
-    if (selected.CurrencyNetworks?.length > 0) {
-      return selected.CurrencyNetworks.map((n) => ({
-        label: n.name,
-        value: n.code,
-        icon: n.symbol,
-      }));
-    }
-
-    return [
-      // {
-      //   label: selected.name,
-      //   value: selected.code,
-      //   icon: selected.symbol,
-      // },
-    ];
+    return (
+      selected?.CurrencyNetworks?.map(({ name, code, symbol }) => ({
+        label: name,
+        value: code,
+        icon: symbol,
+      })) || []
+    );
   };
 
   const handleWithdrawCurrency = (currencyCode, setFieldValue) => {
     if (currencyCode === selectedCurrency) return;
 
-    // if (currencyCode !== selectedCurrency && payAddress) {
-    //   dispatch(depositStart({ currencyCode }));
-    // }
-
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    setFieldValue('networkCode', filteredNetworks?.[0]?.value);
+    setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     dispatch(setSelectedCurrencyStart(currencyCode));
   };
+
   const handleCurrency = async (currencyCode, values, setFieldValue) => {
     if (currencyCode === selectedCurrency) return;
+
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
 
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
+    await setFieldValue('currencyCode', currencyCode, false);
 
-    if (payAddress) {
-      await setFieldValue('currencyCode', currencyCode, false);
-      dispatch(setSelectedCurrencyStart(currencyCode));
-      dispatch(depositStart({ ...values, currencyCode, networkCode: filteredNetworks?.[0]?.value || '' }));
-    } else {
-      dispatch(setSelectedCurrencyStart(currencyCode));
-    }
+    dispatch(setSelectedCurrencyStart(currencyCode));
+    dispatch(depositStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
   };
 
   const handleNetworkCurrency = (currentCode, values, setFieldValue) => {
     if (!currentCode || currentCode === values?.networkCode) return;
-    if (currentCode !== values?.networkCode && payAddress) {
-      setFieldValue('networkCode', currentCode);
-      dispatch(depositStart({ currencyCode: currentCode || '' }));
-    }
+    setFieldValue('networkCode', currentCode);
+    dispatch(depositStart({ currencyCode: currentCode }));
   };
 
   const NumberFieldValidation = (event) => {
@@ -192,10 +172,6 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const handleTabChange = (_, newValue) => {
     setActiveTab(newValue);
   };
-
-  useEffect(() => {
-    dispatch(resetDeposit());
-  }, [activeTab, dispatch]);
 
   return {
     isLoggedIn,
