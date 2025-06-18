@@ -7,6 +7,7 @@ import EarthIcon from '../../../../assets/icons/Earth';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import useLanguageSelectorHooks from '../hooks/useLanguageSelectorHooks';
 import { defaultLanguage } from '../../LanguageSelector/constant';
+import CustomTooltip from '../../../Common_UI/CustomTooltip';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -33,9 +34,11 @@ const LanguageSelector = (props) => {
       }
       titleText={
         <Box className="nav-link">
-          <Box component="span" className="icon-box">
-            {languageOptions?.[selectedLanguageIndex]?.icon || <EarthIcon />}
-          </Box>
+          <CustomTooltip placement="right" title={t(`${'language'}`)}>
+            <Box component="span" className="icon-box">
+              {languageOptions?.[selectedLanguageIndex]?.icon || <EarthIcon />}
+            </Box>
+          </CustomTooltip>
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
               {`${t('language')}  (${languageOptions?.[selectedLanguageIndex]?.value?.toUpperCase() || defaultLanguage?.toUpperCase()})`}

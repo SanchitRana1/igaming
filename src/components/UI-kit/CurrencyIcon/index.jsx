@@ -11,7 +11,7 @@ const CurrencyName = ({ sx }) => {
     <CurrencyNameWrapper sx={sx}>
       <img
         // src={(displayInFiat ? activeFiatWallet?.Currency?.symbol : activeWallet?.Currency?.symbol) || ''}
-        src={activeWallet?.Currency?.symbol || ''}
+        src={activeWallet?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.webp'}
         alt="Currency"
       />
     </CurrencyNameWrapper>

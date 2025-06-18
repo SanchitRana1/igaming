@@ -48,6 +48,18 @@ const useTransactions = () => {
       setDate({ startDate: initialStartDate, endDate: initialEndDate });
     }
   };
+  const isClearDisabled = useMemo(
+    () =>
+      dayjs(date.startDate).isSame(initialStartDate, 'minute') &&
+      dayjs(date.endDate).isSame(initialEndDate, 'minute') &&
+      transactionType === 'all',
+    [date, transactionType, initialStartDate, initialEndDate]
+  );
+
+  const handleFilterClear = () => {
+    setDate({ startDate: initialStartDate, endDate: initialEndDate });
+    setTransactionType('all');
+  };
 
   const handlePageChange = (_, newPage) => {
     setPage(newPage);
@@ -109,6 +121,8 @@ const useTransactions = () => {
     handleTabChange,
     handlePageChange,
     renderTransactionTypeList,
+    handleFilterClear,
+    isClearDisabled,
   };
 };
 

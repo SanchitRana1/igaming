@@ -12,6 +12,7 @@ import UploadIcon from '@assets/icons/Upload';
 import CopyToClipboard from '../../../components/UI-kit/CustomCopy';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import useTransactions from '../hooks/useTransactions';
+import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -21,8 +22,16 @@ const imgPath = 'assets/images/stock-images/';
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
 const DepositDetails = ({ loading, type }) => {
-  const { transactions, renderTransactionTypeList, date, transactionType, setTransactionType, setDate } =
-    useTransactions();
+  const {
+    transactions,
+    renderTransactionTypeList,
+    date,
+    transactionType,
+    setTransactionType,
+    setDate,
+    handleFilterClear,
+    isClearDisabled,
+  } = useTransactions();
   const { t } = useTranslation();
 
   return (
@@ -59,7 +68,7 @@ const DepositDetails = ({ loading, type }) => {
                 />
               </Grid>
 
-              <Grid item md={3} xs={4} us={12}>
+              <Grid item md={3} xs={4} us={6}>
                 <CustomTextField
                   inputType="selectField"
                   inputLabel={t('transactionType')}
@@ -70,6 +79,12 @@ const DepositDetails = ({ loading, type }) => {
                   }}
                   options={renderTransactionTypeList}
                 />
+              </Grid>
+
+              <Grid item md={3} xs={4} us={6} alignContent="end">
+                <CustomButton buttonType="outlineButton" onClick={handleFilterClear} disabled={isClearDisabled} label>
+                  clear
+                </CustomButton>
               </Grid>
             </Grid>
           </LocalizationProvider>
