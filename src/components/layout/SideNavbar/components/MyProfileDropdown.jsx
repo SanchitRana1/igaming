@@ -34,9 +34,11 @@ const MyProfileDropdown = (props) => {
       }
       titleText={
         <Box className="nav-link">
-          <Box component="span" className="icon-box">
-            <UserIcon />
-          </Box>
+          <CustomTooltip placement="right" title={t(`${'profile'}`)}>
+            <Box component="span" className="icon-box">
+              <UserIcon />
+            </Box>
+          </CustomTooltip>
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
               My Profile

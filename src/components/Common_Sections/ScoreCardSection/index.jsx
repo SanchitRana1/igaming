@@ -1,7 +1,15 @@
 import React, { useMemo } from 'react';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { Box, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import ScoreCardWrapper from './style';
 import { getEventTeams } from '../../../helpers/sportsBookHelper';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(localizedFormat);
 
 const ScoreCard = ({ matchDetails }) => {
   const parsedScore = typeof matchDetails?.score === 'string' ? JSON.parse(matchDetails?.score) : matchDetails?.score;
@@ -18,7 +26,11 @@ const ScoreCard = ({ matchDetails }) => {
                 <TableHead>
                   <TableRow>
                     <TableCell>
-                      <Stack direction="row">{matchDetails?.currentState}</Stack>
+                      <Stack direction="row">
+                        {matchDetails?.currentState === 'Not started'
+                          ? dayjs.utc(matchDetails?.matchDate).local().format('hh:mm A MM/DD/YYYY')
+                          : matchDetails?.currentState}
+                      </Stack>
                     </TableCell>
                     {periods?.map((info, index) => (
                       <TableCell key={index}>
