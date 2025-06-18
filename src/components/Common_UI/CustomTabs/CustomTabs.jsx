@@ -133,7 +133,7 @@ const CustomTabs = ({
           aria-label="scrollable tabs"
           orientation={orientation}
         >
-          {tabs.map((tab, index) =>
+          {tabs?.map((tab, index) =>
             useButtonTabs ? (
               <Tab
                 key={`${tab.label}-${index}`}
@@ -194,7 +194,7 @@ const CustomTabs = ({
           )}
         </Tabs>
         {tabPanels &&
-          tabPanels.map((panel, index) => (
+          tabPanels?.map((panel, index) => (
             <CustomTabPanel key={`custom-panel-${panel.content}-${index}`} value={value} index={panel?.value || index}>
               {panel.content}
             </CustomTabPanel>

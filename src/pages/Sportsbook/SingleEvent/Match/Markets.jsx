@@ -4,33 +4,45 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 // import MarketFilters from './MarketFilters';
 import Market from './Market';
+import { isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
 
 const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
-  const marketLoading = useSelector((state) => state.sportsbook.singleEvent.marketLoading);
+  const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
 
   const getMarkets = () => {
+    // if (!Array.isArray(marketIds) || marketIds.length === 0) {
+    //   return (
+    //     <Typography textAlign="center" variant="subtitle1">
+    //       Markets Not Found
+    //     </Typography>
+    //   );
+    // }
     const marketsArr = [];
-    marketIds?.forEach((marketId) => {
-      const market = singleEventMarket[marketId];
-      if (market?.outcome.length) {
+
+    marketIds.forEach((marketId) => {
+      const market = singleEventMarket?.[marketId];
+      const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
+      const isMarketActive = market?.status === 'active';
+      if (market?.outcome?.length > 0 && !isOutcomesLocked && isMarketActive) {
         marketsArr.push(
           <Market
             key={market.matchMarketId}
             market={market}
-            isMarketActive={market?.status === 'active'}
+            isMarketActive={isMarketActive}
             isLive={isLive}
             betStatus={betStatus}
           />
         );
       }
     });
-    return marketsArr.length ? (
-      marketsArr
-    ) : (
-      <Typography textAlign="center" variant="subtitle1">
-        Markets Not Found
-      </Typography>
-    );
+    if (marketsArr.length === 0) {
+      return (
+        <Typography textAlign="center" variant="subtitle1">
+          Markets Not Found
+        </Typography>
+      );
+    }
+    return marketsArr;
   };
 
   return marketLoading ? (
