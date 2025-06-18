@@ -52,27 +52,27 @@ const Prematches = ({ matchesRef }) => {
   });
 
   const uniqueMarkets = [{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())];
-  const getFilteredMatches = () => {
-    if (!selectedMarketView) return topSportMatches;
+  // const getFilteredMatches = () => {
+  //   if (!selectedMarketView) return topSportMatches;
 
-    return topSportMatches
-      ?.map((event) => {
-        const filteredMatches = event?.matches
-          ?.map((match) => {
-            const filteredMarkets = match?.matchMarkets?.filter(
-              (info) => info?.matchMarket?.marketId === selectedMarketView
-            );
+  //   return topSportMatches
+  //     ?.map((event) => {
+  //       const filteredMatches = event?.matches
+  //         ?.map((match) => {
+  //           const filteredMarkets = match?.matchMarkets?.filter(
+  //             (info) => info?.matchMarket?.marketId === selectedMarketView
+  //           );
 
-            return filteredMarkets?.length ? { ...match, matchMarkets: filteredMarkets } : null;
-          })
-          .filter(Boolean);
+  //           return filteredMarkets?.length ? { ...match, matchMarkets: filteredMarkets } : null;
+  //         })
+  //         .filter(Boolean);
 
-        return filteredMatches?.length ? { ...event, matches: filteredMatches } : null;
-      })
-      .filter(Boolean);
-  };
+  //       return filteredMatches?.length ? { ...event, matches: filteredMatches } : null;
+  //     })
+  //     .filter(Boolean);
+  // };
 
-  const filteredSportMatches = useMemo(getFilteredMatches, [topSportMatches, selectedMarketView]);
+  // const filteredSportMatches = useMemo(getFilteredMatches, [topSportMatches, selectedMarketView]);
   // const totalPages = Math.ceil((totalPage || 0) / 3);
   const handleGridView = (viewType) => {
     dispatch(setGridView(viewType));
@@ -87,8 +87,10 @@ const Prematches = ({ matchesRef }) => {
   }, [filterAllSports, selectedSport]);
 
   useEffect(() => {
-    if (selectedSport) {
-      dispatch(getTopSportMatchesStart({ isLive: false, sportId: selectedSport, page: 1 }));
+    if (selectedSport || selectedMarketView) {
+      dispatch(
+        getTopSportMatchesStart({ isLive: false, sportId: selectedSport, page: 1, marketId: selectedMarketView })
+      );
 
       if (matchesRef) {
         matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -98,7 +100,7 @@ const Prematches = ({ matchesRef }) => {
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [selectedSport]);
+  }, [selectedSport, selectedMarketView]);
 
   const handleSportOnChange = (index, value) => {
     dispatch(preMatchesTabChangeLoadingStart());
@@ -106,7 +108,16 @@ const Prematches = ({ matchesRef }) => {
   };
 
   const handleViewAllPage = () => {
-    dispatch(getTopSportMatchesStart({ isLive: false, sportId: selectedSport, page: currentPage + 1 }));
+    if (selectedMarketView) {
+      dispatch(
+        getTopSportMatchesStart({
+          isLive: false,
+          sportId: selectedSport,
+          page: currentPage + 1,
+          marketId: selectedMarketView,
+        })
+      );
+    } else dispatch(getTopSportMatchesStart({ isLive: false, sportId: selectedSport, page: currentPage + 1 }));
   };
 
   const linkGamesTab = useMemo(
@@ -122,7 +133,7 @@ const Prematches = ({ matchesRef }) => {
   const linkGamesTabPanel = useMemo(
     () =>
       filterAllSports.map((cat) => ({
-        content: <Matches matches={filteredSportMatches} loading={topSportMatchesLoading} isLive={false} />,
+        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} isLive={false} />,
         value: cat.sportId,
       })),
     [filterAllSports, topSportMatches, topSportMatchesLoading]
