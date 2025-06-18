@@ -101,10 +101,14 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
 
   const handleWithdrawSubmit = (values) => {
     if (!ensureProfileComplete()) return;
-
+    const params = {
+      cryptoCurrencyCode: values?.networkCode || withdrawCurrency,
+      withdrawalAddress: values?.withdrawalAddress || '',
+      withdrawalAmount: values?.withdrawalAmount || '',
+    };
     dispatch(
       validateAddressStart({
-        data: { ...values, actualAmount: convertedAmount },
+        data: { ...params, actualAmount: convertedAmount },
         dispatch,
       })
     );
