@@ -1,16 +1,18 @@
 import React, { useEffect } from 'react';
+import config from '@config/app.config';
 
 const SportradarWidget = ({ matchId }) => {
-  console.log('', matchId.substring(9));
-
   useEffect(() => {
     const scriptId = 'sportradar-widget-loader';
+    const clientId = config.SPORTSBOOK.CLIENT_ID;
+
+    console.log('client id', config.SPORTSBOOK.CLIENT_ID);
 
     if (!document.getElementById(scriptId)) {
       const script = document.createElement('script');
       script.id = scriptId;
       script.async = true;
-      script.src = 'https://widgets.sir.sportradar.com/sportradar/widgetloader';
+      script.src = `https://widgets.sir.sportradar.com/${clientId}/widgetloader`;
       script.setAttribute('n', 'SIR');
 
       script.onload = () => {
