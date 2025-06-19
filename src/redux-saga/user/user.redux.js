@@ -199,7 +199,8 @@ const userSlice = createSlice({
         state.fiatWallets = action.payload?.fiatWallets || initialState.fiatWallets;
         state.activeFiatWallet = action.payload?.activeFiatWallet || initialState.activeFiatWallet;
       } else {
-        state.userWallets = action.payload?.wallets || initialState.userWallets;
+        state.userWallets =
+          [...(action.payload?.wallets || []), ...(action.payload?.fiatWallets || [])] || initialState.userWallets;
         state.fiatWallets = action.payload?.fiatWallets || initialState.fiatWallets;
         state.activeWallet = action.payload?.activeWallet || initialState.activeWallet;
         state.activeFiatWallet = action.payload?.activeFiatWallet || initialState.activeFiatWallet;

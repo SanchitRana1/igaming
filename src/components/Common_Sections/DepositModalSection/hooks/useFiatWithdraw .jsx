@@ -15,17 +15,12 @@ const useFiatWithdraw = () => {
   );
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { userData } = useSelector((state) => state.profile);
-
+  const { fiatWallets } = useSelector((state) => state.user);
   const [selectedCurrency, setSelectedCurrency] = useState('USD');
   const [selectedSolutionId, setSelectedSolutionId] = useState(null);
-
-  const currencyOptions = [
-    {
-      label: 'USD',
-      value: 'USD',
-      icon: '',
-    },
-  ];
+  const currencyOptions =
+    fiatWallets?.map(({ Currency }) => ({ label: Currency?.code, value: Currency?.code, icon: Currency?.symbol })) ||
+    [];
 
   const handleCurrencyChange = (currency) => {
     setSelectedCurrency(currency);

@@ -86,7 +86,7 @@ const DepositCrypto = () => {
               </Box>
 
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                {/* <Grid item xs={12}>
                   <Box className="add-currency-box">
                     <Typography variant="body1" className="add-currency-text">
                       Didn&#39;t see your currency?
@@ -106,7 +106,7 @@ const DepositCrypto = () => {
                       />
                     </Box>
                   </Box>
-                </Grid>
+                </Grid> */}
 
                 <Grid item xs={12} md={6}>
                   <Box className="currency-dropdown-box">
@@ -150,7 +150,7 @@ const DepositCrypto = () => {
                   </Grid>
                 )}
 
-                <Grid item xs={12}>
+                {/* <Grid item xs={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
                     <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Currency" />
                     <Typography variant="body1" className="text">
@@ -159,7 +159,7 @@ const DepositCrypto = () => {
                       <Typography component="span">0.10 SOL</Typography> {t('deposit')}.
                     </Typography>
                   </Box>
-                </Grid>
+                </Grid> */}
 
                 {isDepositLoading ? (
                   <Grid item xs={12}>

@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
-import { depositFiatStart } from '../../../../redux-saga/transactions/transactions.redux';
+import { depositFiatStart, resetFiat } from '../../../../redux-saga/transactions/transactions.redux';
 
 const useFiatDeposit = () => {
   const dispatch = useDispatch();
@@ -18,15 +18,18 @@ const useFiatDeposit = () => {
 
   const [selectedCurrency, setSelectedCurrency] = useState('USD');
   const [selectedSolutionId, setSelectedSolutionId] = useState(null);
+  const { fiatWallets } = useSelector((state) => state.user);
 
-  const currencyOptions = [
-    {
-      label: 'USD',
-      value: 'USD',
-      icon: '',
+  const currencyOptions =
+    fiatWallets?.map(({ Currency }) => ({ label: Currency?.code, value: Currency?.code, icon: Currency?.symbol })) ||
+    [];
+
+  useEffect(
+    () => () => {
+      dispatch(resetFiat());
     },
-  ];
-
+    []
+  );
   const handleCurrencyChange = (currency) => {
     setSelectedCurrency(currency);
   };

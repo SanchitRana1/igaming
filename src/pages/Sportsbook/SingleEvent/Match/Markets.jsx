@@ -1,10 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import React from 'react';
 import { useSelector } from 'react-redux';
 // import MarketFilters from './MarketFilters';
 import Market from './Market';
 import { isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 
 const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
@@ -36,11 +37,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
       }
     });
     if (marketsArr.length === 0) {
-      return (
-        <Typography textAlign="center" variant="subtitle1">
-          Markets Not Found
-        </Typography>
-      );
+      return <DataNotFound label="No Markets Found" />;
     }
     return marketsArr;
   };

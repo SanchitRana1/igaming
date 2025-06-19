@@ -99,13 +99,13 @@ function* depositFiatWorker(action) {
     const data = yield getDepositFiatService(action?.payload);
     if (data) {
       if (data?.payment_url) {
-        window.open(data?.payment_url, '_blank');
+        // window.open(data?.payment_url, '_blank');
+        yield put(
+          depositFiatSuccess({
+            data,
+          })
+        );
       }
-      yield put(
-        depositFiatSuccess({
-          data,
-        })
-      );
     }
     if (data?.errors) {
       // removeAuthToken();

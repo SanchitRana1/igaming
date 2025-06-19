@@ -53,7 +53,8 @@ const transactionSlice = createSlice({
     depositFiatStart: (state) => {
       state.isDepositFiatLoading = true;
     },
-    depositFiatSuccess: (state) => {
+    depositFiatSuccess: (state, action) => {
+      state.paymentURL = action?.payload?.data?.payment_url || null;
       state.isDepositFiatLoading = false;
     },
     depositFiatFailure: (state) => {
