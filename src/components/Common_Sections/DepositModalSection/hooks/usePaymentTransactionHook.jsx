@@ -45,7 +45,13 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const [networkOptions, setNetworkOptions] = useState([]);
 
   const currencyOptions =
-    allCurrencyTypes?.map(({ code, symbol }) => ({ label: code, value: code, icon: symbol })) || [];
+    allCurrencyTypes
+      ?.filter(({ type }) => type !== 'fiat')
+      .map(({ code, symbol }) => ({
+        label: code,
+        value: code,
+        icon: symbol,
+      })) || [];
 
   useEffect(() => {
     if (currencyOptions.length && !withdrawCurrency) {
