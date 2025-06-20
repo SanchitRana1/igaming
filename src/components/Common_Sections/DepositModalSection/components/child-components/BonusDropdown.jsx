@@ -9,8 +9,8 @@ const BonusDropdown = ({
   buttonType = 'default',
   btnText = 'Select Option',
   startIcon,
-  menuItems = [],
-  onSelect = () => {},
+  // menuItems = [],
+  // onSelect = () => {},
   showSelectedText = true,
   defaultSelected = null,
   onBlur = () => {},
@@ -33,11 +33,11 @@ const BonusDropdown = ({
     setAnchorEl(null);
   };
 
-  const handleItemClick = (item) => {
-    setSelectedItem(item);
-    onSelect(item);
-    handleClose();
-  };
+  // const handleItemClick = (item) => {
+  //   setSelectedItem(item);
+  //   onSelect(item);
+  //   handleClose();
+  // };
 
   return (
     <>
@@ -68,7 +68,7 @@ const BonusDropdown = ({
         anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
         classCustomMenu="bonus-dropdown-menu"
       >
-        {menuItems.map((item, index) => (
+        {/* {menuItems.map((item, index) => (
           <MenuItem
             key={index}
             onClick={() => handleItemClick(item)}
@@ -79,7 +79,10 @@ const BonusDropdown = ({
               {item.label}
             </>
           </MenuItem>
-        ))}
+        ))} */}
+        <MenuItem> 120% Bonus + 100 free spins in Casino </MenuItem>
+        <MenuItem> 150% Bonus without any spins in Casino </MenuItem>
+        <MenuItem> No Bonus </MenuItem>
       </CustomMenu>
     </>
   );

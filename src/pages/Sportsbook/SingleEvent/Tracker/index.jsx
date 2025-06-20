@@ -46,9 +46,13 @@ const SportradarWidget = ({ matchId }) => {
       window.SIR('addWidget', '#sr-widget', 'match.lmtPlus', {
         matchId,
         layout: 'topdown',
-        scoreboard: 'disable',
-        detailedScoreboard: 'disable',
+        scoreboard: 'extended',
+        detailedScoreboard: 'scoreDetails',
         tabsPosition: 'disable',
+        activeSwitcher: 'scoreDetails',
+        // showOdds: true,
+        // disablePitchOverlay: true,
+        collapseTo: 'momentum',
       });
     }
   }, [matchId]);
