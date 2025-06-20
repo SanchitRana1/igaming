@@ -48,11 +48,11 @@ const SportradarWidget = ({ matchId }) => {
         layout: 'topdown',
         scoreboard: 'extended',
         detailedScoreboard: 'scoreDetails',
-        tabsPosition: 'disable',
+        // tabsPosition: 'disable',
         activeSwitcher: 'scoreDetails',
-        // showOdds: true,
-        // disablePitchOverlay: true,
-        collapseTo: 'momentum',
+        showOdds: true,
+        disablePitchOverlay: true,
+        // collapseTo: 'momentum',
       });
     }
   }, [matchId]);
