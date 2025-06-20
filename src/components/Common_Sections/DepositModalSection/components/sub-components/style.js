@@ -90,7 +90,7 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  '.currency-dropdown-box, .network-dropdown-box, .accordion-box': {
+  '.currency-dropdown-box, .network-dropdown-box, .bonus-dropdown-box, .accordion-box': {
     width: '100%',
     display: 'flex',
     flexDirection: 'column',
@@ -100,7 +100,34 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       fontSize: theme.spacing(0.875),
       fontWeight: 400,
       lineHeight: 1.4,
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: theme.spacing(0.5),
       marginBottom: theme.spacing(0.25),
+
+      '.required-text': {
+        color: theme.palette.danger.main,
+        fontSize: '120%',
+        fontWeight: 700,
+        lineHeight: 1,
+        marginLeft: theme.spacing(-0.25),
+        marginRight: 'auto',
+      },
+
+      '.input-sub-label-text': {
+        color: theme.palette.coolGrey.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        marginLeft: 'auto',
+
+        '.highlight-text': {
+          color: theme.palette.success.light,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.4,
+        },
+      },
     },
   },
 
@@ -193,6 +220,11 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     padding: theme.spacing(0.5),
     margin: 'auto',
+
+    svg: {
+      width: '100%',
+      height: '100%',
+    },
   },
 
   '.deposit-address-box': {
