@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
+import BonusDropdown from '../child-components/BonusDropdown';
 import CustomChip from '../../../../Common_UI/CustomChip/CustomChip';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CopyIcon from '../../../../../assets/icons/Copy';
@@ -108,7 +109,7 @@ const DepositCrypto = () => {
                   </Box>
                 </Grid> */}
 
-                <Grid item xs={12} md={6}>
+                <Grid item xs={12} md={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
                       {t('Deposit Currency')}
@@ -132,7 +133,7 @@ const DepositCrypto = () => {
                 </Grid>
 
                 {networkOptions.length > 0 && (
-                  <Grid item xs={12} md={6}>
+                  <Grid item xs={12} md={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
                         {t('Choose Coin Network')}
@@ -149,6 +150,28 @@ const DepositCrypto = () => {
                     </Box>
                   </Grid>
                 )}
+
+                <Grid item xs={12} md={12}>
+                  <Box className="bonus-dropdown-box">
+                    <Typography component="label" className="label-text">
+                      {t('Choose Your Bonus')}
+                      <Typography component="span" className="input-sub-label-text">
+                        Min. Deposit: 10.00 USDT
+                      </Typography>
+                    </Typography>
+
+                    <BonusDropdown
+                      btnText={t('Select Bonus')}
+                      menuItems={currencyOptions}
+                      defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
+                      onSelect={async (option) => {
+                        setFieldTouched('currencyCode', true, false);
+                        await handleCurrency(option.value, values, setFieldValue);
+                        await validateForm();
+                      }}
+                    />
+                  </Box>
+                </Grid>
 
                 {/* <Grid item xs={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
@@ -168,29 +191,31 @@ const DepositCrypto = () => {
                 ) : (
                   values.currencyCode &&
                   payAddress && (
-                    <>
-                      <Grid item xs={12} md={3}>
-                        <Box className="qr-code-box">
-                          <QRCodeSVG value={payAddress} size={150} />
-                        </Box>
-                      </Grid>
+                    <Grid item xs={12}>
+                      <Grid container spacing={1}>
+                        <Grid item xs={12} md={3}>
+                          <Box className="qr-code-box">
+                            <QRCodeSVG value={payAddress} />
+                          </Box>
+                        </Grid>
 
-                      <Grid item xs={12} md={9}>
-                        <Box className="deposit-address-box">
-                          <Typography component="label" className="label-text">
-                            {t('Deposit Address')}
-                          </Typography>
-                          <Typography className="address-text">{payAddress}</Typography>
-                          <CustomButton
-                            buttonType="primary"
-                            startIcon={<CopyIcon />}
-                            onClick={() => handleCopyCode(payAddress)}
-                          >
-                            {t('Copy Address')}
-                          </CustomButton>
-                        </Box>
+                        <Grid item xs={12} md={9}>
+                          <Box className="deposit-address-box">
+                            <Typography component="label" className="label-text">
+                              {t('Deposit Address')}
+                            </Typography>
+                            <Typography className="address-text">{payAddress}</Typography>
+                            <CustomButton
+                              buttonType="primary"
+                              startIcon={<CopyIcon />}
+                              onClick={() => handleCopyCode(payAddress)}
+                            >
+                              {t('Copy Address')}
+                            </CustomButton>
+                          </Box>
+                        </Grid>
                       </Grid>
-                    </>
+                    </Grid>
                   )
                 )}
 
