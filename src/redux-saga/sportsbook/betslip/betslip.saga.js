@@ -23,7 +23,7 @@ function* betslipWorker() {
   try {
     const currState = yield select((state) => state);
     const { bets, isCombo, comboStake, stakeError, limits, potentialWin } = currState.sportsbook.betslip;
-    const isConnectionActive = currState.sportsbook.setting.isConnectionActive;
+    const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
     validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
     const currencyId = currState.user?.activeWallet?.Currency?.id;
     const formattedData = formatPlaceBetData(bets, isCombo, comboStake, currencyId, {
@@ -31,6 +31,24 @@ function* betslipWorker() {
       activeFiatWallet: currState.user.activeFiatWallet,
       convertToCrypto: currState.user.displayInFiat,
     });
+    const { bets: formattedBets = [], betType, stake = 0 } = formattedData;
+    const betCount = formattedBets?.length;
+    const errorMessage =
+      betCount === 0
+        ? 'No bets to place.'
+        : betCount === 1 && stake <= 0
+          ? 'Bet amount should be greater than 0'
+          : betCount > 1 && betType === '1' && formattedBets?.some((b) => b.stake <= 0)
+            ? 'One or more bets have a bet amount less than or equal to 0'
+            : betCount > 1 && betType !== '1' && stake <= 0
+              ? 'Bet amount should be greater than 0'
+              : null;
+
+    if (errorMessage) {
+      openErrorToaster({ message: errorMessage });
+      yield put(placeBetFailure());
+      return;
+    }
     yield placeBetService(formattedData);
     yield put(placeBetSuccess());
   } catch (error) {
