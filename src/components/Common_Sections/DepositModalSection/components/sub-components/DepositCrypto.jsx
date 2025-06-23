@@ -28,11 +28,11 @@ const DepositCrypto = () => {
     currencyOptions,
     networkOptions,
     selectedCurrency,
+    transactionLimit,
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry });
-
   const depositInitialValues = {
     currencyCode: selectedCurrency || '',
     networkCode: networkOptions?.[0]?.value || '',
@@ -223,8 +223,16 @@ const DepositCrypto = () => {
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
                     <Typography variant="body1" className="text">
-                      {t('Send only ZIL to this deposit address. Transfers below 20 ZIL will not be credited.')}
+                      <Typography variant="body1" className="text">
+                        {t('Get extra')} <Typography component="span">100%</Typography> {t('bonus')} +{' '}
+                        <Typography component="span">100 FS</Typography> {t('on minimum of')}{' '}
+                        <Typography component="span">
+                          {transactionLimit?.min_amount} {transactionLimit?.currency_from?.toUpperCase()}
+                        </Typography>{' '}
+                        {t('deposit')}.
+                      </Typography>
                     </Typography>
+                    {/* {`Send only ${transactionLimit?.currency_from} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from} will not be credited.`} */}
                   </Box>
                 </Grid>
               </Grid>
