@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { QRCodeSVG } from 'qrcode.react';
@@ -36,6 +36,12 @@ const DepositCrypto = () => {
   const depositInitialValues = {
     currencyCode: selectedCurrency || '',
     networkCode: networkOptions?.[0]?.value || '',
+  };
+
+  // This allows us to open the dropdown when the chip is clicked
+  const currencyDropdownRef = useRef();
+  const handleChipClick = (e) => {
+    currencyDropdownRef.current?.openMenu(e);
   };
 
   return (
@@ -82,6 +88,7 @@ const DepositCrypto = () => {
                       </>
                     }
                     className="more-currencies-chip"
+                    onClick={handleChipClick}
                   />
                 )}
               </Box>
@@ -116,6 +123,7 @@ const DepositCrypto = () => {
                     </Typography>
 
                     <CurrencyDropdown
+                      ref={currencyDropdownRef}
                       btnText={t('Select Currency')}
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
