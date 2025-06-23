@@ -23,6 +23,15 @@ export const getDepositService = (payload) =>
       cache: false,
     },
   });
+export const getTransactionLimitService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.get, `payment/getMinAmount`, payload, {
+    server: microServices.SERVICE_URL_1,
+    params: payload,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+
 export const getDepositFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
