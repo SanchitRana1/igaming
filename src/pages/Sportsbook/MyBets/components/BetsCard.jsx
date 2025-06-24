@@ -77,7 +77,8 @@ const BetsCard = ({
                 {bet?.Sport?.sportName[i18n.language]}
               </Typography>
               <Typography variant="h5" className="heading-text">
-                {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`}
+                {/* {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`} */}
+                {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(bet?.Match?.matchDate).format('h:mm A')}`}
               </Typography>
 
               <Box className="cashout-teams-name-wrap">
