@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Box, Grid } from '@mui/material';
 import TrackerWrapper from './style';
-import NewTracker from './index';
+import MatchTracker from './index';
 
 // eslint-disable-next-line no-unused-vars
 const Tracker = ({ matchId = '' }) => {
@@ -13,7 +13,7 @@ const Tracker = ({ matchId = '' }) => {
     <TrackerWrapper className="tracker-wrapper">
       <Grid>
         <Box>
-          <NewTracker matchId={providerMatchId} />
+          <MatchTracker matchId={providerMatchId} />
           <Box />
         </Box>
       </Grid>
