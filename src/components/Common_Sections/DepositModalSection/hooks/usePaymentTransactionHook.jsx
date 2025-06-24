@@ -10,6 +10,7 @@ import {
   validateAddressStart,
   resetDeposit,
   setSelectedCurrencyStart,
+  getTransactionLimitStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -33,6 +34,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     convertedAmount,
     convertAmountLoading,
     selectedCurrency,
+    transactionLimit,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -45,7 +47,13 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const [networkOptions, setNetworkOptions] = useState([]);
 
   const currencyOptions =
-    allCurrencyTypes?.map(({ code, symbol }) => ({ label: code, value: code, icon: symbol })) || [];
+    allCurrencyTypes
+      ?.filter(({ type }) => type !== 'fiat')
+      .map(({ code, symbol }) => ({
+        label: code,
+        value: code,
+        icon: symbol,
+      })) || [];
 
   useEffect(() => {
     if (currencyOptions.length && !withdrawCurrency) {
@@ -146,6 +154,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
+    dispatch(getTransactionLimitStart({ fromcurrencyCode: currencyCode }));
 
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
     await setFieldValue('currencyCode', currencyCode, false);
@@ -186,7 +195,7 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
     convertedAmount,
     convertAmountLoading,
     selectedCurrency,
-
+    transactionLimit,
     currencyOptions,
     networkOptions,
     activeTab,

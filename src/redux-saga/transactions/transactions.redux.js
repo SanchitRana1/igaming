@@ -19,6 +19,8 @@ const initialState = {
   paymentURL: null,
   solutionList: [],
   isDepositSolutionListLoading: false,
+  isTransactionLimitLoading: false,
+  transactionLimit: null,
 };
 
 const transactionSlice = createSlice({
@@ -53,7 +55,8 @@ const transactionSlice = createSlice({
     depositFiatStart: (state) => {
       state.isDepositFiatLoading = true;
     },
-    depositFiatSuccess: (state) => {
+    depositFiatSuccess: (state, action) => {
+      state.paymentURL = action?.payload?.data?.payment_url || null;
       state.isDepositFiatLoading = false;
     },
     depositFiatFailure: (state) => {
@@ -92,6 +95,7 @@ const transactionSlice = createSlice({
       state.isDepositLoading = false;
       state.payAddress = null;
       state.selectedCurrency = null;
+      state.transactionLimit = null;
     },
     validateAddressStart: (state) => {
       state.validateAddressLoading = true;
@@ -146,6 +150,17 @@ const transactionSlice = createSlice({
     getCasinoTransactionFailure: (state) => {
       state.userTransactionLoading = false;
     },
+    getTransactionLimitStart: (state) => {
+      state.isTransactionLimitLoading = true;
+    },
+    getTransactionLimitSuccess: (state, action) => {
+      state.isTransactionLimitLoading = false;
+      state.transactionLimit = action?.payload?.data;
+    },
+    getTransactionLimitFailure: (state) => {
+      state.isTransactionLimitLoading = false;
+      state.transactionLimit = null;
+    },
   },
 });
 export const {
@@ -182,6 +197,9 @@ export const {
   setSelectedCurrencyStart,
   resetDeposit,
   resetFiat,
+  getTransactionLimitFailure,
+  getTransactionLimitSuccess,
+  getTransactionLimitStart,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

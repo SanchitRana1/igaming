@@ -34,7 +34,9 @@ const ScoreCard = ({ matchDetails }) => {
                     </TableCell>
                     {periods?.map((info, index) => (
                       <TableCell key={index}>
-                        <Stack direction="row">{info?.matchStatusCode?.split(' ')?.[0]}</Stack>
+                        <Stack direction="row">
+                          {(info?.matchStatusCode?.en || info?.matchStatusCode || '').split(' ')[0]}
+                        </Stack>
                       </TableCell>
                     ))}
                     {parsedScore?.ft && (

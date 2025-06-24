@@ -1,31 +1,35 @@
 import React, { useEffect } from 'react';
+import config from '@config/app.config';
+import './liveMatchTracker.css';
 
 const SportradarWidget = ({ matchId }) => {
-  console.log('', matchId.substring(9));
-
   useEffect(() => {
     const scriptId = 'sportradar-widget-loader';
+    const clientId = config.SPORTSBOOK.CLIENT_ID;
 
     if (!document.getElementById(scriptId)) {
       const script = document.createElement('script');
       script.id = scriptId;
       script.async = true;
-      script.src = 'https://widgets.sir.sportradar.com/sportradar/widgetloader';
+      script.src = `https://widgets.sir.sportradar.com/${clientId}/widgetloader`;
       script.setAttribute('n', 'SIR');
+      document.body.appendChild(script);
 
       script.onload = () => {
         if (window.SIR) {
-          window.SIR('addWidget', '#sr-widget', 'match.lmtPlus', {
-            matchId: matchId.substring(9),
+          window.SIR('addWidget', '.sr-widget-1', 'match.lmtPlus', {
+            disablePitchOverlay: true,
+            disablePitchSpotlights: true,
             layout: 'topdown',
-            scoreboard: 'enable',
-            detailedScoreboard: 'enable',
-            tabsPosition: 'enable',
+            scoreboard: 'extended',
+            momentum: 'extended',
+            goalBannerCustomBgColor: '#021B44',
+            matchId: matchId.substring(9),
+            // detailedScoreboard: 'enable',
+            // tabsPosition: 'enable',
           });
         }
       };
-
-      document.body.appendChild(script);
 
       // Initialize SIR global if not already defined
       if (!window.SIR) {
@@ -35,23 +39,33 @@ const SportradarWidget = ({ matchId }) => {
         };
         SIR.l = 1 * new Date();
         SIR.o = {
+          theme: false,
           language: 'en',
         };
         window.SIR = SIR;
       }
     } else if (window.SIR) {
       // Script already loaded, directly add the widget
-      window.SIR('addWidget', '#sr-widget', 'match.lmtPlus', {
-        matchId,
+      window.SIR('addWidget', '.sr-widget', 'match.lmtPlus', {
+        disablePitchOverlay: true,
+        disablePitchSpotlights: true,
         layout: 'topdown',
-        scoreboard: 'disable',
-        detailedScoreboard: 'disable',
-        tabsPosition: 'disable',
+        scoreboard: 'extended',
+        momentum: 'extended',
+        goalBannerCustomBgColor: '#021B44',
+        matchId: matchId.substring(9),
+        // collapseTo: 'momentum',
       });
     }
   }, [matchId]);
 
-  return <div id="sr-widget" />;
+  return (
+    <div className="widgets">
+      <div>
+        <div className="sr-widget sr-widget-1" />
+      </div>
+    </div>
+  );
 };
 
 export default SportradarWidget;

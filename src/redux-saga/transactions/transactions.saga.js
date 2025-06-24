@@ -9,6 +9,7 @@ import {
   getDepositFiatService,
   getDepositSolutionListFiatService,
   getwithdrawFiatService,
+  getTransactionLimitService,
 } from '@network/services/transactions.service';
 import { notifyError } from '@helpers/helper';
 // import { removeAuthToken } from '@utils/tokenOps';
@@ -49,6 +50,9 @@ import {
   depositSolutionListFiatFailure,
   withDrawFiatSuccess,
   withDrawFiatFailure,
+  getTransactionLimitStart,
+  getTransactionLimitFailure,
+  getTransactionLimitSuccess,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
@@ -73,7 +77,26 @@ function* depositWorker(action) {
     notifyError(error);
   }
 }
-
+function* getTransactionLimitWorker(action) {
+  try {
+    const data = yield getTransactionLimitService(action?.payload);
+    if (data) {
+      yield put(
+        getTransactionLimitSuccess({
+          data,
+        })
+      );
+    }
+    if (data?.errors) {
+      // removeAuthToken();
+      yield put(getTransactionLimitFailure());
+    }
+  } catch (error) {
+    // removeAuthToken();
+    yield put(getTransactionLimitFailure());
+    notifyError(error);
+  }
+}
 function* withDrawFiatWorker(action) {
   try {
     const data = yield getwithdrawFiatService(action?.payload);
@@ -99,13 +122,13 @@ function* depositFiatWorker(action) {
     const data = yield getDepositFiatService(action?.payload);
     if (data) {
       if (data?.payment_url) {
-        window.open(data?.payment_url, '_blank');
+        // window.open(data?.payment_url, '_blank');
+        yield put(
+          depositFiatSuccess({
+            data,
+          })
+        );
       }
-      yield put(
-        depositFiatSuccess({
-          data,
-        })
-      );
     }
     if (data?.errors) {
       // removeAuthToken();
@@ -243,7 +266,8 @@ function* transactionWatcher() {
   yield takeLatest(depositStart.type, depositWorker);
   yield takeLatest(depositFiatStart.type, depositFiatWorker);
   yield takeLatest(withDrawFiatStart.type, withDrawFiatWorker);
-
+  yield takeLatest(withDrawFiatStart.type, withDrawFiatWorker);
+  yield takeLatest(getTransactionLimitStart.type, getTransactionLimitWorker);
   yield takeLatest(depositSolutionListFiatStart.type, depositSolutionListFiatWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);
   yield takeLatest(withdrawalRequestStart.type, withdrawalRequestWorker);

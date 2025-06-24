@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { QRCodeSVG } from 'qrcode.react';
@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
+import BonusDropdown from '../child-components/BonusDropdown';
 import CustomChip from '../../../../Common_UI/CustomChip/CustomChip';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CopyIcon from '../../../../../assets/icons/Copy';
@@ -27,14 +28,20 @@ const DepositCrypto = () => {
     currencyOptions,
     networkOptions,
     selectedCurrency,
+    transactionLimit,
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry });
-
   const depositInitialValues = {
     currencyCode: selectedCurrency || '',
     networkCode: networkOptions?.[0]?.value || '',
+  };
+
+  // This allows us to open the dropdown when the chip is clicked
+  const currencyDropdownRef = useRef();
+  const handleChipClick = (e) => {
+    currencyDropdownRef.current?.openMenu(e);
   };
 
   return (
@@ -81,12 +88,13 @@ const DepositCrypto = () => {
                       </>
                     }
                     className="more-currencies-chip"
+                    onClick={handleChipClick}
                   />
                 )}
               </Box>
 
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                {/* <Grid item xs={12}>
                   <Box className="add-currency-box">
                     <Typography variant="body1" className="add-currency-text">
                       Didn&#39;t see your currency?
@@ -106,15 +114,16 @@ const DepositCrypto = () => {
                       />
                     </Box>
                   </Box>
-                </Grid>
+                </Grid> */}
 
-                <Grid item xs={12} md={6}>
+                <Grid item xs={12} md={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
                       {t('Deposit Currency')}
                     </Typography>
 
                     <CurrencyDropdown
+                      ref={currencyDropdownRef}
                       btnText={t('Select Currency')}
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
@@ -132,7 +141,7 @@ const DepositCrypto = () => {
                 </Grid>
 
                 {networkOptions.length > 0 && (
-                  <Grid item xs={12} md={6}>
+                  <Grid item xs={12} md={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
                         {t('Choose Coin Network')}
@@ -150,7 +159,29 @@ const DepositCrypto = () => {
                   </Grid>
                 )}
 
-                <Grid item xs={12}>
+                <Grid item xs={12} md={12}>
+                  <Box className="bonus-dropdown-box">
+                    <Typography component="label" className="label-text">
+                      {t('Choose Your Bonus')}
+                      <Typography component="span" className="input-sub-label-text">
+                        Min. Deposit: 10.00 USDT
+                      </Typography>
+                    </Typography>
+
+                    <BonusDropdown
+                      btnText={t('Select Bonus')}
+                      menuItems={currencyOptions}
+                      defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
+                      onSelect={async (option) => {
+                        setFieldTouched('currencyCode', true, false);
+                        await handleCurrency(option.value, values, setFieldValue);
+                        await validateForm();
+                      }}
+                    />
+                  </Box>
+                </Grid>
+
+                {/* <Grid item xs={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
                     <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Currency" />
                     <Typography variant="body1" className="text">
@@ -159,7 +190,7 @@ const DepositCrypto = () => {
                       <Typography component="span">0.10 SOL</Typography> {t('deposit')}.
                     </Typography>
                   </Box>
-                </Grid>
+                </Grid> */}
 
                 {isDepositLoading ? (
                   <Grid item xs={12}>
@@ -168,29 +199,31 @@ const DepositCrypto = () => {
                 ) : (
                   values.currencyCode &&
                   payAddress && (
-                    <>
-                      <Grid item xs={12} md={3}>
-                        <Box className="qr-code-box">
-                          <QRCodeSVG value={payAddress} size={150} />
-                        </Box>
-                      </Grid>
+                    <Grid item xs={12}>
+                      <Grid container spacing={1}>
+                        <Grid item xs={12} md={3}>
+                          <Box className="qr-code-box">
+                            <QRCodeSVG value={payAddress} />
+                          </Box>
+                        </Grid>
 
-                      <Grid item xs={12} md={9}>
-                        <Box className="deposit-address-box">
-                          <Typography component="label" className="label-text">
-                            {t('Deposit Address')}
-                          </Typography>
-                          <Typography className="address-text">{payAddress}</Typography>
-                          <CustomButton
-                            buttonType="primary"
-                            startIcon={<CopyIcon />}
-                            onClick={() => handleCopyCode(payAddress)}
-                          >
-                            {t('Copy Address')}
-                          </CustomButton>
-                        </Box>
+                        <Grid item xs={12} md={9}>
+                          <Box className="deposit-address-box">
+                            <Typography component="label" className="label-text">
+                              {t('Deposit Address')}
+                            </Typography>
+                            <Typography className="address-text">{payAddress}</Typography>
+                            <CustomButton
+                              buttonType="primary"
+                              startIcon={<CopyIcon />}
+                              onClick={() => handleCopyCode(payAddress)}
+                            >
+                              {t('Copy Address')}
+                            </CustomButton>
+                          </Box>
+                        </Grid>
                       </Grid>
-                    </>
+                    </Grid>
                   )
                 )}
 
@@ -198,8 +231,16 @@ const DepositCrypto = () => {
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
                     <Typography variant="body1" className="text">
-                      {t('Send only ZIL to this deposit address. Transfers below 20 ZIL will not be credited.')}
+                      <Typography variant="body1" className="text">
+                        {t('Get extra')} <Typography component="span">100%</Typography> {t('bonus')} +{' '}
+                        <Typography component="span">100 FS</Typography> {t('on minimum of')}{' '}
+                        <Typography component="span">
+                          {transactionLimit?.min_amount} {transactionLimit?.currency_from?.toUpperCase()}
+                        </Typography>{' '}
+                        {t('deposit')}.
+                      </Typography>
                     </Typography>
+                    {/* {`Send only ${transactionLimit?.currency_from} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from} will not be credited.`} */}
                   </Box>
                 </Grid>
               </Grid>

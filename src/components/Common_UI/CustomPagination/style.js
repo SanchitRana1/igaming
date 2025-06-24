@@ -10,13 +10,20 @@ const PaginationWrapper = styled(Box)(({ theme }) => ({
     '.MuiPagination-ul': {
       li: {
         '.MuiPaginationItem-root': {
+          minWidth: theme.spacing(2),
+          height: theme.spacing(2),
           backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25)`,
           borderRadius: theme.spacing(0.25),
           color: theme.palette.secondary.main,
           fontSize: theme.spacing(0.875),
           fontFamily: '"Lexend", serif !important',
           fontWeight: 600,
-          lineHeight: 1.3,
+          lineHeight: 1,
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: theme.spacing(0, 0.375),
+          margin: theme.spacing(0, 0.125),
           transition: '200ms all ease-in-out',
 
           '&:hover': {

@@ -388,7 +388,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
     },
   },
 
-  '&.currency-dropdown-menu': {
+  '&.currency-dropdown-menu, &.bonus-dropdown-menu': {
     '.MuiMenu-paper': {
       '.MuiList-root': {
         '.MuiMenuItem-root': {
