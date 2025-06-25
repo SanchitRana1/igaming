@@ -11,7 +11,8 @@ dayjs.extend(localizedFormat);
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-const useTransactions = () => {
+// const useTransactions = () => {
+const useTransactions = (activeTab, setActiveTab) => {
   const linkTabs = [
     { label: 'Deposit', value: 3 },
     { label: 'Withdraw', value: 4 },
@@ -30,7 +31,6 @@ const useTransactions = () => {
   const transactions = userTransactionData?.transactionList || [];
   const totalPages = userTransactionData?.totalPage || 1;
 
-  const [activeTab, setActiveTab] = useState(linkTabs[0].value);
   const [numberOfRecords, setNumberOfRecords] = useState(10);
   const [page, setPage] = useState(1);
   const [date, setDate] = useState({
@@ -41,10 +41,11 @@ const useTransactions = () => {
   const validateDate = (dateValue) => dayjs(dateValue).isValid();
 
   const handleTabChange = (_, newValue) => {
+    if (newValue === activeTab) return; // prevent duplicate fetch
     setActiveTab(newValue);
     setPage(1);
 
-    if (!validateDate(date.startDate) || !validateDate(date.endDate) || dayjs(date.startDate).isAfter(date.endDate)) {
+    if (!validateDate(date.startDate) || validateDate(date.endDate) || dayjs(date.startDate).isAfter(date.endDate)) {
       setDate({ startDate: initialStartDate, endDate: initialEndDate });
     }
   };
@@ -69,13 +70,12 @@ const useTransactions = () => {
     let transactionTypeOption = [];
     if (activeTab === 3 || activeTab === 4) transactionTypeOption = [...depositOptionList];
     if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
-    else if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
-    const result = transactionTypeOption?.map((Items) => ({ ...Items, label: Items.label }));
-    return result || [];
+    if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
+    return transactionTypeOption.map((item) => ({ ...item, label: item.label }));
   }, [activeTab]);
 
   useEffect(() => {
-    if (!validateDate(date.startDate) || !validateDate(date.endDate)) return;
+    if (!validateDate(date.startDate) || !validateDate(date.endDate) || !activeTab) return;
 
     const formattedDates = {
       startDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),

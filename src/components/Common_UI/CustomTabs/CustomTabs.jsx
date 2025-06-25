@@ -220,7 +220,7 @@ CustomTabs.propTypes = {
     })
   ),
   allowScrollButtonsMobile: PropTypes.bool,
-  defaultValue: PropTypes.number,
+  defaultValue: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 };
 
 CustomTabs.defaultProps = {
