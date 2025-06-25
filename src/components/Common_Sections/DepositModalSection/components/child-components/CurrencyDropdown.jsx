@@ -1,10 +1,12 @@
 import React, { useState, useEffect, forwardRef, useImperativeHandle } from 'react';
-import { Box, MenuItem } from '@mui/material';
+import { Box, InputAdornment, MenuItem } from '@mui/material';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CustomMenu from '../../../../Common_UI/CustomMenu/CustomMenu';
 import CaretDownIcon from '../../../../../assets/icons/Caret-Down';
 import CaretUpIcon from '../../../../../assets/icons/Caret-Up';
-import CustomSearchField from '../../../../Common_UI/CustomSearchField';
+// import CustomSearchField from '../../../../Common_UI/CustomSearchField';
+import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
+import SearchIcon from '../../../../../assets/icons/Search';
 
 const CurrencyDropdown = forwardRef(
   (
@@ -16,13 +18,19 @@ const CurrencyDropdown = forwardRef(
       onSelect = () => {},
       showSelectedText = true,
       defaultSelected = null,
-      onBlur = () => {},
+      // onBlur = () => { },
     },
     ref
   ) => {
     const [anchorEl, setAnchorEl] = useState(null);
     const [selectedItem, setSelectedItem] = useState(defaultSelected);
     const open = Boolean(anchorEl);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filteredItems, setFilteredItems] = useState(menuItems);
+
+    useEffect(() => {
+      setFilteredItems(menuItems);
+    }, [menuItems]);
 
     useEffect(() => {
       if (defaultSelected) {
@@ -45,6 +53,7 @@ const CurrencyDropdown = forwardRef(
     };
 
     const handleClose = () => {
+      setSearchTerm('');
       setAnchorEl(null);
     };
 
@@ -54,12 +63,23 @@ const CurrencyDropdown = forwardRef(
       handleClose();
     };
 
+    const handleSearchChange = (e) => {
+      const value = e.target.value;
+      setSearchTerm(value);
+      if (value) {
+        const filtered = menuItems.filter((item) => item.label.toLowerCase().includes(value.toLowerCase()));
+        setFilteredItems(filtered);
+      } else {
+        setFilteredItems(menuItems);
+      }
+    };
+
     return (
       <>
         <CustomButton
           buttonType={buttonType}
           onClick={handleOpen}
-          onBlur={onBlur}
+          // onBlur={onBlur}
           startIcon={startIcon}
           endIcon={open ? <CaretUpIcon className="dropdown-icon" /> : <CaretDownIcon className="dropdown-icon" />}
           disableRipple
@@ -78,16 +98,36 @@ const CurrencyDropdown = forwardRef(
           onClose={handleClose}
           MenuListProps={{
             'aria-labelledby': 'common-menu-button',
+            onMouseDown: (e) => e.stopPropagation(),
           }}
           transformOrigin={{ horizontal: 'left', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
           classCustomMenu="currency-dropdown-menu"
         >
-          <Box className="search-box">
-            <CustomSearchField />
+          {/* <Box className="search-box">
+            <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
+          </Box> */}
+          <Box className="currency-search-box">
+            <CustomTextField
+              inputType="textField"
+              placeholder="Search"
+              value={searchTerm}
+              onChange={handleSearchChange}
+              onKeyDown={(e) => e.stopPropagation()}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Box className="icon-box">
+                      <SearchIcon />
+                    </Box>
+                  </InputAdornment>
+                ),
+              }}
+            />
           </Box>
 
-          {menuItems.map((item, index) => (
+          {/* {menuItems.map((item, index) => ( */}
+          {filteredItems?.map((item, index) => (
             <MenuItem
               key={index}
               onClick={() => handleItemClick(item)}
