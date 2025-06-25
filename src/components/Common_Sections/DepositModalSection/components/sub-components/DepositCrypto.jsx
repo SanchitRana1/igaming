@@ -181,16 +181,19 @@ const DepositCrypto = () => {
                   </Box>
                 </Grid>
 
-                {/* <Grid item xs={12}>
+                <Grid item xs={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
                     <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Currency" />
                     <Typography variant="body1" className="text">
                       {t('Get extra')} <Typography component="span">100%</Typography> {t('bonus')} +{' '}
                       <Typography component="span">100 FS</Typography> {t('on minimum of')}{' '}
-                      <Typography component="span">0.10 SOL</Typography> {t('deposit')}.
+                      <Typography component="span">
+                        {transactionLimit?.min_amount} {transactionLimit?.currency_from?.toUpperCase()}
+                      </Typography>{' '}
+                      {t('deposit')}.
                     </Typography>
                   </Box>
-                </Grid> */}
+                </Grid>
 
                 {isDepositLoading ? (
                   <Grid item xs={12}>
@@ -227,22 +230,25 @@ const DepositCrypto = () => {
                   )
                 )}
 
-                <Grid item xs={12}>
-                  <Box className="note-text-box success-box">
-                    <ExclamationCircleIcon />
-                    <Typography variant="body1" className="text">
+                {transactionLimit?.currency_from && transactionLimit?.min_amount && (
+                  <Grid item xs={12}>
+                    <Box className="note-text-box success-box">
+                      <ExclamationCircleIcon />
                       <Typography variant="body1" className="text">
+                        {/* <Typography variant="body1" className="text">
                         {t('Get extra')} <Typography component="span">100%</Typography> {t('bonus')} +{' '}
                         <Typography component="span">100 FS</Typography> {t('on minimum of')}{' '}
                         <Typography component="span">
                           {transactionLimit?.min_amount} {transactionLimit?.currency_from?.toUpperCase()}
                         </Typography>{' '}
                         {t('deposit')}.
+                      </Typography> */}
+                        {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below ${transactionLimit?.min_amount} will not be credited.
+                        please don’t send less than $8, otherwise you will lose your money.`}
                       </Typography>
-                    </Typography>
-                    {/* {`Send only ${transactionLimit?.currency_from} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from} will not be credited.`} */}
-                  </Box>
-                </Grid>
+                    </Box>
+                  </Grid>
+                )}
               </Grid>
             </Form>
           )}
