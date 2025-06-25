@@ -127,7 +127,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   </Box>
 
                   <Box component="li" className="list-item">
-                    <NavLink to="/sports" className="nav-link">
+                    <NavLink to="/sportsbook" className="nav-link">
                       <CustomTooltip placement="right" title={t('sports')}>
                         <Box component="span" className="icon-box">
                           <SportsIcon />
