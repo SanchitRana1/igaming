@@ -74,7 +74,7 @@ const WithDrawFiat = () => {
                   <Grid item xs={12}>
                     <Box className="currency-dropdown-box">
                       <Typography component="label" className="label-text">
-                        Deposit Currency
+                        withdraw Currency
                       </Typography>
                       <CurrencyDropdown
                         btnText="Select Currency"
@@ -117,7 +117,7 @@ const WithDrawFiat = () => {
                       ) : (
                         <>
                           <Typography component="label" className="label-text">
-                            Deposit Method
+                            Withdraw Method
                           </Typography>
                           <CurrencyAccordion
                             solutionList={solutionList}
