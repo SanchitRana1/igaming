@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
@@ -13,8 +13,9 @@ import CustomPagination from '../../components/Common_UI/CustomPagination/Custom
 const TransactionsSection = () => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const [activeTab, setActiveTab] = useState(3);
   const {
-    activeTab,
+    // activeTab,
     transactions,
     totalPages,
     page,
@@ -22,7 +23,8 @@ const TransactionsSection = () => {
     linkTabs,
     handleTabChange,
     handlePageChange,
-  } = useTransactions();
+  } = useTransactions(activeTab, setActiveTab);
+  // } = useTransactions();
 
   const linkTabPanels = useMemo(
     () =>
