@@ -86,6 +86,13 @@ const ScoreCard = ({ matchDetails }) => {
                         <Stack direction="row">{period.awayScore}</Stack>
                       </TableCell>
                     ))}
+                    {parsedScore?.ft && (
+                      <TableCell>
+                        <Stack direction="row" className="highlighted-score">
+                          {parsedScore.ft.split(':')[1]}
+                        </Stack>
+                      </TableCell>
+                    )}
                     {!parsedScore && (
                       <TableCell>
                         <Stack direction="row" className="highlighted-score">

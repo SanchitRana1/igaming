@@ -21,7 +21,7 @@ import BuyCrypto from '../components/sub-components/BuyCrypto';
 import Withdraw from '../components/sub-components/Withdraw';
 import DepositCrypto from '../components/sub-components/DepositCrypto';
 
-const usePaymentTransactionsHooks = ({ getCoutry }) => {
+const usePaymentTransactionsHooks = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -62,10 +62,10 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   }, [currencyOptions]);
 
   useEffect(() => {
-    if (getCoutry) {
+    if (!allCurrencyTypes?.length) {
       dispatch(fetchAllCurrencyStart());
     }
-  }, [dispatch, getCoutry]);
+  }, [dispatch, allCurrencyTypes]);
 
   useEffect(() => {
     dispatch(resetDeposit());

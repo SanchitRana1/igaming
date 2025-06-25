@@ -21,6 +21,7 @@ export const ROUTE_PATHS = Object.freeze({
   PROMOTION: '/promotions',
   PROMOTIONCONTENT: '/promotions/:slug',
   PROFILE: '/account/profile',
+  WALLET: '/account/wallets',
   REWARDS: '/rewards',
   AFFILIATE: '/affiliate',
   BALANCE: '/account/balances',
