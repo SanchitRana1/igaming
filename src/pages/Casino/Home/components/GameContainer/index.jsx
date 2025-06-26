@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {Box,  Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
@@ -95,16 +95,16 @@ const GameContainer = () => {
     window.addEventListener('message', (event) => {
       const { eventName, data } = event.data || {};
       if (eventName === 'GAME_CONTAINER_HEIGHT') {
-        setIframeHeigth(data?.gameContainerHeight)
+        setIframeHeigth(data?.gameContainerHeight);
       }
-    })
-  }, [])
+    });
+  }, []);
 
   useEffect(() => {
-    console.log('iframeHeigth', iframeHeigth)
-    if (gameId === '179' && isMobileScreen) setIframeHeigth(iframeHeigth + 2)
-    else setIframeHeigth('100%')
-  }, [gameId, isMobileScreen])
+    if (subCategoryId === '53') {
+      setIframeHeigth(iframeHeigth + 2);
+    } else setIframeHeigth('100%');
+  }, [subCategoryId]);
 
   //   useEffect(() => {
   //     if (insufficientBalance) {
@@ -125,13 +125,13 @@ const GameContainer = () => {
   //   }
   return (
     <Box className="game-container" id="game-container">
-    {loading ||
-      (!iframeLoaded && (
-        <Box className="game-loader">
-          <SBLoader />
-        </Box>
-      ))}
-    <Box className="iframe-container" ref={iframeRef}>
+      {loading ||
+        (!iframeLoaded && (
+          <Box className="game-loader">
+            <SBLoader />
+          </Box>
+        ))}
+      <Box className="iframe-container" ref={iframeRef}>
         {!gameData?.launch_url && error ? (
           <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
             {error || 'This game is currently unavailable'}
@@ -141,7 +141,7 @@ const GameContainer = () => {
             src={gameData?.launch_url}
             title={t('casino')}
             width="100%"
-            height={gameId === '179' && isMobileScreen ? iframeHeigth + 2 : '100%'}
+            height={subCategoryId === '53' ? iframeHeigth + 2 : '100%'}
             style={{ display: iframeLoaded ? 'block' : 'none', ...(isMobileScreen ? { border: 'none' } : {}) }}
             onLoad={() => setIframeLoaded(true)}
           />
@@ -159,7 +159,7 @@ const GameContainer = () => {
               navigate('/casino', { replace: true });
             }}
           >
-          <CloseXIcon />
+            <CloseXIcon />
           </CustomButtonIcon>
         </Box>
       )}
