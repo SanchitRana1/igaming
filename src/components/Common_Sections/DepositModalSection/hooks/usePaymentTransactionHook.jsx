@@ -154,7 +154,7 @@ const usePaymentTransactionsHooks = () => {
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    dispatch(getTransactionLimitStart({ fromcurrencyCode: currencyCode }));
+    dispatch(getTransactionLimitStart({ fromcurrencyCode: filteredNetworks?.[0]?.value || currencyCode }));
 
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
     await setFieldValue('currencyCode', currencyCode, false);
@@ -167,6 +167,7 @@ const usePaymentTransactionsHooks = () => {
     if (!currentCode || currentCode === values?.networkCode) return;
     setFieldValue('networkCode', currentCode);
     dispatch(depositStart({ currencyCode: currentCode }));
+    dispatch(getTransactionLimitStart({ fromcurrencyCode: currentCode }));
   };
 
   const NumberFieldValidation = (event) => {
