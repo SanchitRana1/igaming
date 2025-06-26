@@ -1,4 +1,5 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
+// import React, { useMemo} from 'react';
 import React, { useMemo, useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
@@ -29,7 +30,15 @@ const TransactionsSection = () => {
   const linkTabPanels = useMemo(
     () =>
       linkTabs.map((tab) => ({
-        content: <DepositDetails type={tab} transactions={transactions} loading={userTransactionLoading} />,
+        content: (
+          <DepositDetails
+            type={tab}
+            transactions={transactions}
+            loading={userTransactionLoading}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+          />
+        ),
         value: tab.value,
       })),
     [linkTabs, transactions, userTransactionLoading]
