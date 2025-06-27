@@ -16,7 +16,7 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
 
   const toggleFavourite = () => {
     if (!isLoggedIn) {
-      return openErrorToaster({ message: t('loginFirst') });
+      return openErrorToaster({ message: t('loginFirstFavourite') });
     }
     handleFavouriteGame(game);
     setIsFavourite((prev) => !prev);

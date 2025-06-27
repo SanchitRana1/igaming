@@ -58,7 +58,7 @@ const useFetchGames = (t) => {
       if (isLoggedIn) {
         navigate(`/casino/play-game/${game?.gameSubCategoryId}/${game?.casinoGameId}`);
       } else {
-        openErrorToaster({ message: 'loginFirstPlay' });
+        openErrorToaster({ message: t('loginFirstPlay') });
       }
     },
     [isLoggedIn, navigate]
