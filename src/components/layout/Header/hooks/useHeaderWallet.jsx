@@ -45,6 +45,7 @@ const useWalletHooks = () => {
           })
         );
         dispatch(updateWalletBalance(Number(walletData[0]?.totalAmount).toFixed(9)));
+        setLocalStorage('activeWallet', walletData[0]);
         dispatch(updateActiveWallet(walletData[0]));
       }
     }

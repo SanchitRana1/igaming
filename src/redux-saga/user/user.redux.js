@@ -6,6 +6,7 @@ import { compareInString } from '../../helpers/helper';
 import { getLocalLanguage, setLocalLanguage } from '../../helpers/cookie.helpers';
 import { defaultLanguage, languageOptions } from '../../components/layout/LanguageSelector/constant';
 import i18n from '../../translation/index';
+import { getLocalStorage } from '../../utils/storage';
 
 const initialState = {
   loading: false,
@@ -24,7 +25,7 @@ const initialState = {
   saveMetaMaskIDSuccess: false,
   deleteMetaMaskIDLoading: false,
   deleteMetaMaskIDSuccess: false,
-  activeWallet: null,
+  activeWallet: getLocalStorage('activeWallet') || null,
   activeFiatWallet: null,
   userWallets: [],
   fiatWallets: [],
