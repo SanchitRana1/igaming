@@ -21,6 +21,8 @@ const GameContainer = () => {
   //   const location = useLocation();
   const { gameId, subCategoryId } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(false)
+
   const theme = useTheme();
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
@@ -88,23 +90,41 @@ const GameContainer = () => {
   //   useEffect(() => () => dispatch(resetInitGameData()), [location?.state]);
 
   const fullScreenHandler = () => {
-    iframeRef.current.requestFullscreen();
+    if (iframeRef.current.requestFullscreen) {
+      iframeRef.current.requestFullscreen()
+    }
   };
 
   useEffect(() => {
+    const handleFullscreenChange = () => {
+      if (document.fullscreenElement === iframeRef.current) {
+        setIsFullScreen(true)
+      } else {
+        setIsFullScreen(false)
+      }
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  useEffect(() => {
     window.addEventListener('message', (event) => {
-      const { eventName, data } = event.data || {};
+      const { eventName, data } = event.data || {}
       if (eventName === 'GAME_CONTAINER_HEIGHT') {
-        setIframeHeigth(data?.gameContainerHeight);
+        setIframeHeigth(data?.gameContainerHeight)
       }
     });
   }, []);
 
   useEffect(() => {
-    if (subCategoryId === '53') {
-      setIframeHeigth(iframeHeigth + 2);
-    } else setIframeHeigth('100%');
-  }, [subCategoryId]);
+    if (subCategoryId === '53' && !isFullScreen ) {
+      setIframeHeigth(prev => prev < 1 ? '100%' : prev + 2)
+    } else setIframeHeigth('100%')
+  }, [subCategoryId, isFullScreen])
 
   //   useEffect(() => {
   //     if (insufficientBalance) {
@@ -138,8 +158,8 @@ const GameContainer = () => {
           </Typography>
         ) : (
           <iframe
-            src={gameData?.launch_url}
-            title={t('casino')}
+          src={gameData?.launch_url}
+          title={t('casino')}
             width="100%"
             height={subCategoryId === '53' ? iframeHeigth + 2 : '100%'}
             style={{ display: iframeLoaded ? 'block' : 'none', ...(isMobileScreen ? { border: 'none' } : {}) }}
