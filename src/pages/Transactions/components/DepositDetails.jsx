@@ -21,7 +21,7 @@ dayjs.extend(timezone);
 const imgPath = 'assets/images/stock-images/';
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
-const DepositDetails = ({ loading, type }) => {
+const DepositDetails = ({ loading, type, activeTab, setActiveTab }) => {
   const {
     transactions,
     renderTransactionTypeList,
@@ -31,7 +31,7 @@ const DepositDetails = ({ loading, type }) => {
     setDate,
     handleFilterClear,
     isClearDisabled,
-  } = useTransactions();
+  } = useTransactions(activeTab, setActiveTab);
   const { t } = useTranslation();
 
   return (

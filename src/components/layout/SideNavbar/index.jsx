@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography, useTheme } from '@mui/material';
@@ -20,6 +20,7 @@ import MyProfileDropdown from './components/MyProfileDropdown';
 import { formatName } from '../../../helpers/helper';
 import SportsBookSidebar from '../SideNavbarSportsBook';
 import RaceSection from '../../Common_Sections/RaceSection';
+import useAuthHooks from '../Header/hooks/useAuthHooks';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -31,8 +32,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const { t } = useTranslation();
   const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
   const { casinoGames } = useSelector((state) => state.casino.allGames);
-
+  const { isLoggedIn } = useSelector((state) => state.auth);
   const location = useLocation();
+
+  const navigate = useNavigate();
+  const { handleOpen } = useAuthHooks();
 
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
@@ -226,8 +230,20 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
               <Box component="ul" className="list-item-box">
                 {sideNavBarContent.primaryLinkContent.map((link, idx) => (
-                  <Box component="li" className="list-item" key={`primaryLinkContent-${link}-${idx}`}>
-                    <NavLink to={link.route} className="nav-link">
+                  <Box component="li" className="list-item" key={`primaryLinkContent-${link.linkText}-${idx}`}>
+                    {/* <NavLink to={link.route} className="nav-link"> */}
+                    <Box
+                      className="nav-link"
+                      onClick={(e) => {
+                        if ((link.linkText === 'Favorites' || link.linkText === 'Affiliate') && !isLoggedIn) {
+                          e.preventDefault();
+                          handleOpen('Login');
+                        } else {
+                          navigate(link.route);
+                        }
+                      }}
+                      sx={{ cursor: 'pointer' }}
+                    >
                       <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                         <Box component="span" className="icon-box">
                           {link.linkIcon}
@@ -244,7 +260,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           {link.linkText}
                         </motion.span>
                       ) : null}
-                    </NavLink>
+                      {/* </Nav> */}
+                    </Box>
                   </Box>
                 ))}
               </Box>
@@ -279,13 +296,28 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   ))}
 
                   <Box component="ul" className="list-item-box">
-                    <Box component="li" className="list-item">
-                      <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} />
-                    </Box>
+                    {/* remove my profile link if not logged in */}
+                    {isLoggedIn && (
+                      <Box component="li" className="list-item">
+                        <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                      </Box>
+                    )}
 
-                    {sideNavBarContent.secondaryLinkContent.map((link, index) => (
+                    {sideNavBarContent?.secondaryLinkContent.map((link, index) => (
                       <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
-                        <NavLink to={link.route} className="nav-link">
+                        {/* <NavLink to={link.route} className="nav-link"> */}
+                        <Box
+                          className="nav-link"
+                          onClick={(e) => {
+                            if (link.linkText === 'Referrals' && !isLoggedIn) {
+                              e.preventDefault();
+                              handleOpen('Login');
+                            } else {
+                              navigate(link.route);
+                            }
+                          }}
+                          sx={{ cursor: 'pointer' }}
+                        >
                           <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                             <Box component="span" className="icon-box">
                               {link.linkIcon}
@@ -302,7 +334,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                               {link.linkText}
                             </motion.span>
                           ) : null}
-                        </NavLink>
+                          {/* </NavLink> */}
+                        </Box>
                       </Box>
                     ))}
                   </Box>
