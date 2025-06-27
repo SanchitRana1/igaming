@@ -266,7 +266,6 @@ function* transactionWatcher() {
   yield takeLatest(depositStart.type, depositWorker);
   yield takeLatest(depositFiatStart.type, depositFiatWorker);
   yield takeLatest(withDrawFiatStart.type, withDrawFiatWorker);
-  yield takeLatest(withDrawFiatStart.type, withDrawFiatWorker);
   yield takeLatest(getTransactionLimitStart.type, getTransactionLimitWorker);
   yield takeLatest(depositSolutionListFiatStart.type, depositSolutionListFiatWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);
