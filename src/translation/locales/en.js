@@ -126,6 +126,7 @@ const en = {
   invalidPhoneNumber: 'Invalid Phone Number',
   loginFirstPlay: 'Please login to play the game',
   loginFirst: 'Please login first',
+  loginFirstFavourite: 'Please login to add favourite',
   onlyLettersAllowed: 'Only letters are allowed ',
   completeProfile: 'Please complete your profile',
   referralCode: 'Referral Code',
