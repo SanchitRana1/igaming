@@ -150,7 +150,7 @@ const BetsCard = ({
             <Typography component="span" className="text-right">
               {transaction?.stake}
               <Box className="currency-name-box">
-                <CurrencyName sx={{ height: 'unset', padding: '0' }} />
+                <CurrencyName sx={{ height: 'unset', padding: '0' }} currencyCode={transaction?.currency} />
                 {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}
               </Box>
             </Typography>
@@ -160,10 +160,11 @@ const BetsCard = ({
             <Typography component="span" className="text-left">
               Est. Payout
             </Typography>
+            {console.log('transaction', transaction)}
             <Typography component="span" className="text-right">
               {transaction?.possibleWinAmount}
               <Box className="currency-name-box">
-                <CurrencyName sx={{ height: 'unset', padding: '0' }} />
+                <CurrencyName sx={{ height: 'unset', padding: '0' }} currencyCode={transaction?.currency} />
                 {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}
               </Box>
             </Typography>
