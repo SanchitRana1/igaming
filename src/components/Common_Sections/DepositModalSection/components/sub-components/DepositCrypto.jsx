@@ -27,14 +27,15 @@ const DepositCrypto = () => {
     payAddress,
     currencyOptions,
     networkOptions,
-    selectedCurrency,
+    // selectedCurrency,
     transactionLimit,
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry });
   const depositInitialValues = {
-    currencyCode: selectedCurrency || '',
+    // currencyCode: selectedCurrency || '',
+    currencyCode: '',
     networkCode: networkOptions?.[0]?.value || '',
   };
 

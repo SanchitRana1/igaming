@@ -33,7 +33,8 @@ const Withdraw = () => {
   } = usePaymentTransactionsHooks({ getCoutry });
 
   const initialValues = {
-    cryptoCurrencyCode: withdrawCurrency || '',
+    // cryptoCurrencyCode: withdrawCurrency || '',
+    cryptoCurrencyCode: '',
     networkCode: networkOptions?.[0]?.value || '',
     withdrawalAddress: '',
     withdrawalAmount: '',
