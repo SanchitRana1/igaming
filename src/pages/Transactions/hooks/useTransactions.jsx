@@ -64,6 +64,7 @@ const useTransactions = (activeTab, setActiveTab) => {
 
   const handlePageChange = (_, newPage) => {
     setPage(newPage);
+    window.scrollTo({ top: 0 }); // Scroll to top on page change
   };
   const renderTransactionTypeList = useMemo(() => {
     setTransactionType('all');
