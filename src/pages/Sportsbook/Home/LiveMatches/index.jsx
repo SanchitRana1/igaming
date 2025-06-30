@@ -19,7 +19,7 @@ import GridThreeIcon from '../../../../assets/icons/Grid-Three';
 import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 // import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 
-const LiveMatches = ({ matchesRef }) => {
+const LiveMatches = ({ matchesRef, searchText }) => {
   const dispatch = useDispatch();
   const { sportId } = useParams();
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
@@ -38,15 +38,16 @@ const LiveMatches = ({ matchesRef }) => {
   }, [filterAllSports, selectedSport]);
 
   useEffect(() => {
-    dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: 1 }));
-    if (matchesRef) {
-      matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (selectedSport) {
+      dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: 1, search: searchText }));
+      if (matchesRef) {
+        matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }
     }
-
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [selectedSport]);
+  }, [selectedSport, searchText]);
 
   const handleGridView = (viewType) => {
     dispatch(setGridView(viewType));
