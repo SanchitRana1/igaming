@@ -18,7 +18,7 @@ const CustomPagination = ({
   renderItem,
 }) => {
   console.log();
-
+  if (count <= 1) return null; // 👈 Skip rendering
   return (
     <PaginationWrapper className="custom-pagination-wrapper">
       <Pagination
