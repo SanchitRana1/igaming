@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Match from './Match';
 // import MatchLoaderCard from './MatchLoaderCard';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
@@ -19,6 +19,8 @@ const Matches = ({ matches = [], filterType, isLive }) => {
     });
     return initialState;
   });
+
+  const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
   const dispatch = useDispatch();
 
   const handleToggle = (panelId) => {
@@ -34,7 +36,7 @@ const Matches = ({ matches = [], filterType, isLive }) => {
     if (isLive) {
       dispatch(getLiveTournamentMatchesStart({ isLive: true, tournamentId, matchPage }));
     } else {
-      dispatch(getTournamentMatchesStart({ isLive: false, tournamentId, matchPage }));
+      dispatch(getTournamentMatchesStart({ isLive: false, tournamentId, matchPage, marketId: selectedMarketView }));
     }
   };
   return (
@@ -51,7 +53,7 @@ const Matches = ({ matches = [], filterType, isLive }) => {
                 ))
               : null} */}
 
-            {matches.map((match) => {
+            {matches?.map((match) => {
               const panelId = `panel_Sportsbook_${match?.tournamentId}`;
               return (
                 <React.Fragment key={panelId}>
