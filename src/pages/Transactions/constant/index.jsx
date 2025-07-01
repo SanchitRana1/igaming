@@ -200,6 +200,10 @@ export const depositOptionList = [
     label: 'Pending',
   },
   {
+    value: 'waiting',
+    label: 'Waiting',
+  },
+  {
     value: 'success',
     label: 'Success',
   },

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
@@ -12,7 +12,7 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 // const useTransactions = () => {
-const useTransactions = (activeTab, setActiveTab) => {
+const useTransactions = (activeTab, setActiveTab, page, setPage) => {
   const linkTabs = [
     { label: 'Deposit', value: 3 },
     { label: 'Withdraw', value: 4 },
@@ -32,11 +32,13 @@ const useTransactions = (activeTab, setActiveTab) => {
   const totalPages = userTransactionData?.totalPage || 1;
 
   const [numberOfRecords, setNumberOfRecords] = useState(10);
-  const [page, setPage] = useState(1);
   const [date, setDate] = useState({
     startDate: initialStartDate,
     endDate: initialEndDate,
   });
+
+  const skipNextDispatch = useRef(false);
+  const prevFilterRef = useRef({ transactionType, date });
 
   const validateDate = (dateValue) => dayjs(dateValue).isValid();
 
@@ -58,9 +60,27 @@ const useTransactions = (activeTab, setActiveTab) => {
   );
 
   const handleFilterClear = () => {
+    setPage(1);
     setDate({ startDate: initialStartDate, endDate: initialEndDate });
     setTransactionType('all');
   };
+
+  // on filter change, set page to 1
+  useEffect(() => {
+    const prev = prevFilterRef.current;
+    const filtersChanged =
+      prev.transactionType !== transactionType ||
+      !dayjs(prev.date.startDate).isSame(date.startDate) ||
+      !dayjs(prev.date.endDate).isSame(date.endDate);
+
+    if (filtersChanged) {
+      prevFilterRef.current = { transactionType, date };
+      if (page !== 1) {
+        skipNextDispatch.current = true;
+        setPage(1);
+      }
+    }
+  }, [transactionType, date.startDate, date.endDate]);
 
   const handlePageChange = (_, newPage) => {
     setPage(newPage);
@@ -77,6 +97,12 @@ const useTransactions = (activeTab, setActiveTab) => {
 
   useEffect(() => {
     if (!validateDate(date.startDate) || !validateDate(date.endDate) || !activeTab) return;
+
+    // Skip this run triggered by old filters and page value
+    if (skipNextDispatch.current) {
+      skipNextDispatch.current = false;
+      return;
+    }
 
     const formattedDates = {
       startDate: dayjs(date.startDate).local().format('YYYY-MM-DD HH:mm:ss'),

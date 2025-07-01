@@ -15,16 +15,23 @@ const TransactionsSection = () => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const [activeTab, setActiveTab] = useState(3);
+  const [page, setPage] = useState(1);
   const {
     // activeTab,
     transactions,
     totalPages,
-    page,
     userTransactionLoading,
     linkTabs,
     handleTabChange,
     handlePageChange,
-  } = useTransactions(activeTab, setActiveTab);
+    date,
+    transactionType,
+    setTransactionType,
+    setDate,
+    renderTransactionTypeList,
+    handleFilterClear,
+    isClearDisabled,
+  } = useTransactions(activeTab, setActiveTab, page, setPage);
   // } = useTransactions();
 
   const linkTabPanels = useMemo(
@@ -35,8 +42,13 @@ const TransactionsSection = () => {
             type={tab}
             transactions={transactions}
             loading={userTransactionLoading}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
+            renderTransactionTypeList={renderTransactionTypeList}
+            date={date}
+            transactionType={transactionType}
+            setTransactionType={setTransactionType}
+            setDate={setDate}
+            handleFilterClear={handleFilterClear}
+            isClearDisabled={isClearDisabled}
           />
         ),
         value: tab.value,
