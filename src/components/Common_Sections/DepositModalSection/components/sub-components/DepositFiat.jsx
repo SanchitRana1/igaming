@@ -106,26 +106,13 @@ const DepositFiat = () => {
                       {selectedSolutionId ? (
                         <CustomTextField
                           name="amount"
-                          inputType="textField"
+                          inputType="numberField"
                           inputLabel="Amount"
-                          // inputSubLabel="0.00000000 BTC"
-                          placeholder="Enter Value"
+                          placeholder="Enter value"
                           value={values.amount}
                           onChange={handleChange}
-                          onBlur={handleBlur}
                           required
-                          // InputProps={{
-                          //   startAdornment: (
-                          //     <InputAdornment position="start">
-                          //       <Box className="icon-box">
-                          //         <img
-                          //           src="/assets/images/stock-images/currency-bitcoin-img.webp"
-                          //           alt="Currency"
-                          //         />
-                          //       </Box>
-                          //     </InputAdornment>
-                          //   ),
-                          // }}
+                          onBlur={handleBlur}
                         />
                       ) : (
                         <>

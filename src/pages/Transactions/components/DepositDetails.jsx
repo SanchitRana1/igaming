@@ -11,7 +11,6 @@ import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountC
 import UploadIcon from '@assets/icons/Upload';
 import CopyToClipboard from '../../../components/UI-kit/CustomCopy';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
-import useTransactions from '../hooks/useTransactions';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 
 dayjs.extend(localizedFormat);
@@ -21,17 +20,18 @@ dayjs.extend(timezone);
 const imgPath = 'assets/images/stock-images/';
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
-const DepositDetails = ({ loading, type, activeTab, setActiveTab }) => {
-  const {
-    transactions,
-    renderTransactionTypeList,
-    date,
-    transactionType,
-    setTransactionType,
-    setDate,
-    handleFilterClear,
-    isClearDisabled,
-  } = useTransactions(activeTab, setActiveTab);
+const DepositDetails = ({
+  transactions,
+  loading,
+  type,
+  renderTransactionTypeList,
+  date,
+  transactionType,
+  setTransactionType,
+  setDate,
+  handleFilterClear,
+  isClearDisabled,
+}) => {
   const { t } = useTranslation();
 
   return (
@@ -136,7 +136,7 @@ const DepositDetails = ({ loading, type, activeTab, setActiveTab }) => {
                   secondary={
                     <>
                       <Typography color="text.secondary">{transaction?.transactionId}</Typography>
-                      <CopyToClipboard data={transaction?.transactionId} />
+                      {transaction?.transactionId ? <CopyToClipboard data={transaction?.transactionId} /> : null}
                     </>
                   }
                 />
