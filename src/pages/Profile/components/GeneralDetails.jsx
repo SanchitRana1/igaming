@@ -101,7 +101,8 @@ const GeneralDetails = () => {
                     placeholder={t('enterText', { name: t('dateOfBirth') })}
                     inputLabel={t('dateOfBirth')}
                     name="dateOfBirth"
-                    minDate={dayjs().subtract(100, 'year')}
+                    minDate={dayjs('1950-01-01')}
+                    // minDate={dayjs().subtract(100, 'year')}
                     maxDate={dayjs().subtract(18, 'year')}
                     value={values?.dateOfBirth ? dayjs(values.dateOfBirth) : null}
                     onChange={(newValue) => {
