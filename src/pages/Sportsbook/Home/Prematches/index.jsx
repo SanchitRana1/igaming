@@ -20,7 +20,7 @@ import { setGridView, setSelectMarketView } from '../../../../redux-saga/sportsb
 import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 // import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
-const Prematches = ({ matchesRef }) => {
+const Prematches = ({ matchesRef, searchText }) => {
   const dispatch = useDispatch();
   const { sportId } = useParams();
   const [selectedSport, setSelectedSport] = useState(null);
@@ -89,7 +89,13 @@ const Prematches = ({ matchesRef }) => {
   useEffect(() => {
     if (selectedSport || selectedMarketView) {
       dispatch(
-        getTopSportMatchesStart({ isLive: false, sportId: selectedSport, page: 1, marketId: selectedMarketView })
+        getTopSportMatchesStart({
+          isLive: false,
+          sportId: selectedSport,
+          page: 1,
+          marketId: selectedMarketView,
+          search: searchText,
+        })
       );
 
       if (matchesRef) {
@@ -100,7 +106,7 @@ const Prematches = ({ matchesRef }) => {
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [selectedSport, selectedMarketView]);
+  }, [selectedSport, selectedMarketView, searchText]);
 
   const handleSportOnChange = (index, value) => {
     dispatch(preMatchesTabChangeLoadingStart());

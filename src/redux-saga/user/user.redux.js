@@ -32,7 +32,7 @@ const initialState = {
   getWalletsLoading: false,
   getWalletSuccess: false,
   defaultCurrencyLoading: false,
-  displayInFiat: localStorage.getItem('displayInFiat') || false,
+  displayInFiat: JSON.parse(localStorage.getItem('displayInFiat')) || false,
   language: getLocalLanguage() || defaultLanguage,
   selectedLanguageIndex:
     localStorage.getItem('selectedLanguageIndex') ||
@@ -252,7 +252,7 @@ const userSlice = createSlice({
       //   amount: state.activeWallet.totalAmount,
       // });
       state.displayInFiat = action.payload?.checked;
-      localStorage.setItem('displayInFiat', action.payload?.checked);
+      localStorage.setItem('displayInFiat', JSON.stringify(action.payload?.checked));
     },
     setUserPaymentWallets: (state, action) => {
       const activeWalletIndex = state.userWallets.findIndex((curr) =>

@@ -82,6 +82,7 @@ export const addressSchema = (t) =>
   yup.object().shape({
     address: yup
       .string()
+      .trim()
       .max(150, t('maxCharactersAllow', { number: 150 }))
       .required(t('isRequired', { name: t('address') })),
     // state: yup

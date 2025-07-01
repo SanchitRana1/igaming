@@ -10,7 +10,7 @@ import LiveMatches from '../../LiveMatches';
 import Prematches from '../../Prematches';
 // import Search from '../../../OldCode/Search';
 
-const LobbyTabContent = () => {
+const LobbyTabContent = ({ searchText }) => {
   const matchesRef = useRef();
   const location = useLocation();
   const { sports } = useSelector((state) => state.sportsbook.sport);
@@ -44,8 +44,8 @@ const LobbyTabContent = () => {
   return (
     <>
       <GamesSliderSection {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]} gamesSlider={topSport} />
-      <LiveMatches matchesRef={matchesRef} location={location} />
-      <Prematches matchesRef={matchesRef} location={location} />
+      <LiveMatches matchesRef={matchesRef} location={location} searchText={searchText} />
+      <Prematches matchesRef={matchesRef} location={location} searchText={searchText} />
     </>
   );
 };
