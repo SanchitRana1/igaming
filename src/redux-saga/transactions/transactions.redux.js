@@ -15,6 +15,7 @@ const initialState = {
   userTransactionData: [],
   selectedCurrency: null,
   isDepositFiatLoading: false,
+  isDepositTipLoading: false,
   isWithDrawFiatLoading: false,
   paymentURL: null,
   solutionList: [],
@@ -161,6 +162,17 @@ const transactionSlice = createSlice({
       state.isTransactionLimitLoading = false;
       state.transactionLimit = null;
     },
+    depositTipStart: (state) => {
+      state.isDepositTipLoading = true;
+    },
+    depositTipSuccess: (state) => {
+      // console.log("Action",action)
+      state.isDepositTipLoading = false;
+    },
+    depositTipFailure: (state) => {
+      state.isDepositTipLoading = false;
+      state.paymentURL = null;
+    },
   },
 });
 export const {
@@ -200,6 +212,9 @@ export const {
   getTransactionLimitFailure,
   getTransactionLimitSuccess,
   getTransactionLimitStart,
+  depositTipStart,
+  depositTipSuccess,
+  depositTipFailure,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

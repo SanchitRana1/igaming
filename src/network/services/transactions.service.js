@@ -44,6 +44,15 @@ export const getDepositFiatService = (payload) =>
       },
     }
   );
+
+export const getDepositTipService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.post, 'tip', payload, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
 export const getwithdrawFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
