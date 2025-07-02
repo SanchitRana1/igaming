@@ -19,7 +19,7 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
     minHeight: 'unset',
     backgroundColor: theme.palette.tertiary.main,
     justifyContent: 'space-between',
-    padding: theme.spacing(0.875, 1),
+    padding: theme.spacing(0.75, 1),
 
     '.MuiAccordionSummary-content': {
       width: `calc(100% - ${theme.spacing(1.75)})`,
@@ -92,7 +92,7 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
 
   '.accordion-body': {
     borderTop: `1px solid ${theme.palette.policeBlue.main}`,
-    padding: theme.spacing(1),
+    padding: theme.spacing(0.8),
   },
 
   '&.Mui-expanded': {
