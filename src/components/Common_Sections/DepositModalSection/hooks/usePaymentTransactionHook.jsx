@@ -11,6 +11,7 @@ import {
   resetDeposit,
   setSelectedCurrencyStart,
   getTransactionLimitStart,
+  depositTipStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -35,6 +36,7 @@ const usePaymentTransactionsHooks = () => {
     convertAmountLoading,
     selectedCurrency,
     transactionLimit,
+    isDepositTipLoading,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -187,12 +189,29 @@ const usePaymentTransactionsHooks = () => {
     setActiveTab(newValue);
   };
 
+  const handleSendTip = (values) => {
+    if (!isLoggedIn || !userData?.isProfileComplete) {
+      openErrorToaster({ message: t('completeProfile') });
+      navigate('/account/profile');
+      return;
+    }
+    dispatch(depositTipStart(values));
+  };
+
+  const handleTipCurrency = async (currencyCode, values, setFieldValue) => {
+    if (currencyCode === selectedCurrency) return;
+    dispatch(getTransactionLimitStart({ fromcurrencyCode: currencyCode }));
+    await setFieldValue('currencyCode', currencyCode, false);
+    dispatch(setSelectedCurrencyStart(currencyCode));
+  };
+
   return {
     isLoggedIn,
     userData,
     allCurrenyTypesLoading,
     payAddress,
     isDepositLoading,
+    isDepositTipLoading,
     convertedAmount,
     convertAmountLoading,
     selectedCurrency,
@@ -218,6 +237,8 @@ const usePaymentTransactionsHooks = () => {
     NumberFieldValidation,
     handleNetworkCurrency,
     userWallets,
+    handleSendTip,
+    handleTipCurrency,
   };
 };
 
