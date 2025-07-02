@@ -46,3 +46,9 @@ export const depositValidationSchema = (t) =>
     //   .required('Amount Required')
     //   .nullable(),
   });
+
+export const tipValidationSchema = yup.object().shape({
+  currency: yup.string().required('Currency is required'),
+  username: yup.string().required('Username is required'),
+  amount: yup.number().required('Amount is required').min(1, 'Amount must be greater than 0'),
+});
