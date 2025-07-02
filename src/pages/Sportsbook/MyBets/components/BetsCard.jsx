@@ -160,7 +160,6 @@ const BetsCard = ({
             <Typography component="span" className="text-left">
               Est. Payout
             </Typography>
-            {console.log('transaction', transaction)}
             <Typography component="span" className="text-right">
               {transaction?.possibleWinAmount}
               <Box className="currency-name-box">

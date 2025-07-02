@@ -63,9 +63,10 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
 
       '.base-btn': {
         display: 'flex',
-        justifyContent: 'flex-start !important',
-        alignItems: 'flex-start !important',
-        flexDirection: 'column !important',
+        justifyContent: 'space-between !important',
+        alignItems: 'center !important',
+        flexDirection: 'row !important',
+        gap: theme.spacing(0.5),
         padding: `${theme.spacing(0.5, 0.75)} !important`,
 
         span: {
