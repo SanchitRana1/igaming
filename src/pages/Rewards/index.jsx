@@ -1,60 +1,101 @@
-/* eslint-disable computed-property-spacing */
-/* eslint-disable no-unused-vars */
-/* eslint-disable array-bracket-spacing */
-import React, { useEffect, useMemo } from 'react';
-import { Box } from '@mui/material';
-
-import { useDispatch, useSelector } from 'react-redux';
-import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
+import React from 'react';
+import { Box, Typography, Button } from '@mui/material';
 import RewardsWrapper from './style';
-import { getTiersStart, getUserTierReportStart } from '../../redux-saga/rewards/rewards.redux';
-import TierRewardsTable from './TierRewardsTable';
-import TierProgressBar from './TierProgressBar';
-import ClaimSection from './ClaimSection';
-import UserBonusSection from './UserBonusSection';
-import UserTotalRewards from './UserTotalRewards';
-import UserTierRank from './UserTierRank';
-import { transformTierArray } from './helper';
 
-dayjs.extend(utc);
+const rewardTypes = ['Instant Rakeback', 'Daily Bonus', 'Weekly Bonus', 'Monthly Bonus'];
+const claimedRewardTypes = [
+  'Total Rewarded',
+  'Instant Rakeback',
+  'Daily Bonuses',
+  'Weekly Bonuses',
+  'Monthly Bonuses',
+  'Rankup Bonuses',
+];
+const imgPath = '/assets/images/stock-images';
 
-const Rewards = () => {
-  const dispatch = useDispatch();
-  const { loading, tiers, userReport, userReportloading } = useSelector((state) => state?.rewards);
-  const transformedTiers = useMemo(() => (tiers && tiers?.length ? transformTierArray(tiers) : []), [tiers]);
-  const startOfWeek = dayjs().utc().startOf('week').format('YYYY-MM-DD');
-  const endOfWeek = dayjs().utc().endOf('week').format('YYYY-MM-DD');
-  const startOfMonth = dayjs().utc().startOf('month').format('YYYY-MM-DD');
-  const endOfMonth = dayjs().utc().endOf('month').format('YYYY-MM-DD');
-  const currentDate = dayjs().utc().format('YYYY-MM-DD');
-
-  useEffect(() => {
-    dispatch(getTiersStart());
-    dispatch(getUserTierReportStart({ currentDate, startOfWeek, endOfWeek, startOfMonth, endOfMonth }));
-  }, [dispatch, currentDate, startOfWeek, endOfWeek, startOfMonth, endOfMonth]);
-  return (
-    <RewardsWrapper>
-      <Box className="rewards-wrap">
-        <TierProgressBar transformedTiers={transformedTiers} userTierInfo={userReport?.rewardPointsData} />
-
-        <Box className="rewards-grid-wrap">
-          <UserTierRank
-            userTierInfo={userReport?.rewardPointsData}
-            tiers={tiers}
-            userReportloading={userReportloading}
-          />
-          <UserTotalRewards report={userReport?.totalPointsReports[0]} userReportloading={userReportloading} />
-          <UserBonusSection />
-          <ClaimSection />
+const RewardsPage = () => (
+  <RewardsWrapper>
+    <div className="rewards-page-wrap">
+      <div className="rewards-section">
+        {/* Header */}
+        <Box className="rewards-header">
+          <Typography className="header-title">🎁 Rewards & Bonuses</Typography>
+          <Typography className="header-subtext">
+            Earn exciting rewards with daily, weekly, and monthly bonuses. Climb the VIP ladder for exclusive prizes.
+          </Typography>
         </Box>
 
-        <Box className="rewards-table-wrap">
-          <TierRewardsTable transformedTiers={transformedTiers} loading={loading} />
+        {/* Bonuses */}
+        <Typography className="section-title">Bonuses</Typography>
+        <Box className="bonuses-grid">
+          {rewardTypes.map((type) => (
+            <Box key={type} className="bonus-card">
+              <img src={`${imgPath}/level-chairman.svg`} alt={type} />
+              <Typography className="bonus-label">{type}</Typography>
+              <Button fullWidth variant="contained">
+                Claim Bonus
+              </Button>
+            </Box>
+          ))}
         </Box>
-      </Box>
-    </RewardsWrapper>
-  );
-};
 
-export default Rewards;
+        {/* VIP Bonus */}
+        <Box className="vip-bonus-box">
+          <Box>
+            <Typography variant="h6">VIP 0</Typography>
+            <Typography>0 XP / 10 XP until VIP 1</Typography>
+            <Box className="vip-progress-bar">
+              <Box className="vip-progress-fill" />
+            </Box>
+            <Typography>Total VIP Bonus Claimed: $0.00</Typography>
+            <Button fullWidth>Available at VIP 22</Button>
+          </Box>
+
+          <Box>
+            <Typography className="vip-highlight">Hit VIP 22 - Your Bonus Buffet Awaits!</Typography>
+            <ul>
+              <li>Weekly Cashback</li>
+              <li>Monthly Cashback</li>
+              <li>Sports Weekly Cashback</li>
+              <li>Recharge Boost</li>
+              <li>Taco Tuesday</li>
+            </ul>
+          </Box>
+        </Box>
+
+        {/* Redeem Code */}
+        <Box className="redeem-code-box">
+          <input type="text" placeholder="Redeem your bonus here." className="input" />
+          <Box className="redeem-btn">🎁 Redeem Code</Box>
+        </Box>
+
+        {/* Reward Calendar */}
+        <Box className="reward-calendar">
+          {[...Array(7)].map((_, i) => (
+            <Box key={i} className="calendar-item">
+              <img src={`${imgPath}/level-chairman.svg`} alt="Calendar Icon" />
+              <Typography>Jul {3 + i}</Typography>
+              <Typography variant="caption">$0.00</Typography>
+              <Button fullWidth variant="contained" disabled={i !== 0}>
+                {i === 0 ? 'Claim' : `${i} Day`}
+              </Button>
+            </Box>
+          ))}
+        </Box>
+
+        {/* Claimed Rewards */}
+        <Typography className="section-title">Claimed Rewards</Typography>
+        <Box className="claimed-rewards-grid">
+          {claimedRewardTypes.map((label) => (
+            <Box key={label} className="claimed-card">
+              <Typography className="claimed-label">{label}</Typography>
+              <Typography variant="h6">$0.00</Typography>
+            </Box>
+          ))}
+        </Box>
+      </div>
+    </div>
+  </RewardsWrapper>
+);
+
+export default RewardsPage;

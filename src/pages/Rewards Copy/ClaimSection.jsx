@@ -1,7 +1,8 @@
 import { Box, Card, CardContent, Typography } from '@mui/material';
 import React from 'react';
-import { CustomPrimaryButton } from '../../components/common-ui/CustomButtons/CustomButton';
+// import { CustomPrimaryButton } from '../../components/common-ui/CustomButtons/CustomButton';
 import notify from '../../helpers/notify.helpers';
+import CustomButton from '../../components/Common_UI/CustomButton/CustomButton';
 
 const ClaimSection = () => {
   const claim = () => {
@@ -18,9 +19,9 @@ const ClaimSection = () => {
             $0.00
           </Typography>
         </Box>
-        <CustomPrimaryButton fullWidth onClick={() => claim()}>
+        <CustomButton fullWidth onClick={() => claim()}>
           Claim
-        </CustomPrimaryButton>
+        </CustomButton>
       </CardContent>
     </Card>
   );
