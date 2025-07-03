@@ -25,7 +25,7 @@ const RewardsPage = () => (
           </Typography>
         </Box>
 
-        {/* Bonuses */}
+        {/* Bonuses Section */}
         <Typography className="section-title">Bonuses</Typography>
         <Box className="bonuses-grid">
           {rewardTypes.map((type) => (
@@ -63,7 +63,7 @@ const RewardsPage = () => (
           </Box>
         </Box>
 
-        {/* Redeem Code */}
+        {/* Redeem Code Box */}
         <Box className="redeem-code-box">
           <input type="text" placeholder="Redeem your bonus here." className="input" />
           <Box className="redeem-btn">🎁 Redeem Code</Box>
@@ -74,9 +74,9 @@ const RewardsPage = () => (
           {[...Array(7)].map((_, i) => (
             <Box key={i} className="calendar-item">
               <img src={`${imgPath}/level-chairman.svg`} alt="Calendar Icon" />
-              <Typography>Jul {3 + i}</Typography>
+              <Typography>Jun {19 + i}</Typography>
               <Typography variant="caption">$0.00</Typography>
-              <Button fullWidth variant="contained" disabled={i !== 0}>
+              <Button fullWidth variant="contained">
                 {i === 0 ? 'Claim' : `${i} Day`}
               </Button>
             </Box>
