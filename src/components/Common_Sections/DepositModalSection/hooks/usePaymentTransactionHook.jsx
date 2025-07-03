@@ -198,9 +198,9 @@ const usePaymentTransactionsHooks = () => {
     dispatch(depositTipStart(values));
   };
 
-  const handleTipCurrency = async (currencyCode, values, setFieldValue) => {
+  const handleTipCurrency = async (currencyCode, setFieldValue) => {
     if (currencyCode === selectedCurrency) return;
-    dispatch(getTransactionLimitStart({ fromcurrencyCode: currencyCode }));
+    // dispatch(getTransactionLimitStart({ fromcurrencyCode: currencyCode }));
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
   };
