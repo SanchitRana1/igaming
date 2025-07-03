@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Button, Grid, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
@@ -21,13 +21,11 @@ const GameContainer = () => {
   //   const location = useLocation();
   const { gameId, subCategoryId } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
-  const [isFullScreen, setIsFullScreen] = useState(false)
+  const [isFullScreen, setIsFullScreen] = useState(false);
 
-  const theme = useTheme();
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
   const { userData: userInfo, activeWallet } = useSelector((state) => state.user);
-  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const iframeRef = useRef();
   const [iframeLoaded, setIframeLoaded] = useState(false);
@@ -91,40 +89,40 @@ const GameContainer = () => {
 
   const fullScreenHandler = () => {
     if (iframeRef.current.requestFullscreen) {
-      iframeRef.current.requestFullscreen()
+      iframeRef.current.requestFullscreen();
     }
   };
 
   useEffect(() => {
     const handleFullscreenChange = () => {
       if (document.fullscreenElement === iframeRef.current) {
-        setIsFullScreen(true)
+        setIsFullScreen(true);
       } else {
-        setIsFullScreen(false)
+        setIsFullScreen(false);
       }
     };
 
-    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
 
     return () => {
-      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
     };
   }, []);
 
   useEffect(() => {
     window.addEventListener('message', (event) => {
-      const { eventName, data } = event.data || {}
+      const { eventName, data } = event.data || {};
       if (eventName === 'GAME_CONTAINER_HEIGHT') {
-        setIframeHeigth(data?.gameContainerHeight)
+        setIframeHeigth(data?.gameContainerHeight);
       }
     });
   }, []);
 
   useEffect(() => {
-    if (subCategoryId === '53' && !isFullScreen ) {
-      setIframeHeigth(prev => prev < 1 ? '100%' : prev + 2)
-    } else setIframeHeigth('100%')
-  }, [subCategoryId, isFullScreen])
+    if (subCategoryId === '53' && !isFullScreen) {
+      setIframeHeigth((prev) => (prev < 1 ? '100%' : prev + 2));
+    } else setIframeHeigth('100%');
+  }, [subCategoryId, isFullScreen]);
 
   //   useEffect(() => {
   //     if (insufficientBalance) {
@@ -158,11 +156,11 @@ const GameContainer = () => {
           </Typography>
         ) : (
           <iframe
-          src={gameData?.launch_url}
-          title={t('casino')}
+            src={gameData?.launch_url}
+            title={t('casino')}
             width="100%"
             height={subCategoryId === '53' ? iframeHeigth + 2 : '100%'}
-            style={{ display: iframeLoaded ? 'block' : 'none', ...(isMobileScreen ? { border: 'none' } : {}) }}
+            style={{ display: iframeLoaded ? 'block' : 'none', border: 'none' }}
             onLoad={() => setIframeLoaded(true)}
           />
         )}
