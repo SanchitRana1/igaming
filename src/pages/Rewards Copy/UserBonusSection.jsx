@@ -1,7 +1,7 @@
 import { Box, Card, CardContent, LinearProgress, SvgIcon, Typography } from '@mui/material';
 import React from 'react';
 import { CalendarIcon } from '@mui/x-date-pickers';
-import { LockIcon } from '../../assets/icons';
+import LockIcon from '../../assets/icons/Lock';
 import notify from '../../helpers/notify.helpers';
 
 const UserBonusSection = () => {
