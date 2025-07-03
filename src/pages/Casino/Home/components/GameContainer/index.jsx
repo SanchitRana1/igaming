@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Button, Grid, Typography } from '@mui/material';
+import { Box, Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
@@ -19,9 +19,12 @@ const GameContainer = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   //   const location = useLocation();
+  const theme = useTheme();
+
   const { gameId, subCategoryId } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
@@ -119,10 +122,15 @@ const GameContainer = () => {
   }, []);
 
   useEffect(() => {
-    if (subCategoryId === '53' && !isFullScreen) {
+    const element = document.getElementById('game-container')
+    if (subCategoryId === '53' && !isFullScreen  && isMobileScreen) {
+      element.style.minHeight = 'calc(100vh - 250px)'
       setIframeHeigth((prev) => (prev < 1 ? '100%' : prev + 2));
-    } else setIframeHeigth('100%');
-  }, [subCategoryId, isFullScreen]);
+    } else {
+      element.style.minHeight = 'calc(100vh - 130px)'
+      setIframeHeigth('100%')
+    }
+  }, [subCategoryId, isFullScreen, isMobileScreen]);
 
   //   useEffect(() => {
   //     if (insufficientBalance) {
@@ -156,8 +164,8 @@ const GameContainer = () => {
           </Typography>
         ) : (
           <iframe
-            src={gameData?.launch_url}
-            title={t('casino')}
+          src={gameData?.launch_url}
+          title={t('casino')}
             width="100%"
             height={subCategoryId === '53' ? iframeHeigth + 2 : '100%'}
             style={{ display: iframeLoaded ? 'block' : 'none', border: 'none' }}
