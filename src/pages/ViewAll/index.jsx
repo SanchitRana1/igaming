@@ -81,7 +81,8 @@ const ViewAll = () => {
                           transition={{
                             duration: 0.5,
                             ease: 'easeOut',
-                            delay: index * 0.1,
+                            // delay: index * 0.1,
+                            delay: (index % 24) * 0.15,
                           }}
                         >
                           <CustomGameCard
@@ -100,9 +101,12 @@ const ViewAll = () => {
                 <Typography component="span" className="display-text">
                   {`Displaying ${count} of ${totalCount} games`}
                 </Typography>
-                <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>
-                  Load More
-                </CustomButton>
+                {/* disable load more if no more data to load */}
+                {count < totalCount && (
+                  <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>
+                    Load More
+                  </CustomButton>
+                )}
               </Box>
             </Box>
 
