@@ -54,11 +54,9 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.bonuses-grid': {
-        '--rewards-grid-number': 4,
-        '--rewards-grid-gap': theme.spacing(2),
         display: 'grid',
-        gridTemplateColumns: 'repeat(var(--rewards-grid-number), 1fr)',
-        gap: 'var(--rewards-grid-gap)',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+        gap: theme.spacing(2),
         marginBottom: theme.spacing(3),
 
         '.bonus-card': {
@@ -67,7 +65,6 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
           padding: theme.spacing(3),
           textAlign: 'center',
           transition: 'all 0.3s ease',
-          boxShadow: '0 0 0 transparent',
 
           '&:hover': {
             transform: 'translateY(-5px)',
@@ -98,7 +95,7 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
 
       '.vip-bonus-box': {
         display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
         gap: theme.spacing(2),
         marginBottom: theme.spacing(3),
 
@@ -145,7 +142,7 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
 
       '.redeem-code-box': {
         width: '100%',
-        maxWidth: theme.spacing(45),
+        maxWidth: 500,
         display: 'flex',
         alignItems: 'center',
         backgroundColor: `${theme.palette.tertiary.main}99`,
@@ -179,7 +176,7 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(2),
         borderRadius: theme.shape.borderRadius,
         display: 'grid',
-        gridTemplateColumns: 'repeat(7, 1fr)',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))',
         gap: theme.spacing(1.5),
         marginBottom: theme.spacing(3),
 
@@ -213,11 +210,9 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.claimed-rewards-grid': {
-        '--claimed-grid-number': 3,
-        '--claimed-grid-gap': theme.spacing(2),
         display: 'grid',
-        gridTemplateColumns: 'repeat(var(--claimed-grid-number), 1fr)',
-        gap: 'var(--claimed-grid-gap)',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+        gap: theme.spacing(2),
         marginBottom: theme.spacing(4),
 
         '.claimed-card': {
@@ -241,22 +236,6 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
-  },
-
-  // Responsive adjustments
-  [theme.breakpoints.down('xl')]: {
-    '.bonuses-grid': { '--rewards-grid-number': 3 },
-    '.vip-bonus-box': { gridTemplateColumns: '1fr' },
-  },
-  [theme.breakpoints.down('md')]: {
-    '.bonuses-grid': { '--rewards-grid-number': 2 },
-    '.claimed-rewards-grid': { '--claimed-grid-number': 2 },
-    '.reward-calendar': { gridTemplateColumns: 'repeat(3, 1fr)' },
-  },
-  [theme.breakpoints.down('sm')]: {
-    '.bonuses-grid': { '--rewards-grid-number': 1 },
-    '.claimed-rewards-grid': { '--claimed-grid-number': 1 },
-    '.reward-calendar': { gridTemplateColumns: 'repeat(2, 1fr)' },
   },
 }));
 
