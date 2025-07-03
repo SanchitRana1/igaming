@@ -36,6 +36,7 @@ const sideNavBarContent = {
 
   secondaryLinkContent: [
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
+    { linkIcon: <GiftBoxIcon />, linkText: 'Rewards', route: '/rewards' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
   ],
 

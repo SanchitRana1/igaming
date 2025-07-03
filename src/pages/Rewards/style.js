@@ -1,501 +1,262 @@
-/* eslint-disable template-curly-spacing */
-/* eslint-disable computed-property-spacing */
 import { Box, styled } from '@mui/material';
 
 const RewardsWrapper = styled(Box)(({ theme }) => ({
-  '& .rewards-wrap': {
-    marginBottom: theme.spacing(3.5),
-    '& .MuiTabs-root': {
-      minHeight: 'unset',
-      marginBottom: theme.spacing(1),
-      '& .MuiTabScrollButton-root': {
-        backgroundColor: theme.palette.button.dark,
-        borderRadius: theme.spacing(0.25),
-        color: theme.palette.button.contrastTextActive,
-        '&.MuiTabScrollButton-horizontal': {
-          width: theme.spacing(1.25),
-          height: theme.spacing(2.25),
-          marginTop: 'auto',
-          marginBottom: 'auto',
-          '&:first-of-type': {
-            marginRight: theme.spacing(0.5),
-          },
-          '&:last-of-type': {
-            marginLeft: theme.spacing(0.5),
-          },
+  '.rewards-page-wrap': {
+    '.rewards-section': {
+      width: '100%',
+      maxWidth: theme.layoutComponent.containerWidth,
+      margin: '0 auto',
+      padding: theme.spacing(4, 2),
+
+      '.rewards-header': {
+        textAlign: 'center',
+        padding: theme.spacing(4, 2),
+        borderRadius: theme.spacing(2),
+        marginBottom: theme.spacing(4),
+        background: `linear-gradient(135deg, ${theme.palette.primary.dark}, ${theme.palette.primary.main})`,
+        boxShadow: `0 0 30px ${theme.palette.primary.main}33`,
+        position: 'relative',
+        overflow: 'hidden',
+
+        '::before': {
+          content: '""',
+          position: 'absolute',
+          width: 180,
+          height: 180,
+          top: -40,
+          right: -40,
+          background: theme.palette.secondary.main,
+          opacity: 0.05,
+          borderRadius: '50%',
+          filter: 'blur(50px)',
         },
-        '&.MuiTabScrollButton-vertical': {
-          height: theme.spacing(1.25),
-          '&:first-of-type': {
-            marginTop: theme.spacing(0.5),
-          },
-          '&:last-of-type': {
-            marginBottom: theme.spacing(0.5),
-          },
+
+        '.header-title': {
+          fontSize: '2rem',
+          fontWeight: 800,
+          color: theme.palette.common.white,
+          marginBottom: theme.spacing(1),
         },
-        '&.Mui-disabled': {
-          display: 'none',
+
+        '.header-subtext': {
+          fontSize: theme.typography.body1.fontSize,
+          color: theme.palette.grey[300],
+          maxWidth: 600,
+          margin: '0 auto',
         },
       },
-      '& .MuiTabs-flexContainer': {
-        gap: theme.spacing(0.5),
-        padding: theme.spacing(0, 0.5),
+
+      '.section-title': {
+        color: theme.palette.text.primary,
+        fontSize: theme.typography.h6.fontSize,
+        fontWeight: theme.typography.fontWeightBold,
+        marginBottom: theme.spacing(2),
       },
-      '& .MuiTab-root': {
-        minHeight: 'unset',
-        backgroundColor: theme.palette.solidColor.transparent,
-        borderRadius: theme.spacing(0.125),
-        padding: theme.spacing(0.5, 1),
-        transform: 'skewX(-24deg)',
-        '&.copper-reward': {
-          background: theme.palette.gradientColor.copperReward,
-        },
-        '&.bronze-reward': {
-          background: theme.palette.gradientColor.bronzeReward,
-        },
-        '&.silver-reward': {
-          background: theme.palette.gradientColor.silverReward,
-        },
-        '&.gold-reward': {
-          background: theme.palette.gradientColor.goldReward,
-        },
-        '&.platinum-reward': {
-          background: theme.palette.gradientColor.platinumReward,
-        },
-        '&.jade-reward': {
-          background: theme.palette.gradientColor.jadeReward,
-        },
-        '&.diamond-reward': {
-          background: theme.palette.gradientColor.diamondReward,
-        },
-        '&.aether-reward': {
-          background: theme.palette.gradientColor.aetherReward,
-        },
-        '&.void-reward': {
-          background: theme.palette.gradientColor.voidReward,
-        },
-        '&.chairman-reward': {
-          background: theme.palette.gradientColor.chairmanReward,
-        },
-        '& .MuiTypography-h6': {
-          fontFamily: 'Aeonik-Bold',
-          color: theme.palette.typographyText.textMain,
-          fontSize: theme.spacing(1.25),
-          fontWeight: '700',
-          fontStyle: 'italic',
-          lineHeight: theme.spacing(1.25),
-          letterSpacing: theme.spacing(0.063),
-          textTransform: 'uppercase',
-          transform: 'skewX(24deg)',
-        },
-        '& .img-box': {
-          width: theme.spacing(1.25),
-          height: theme.spacing(1.25),
-          marginRight: theme.spacing(0.625),
-          transform: 'skewX(24deg)',
-          '& img': {
-            width: '100%',
-            height: '100%',
-            objectFit: 'contain',
-            objectPosition: 'center',
+
+      '.bonuses-grid': {
+        '--rewards-grid-number': 4,
+        '--rewards-grid-gap': theme.spacing(2),
+        display: 'grid',
+        gridTemplateColumns: 'repeat(var(--rewards-grid-number), 1fr)',
+        gap: 'var(--rewards-grid-gap)',
+        marginBottom: theme.spacing(3),
+
+        '.bonus-card': {
+          backgroundColor: theme.palette.tertiary.main,
+          borderRadius: theme.spacing(2),
+          padding: theme.spacing(3),
+          textAlign: 'center',
+          transition: 'all 0.3s ease',
+          boxShadow: '0 0 0 transparent',
+
+          '&:hover': {
+            transform: 'translateY(-5px)',
+            boxShadow: `0 10px 20px ${theme.palette.primary.main}33`,
           },
-        },
-        '& svg': {
-          width: theme.spacing(1.25),
-          height: theme.spacing(1.25),
-          fill: theme.palette.typographyText.textMain,
-          marginBottom: theme.spacing(0.375),
-        },
-        '&.Mui-selected': {
-          // backgroundColor: theme.palette.solidColor.transparent,
-          // background: 'none',
-          color: theme.palette.typographyText.textActive,
-          '& svg': {
-            fill: theme.palette.typographyText.textActive,
+
+          img: {
+            height: 70,
+            marginBottom: theme.spacing(2),
+          },
+
+          '.bonus-label': {
+            color: theme.palette.text.primary,
+            fontWeight: 600,
+            fontSize: '1rem',
+          },
+
+          button: {
+            marginTop: theme.spacing(2),
+            fontWeight: 600,
+            fontSize: '0.875rem',
+            background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+            color: theme.palette.common.white,
+            boxShadow: `0 4px 12px ${theme.palette.primary.main}55`,
           },
         },
       },
-      '& .MuiTabs-indicator': {
-        display: 'none',
-      },
-    },
-    '& .rewards-grid-wrap': {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(4, 1fr)',
-      gap: theme.spacing(1),
-    },
-    '& .MuiCard-root.rank-card': {
-      background: theme.palette.gradientColor.sportsbookCard,
-      border: `1px solid ${theme.palette.border.light}`,
-      borderRadius: theme.spacing(0.5),
-      boxShadow: theme.customShadows[0],
-      transition: '300ms all',
-      '& .MuiCardContent-root': {
-        height: theme.spacing(14.25),
-        padding: theme.spacing(1, 0.625, 0.625),
-        '& .heading-text-box': {
-          display: 'flex',
-          justifyContent: 'space-between',
-          gap: theme.spacing(1),
-          marginBottom: theme.spacing(0.625),
-          '& .MuiTypography-root': {
-            fontFamily: 'Aeonik-Regular',
-            color: theme.palette.typographyText.textMain,
-            fontSize: theme.spacing(0.75),
-            fontWeight: '500',
-            lineHeight: theme.spacing(0.875),
-            textTransform: 'capitalize',
-            textAlign: 'center',
-            flex: '1',
-            '&.MuiTypography-subtitle1': {
-              color: theme.palette.typographyText.textLight,
-            },
-          },
-        },
-        '& .rank-box': {
-          background: theme.palette.gradientColor.rankBg,
-          borderRadius: theme.spacing(0.5),
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          padding: theme.spacing(0.75),
-          marginBottom: theme.spacing(0.625),
-          '& .rank-img-box': {
-            width: theme.spacing(6.438),
-            height: theme.spacing(6.438),
-            backgroundColor: theme.palette.solidColor.transparent,
-            overflow: 'hidden',
-            '& img': {
-              width: '100%',
-              maxWidth: '100%',
+
+      '.vip-bonus-box': {
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr',
+        gap: theme.spacing(2),
+        marginBottom: theme.spacing(3),
+
+        '> div': {
+          backgroundColor: theme.palette.tertiary.main,
+          borderRadius: theme.shape.borderRadius,
+          padding: theme.spacing(3),
+          color: theme.palette.text.primary,
+
+          '.vip-progress-bar': {
+            marginTop: theme.spacing(1),
+            height: 10,
+            backgroundColor: theme.palette.grey[800],
+            borderRadius: 5,
+
+            '.vip-progress-fill': {
+              width: '20%',
               height: '100%',
-              objectFit: 'contain',
-              objectPosition: 'center',
+              background: `linear-gradient(to right, ${theme.palette.success.dark}, ${theme.palette.success.main})`,
+              animation: 'vip-progress-anim 2s ease-in-out forwards',
+              borderRadius: 5,
             },
           },
-        },
-        '& .rank-progress-box': {
-          '& .text-box': {
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: theme.spacing(1),
-            '& .MuiTypography-root': {
-              fontFamily: 'Aeonik-Regular',
-              color: theme.palette.typographyText.textMain,
-              fontSize: theme.spacing(0.75),
-              fontWeight: '500',
-              lineHeight: theme.spacing(0.875),
-              textTransform: 'capitalize',
-              display: 'flex',
-              alignItems: 'center',
-              gap: theme.spacing(0.25),
-              '& svg': {
-                width: theme.spacing(0.875),
-                height: theme.spacing(0.875),
-                fill: theme.palette.typographyText.textMain,
-              },
-            },
+
+          '.vip-highlight': {
+            color: theme.palette.success.light,
+            fontWeight: theme.typography.fontWeightMedium,
+            marginBottom: theme.spacing(1),
           },
-          '& .MuiLinearProgress-root': {
-            height: theme.spacing(0.313),
-            backgroundColor: theme.palette.solidColor.solidColor_09,
-            borderRadius: theme.spacing(0.188),
-            margin: theme.spacing(0.25, 0),
-            '& .MuiLinearProgress-bar': {
-              backgroundColor: theme.palette.solidColor.solidColor_10,
-              borderRadius: theme.spacing(0.188),
-            },
-          },
-          '& .MuiTypography-subtitle2': {
-            fontFamily: 'Aeonik-Regular',
-            color: theme.palette.typographyText.textLight,
-            fontSize: theme.spacing(0.75),
-            fontWeight: '500',
-            lineHeight: theme.spacing(0.875),
+
+          ul: {
+            color: theme.palette.text.secondary,
+            marginTop: theme.spacing(1.25),
+            paddingLeft: theme.spacing(2.5),
+            lineHeight: 1.6,
           },
         },
       },
-    },
-    '& .MuiCard-root.total-rewards-card': {
-      background: theme.palette.gradientColor.sportsbookCard,
-      border: `1px solid ${theme.palette.border.light}`,
-      borderRadius: theme.spacing(0.5),
-      boxShadow: theme.customShadows[0],
-      transition: '300ms all',
-      '& .MuiCardContent-root': {
-        height: theme.spacing(14.25),
-        padding: theme.spacing(1, 0.625, 0.625),
-        '& .heading-text-box': {
-          display: 'flex',
-          justifyContent: 'space-between',
-          gap: theme.spacing(1),
-          marginBottom: theme.spacing(0.625),
-          '& .MuiTypography-root': {
-            fontFamily: 'Aeonik-Regular',
-            color: theme.palette.typographyText.textLight,
-            fontSize: theme.spacing(0.75),
-            fontWeight: '500',
-            lineHeight: theme.spacing(0.875),
-            textTransform: 'capitalize',
-            textAlign: 'center',
-            flex: '1',
-          },
-        },
-        '& .text-grid': {
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
-          gap: theme.spacing(0.625),
-          '& .text-box': {
-            overflow: 'hidden',
-            padding: theme.spacing(0.625, 0.625, 1.375),
-            '& .title-text': {
-              fontFamily: 'Aeonik-Light',
-              color: theme.palette.typographyText.textLight,
-              fontSize: theme.spacing(0.75),
-              fontWeight: '600',
-              lineHeight: theme.spacing(0.875),
-              letterSpacing: theme.spacing(0.063),
-              textAlign: 'center',
-              whiteSpace: 'nowrap',
-              textOverflow: 'ellipsis',
-              overflow: 'hidden',
-              marginBottom: theme.spacing(0.625),
-            },
-            '& .text': {
-              fontFamily: 'Aeonik-Light',
-              color: theme.palette.typographyText.textMain,
-              fontSize: theme.spacing(1.5),
-              fontWeight: '700',
-              lineHeight: theme.spacing(1.75),
-              letterSpacing: theme.spacing(0.125),
-              textAlign: 'center',
-              whiteSpace: 'nowrap',
-              textOverflow: 'ellipsis',
-              overflow: 'hidden',
-            },
-          },
-        },
+
+      '@keyframes vip-progress-anim': {
+        from: { width: 0 },
+        to: { width: '20%' },
       },
-    },
-    '& .MuiCard-root.bonus-card': {
-      backgroundColor: theme.palette.solidColor.transparent,
-      backgroundImage: 'none',
-      boxShadow: theme.customShadows[0],
-      display: 'flex',
-      flexDirection: 'column',
-      gap: theme.spacing(0.813),
-      '& .MuiCardContent-root': {
-        height: theme.spacing(4.25),
-        background: theme.palette.gradientColor.sportsbookCard,
-        border: `1px solid ${theme.palette.border.light}`,
-        borderRadius: theme.spacing(0.5),
-        boxShadow: theme.customShadows[0],
-        padding: theme.spacing(0.625),
-        transition: '300ms all',
-        '& .bonus-progress-box': {
-          '& .text-box': {
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: theme.spacing(1),
-            '& .MuiTypography-root': {
-              fontFamily: 'Aeonik-Regular',
-              color: theme.palette.typographyText.textLight,
-              fontSize: theme.spacing(0.75),
-              fontWeight: '500',
-              lineHeight: theme.spacing(0.875),
-              textTransform: 'capitalize',
-              display: 'flex',
-              alignItems: 'center',
-              gap: theme.spacing(0.25),
-              '& svg': {
-                width: theme.spacing(0.875),
-                height: theme.spacing(0.875),
-                fill: theme.palette.typographyText.textLight,
-              },
-              '&.MuiTypography-body1': {
-                color: theme.palette.typographyText.textMain,
-                fontSize: theme.spacing(0.625),
-                lineHeight: theme.spacing(0.75),
-              },
-              '&.MuiTypography-button': {
-                fontFamily: 'Aeonik-Light',
-                color: theme.palette.typographyText.text_03,
-                fontSize: theme.spacing(0.75),
-                lineHeight: theme.spacing(0.784),
-                letterSpacing: theme.spacing(0.063),
-                textTransform: 'uppercase',
-                cursor: 'pointer',
-                transition: '300ms all',
-                '& svg': {
-                  width: theme.spacing(0.875),
-                  height: theme.spacing(0.875),
-                  fill: theme.palette.typographyText.text_02,
-                  transition: '300ms all',
-                },
-                '&:hover': {
-                  color: theme.palette.typographyText.textActive,
-                  '& svg': {
-                    fill: theme.palette.typographyText.textActive,
-                  },
-                },
-              },
-              '&.unlocked-level-text': {
-                color: theme.palette.typographyText.textLight,
-                fontSize: theme.spacing(0.75),
-                fontWeight: '500',
-                lineHeight: theme.spacing(0.875),
-                textAlign: 'center',
-                margin: `${theme.spacing(0.625)} auto`,
-              },
-            },
-          },
-          '& .MuiLinearProgress-root': {
-            height: theme.spacing(0.313),
-            backgroundColor: theme.palette.solidColor.solidColor_09,
-            borderRadius: theme.spacing(0.188),
-            margin: theme.spacing(0.625, 0, 0.25),
-            '& .MuiLinearProgress-bar': {
-              backgroundColor: theme.palette.solidColor.solidColor_11,
-              borderRadius: theme.spacing(0.188),
-            },
-          },
-          '& .text-btn': {
-            fontFamily: 'Aeonik-Light',
-            color: theme.palette.typographyText.text_01,
-            fontSize: theme.spacing(0.75),
-            lineHeight: theme.spacing(0.784),
-            letterSpacing: theme.spacing(0.063),
-            textTransform: 'capitalize',
-            cursor: 'pointer',
-            transition: '300ms all',
-            '& svg': {
-              width: theme.spacing(0.875),
-              height: theme.spacing(0.875),
-              fill: theme.palette.typographyText.text_02,
-              transition: '300ms all',
-            },
-            '&:hover': {
-              color: theme.palette.typographyText.textActive,
-              '& svg': {
-                fill: theme.palette.typographyText.textActive,
-              },
-            },
-          },
-          '& .lock-icon': {
-            width: theme.spacing(0.875),
-            height: theme.spacing(0.875),
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            '& svg': {
-              width: theme.spacing(0.875),
-              height: theme.spacing(0.875),
-              fill: theme.palette.typographyText.text_02,
-              transition: '300ms all',
-            },
-          },
-        },
-      },
-    },
-    '& .MuiCard-root.unclaimed-card': {
-      background: `url('/assets/images/stock-images/market-bg.png'), ${theme.palette.gradientColor.sportsbookCard}`,
-      backgroundRepeat: 'no-repeat',
-      backgroundSize: 'inherit',
-      backgroundPosition: 'center center',
-      border: `1px solid ${theme.palette.border.light}`,
-      borderRadius: theme.spacing(0.5),
-      boxShadow: theme.customShadows[0],
-      transition: '300ms all',
-      '& .MuiCardContent-root': {
-        height: theme.spacing(14.25),
+
+      '.redeem-code-box': {
+        width: '100%',
+        maxWidth: theme.spacing(45),
         display: 'flex',
-        justifyContent: 'space-between',
-        flexDirection: 'column',
-        gap: theme.spacing(1),
-        padding: theme.spacing(1, 0.625, 0.625),
-        '& .heading-text-box': {
-          display: 'flex',
-          justifyContent: 'space-between',
-          gap: theme.spacing(1),
-          marginBottom: theme.spacing(0.625),
-          '& .MuiTypography-root': {
-            fontFamily: 'Aeonik-Regular',
-            color: theme.palette.typographyText.textLight,
-            fontSize: theme.spacing(0.75),
-            fontWeight: '500',
-            lineHeight: theme.spacing(0.875),
-            textTransform: 'capitalize',
-            textAlign: 'center',
-            flex: '1',
-          },
+        alignItems: 'center',
+        backgroundColor: `${theme.palette.tertiary.main}99`,
+        backdropFilter: 'blur(10px)',
+        border: `1px solid ${theme.palette.divider}`,
+        padding: theme.spacing(1.25, 1.5),
+        borderRadius: theme.shape.borderRadius,
+        marginBottom: theme.spacing(3),
+        boxShadow: `inset 0 0 10px ${theme.palette.primary.main}22`,
+
+        '.input': {
+          flex: 1,
+          color: theme.palette.text.secondary,
+          border: 'none',
+          background: 'transparent',
+          outline: 'none',
         },
-        '& .text-box': {
-          '& .text': {
-            fontFamily: 'Aeonik-Bold',
-            color: theme.palette.typographyText.textMain,
-            fontSize: theme.spacing(3),
-            lineHeight: theme.spacing(3.375),
-            letterSpacing: theme.spacing(0.125),
-            textAlign: 'center',
-            whiteSpace: 'nowrap',
-            textOverflow: 'ellipsis',
-            overflow: 'hidden',
-          },
-        },
-        '& .MuiButtonBase-root': {
-          fontWeight: '700',
-          textTransform: 'uppercase',
+
+        '.redeem-btn': {
+          backgroundColor: theme.palette.primary.main,
+          padding: theme.spacing(0.75, 2),
+          borderRadius: theme.shape.borderRadius,
+          fontWeight: theme.typography.fontWeightMedium,
+          cursor: 'pointer',
+          color: theme.palette.primary.contrastText,
         },
       },
-    },
-    '& .rewards-table-wrap': {
-      background: `url('/assets/images/stock-images/market-bg.png'), ${theme.palette.gradientColor.sportsbookCard}`,
-      backgroundRepeat: 'no-repeat',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center center',
-      backgroundAttachment: 'fixed',
-      border: `1px solid ${theme.palette.border.light}`,
-      borderRadius: theme.spacing(0.5),
-      boxShadow: theme.customShadows[0],
-      padding: theme.spacing(0.625),
-      marginTop: theme.spacing(1),
-      transition: '300ms all',
-      '& .MuiTableContainer-root': {
-        backgroundColor: theme.palette.solidColor.transparent,
+
+      '.reward-calendar': {
+        backgroundColor: theme.palette.tertiary.main,
+        padding: theme.spacing(2),
+        borderRadius: theme.shape.borderRadius,
+        display: 'grid',
+        gridTemplateColumns: 'repeat(7, 1fr)',
+        gap: theme.spacing(1.5),
+        marginBottom: theme.spacing(3),
+
+        '.calendar-item': {
+          backgroundColor: theme.palette.background.paper,
+          borderRadius: theme.spacing(1.5),
+          textAlign: 'center',
+          padding: theme.spacing(2),
+          fontSize: theme.typography.body2.fontSize,
+          color: theme.palette.text.primary,
+          transition: 'transform 0.2s ease',
+          boxShadow: '0 0 0 transparent',
+
+          '&:hover': {
+            transform: 'translateY(-3px)',
+            boxShadow: `0 6px 15px ${theme.palette.primary.main}22`,
+          },
+
+          img: {
+            height: 50,
+            marginBottom: theme.spacing(1),
+          },
+
+          button: {
+            marginTop: theme.spacing(1),
+            backgroundColor: theme.palette.primary.main,
+            color: theme.palette.primary.contrastText,
+            fontSize: 12,
+          },
+        },
+      },
+
+      '.claimed-rewards-grid': {
+        '--claimed-grid-number': 3,
+        '--claimed-grid-gap': theme.spacing(2),
+        display: 'grid',
+        gridTemplateColumns: 'repeat(var(--claimed-grid-number), 1fr)',
+        gap: 'var(--claimed-grid-gap)',
+        marginBottom: theme.spacing(4),
+
+        '.claimed-card': {
+          background: `linear-gradient(145deg, ${theme.palette.tertiary.dark}, ${theme.palette.tertiary.main})`,
+          boxShadow: `0 4px 20px ${theme.palette.secondary.main}11`,
+          padding: theme.spacing(2),
+          borderRadius: theme.shape.borderRadius,
+          textAlign: 'center',
+          fontWeight: theme.typography.fontWeightMedium,
+          transition: 'all 0.3s ease',
+
+          '&:hover': {
+            transform: 'scale(1.02)',
+            boxShadow: `0 8px 30px ${theme.palette.secondary.main}33`,
+          },
+
+          '.claimed-label': {
+            fontSize: 13,
+            color: theme.palette.text.secondary,
+          },
+        },
       },
     },
   },
+
+  // Responsive adjustments
   [theme.breakpoints.down('xl')]: {
-    '& .rewards-wrap': {
-      '& .rewards-grid-wrap': {
-        gridTemplateColumns: 'repeat(2, 1fr)',
-      },
-    },
+    '.bonuses-grid': { '--rewards-grid-number': 3 },
+    '.vip-bonus-box': { gridTemplateColumns: '1fr' },
   },
   [theme.breakpoints.down('md')]: {
-    '& .rewards-wrap': {
-      '& .rewards-grid-wrap': {
-        '& .MuiCard-root.total-rewards-card': {
-          '& .MuiCardContent-root': {
-            '& .text-grid': {
-              '& .text-box': {
-                '& .text': {
-                  fontSize: theme.spacing(1.125),
-                  lineHeight: theme.spacing(1.25),
-                },
-              },
-            },
-          },
-        },
-      },
-    },
+    '.bonuses-grid': { '--rewards-grid-number': 2 },
+    '.claimed-rewards-grid': { '--claimed-grid-number': 2 },
+    '.reward-calendar': { gridTemplateColumns: 'repeat(3, 1fr)' },
   },
   [theme.breakpoints.down('sm')]: {
-    '& .rewards-wrap': {
-      '& .rewards-grid-wrap': {
-        gridTemplateColumns: 'repeat(1, 1fr)',
-      },
-    },
+    '.bonuses-grid': { '--rewards-grid-number': 1 },
+    '.claimed-rewards-grid': { '--claimed-grid-number': 1 },
+    '.reward-calendar': { gridTemplateColumns: 'repeat(2, 1fr)' },
   },
 }));
 
