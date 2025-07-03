@@ -1,4 +1,4 @@
-// import React, { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Box, Grid, InputAdornment, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { useTranslation } from 'react-i18next';
@@ -11,38 +11,51 @@ import { tipValidationSchema } from '../../schema';
 
 const Tip = () => {
   const { t } = useTranslation();
+  const formikHelpersRef = useRef(null);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const getCountry = false;
-  const {
-    handleTipCurrency,
-    currencyOptions,
-    // isDepositTipLoading,
-    transactionLimit,
-    handleSendTip,
-    userWallets,
-  } = usePaymentTransactionsHooks({ getCoutry: getCountry });
+  const { handleTipCurrency, currencyOptions, isDepositTipLoading, transactionLimit, handleSendTip, userWallets } =
+    usePaymentTransactionsHooks({ getCoutry: getCountry });
   const tipInitialValues = {
     currency: '',
     username: '',
     amount: '',
   };
 
-  const handleTip = (values) => {
-    const selectedWallet = userWallets.find((wallet) => wallet.Currency.code === values.currency);
+  const currentCurrency = userWallets?.find(
+    (wallet) => wallet.Currency.code.toLowerCase() === transactionLimit?.currency_from
+  );
 
+  // on sending tip
+  const handleTip = async (values, helpers) => {
+    formikHelpersRef.current = helpers;
+    const selectedWallet = userWallets.find((wallet) => wallet.Currency.code === values.currency);
     if (!selectedWallet) {
       console.warn('No wallet found for selected currency');
       return;
     }
-
     const currencyId = selectedWallet.Currency.id;
-
     const payload = {
       currencyId: `${currencyId}`,
       username: values.username,
       amount: Number(values.amount),
     };
-    handleSendTip(payload);
+    handleSendTip(payload); // submitting tip
+    setHasSubmitted(true);
   };
+
+  useEffect(() => {
+    if (hasSubmitted && !isDepositTipLoading) {
+      const { setFieldValue, setFieldTouched } = formikHelpersRef.current || {};
+      if (setFieldValue && setFieldTouched) {
+        setFieldValue('username', '');
+        setFieldTouched('username', false);
+        setFieldValue('amount', '');
+        setFieldTouched('amount', false);
+      }
+      setHasSubmitted(false);
+    }
+  }, [isDepositTipLoading, hasSubmitted]);
 
   return (
     <CommonStyleWrapper className="common-style-wrapper">
@@ -53,9 +66,9 @@ const Tip = () => {
           validateOnChange
           initialValues={tipInitialValues}
           validationSchema={tipValidationSchema}
-          onSubmit={(values) => handleTip(values)}
+          onSubmit={(values, helpers) => handleTip(values, helpers)}
         >
-          {({ values, setFieldValue, setFieldTouched, handleChange, handleBlur }) => (
+          {({ values, setFieldValue, setFieldTouched }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
                 <Grid item md={12} sm={12} xs={12} us={12}>
@@ -66,9 +79,10 @@ const Tip = () => {
                     <CurrencyDropdown
                       btnText={t('Select Currency')}
                       menuItems={currencyOptions}
-                      defaultSelected={currencyOptions.find((c) => c.value === values.currency)}
+                      // defaultSelected={currencyOptions.find((c) => c.value === values.currency)}
+                      selected={currencyOptions.find((c) => c.value === values.currency) || null}
                       onSelect={async (currency) => {
-                        setFieldTouched('currency', true);
+                        setFieldTouched('currency', true, false);
                         await handleTipCurrency(currency.value, values, setFieldValue);
                         await setFieldValue('currency', currency.value);
                       }}
@@ -94,7 +108,7 @@ const Tip = () => {
                     name="amount"
                     inputType="numberField"
                     inputLabel="Amount"
-                    // inputSubLabel="0.00000000 BTC"
+                    value={values.amount}
                     inputSubLabel={
                       transactionLimit?.min_amount && transactionLimit?.currency_from
                         ? `${transactionLimit.min_amount} ${transactionLimit.currency_from.toUpperCase()}`
@@ -102,13 +116,20 @@ const Tip = () => {
                     }
                     placeholder="Enter value"
                     required
-                    onChange={handleChange}
-                    onBlur={handleBlur}
+                    onChange={(e) => setFieldValue('amount', e.target.value)}
+                    onBlur={() => setFieldTouched('amount', true)}
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
                           <Box className="icon-box">
-                            <img src="/assets/images/stock-images/currency-bitcoin-img.webp" alt="Currency" />
+                            <img
+                              src={
+                                currentCurrency
+                                  ? currentCurrency?.Currency?.symbol
+                                  : '/assets/images/stock-images/currency-bitcoin-img.webp'
+                              }
+                              alt="Currency"
+                            />
                           </Box>
                         </InputAdornment>
                       ),
@@ -117,8 +138,8 @@ const Tip = () => {
                 </Grid>
 
                 <Grid item md={12} sm={12} xs={12} us={12}>
-                  <CustomButton buttonType="primary" fullWidth type="submit">
-                    Send Tip
+                  <CustomButton buttonType="primary" fullWidth type="submit" disabled={isDepositTipLoading}>
+                    {isDepositTipLoading ? 'Sending...' : 'Send Tip'}
                   </CustomButton>
                 </Grid>
               </Grid>
