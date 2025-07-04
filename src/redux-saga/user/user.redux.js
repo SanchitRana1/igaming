@@ -86,7 +86,7 @@ const userSlice = createSlice({
     },
     updateWalletBalance: (state, action) => {
       if (state.activeWallet) {
-        state.activeWallet.totalAmount = action.payload?.balance;
+        state.activeWallet.totalAmount = action.payload?.balance || action.payload?.amount;
       }
       const activeWalletIndex = state.userWallets.findIndex((curr) =>
         compareInString(curr?.Currency?.id, action.payload?.currencyId)
@@ -94,7 +94,7 @@ const userSlice = createSlice({
       if (activeWalletIndex !== -1) {
         state.userWallets[activeWalletIndex] = {
           ...state.userWallets[activeWalletIndex],
-          totalAmount: action.payload?.balance,
+          totalAmount: action.payload?.balance || action.payload?.amount,
         };
       }
       if (compareInString(state.activeWallet?.Currency?.id, action?.payload?.currencyId)) {
