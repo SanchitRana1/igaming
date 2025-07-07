@@ -5,6 +5,7 @@ import {
   getValidateWidrawal,
   getWithdrawRequest,
   convertActualAmoutService,
+  convertCryptoAmoutService,
   getuserTransaction,
   getDepositFiatService,
   getDepositTipService,
@@ -34,6 +35,7 @@ import {
   withdrawalRequestFailure,
   withdrawalRequestSuccess,
   convetActualAmountStart,
+  convetCryptoAmountStart,
   convertedActualAmountFailure,
   convertActualAmountSuccess,
   getUserTransactionSuccess,
@@ -57,6 +59,7 @@ import {
   depositTipStart,
   depositTipFailure,
   depositTipSuccess,
+  converCryptoAmountSuccess,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
@@ -263,6 +266,16 @@ function* convertAmountWorker(action) {
   }
 }
 
+function* convertCryptoAmountWorker(action) {
+  try {
+    const result = yield convertCryptoAmoutService(action?.payload);
+    yield put(converCryptoAmountSuccess(result?.estimated_amount));
+  } catch (error) {
+    // yield put(convertedActualAmountFailure(error));
+    openErrorToaster({ message: error?.message ?? translateLanguage('ConversionFailed') });
+  }
+}
+
 function* depositTipWorker(action) {
   try {
     const res = yield getDepositTipService(action?.payload);
@@ -291,6 +304,8 @@ function* transactionWatcher() {
   yield takeLatest(validateAddressStart.type, validateAddressWorker);
   yield takeLatest(withdrawalRequestStart.type, withdrawalRequestWorker);
   yield takeLatest(convetActualAmountStart.type, convertAmountWorker);
+  yield takeLatest(convetCryptoAmountStart.type, convertCryptoAmountWorker);
+
   yield takeLatest(depositTipStart.type, depositTipWorker);
 }
 
