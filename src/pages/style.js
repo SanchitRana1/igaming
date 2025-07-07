@@ -72,7 +72,8 @@ const CommonWrapper = styled(Box)(({ theme }) => ({
     },
   },
 }));
-export const TransactionWrapper = styled(Box)(({ theme }) => ({
+
+const TransactionWrapper = styled(Box)(({ theme }) => ({
   '.MuiList-root.transactions-list': {
     padding: theme.spacing(0),
 
@@ -98,6 +99,13 @@ export const TransactionWrapper = styled(Box)(({ theme }) => ({
           height: theme.spacing(1),
           fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
         },
+
+        '.MuiAvatar-root, img': {
+          width: theme.spacing(1),
+          height: theme.spacing(1),
+          objectFit: 'contain',
+          objectPosition: 'center',
+        },
       },
 
       '.MuiListItemText-root': {
@@ -113,6 +121,13 @@ export const TransactionWrapper = styled(Box)(({ theme }) => ({
           fontSize: theme.spacing(0.875),
           fontWeight: 600,
           lineHeight: 1.4,
+
+          '.MuiTypography-root': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 600,
+            lineHeight: 1.4,
+          },
         },
 
         '.MuiListItemText-secondary': {
@@ -120,6 +135,13 @@ export const TransactionWrapper = styled(Box)(({ theme }) => ({
           fontSize: theme.spacing(0.875),
           fontWeight: 400,
           lineHeight: 1.4,
+
+          '.MuiTypography-root': {
+            color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+          },
         },
 
         '.MuiListItemText-primary, .MuiListItemText-secondary': {
@@ -145,6 +167,70 @@ export const TransactionWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
+
+    '.status-badge-box': {
+      width: 'fit-content',
+      display: 'flex',
+
+      '.status-badge': {
+        width: 'fit-content',
+        minHeight: theme.spacing(1.25),
+        borderRadius: theme.spacing(1.25),
+        fontSize: theme.spacing(0.625),
+        fontWeight: 500,
+        lineHeight: 1.2,
+        textAlign: 'center',
+        padding: theme.spacing(0.25, 0.5),
+
+        '&.success-badge': {
+          backgroundColor: theme.palette.success.main,
+          color: theme.palette.white.main,
+        },
+
+        '&.error-badge': {
+          backgroundColor: theme.palette.danger.main,
+          color: theme.palette.white.main,
+        },
+      },
+
+      '.MuiDivider-root': {
+        height: 'auto',
+        borderColor: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+        margin: theme.spacing(0, 0.25, 0, 0.5),
+      },
+    },
+
+    '.copy-icon-box': {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+
+      svg: {
+        width: theme.spacing(1),
+        height: theme.spacing(1),
+        fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+        cursor: 'pointer',
+
+        '&.copied': {
+          fill: theme.palette.success.main,
+          cursor: 'default',
+        },
+      },
+    },
+
+    '.wallet-btn-box': {
+      display: 'flex',
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+      gap: theme.spacing(0.5),
+
+      button: {
+        minHeight: 'unset !important',
+        fontSize: `${theme.spacing(0.75)} !important`,
+        padding: `${theme.spacing(0.125, 0.375)} !important`,
+      },
+    },
   },
 }));
-export default CommonWrapper;
+
+export { CommonWrapper, TransactionWrapper };

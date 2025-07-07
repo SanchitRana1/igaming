@@ -18,6 +18,7 @@ import CustomTextField from '../../../components/Common_UI/CustomTextField/Custo
 import BetsCard from './components/BetsCard';
 import CustomModalDialog from '../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import BetsModalDialog from './components/BetsModalDialog';
+import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
@@ -186,9 +187,7 @@ const TransactionRow = ({ type, date, setDate }) => {
             </List>
           </>
         ) : (
-          <Typography align="center" className="no-bets-text">
-            {t('No Bets available')}
-          </Typography>
+          <DataNotFound label={t('No Bets Available')} />
         )}
       </AccountContentCard>
 

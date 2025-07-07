@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-import { Typography, Switch, Stack, List, ListItem, ListItemIcon, ListItemText, Avatar, Button } from '@mui/material';
+import { Avatar, Box, List, ListItem, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
 import useWallets from '../hooks/useWallets';
 import WalletListWrapper from '../style';
 import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
+import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
+import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
+import { TransactionWrapper } from '../../style';
+import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 
 const WalletList = ({ handleChange }) => {
   const { userWallets } = useWallets();
@@ -23,81 +27,93 @@ const WalletList = ({ handleChange }) => {
   const cryptoWallets = filteredWallets?.filter((w) => w?.Currency?.type === 'crypto');
 
   const renderWalletList = (wallets, sectionTitle, isFiat = false) => (
-    <div className="wallet-section">
+    <Box className="wallet-section">
       <Typography variant="subtitle2" className="wallet-section-title">
         {sectionTitle}
       </Typography>
-      <List>
-        {wallets.map((wallet) => {
-          const code = wallet?.Currency?.code;
-          const amount = Number(wallet?.totalAmount || 0);
-          const iconSrc = isFiat ? `/assets/flags/${code?.toLowerCase()}.svg` : wallet?.Currency?.symbol;
 
-          return (
-            <ListItem key={wallet.id}>
-              <ListItemIcon>
-                <Avatar src={iconSrc} alt={code}>
-                  {code?.[0]}
-                </Avatar>
-              </ListItemIcon>
+      <TransactionWrapper>
+        <List className="transactions-list">
+          {wallets.map((wallet) => {
+            const code = wallet?.Currency?.code;
+            const amount = Number(wallet?.totalAmount || 0);
+            const iconSrc = isFiat ? `/assets/flags/${code?.toLowerCase()}.svg` : wallet?.Currency?.symbol;
 
-              <ListItemText primary={<Typography fontWeight={500}>{code}</Typography>} />
+            return (
+              <ListItem key={wallet.id}>
+                <ListItemIcon>
+                  <Avatar src={iconSrc} alt={code}>
+                    {code?.[0]}
+                  </Avatar>
+                </ListItemIcon>
 
-              <ListItemText
-                className="wallet-amount-actions"
-                primary={<Typography className="amount">{isFiat ? `$${amount.toFixed(2)}` : amount}</Typography>}
-                secondary={
-                  <Stack direction="row" spacing={1}>
-                    <Button size="small" className="deposit" onClick={() => handleChange(code, 2)}>
-                      {t('Deposit')}
-                    </Button>
-                    <Button size="small" className="withdraw" onClick={() => handleChange(code, 3)}>
-                      {t('Withdraw')}
-                    </Button>
-                  </Stack>
-                }
-              />
-            </ListItem>
-          );
-        })}
-      </List>
-    </div>
+                <ListItemText primary={code} />
+
+                <ListItemText
+                  primary={isFiat ? `$${amount.toFixed(2)}` : amount}
+                  secondary={
+                    <Box className="wallet-btn-box">
+                      <CustomButton buttonType="primary" onClick={() => handleChange(code, 2)}>
+                        {t('Deposit')}
+                      </CustomButton>
+                      <CustomButton buttonType="secondary" onClick={() => handleChange(code, 3)}>
+                        {t('Withdraw')}
+                      </CustomButton>
+                    </Box>
+                  }
+                />
+              </ListItem>
+            );
+          })}
+        </List>
+      </TransactionWrapper>
+    </Box>
   );
 
   return (
     <WalletListWrapper>
       <AccountContentCard title={t('Balance')}>
-        <div className="wallet-balance-summary">
-          <div>
-            <span className="label">{t('Total Balance')}</span>
-            <div className="amount">${cashWallets?.[0]?.totalAmount || '0.00'}</div>
-          </div>
-          <div>
-            <span className="label">{t('Deposits Balance')}</span>
-            <div className="amount">${cashWallets?.[0]?.amount || '0.00'}</div>
-          </div>
-          <div>
-            <span className="label">{t('Total Bonus')}</span>
-            <div className="amount">${cashWallets?.[0]?.nonCashAmount || '0.00'}</div>
-          </div>
-        </div>
+        <Box className="wallet-balance-summary">
+          <Box className="wallet-balance-card">
+            <Typography component="span" className="label-text">
+              {t('Total Balance')}
+            </Typography>
+            <Typography component="span" className="amount-text">
+              ${cashWallets?.[0]?.totalAmount || '0.00'}
+            </Typography>
+          </Box>
+          <Box className="wallet-balance-card">
+            <Typography component="span" className="label-text">
+              {t('Deposits Balance')}
+            </Typography>
+            <Typography component="span" className="amount-text">
+              ${cashWallets?.[0]?.amount || '0.00'}
+            </Typography>
+          </Box>
+          <Box className="wallet-balance-card">
+            <Typography component="span" className="label-text">
+              {t('Total Bonus')}
+            </Typography>
+            <Typography component="span" className="amount-text">
+              ${cashWallets?.[0]?.nonCashAmount || '0.00'}
+            </Typography>
+          </Box>
+        </Box>
 
-        <div className="wallet-controls">
-          <Stack direction="row" alignItems="center">
-            <Switch checked={hideZero} onChange={() => setHideZero(!hideZero)} />
-            <Typography variant="body2">{t('Hide 0 balance')}</Typography>
-          </Stack>
+        <Box className="wallet-controls">
+          <CustomTextField
+            inputType="switchField"
+            switchLabel={t('Hide 0 balance')}
+            onChange={() => setHideZero(!hideZero)}
+          />
+
           <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
-        </div>
+        </Box>
 
         {cashWallets?.length > 0 && renderWalletList(cashWallets, t('Cash'), true)}
         {cryptoWallets?.length > 0 && renderWalletList(cryptoWallets, t('Crypto currency'), false)}
 
-        {!filteredWallets?.length && (
-          <Typography align="center" py={4} color="gray">
-            {t('No wallets available')}
-          </Typography>
-        )}
+        {!filteredWallets?.length && <DataNotFound label={t('No Wallets Available')} />}
       </AccountContentCard>
     </WalletListWrapper>
   );

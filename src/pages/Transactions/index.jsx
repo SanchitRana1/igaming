@@ -4,9 +4,8 @@ import React, { useMemo, useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '@assets/icons/Setting';
-import TransactionWrapper from './style';
-import CommonWrapper from '../style';
+import TransactionIcon from '../../assets/icons/Transaction';
+import { CommonWrapper, TransactionWrapper } from '../style';
 import DepositDetails from './components/DepositDetails';
 import useTransactions from './hooks/useTransactions';
 import CustomPagination from '../../components/Common_UI/CustomPagination/CustomPagination';
@@ -61,7 +60,7 @@ const TransactionsSection = () => {
       <TransactionWrapper className="profile-wrapper">
         <Box className="account-section">
           <Box className="account-wrap">
-            <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Transactions" />
+            <CustomSectionHeading headingIcon={<TransactionIcon />} headingText="Transactions" />
 
             <CustomTabs
               tabs={linkTabs}

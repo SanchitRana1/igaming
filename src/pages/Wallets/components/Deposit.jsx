@@ -2,9 +2,8 @@
 import React, { useMemo } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
-import TransactionWrapper from '../style';
-import CommonWrapper from '../../style';
 import useDeposit from '../hooks/useDeposit';
+import { CommonWrapper, TransactionWrapper } from '../../style';
 
 const Deposit = () => {
   const theme = useTheme();
@@ -33,7 +32,7 @@ const Deposit = () => {
               defaultValue={activeTab}
               onChange={handleTabChange}
               useButtonTabs={false}
-              orientation={isSmallScreen ? 'horizontal' : 'vertical'}
+              orientation={isSmallScreen ? 'horizontal' : 'horizontal'}
               className="account-tabs-wrapper"
             />
           </Box>
