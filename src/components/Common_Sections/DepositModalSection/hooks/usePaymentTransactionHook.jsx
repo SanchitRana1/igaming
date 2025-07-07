@@ -56,6 +56,12 @@ const usePaymentTransactionsHooks = () => {
         value: code,
         icon: symbol,
       })) || [];
+  const tipCurrencyOptions =
+    allCurrencyTypes.map(({ code, symbol }) => ({
+      label: code,
+      value: code,
+      icon: symbol,
+    })) || [];
 
   useEffect(() => {
     if (currencyOptions.length && !withdrawCurrency) {
@@ -223,6 +229,7 @@ const usePaymentTransactionsHooks = () => {
     linkTabPanels,
     showCurrencyModal,
     withdrawCurrency,
+    tipCurrencyOptions,
 
     setShowCurrencyModal,
     setWithdrawCurrency,
