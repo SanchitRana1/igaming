@@ -3,10 +3,9 @@ import React, { useMemo } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '@assets/icons/Setting';
-import TransactionWrapper from './style';
-import CommonWrapper from '../style';
+import WalletIcon from '../../assets/icons/Wallet';
 import useWallets from './hooks/useWallets';
+import { CommonWrapper, TransactionWrapper } from '../style';
 
 const Index = () => {
   const theme = useTheme();
@@ -27,7 +26,7 @@ const Index = () => {
       <TransactionWrapper className="profile-wrapper">
         <Box className="account-section">
           <Box className="account-wrap">
-            <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Wallets" />
+            <CustomSectionHeading headingIcon={<WalletIcon />} headingText="Wallets" />
 
             <CustomTabs
               tabs={linkTabs}

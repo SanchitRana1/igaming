@@ -1,6 +1,4 @@
 import React from 'react';
-
-import { Box, Grid } from '@mui/material';
 import TrackerWrapper from './style';
 import MatchTracker from './index';
 
@@ -11,12 +9,7 @@ const Tracker = ({ matchId = '' }) => {
 
   return (
     <TrackerWrapper className="tracker-wrapper">
-      <Grid>
-        <Box>
-          <MatchTracker matchId={providerMatchId} />
-          <Box />
-        </Box>
-      </Grid>
+      <MatchTracker matchId={providerMatchId} />
     </TrackerWrapper>
   );
 };

@@ -1,5 +1,15 @@
 import React from 'react';
-import { List, ListItem, ListItemIcon, ListItemText, CircularProgress, Box, Typography, Grid } from '@mui/material';
+import {
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  CircularProgress,
+  Box,
+  Typography,
+  Grid,
+  Divider,
+} from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -12,6 +22,8 @@ import UploadIcon from '@assets/icons/Upload';
 import CopyToClipboard from '../../../components/UI-kit/CustomCopy';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
+import { TransactionWrapper } from '../../style';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -76,78 +88,80 @@ const DepositDetails = ({
           </Grid>
 
           <Grid item md={3} xs={4} us={6} alignContent="end">
-            <CustomButton buttonType="outlineButton" onClick={handleFilterClear} disabled={isClearDisabled} label>
-              clear
+            <CustomButton buttonType="quaternary" fullWidth onClick={handleFilterClear} disabled={isClearDisabled}>
+              Clear Filter
             </CustomButton>
           </Grid>
         </Grid>
       </LocalizationProvider>
+
       {loading ? (
         <Box display="flex" justifyContent="center" alignItems="center" minHeight={150}>
           <CircularProgress />
         </Box>
       ) : transactions.length > 0 ? (
-        <List className="transactions-list">
-          {transactions.map((transaction) => {
-            const formattedDate = transaction.createdAt
-              ? dayjs.utc(transaction.createdAt).local().format('YYYY-MM-DD hh:mm A')
-              : t('Invalid Date');
+        <TransactionWrapper>
+          <List className="transactions-list">
+            {transactions.map((transaction) => {
+              const formattedDate = transaction.createdAt
+                ? dayjs.utc(transaction.createdAt).local().format('YYYY-MM-DD hh:mm A')
+                : t('Invalid Date');
 
-            return (
-              <ListItem key={transaction.id}>
-                <ListItemIcon>
-                  <UploadIcon />
-                </ListItemIcon>
-                <ListItemText
-                  primary={capitalizeFirstLetter(
-                    type.value === 'casino' ? transaction?.gameName?.en : transaction?.status
-                  )}
-                  secondary={formattedDate}
-                />
-                {type.value === 'casino' && (
+              return (
+                <ListItem key={transaction.id}>
+                  <ListItemIcon>
+                    <UploadIcon />
+                  </ListItemIcon>
+                  <ListItemText
+                    primary={capitalizeFirstLetter(
+                      type.value === 'casino' ? transaction?.gameName?.en : transaction?.status
+                    )}
+                    secondary={
+                      <>
+                        {type.value === 'casino' && (
+                          <Box className="status-badge-box">
+                            <Box
+                              className={`status-badge ${['win', 'Credit', 'Rollback'].includes(transaction?.actionType) ? 'success-badge' : 'error-badge'}`}
+                            >
+                              {capitalizeFirstLetter(transaction?.actionType)}
+                            </Box>
+
+                            <Divider orientation="vertical" />
+                          </Box>
+                        )}
+                        {formattedDate}
+                      </>
+                    }
+                  />
+
                   <ListItemText
                     primary={
-                      <Typography
-                        color={
-                          ['win', 'Credit', 'Rollback'].includes(transaction?.actionType)
-                            ? 'success.main'
-                            : 'error.main'
-                        }
-                        fontWeight={300}
-                      >
-                        {capitalizeFirstLetter(transaction?.actionType)}
-                      </Typography>
+                      <>
+                        <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
+                          {Number(transaction?.amount)?.toFixed(5)}
+                        </Typography>
+                        <img
+                          src={
+                            transaction?.currencySymbol ? transaction.currencySymbol : `${imgPath}dollar-yellow.webp`
+                          }
+                          alt="Coin"
+                        />
+                      </>
                     }
-                    secondary={transaction?.moreDetails?.type}
+                    secondary={
+                      <>
+                        <Typography>{transaction?.transactionId}</Typography>
+                        {transaction?.transactionId ? <CopyToClipboard data={transaction?.transactionId} /> : null}
+                      </>
+                    }
                   />
-                )}
-                <ListItemText
-                  primary={
-                    <>
-                      <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
-                        {Number(transaction?.amount)?.toFixed(5)}
-                      </Typography>
-                      <img
-                        src={transaction?.currencySymbol ? transaction.currencySymbol : `${imgPath}dollar-yellow.webp`}
-                        alt="Coin"
-                      />
-                    </>
-                  }
-                  secondary={
-                    <>
-                      <Typography color="text.secondary">{transaction?.transactionId}</Typography>
-                      {transaction?.transactionId ? <CopyToClipboard data={transaction?.transactionId} /> : null}
-                    </>
-                  }
-                />
-              </ListItem>
-            );
-          })}
-        </List>
+                </ListItem>
+              );
+            })}
+          </List>
+        </TransactionWrapper>
       ) : (
-        <Typography align="center" sx={{ py: 2, color: 'gray' }}>
-          {t('No transactions available')}
-        </Typography>
+        <DataNotFound label={t('No Transactions Available')} />
       )}
     </AccountContentCard>
   );

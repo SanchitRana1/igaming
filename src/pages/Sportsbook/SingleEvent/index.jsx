@@ -32,34 +32,37 @@ const SingleEvent = () => {
   }, [matchId]);
 
   return (
-    <TrackerHolderWrapper className="tracker-holder-wrapper">
-      <Tracker matchId={providerMatchId} />
+    <>
+      <TrackerHolderWrapper className="tracker-holder-wrapper">
+        <Tracker matchId={providerMatchId} />
 
-      <SingleEventWrapper className="single-event-wrapper">
-        <Box className="single-event-page-wrap">
-          <Box className="single-event-section">
-            <Box className="single-event-wrap">
-              <Box className="single-event-box">
-                <BackButtonWrapper className="back-btn-wrapper">
-                  <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
-                    <ArrowLeftIcon />
-                  </CustomButtonIcon>
-                  <CustomBreadcrumbs
-                    maxItems={3}
-                    items={[
-                      { label: 'Home', href: '/' },
-                      { label: 'Sportsbook', href: '/sportsbook' },
-                    ]}
-                  />
-                </BackButtonWrapper>
-                <Match navigate={navigate} />
+        <SingleEventWrapper className="single-event-wrapper">
+          <Box className="single-event-page-wrap">
+            <Box className="single-event-section">
+              <Box className="single-event-wrap">
+                <Box className="single-event-box">
+                  <BackButtonWrapper className="back-btn-wrapper">
+                    <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+                      <ArrowLeftIcon />
+                    </CustomButtonIcon>
+                    <CustomBreadcrumbs
+                      maxItems={3}
+                      items={[
+                        { label: 'Home', href: '/' },
+                        { label: 'Sportsbook', href: '/sportsbook' },
+                      ]}
+                    />
+                  </BackButtonWrapper>
+                  <Match navigate={navigate} />
+                </Box>
               </Box>
             </Box>
           </Box>
-        </Box>
-        <BetsTableSection />
-      </SingleEventWrapper>
-    </TrackerHolderWrapper>
+        </SingleEventWrapper>
+      </TrackerHolderWrapper>
+
+      <BetsTableSection />
+    </>
   );
 };
 

@@ -502,6 +502,7 @@ const CustomTextField = ({
         </InputFieldBoxWrapper>
       );
     }
+
     case 'numberField': {
       return (
         <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
