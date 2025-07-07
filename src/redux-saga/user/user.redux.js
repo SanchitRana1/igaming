@@ -6,7 +6,7 @@ import { compareInString } from '../../helpers/helper';
 import { getLocalLanguage, setLocalLanguage } from '../../helpers/cookie.helpers';
 import { defaultLanguage, languageOptions } from '../../components/layout/LanguageSelector/constant';
 import i18n from '../../translation/index';
-import { getLocalStorage } from '../../utils/storage';
+import { getLocalStorage, setLocalStorage } from '../../utils/storage';
 
 const initialState = {
   loading: false,
@@ -87,6 +87,7 @@ const userSlice = createSlice({
     updateWalletBalance: (state, action) => {
       if (state.activeWallet) {
         state.activeWallet.totalAmount = action.payload?.balance || action.payload?.amount;
+        setLocalStorage('activeWallet', state.activeWallet);
       }
       const activeWalletIndex = state.userWallets.findIndex((curr) =>
         compareInString(curr?.Currency?.id, action.payload?.currencyId)
