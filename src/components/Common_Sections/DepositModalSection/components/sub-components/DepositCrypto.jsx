@@ -73,12 +73,12 @@ const DepositCrypto = () => {
                   />
                 ))}
 
-                {currencyOptions.length > 4 && (
+                {currencyOptions?.length > 4 && (
                   <CustomChip
                     chipType="primary"
                     avatar={
                       <Box className="img-box">
-                        {currencyOptions.slice(0, 3).map((c, idx) => (
+                        {currencyOptions?.slice(0, 3).map((c, idx) => (
                           <img key={idx} src={c.icon} alt={c.label} />
                         ))}
                       </Box>
