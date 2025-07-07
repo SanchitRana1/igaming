@@ -77,7 +77,19 @@ export const getDepositSolutionListFiatService = (payload) =>
 export const convertActualAmoutService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    `payment/getConvertedBalance?currencyCode=${payload?.cryptoCurrencyCode}&amount=${payload?.withdrawalAmount}`,
+    `payment/convert-currency?currencyCode=${payload?.cryptoCurrencyCode}&amount=${payload?.withdrawalAmount}`,
+    payload,
+    {
+      server: microServices.SERVICE_URL_1,
+      cacheConfigs: {
+        cache: true,
+      },
+    }
+  );
+export const convertCryptoAmoutService = (payload) =>
+  axiosInstanceService(
+    METHOD_TYPES.get,
+    `user/convert-currency?currencyCode=${payload?.fromCurrencyCode}&amount=${payload?.withdrawalAmount}&toCurrencyCode=${payload?.toCurrencyCode}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,

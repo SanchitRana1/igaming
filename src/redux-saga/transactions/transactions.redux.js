@@ -22,6 +22,8 @@ const initialState = {
   isDepositSolutionListLoading: false,
   isTransactionLimitLoading: false,
   transactionLimit: null,
+  convertCryptoAmountLoading: false,
+  convertedCryptoAmount: null,
 };
 
 const transactionSlice = createSlice({
@@ -123,6 +125,13 @@ const transactionSlice = createSlice({
     convetActualAmountStart: (state) => {
       state.convertAmountLoading = true;
     },
+    convetCryptoAmountStart: (state) => {
+      state.convertCryptoAmountLoading = true;
+    },
+    converCryptoAmountSuccess: (state, action) => {
+      state.convertCryptoAmountLoading = false;
+      state.convertedCryptoAmount = action.payload;
+    },
     convertActualAmountSuccess: (state, action) => {
       state.convertAmountLoading = false;
       state.convertedAmount = action.payload;
@@ -198,6 +207,8 @@ export const {
   withdrawalRequestSuccess,
   withdrawalRequestFailure,
   convetActualAmountStart,
+  converCryptoAmountSuccess,
+  convetCryptoAmountStart,
   convertActualAmountSuccess,
   convertedActualAmountFailure,
   getUserTransactionSuccess,
