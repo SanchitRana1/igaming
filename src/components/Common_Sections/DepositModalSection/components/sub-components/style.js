@@ -17,14 +17,13 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
 
     '.more-currencies-chip': {
       '.img-box': {
-        width: theme.spacing(3),
-
+        width: theme.spacing(5),
         img: {
           marginLeft: theme.spacing(0),
           position: 'relative',
 
           '&:not(:last-child)': {
-            marginRight: theme.spacing(-1),
+            marginRight: theme.spacing(0.2),
           },
 
           '&:nth-child(1)': {

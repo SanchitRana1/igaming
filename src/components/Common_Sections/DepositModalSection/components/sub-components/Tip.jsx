@@ -14,7 +14,7 @@ const Tip = () => {
   const formikHelpersRef = useRef(null);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const getCountry = false;
-  const { handleTipCurrency, currencyOptions, isDepositTipLoading, handleSendTip, userWallets, selectedCurrency } =
+  const { handleTipCurrency, tipCurrencyOptions, isDepositTipLoading, handleSendTip, userWallets, selectedCurrency } =
     usePaymentTransactionsHooks({ getCoutry: getCountry });
   const tipInitialValues = {
     currency: '',
@@ -23,8 +23,8 @@ const Tip = () => {
   };
 
   const currentCurrency = useMemo(
-    () => currencyOptions?.find((curr) => curr?.value === selectedCurrency),
-    [currencyOptions, selectedCurrency]
+    () => tipCurrencyOptions?.find((curr) => curr?.value === selectedCurrency),
+    [tipCurrencyOptions, selectedCurrency]
   );
 
   // on sending tip
@@ -75,9 +75,9 @@ const Tip = () => {
                     </Typography>
                     <CurrencyDropdown
                       btnText={t('Select Currency')}
-                      menuItems={currencyOptions}
+                      menuItems={tipCurrencyOptions}
                       // defaultSelected={currencyOptions.find((c) => c.value === values.currency)}
-                      selected={currencyOptions.find((c) => c.value === values.currency) || null}
+                      selected={tipCurrencyOptions.find((c) => c.value === values.currency) || null}
                       onSelect={async (currency) => {
                         setFieldTouched('currency', true, false);
                         await handleTipCurrency(currency.value, setFieldValue);
