@@ -216,10 +216,11 @@ const OpenBets = () => {
                   </Box>
                 )}
               </Box>
-
-              <CustomButton buttonType="secondary" fullWidth onClick={() => handleCashout(transaction?.betslipId)}>
-                Cashout
-              </CustomButton>
+              {transaction?.settlementStatus === 'in_game' && (
+                <CustomButton buttonType="secondary" fullWidth onClick={() => handleCashout(transaction?.betslipId)}>
+                  Cashout
+                </CustomButton>
+              )}
             </Box>
           </Card>
         ))
