@@ -87,17 +87,12 @@ export const convertActualAmoutService = (payload) =>
     }
   );
 export const convertCryptoAmoutService = (payload) =>
-  axiosInstanceService(
-    METHOD_TYPES.get,
-    `user/convert-currency?currencyCode=${payload?.fromCurrencyCode}&amount=${payload?.withdrawalAmount}&toCurrencyCode=${payload?.toCurrencyCode}`,
-    payload,
-    {
-      server: microServices.SERVICE_URL_1,
-      cacheConfigs: {
-        cache: true,
-      },
-    }
-  );
+  axiosInstanceService(METHOD_TYPES.post, `user/convert-currency`, payload, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
 
 export const getValidateWidrawal = (payload) =>
   axiosInstanceService(

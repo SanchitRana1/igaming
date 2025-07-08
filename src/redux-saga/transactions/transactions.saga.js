@@ -269,7 +269,7 @@ function* convertAmountWorker(action) {
 function* convertCryptoAmountWorker(action) {
   try {
     const result = yield convertCryptoAmoutService(action?.payload);
-    yield put(converCryptoAmountSuccess(result?.estimated_amount));
+    yield put(converCryptoAmountSuccess(result?.nowPay?.estimated_amount));
   } catch (error) {
     // yield put(convertedActualAmountFailure(error));
     openErrorToaster({ message: error?.message ?? translateLanguage('ConversionFailed') });
