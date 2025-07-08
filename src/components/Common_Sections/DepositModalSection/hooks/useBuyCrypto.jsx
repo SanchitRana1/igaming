@@ -9,7 +9,10 @@ import {
   depositFiatStart,
   resetFiat,
   setSelectedCurrencyStart,
+  // setSelectedCurrencyStart,
 } from '../../../../redux-saga/transactions/transactions.redux';
+
+const DEFAULT_AMOUNT = 30;
 
 const useBuyCrypto = () => {
   const dispatch = useDispatch();
@@ -20,9 +23,10 @@ const useBuyCrypto = () => {
   const { userData } = useSelector((state) => state.profile);
   const { fiatWallets } = useSelector((state) => state.user);
   const { allCurrencyTypes, convertedCryptoAmount } = useSelector((state) => state.transaction);
-
-  const [selectedCurrency, setSelectedCurrency] = useState('USD');
   const [networkOptions, setNetworkOptions] = useState([]);
+
+  const [selectedCurrency, setSelectedCurrency] = useState('');
+  const [toCurrencyCode, setToCurrencyCode] = useState('');
 
   const fiatCurrencyOptions =
     fiatWallets?.map(({ Currency }) => ({
@@ -51,35 +55,65 @@ const useBuyCrypto = () => {
     );
   };
 
-  const handleCryptoCurrency = async (cryptoCode, values, setFieldValue) => {
-    const filteredNetworks = getNetworkOptionsByCurrencyCode(cryptoCode);
-    setNetworkOptions(filteredNetworks);
+  useEffect(() => {
+    if (!fiatCurrencyOptions.length || !cryptoCurrencyOptions.length || !allCurrencyTypes?.length) return;
 
-    await setFieldValue('cryptoCode', cryptoCode);
-    await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
+    const defaultFiat = fiatCurrencyOptions[0]?.value || '';
+    const defaultCrypto = 'BTC' || '';
+    const defaultNetworks = getNetworkOptionsByCurrencyCode(defaultCrypto);
+    const defaultNetwork = defaultNetworks?.[0]?.value || '';
 
-    dispatch(setSelectedCurrencyStart(cryptoCode));
-  };
-  const getCovertedAmount = ({ values }) => {
-    if (values?.fiatValue && (values?.networkCode || values?.cryptoCode)) {
-      dispatch(convetCryptoAmountStart({ ...values, extraCharge: true }));
-    }
-  };
+    setNetworkOptions(defaultNetworks);
 
-  const handleNetworkCurrency = (networkCode, values, setFieldValue) => {
-    if (!networkCode || networkCode === values.networkCode) return;
-    setFieldValue('networkCode', networkCode);
-    const data = {
-      withdrawalAmount: values.fiatValue,
-      fromCurrencyCode: values.currencyCode,
-      toCurrencyCode: networkCode || values.cryptoCode,
-    };
-    dispatch(convetCryptoAmountStart(data));
-    getCovertedAmount({ values });
+    dispatch(setSelectedCurrencyStart(defaultCrypto));
+    dispatch(
+      convetCryptoAmountStart({
+        fromCurrencyCode: defaultFiat,
+        amount: DEFAULT_AMOUNT,
+        toCurrencyCode: defaultNetwork || defaultCrypto,
+      })
+    );
+  }, [fiatCurrencyOptions.length, cryptoCurrencyOptions.length]);
+
+  const handleFiatCurrency = (code) => {
+    setSelectedCurrency(code);
   };
 
-  const handleFiatCurrency = (currencyCode) => {
-    setSelectedCurrency(currencyCode);
+  const handleCryptoCurrency = (code, values, setFieldValue) => {
+    const networks = getNetworkOptionsByCurrencyCode(code);
+    const networkCode = networks?.[0]?.value || '';
+    setNetworkOptions(networks);
+    setFieldValue('cryptoCode', code);
+    setFieldValue('toCurrencyCode', networkCode);
+
+    dispatch(
+      convetCryptoAmountStart({
+        fromCurrencyCode: values.fromCurrencyCode,
+        amount: values.amount,
+        toCurrencyCode: networkCode || code,
+      })
+    );
+  };
+
+  const handleNetworkCurrency = (code, values, setFieldValue) => {
+    setToCurrencyCode(code);
+    setFieldValue('toCurrencyCode', code);
+    dispatch(
+      convetCryptoAmountStart({
+        fromCurrencyCode: values.fromCurrencyCode,
+        amount: values.amount,
+        toCurrencyCode: code,
+      })
+    );
+  };
+  const handleAmountChange = (amount, values) => {
+    dispatch(
+      convetCryptoAmountStart({
+        toCurrencyCode: values?.toCurrencyCode || values?.cryptoCode,
+        fromCurrencyCode: values.fromCurrencyCode,
+        amount,
+      })
+    );
   };
 
   const handleBuyCrypto = (values) => {
@@ -88,24 +122,24 @@ const useBuyCrypto = () => {
       navigate('/account/profile');
       return;
     }
-    console.log('Buy Crypto Values:', values);
     dispatch(depositFiatStart(values));
   };
 
-  // Reset on unmount
   useEffect(() => () => dispatch(resetFiat()), []);
 
   return {
     selectedCurrency,
+    toCurrencyCode,
+    DEFAULT_AMOUNT,
     fiatCurrencyOptions,
     cryptoCurrencyOptions,
-    networkOptions,
     convertedCryptoAmount,
-    getCovertedAmount,
+    networkOptions,
     handleFiatCurrency,
     handleCryptoCurrency,
     handleNetworkCurrency,
     handleBuyCrypto,
+    handleAmountChange,
   };
 };
 

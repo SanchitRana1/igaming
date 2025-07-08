@@ -17,28 +17,26 @@ const BuyCrypto = () => {
     networkOptions,
     fiatCurrencyOptions,
     cryptoCurrencyOptions,
-    selectedCurrency,
+    DEFAULT_AMOUNT,
     convertedCryptoAmount,
     handleFiatCurrency,
     handleCryptoCurrency,
     handleNetworkCurrency,
     handleBuyCrypto,
+    handleAmountChange,
   } = useBuyCrypto();
 
   const depositInitialValues = {
-    currencyCode: selectedCurrency || '',
-    fiatValue: '',
-    cryptoValue: '',
-    cryptoCode: '',
-    networkCode: '',
+    fromCurrencyCode: 'USD',
+    amount: DEFAULT_AMOUNT,
+    cryptoCode: 'BTC',
+    toCurrencyCode: '',
   };
 
   const depositValidationSchema = Yup.object().shape({
-    currencyCode: Yup.string().required('Fiat currency is required'),
-    fiatValue: Yup.number().required('Fiat value is required').positive('Must be a positive number'),
-    cryptoCode: Yup.string().required('Crypto currency is required'),
-    // cryptoValue: Yup.number().required('Crypto value is required').positive('Must be a positive number'),
-    networkCode: Yup.string().required('Network is required'),
+    fromCurrencyCode: Yup.string().required('Fiat currency is required'),
+    amount: Yup.number().required('Fiat value is required').positive('Must be a positive number'),
+    toCurrencyCode: Yup.string().required('Network is required'),
   });
 
   const handleCheckboxChange = (e) => setAgreed(e.target.checked);
@@ -57,26 +55,28 @@ const BuyCrypto = () => {
           {({ values, errors, touched, setFieldValue, isValid }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
-                {/* Fiat amount input */}
                 <Grid item xs={12}>
                   <CustomTextField
                     inputType="textField"
                     inputLabel="You pay with"
                     placeholder="Enter fiat amount"
-                    value={values.fiatValue}
-                    onChange={(e) => setFieldValue('fiatValue', e.target.value)}
-                    isError={touched.fiatValue && !!errors.fiatValue}
-                    errorMsg={errors.fiatValue}
+                    value={values.amount}
+                    onChange={(e) => {
+                      setFieldValue('amount', e.target.value);
+                      handleAmountChange(e.target.value, values);
+                    }}
+                    isError={touched.amount && !!errors.amount}
+                    errorMsg={errors.amount}
                     InputProps={{
                       endAdornment: (
                         <InputAdornment position="end">
                           <CurrencyDropdown
                             btnText="Fiat"
                             menuItems={fiatCurrencyOptions}
-                            defaultSelected={selectedCurrency}
+                            defaultSelected={fiatCurrencyOptions.find((n) => n.value === values.fromCurrencyCode)}
                             onSelect={(option) => {
                               handleFiatCurrency(option.value);
-                              setFieldValue('currencyCode', option.value);
+                              setFieldValue('fromCurrencyCode', option.value);
                             }}
                           />
                         </InputAdornment>
@@ -85,22 +85,19 @@ const BuyCrypto = () => {
                   />
                 </Grid>
 
-                {/* Crypto amount input */}
                 <Grid item xs={12}>
                   <CustomTextField
                     inputType="textField"
                     inputLabel="Estimate to obtain"
                     placeholder="Enter crypto amount"
                     value={convertedCryptoAmount}
-                    onChange={(e) => setFieldValue('cryptoValue', e.target.value)}
-                    isError={touched.cryptoValue && !!errors.cryptoValue}
-                    errorMsg={errors.cryptoValue}
                     InputProps={{
                       endAdornment: (
                         <InputAdornment position="end" sx={{ gap: 1 }}>
                           <CurrencyDropdown
                             btnText="Crypto"
                             menuItems={cryptoCurrencyOptions}
+                            defaultSelected={cryptoCurrencyOptions.find((n) => n.value === values.cryptoCode)}
                             onSelect={(option) => {
                               setFieldValue('cryptoCode', option.value);
                               handleCryptoCurrency(option.value, values, setFieldValue);
@@ -110,7 +107,7 @@ const BuyCrypto = () => {
                             <CurrencyDropdown
                               btnText="Network"
                               menuItems={networkOptions}
-                              defaultSelected={networkOptions.find((n) => n.value === values.networkCode)}
+                              defaultSelected={networkOptions.find((n) => n.value === values.toCurrencyCode)}
                               onSelect={(option) => handleNetworkCurrency(option.value, values, setFieldValue)}
                             />
                           )}
@@ -120,25 +117,23 @@ const BuyCrypto = () => {
                   />
                 </Grid>
 
-                {/* Estimated values (mock) */}
                 <Grid item xs={12}>
                   <Box sx={{ borderTop: '1px solid rgb(53, 73, 105)', pt: 1 }}>
                     <Box className="currency-amount-text-box">
                       <Typography className="sub-label-text">Estimate Total (incl. fee)</Typography>
                       <Typography className="sub-label-text highlight">
-                        {values?.fiatValue} {values?.currencyCode}
+                        {values?.amount} {values?.fromCurrencyCode}
                       </Typography>
                     </Box>
                     <Box className="currency-amount-text-box">
                       <Typography className="sub-label-text">Estimate to obtain</Typography>
                       <Typography className="sub-label-text highlight-success">
-                        {convertedCryptoAmount} {values?.networkCode || values?.cryptoCode}
+                        {convertedCryptoAmount} {values?.toCurrencyCode || values?.cryptoCode}
                       </Typography>
                     </Box>
                   </Box>
                 </Grid>
 
-                {/* Disclaimer note */}
                 <Grid item xs={12}>
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
@@ -148,7 +143,6 @@ const BuyCrypto = () => {
                   </Box>
                 </Grid>
 
-                {/* Terms checkbox */}
                 <Grid item xs={12}>
                   <CustomTextField
                     inputType="checkboxField"
@@ -165,7 +159,6 @@ const BuyCrypto = () => {
                   />
                 </Grid>
 
-                {/* Submit button */}
                 <Grid item xs={12}>
                   <CustomButton buttonType="primary" fullWidth type="submit" disabled={!agreed || !isValid}>
                     Buy Crypto
