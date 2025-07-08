@@ -30,13 +30,13 @@ const Tip = () => {
   // on sending tip
   const handleTip = async (values, helpers) => {
     formikHelpersRef.current = helpers;
-    const selectedWallet = userWallets.find((wallet) => wallet.Currency.code === values.currency);
+    const selectedWallet = userWallets.find((wallet) => wallet.Currency.code === values?.currency);
     if (!selectedWallet) return;
     const currencyId = selectedWallet.Currency.id;
     const payload = {
       currencyId: `${currencyId}`,
-      username: values.username,
-      amount: Number(values.amount),
+      username: values?.username?.toLowerCase(),
+      amount: Number(values?.amount),
     };
     handleSendTip(payload); // submitting tip
     setHasSubmitted(true);

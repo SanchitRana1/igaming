@@ -134,15 +134,37 @@ const DepositDetails = ({
                     }
                   />
 
+                  {/* for tips */}
+                  {transaction?.type === '7' && transaction?.comments && (
+                    <ListItemText
+                      primary={
+                        <Box display="flex" flexDirection="column" textAlign="center" className="status-badge-box">
+                          <Box className={`status-badge ${type?.value === 3 ? 'success-badge' : 'error-badge'}`}>
+                            {capitalizeFirstLetter(transaction?.comments)}
+                          </Box>
+                          <Box variant="body2" color="text.secondary">
+                            {transaction?.metaData?.username}
+                          </Box>
+                        </Box>
+                      }
+                    />
+                  )}
                   <ListItemText
                     primary={
                       <>
-                        <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
-                          {Number(transaction?.amount)?.toFixed(5)}
-                        </Typography>
+                        {/* for tips */}
+                        {transaction?.type === '7' ? (
+                          <Typography color={type?.value === 3 ? 'success.light' : 'error.main'}>
+                            {Number(transaction?.amount)?.toFixed(5)}
+                          </Typography>
+                        ) : (
+                          <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
+                            {Number(transaction?.amount)?.toFixed(5)}
+                          </Typography>
+                        )}
                         <img
                           src={
-                            transaction?.currencySymbol ? transaction.currencySymbol : `${imgPath}dollar-yellow.webp`
+                            transaction?.currencySymbol ? transaction?.currencySymbol : `${imgPath}dollar-yellow.webp`
                           }
                           alt="Coin"
                         />
