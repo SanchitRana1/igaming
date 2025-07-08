@@ -165,9 +165,9 @@ const GameContainer = () => {
         ) : (
           <iframe
           src={gameData?.launch_url}
-          title={t('casino')}
+            title={t('casino')}
             width="100%"
-            height={subCategoryId === '53' ? iframeHeigth + 2 : '100%'}
+            height={subCategoryId === '53' && !isFullScreen  && isMobileScreen ? iframeHeigth : '100%'}
             style={{ display: iframeLoaded ? 'block' : 'none', border: 'none' }}
             onLoad={() => setIframeLoaded(true)}
           />
