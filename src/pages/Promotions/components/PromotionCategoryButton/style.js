@@ -26,12 +26,12 @@ const PromotionCategoryButtonWrapper = styled(Button)(({ theme }) => ({
     justifyContent: 'center',
     alignItems: 'center',
 
-    'img': {
+    img: {
       width: '100%',
       height: '100%',
       objectFit: 'cover',
       objectPosition: 'center',
-    }
+    },
   },
 
   '.text': {
@@ -43,11 +43,11 @@ const PromotionCategoryButtonWrapper = styled(Button)(({ theme }) => ({
     gap: theme.spacing(1),
     padding: theme.spacing(0.5, 1.5),
 
-    'svg': {
+    svg: {
       width: theme.spacing(1),
       height: theme.spacing(1),
       fill: theme.palette.white.main,
-    }
+    },
   },
 
   '&:hover:not(:disabled)': {
@@ -62,6 +62,7 @@ const PromotionCategoryButtonWrapper = styled(Button)(({ theme }) => ({
   '&:disabled': {
     opacity: `0.5 !important`,
     cursor: 'not-allowed !important',
+    pointerEvents: 'all !important',
   },
 
   [theme.breakpoints.down('lg')]: {
@@ -74,10 +75,10 @@ const PromotionCategoryButtonWrapper = styled(Button)(({ theme }) => ({
     '.text': {
       padding: theme.spacing(0.5, 1.25),
 
-      'svg': {
+      svg: {
         width: theme.spacing(0.875),
         height: theme.spacing(0.875),
-      }
+      },
     },
   },
 
@@ -91,10 +92,10 @@ const PromotionCategoryButtonWrapper = styled(Button)(({ theme }) => ({
     '.text': {
       padding: theme.spacing(0.5, 1),
 
-      'svg': {
+      svg: {
         width: theme.spacing(0.75),
         height: theme.spacing(0.75),
-      }
+      },
     },
   },
 }));

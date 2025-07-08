@@ -292,6 +292,7 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
               '&:disabled': {
                 opacity: '0.5 !important',
                 cursor: 'not-allowed !important',
+                pointerEvents: 'all !important',
               },
             },
           },
