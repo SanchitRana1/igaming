@@ -17,6 +17,7 @@ import GameShowsTabContent from './components/GamesTabContent/GameShowsTabConten
 import CasinoHomeWrapper from './style';
 import promoBannerTextContent from '../../../components/Common_Sections/PromoBannerSection/constant';
 import BetsTableSection from '../BetsTableSection';
+import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 
 const Home = () => {
   const location = useLocation();
@@ -111,7 +112,7 @@ const Home = () => {
           />
         ))
       ) : (
-        <>No games Available</>
+        <DataNotFound label={t('No Games Available')} />
       ),
     [formattedGames, handleFavouriteGame, onGamePlayRedirect]
   );

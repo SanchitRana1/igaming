@@ -1,10 +1,11 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import WinningListSliderWrapper from './style';
 import winningListSliderTextContent from './constant';
 import TrophyIcon from '../../../assets/icons/Trophy';
+import CustomSectionHeading from '../../Common_UI/CustomSectionHeading/CustomSectionHeading';
 
 const WinningListSliderSection = ({ winningListSlider = winningListSliderTextContent.winningListSlider }) => {
   const [emblaRef] = useEmblaCarousel(
@@ -23,16 +24,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
           <Box className="winning-list-slider-box">
             {winningListSlider.length > 0 && (
               <>
-                <Box className="heading-wrap">
-                  <Box className="heading-text-box">
-                    <Box className="icon-box">
-                      <TrophyIcon />
-                    </Box>
-                    <Typography variant="h2" className="heading-text">
-                      Recent Big Wins
-                    </Typography>
-                  </Box>
-                </Box>
+                <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Recent Big Wins" />
 
                 <Box className="winning-list-slider-container">
                   <Box className="embla">

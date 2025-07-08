@@ -18,16 +18,15 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
           marginBottom: theme.spacing(1),
 
           '.heading-text-box': {
-            '--heading-text-color': theme.palette.white.main,
             display: 'flex',
             justifyContent: 'flex-start',
             alignItems: 'center',
             gap: theme.spacing(0.75),
 
             '.icon-box': {
-              width: theme.spacing(1.25),
-              minWidth: theme.spacing(1.25),
-              height: theme.spacing(1.25),
+              width: theme.spacing(1.5),
+              minWidth: theme.spacing(1.5),
+              height: theme.spacing(1.5),
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
@@ -35,12 +34,21 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
               svg: {
                 width: 'inherit',
                 height: 'inherit',
-                fill: 'var(--heading-text-color)',
+                fill: theme.palette.vistaBlue.main,
+              },
+
+              img: {
+                width: 'inherit',
+                height: 'inherit',
+                objectFit: 'contain',
+                objectPosition: 'center',
+                filter:
+                  'brightness(0) saturate(100%) invert(70%) sepia(7%) saturate(4004%) hue-rotate(188deg) brightness(94%) contrast(85%);',
               },
             },
 
             '.heading-text': {
-              color: 'var(--heading-text-color)',
+              color: theme.palette.white.main,
               fontSize: theme.spacing(1.25),
               fontWeight: 600,
               lineHeight: 1.4,
