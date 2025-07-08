@@ -70,11 +70,10 @@ const CardWrapper = styled(Card)(({ theme }) => ({
       },
 
       '.heading-brand-logo-img': {
-        width: "100%",
+        width: '100%',
         maxWidth: theme.spacing(11.5),
         height: 'auto',
-        
-      }
+      },
     },
   },
 
@@ -90,7 +89,7 @@ const CardWrapper = styled(Card)(({ theme }) => ({
 
     '&.verified': {
       backgroundColor: theme.palette.success.main,
-      color: theme.palette.cetaceanBlue.main,
+      color: theme.palette.white.main,
     },
 
     '&.unverified': {
@@ -107,9 +106,9 @@ const CardWrapper = styled(Card)(({ theme }) => ({
 
       '.account-content-card-body': {
         padding: theme.spacing(1.5, 0),
-      }
-    }
-  }
+      },
+    },
+  },
 }));
 
 export default CardWrapper;

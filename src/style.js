@@ -123,7 +123,7 @@ const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
 
   '.tracker-wrapper': {
     width: theme.spacing(18.75),
-    minWidth: theme.spacing(25.75),
+    minWidth: theme.spacing(18.75),
     maxHeight: theme.spacing(45),
     position: 'sticky',
     top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,

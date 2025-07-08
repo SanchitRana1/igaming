@@ -3,10 +3,10 @@ import React, { useMemo } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '@assets/icons/Setting';
+import BetIcon from '../../../assets/icons/Bet';
 import MyBetsWrapper from './style';
 import useTransactions from './hooks/useTransactions';
-import CommonWrapper from '../../style';
+import { CommonWrapper } from '../../style';
 import TransactionRow from './TransactionRow';
 import CustomPagination from '../../../components/Common_UI/CustomPagination/CustomPagination';
 
@@ -40,7 +40,7 @@ const MyBetsSection = () => {
       <MyBetsWrapper className="my-bets-wrapper">
         <Box className="account-section">
           <Box className="account-wrap">
-            <CustomSectionHeading headingIcon={<SettingIcon />} headingText="My Bets" />
+            <CustomSectionHeading headingIcon={<BetIcon />} headingText="My Bets" />
 
             <CustomTabs
               tabs={linkTabs}

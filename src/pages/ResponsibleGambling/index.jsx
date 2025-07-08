@@ -4,7 +4,7 @@ import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import AffiliateIcon from '../../assets/icons/Affiliate';
 import ResponsibleGamblingWrapper from './style';
-import CommonWrapper from '../style';
+import { CommonWrapper } from '../style';
 import SmartGambling from './components/SmartGambling';
 import SelfExclusion from './components/SelfExclusion';
 import GamblingLimits from './components/GamblingLimits';
@@ -12,9 +12,9 @@ import GamblingLimits from './components/GamblingLimits';
 const ResponsibleGamblingSection = () => {
   const theme = useTheme();
   const linkTabs = [
-    { label: "Smart Gambling", value: 0 },
-    { label: "Self Exclusion", value: 1 },
-    { label: "Gambling Limits", value: 2 },
+    { label: 'Smart Gambling', value: 0 },
+    { label: 'Self Exclusion', value: 1 },
+    { label: 'Gambling Limits', value: 2 },
   ];
 
   const linkTabPanels = [

@@ -45,6 +45,8 @@ const SecurityDetails = () => {
                   />
                 </Grid>
 
+                <Grid item md={6} us={12} />
+
                 <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"
