@@ -14,10 +14,10 @@ const RewardsPage = () => (
       <Box className="rewards-section">
         <Box className="rewards-wrap">
           <RewardsBanner />
-          <Bonuses />
-          <VIPBonus />
           <DailyRewards />
           <RedeemCode />
+          <Bonuses />
+          <VIPBonus />
           <ClaimedRewards />
         </Box>
       </Box>
