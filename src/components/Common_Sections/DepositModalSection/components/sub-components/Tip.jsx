@@ -8,6 +8,7 @@ import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextFie
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { tipValidationSchema } from '../../schema';
+import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 
 const Tip = () => {
   const { t } = useTranslation();
@@ -58,14 +59,14 @@ const Tip = () => {
     <CommonStyleWrapper className="common-style-wrapper">
       <TipWrapper className="tip-wrapper">
         <Formik
-          enableReinitializasdqwde
+          enableReinitialize
           validateOnBlur
           validateOnChange
           initialValues={tipInitialValues}
           validationSchema={tipValidationSchema}
           onSubmit={(values, helpers) => handleTip(values, helpers)}
         >
-          {({ values, setFieldValue, setFieldTouched }) => (
+          {({ values, setFieldValue, setFieldTouched, touched, errors }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
                 <Grid item md={12} sm={12} xs={12} us={12}>
@@ -76,14 +77,14 @@ const Tip = () => {
                     <CurrencyDropdown
                       btnText={t('Select Currency')}
                       menuItems={tipCurrencyOptions}
-                      // defaultSelected={currencyOptions.find((c) => c.value === values.currency)}
-                      selected={tipCurrencyOptions.find((c) => c.value === values.currency) || null}
+                      defaultSelected={tipCurrencyOptions.find((c) => c.value === values.currency) || null}
                       onSelect={async (currency) => {
+                        await setFieldValue('currency', currency.value);
                         setFieldTouched('currency', true, false);
                         await handleTipCurrency(currency.value, setFieldValue);
-                        await setFieldValue('currency', currency.value);
                       }}
                     />
+                    {touched.currency && errors.currency && <ErrorComponent name="currency" />}
                   </Box>
                 </Grid>
 

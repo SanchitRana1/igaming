@@ -13,6 +13,7 @@ import AlertIcon from '../../../../../assets/icons/Alert';
 import { CommonStyleWrapper, WithdrawWrapper } from './style';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
+import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 
 const Withdraw = () => {
   const { t } = useTranslation();
@@ -35,7 +36,8 @@ const Withdraw = () => {
   const initialValues = {
     // cryptoCurrencyCode: withdrawCurrency || '',
     cryptoCurrencyCode: '',
-    networkCode: networkOptions?.[0]?.value || '',
+    // networkCode: networkOptions?.[0]?.value || '',
+    networkCode: '',
     withdrawalAddress: '',
     withdrawalAmount: '',
     actualAmount: '',
@@ -67,15 +69,15 @@ const Withdraw = () => {
                       btnText="Select Currency"
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions?.find((c) => c.value === values.cryptoCurrencyCode)}
-                      onSelect={(option) => {
-                        setFieldValue('cryptoCurrencyCode', option.value, true);
-                        setFieldTouched('cryptoCurrencyCode', true, true);
+                      onSelect={async (option) => {
+                        await setFieldValue('cryptoCurrencyCode', option.value);
+                        await setFieldTouched('cryptoCurrencyCode', true, true);
                         setWithdrawCurrency(option.value);
                         handleWithdrawCurrency(option.value, setFieldValue);
                       }}
                     />
                     {touched.cryptoCurrencyCode && errors.cryptoCurrencyCode && (
-                      <Typography className="error-text">{errors.cryptoCurrencyCode}</Typography>
+                      <ErrorComponent name="cryptoCurrencyCode" />
                     )}
                   </Box>
                 </Grid>
@@ -95,9 +97,7 @@ const Withdraw = () => {
                           setFieldTouched('networkCode', true, true);
                         }}
                       />
-                      {touched.networkCode && errors.networkCode && (
-                        <Typography className="error-text">{errors.networkCode}</Typography>
-                      )}
+                      {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}
                     </Box>
                   </Grid>
                 )}
