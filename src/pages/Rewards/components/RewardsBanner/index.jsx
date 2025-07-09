@@ -17,8 +17,9 @@ const RewardsBanner = () => {
                 Rewards & Bonuses
               </Typography>
               <Typography component="p" className="para-text">
-                Earn exciting rewards with daily, weekly, and monthly bonuses. Climb the VIP ladder for exclusive
-                prizes.
+                Unlock a world of exciting rewards with our daily, weekly, and monthly bonus offers. The more you play,
+                the more you earn! Climb your way up the VIP ladder to gain access to exclusive perks, special prizes,
+                and premium experiences reserved just for our most loyal players.
               </Typography>
 
               <CustomButton buttonType="primary">Join Now</CustomButton>

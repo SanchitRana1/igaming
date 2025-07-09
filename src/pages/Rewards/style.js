@@ -2,12 +2,9 @@ import { Box, styled } from '@mui/material';
 
 const RewardsWrapper = styled(Box)(({ theme }) => ({
   '.rewards-page-wrap': {
-    margin: theme.spacing(0),
-
     '.rewards-section': {
       width: '100%',
       maxWidth: theme.layoutComponent.containerWidth,
-      paddingBottom: theme.spacing(4),
       margin: `${theme.spacing(0)} auto`,
 
       '.rewards-wrap': {
@@ -16,37 +13,6 @@ const RewardsWrapper = styled(Box)(({ theme }) => ({
           fontSize: theme.typography.h6.fontSize,
           fontWeight: theme.typography.fontWeightBold,
           marginBottom: theme.spacing(2),
-        },
-
-        '.redeem-code-box': {
-          width: '100%',
-          maxWidth: 500,
-          display: 'flex',
-          alignItems: 'center',
-          backgroundColor: `${theme.palette.tertiary.main}99`,
-          backdropFilter: 'blur(10px)',
-          border: `1px solid ${theme.palette.divider}`,
-          padding: theme.spacing(1.25, 1.5),
-          borderRadius: theme.shape.borderRadius,
-          marginBottom: theme.spacing(3),
-          boxShadow: `inset 0 0 10px ${theme.palette.primary.main}22`,
-
-          '.input': {
-            flex: 1,
-            color: theme.palette.text.secondary,
-            border: 'none',
-            background: 'transparent',
-            outline: 'none',
-          },
-
-          '.redeem-btn': {
-            backgroundColor: theme.palette.primary.main,
-            padding: theme.spacing(0.75, 2),
-            borderRadius: theme.shape.borderRadius,
-            fontWeight: theme.typography.fontWeightMedium,
-            cursor: 'pointer',
-            color: theme.palette.primary.contrastText,
-          },
         },
 
         '.claimed-rewards-grid': {
