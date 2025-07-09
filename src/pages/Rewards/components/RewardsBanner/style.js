@@ -35,7 +35,7 @@ const RewardsBannerWrapper = styled(Box)(({ theme }) => ({
 
         '.text-box': {
           width: '100%',
-          maxWidth: theme.spacing(30),
+          maxWidth: theme.spacing(40),
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
@@ -53,7 +53,7 @@ const RewardsBannerWrapper = styled(Box)(({ theme }) => ({
 
           '.para-text': {
             color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
-            fontSize: theme.spacing(1.125),
+            fontSize: theme.spacing(0.875),
             fontWeight: 400,
             lineHeight: 1.4,
             textAlign: 'center',
