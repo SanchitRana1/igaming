@@ -74,16 +74,32 @@ const useBets = ({ betData }) => {
             textColor = multiplierVal && Number(multiplierVal) > 0 ? '#72F238' : '';
             break;
           }
+          // case 'winAmount': {
+          //   val = winObj?.amount ? (
+          //     <Box display="flex" alignItems="center" gap={0.5}>
+          //       <img src={betObj?.currencySymbol} alt="currency" />
+          //       <Typography component="span">{formatCurrency(winObj?.amount, 5)}</Typography>
+          //     </Box>
+          //   ) : (
+          //     <Box display="flex" alignItems="center" gap={0.5}>
+          //       <img src={betObj?.currencySymbol} alt="currency" />
+          //       <Typography component="span">{formatCurrency(0, 2)}</Typography>
+          //     </Box>
+          //   );
+          //   textColor = winObj?.amount && winObj?.amount > 0 ? '#72F238' : '';
+          //   break;
+          // }
           case 'winAmount': {
-            val = winObj?.amount ? (
+            const amount = winObj?.amount ?? 0;
+            const formattedAmount = formatCurrency(amount, amount > 0 ? 5 : 2);
+
+            val = (
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={betObj?.currencySymbol} alt="currency" />
-                <Typography component="span">{formatCurrency(winObj?.amount, 5)}</Typography>
+                <Typography component="span">{formattedAmount}</Typography>
               </Box>
-            ) : (
-              <Typography component="span">{formatCurrency(0, 2)}</Typography>
             );
-            textColor = winObj?.amount && winObj?.amount > 0 ? '#72F238' : '';
+            textColor = amount > 0 ? '#72F238' : '';
             break;
           }
           // case 'createdAt': {
