@@ -2,9 +2,41 @@ import React, { useState } from 'react';
 import { Box, MenuItem, Typography } from '@mui/material';
 import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
+import RewardInstantIcon from '../../../../assets/icons/Reward-Instant';
+import RewardDailyIcon from '../../../../assets/icons/Reward-Daily';
+import RewardWeeklyIcon from '../../../../assets/icons/Reward-Weekly';
+import RewardMonthlyIcon from '../../../../assets/icons/Reward-Monthly';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import RaceSection from '../../../Common_Sections/RaceSection';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
+
+const bonusesType = [
+  {
+    titleText: 'Daily Reward',
+    paraText: '',
+    icon: <RewardDailyIcon />,
+  },
+  {
+    titleText: 'Instant Rakeback',
+    paraText: '',
+    icon: <RewardInstantIcon />,
+  },
+  {
+    titleText: 'Daily Rakeback',
+    paraText: '',
+    icon: <RewardDailyIcon />,
+  },
+  {
+    titleText: 'Weekly Rakeback',
+    paraText: '',
+    icon: <RewardWeeklyIcon />,
+  },
+  {
+    titleText: 'Monthly Cashback',
+    paraText: '',
+    icon: <RewardMonthlyIcon />,
+  },
+];
 
 const RewardDropdown = () => {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -39,19 +71,21 @@ const RewardDropdown = () => {
           <RaceSection />
         </MenuItem>
 
-        {Array.from({ length: 4 }).map((_, index) => (
-          <MenuItem onClick={handleClose} key={index}>
+        {bonusesType.map(({ titleText, paraText, image, icon }) => (
+          <MenuItem onClick={handleClose} key={titleText}>
             <Box className="rewards-box">
-              <Box className="icon-box">
-                <GiftBoxIcon />
-              </Box>
+              <Box className="icon-box">{image ? <img src={image} alt={titleText} /> : icon}</Box>
               <Box className="text-box">
-                <Typography variant="h5" className="title-text">
-                  Reward Name
-                </Typography>
-                <Typography variant="h6" className="subtitle-text">
-                  Brief details text
-                </Typography>
+                {titleText && (
+                  <Typography variant="h5" className="title-text">
+                    {titleText}
+                  </Typography>
+                )}
+                {paraText && (
+                  <Typography variant="h6" className="subtitle-text">
+                    {paraText}
+                  </Typography>
+                )}
               </Box>
               <Box className="btn-box">
                 <CustomButton buttonType="primary">Claim</CustomButton>

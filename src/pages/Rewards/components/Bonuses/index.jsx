@@ -4,33 +4,40 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 import ArrowRightIcon from '../../../../assets/icons/Arrow-Right';
+import RewardInstantIcon from '../../../../assets/icons/Reward-Instant';
+import RewardDailyIcon from '../../../../assets/icons/Reward-Daily';
+import RewardWeeklyIcon from '../../../../assets/icons/Reward-Weekly';
+import RewardMonthlyIcon from '../../../../assets/icons/Reward-Monthly';
+import InfoIcon from '../../../../assets/icons/Info';
+import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 import BonusesWrapper from './style';
 
 const Bonuses = () => {
-  const imgPath = '/assets/images/stock-images';
-
   const bonusesType = [
     {
+      titleText: 'Daily Reward',
+      paraText: 'Claim exciting rewards every day just by logging in and playing!',
+      icon: <RewardDailyIcon />,
+    },
+    {
       titleText: 'Instant Rakeback',
-      paraText:
-        'Get a percentage of your wagers back instantly—no waiting, no hassle. The more you play, the more you earn!',
-      image: `${imgPath}/level-chairman.svg`,
+      paraText: 'Get a portion of your wagers back instantly—no waiting, no hassle!',
+      icon: <RewardInstantIcon />,
     },
     {
-      titleText: 'Daily Bonus',
-      paraText: 'Log in every day to claim exciting rewards and surprise perks. Your daily dose of fun starts here!',
-      image: `${imgPath}/level-chairman.svg`,
+      titleText: 'Daily Rakeback',
+      paraText: 'Earn back a share of your daily bets and boost your balance every day.',
+      icon: <RewardDailyIcon />,
     },
     {
-      titleText: 'Weekly Bonus',
-      paraText: 'Stay active all week and unlock special bonuses every weekend. Loyalty pays off!',
-      image: `${imgPath}/level-chairman.svg`,
+      titleText: 'Weekly Rakeback',
+      paraText: 'Enjoy consistent returns on your gameplay with weekly cashback rewards.',
+      icon: <RewardWeeklyIcon />,
     },
     {
-      titleText: 'Monthly Bonus',
-      paraText:
-        'End the month on a high note with exclusive rewards based on your activity. The bigger your play, the better the bonus!',
-      image: `${imgPath}/level-chairman.svg`,
+      titleText: 'Monthly Cashback',
+      paraText: 'Play more, earn more—get a lump-sum cashback every month based on your activity.',
+      icon: <RewardMonthlyIcon />,
     },
   ];
 
@@ -42,18 +49,23 @@ const Bonuses = () => {
             <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="Bonuses" />
 
             <Box className="bonuses-grid">
-              {bonusesType.map(({ titleText, paraText, image }) => (
+              {bonusesType.map(({ titleText, paraText, image, icon }) => (
                 <Box key={titleText} className="bonus-card">
-                  <Box className="img-box">
-                    <img src={`${image}`} alt={titleText} />
-                  </Box>
                   <Box className="text-box">
                     <Typography variant="h6" className="title-text">
                       {titleText}
+                      <CustomTooltip title={paraText}>
+                        <Box className="info-icon-box">
+                          <InfoIcon className="info-icon" />
+                        </Box>
+                      </CustomTooltip>
                     </Typography>
-                    <Typography variant="body1" className="para-text">
+                    {/* <Typography variant="body1" className="para-text">
                       {paraText}
-                    </Typography>
+                    </Typography> */}
+                  </Box>
+                  <Box className="img-box">{image ? <img src={image} alt={titleText} /> : icon}</Box>
+                  <Box className="btn-box">
                     <CustomButton buttonType="primary" endIcon={<ArrowRightIcon />}>
                       Claim Bonus
                     </CustomButton>

@@ -11,7 +11,7 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
 
       '.bonuses-box': {
         '.bonuses-grid': {
-          '--bonuses-grid-number': '2',
+          '--bonuses-grid-number': '5',
           '--bonuses-grid-gap': theme.spacing(2),
           width: '100%',
           display: 'grid',
@@ -26,16 +26,24 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
           display: 'flex',
           justifyContent: 'flex-start',
           alignItems: 'flex-start',
-          gap: theme.spacing(1),
-          padding: theme.spacing(1.25, 1.5),
+          flexDirection: 'column',
+          gap: theme.spacing(2),
+          padding: theme.spacing(1),
 
           '.img-box': {
-            width: theme.spacing(5),
-            minWidth: theme.spacing(5),
-            height: theme.spacing(5),
+            width: theme.spacing(6.625),
+            minWidth: theme.spacing(6.625),
+            height: theme.spacing(6.625),
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
+            margin: 'auto',
+
+            svg: {
+              width: '100%',
+              height: '100%',
+              fill: theme.palette.secondary.dark,
+            },
 
             img: {
               width: '100%',
@@ -54,10 +62,15 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
             gap: theme.spacing(0.5),
 
             '.title-text': {
+              width: '100%',
               color: theme.palette.white.main,
               fontSize: theme.spacing(0.875),
               fontWeight: 600,
               lineHeight: 1.4,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              gap: theme.spacing(0.5),
             },
 
             '.para-text': {
@@ -66,10 +79,38 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
               fontWeight: 400,
               lineHeight: 1.4,
             },
+          },
+
+          '.btn-box': {
+            width: '100%',
 
             button: {
-              marginTop: theme.spacing(0.25),
-              marginLeft: 'auto',
+              width: '100%',
+            },
+          },
+
+          '.info-icon-box': {
+            width: theme.spacing(1),
+            minWidth: theme.spacing(1),
+            height: theme.spacing(1),
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+
+            svg: {
+              width: '100%',
+              height: '100%',
+              fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+            },
+
+            img: {
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              objectPosition: 'center',
+              opacity: '0.75',
+              filter:
+                'brightness(0) saturate(100%) invert(100%) sepia(2%) saturate(66%) hue-rotate(125deg) brightness(117%) contrast(87%)',
             },
           },
         },

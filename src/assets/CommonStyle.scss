@@ -3,3 +3,22 @@
 .MuiBadge-root .MuiBadge-badge {
   background-color: var(--warning-1000);
 }
+
+.MuiTooltip-popper {
+  .MuiTooltip-tooltip {
+    background-color: var(--oxfordBlue-1000);
+    border: 1px solid var(--indigoRainbow-1000);
+    border-radius: 0.5rem;
+    color: var(--brightGray-750);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    padding: 0.5rem 0.75rem;
+
+    .MuiTooltip-arrow {
+      &::before {
+        background-color: var(--indigoRainbow-1000);
+      }
+    }
+  }
+}

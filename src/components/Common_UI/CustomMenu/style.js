@@ -125,12 +125,19 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
                 height: theme.spacing(1.25),
                 fill: theme.palette.secondary.main,
               },
+
+              img: {
+                width: theme.spacing(1.25),
+                height: theme.spacing(1.25),
+                objectFit: 'contain',
+                objectPosition: 'center',
+              },
             },
 
             '.text-box': {
               width: '100%',
               display: 'flex',
-              justifyContent: 'flex-start',
+              justifyContent: 'center',
               alignItems: 'flex-start',
               flexDirection: 'column',
               gap: theme.spacing(0.125),
@@ -155,7 +162,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              padding: theme.spacing(0.5, 1, 0.5, 0),
+              padding: theme.spacing(0.5, 0.5, 0.5, 0),
 
               button: {
                 minHeight: 'unset !important',
