@@ -182,7 +182,7 @@ const DepositCrypto = () => {
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
+                {/* <Grid item xs={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
                     <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Currency" />
                     <Typography variant="body1" className="text">
@@ -194,7 +194,7 @@ const DepositCrypto = () => {
                       {t('deposit')}.
                     </Typography>
                   </Box>
-                </Grid>
+                </Grid> */}
 
                 {isDepositLoading ? (
                   <Grid item xs={12}>
@@ -244,8 +244,7 @@ const DepositCrypto = () => {
                         </Typography>{' '}
                         {t('deposit')}.
                       </Typography> */}
-                        {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below ${transactionLimit?.min_amount} will not be credited.
-                        please don’t send less than $8, otherwise you will lose your money.`}
+                        {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from?.toUpperCase()} ( ${transactionLimit?.fiat_equivalent} USD ) will not be credited.`}
                       </Typography>
                     </Box>
                   </Grid>
