@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box, Grid, Typography } from '@mui/material';
+import { Box, CircularProgress, Grid, Typography } from '@mui/material';
 import { useFormikContext, Formik, Form } from 'formik';
 import { useTranslation } from 'react-i18next';
 
@@ -8,7 +8,7 @@ import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import ExclamationCircleIcon from '../../../../../assets/icons/Exclamation-Circle';
-import AlertIcon from '../../../../../assets/icons/Alert';
+// import AlertIcon from '../../../../../assets/icons/Alert';
 
 import { CommonStyleWrapper, WithdrawWrapper } from './style';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
@@ -31,6 +31,8 @@ const Withdraw = () => {
     withdrawCurrency,
     setWithdrawCurrency,
     handleWithdrawCurrency,
+    transactionLimit,
+    isTransactionLimitLoading,
   } = usePaymentTransactionsHooks({ getCoutry });
 
   const initialValues = {
@@ -114,7 +116,7 @@ const Withdraw = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                {/* <Grid item xs={12}>
                   <Box className="note-text-box warning-box">
                     <AlertIcon />
                     <Typography variant="body1" className="text">
@@ -123,7 +125,7 @@ const Withdraw = () => {
                       )}
                     </Typography>
                   </Box>
-                </Grid>
+                </Grid> */}
 
                 <Grid item xs={12}>
                   <CustomTextField
@@ -157,7 +159,7 @@ const Withdraw = () => {
                     <Typography component="span" className="sub-label-text">
                       {t('Min')}:{' '}
                       <Typography component="span" className="highlight-danger">
-                        {availableAmount}
+                        {isTransactionLimitLoading ? <CircularProgress size={22} /> : transactionLimit?.min_amount || 0}
                         <img alt="" src={currencyIcon} />
                       </Typography>
                     </Typography>

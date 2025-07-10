@@ -47,6 +47,7 @@ const usePaymentTransactionsHooks = () => {
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
   const [withdrawCurrency, setWithdrawCurrency] = useState('');
   const [networkOptions, setNetworkOptions] = useState([]);
+  const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
 
   const currencyOptions =
     allCurrencyTypes
@@ -63,11 +64,11 @@ const usePaymentTransactionsHooks = () => {
       icon: symbol,
     })) || [];
 
-  useEffect(() => {
-    if (currencyOptions.length && !withdrawCurrency) {
-      setWithdrawCurrency(currencyOptions[0].value);
-    }
-  }, [currencyOptions]);
+  // useEffect(() => {
+  //   if (currencyOptions.length && !withdrawCurrency) {
+  //     setWithdrawCurrency(currencyOptions[0].value);
+  //   }
+  // }, [currencyOptions]);
 
   useEffect(() => {
     if (!allCurrencyTypes?.length) {
@@ -148,12 +149,14 @@ const usePaymentTransactionsHooks = () => {
     );
   };
 
-  const handleWithdrawCurrency = (currencyCode, setFieldValue) => {
+  const handleWithdrawCurrency = async (currencyCode, setFieldValue) => {
     if (currencyCode === selectedCurrency) return;
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
+    dispatch(getTransactionLimitStart({ fromcurrencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
+    await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
   };
 
@@ -246,6 +249,7 @@ const usePaymentTransactionsHooks = () => {
     userWallets,
     handleSendTip,
     handleTipCurrency,
+    isTransactionLimitLoading,
   };
 };
 
