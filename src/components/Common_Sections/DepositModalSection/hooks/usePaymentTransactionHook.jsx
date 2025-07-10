@@ -125,7 +125,7 @@ const usePaymentTransactionsHooks = () => {
     };
     dispatch(
       validateAddressStart({
-        data: { ...params, actualAmount: convertedAmount },
+        data: { ...params, actualAmount: values?.withdrawalAmount },
         dispatch,
       })
     );

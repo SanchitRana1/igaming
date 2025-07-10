@@ -23,7 +23,7 @@ const Withdraw = () => {
     currencyOptions,
     networkOptions,
     allCurrenyTypesLoading,
-    getActualAmount,
+    // getActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
     userWallets,
@@ -136,7 +136,7 @@ const Withdraw = () => {
                     value={values.withdrawalAmount}
                     onChange={handleChange}
                     onKeyDown={NumberFieldValidation}
-                    onBlur={() => getActualAmount({ values })}
+                    // onBlur={() => getActualAmount({ values })}
                   />
 
                   <Box className="currency-amount-btn-box">
