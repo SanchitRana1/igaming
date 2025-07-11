@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import greenDotImage from '@stock-images/green-dot-img.webp';
 import { useNavigate } from 'react-router-dom';
@@ -31,17 +32,27 @@ const cardAnimation = {
 };
 
 const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, isLoggedIn }) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    slidesToScroll: 'auto',
-    align: 'start',
-    loop: false,
-  });
   const navigate = useNavigate();
 
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
+  });
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      slidesToScroll: 'auto',
+      align: 'start',
+      loop: false,
+    },
+    [wheelGesturePlugin]
+  );
+
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
+
   const handleViewAll = () => {
     navigate(`/casino/view-all/${games?.gameSubCategoryId || 1}`);
   };
+
   return (
     <GamesSliderWrapper className="games-slider-wrapper">
       <Box className="games-slider-section">
@@ -97,14 +108,14 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                   </Box>
                 </Box>
 
-                {/* {playingText && (
-                  <Box className="playing-text-box">
-                    <img src={greenDotImage} alt="Icon" />
-                    <Typography variant="h2" className="playing-text">
-                      {playingText} Playing
-                    </Typography>
-                  </Box>
-                )} */}
+                {/* 
+                <Box className="playing-text-box">
+                  <img src={greenDotImage} alt="Icon" />
+                  <Typography variant="h2" className="playing-text">
+                    {playingText} Playing
+                  </Typography>
+                </Box>
+                */}
               </>
             )}
           </Box>

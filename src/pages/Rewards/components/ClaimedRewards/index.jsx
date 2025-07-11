@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import TrophyIcon from '../../../../assets/icons/Trophy';
 import {
@@ -20,11 +21,18 @@ const ClaimedRewards = () => {
     'Rankup Bonuses',
   ];
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    slidesToScroll: 'auto',
-    align: 'start',
-    loop: false,
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
   });
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      slidesToScroll: 'auto',
+      align: 'start',
+      loop: false,
+    },
+    [wheelGesturePlugin]
+  );
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
