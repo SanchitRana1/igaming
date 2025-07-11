@@ -305,19 +305,19 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                     {sideNavBarContent?.secondaryLinkContent.map((link, index) => (
                       <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
-                        {/* <NavLink to={link.route} className="nav-link"> */}
-                        <Box
-                          className="nav-link"
-                          onClick={(e) => {
-                            if (link.linkText === 'Referrals' && !isLoggedIn) {
-                              e.preventDefault();
-                              handleOpen('Login');
-                            } else {
-                              navigate(link.route);
-                            }
-                          }}
-                          sx={{ cursor: 'pointer' }}
-                        >
+                        <NavLink to={link.route} className="nav-link">
+                          {/* <Box
+                            className="nav-link"
+                            onClick={(e) => {
+                              if (link.linkText === 'Referrals' && !isLoggedIn) {
+                                e.preventDefault();
+                                handleOpen('Login');
+                              } else {
+                                navigate(link.route);
+                              }
+                            }}
+                            sx={{ cursor: 'pointer' }}
+                          > */}
                           <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                             <Box component="span" className="icon-box">
                               {link.linkIcon}
@@ -334,8 +334,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                               {link.linkText}
                             </motion.span>
                           ) : null}
-                          {/* </NavLink> */}
-                        </Box>
+                          {/* </Box> */}
+                        </NavLink>
                       </Box>
                     ))}
                   </Box>

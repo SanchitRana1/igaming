@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '@assets/icons/Setting';
+import UserIcon from '../../assets/icons/User';
 import GeneralDetails from './components/GeneralDetails';
 import SecurityDetails from './components/SecurityDetails';
 import VerifyDetails from './components/VerifyDetails';
 import ProfileWrapper from './style';
-import CommonWrapper from '../style';
+import { CommonWrapper } from '../style';
 
 const ProfileSection = () => {
   const linkTabs = [
@@ -35,7 +35,7 @@ const ProfileSection = () => {
         <Box className="profile-page-wrap">
           <Box className="account-section">
             <Box className="account-wrap">
-              <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Settings" />
+              <CustomSectionHeading headingIcon={<UserIcon />} headingText="Profile" />
 
               <CustomTabs
                 tabs={linkTabs}

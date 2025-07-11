@@ -47,7 +47,7 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
           gridTemplateColumns: 'repeat(12, 1fr)',
           gridTemplateRows: 'auto auto auto',
           gap: theme.spacing(0.5),
-          padding: theme.spacing(1),
+          padding: theme.spacing(0.8),
 
           '.odds-match-about-box': {
             display: 'flex',

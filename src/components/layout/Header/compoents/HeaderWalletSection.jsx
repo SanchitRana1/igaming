@@ -98,8 +98,8 @@ const HeaderWalletSection = () => {
               {filteredWallets?.map((filteredWallet) => {
                 const wallet = filteredWallet?.id === activeWallet?.id ? activeWallet : filteredWallet;
                 const amount = displayInFiat
-                  ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-                  : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(2);
+                  ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(8)}`
+                  : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
 
                 return (
                   <MenuItem

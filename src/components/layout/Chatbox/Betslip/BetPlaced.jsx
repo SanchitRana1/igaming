@@ -3,11 +3,11 @@ import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 // import { CheckMarkIcon, CloseXIcon } from '../../../../assets/icons';
-import CopiedIcon from '@stock-images/copiedicon.png';
 import { setBetPlaced } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
 import CloseXIcon from '../../../../assets/icons/Close-X';
+import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 
 const BetPlaced = () => {
   // const { t } = useTranslation();
@@ -32,7 +32,7 @@ const BetPlaced = () => {
     <BetSlipCardWrapper className="bet-slip-card ">
       <Box className="card-header">
         <Typography variant="h5" className="heading-text">
-          <img src={CopiedIcon} alt="Copied Icon" /> <Typography>Bet sent for Processing</Typography>
+          <CircleCheckIcon className="copied" /> <Typography>Bet sent for Processing</Typography>
         </Typography>
         <CustomButtonIcon onClick={handleBetPlacedModal} className="close-btn">
           <CloseXIcon />

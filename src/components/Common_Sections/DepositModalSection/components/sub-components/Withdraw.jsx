@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box, Grid, Typography } from '@mui/material';
+import { Box, CircularProgress, Grid, Typography } from '@mui/material';
 import { useFormikContext, Formik, Form } from 'formik';
 import { useTranslation } from 'react-i18next';
 
@@ -8,11 +8,12 @@ import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import ExclamationCircleIcon from '../../../../../assets/icons/Exclamation-Circle';
-import AlertIcon from '../../../../../assets/icons/Alert';
+// import AlertIcon from '../../../../../assets/icons/Alert';
 
 import { CommonStyleWrapper, WithdrawWrapper } from './style';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
+import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 
 const Withdraw = () => {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ const Withdraw = () => {
     currencyOptions,
     networkOptions,
     allCurrenyTypesLoading,
-    getActualAmount,
+    // getActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
     userWallets,
@@ -30,12 +31,15 @@ const Withdraw = () => {
     withdrawCurrency,
     setWithdrawCurrency,
     handleWithdrawCurrency,
+    transactionLimit,
+    isTransactionLimitLoading,
   } = usePaymentTransactionsHooks({ getCoutry });
 
   const initialValues = {
     // cryptoCurrencyCode: withdrawCurrency || '',
     cryptoCurrencyCode: '',
-    networkCode: networkOptions?.[0]?.value || '',
+    // networkCode: networkOptions?.[0]?.value || '',
+    networkCode: '',
     withdrawalAddress: '',
     withdrawalAmount: '',
     actualAmount: '',
@@ -67,15 +71,15 @@ const Withdraw = () => {
                       btnText="Select Currency"
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions?.find((c) => c.value === values.cryptoCurrencyCode)}
-                      onSelect={(option) => {
-                        setFieldValue('cryptoCurrencyCode', option.value, true);
-                        setFieldTouched('cryptoCurrencyCode', true, true);
+                      onSelect={async (option) => {
+                        await setFieldValue('cryptoCurrencyCode', option.value);
+                        await setFieldTouched('cryptoCurrencyCode', true, true);
                         setWithdrawCurrency(option.value);
                         handleWithdrawCurrency(option.value, setFieldValue);
                       }}
                     />
                     {touched.cryptoCurrencyCode && errors.cryptoCurrencyCode && (
-                      <Typography className="error-text">{errors.cryptoCurrencyCode}</Typography>
+                      <ErrorComponent name="cryptoCurrencyCode" />
                     )}
                   </Box>
                 </Grid>
@@ -95,9 +99,7 @@ const Withdraw = () => {
                           setFieldTouched('networkCode', true, true);
                         }}
                       />
-                      {touched.networkCode && errors.networkCode && (
-                        <Typography className="error-text">{errors.networkCode}</Typography>
-                      )}
+                      {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}
                     </Box>
                   </Grid>
                 )}
@@ -114,7 +116,7 @@ const Withdraw = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                {/* <Grid item xs={12}>
                   <Box className="note-text-box warning-box">
                     <AlertIcon />
                     <Typography variant="body1" className="text">
@@ -123,7 +125,7 @@ const Withdraw = () => {
                       )}
                     </Typography>
                   </Box>
-                </Grid>
+                </Grid> */}
 
                 <Grid item xs={12}>
                   <CustomTextField
@@ -134,7 +136,7 @@ const Withdraw = () => {
                     value={values.withdrawalAmount}
                     onChange={handleChange}
                     onKeyDown={NumberFieldValidation}
-                    onBlur={() => getActualAmount({ values })}
+                    // onBlur={() => getActualAmount({ values })}
                   />
 
                   <Box className="currency-amount-btn-box">
@@ -157,7 +159,7 @@ const Withdraw = () => {
                     <Typography component="span" className="sub-label-text">
                       {t('Min')}:{' '}
                       <Typography component="span" className="highlight-danger">
-                        {availableAmount}
+                        {isTransactionLimitLoading ? <CircularProgress size={22} /> : transactionLimit?.min_amount || 0}
                         <img alt="" src={currencyIcon} />
                       </Typography>
                     </Typography>

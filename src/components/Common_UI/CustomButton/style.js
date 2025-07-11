@@ -33,8 +33,8 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
 
     'svg, img': {
-      width: `${theme.spacing(1.125)} !important`,
-      height: `${theme.spacing(1.125)} !important`,
+      width: `${theme.spacing(1)} !important`,
+      height: `${theme.spacing(1)} !important`,
       transition: '200ms all ease-in-out !important',
     },
   },
@@ -166,6 +166,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
   '&:disabled': {
     opacity: `0.5 !important`,
     cursor: 'not-allowed !important',
+    pointerEvents: 'all !important',
   },
 
   [theme.breakpoints.down('md')]: {
@@ -389,6 +390,7 @@ const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
   '&:disabled': {
     opacity: `0.5 !important`,
     cursor: 'not-allowed !important',
+    pointerEvents: 'all !important',
   },
 }));
 

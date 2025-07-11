@@ -63,9 +63,10 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
 
       '.base-btn': {
         display: 'flex',
-        justifyContent: 'flex-start !important',
-        alignItems: 'flex-start !important',
-        flexDirection: 'column !important',
+        justifyContent: 'space-between !important',
+        alignItems: 'center !important',
+        flexDirection: 'row !important',
+        gap: theme.spacing(0.5),
         padding: `${theme.spacing(0.5, 0.75)} !important`,
 
         span: {
@@ -122,7 +123,7 @@ const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
 
   '.tracker-wrapper': {
     width: theme.spacing(18.75),
-    minWidth: theme.spacing(25.75),
+    minWidth: theme.spacing(18.75),
     maxHeight: theme.spacing(45),
     position: 'sticky',
     top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,

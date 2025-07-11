@@ -24,6 +24,11 @@ const MatchContent = ({ match, filterType }) => {
     };
   }, [match, isLive, filterType]);
 
+  // Update match details when the match prop changes
+  useEffect(() => {
+    setMatchDetails(match);
+  }, [match]);
+
   useEffect(() => {
     if (!isConnectionActive) {
       const market = disableMarketAndOutcomes(matchDetails?.matchMarkets);

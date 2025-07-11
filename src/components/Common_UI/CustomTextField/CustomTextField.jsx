@@ -93,6 +93,21 @@ const CustomTextField = ({
     event.preventDefault();
   };
 
+  // utils/inputValidation.js
+  const handleDecimalKeyDown = (e, currentValue) => {
+    const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete', 'Home', 'End', '.'];
+
+    const isNumber = /^[0-9]$/.test(e.key);
+    const isAllowed = isNumber || allowedKeys.includes(e.key);
+
+    if (!isAllowed) e.preventDefault();
+
+    // prevent multiple decimals
+    if (e.key === '.' && currentValue?.toString().includes('.')) {
+      e.preventDefault();
+    }
+  };
+
   const requireString = '*';
 
   switch (inputType) {
@@ -482,6 +497,48 @@ const CustomTextField = ({
             disabled={disabled}
             labelPlacement={labelPlacement}
             className={`custom-switch-field ${classCustomSwitchField}`}
+          />
+          {name && <ErrorComponent name={name} />}
+        </InputFieldBoxWrapper>
+      );
+    }
+
+    case 'numberField': {
+      return (
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+          {inputLabel && (
+            <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
+              {inputLabel}
+              {required && (
+                <Typography component="span" className="required-text">
+                  *
+                </Typography>
+              )}
+              {inputSubLabel && (
+                <Typography component="span" className="input-sub-label-text">
+                  {inputSubLabel}
+                </Typography>
+              )}
+            </InputLabel>
+          )}
+          <TextField
+            id={id}
+            type="text"
+            fullWidth
+            variant="outlined"
+            placeholder={placeholder}
+            value={value}
+            onChange={onChange}
+            onKeyDown={(e) => handleDecimalKeyDown(e, value)}
+            disabled={disabled}
+            readOnly={readOnly}
+            error={error}
+            helperText={helperText}
+            name={name}
+            onBlur={onBlur}
+            inputMode="decimal"
+            InputProps={InputProps}
+            className={`custom-text-field ${classCustomTextField}`}
           />
           {name && <ErrorComponent name={name} />}
         </InputFieldBoxWrapper>

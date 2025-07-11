@@ -15,12 +15,15 @@ const initialState = {
   userTransactionData: [],
   selectedCurrency: null,
   isDepositFiatLoading: false,
+  isDepositTipLoading: false,
   isWithDrawFiatLoading: false,
   paymentURL: null,
   solutionList: [],
   isDepositSolutionListLoading: false,
   isTransactionLimitLoading: false,
   transactionLimit: null,
+  convertCryptoAmountLoading: false,
+  convertedCryptoAmount: null,
 };
 
 const transactionSlice = createSlice({
@@ -122,6 +125,13 @@ const transactionSlice = createSlice({
     convetActualAmountStart: (state) => {
       state.convertAmountLoading = true;
     },
+    convetCryptoAmountStart: (state) => {
+      state.convertCryptoAmountLoading = true;
+    },
+    converCryptoAmountSuccess: (state, action) => {
+      state.convertCryptoAmountLoading = false;
+      state.convertedCryptoAmount = action.payload;
+    },
     convertActualAmountSuccess: (state, action) => {
       state.convertAmountLoading = false;
       state.convertedAmount = action.payload;
@@ -161,6 +171,17 @@ const transactionSlice = createSlice({
       state.isTransactionLimitLoading = false;
       state.transactionLimit = null;
     },
+    depositTipStart: (state) => {
+      state.isDepositTipLoading = true;
+    },
+    depositTipSuccess: (state) => {
+      // console.log("Action",action)
+      state.isDepositTipLoading = false;
+    },
+    depositTipFailure: (state) => {
+      state.isDepositTipLoading = false;
+      state.paymentURL = null;
+    },
   },
 });
 export const {
@@ -186,6 +207,8 @@ export const {
   withdrawalRequestSuccess,
   withdrawalRequestFailure,
   convetActualAmountStart,
+  converCryptoAmountSuccess,
+  convetCryptoAmountStart,
   convertActualAmountSuccess,
   convertedActualAmountFailure,
   getUserTransactionSuccess,
@@ -200,6 +223,9 @@ export const {
   getTransactionLimitFailure,
   getTransactionLimitSuccess,
   getTransactionLimitStart,
+  depositTipStart,
+  depositTipSuccess,
+  depositTipFailure,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

@@ -5,8 +5,10 @@ import {
   getValidateWidrawal,
   getWithdrawRequest,
   convertActualAmoutService,
+  convertCryptoAmoutService,
   getuserTransaction,
   getDepositFiatService,
+  getDepositTipService,
   getDepositSolutionListFiatService,
   getwithdrawFiatService,
   getTransactionLimitService,
@@ -33,6 +35,7 @@ import {
   withdrawalRequestFailure,
   withdrawalRequestSuccess,
   convetActualAmountStart,
+  convetCryptoAmountStart,
   convertedActualAmountFailure,
   convertActualAmountSuccess,
   getUserTransactionSuccess,
@@ -53,6 +56,10 @@ import {
   getTransactionLimitStart,
   getTransactionLimitFailure,
   getTransactionLimitSuccess,
+  depositTipStart,
+  depositTipFailure,
+  depositTipSuccess,
+  converCryptoAmountSuccess,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
@@ -259,6 +266,32 @@ function* convertAmountWorker(action) {
   }
 }
 
+function* convertCryptoAmountWorker(action) {
+  try {
+    const result = yield convertCryptoAmoutService(action?.payload);
+    yield put(converCryptoAmountSuccess(result?.nowPay?.estimated_amount));
+  } catch (error) {
+    // yield put(convertedActualAmountFailure(error));
+    openErrorToaster({ message: error?.message ?? translateLanguage('ConversionFailed') });
+  }
+}
+
+function* depositTipWorker(action) {
+  try {
+    const res = yield getDepositTipService(action?.payload);
+    if (!res || res?.error) {
+      yield put(depositTipFailure());
+      openErrorToaster({ message: res?.error || 'Something went wrong' });
+      return;
+    }
+    yield put(depositTipSuccess(res));
+    openSuccessToaster({ message: res.message || 'Tip sent successfully' });
+  } catch (err) {
+    yield put(depositTipFailure());
+    openErrorToaster({ message: err?.message || 'Something went wrong' });
+  }
+}
+
 function* transactionWatcher() {
   yield takeEvery(getUserTransactionStart.type, userTransactionWorker);
   yield takeEvery(getCasinoTransactionStart.type, userCasinoTransactionWorker);
@@ -271,6 +304,9 @@ function* transactionWatcher() {
   yield takeLatest(validateAddressStart.type, validateAddressWorker);
   yield takeLatest(withdrawalRequestStart.type, withdrawalRequestWorker);
   yield takeLatest(convetActualAmountStart.type, convertAmountWorker);
+  yield takeLatest(convetCryptoAmountStart.type, convertCryptoAmountWorker);
+
+  yield takeLatest(depositTipStart.type, depositTipWorker);
 }
 
 export default transactionWatcher;

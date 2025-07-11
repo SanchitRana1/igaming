@@ -44,6 +44,15 @@ export const getDepositFiatService = (payload) =>
       },
     }
   );
+
+export const getDepositTipService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.post, 'tip', payload, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
 export const getwithdrawFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
@@ -68,7 +77,7 @@ export const getDepositSolutionListFiatService = (payload) =>
 export const convertActualAmoutService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    `payment/getConvertedBalance?currencyCode=${payload?.cryptoCurrencyCode}&amount=${payload?.withdrawalAmount}`,
+    `payment/convert-currency?currencyCode=${payload?.cryptoCurrencyCode}&amount=${payload?.withdrawalAmount}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,
@@ -77,6 +86,13 @@ export const convertActualAmoutService = (payload) =>
       },
     }
   );
+export const convertCryptoAmoutService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.post, `user/convert-currency`, payload, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
 
 export const getValidateWidrawal = (payload) =>
   axiosInstanceService(

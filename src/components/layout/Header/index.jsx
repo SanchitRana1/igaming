@@ -69,7 +69,7 @@ const Header = ({ className, onBetSlipToggle }) => {
     if (customGameId.includes(currentGameId)) return;
     switch (event) {
       case 'balance': {
-        if (data?.balance || data?.payload?.balance) {
+        if (data?.balance || data?.payload?.balance || data?.payload?.amount) {
           dispatch(updateWalletBalance({ ...data?.payload }));
         }
         break;

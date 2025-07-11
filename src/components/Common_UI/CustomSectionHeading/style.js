@@ -6,7 +6,7 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
   justifyContent: 'flex-start',
   alignItems: 'center',
   gap: theme.spacing(0.75),
-  marginBottom: theme.spacing(1.75),
+  marginBottom: theme.spacing(1.5),
 
   '.icon-box': {
     width: theme.spacing(1.5),
@@ -21,6 +21,15 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
       height: 'inherit',
       fill: theme.palette.vistaBlue.main,
     },
+
+    img: {
+      width: 'inherit',
+      height: 'inherit',
+      objectFit: 'contain',
+      objectPosition: 'center',
+      filter:
+        'brightness(0) saturate(100%) invert(70%) sepia(7%) saturate(4004%) hue-rotate(188deg) brightness(94%) contrast(85%);',
+    },
   },
 
   '.text': {
@@ -30,9 +39,33 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
     lineHeight: 1.45,
   },
 
-  [theme.breakpoints.down('md')]: {
+  [theme.breakpoints.down('lg')]: {
     marginBottom: theme.spacing(1.25),
-  }
+
+    '.icon-box': {
+      width: theme.spacing(1.125),
+      minWidth: theme.spacing(1.125),
+      height: theme.spacing(1.125),
+    },
+
+    '.text': {
+      fontSize: theme.spacing(1.125),
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    marginBottom: theme.spacing(1),
+
+    '.icon-box': {
+      width: theme.spacing(1),
+      minWidth: theme.spacing(1),
+      height: theme.spacing(1),
+    },
+
+    '.text': {
+      fontSize: theme.spacing(1),
+    },
+  },
 }));
 
 export default SectionHeadingWrapper;

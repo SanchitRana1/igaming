@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import MyBets from '@page/Sportsbook/MyBets';
 import { useSelector } from 'react-redux';
@@ -20,6 +20,8 @@ const Home = () => {
   const { userData } = useSelector((state) => state.profile);
 
   const isLoggedIn = getAuthToken() && userData;
+  const [searchVal, setSearchVal] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
   const linkGamesTab = isLoggedIn
     ? [
@@ -35,11 +37,19 @@ const Home = () => {
       ];
 
   const linkGamesTabPanel = [
-    { content: <LobbyTabContent /> },
+    { content: <LobbyTabContent searchText={debouncedSearch} /> },
     { content: <MyBets /> },
     // { content: <LobbyTabContent /> },
     { content: <Prematches /> },
   ];
+
+  // Debounce search input
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchVal);
+    }, 500);
+    return () => clearTimeout(handler);
+  }, [searchVal]);
 
   return (
     <SportsbookHomeWrapper>
@@ -48,7 +58,7 @@ const Home = () => {
           <Box className="sportsbook-home-wrap">
             <PromoBannerSection cardContent={promoBannerTextContent.sportsbookPromoBannerContent.cardContent} />
 
-            <CustomSearchField />
+            <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
 
             <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 

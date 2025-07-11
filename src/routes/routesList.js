@@ -130,8 +130,8 @@ const routesList = [
   // },
   {
     path: ROUTE_PATHS.REWARDS,
-    // component: Rewards,
-    isPrivate: true,
+    component: lazy(() => import('@page/Rewards')),
+    // isPrivate: true,
     showHeader: false,
     showFooter: false,
   },
@@ -246,7 +246,13 @@ const routesList = [
     showHeader: true,
     showFooter: false,
   },
-
+  {
+    path: ROUTE_PATHS.CASINO_VIEW_ALL,
+    component: ViewAll,
+    isPrivate: false,
+    showHeader: true,
+    showFooter: false,
+  },
   {
     path: ROUTE_PATHS.REFERRALS,
     component: Referral,

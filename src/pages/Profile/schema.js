@@ -69,6 +69,7 @@ export const personalDetailsSchema = (t) =>
     dateOfBirth: yup
       .date()
       .required(t('isRequired', { name: t('dateOfBirth') }))
+      .min(new Date('1950-01-01'), t('Date must be after 01/01/1950', { date: '01/01/1950' }))
       .max(
         new Date(
           new Date().setFullYear(new Date().getFullYear() - 18, new Date().getMonth(), new Date().getDate() + 1)
@@ -82,6 +83,7 @@ export const addressSchema = (t) =>
   yup.object().shape({
     address: yup
       .string()
+      .trim()
       .max(150, t('maxCharactersAllow', { number: 150 }))
       .required(t('isRequired', { name: t('address') })),
     // state: yup

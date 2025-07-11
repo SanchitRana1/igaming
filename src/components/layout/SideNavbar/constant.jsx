@@ -25,7 +25,7 @@ import TransactionIcon from '../../../assets/icons/Transaction';
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-logo.webp',
   buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
-  dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
+  dashboardImg: '/assets/images/stock-images/tickets-img.webp',
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
@@ -36,6 +36,7 @@ const sideNavBarContent = {
 
   secondaryLinkContent: [
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
+    { linkIcon: <GiftBoxIcon />, linkText: 'Rewards', route: '/rewards' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
   ],
 

@@ -11,6 +11,7 @@ import {
   resetDeposit,
   setSelectedCurrencyStart,
   getTransactionLimitStart,
+  depositTipStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -35,6 +36,7 @@ const usePaymentTransactionsHooks = () => {
     convertAmountLoading,
     selectedCurrency,
     transactionLimit,
+    isDepositTipLoading,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -45,6 +47,7 @@ const usePaymentTransactionsHooks = () => {
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
   const [withdrawCurrency, setWithdrawCurrency] = useState('');
   const [networkOptions, setNetworkOptions] = useState([]);
+  const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
 
   const currencyOptions =
     allCurrencyTypes
@@ -54,12 +57,18 @@ const usePaymentTransactionsHooks = () => {
         value: code,
         icon: symbol,
       })) || [];
+  const tipCurrencyOptions =
+    allCurrencyTypes.map(({ code, symbol }) => ({
+      label: code,
+      value: code,
+      icon: symbol,
+    })) || [];
 
-  useEffect(() => {
-    if (currencyOptions.length && !withdrawCurrency) {
-      setWithdrawCurrency(currencyOptions[0].value);
-    }
-  }, [currencyOptions]);
+  // useEffect(() => {
+  //   if (currencyOptions.length && !withdrawCurrency) {
+  //     setWithdrawCurrency(currencyOptions[0].value);
+  //   }
+  // }, [currencyOptions]);
 
   useEffect(() => {
     if (!allCurrencyTypes?.length) {
@@ -116,7 +125,7 @@ const usePaymentTransactionsHooks = () => {
     };
     dispatch(
       validateAddressStart({
-        data: { ...params, actualAmount: convertedAmount },
+        data: { ...params, actualAmount: values?.withdrawalAmount },
         dispatch,
       })
     );
@@ -140,12 +149,14 @@ const usePaymentTransactionsHooks = () => {
     );
   };
 
-  const handleWithdrawCurrency = (currencyCode, setFieldValue) => {
+  const handleWithdrawCurrency = async (currencyCode, setFieldValue) => {
     if (currencyCode === selectedCurrency) return;
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
+    dispatch(getTransactionLimitStart({ fromcurrencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
+    await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
   };
 
@@ -187,12 +198,29 @@ const usePaymentTransactionsHooks = () => {
     setActiveTab(newValue);
   };
 
+  const handleSendTip = (values) => {
+    if (!isLoggedIn || !userData?.isProfileComplete) {
+      openErrorToaster({ message: t('completeProfile') });
+      navigate('/account/profile');
+      return;
+    }
+    dispatch(depositTipStart(values));
+  };
+
+  const handleTipCurrency = async (currencyCode, setFieldValue) => {
+    if (currencyCode === selectedCurrency) return;
+    // dispatch(getTransactionLimitStart({ fromcurrencyCode: currencyCode }));
+    await setFieldValue('currencyCode', currencyCode, false);
+    dispatch(setSelectedCurrencyStart(currencyCode));
+  };
+
   return {
     isLoggedIn,
     userData,
     allCurrenyTypesLoading,
     payAddress,
     isDepositLoading,
+    isDepositTipLoading,
     convertedAmount,
     convertAmountLoading,
     selectedCurrency,
@@ -204,6 +232,7 @@ const usePaymentTransactionsHooks = () => {
     linkTabPanels,
     showCurrencyModal,
     withdrawCurrency,
+    tipCurrencyOptions,
 
     setShowCurrencyModal,
     setWithdrawCurrency,
@@ -218,6 +247,9 @@ const usePaymentTransactionsHooks = () => {
     NumberFieldValidation,
     handleNetworkCurrency,
     userWallets,
+    handleSendTip,
+    handleTipCurrency,
+    isTransactionLimitLoading,
   };
 };
 

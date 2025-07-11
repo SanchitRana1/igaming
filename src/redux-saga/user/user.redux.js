@@ -6,7 +6,7 @@ import { compareInString } from '../../helpers/helper';
 import { getLocalLanguage, setLocalLanguage } from '../../helpers/cookie.helpers';
 import { defaultLanguage, languageOptions } from '../../components/layout/LanguageSelector/constant';
 import i18n from '../../translation/index';
-import { getLocalStorage } from '../../utils/storage';
+import { getLocalStorage, setLocalStorage } from '../../utils/storage';
 
 const initialState = {
   loading: false,
@@ -32,7 +32,7 @@ const initialState = {
   getWalletsLoading: false,
   getWalletSuccess: false,
   defaultCurrencyLoading: false,
-  displayInFiat: localStorage.getItem('displayInFiat') || false,
+  displayInFiat: JSON.parse(localStorage.getItem('displayInFiat')) || false,
   language: getLocalLanguage() || defaultLanguage,
   selectedLanguageIndex:
     localStorage.getItem('selectedLanguageIndex') ||
@@ -85,16 +85,17 @@ const userSlice = createSlice({
       state.loading = false;
     },
     updateWalletBalance: (state, action) => {
-      if (state.activeWallet) {
-        state.activeWallet.totalAmount = action.payload?.balance;
-      }
       const activeWalletIndex = state.userWallets.findIndex((curr) =>
         compareInString(curr?.Currency?.id, action.payload?.currencyId)
       );
+      if (state.activeWallet?.Currency?.id === action?.payload?.currencyId) {
+        state.activeWallet.totalAmount = action.payload?.balance || action.payload?.amount;
+        setLocalStorage('activeWallet', state.activeWallet);
+      }
       if (activeWalletIndex !== -1) {
         state.userWallets[activeWalletIndex] = {
           ...state.userWallets[activeWalletIndex],
-          totalAmount: action.payload?.balance,
+          totalAmount: action.payload?.balance || action.payload?.amount,
         };
       }
       if (compareInString(state.activeWallet?.Currency?.id, action?.payload?.currencyId)) {
@@ -252,7 +253,7 @@ const userSlice = createSlice({
       //   amount: state.activeWallet.totalAmount,
       // });
       state.displayInFiat = action.payload?.checked;
-      localStorage.setItem('displayInFiat', action.payload?.checked);
+      localStorage.setItem('displayInFiat', JSON.stringify(action.payload?.checked));
     },
     setUserPaymentWallets: (state, action) => {
       const activeWalletIndex = state.userWallets.findIndex((curr) =>

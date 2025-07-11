@@ -4,9 +4,8 @@ import React, { useMemo, useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import SettingIcon from '@assets/icons/Setting';
-import TransactionWrapper from './style';
-import CommonWrapper from '../style';
+import TransactionIcon from '../../assets/icons/Transaction';
+import { CommonWrapper, TransactionWrapper } from '../style';
 import DepositDetails from './components/DepositDetails';
 import useTransactions from './hooks/useTransactions';
 import CustomPagination from '../../components/Common_UI/CustomPagination/CustomPagination';
@@ -15,16 +14,23 @@ const TransactionsSection = () => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const [activeTab, setActiveTab] = useState(3);
+  const [page, setPage] = useState(1);
   const {
     // activeTab,
     transactions,
     totalPages,
-    page,
     userTransactionLoading,
     linkTabs,
     handleTabChange,
     handlePageChange,
-  } = useTransactions(activeTab, setActiveTab);
+    date,
+    transactionType,
+    setTransactionType,
+    setDate,
+    renderTransactionTypeList,
+    handleFilterClear,
+    isClearDisabled,
+  } = useTransactions(activeTab, setActiveTab, page, setPage);
   // } = useTransactions();
 
   const linkTabPanels = useMemo(
@@ -35,8 +41,13 @@ const TransactionsSection = () => {
             type={tab}
             transactions={transactions}
             loading={userTransactionLoading}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
+            renderTransactionTypeList={renderTransactionTypeList}
+            date={date}
+            transactionType={transactionType}
+            setTransactionType={setTransactionType}
+            setDate={setDate}
+            handleFilterClear={handleFilterClear}
+            isClearDisabled={isClearDisabled}
           />
         ),
         value: tab.value,
@@ -49,7 +60,7 @@ const TransactionsSection = () => {
       <TransactionWrapper className="profile-wrapper">
         <Box className="account-section">
           <Box className="account-wrap">
-            <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Transactions" />
+            <CustomSectionHeading headingIcon={<TransactionIcon />} headingText="Transactions" />
 
             <CustomTabs
               tabs={linkTabs}
