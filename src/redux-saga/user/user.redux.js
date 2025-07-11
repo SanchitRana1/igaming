@@ -88,7 +88,7 @@ const userSlice = createSlice({
       const activeWalletIndex = state.userWallets.findIndex((curr) =>
         compareInString(curr?.Currency?.id, action.payload?.currencyId)
       );
-      if (state.activeWallet?.Currency?.id === action?.payload?.currencyId) {
+      if (state.activeWallet?.Currency?.id === Number(action?.payload?.currencyId)) {
         state.activeWallet.totalAmount = action.payload?.balance || action.payload?.amount;
         setLocalStorage('activeWallet', state.activeWallet);
       }
