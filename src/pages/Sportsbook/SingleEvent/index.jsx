@@ -5,12 +5,12 @@ import { Box } from '@mui/material';
 import { getSingleEventStart } from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import Match from './Match';
 import SingleEventWrapper from './style';
-import BetsTableSection from '../../Casino/BetsTableSection';
 import Tracker from './Tracker/Tracker';
 import { BackButtonWrapper, TrackerHolderWrapper } from '../../../style';
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
+import BetsTableSection from '../BetsTableSection';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();

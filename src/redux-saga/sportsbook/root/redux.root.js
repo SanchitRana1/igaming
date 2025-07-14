@@ -8,6 +8,7 @@ import favorite from '../favorite/favorite.redux';
 import setting from '../setting/setting.redux';
 import myBets from '../myBets/myBets.redux';
 import mts from '../mts/mts.redux';
+import sportsBets from '../sportsBets/sportsBets.redux';
 
 const sportsbookReducer = combineReducers({
   sport,
@@ -19,6 +20,7 @@ const sportsbookReducer = combineReducers({
   setting,
   myBets,
   mts,
+  sportsBets,
 });
 
 export default sportsbookReducer;

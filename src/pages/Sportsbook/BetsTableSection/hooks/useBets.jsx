@@ -1,0 +1,80 @@
+/* eslint-disable template-curly-spacing */
+/* eslint-disable array-bracket-spacing */
+/* eslint-disable computed-property-spacing */
+import { Box, Typography } from '@mui/material';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import dayjs from 'dayjs';
+import UserIcon from '../../../../assets/icons/User';
+
+const useBets = ({ betData }) => {
+  const { t } = useTranslation();
+
+  const col = useMemo(
+    () => [
+      { col: 'Match', alignment: 'left', mapTo: 'matchName' },
+      { col: 'Player', alignment: 'left', mapTo: 'username' },
+      { col: 'Stake', alignment: 'right', mapTo: 'stake' },
+      { col: 'Odds', alignment: 'right', mapTo: 'price' },
+      { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
+    ],
+    []
+  );
+
+  const columns = useMemo(
+    () =>
+      col.map((el) => ({
+        id: el?.col?.toLowerCase(),
+        label: <Typography textAlign={el?.alignment}>{t(el?.col)}</Typography>,
+      })),
+    [col, t]
+  );
+
+  const data =
+    betData?.length &&
+    betData.map((bet) => {
+      const obj = {};
+      col.forEach((el) => {
+        let val = '';
+        switch (el.mapTo) {
+          case 'matchName':
+            val = bet?.matchName || '-';
+            break;
+          case 'username':
+            val = bet?.username || '-';
+            break;
+          case 'stake':
+            val = bet?.stake?.toFixed(2) || '0.00';
+            break;
+          case 'price':
+            val = bet?.price?.toFixed(2) || '0.00';
+            break;
+          case 'createdAt':
+            val = dayjs(bet?.createdAt).format('YYYY-MM-DD HH:mm');
+            break;
+          default:
+            val = '-';
+        }
+
+        obj[el.col.toLowerCase()] =
+          el.mapTo === 'username' ? (
+            <Box className="game-cell" display="flex" gap={1}>
+              <Box className="img-box">
+                {bet?.profileImage ? <img src={bet?.profileImage} alt="User" /> : <UserIcon />}
+              </Box>
+              <Typography textAlign={el?.alignment}>{val}</Typography>
+            </Box>
+          ) : (
+            <Typography textAlign={el?.alignment}>{val}</Typography>
+          );
+      });
+      return obj;
+    });
+
+  return {
+    columns,
+    data,
+  };
+};
+
+export default useBets;

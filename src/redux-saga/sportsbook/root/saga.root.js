@@ -10,6 +10,7 @@ import setting from '../setting/setting.saga';
 // import matchesSocket from '../matches/matchesSocket.saga';
 import betslipSocketWatcher from '../betslip/betslipSocket.saga';
 import mtsWatcher from '../mts/mtsSocket.saga';
+import sportsBetsWatcher from '../sportsBets/sportsBets.saga';
 
 const sportsbookWatchers = [
   sport(),
@@ -24,6 +25,7 @@ const sportsbookWatchers = [
   // matchesSocket(),
   betslipSocketWatcher(),
   mtsWatcher(),
+  sportsBetsWatcher(),
 ];
 
 export default sportsbookWatchers;
