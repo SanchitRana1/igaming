@@ -1,12 +1,13 @@
 import React from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import PageHeadingSection from '@component/Common_Sections/PageHeadingSection';
-import PromotionsWrapper from './style';
+import CustomHeading from '../../components/Common_UI/CustomHeading/CustomHeading';
 import PromotionCategoryButton from './components/PromotionCategoryButton/PromotionCategoryButton';
 import promotionsPageTextContent from './constant';
 import PromotionCard from './components/PromotionCard/PromotionCard';
 import CustomButton from '../../components/Common_UI/CustomButton/CustomButton';
 import usePromotionsList from './hooks/usePromotionsList';
+import PromotionsWrapper from './style';
 
 const PromotionsSection = () => {
   const {
@@ -45,9 +46,7 @@ const PromotionsSection = () => {
               </Grid>
 
               <Box className="promotions-grid-wrap">
-                <Typography variant="h3" className="promotion-title-text">
-                  {promotionsPageTextContent.tileText}
-                </Typography>
+                <CustomHeading headingText={promotionsPageTextContent.tileText} />
 
                 <Box className="promotions-grid-box">
                   {loading ? (

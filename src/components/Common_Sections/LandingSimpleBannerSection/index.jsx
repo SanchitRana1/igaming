@@ -9,13 +9,14 @@ const LandingSimpleBannerSection = (props) => {
     titleText,
     paraText,
     statisticsData,
+    customContent,
     btnText,
     isButtonVisible = true,
     onClick,
     characterImgSrc,
     bgCircle,
     buttonType = 'primary',
-    sx
+    sx,
   } = props;
 
   return (
@@ -24,40 +25,42 @@ const LandingSimpleBannerSection = (props) => {
         <Box className="landing-simple-banner-wrap">
           <Box className="landing-simple-banner-box">
             <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />
-            <Box className="text-box">
-              {titleText && (
-                <Typography variant="h2" className="title-text">
-                  {titleText}
-                </Typography>
-              )}
+            {customContent || (
+              <Box className="text-box">
+                {titleText && (
+                  <Typography variant="h2" className="title-text">
+                    {titleText}
+                  </Typography>
+                )}
 
-              {paraText && (
-                <Typography component="p" className="para-text">
-                  {paraText}
-                </Typography>
-              )}
+                {paraText && (
+                  <Typography component="p" className="para-text">
+                    {paraText}
+                  </Typography>
+                )}
 
-              {statisticsData && statisticsData.length > 0 && (
-                <Box className="statistics-wrap">
-                  {statisticsData.map((stat, index) => (
-                    <Box key={index} className="statistics-box">
-                      <Typography variant="h3" className="statistics-text">
-                        {stat.statisticsText}
-                      </Typography>
-                      <Typography component="p" className="statistics-label-text">
-                        {stat.statisticsLabelText}
-                      </Typography>
-                    </Box>
-                  ))}
-                </Box>
-              )}
+                {statisticsData && statisticsData.length > 0 && (
+                  <Box className="statistics-wrap">
+                    {statisticsData.map((stat, index) => (
+                      <Box key={index} className="statistics-box">
+                        <Typography variant="h3" className="statistics-text">
+                          {stat.statisticsText}
+                        </Typography>
+                        <Typography component="p" className="statistics-label-text">
+                          {stat.statisticsLabelText}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Box>
+                )}
 
-              {isButtonVisible && (
-                <CustomButton onClick={onClick} buttonType={buttonType}>
-                  {btnText}
-                </CustomButton>
-              )}
-            </Box>
+                {isButtonVisible && (
+                  <CustomButton onClick={onClick} buttonType={buttonType}>
+                    {btnText}
+                  </CustomButton>
+                )}
+              </Box>
+            )}
 
             {characterImgSrc && (
               <Box className="img-box">

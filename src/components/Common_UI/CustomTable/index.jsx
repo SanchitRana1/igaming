@@ -2,7 +2,6 @@ import React from 'react';
 import {
   CircularProgress,
   Paper,
-  Stack,
   Table,
   TableBody,
   TableCell,
@@ -37,7 +36,7 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading }) => {
                 {columns.length > 0 ? (
                   columns.map((column) => (
                     <TableCell key={column.id} align={column?.align || 'left'}>
-                      <Stack direction="row">{column.label || '-'}</Stack>
+                      {column.label || '-'}
                     </TableCell>
                   ))
                 ) : (
@@ -51,7 +50,7 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading }) => {
                   <TableRow key={row}>
                     {columns.map((column) => (
                       <TableCell key={column.id} align={column?.align || 'left'}>
-                        <Stack direction="row">{row[column.id] ?? '-'}</Stack>
+                        {row[column.id] ?? '-'}
                       </TableCell>
                     ))}
                   </TableRow>
