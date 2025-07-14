@@ -112,29 +112,35 @@ const BackButtonWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
+  '--tracker-width': theme.spacing(18.75),
+  '--tracker-gap': theme.spacing(2),
   width: '100%',
   maxWidth: '100%',
   display: 'flex',
   justifyContent: 'flex-start',
   alignItems: 'flex-start',
   flexDirection: 'row-reverse',
-  gap: theme.spacing(2),
+  gap: 'var(--tracker-gap)',
   margin: `${theme.spacing(0)} auto`,
 
   '.tracker-wrapper': {
-    width: theme.spacing(18.75),
-    minWidth: theme.spacing(18.75),
+    width: 'var(--tracker-width)',
+    minWidth: 'var(--tracker-width)',
     maxHeight: theme.spacing(45),
     position: 'sticky',
     top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
   },
 
+  '.single-event-wrapper': {
+    width: 'calc(100% - var(--tracker-width) - var(--tracker-gap))',
+    maxWidth: 'calc(100% - var(--tracker-width) - var(--tracker-gap))',
+  },
+
   [theme.breakpoints.down('lg')]: {
+    '--tracker-width': '100%',
     flexDirection: 'column',
 
     '.tracker-wrapper': {
-      width: '100%',
-      minWidth: '100%',
       margin: `${theme.spacing(0)} auto`,
       position: 'static',
       top: 'unset',

@@ -3,12 +3,12 @@ import { Box, styled } from '@mui/material';
 const VIPRankingWrapper = styled(Box)(({ theme }) => ({
   margin: `${theme.spacing(3.75)} auto`,
 
-  '.vip-section': {
+  '.vip-ranking-section': {
     width: '100%',
     maxWidth: theme.layoutComponent.containerWidth,
     margin: `${theme.spacing(0)} auto`,
 
-    '.vip-wrap': {
+    '.vip-ranking-wrap': {
       '.vip-card-box': {
         width: '100%',
         height: '100%',
@@ -138,8 +138,8 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {
     margin: `${theme.spacing(2.5, 0)}`,
 
-    '.vip-section': {
-      '.vip-wrap': {
+    '.vip-ranking-section': {
+      '.vip-ranking-wrap': {
         '.embla': {
           '--embla-slide-number': 'calc(100% / 3)',
           '--embla-slide-gap': theme.spacing(0.75),
@@ -151,8 +151,8 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     margin: `${theme.spacing(2, 0)}`,
 
-    '.vip-section': {
-      '.vip-wrap': {
+    '.vip-ranking-section': {
+      '.vip-ranking-wrap': {
         '.embla': {
           '--embla-slide-number': 'calc(100% / 2)',
           '--embla-slide-gap': theme.spacing(0.5),
@@ -162,8 +162,8 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('sm')]: {
-    '.vip-section': {
-      '.vip-wrap': {
+    '.vip-ranking-section': {
+      '.vip-ranking-wrap': {
         '.embla': {
           '--embla-slide-number': 'calc(100% / 1.25)',
           '--embla-slide-gap': theme.spacing(0.25),

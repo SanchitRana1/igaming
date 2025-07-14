@@ -17,10 +17,10 @@ const useBets = ({ betData }) => {
     () => [
       { col: 'Game', alignment: 'left', mapTo: 'gameName' },
       { col: 'Player', alignment: 'left', mapTo: 'user' },
-      // { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
-      { col: 'Wager', alignment: 'right', mapTo: 'amount' },
-      { col: 'Multiplier', alignment: 'right', mapTo: 'multiplier' },
-      { col: 'Payout', alignment: 'right', mapTo: 'winAmount' },
+      // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
+      { col: 'Wager', alignment: 'left', mapTo: 'amount' },
+      { col: 'Multiplier', alignment: 'left', mapTo: 'multiplier' },
+      { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
     ],
     []
   );
