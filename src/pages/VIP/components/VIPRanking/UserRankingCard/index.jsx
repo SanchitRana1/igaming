@@ -1,10 +1,11 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import UserRankingCardWrapper from './style';
 
 const UserRankingCard = () => {
   const imgPath = '/assets/images/stock-images/';
-
+  const { userData } = useSelector((state) => state.profile);
   return (
     <UserRankingCardWrapper className="user-ranking-card-wrapper">
       <Box className="card-img-box">
@@ -15,7 +16,7 @@ const UserRankingCard = () => {
         <Typography variant="h5" className="welcome-text">
           Welcome back,{' '}
           <Typography component="span" className="user-name-text">
-            Username
+            {userData && userData?.userName}
           </Typography>
         </Typography>
 

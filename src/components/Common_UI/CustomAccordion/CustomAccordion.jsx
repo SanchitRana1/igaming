@@ -43,7 +43,14 @@ const CustomAccordion = ({
           </Box>
         )}
       </AccordionSummary>
-      <AccordionDetails className="accordion-body">{accordionContent}</AccordionDetails>
+      {/* <AccordionDetails className="accordion-body">{accordionContent}</AccordionDetails> */}
+      <AccordionDetails className="accordion-body">
+        <Typography
+          variant="body2"
+          className="accordion-content"
+          dangerouslySetInnerHTML={{ __html: accordionContent }}
+        />
+      </AccordionDetails>
     </AccordionWrapper>
   );
 };
