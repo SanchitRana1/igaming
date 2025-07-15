@@ -81,7 +81,7 @@ const vipPageTextContent = {
         category: 'Freshman',
       },
       {
-        labelText: '🟫 Bronze Level 1',
+        labelText: 'Bronze Level 1',
         amountText: '$5K',
         paraText: 'Wager amount',
         listItems: [
@@ -95,7 +95,7 @@ const vipPageTextContent = {
         category: 'Bronze',
       },
       {
-        labelText: '🟫 Bronze Level 2',
+        labelText: 'Bronze Level 2',
         amountText: '$10K',
         paraText: 'Wager amount',
         listItems: [
@@ -109,7 +109,7 @@ const vipPageTextContent = {
         category: 'Bronze',
       },
       {
-        labelText: '🟫 Bronze Level 3',
+        labelText: 'Bronze Level 3',
         amountText: '$20K',
         paraText: 'Wager amount',
         listItems: [
@@ -123,7 +123,7 @@ const vipPageTextContent = {
         category: 'Bronze',
       },
       {
-        labelText: '🟫 Bronze Level 4',
+        labelText: 'Bronze Level 4',
         amountText: '$30K',
         paraText: 'Wager amount',
         listItems: [
@@ -137,7 +137,7 @@ const vipPageTextContent = {
         category: 'Bronze',
       },
       {
-        labelText: '🟫 Bronze Level 5',
+        labelText: 'Bronze Level 5',
         amountText: '$40K',
         paraText: 'Wager amount',
         listItems: [
@@ -151,7 +151,7 @@ const vipPageTextContent = {
         category: 'Bronze',
       },
       {
-        labelText: '⚪ Silver Level 1',
+        labelText: 'Silver Level 1',
         amountText: '$50K',
         paraText: 'Wager amount',
         listItems: [
@@ -166,7 +166,7 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: '⚪ Silver Level 2',
+        labelText: 'Silver Level 2',
         amountText: '$75K',
         paraText: 'Wager amount',
         listItems: [
@@ -181,7 +181,7 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: '⚪ Silver Level 3',
+        labelText: 'Silver Level 3',
         amountText: '$100K',
         paraText: 'Wager amount',
         listItems: [
@@ -196,7 +196,7 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: '⚪ Silver Level 4',
+        labelText: 'Silver Level 4',
         amountText: '$125K',
         paraText: 'Wager amount',
         listItems: [
@@ -211,7 +211,7 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: '⚪ Silver Level 5',
+        labelText: 'Silver Level 5',
         amountText: '$150K',
         paraText: 'Wager amount',
         listItems: [
@@ -226,7 +226,7 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: '🟡 Gold Level 1',
+        labelText: 'Gold Level 1',
         amountText: '$200K',
         paraText: 'Wager amount',
         listItems: [
@@ -241,7 +241,7 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: '🟡 Gold Level 2',
+        labelText: 'Gold Level 2',
         amountText: '$300K',
         paraText: 'Wager amount',
         listItems: [
@@ -256,7 +256,7 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: '🟡 Gold Level 3',
+        labelText: 'Gold Level 3',
         amountText: '$400K',
         paraText: 'Wager amount',
         listItems: [
@@ -271,7 +271,7 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: '🟡 Gold Level 4',
+        labelText: 'Gold Level 4',
         amountText: '$500K',
         paraText: 'Wager amount',
         listItems: [
@@ -286,7 +286,7 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: '🟡 Gold Level 5',
+        labelText: 'Gold Level 5',
         amountText: '$600K',
         paraText: 'Wager amount',
         listItems: [
@@ -302,7 +302,7 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: '⚪ Platinum Level 1',
+        labelText: 'Platinum Level 1',
         amountText: '$700K',
         paraText: 'Wager amount',
         listItems: [
@@ -318,7 +318,7 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: '⚪ Platinum Level 2',
+        labelText: 'Platinum Level 2',
         amountText: '$1.25M',
         paraText: 'Wager amount',
         listItems: [
@@ -335,7 +335,7 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: '⚪ Platinum Level 3',
+        labelText: 'Platinum Level 3',
         amountText: '$2M',
         paraText: 'Wager amount',
         listItems: [
@@ -352,7 +352,7 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: '⚪ Platinum Level 4',
+        labelText: 'Platinum Level 4',
         amountText: '$4M',
         paraText: 'Wager amount',
         listItems: [
@@ -369,7 +369,7 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: '⚪ Platinum Level 5',
+        labelText: 'Platinum Level 5',
         amountText: '$7M',
         paraText: 'Wager amount',
         listItems: [
@@ -386,7 +386,7 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: '⚪ Platinum Level 6',
+        labelText: 'Platinum Level 6',
         amountText: '$10M',
         paraText: 'Wager amount',
         listItems: [
@@ -403,7 +403,7 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: '💎 Diamond',
+        labelText: 'Diamond',
         amountText: '$25M',
         paraText: 'Wager amount',
         listItems: [
@@ -421,7 +421,7 @@ const vipPageTextContent = {
         category: 'Diamond',
       },
       {
-        labelText: '🧊 Sapphire',
+        labelText: 'Sapphire',
         amountText: '$50M',
         paraText: 'Wager amount',
         listItems: [
@@ -440,7 +440,7 @@ const vipPageTextContent = {
         category: 'Sapphire',
       },
       {
-        labelText: '🔥 Obsidian',
+        labelText: 'Obsidian',
         amountText: '$100M',
         paraText: 'Wager amount',
         listItems: [
@@ -459,7 +459,7 @@ const vipPageTextContent = {
         category: 'Obsidian',
       },
       {
-        labelText: '👑 Betski Ranger',
+        labelText: 'Betski Ranger',
         amountText: '$250M',
         paraText: 'Wager amount',
         listItems: [
@@ -478,7 +478,7 @@ const vipPageTextContent = {
         category: 'Betski Ranger',
       },
       {
-        labelText: '👑 Betski Warrior',
+        labelText: 'Betski Warrior',
         amountText: '$500M',
         paraText: 'Wager amount',
         listItems: [
@@ -497,7 +497,7 @@ const vipPageTextContent = {
         category: 'Betski Warrior',
       },
       {
-        labelText: '👑 Betski Royal',
+        labelText: 'Betski Royal',
         amountText: '$1B',
         paraText: 'Wager amount',
         listItems: [
@@ -607,12 +607,65 @@ const vipPageTextContent = {
   faqTextContent: {
     headingText: 'FAQ',
     faqAccordionData: [
-      { id: 'panel1', title: 'What is Rakeback?', content: 'Content for Accordion 1' },
-      { id: 'panel2', title: 'What is a Reload? When can I claim the reload?', content: 'Content for Accordion 2' },
-      { id: 'panel3', title: 'What is a VIP Rank up bonus?', content: 'Content for Accordion 3' },
-      { id: 'panel4', title: 'Do my bonuses increase as I rank up?', content: 'Content for Accordion 4' },
-      { id: 'panel5', title: 'When do I get a VIP Host?', content: 'Content for Accordion 5' },
-      { id: 'panel6', title: 'What can my VIP host do for me?', content: 'Content for Accordion 6' },
+      {
+        id: 'panel1',
+        title: 'What is Rakeback?',
+        content:
+          'This feature allows players to earn back a percentage of the house edge from every bet placed, win or lose. Rakeback starts at Bronze VIP.',
+      },
+      // { id: 'panel2', title: 'What is a Reload? When can I claim the reload?', content: 'Content for Accordion 2' },
+      // { id: 'panel3', title: 'What is a VIP Rank up bonus?', content: 'Content for Accordion 3' },
+      // { id: 'panel4', title: 'Do my bonuses increase as I rank up?', content: 'Content for Accordion 4' },
+      // { id: 'panel5', title: 'When do I get a VIP Host?', content: 'Content for Accordion 5' },
+      // { id: 'panel6', title: 'What can my VIP host do for me?', content: 'Content for Accordion 6' },
+      {
+        id: 'panel7',
+        title: 'What type of rewards and rakeback we offer?',
+        content: `
+    <strong>Instant Rakeback</strong><br />
+    This type of reward occurs instantly after you place a bet and has no expiration date.<br /><br />
+
+    <strong>Daily Reload</strong><br />
+    Based on your previous day's wagering and available at 12:30 am GMT. Expires in 24 hours.<br /><br />
+
+    <strong>Weekly Bonus</strong><br />
+    Based on the previous week's wagering, released every Thursday at 12:30 am GMT. Expires in 7 days.<br /><br />
+
+    <strong>Monthly Bonus</strong><br />
+    Based on previous month’s wagering, released on the second Thursday of the month. Expires in 1 month.<br /><br />
+
+    <strong>Level-Up Bonus</strong><br />
+    Instant bonus for leveling up (e.g., Gold 1 → Gold 2). No expiration.<br /><br />
+
+    <strong>Tier-Up Bonus</strong><br />
+    Instant bonus for tiering up (e.g., Bronze 5 → Silver 1). No expiration.
+  `,
+      },
+      {
+        id: 'panel8',
+        title: 'Do my bonuses increase as I rank up?',
+        content: `
+    Absolutely — as you climb through the VIP tiers, all your bonus rates and multipliers improve.
+    That includes enhanced rakeback, reload bonuses, lossback offers, and more!!
+  `,
+      },
+      {
+        id: 'panel9',
+        title: 'When do I get a VIP host?',
+        content: `
+    Once you reach <strong>Gold I</strong>, you’ll unlock access to our dedicated VIP Host service.
+    Just reach out to our live support team, and they’ll connect you directly with your assigned host to elevate your experience.
+  `,
+      },
+      {
+        id: 'panel10',
+        title: 'What can my VIP host do for me?',
+        content: `
+    Your VIP Host is here to elevate your gameplay by recognizing your activity with tailored rewards.
+    From personalized bonuses and level-up guidance to reviewing your sports betting limits,
+    unlocking extra perks, and assisting with any issues on the platform — they’ve got you covered every step of the way.
+  `,
+      },
     ],
   },
 };
