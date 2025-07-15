@@ -6,9 +6,12 @@ import StarStrokeIcon from '../../../../assets/icons/Star-Stroke';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import vipPageTextContent from '../../constant';
 
-const RankingTabContent = () => {
-  const { rankingItems } = vipPageTextContent.vipRankingContent;
+const RankingTabContent = ({ category }) => {
+  const rankingItems = category
+    ? vipPageTextContent.vipRankingContent.rankingItems.filter((item) => item?.category === category)
+    : vipPageTextContent.vipRankingContent.rankingItems;
 
+  // console.log("rankingItems",{rankingItems, category})
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
   });
@@ -26,7 +29,7 @@ const RankingTabContent = () => {
     <Box className="embla">
       <Box className="embla__viewport" ref={emblaRef}>
         <Box className="embla__container">
-          {rankingItems.map((item, index) => (
+          {rankingItems?.map((item, index) => (
             <Box className="embla__slide" key={index}>
               <Box className="vip-card-box">
                 <Box className="ranking-icon-box">

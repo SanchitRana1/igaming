@@ -1,5 +1,7 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import LandingSimpleBannerSection from '../../components/Common_Sections/LandingSimpleBannerSection';
 import VIPRanking from './components/VIPRanking';
@@ -8,11 +10,18 @@ import VIPPerks from './components/VIPPerks';
 import FAQSection from '../../components/Common_Sections/FAQSection';
 import vipPageTextContent from './constant';
 import VIPWrapper from './style';
+import useAuthHooks from '../../components/layout/Header/hooks/useAuthHooks';
 
 const VIPPage = () => {
   const { characterImgSrc, bgImgSrc, titleText, paraText, btnText, customContent } =
     vipPageTextContent.vipBannerContent;
   const { headingText, faqAccordionData } = vipPageTextContent.faqTextContent;
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const bannerProps = isLoggedIn
+    ? { customContent } // If logged in, pass customContent
+    : { titleText, paraText, btnText };
+  const navigate = useNavigate();
+  const { handleOpen } = useAuthHooks();
 
   return (
     <VIPWrapper className="vip-wrapper">
@@ -25,12 +34,15 @@ const VIPPage = () => {
               characterImgSrc={characterImgSrc}
               bgImgSrc={bgImgSrc}
               buttonType="secondary"
-              // IF Logout pass this
-              titleText={titleText}
-              paraText={paraText}
-              btnText={btnText}
-              // IF login pass this
-              customContent={customContent}
+              onClick={(e) => {
+                if (!isLoggedIn) {
+                  e.preventDefault();
+                  handleOpen('Login');
+                } else {
+                  navigate('/vip');
+                }
+              }}
+              {...bannerProps}
             />
 
             <Box className="vip-steps-grid-box">
