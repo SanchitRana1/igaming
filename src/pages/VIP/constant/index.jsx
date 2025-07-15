@@ -621,25 +621,31 @@ const vipPageTextContent = {
       {
         id: 'panel7',
         title: 'What type of rewards and rakeback we offer?',
-        content: `
-    <strong>Instant Rakeback</strong><br />
-    This type of reward occurs instantly after you place a bet and has no expiration date.<br /><br />
+        content: `Instant Rakeback
+        This type of reward occurs instantly after you place a bet and has no expiration date.
 
-    <strong>Daily Reload</strong><br />
-    Based on your previous day's wagering and available at 12:30 am GMT. Expires in 24 hours.<br /><br />
+Daily Reload
+This bonus type is based on your previous day's wagering and is available daily at 12:30 am GMT. This bonus expires exactly 24 hours after it is released.
 
-    <strong>Weekly Bonus</strong><br />
-    Based on the previous week's wagering, released every Thursday at 12:30 am GMT. Expires in 7 days.<br /><br />
+Daily Bonus
+Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
 
-    <strong>Monthly Bonus</strong><br />
-    Based on previous month’s wagering, released on the second Thursday of the month. Expires in 1 month.<br /><br />
 
-    <strong>Level-Up Bonus</strong><br />
-    Instant bonus for leveling up (e.g., Gold 1 → Gold 2). No expiration.<br /><br />
+Weekly Bonus
+Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
 
-    <strong>Tier-Up Bonus</strong><br />
-    Instant bonus for tiering up (e.g., Bronze 5 → Silver 1). No expiration.
-  `,
+
+Monthly Bonus
+Monthly bonuses are based on your previous month's wagering and released on the second Thursday of each month at 12:30 am GMT. Monthly bonuses expire 1 month exactly after they're released and cannot be returned.
+
+
+Level-Up Bonus
+An instant bonus type that you receive when you level up, for example leveling up from Gold 1 to Gold 2. These bonuses do not expire.
+
+
+Tier-Up Bonus
+An instant bonus type that you receive when you tier up, for example tier-ing up from Bronze 5 to Silver 1. These bonuses do not expire.
+`,
       },
       {
         id: 'panel8',
@@ -653,8 +659,7 @@ const vipPageTextContent = {
         id: 'panel9',
         title: 'When do I get a VIP host?',
         content: `
-    Once you reach <strong>Gold I</strong>, you’ll unlock access to our dedicated VIP Host service.
-    Just reach out to our live support team, and they’ll connect you directly with your assigned host to elevate your experience.
+ Once you reach Gold I, you’ll unlock access to our dedicated VIP Host service. Just reach out to our live support team, and they’ll connect you directly with your assigned host to elevate your experience.
   `,
       },
       {
