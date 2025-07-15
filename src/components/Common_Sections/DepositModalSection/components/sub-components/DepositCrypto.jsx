@@ -17,7 +17,7 @@ import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { depositValidationSchema } from '../../schema';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 
-const DepositCrypto = () => {
+const DepositCrypto = ({ handleClose }) => {
   const { t } = useTranslation();
   const getCountry = false;
 
@@ -32,7 +32,7 @@ const DepositCrypto = () => {
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
-  } = usePaymentTransactionsHooks({ getCoutry: getCountry });
+  } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose });
   const depositInitialValues = {
     // currencyCode: selectedCurrency || '',
     currencyCode: '',

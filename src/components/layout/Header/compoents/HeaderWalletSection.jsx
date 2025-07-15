@@ -24,12 +24,12 @@ const HeaderWalletSection = () => {
     // anchorEl,
     // open,
     // handleClick,
-    t,
+    // t,
     handleCurrencyItem,
     handleSearchChange,
     handleFiatChange,
     // handleNonZeroDisplay,
-    handleOpen,
+    // handleOpen,
     searchTerm,
   } = useWalletHooks();
 
@@ -150,9 +150,9 @@ const HeaderWalletSection = () => {
 
       {!isMobileScreen && (
         <>
-          <CustomButton buttonType="primary" onClick={() => handleOpen('Deposit')}>
+          {/* <CustomButton buttonType="primary" onClick={() => handleOpen('Deposit')}>
             {t('wallet')}
-          </CustomButton>
+          </CustomButton> */}
 
           <DepositModal />
         </>

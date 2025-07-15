@@ -22,27 +22,26 @@ const tabs = [
   },
 ];
 
-const tabPanels = [
-  {
-    value: 0,
-    content: <CryptoTabContent />,
-  },
-  {
-    value: 1,
-    content: <FiatTabContent />,
-  },
-  {
-    value: 2,
-    content: <TipTabContent />,
-  },
-];
-
 const DepositModal = () => {
   const [open, setOpen] = useState(false);
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
+  const tabPanels = [
+    {
+      value: 0,
+      content: <CryptoTabContent handleClose={handleClose} />,
+    },
+    {
+      value: 1,
+      content: <FiatTabContent handleClose={handleClose} />,
+    },
+    {
+      value: 2,
+      content: <TipTabContent handleClose={handleClose} />,
+    },
+  ];
   return (
     <>
       <CustomButton buttonType="primary" onClick={handleOpen}>

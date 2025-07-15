@@ -22,7 +22,7 @@ import BuyCrypto from '../components/sub-components/BuyCrypto';
 import Withdraw from '../components/sub-components/Withdraw';
 import DepositCrypto from '../components/sub-components/DepositCrypto';
 
-const usePaymentTransactionsHooks = () => {
+const usePaymentTransactionsHooks = ({ handleClose }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -87,9 +87,9 @@ const usePaymentTransactionsHooks = () => {
   ];
 
   const linkTabPanels = [
-    { value: 0, content: <DepositCrypto /> },
-    { value: 1, content: <Withdraw /> },
-    { value: 2, content: <BuyCrypto /> },
+    { value: 0, content: <DepositCrypto handleClose={handleClose} /> },
+    { value: 1, content: <Withdraw handleClose={handleClose} /> },
+    { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
   ];
 
   const ensureProfileComplete = () => {
@@ -127,6 +127,7 @@ const usePaymentTransactionsHooks = () => {
       validateAddressStart({
         data: { ...params, actualAmount: values?.withdrawalAmount },
         dispatch,
+        handleClose,
       })
     );
     dispatch(setForgotPasswordData(null));
@@ -205,6 +206,7 @@ const usePaymentTransactionsHooks = () => {
       return;
     }
     dispatch(depositTipStart(values));
+    handleClose();
   };
 
   const handleTipCurrency = async (currencyCode, setFieldValue) => {

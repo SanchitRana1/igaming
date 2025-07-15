@@ -15,7 +15,7 @@ import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 
-const Withdraw = () => {
+const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
   const getCoutry = false;
 
@@ -33,7 +33,7 @@ const Withdraw = () => {
     handleWithdrawCurrency,
     transactionLimit,
     isTransactionLimitLoading,
-  } = usePaymentTransactionsHooks({ getCoutry });
+  } = usePaymentTransactionsHooks({ handleClose, getCoutry });
 
   const initialValues = {
     // cryptoCurrencyCode: withdrawCurrency || '',
