@@ -146,7 +146,7 @@ const routesList = [
   {
     path: ROUTE_PATHS.VIP,
     component: VIP,
-    isPrivate: true,
+    // isPrivate: true,
     showHeader: false,
     showFooter: false,
   },

@@ -3,49 +3,37 @@ import { Box } from '@mui/material';
 import CustomHeading from '../../../../components/Common_UI/CustomHeading/CustomHeading';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import RankingTabContent from './RankingTabContent';
-import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+// import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import vipPageTextContent from '../../constant';
 import VIPRankingWrapper from './style';
 
+const { rankingItems } = vipPageTextContent.vipRankingContent;
+
+// Get unique categories from ranking items
+const uniqueCategories = [...new Set(rankingItems.map((item) => item.category).filter(Boolean))];
+
+// Build tabs with "All" first and then categories
 const tabs = [
-  { label: 'All', value: 0 },
-  { label: 'Bronze', value: 1, icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" /> },
-  { label: 'Silver', value: 2, icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" /> },
-  { label: 'Gold', value: 3, icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" /> },
-  { label: 'Platinum', value: 4, icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" /> },
-  { label: 'Diamond', value: 5, icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" /> },
   {
-    label: 'Double Diamond',
-    value: 6,
+    label: 'All',
+    value: 0,
     icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" />,
   },
-  {
-    label: 'Pink Diamond',
-    value: 7,
+  ...uniqueCategories.map((category, index) => ({
+    label: category,
+    value: index + 1,
     icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" />,
-  },
-  { label: 'Red Diamond', value: 8, icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" /> },
-  {
-    label: 'Blue Diamond',
-    value: 9,
-    icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" />,
-  },
-  { label: 'Onyx', value: 10, icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" /> },
+  })),
 ];
 
-const tabPanels = [
-  { value: 0, content: <RankingTabContent /> },
-  { value: 1, content: <RankingTabContent /> },
-  { value: 2, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 3, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 4, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 5, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 6, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 7, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 8, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 9, content: <DataNotFound label="No Ranking Available" /> },
-  { value: 10, content: <DataNotFound label="No Ranking Available" /> },
-];
+const tabPanels = tabs.map((tab) => {
+  const category = tab.label === 'All' ? null : tab.label;
+  return {
+    value: tab.value,
+    content: <RankingTabContent category={category} />,
+  };
+});
+console.log('tabPanels', tabPanels);
 
 const VIPRanking = () => {
   const { headingText } = vipPageTextContent.vipRankingContent;
