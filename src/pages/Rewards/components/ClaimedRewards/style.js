@@ -16,14 +16,15 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(1),
 
         '.claimed-rewards-card': {
-          // backgroundColor: theme.palette.tertiary.main,
-          backgroundColor: `rgba(${theme.palette.success.lightOpacity}, 0.15)`,
-          border: `1px solid ${theme.palette.success.light}`,
-          borderRadius: theme.spacing(0.5),
-          padding: theme.spacing(0.75),
+          background: `linear-gradient(160deg, rgba(${theme.palette.success.lightOpacity}, 0.5), transparent)`,
+          borderRadius: theme.spacing(0.625),
+          padding: theme.spacing(0.125),
 
           '.text-box': {
             width: '100%',
+            backgroundColor: theme.palette.cetaceanBlue.main,
+            borderRadius: theme.spacing(0.5),
+            padding: theme.spacing(0.75),
 
             '.label-text': {
               color: theme.palette.white.main,
@@ -59,6 +60,59 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
             justifyContent: 'center',
             alignItems: 'center',
             overflow: 'hidden',
+          },
+        },
+
+        '.other-bonuses-box': {
+          borderTop: `1px solid ${theme.palette.tertiary.main}`,
+          paddingTop: theme.spacing(1),
+          marginTop: theme.spacing(1),
+
+          '.text-box': {
+            width: '100%',
+
+            '.label-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              lineHeight: 1.4,
+              display: 'flex',
+              justifyContent: 'flex-start',
+              alignItems: 'flex-start',
+              gap: theme.spacing(0.5),
+            },
+
+            '.amount-text': {
+              color: theme.palette.success.light,
+              fontSize: theme.spacing(1.125),
+              fontWeight: 600,
+              lineHeight: 1.4,
+            },
+          },
+
+          '.info-icon-box': {
+            width: theme.spacing(1),
+            minWidth: theme.spacing(1),
+            height: theme.spacing(1),
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+
+            svg: {
+              width: '100%',
+              height: '100%',
+              fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+            },
+
+            img: {
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              objectPosition: 'center',
+              opacity: '0.75',
+              filter:
+                'brightness(0) saturate(100%) invert(100%) sepia(2%) saturate(66%) hue-rotate(125deg) brightness(117%) contrast(87%)',
+            },
           },
         },
 

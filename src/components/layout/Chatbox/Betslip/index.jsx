@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect } from 'react';
 import { Box, Divider } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
 // import { BetslipWrapper } from '../style';
 // import CustomRadio from '../../../common-ui/CustomRadio/CustomCheckbox';
 import BetslipAmount from './BetslipAmount';
@@ -18,6 +17,7 @@ import Settings from './Settings';
 import OpenBets from './OpenBets';
 import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
+import EmptyBetSlip from './EmptyBetSlip';
 
 const Betslip = () => {
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
@@ -28,7 +28,6 @@ const Betslip = () => {
   const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
   const value = isCombo ? 1 : 0;
   const dispatch = useDispatch();
-  const { t } = useTranslation();
   const handleTabChange = useCallback(
     (_, newValue) => {
       if (newValue === 1 || newValue === 0) {
@@ -66,10 +65,14 @@ const Betslip = () => {
 
           <Box className="bet-slip-body">
             <Box className="bet-slip-body-inner">
-              <BetSlipCardWrapper className={`bet-slip-card-wrapper ${isCombo ? 'multiple-bets' : ''}`}>
+              <BetSlipCardWrapper
+                className={`bet-slip-card-wrapper 
+                  ${isCombo ? 'multiple-bets' : ''} 
+                  ${bets.length === 0 ? 'empty-bet-slip-bets' : ''}`}
+              >
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 ? <OpenBets /> : null}
-                {tabValue !== 2 && !betPlaced && bets.length === 0 && t('emptyBetSlipText')}
+                {tabValue !== 2 && !betPlaced && bets.length === 0 && <EmptyBetSlip />}
               </BetSlipCardWrapper>
             </Box>
           </Box>
