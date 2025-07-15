@@ -96,7 +96,7 @@ const sportsBets = createSlice({
       myBetsValuesChanged: true,
       myBets: [action.payload, ...state.myBets.slice(0, 9)],
     }),
-    startLiveBetsPoll: () => {},
+    startLiveSportsBetsPoll: () => {},
   },
 });
 
@@ -106,7 +106,7 @@ export const {
   getAllSportsBetsFailure,
   addNewBetByWS,
   addNewWSBetInMyBets,
-  startLiveBetsPoll,
+  startLiveSportsBetsPoll,
 } = sportsBets.actions;
 
 export default sportsBets.reducer;

@@ -2,7 +2,7 @@ import { call, fork, put, race, take, takeLatest } from 'redux-saga/effects';
 import { eventChannel } from 'redux-saga';
 import config from '../../../config/app.config';
 import notify from '../../../helpers/notify.helpers';
-import { addNewBetByWS, startLiveBetsPoll } from './sportsBets.redux';
+import { addNewBetByWS, startLiveSportsBetsPoll } from './sportsBets.redux';
 import socketOps from '../../../utils/SocketOps';
 
 function connect() {
@@ -46,12 +46,12 @@ function* socketWorker(action) {
     yield fork(read, socket, action.payload);
   } catch (error) {
     notify('ERROR', error.message);
-    yield put(startLiveBetsPoll());
+    yield put(startLiveSportsBetsPoll());
   }
 }
 
 function* liveBetsSocketWatcher() {
-  yield takeLatest(startLiveBetsPoll.type, socketWorker);
+  yield takeLatest(startLiveSportsBetsPoll.type, socketWorker);
 }
 
 export default liveBetsSocketWatcher;

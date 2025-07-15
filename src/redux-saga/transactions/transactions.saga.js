@@ -233,6 +233,7 @@ function* validateAddressWorker(action) {
               fiatAmount: action?.payload?.data?.withdrawalAmount,
               currency: 'USD',
             },
+            handleClose: action?.payload?.handleClose,
           })
         );
         action?.payload?.dispatch(setOpenAuthPopup(false));
@@ -250,6 +251,7 @@ function* withdrawalRequestWorker(action) {
     const result = yield getWithdrawRequest(action?.payload?.data);
     yield put(withdrawalRequestSuccess(result));
     openSuccessToaster({ message: translateLanguage('Withdrawrequestedsuccessfully') });
+    action?.payload?.handleClose();
   } catch (error) {
     yield put(withdrawalRequestFailure(error));
     openErrorToaster({ message: error?.message ?? translateLanguage('Widhrawrequestfailed') });
