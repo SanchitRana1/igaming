@@ -13,16 +13,30 @@ const { rankingItems } = vipPageTextContent.vipRankingContent;
 const uniqueCategories = [...new Set(rankingItems.map((item) => item.category).filter(Boolean))];
 
 // Build tabs with "All" first and then categories
+const formatCategoryForImage = (category) =>
+  category
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\w-]/g, '');
 const tabs = [
   {
     label: 'All',
     value: 0,
-    icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" />,
+    // icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="All" />,
   },
   ...uniqueCategories.map((category, index) => ({
     label: category,
     value: index + 1,
-    icon: <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="User" />,
+    icon: (
+      <img
+        src={`/assets/images/stock-images/rank-${formatCategoryForImage(category)}.webp`}
+        alt={category}
+        onError={(e) => {
+          e.currentTarget.onerror = null; // Prevent infinite loop
+          e.currentTarget.src = '/assets/images/stock-images/promotion-bg-icon.webp';
+        }}
+      />
+    ),
   })),
 ];
 
@@ -30,10 +44,9 @@ const tabPanels = tabs.map((tab) => {
   const category = tab.label === 'All' ? null : tab.label;
   return {
     value: tab.value,
-    content: <RankingTabContent category={category} />,
+    content: <RankingTabContent category={category?.toLowerCase()} />,
   };
 });
-console.log('tabPanels', tabPanels);
 
 const VIPRanking = () => {
   const { headingText } = vipPageTextContent.vipRankingContent;

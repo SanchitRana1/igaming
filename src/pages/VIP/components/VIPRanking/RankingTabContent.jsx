@@ -2,13 +2,13 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
-import StarStrokeIcon from '../../../../assets/icons/Star-Stroke';
+// import StarStrokeIcon from '../../../../assets/icons/Star-Stroke';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import vipPageTextContent from '../../constant';
 
 const RankingTabContent = ({ category }) => {
   const rankingItems = category
-    ? vipPageTextContent.vipRankingContent.rankingItems.filter((item) => item?.category === category)
+    ? vipPageTextContent.vipRankingContent.rankingItems.filter((item) => item?.category.toLowerCase() === category)
     : vipPageTextContent.vipRankingContent.rankingItems;
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -31,12 +31,12 @@ const RankingTabContent = ({ category }) => {
           {rankingItems?.map((item, index) => (
             <Box className="embla__slide" key={index}>
               <Box className="vip-card-box">
-                <Box className="ranking-icon-box">
+                {/* <Box className="ranking-icon-box">
                   <Box className="icon-box">
                     <StarStrokeIcon />
                   </Box>
                   <Box className="horizontal-line" />
-                </Box>
+                </Box> */}
 
                 <Box className={`vip-card ${category}-card`}>
                   <Typography className="label-text">{item.labelText}</Typography>
