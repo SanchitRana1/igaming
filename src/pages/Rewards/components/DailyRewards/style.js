@@ -69,6 +69,12 @@ const DailyRewardsWrapper = styled(Box)(({ theme }) => ({
               justifyContent: 'center',
               alignItems: 'center',
 
+              svg: {
+                width: '100%',
+                height: '100%',
+                fill: theme.palette.white.main,
+              },
+
               img: {
                 width: '100%',
                 height: '100%',

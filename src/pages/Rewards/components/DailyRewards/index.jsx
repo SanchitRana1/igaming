@@ -58,7 +58,7 @@ const DailyRewards = () => {
                       <Box key={i} className="daily-rewards-card">
                         <Box className="daily-rewards-card-body">
                           <Box className="img-box">
-                            <img src={`${imgPath}/level-chairman.svg`} alt="Calendar Icon" />
+                            <img src={`${imgPath}/treasure-img.webp`} alt="Calendar Icon" />
                           </Box>
                           <Box className="text-box">
                             <Typography variant="h5" className="title-text">

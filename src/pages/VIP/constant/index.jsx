@@ -43,19 +43,19 @@ const vipPageTextContent = {
         labelText: 'Bronze',
         amountText: '$10K',
         paraText: 'Wager amount',
-        listItems: ['Monthly Bonuses', 'Level Up Bonuses', 'Rakeback', 'Weekly Bonuses'],
+        listItems: ['Monthly Bonuses', 'Level-Up Bonuses', 'Rakeback', 'Weekly Bonuses'],
       },
       {
         labelText: 'Silver',
         amountText: '$50K',
         paraText: 'Wager amount',
-        listItems: ['Monthly Bonuses', 'Level Up Bonuses', 'Rakeback', 'Weekly Bonuses', 'Bonus Growth'],
+        listItems: ['Monthly Bonuses', 'Level-Up Bonuses', 'Rakeback', 'Weekly Bonuses', 'Bonus Growth'],
       },
       {
         labelText: 'Gold',
         amountText: '$100K',
         paraText: 'Wager amount',
-        listItems: ['Monthly Bonuses', 'Level Up Bonuses', 'Rakeback', 'Weekly Bonuses', 'Bonus Growth'],
+        listItems: ['Monthly Bonuses', 'Level-Up Bonuses', 'Rakeback', 'Weekly Bonuses', 'Bonus Growth'],
       },
       {
         labelText: 'Platinum I-III',
@@ -63,7 +63,7 @@ const vipPageTextContent = {
         paraText: 'Wager amount',
         listItems: [
           'Monthly Bonuses',
-          'Level Up Bonuses',
+          'Level-Up Bonuses',
           'Rakeback',
           'Weekly Bonuses',
           'Bonus Growth',

@@ -13,27 +13,27 @@ import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 const bonusesType = [
   {
     titleText: 'Daily Reward',
-    paraText: '',
+    paraText: 'Pending: $0.00',
     icon: <RewardDailyIcon />,
   },
   {
     titleText: 'Instant Rakeback',
-    paraText: '',
+    paraText: 'Pending: $0.00',
     icon: <RewardInstantIcon />,
   },
   {
     titleText: 'Daily Rakeback',
-    paraText: '',
+    paraText: 'Pending: $0.00',
     icon: <RewardDailyIcon />,
   },
   {
     titleText: 'Weekly Rakeback',
-    paraText: '',
+    paraText: 'Pending: $0.00',
     icon: <RewardWeeklyIcon />,
   },
   {
     titleText: 'Monthly Cashback',
-    paraText: '',
+    paraText: 'Pending: $0.00',
     icon: <RewardMonthlyIcon />,
   },
 ];
@@ -96,7 +96,7 @@ const RewardDropdown = () => {
 
         <Box className="bottom-btn-box">
           <CustomButton buttonType="tertiary" fullWidth>
-            View All
+            View All Rewards
           </CustomButton>
         </Box>
       </CustomMenu>

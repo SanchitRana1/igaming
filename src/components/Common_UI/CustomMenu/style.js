@@ -121,14 +121,14 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               padding: theme.spacing(0.5),
 
               svg: {
-                width: theme.spacing(1.25),
-                height: theme.spacing(1.25),
+                width: theme.spacing(1.5),
+                height: theme.spacing(1.5),
                 fill: theme.palette.secondary.main,
               },
 
               img: {
-                width: theme.spacing(1.25),
-                height: theme.spacing(1.25),
+                width: theme.spacing(1.5),
+                height: theme.spacing(1.5),
                 objectFit: 'contain',
                 objectPosition: 'center',
               },
@@ -221,9 +221,16 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               padding: theme.spacing(0.5),
 
               svg: {
-                width: theme.spacing(1.25),
-                height: theme.spacing(1.25),
+                width: theme.spacing(1.5),
+                height: theme.spacing(1.5),
                 fill: theme.palette.secondary.main,
+              },
+
+              img: {
+                width: theme.spacing(1.5),
+                height: theme.spacing(1.5),
+                objectFit: 'contain',
+                objectPosition: 'center',
               },
             },
 

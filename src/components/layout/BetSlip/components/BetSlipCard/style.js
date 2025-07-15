@@ -199,6 +199,40 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
+    '.empty-bet-slip-card': {
+      width: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: theme.spacing(1),
+
+      '.img-box': {
+        width: theme.spacing(6),
+        height: theme.spacing(6),
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        margin: 'auto',
+
+        img: {
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          objectPosition: 'center',
+          opacity: 0.65,
+          filter:
+            'brightness(0) saturate(100%) invert(74%) sepia(18%) saturate(4426%) hue-rotate(187deg) brightness(97%) contrast(80%)',
+        },
+      },
+
+      '.text': {
+        color: theme.palette.vistaBlue.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        textAlign: 'center',
+      },
+    },
+
     '&.multiple-bets': {
       backgroundColor: theme.palette.tertiary.main,
       borderRadius: theme.spacing(0.5, 0.5, 0, 0),
@@ -220,6 +254,19 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.bet-slip-card': {
+        '&::before': {
+          display: 'none',
+        },
+      },
+    },
+
+    '&.empty-bet-slip-bets': {
+      width: '100%',
+      margin: 'auto !important',
+
+      '&.multiple-bets': {
+        all: 'unset',
+
         '&::before': {
           display: 'none',
         },
