@@ -11,7 +11,6 @@ const RankingTabContent = ({ category }) => {
     ? vipPageTextContent.vipRankingContent.rankingItems.filter((item) => item?.category === category)
     : vipPageTextContent.vipRankingContent.rankingItems;
 
-  // console.log("rankingItems",{rankingItems, category})
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
   });
@@ -39,7 +38,7 @@ const RankingTabContent = ({ category }) => {
                   <Box className="horizontal-line" />
                 </Box>
 
-                <Box className="vip-card">
+                <Box className={`vip-card ${category}-card`}>
                   <Typography className="label-text">{item.labelText}</Typography>
                   <Typography className="amount-text">{item.amountText}</Typography>
                   <Typography className="para-text">{item.paraText}</Typography>
