@@ -1,3 +1,4 @@
+import { Box, Typography } from '@mui/material';
 import UserRankingCard from '../components/VIPRanking/UserRankingCard';
 import CircleCheckIcon from '../../../assets/icons/Circle-Check';
 import DepositIcon from '../../../assets/icons/Deposit';
@@ -613,63 +614,97 @@ const vipPageTextContent = {
         content:
           'This feature allows players to earn back a percentage of the house edge from every bet placed, win or lose. Rakeback starts at Bronze VIP.',
       },
-      // { id: 'panel2', title: 'What is a Reload? When can I claim the reload?', content: 'Content for Accordion 2' },
-      // { id: 'panel3', title: 'What is a VIP Rank up bonus?', content: 'Content for Accordion 3' },
-      // { id: 'panel4', title: 'Do my bonuses increase as I rank up?', content: 'Content for Accordion 4' },
-      // { id: 'panel5', title: 'When do I get a VIP Host?', content: 'Content for Accordion 5' },
-      // { id: 'panel6', title: 'What can my VIP host do for me?', content: 'Content for Accordion 6' },
       {
         id: 'panel7',
         title: 'What type of rewards and rakeback we offer?',
-        content: `Instant Rakeback
-        This type of reward occurs instantly after you place a bet and has no expiration date.
+        content: (
+          <>
+            <Box className="text-box">
+              <Typography variant="h6" className="heading-text">
+                Instant Rakeback
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                This type of reward occurs instantly after you place a bet and has no expiration date.
+              </Typography>
+            </Box>
 
-Daily Reload
-This bonus type is based on your previous day's wagering and is available daily at 12:30 am GMT. This bonus expires exactly 24 hours after it is released.
+            <Box className="text-box">
+              <Typography variant="h6" className="heading-text">
+                Daily Reload
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                This bonus type is based on your previous day&#39;s wagering and is available daily at 12:30 am GMT.
+                This bonus expires exactly 24 hours after it is released.
+              </Typography>
+            </Box>
 
-Daily Bonus
-Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
+            <Box className="text-box">
+              <Typography variant="h6" className="heading-text">
+                Daily Bonus
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                Weekly bonuses are based on your previous week&#39;s wagering and released every Thursday at 12:30 am
+                GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
+              </Typography>
+            </Box>
 
+            <Box className="text-box">
+              <Typography variant="h6" className="heading-text">
+                Weekly Bonus
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                Weekly bonuses are based on your previous week&#39;s wagering and released every Thursday at 12:30 am
+                GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
+              </Typography>
+            </Box>
 
-Weekly Bonus
-Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
+            <Box className="text-box">
+              <Typography variant="h6" className="heading-text">
+                Monthly Bonus
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                Monthly bonuses are based on your previous month&#39;s wagering and released on the second Thursday of
+                each month at 12:30 am GMT. Monthly bonuses expire 1 month exactly after they&#39;re released and cannot
+                be returned.
+              </Typography>
+            </Box>
 
+            <Box className="text-box">
+              <Typography variant="h6" className="heading-text">
+                Level-Up Bonus
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                An instant bonus type that you receive when you level up, for example leveling up from Gold 1 to Gold 2.
+                These bonuses do not expire.
+              </Typography>
+            </Box>
 
-Monthly Bonus
-Monthly bonuses are based on your previous month's wagering and released on the second Thursday of each month at 12:30 am GMT. Monthly bonuses expire 1 month exactly after they're released and cannot be returned.
-
-
-Level-Up Bonus
-An instant bonus type that you receive when you level up, for example leveling up from Gold 1 to Gold 2. These bonuses do not expire.
-
-
-Tier-Up Bonus
-An instant bonus type that you receive when you tier up, for example tier-ing up from Bronze 5 to Silver 1. These bonuses do not expire.
-`,
+            <Box className="text-box">
+              <Typography variant="h6" className="heading-text">
+                Tier-Up Bonus
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                An instant bonus type that you receive when you tier up, for example tier-ing up from Bronze 5 to Silver
+                1. These bonuses do not expire.
+              </Typography>
+            </Box>
+          </>
+        ),
       },
       {
         id: 'panel8',
         title: 'Do my bonuses increase as I rank up?',
-        content: `
-    Absolutely — as you climb through the VIP tiers, all your bonus rates and multipliers improve.
-    That includes enhanced rakeback, reload bonuses, lossback offers, and more!!
-  `,
+        content: `Absolutely — as you climb through the VIP tiers, all your bonus rates and multipliers improve. That includes enhanced rakeback, reload bonuses, lossback offers, and more!!`,
       },
       {
         id: 'panel9',
         title: 'When do I get a VIP host?',
-        content: `
- Once you reach Gold I, you’ll unlock access to our dedicated VIP Host service. Just reach out to our live support team, and they’ll connect you directly with your assigned host to elevate your experience.
-  `,
+        content: `Once you reach Gold I, you’ll unlock access to our dedicated VIP Host service. Just reach out to our live support team, and they’ll connect you directly with your assigned host to elevate your experience.`,
       },
       {
         id: 'panel10',
         title: 'What can my VIP host do for me?',
-        content: `
-    Your VIP Host is here to elevate your gameplay by recognizing your activity with tailored rewards.
-    From personalized bonuses and level-up guidance to reviewing your sports betting limits,
-    unlocking extra perks, and assisting with any issues on the platform — they’ve got you covered every step of the way.
-  `,
+        content: `Your VIP Host is here to elevate your gameplay by recognizing your activity with tailored rewards. From personalized bonuses and level-up guidance to reviewing your sports betting limits, unlocking extra perks, and assisting with any issues on the platform they’ve got you covered every step of the way.`,
       },
     ],
   },
