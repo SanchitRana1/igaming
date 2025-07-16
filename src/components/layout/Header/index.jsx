@@ -46,6 +46,14 @@ const Header = ({ className, onBetSlipToggle }) => {
         email: userData?.email,
         user_id: userData?.userId,
       });
+    } else {
+      window.Intercom('shutdown');
+      window.Intercom('boot', {
+        app_id: IntercomId,
+      });
+      // window.Intercom('update', {
+      //   hide_default_launcher: true
+      // })
     }
   }, [dispatch, token, userData]);
 
