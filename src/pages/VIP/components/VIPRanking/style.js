@@ -108,11 +108,165 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
             },
           },
         },
+
+        '&.freshman-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.freshman.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.freshman.main,
+              },
+            },
+          },
+        },
+
+        '&.bronze-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.bronze.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.bronze.main,
+              },
+            },
+          },
+        },
+
+        '&.silver-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.silver.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.silver.main,
+              },
+            },
+          },
+        },
+
+        '&.gold-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.gold.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.gold.main,
+              },
+            },
+          },
+        },
+
+        '&.platinum-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.platinum.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.platinum.main,
+              },
+            },
+          },
+        },
+
+        '&.diamond-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.diamond.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.diamond.main,
+              },
+            },
+          },
+        },
+
+        '&.sapphire-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.sapphire.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.sapphire.main,
+              },
+            },
+          },
+        },
+
+        '&.obsidian-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.obsidian.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.obsidian.main,
+              },
+            },
+          },
+        },
+
+        '&.ranger-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.ranger.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.ranger.main,
+              },
+            },
+          },
+        },
+
+        '&.warrior-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.warrior.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.warrior.main,
+              },
+            },
+          },
+        },
+
+        '&.royal-card': {
+          '.label-text': {
+            backgroundColor: theme.palette.royal.main,
+          },
+
+          '.list-items': {
+            '.list-text': {
+              svg: {
+                fill: theme.palette.royal.main,
+              },
+            },
+          },
+        },
       },
 
       '.embla': {
         '--embla-slide-number': 'calc(100% / 4)',
-        '--embla-slide-gap': theme.spacing(1),
+        '--embla-slide-gap': theme.spacing(0.5),
         width: '100%',
         borderRadius: theme.spacing(0.5),
         overflow: 'hidden',
@@ -142,7 +296,7 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
       '.vip-ranking-wrap': {
         '.embla': {
           '--embla-slide-number': 'calc(100% / 3)',
-          '--embla-slide-gap': theme.spacing(0.75),
+          '--embla-slide-gap': theme.spacing(0.5),
         },
       },
     },

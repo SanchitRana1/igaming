@@ -132,6 +132,50 @@ const theme = createTheme({
       main: 'rgb(0, 0, 0)',
       mainOpacity: '0, 0, 0',
     },
+    freshman: {
+      main: 'rgb(138, 146, 168)',
+      mainOpacity: '138, 146, 168',
+    },
+    bronze: {
+      main: 'rgb(161, 96, 32)',
+      mainOpacity: '161, 96, 32',
+    },
+    silver: {
+      main: 'rgb(193, 207, 231)',
+      mainOpacity: '193, 207, 231',
+    },
+    gold: {
+      main: 'rgb(255, 192, 53)',
+      mainOpacity: '255, 192, 53',
+    },
+    platinum: {
+      main: 'rgb(229, 228, 226)',
+      mainOpacity: '229, 228, 226',
+    },
+    diamond: {
+      main: 'rgb(129, 220, 255)',
+      mainOpacity: '129, 220, 255',
+    },
+    sapphire: {
+      main: 'rgb(201, 142, 255)',
+      mainOpacity: '201, 142, 255',
+    },
+    obsidian: {
+      main: 'rgb(234, 51, 60)',
+      mainOpacity: '234, 51, 60',
+    },
+    ranger: {
+      main: 'rgb(213, 99, 222)',
+      mainOpacity: '213, 99, 222',
+    },
+    warrior: {
+      main: 'rgb(255, 67, 150)',
+      mainOpacity: '255, 67, 150',
+    },
+    royal: {
+      main: 'rgb(255, 183, 98)',
+      mainOpacity: '255, 183, 98',
+    },
     gradient: {
       sidebarBg: '',
     },

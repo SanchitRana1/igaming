@@ -8,21 +8,22 @@ const TableWrapper = styled(Box)(({ theme }) => ({
       '--table-border-radius': theme.spacing(0.25),
       backgroundColor: theme.palette.oxfordBlue.main,
       backgroundImage: 'none !important',
-      borderRadius: 'var(--table-border-radius)',
+      borderRadius: `calc(var(--table-border-radius) + ${theme.spacing(0.125)})`,
       overflow: 'hidden',
+      padding: theme.spacing(0.125, 0.25),
 
       '.MuiTable-root': {
-        backgroundColor: theme.palette.cetaceanBlue.main,
+        backgroundColor: 'transparent',
         borderSpacing: theme.spacing(0, 0.125),
 
         '.MuiTableRow-root': {
           '.MuiTableCell-root': {
-            backgroundColor: theme.palette.cetaceanBlue.main,
+            backgroundColor: `rgba(${theme.palette.cetaceanBlue.mainOpacity}, 0.85)`,
           },
 
           '&:nth-child(even)': {
             '.MuiTableCell-root': {
-              backgroundColor: theme.palette.oxfordBlue.main,
+              backgroundColor: `rgba(${theme.palette.cetaceanBlue.mainOpacity}, 0.65)`,
             },
           },
         },
@@ -41,7 +42,7 @@ const TableWrapper = styled(Box)(({ theme }) => ({
           padding: theme.spacing(1),
 
           '&.MuiTableCell-head': {
-            backgroundColor: theme.palette.primary.dark,
+            backgroundColor: theme.palette.oxfordBlue.main,
             fontWeight: 500,
           },
 

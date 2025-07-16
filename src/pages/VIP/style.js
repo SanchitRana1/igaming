@@ -9,7 +9,7 @@ const VIPWrapper = styled(Box)(({ theme }) => ({
 
       '.vip-wrap': {
         '.landing-simple-banner-wrapper': {
-          margin: theme.spacing(0, 0, 2),
+          margin: theme.spacing(0, 0, 0.7),
 
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
@@ -27,7 +27,7 @@ const VIPWrapper = styled(Box)(({ theme }) => ({
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(27.125),
+                  maxWidth: theme.spacing(20),
                   margin: `${theme.spacing(1.875)} ${theme.spacing(4.375)} ${theme.spacing(1.25)} auto}`,
                 },
               },

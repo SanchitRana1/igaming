@@ -7,7 +7,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
   justifyContent: 'flex-start',
   alignItems: 'flex-start',
   gap: theme.spacing(1.25),
-  padding: theme.spacing(4.375, 0),
+  padding: theme.spacing(2.5, 0),
 
   '.card-img-box': {
     width: theme.spacing(7),
@@ -130,6 +130,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
     fontWeight: 400,
     lineHeight: 1.4,
   },
+
   [theme.breakpoints.down('lg')]: {},
 
   [theme.breakpoints.down('md')]: {
