@@ -19,7 +19,7 @@ function subscribe(socket) {
         return emitter(addNewBetByWS(data));
       }
     };
-    socket.on('player_live_bets', updateBets);
+    socket.on('player_live_sb_bets', updateBets);
     return () => {};
   });
 }
@@ -50,8 +50,8 @@ function* socketWorker(action) {
   }
 }
 
-function* liveBetsSocketWatcher() {
+function* liveSportsBetsSocketWatcher() {
   yield takeLatest(startLiveSportsBetsPoll.type, socketWorker);
 }
 
-export default liveBetsSocketWatcher;
+export default liveSportsBetsSocketWatcher;
