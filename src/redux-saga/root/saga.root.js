@@ -26,6 +26,7 @@ import twoFactorAuthWatcher from '../twoFactorSetting/setting.saga';
 import notificationWatcher from '../notifications/notifications.saga';
 import transactionwatcher from '../transactions/transactions.saga';
 import promotionsWatcher from '../promotions/promotions.saga';
+import liveSportsBetsSocketWatcher from '../sportsbook/sportsBets/ws';
 
 export default function* rootSaga() {
   yield all([
@@ -56,5 +57,6 @@ export default function* rootSaga() {
     notificationWatcher(),
     transactionwatcher(),
     promotionsWatcher(),
+    liveSportsBetsSocketWatcher(),
   ]);
 }

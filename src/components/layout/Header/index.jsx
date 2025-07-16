@@ -21,6 +21,7 @@ import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 import { customGameId } from './constant';
 import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
+import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 
 const Header = ({ className, onBetSlipToggle }) => {
   const theme = useTheme();
@@ -34,10 +35,17 @@ const Header = ({ className, onBetSlipToggle }) => {
   const token = !!authToken;
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
+  const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
 
   useEffect(() => {
     if (token && userData?.id) {
       dispatch(pusherStart(userData?.id));
+      window.Intercom('boot', {
+        app_id: IntercomId,
+        name: userData?.username,
+        email: userData?.email,
+        user_id: userData?.userId,
+      });
     }
   }, [dispatch, token, userData]);
 
@@ -93,6 +101,7 @@ const Header = ({ className, onBetSlipToggle }) => {
       }
     });
     dispatch(startLiveBetsPoll());
+    dispatch(startLiveSportsBetsPoll());
 
     // return () => removeEventListener('message', () => {})
   }, []);
