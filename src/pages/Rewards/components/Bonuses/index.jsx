@@ -15,7 +15,7 @@ import BonusesWrapper from './style';
 const Bonuses = () => {
   const bonusesType = [
     {
-      titleText: 'Daily Reward',
+      titleText: 'Daily Bonus',
       paraText: 'Claim exciting rewards every day just by logging in and playing!',
       icon: <RewardDailyIcon />,
     },
@@ -25,17 +25,17 @@ const Bonuses = () => {
       icon: <RewardInstantIcon />,
     },
     {
-      titleText: 'Daily Rakeback',
+      titleText: 'Daily Bonus',
       paraText: 'Earn back a share of your daily bets and boost your balance every day.',
       icon: <RewardDailyIcon />,
     },
     {
-      titleText: 'Weekly Rakeback',
+      titleText: 'Weekly Bonus',
       paraText: 'Enjoy consistent returns on your gameplay with weekly cashback rewards.',
       icon: <RewardWeeklyIcon />,
     },
     {
-      titleText: 'Monthly Cashback',
+      titleText: 'Monthly Bonus',
       paraText: 'Play more, earn more—get a lump-sum cashback every month based on your activity.',
       icon: <RewardMonthlyIcon />,
     },

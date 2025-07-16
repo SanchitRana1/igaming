@@ -31,6 +31,10 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
               fontSize: theme.spacing(0.875),
               fontWeight: 400,
               lineHeight: 1.4,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              gap: theme.spacing(0.5),
             },
 
             '.amount-text': {
@@ -38,6 +42,7 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
               fontSize: theme.spacing(1.125),
               fontWeight: 600,
               lineHeight: 1.4,
+              marginTop: theme.spacing(0.25),
             },
           },
         },
@@ -87,37 +92,38 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
               fontSize: theme.spacing(1.125),
               fontWeight: 600,
               lineHeight: 1.4,
-            },
-          },
-
-          '.info-icon-box': {
-            width: theme.spacing(1),
-            minWidth: theme.spacing(1),
-            height: theme.spacing(1),
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-
-            svg: {
-              width: '100%',
-              height: '100%',
-              fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
-            },
-
-            img: {
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              objectPosition: 'center',
-              opacity: '0.75',
-              filter:
-                'brightness(0) saturate(100%) invert(100%) sepia(2%) saturate(66%) hue-rotate(125deg) brightness(117%) contrast(87%)',
+              marginTop: theme.spacing(0.25),
             },
           },
         },
 
+        '.info-icon-box': {
+          width: theme.spacing(1),
+          minWidth: theme.spacing(1),
+          height: theme.spacing(1),
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          svg: {
+            width: '100%',
+            height: '100%',
+            fill: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+          },
+
+          img: {
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            objectPosition: 'center',
+            opacity: '0.75',
+            filter:
+              'brightness(0) saturate(100%) invert(100%) sepia(2%) saturate(66%) hue-rotate(125deg) brightness(117%) contrast(87%)',
+          },
+        },
+
         '.embla': {
-          '--embla-slide-number': 'calc(100% / 7)',
+          '--embla-slide-number': 'calc(100% / 6)',
           '--embla-slide-gap': theme.spacing(0.25),
           width: '100%',
           borderRadius: theme.spacing(0.375),

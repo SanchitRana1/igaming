@@ -17,7 +17,7 @@ const RaceSection = () => {
             $20,000
           </Typography>
           <Typography variant="h6" className="subtitle-text">
-            Weekly Raffle
+            Weekly Races
           </Typography>
         </Box>
 

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import OtherBonusesTooltipWrapper from './style';
+import ClaimedBonusesTooltipWrapper from './style';
 
-const OtherBonusesTooltip = () => {
+const ClaimedBonusesTooltip = () => {
   console.log();
 
   return (
-    <OtherBonusesTooltipWrapper className="other-bonuses-tooltip-wrapper">
+    <ClaimedBonusesTooltipWrapper className="claimed-bonuses-tooltip-wrapper">
       <Typography variant="h6" className="title-text">
         Bonuses from:
       </Typography>
@@ -17,8 +17,8 @@ const OtherBonusesTooltip = () => {
         <Typography className="list-text">Raffles</Typography>
         <Typography className="list-text">Keys</Typography>
       </Box>
-    </OtherBonusesTooltipWrapper>
+    </ClaimedBonusesTooltipWrapper>
   );
 };
 
-export default OtherBonusesTooltip;
+export default ClaimedBonusesTooltip;
