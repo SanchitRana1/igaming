@@ -1,7 +1,7 @@
 import { Box, styled } from '@mui/material';
 
-const OtherBonusesTooltipWrapper = styled(Box)(({ theme }) => ({
-  '&.other-bonuses-tooltip-wrapper': {
+const ClaimedBonusesTooltipWrapper = styled(Box)(({ theme }) => ({
+  '&.claimed-bonuses-tooltip-wrapper': {
     minWidth: theme.spacing(12),
 
     '.title-text': {
@@ -30,4 +30,4 @@ const OtherBonusesTooltipWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default OtherBonusesTooltipWrapper;
+export default ClaimedBonusesTooltipWrapper;

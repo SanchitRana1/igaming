@@ -11,7 +11,7 @@ import {
   usePrevNextButtons,
 } from '../../../../components/Common_Sections/GamesSliderSection/components/EmblaArrowButtons';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
-import OtherBonusesTooltip from './components/OtherBonusesTooltip';
+import OtherBonusesTooltip from './components/ClaimedBonusesTooltip';
 import ClaimedRewardsWrapper from './style';
 
 const ClaimedRewards = () => {
@@ -22,6 +22,7 @@ const ClaimedRewards = () => {
     'Weekly Bonuses',
     'Monthly Bonuses',
     'Level-Up Bonuses',
+    'Other Bonuses',
   ];
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -61,6 +62,11 @@ const ClaimedRewards = () => {
                         <Box className="text-box">
                           <Typography variant="body1" className="label-text">
                             {label}
+                            <CustomTooltip title={<OtherBonusesTooltip />}>
+                              <Box className="info-icon-box">
+                                <InfoIcon className="info-icon" />
+                              </Box>
+                            </CustomTooltip>
                           </Typography>
                           <Typography variant="h6" className="amount-text">
                             $0.00
@@ -73,7 +79,7 @@ const ClaimedRewards = () => {
               </Box>
             </Box>
 
-            <Box className="other-bonuses-box">
+            {/* <Box className="other-bonuses-box">
               <Box className="text-box">
                 <Typography variant="body1" className="label-text">
                   Other Bonuses
@@ -87,7 +93,7 @@ const ClaimedRewards = () => {
                   $0.00
                 </Typography>
               </Box>
-            </Box>
+            </Box> */}
           </Box>
         </Box>
       </Box>
