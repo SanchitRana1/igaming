@@ -477,6 +477,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Betski Ranger',
+        single: true,
       },
       {
         labelText: 'Betski Warrior',
@@ -496,6 +497,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Betski Warrior',
+        single: true,
       },
       {
         labelText: 'Betski Royal',
@@ -515,6 +517,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Betski Royal',
+        single: true,
       },
     ],
   },
