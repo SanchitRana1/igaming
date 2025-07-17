@@ -22,6 +22,7 @@ const ClaimedRewards = () => {
     'Weekly Bonuses',
     'Monthly Bonuses',
     'Level-Up Bonuses',
+    'Tier-Up Bonuses',
     'Other Bonuses',
   ];
 

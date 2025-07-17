@@ -7,6 +7,7 @@ import {
   getCashoutStart,
   // getCashoutStart,
   getMyBetsStart,
+  startPoll,
 } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 import { BET_STATUS, BET_SETTLEMENT_STATUS } from '../../../../utils/constants';
 import { compareInString } from '../../../../helpers/helper';
@@ -86,6 +87,30 @@ const OpenBets = () => {
       }
     };
   }, [observerTarget, dispatch, error, openBetsCount, openBets]);
+
+  useEffect(() => {
+    if (!openBets?.length) return;
+
+    openBets.forEach((transaction) => {
+      transaction?.Bets?.forEach((bet) => {
+        const betDetails = {
+          matchId: bet?.matchId,
+          sportId: bet?.sportId,
+          tournamentId: bet?.tournamentId,
+          marketId: bet?.marketId,
+          outcomeId: bet?.outcomeId,
+          providerOutcomeId: bet?.providerOutcomeId,
+          specialBetValue: bet?.specialBetValue,
+          matchMarketId: bet?.matchMarketId,
+          // Add more fields if your socket needs them
+        };
+
+        if (betDetails.matchId && betDetails.marketId && betDetails.outcomeId) {
+          dispatch(startPoll({ betDetails }));
+        }
+      });
+    });
+  }, [openBets]);
 
   return (
     <OpenBetsCardWrapper className="open-bets-card-wrapper">
