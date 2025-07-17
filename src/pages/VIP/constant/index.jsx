@@ -420,6 +420,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Diamond',
+        single: true,
       },
       {
         labelText: 'Sapphire',
@@ -439,6 +440,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Sapphire',
+        single: true,
       },
       {
         labelText: 'Obsidian',
@@ -458,6 +460,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Obsidian',
+        single: true,
       },
       {
         labelText: 'Betski Ranger',
@@ -477,6 +480,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Betski Ranger',
+        single: true,
       },
       {
         labelText: 'Betski Warrior',
@@ -496,6 +500,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Betski Warrior',
+        single: true,
       },
       {
         labelText: 'Betski Royal',
@@ -515,6 +520,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Betski Royal',
+        single: true,
       },
     ],
   },

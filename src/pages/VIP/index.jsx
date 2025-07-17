@@ -11,6 +11,7 @@ import FAQSection from '../../components/Common_Sections/FAQSection';
 import vipPageTextContent from './constant';
 import VIPWrapper from './style';
 import useAuthHooks from '../../components/layout/Header/hooks/useAuthHooks';
+import useVip from './hooks/useVip';
 
 const VIPPage = () => {
   const { characterImgSrc, bgImgSrc, titleText, paraText, btnText, customContent } =
@@ -22,6 +23,9 @@ const VIPPage = () => {
     : { titleText, paraText, btnText };
   const navigate = useNavigate();
   const { handleOpen } = useAuthHooks();
+  const { allVipRanks, vipUser } = useSelector((state) => state.vip);
+  const { data } = useVip(allVipRanks, vipUser);
+  console.log(data);
 
   return (
     <VIPWrapper className="vip-wrapper">
