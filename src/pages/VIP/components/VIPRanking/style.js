@@ -9,6 +9,121 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
     margin: `${theme.spacing(0)} auto`,
 
     '.vip-ranking-wrap': {
+      '.single-vip-card': {
+        width: '100%',
+        backgroundColor: theme.palette.oxfordBlue.main,
+        borderRadius: theme.spacing(0.5),
+        flexGrow: 1,
+        display: 'grid',
+        gridTemplateColumns: 'repeat(12, 1fr)',
+        gap: theme.spacing(1),
+        padding: theme.spacing(1.25),
+
+        '.list-text-box': {
+          gridColumnStart: '1',
+          gridColumnEnd: '4',
+
+          '.label-text': {
+            width: 'fit-content',
+            backgroundColor: theme.palette.caribbeanGreen.main,
+            borderRadius: theme.spacing(0.375),
+            color: theme.palette.cetaceanBlue.main,
+            fontSize: theme.spacing(0.75),
+            fontWeight: 500,
+            lineHeight: 1.4,
+            padding: theme.spacing(0.25, 0.5),
+            marginBottom: theme.spacing(0.75),
+          },
+
+          '.amount-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(1.75),
+            fontWeight: 600,
+            lineHeight: 1.4,
+            marginBottom: theme.spacing(0.25),
+          },
+
+          '.para-text': {
+            color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+          },
+
+          '.list-items': {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: theme.spacing(0.5),
+            marginTop: theme.spacing(0.75),
+
+            '.list-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              lineHeight: 1.4,
+              display: 'flex',
+              justifyContent: 'flex-start',
+              alignItems: 'flex-start',
+              gap: theme.spacing(0.75),
+
+              svg: {
+                width: theme.spacing(1.25),
+                minWidth: theme.spacing(1.25),
+                height: theme.spacing(1.25),
+                fill: theme.palette.caribbeanGreen.main,
+              },
+            },
+          },
+        },
+
+        '.extra-content-box': {
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          flexDirection: 'column',
+          gap: theme.spacing(1),
+          gridColumnStart: '5',
+          gridColumnEnd: '13',
+
+          '.img-box': {
+            '--img-box-width': theme.spacing(22),
+            width: 'var(--img-box-width)',
+            minWidth: 'var(--img-box-width)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginLeft: 'auto',
+
+            img: {
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              objectPosition: 'center',
+            },
+          },
+
+          '.text-box': {
+            width: '100%',
+
+            '.title-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(1.75),
+              fontWeight: 600,
+              lineHeight: 1.4,
+              marginBottom: theme.spacing(0.25),
+            },
+
+            '.subtitle-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              lineHeight: 1.4,
+            },
+          },
+        },
+      },
+
       '.vip-card-box': {
         width: '100%',
         height: '100%',
@@ -108,157 +223,157 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
             },
           },
         },
+      },
 
-        '&.freshman-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.freshman.main,
-          },
+      '.freshman-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.freshman.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.freshman.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.freshman.main,
             },
           },
         },
+      },
 
-        '&.bronze-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.bronze.main,
-          },
+      '.bronze-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.bronze.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.bronze.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.bronze.main,
             },
           },
         },
+      },
 
-        '&.silver-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.silver.main,
-          },
+      '.silver-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.silver.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.silver.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.silver.main,
             },
           },
         },
+      },
 
-        '&.gold-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.gold.main,
-          },
+      '.gold-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.gold.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.gold.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.gold.main,
             },
           },
         },
+      },
 
-        '&.platinum-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.platinum.main,
-          },
+      '.platinum-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.platinum.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.platinum.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.platinum.main,
             },
           },
         },
+      },
 
-        '&.diamond-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.diamond.main,
-          },
+      '.diamond-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.diamond.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.diamond.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.diamond.main,
             },
           },
         },
+      },
 
-        '&.sapphire-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.sapphire.main,
-          },
+      '.sapphire-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.sapphire.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.sapphire.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.sapphire.main,
             },
           },
         },
+      },
 
-        '&.obsidian-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.obsidian.main,
-          },
+      '.obsidian-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.obsidian.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.obsidian.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.obsidian.main,
             },
           },
         },
+      },
 
-        '&.ranger-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.ranger.main,
-          },
+      '.ranger-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.ranger.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.ranger.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.ranger.main,
             },
           },
         },
+      },
 
-        '&.warrior-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.warrior.main,
-          },
+      '.warrior-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.warrior.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.warrior.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.warrior.main,
             },
           },
         },
+      },
 
-        '&.royal-card': {
-          '.label-text': {
-            backgroundColor: theme.palette.royal.main,
-          },
+      '.royal-card': {
+        '.label-text': {
+          backgroundColor: theme.palette.royal.main,
+        },
 
-          '.list-items': {
-            '.list-text': {
-              svg: {
-                fill: theme.palette.royal.main,
-              },
+        '.list-items': {
+          '.list-text': {
+            svg: {
+              fill: theme.palette.royal.main,
             },
           },
         },

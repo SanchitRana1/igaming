@@ -63,8 +63,8 @@ const RewardDropdown = () => {
         MenuListProps={{
           'aria-labelledby': 'common-menu-button',
         }}
-        transformOrigin={{ horizontal: 'center', vertical: 'top' }}
-        anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
+        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         classCustomMenu="rewards-dropdown-menu"
       >
         <MenuItem onClick={handleClose}>
