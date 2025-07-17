@@ -27,6 +27,7 @@ import notificationWatcher from '../notifications/notifications.saga';
 import transactionwatcher from '../transactions/transactions.saga';
 import promotionsWatcher from '../promotions/promotions.saga';
 import liveSportsBetsSocketWatcher from '../sportsbook/sportsBets/ws';
+import openBetsSocketWatcher from '../sportsbook/myBets/myBetsSocket.saga';
 
 export default function* rootSaga() {
   yield all([
@@ -58,5 +59,6 @@ export default function* rootSaga() {
     transactionwatcher(),
     promotionsWatcher(),
     liveSportsBetsSocketWatcher(),
+    openBetsSocketWatcher(),
   ]);
 }
