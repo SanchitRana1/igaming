@@ -420,6 +420,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Diamond',
+        single: true,
       },
       {
         labelText: 'Sapphire',
@@ -439,6 +440,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Sapphire',
+        single: true,
       },
       {
         labelText: 'Obsidian',
@@ -458,6 +460,7 @@ const vipPageTextContent = {
         ],
         usersToClaimPrizes: 10,
         category: 'Obsidian',
+        single: true,
       },
       {
         labelText: 'Betski Ranger',

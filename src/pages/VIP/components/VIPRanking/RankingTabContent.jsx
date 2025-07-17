@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -26,8 +25,7 @@ const RankingTabContent = ({ category }) => {
     },
     [wheelGesturePlugin]
   );
-
-  return rankingItems?.length === 1 && rankingItems[0]?.single !== true ? (
+  return rankingItems?.length === 1 && rankingItems[0]?.single === true ? (
     <Box className="vip-card-box">
       {rankingItems?.map((item, index) => (
         <Box className={`single-vip-card ${item.category?.toLowerCase()}-card`} key={index}>
