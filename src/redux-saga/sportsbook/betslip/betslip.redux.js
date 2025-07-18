@@ -278,7 +278,6 @@ const betslipSlice = createSlice({
       // }
       const newOutcome = action.payload?.data || null;
       const matchId = action.payload?.matchId || null;
-
       for (let betIndex = 0; betIndex < state.bets.length; betIndex += 1) {
         const bet = { ...state.bets[betIndex] };
 
@@ -291,8 +290,10 @@ const betslipSlice = createSlice({
         if (
           newOutcome &&
           newOutcome.matchId === bet.matchId &&
-          newOutcome.matchMarketId === bet.matchMarketId &&
-          newOutcome.marketId === bet.marketId &&
+          // eslint-disable-next-line eqeqeq
+          newOutcome.matchMarketId == bet.matchMarketId &&
+          // eslint-disable-next-line eqeqeq
+          newOutcome.marketId == bet.marketId &&
           newOutcome.outcomeId === bet.outcomeId &&
           newOutcome.providerOutcomeId === bet.providerOutcomeId &&
           newOutcome.specialBetValue === bet.specialBetValue

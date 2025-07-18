@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import TableWrapper from './style';
 
-const CustomTable = ({ columns = [], data = [], stickyHeader, loading }) => {
+const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClick }) => {
   console.log();
 
   return (
@@ -46,8 +46,8 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading }) => {
             </TableHead>
             <TableBody>
               {data.length > 0 ? (
-                data.map((row) => (
-                  <TableRow key={row}>
+                data.map((row, index) => (
+                  <TableRow key={row} onClick={() => onRowClick && onRowClick(row, index)}>
                     {columns.map((column) => (
                       <TableCell key={column.id} align={column?.align || 'left'}>
                         {row[column.id] ?? '-'}
