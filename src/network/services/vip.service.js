@@ -23,3 +23,11 @@ export const fetchVipUserService = () =>
       cache: true,
     },
   });
+
+export const fetchVipSubcategoriesService = () =>
+  axiosInstanceService(METHOD_TYPES.get, 'vip/sub-category', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });

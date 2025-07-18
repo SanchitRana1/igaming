@@ -4,9 +4,14 @@ import {
 } from 'react';
 import {
   useDispatch,
+  useSelector,
   //  useSelector
 } from 'react-redux';
-import { fetchAllVipRanksStart, fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
+import {
+  fetchAllVipRanksStart,
+  fetchAllVipSubcategoriesStart,
+  fetchVipUserStart,
+} from '../../../redux-saga/vip/vip.redux';
 // import dayjs from 'dayjs';
 // import localizedFormat from 'dayjs/plugin/localizedFormat';
 // import utc from 'dayjs/plugin/utc';
@@ -14,27 +19,26 @@ import { fetchAllVipRanksStart, fetchVipUserStart } from '../../../redux-saga/vi
 // import { getCasinoTransactionStart, getUserTransactionStart } from '@reduxSaga/transactions/transactions.redux';
 // import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
 
-const useVip = (allVipRanks, vipUser) => {
-  // const useVip = (activeTab, setActiveTab, page, setPage) => {
-  //   const linkTabs = [
-  //     { label: 'Deposit', value: 3 },
-  //     { label: 'Withdraw', value: 4 },
-  //     { label: 'SportsBook', value: 0 },
-  //     { label: 'Casino', value: 'casino' },
-  //     { label: 'Bonus', value: 5 },
-  //   ];
-  const data = '';
+const useVip = () => {
   const dispatch = useDispatch();
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { allVipRanks, vipUser, allVipSubcategories, allVipSubcategoriesLoading, allVipRanksLoading, vipUserLoading } =
+    useSelector((state) => state.vip);
 
   useEffect(() => {
-    if (!allVipRanks) {
-      dispatch(fetchAllVipRanksStart());
-    }
-    if (!vipUser) {
-      dispatch(fetchVipUserStart());
+    if (isLoggedIn) {
+      if (!allVipRanks) {
+        dispatch(fetchAllVipRanksStart());
+      }
+      if (!allVipSubcategories) {
+        dispatch(fetchAllVipSubcategoriesStart());
+      }
+      if (!vipUser) {
+        dispatch(fetchVipUserStart());
+      }
     }
     // console.log("Inside VIP")
-  }, [allVipRanks, vipUser, dispatch]);
+  }, [allVipRanks, vipUser, allVipSubcategories, isLoggedIn]);
 
   //   const { userTransactionData, userTransactionLoading } = useSelector((state) => state.transaction);
 
@@ -160,7 +164,12 @@ const useVip = (allVipRanks, vipUser) => {
     // renderTransactionTypeList,
     // handleFilterClear,
     // isClearDisabled,
-    data,
+    allVipRanks,
+    vipUser,
+    allVipSubcategories,
+    allVipSubcategoriesLoading,
+    allVipRanksLoading,
+    vipUserLoading,
   };
 };
 
