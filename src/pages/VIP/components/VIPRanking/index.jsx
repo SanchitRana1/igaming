@@ -57,7 +57,9 @@ const VIPRanking = () => {
         <Box className="vip-ranking-wrap">
           <CustomHeading headingText={headingText} />
 
-          <CustomTabs tabs={tabs} tabPanels={tabPanels} defaultValue={0} useButtonTabs />
+          <Box className="ranking-tabs-box">
+            <CustomTabs tabs={tabs} tabPanels={tabPanels} defaultValue={0} useButtonTabs />
+          </Box>
         </Box>
       </Box>
     </VIPRankingWrapper>

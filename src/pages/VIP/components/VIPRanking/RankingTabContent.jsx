@@ -5,6 +5,12 @@ import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 // import StarStrokeIcon from '../../../../assets/icons/Star-Stroke';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import vipPageTextContent from '../../constant';
+import LevelOneIcon from '../../../../assets/icons/Level-One';
+// import LevelTwoIcon from '../../../../assets/icons/Level-Two';
+// import LevelThreeIcon from '../../../../assets/icons/Level-Three';
+// import LevelFourIcon from '../../../../assets/icons/Level-Four';
+// import LevelFiveIcon from '../../../../assets/icons/Level-Five';
+// import LevelSixIcon from '../../../../assets/icons/Level-Six';
 
 const RankingTabContent = ({ category }) => {
   const imgPath = '/assets/images/stock-images';
@@ -30,7 +36,12 @@ const RankingTabContent = ({ category }) => {
       {rankingItems?.map((item, index) => (
         <Box className={`single-vip-card ${item.category?.toLowerCase()}-card`} key={index}>
           <Box className="list-text-box">
-            <Typography className="label-text">{item.labelText}</Typography>
+            <Box className="label-wrap">
+              <Box className="icon-box">
+                <LevelOneIcon />
+              </Box>
+              <Typography className="label-text">{item.labelText}</Typography>
+            </Box>
             <Typography className="amount-text">{item.amountText}</Typography>
             <Typography className="para-text">{item.paraText}</Typography>
             <Box className="list-items">
@@ -44,17 +55,15 @@ const RankingTabContent = ({ category }) => {
           </Box>
 
           <Box className="extra-content-box">
+            <Box className="img-box">
+              <img src={`${imgPath}/vip-real-life-rewards-img.webp`} alt="Img" />
+            </Box>
+
             <Box className="text-box">
               <Typography className="title-text">Prize Title Text</Typography>
               <Typography className="subtitle-text">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-                industry&#39;s standard dummy text ever since the 1500s, when an unknown printer took a galley of type
-                and scrambled it to make a type specimen book.
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
               </Typography>
-            </Box>
-
-            <Box className="img-box">
-              <img src={`${imgPath}/vip-real-life-rewards-img.webp`} alt="Img" />
             </Box>
           </Box>
         </Box>
@@ -68,7 +77,12 @@ const RankingTabContent = ({ category }) => {
             <Box className="embla__slide" key={index}>
               <Box className="vip-card-box">
                 <Box className={`vip-card ${item.category?.toLowerCase()}-card`}>
-                  <Typography className="label-text">{item.labelText}</Typography>
+                  <Box className="label-wrap">
+                    <Box className="icon-box">
+                      <LevelOneIcon />
+                    </Box>
+                    <Typography className="label-text">{item.labelText}</Typography>
+                  </Box>
                   <Typography className="amount-text">{item.amountText}</Typography>
                   <Typography className="para-text">{item.paraText}</Typography>
                   <Box className="list-items">
