@@ -19,6 +19,26 @@ const vipPageTextContent = {
     customContent: <UserRankingCard />,
   },
 
+  welcomeBannerContent: {
+    titleText: 'The unrivalled VIP experience',
+    paraText:
+      'Our VIP program is crafted to cater to every kind of player, focusing on maximizing your rewards and delivering exceptional value with cumulative bonuses on every wager you place',
+    btnText: 'Sign Up',
+    characterImgSrc: `${imgPath}vip-banner-character-img-01.webp`,
+    bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,
+
+    customContent: <UserRankingCard />,
+  },
+
+  realLifePrizesBannerContent: {
+    headingText: 'Real Life Prizes',
+    titleText: 'Real Life Prizes',
+    paraText:
+      'Unlock ultra-luxury rewards through the VIP journey. The more you play, the closer you get to your dream lifestyle.',
+    characterImgSrc: `${imgPath}real-life-prizes-banner-character-img-01.webp`,
+    bgImgSrc: `${imgPath}real-life-prizes-banner-bg-img-01.webp`,
+  },
+
   vipStepsContent: [
     {
       labelText: 'Step 01',

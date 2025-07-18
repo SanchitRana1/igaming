@@ -9,6 +9,21 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
     margin: `${theme.spacing(0)} auto`,
 
     '.vip-ranking-wrap': {
+      '.ranking-tabs-box': {
+        '.tabs-wrapper': {
+          '.tabs-box': {
+            '.MuiTabs-root': {
+              '.MuiButtonBase-root.MuiTab-root': {
+                '.icon-box': {
+                  width: theme.spacing(1.5),
+                  height: theme.spacing(1.5),
+                },
+              },
+            },
+          },
+        },
+      },
+
       '.single-vip-card': {
         width: '100%',
         backgroundColor: theme.palette.oxfordBlue.main,
@@ -21,7 +36,30 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
         '.list-text-box': {
           gridColumnStart: '1',
-          gridColumnEnd: '4',
+          gridColumnEnd: '6',
+
+          '.label-wrap': {
+            width: 'fit-content',
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            gap: theme.spacing(0.75),
+            marginBottom: theme.spacing(0.75),
+          },
+
+          '.icon-box': {
+            width: theme.spacing(2),
+            height: theme.spacing(2),
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+
+            svg: {
+              width: '100%',
+              height: '100%',
+              fill: theme.palette.caribbeanGreen.main,
+            },
+          },
 
           '.label-text': {
             width: 'fit-content',
@@ -32,7 +70,6 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
             fontWeight: 500,
             lineHeight: 1.4,
             padding: theme.spacing(0.25, 0.5),
-            marginBottom: theme.spacing(0.75),
           },
 
           '.amount-text': {
@@ -51,8 +88,8 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
           },
 
           '.list-items': {
-            display: 'flex',
-            flexDirection: 'column',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, 1fr)',
             gap: theme.spacing(0.5),
             marginTop: theme.spacing(0.75),
 
@@ -79,21 +116,21 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
         '.extra-content-box': {
           width: '100%',
           height: '100%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          flexDirection: 'column',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(2, 1fr)',
           gap: theme.spacing(1),
-          gridColumnStart: '5',
+          gridColumnStart: '6',
           gridColumnEnd: '13',
 
           '.img-box': {
-            '--img-box-width': theme.spacing(22),
+            '--img-box-width': '100%',
             width: 'var(--img-box-width)',
             minWidth: 'var(--img-box-width)',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            marginLeft: 'auto',
+            gridColumnStart: '1',
+            gridColumnEnd: '2',
 
             img: {
               width: '100%',
@@ -105,6 +142,12 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
           '.text-box': {
             width: '100%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'flex-start',
+            flexDirection: 'column',
+            gridColumnStart: '2',
+            gridColumnEnd: '3',
 
             '.title-text': {
               color: theme.palette.white.main,
@@ -172,6 +215,29 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
         flexGrow: 1,
         padding: theme.spacing(1.25),
 
+        '.label-wrap': {
+          width: 'fit-content',
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          gap: theme.spacing(0.75),
+          marginBottom: theme.spacing(0.75),
+        },
+
+        '.icon-box': {
+          width: theme.spacing(2),
+          height: theme.spacing(2),
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          svg: {
+            width: '100%',
+            height: '100%',
+            fill: theme.palette.caribbeanGreen.main,
+          },
+        },
+
         '.label-text': {
           width: 'fit-content',
           backgroundColor: theme.palette.caribbeanGreen.main,
@@ -181,7 +247,6 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
           fontWeight: 500,
           lineHeight: 1.4,
           padding: theme.spacing(0.25, 0.5),
-          marginBottom: theme.spacing(0.75),
         },
 
         '.amount-text': {
@@ -227,14 +292,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.freshman-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.freshman.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.freshman.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.freshman.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -243,14 +316,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.bronze-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.bronze.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.bronze.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.bronze.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -259,14 +340,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.silver-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.silver.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.silver.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.silver.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -275,14 +364,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.gold-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.gold.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.gold.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.gold.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -291,14 +388,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.platinum-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.platinum.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.platinum.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.platinum.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -307,14 +412,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.diamond-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.diamond.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.diamond.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.diamond.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -323,14 +436,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.sapphire-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.sapphire.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.sapphire.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.sapphire.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -339,14 +460,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.obsidian-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.obsidian.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.obsidian.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.obsidian.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -355,14 +484,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.ranger-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.ranger.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.ranger.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.ranger.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -371,14 +508,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.warrior-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.warrior.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.warrior.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.warrior.main,
+                fill: 'var(--rank-color)',
               },
             },
           },
@@ -387,14 +532,22 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
       '.royal-card': {
         '&, .list-text-box': {
+          '--rank-color': theme.palette.royal.main,
+
+          '.icon-box': {
+            svg: {
+              fill: 'var(--rank-color)',
+            },
+          },
+
           '.label-text': {
-            backgroundColor: theme.palette.royal.main,
+            backgroundColor: 'var(--rank-color)',
           },
 
           '.list-items': {
             '.list-text': {
               svg: {
-                fill: theme.palette.royal.main,
+                fill: 'var(--rank-color)',
               },
             },
           },

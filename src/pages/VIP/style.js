@@ -8,33 +8,6 @@ const VIPWrapper = styled(Box)(({ theme }) => ({
       margin: `${theme.spacing(0)} auto`,
 
       '.vip-wrap': {
-        '.landing-simple-banner-wrapper': {
-          margin: theme.spacing(0, 0, 0.7),
-
-          '.landing-simple-banner-section': {
-            '.landing-simple-banner-wrap': {
-              '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 2.875),
-
-                '.bg-img-box': {
-                  height: '100%',
-                  backgroundPosition: 'right center',
-                },
-
-                '.text-box': {
-                  maxWidth: theme.spacing(35.75),
-                  padding: theme.spacing(4.375, 0),
-                },
-
-                '.img-box': {
-                  maxWidth: theme.spacing(20),
-                  margin: `${theme.spacing(1.875)} ${theme.spacing(4.375)} ${theme.spacing(1.25)} auto}`,
-                },
-              },
-            },
-          },
-        },
-
         '.vip-steps-grid-box': {
           '--vip-steps-grid-number': 3,
           '--vip-steps-grid-gap': theme.spacing(0.5),
@@ -97,21 +70,7 @@ const VIPWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {
     '.vip-page-wrap': {
       '.vip-section': {
-        '.vip-wrap': {
-          '.landing-simple-banner-wrapper': {
-            '.landing-simple-banner-section': {
-              '.landing-simple-banner-wrap': {
-                '.landing-simple-banner-box': {
-                  padding: theme.spacing(0, 2),
-
-                  '.img-box': {
-                    maxWidth: theme.spacing(14),
-                  },
-                },
-              },
-            },
-          },
-        },
+        '.vip-wrap': {},
       },
     },
   },
@@ -119,25 +78,7 @@ const VIPWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     '.vip-page-wrap': {
       '.vip-section': {
-        '.vip-wrap': {
-          '.landing-simple-banner-wrapper': {
-            '.landing-simple-banner-section': {
-              '.landing-simple-banner-wrap': {
-                '.landing-simple-banner-box': {
-                  padding: theme.spacing(0, 1.5),
-
-                  '.text-box': {
-                    padding: theme.spacing(2.5, 0, 1.5),
-                  },
-
-                  '.img-box': {
-                    maxWidth: theme.spacing(10),
-                  },
-                },
-              },
-            },
-          },
-        },
+        '.vip-wrap': {},
       },
     },
   },
@@ -145,25 +86,7 @@ const VIPWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     '.vip-page-wrap': {
       '.vip-section': {
-        '.vip-wrap': {
-          '.landing-simple-banner-wrapper': {
-            '.landing-simple-banner-section': {
-              '.landing-simple-banner-wrap': {
-                '.landing-simple-banner-box': {
-                  padding: theme.spacing(0, 1),
-
-                  '.text-box': {
-                    padding: theme.spacing(1, 0),
-                  },
-
-                  '.img-box': {
-                    maxWidth: theme.spacing(9),
-                  },
-                },
-              },
-            },
-          },
-        },
+        '.vip-wrap': {},
       },
     },
   },
