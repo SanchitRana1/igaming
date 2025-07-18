@@ -78,7 +78,8 @@ const myBetsSlice = createSlice({
           newOutcome &&
           newOutcome.matchId === bet.matchId &&
           newOutcome.matchMarketId === bet.matchMarketId &&
-          newOutcome.marketId === bet.marketId &&
+          // eslint-disable-next-line eqeqeq
+          newOutcome.marketId == bet.marketId &&
           newOutcome.outcomeId === bet.outcomeId &&
           newOutcome.providerOutcomeId === bet.providerOutcomeId &&
           newOutcome.specialBetValue === bet.specialBetValue

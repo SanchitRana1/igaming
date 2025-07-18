@@ -199,9 +199,11 @@ export const validatePlaceBetData = (
         throw new Error(bets?.[0].error);
       }
     }
-    if (!bets?.[0].status || `${bets?.[0].betStatus}` !== '1' || bets?.[0].marketStatus !== 'active') {
-      throw new Error('Selection include locked Bets');
-    }
+    // // eslint-disable-next-line no-debugger
+    // debugger
+    // if (!bets?.[0].status || `${bets?.[0].betStatus}` !== '1' || bets?.[0].marketStatus !== 'active') {
+    //   throw new Error('Selection include locked Bets');
+    // }
     const winAmount = new Decimal(Number(bets?.[0]?.odds)).times(Number(bets?.[0].stake));
     const error = validateLimits(
       { betStake: bets?.[0].stake, oddValue: bets?.[0]?.odds, winAmount: Number(winAmount) },
@@ -654,7 +656,8 @@ export const getOddData = (odd, socketData) => {
     }
   }
   if (socketData?.type !== 'betstop' && odd.matchId === socketData.matchId) {
-    if (odd.marketId === matchMarkets.marketId && odd.matchMarketId === matchMarkets.matchMarketId) {
+    // eslint-disable-next-line eqeqeq
+    if (odd.marketId == Number(matchMarkets.marketId) && odd.matchMarketId == matchMarkets.matchMarketId) {
       const outcomes = matchMarkets?.outcomes || [];
       for (let oddCount = 0; oddCount < outcomes.length; oddCount += 1) {
         const outcome = outcomes[oddCount];
@@ -670,6 +673,8 @@ export const getOddData = (odd, socketData) => {
             outcome.marketId = matchMarkets.marketId;
             outcome.matchMarketId = matchMarkets.matchMarketId;
             outcome.messageNumber = Number(outcome?.messageNumber || 0);
+            console.log('vfsdfsfsdf', outcome);
+
             return outcome;
           }
           return null;
