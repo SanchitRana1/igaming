@@ -29,6 +29,8 @@ const initialState = {
   allVipRanks: null,
   vipUserLoading: false,
   vipUser: null,
+  allVipSubcategoriesLoading: false,
+  allVipSubcategories: null,
 };
 
 const vipSlice = createSlice({
@@ -200,6 +202,19 @@ const vipSlice = createSlice({
       state.allVipRanksLoading = false;
     },
 
+    // Get all VIP subcategories
+    fetchAllVipSubcategoriesStart: (state) => {
+      state.allVipSubcategoriesLoading = true;
+    },
+    fetchAllVipSubcategoriesSuccess: (state, action) => {
+      state.allVipSubcategoriesLoading = false;
+      state.allVipSubcategories = action.payload?.allVipSubcategories;
+    },
+    fetchAllVipSubcategoriesFailure: (state) => {
+      state.allVipSubcategoriesLoading = false;
+    },
+
+    // Get all VIP user info
     fetchVipUserStart: (state) => {
       state.vipUserLoading = true;
     },
@@ -258,6 +273,9 @@ export const {
   fetchAllVipRanksStart,
   fetchAllVipRanksSuccess,
   fetchAllVipRanksFailure,
+  fetchAllVipSubcategoriesStart,
+  fetchAllVipSubcategoriesSuccess,
+  fetchAllVipSubcategoriesFailure,
   fetchVipUserStart,
   fetchVipUserSuccess,
   fetchVipUserFail,

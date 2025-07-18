@@ -66,10 +66,17 @@ import {
   fetchVipUserStart,
   fetchVipUserSuccess,
   fetchVipUserFail,
+  fetchAllVipSubcategoriesStart,
+  fetchAllVipSubcategoriesSuccess,
+  fetchAllVipSubcategoriesFailure,
 } from './vip.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
-import { fetchAllVipRanksService, fetchVipUserService } from '../../network/services/vip.service';
+import {
+  fetchAllVipRanksService,
+  fetchVipSubcategoriesService,
+  fetchVipUserService,
+} from '../../network/services/vip.service';
 
 function* depositWorker(action) {
   try {
@@ -324,6 +331,28 @@ function* fetchAllVipRanksWorker() {
   }
 }
 
+function* fetchAllVipSubcategoriesWorker() {
+  try {
+    const data = yield fetchVipSubcategoriesService();
+    // console.log("data",data)
+    if (data) {
+      yield put(
+        fetchAllVipSubcategoriesSuccess({
+          allVipSubcategories: data.rows,
+        })
+      );
+    }
+    if (data?.errors) {
+      // removeAuthToken();
+      yield put(fetchAllVipSubcategoriesFailure());
+    }
+  } catch (error) {
+    // removeAuthToken();
+    yield put(fetchAllVipSubcategoriesFailure());
+    notifyError(error);
+  }
+}
+
 function* fetchVipUserWorker() {
   try {
     // console.log("InsidefetchAllVipRanksWorker" )
@@ -363,6 +392,7 @@ function* vipWatcher() {
   yield takeLatest(depositTipStart.type, depositTipWorker);
 
   yield takeLatest(fetchAllVipRanksStart.type, fetchAllVipRanksWorker);
+  yield takeLatest(fetchAllVipSubcategoriesStart.type, fetchAllVipSubcategoriesWorker);
   yield takeLatest(fetchVipUserStart.type, fetchVipUserWorker);
 }
 

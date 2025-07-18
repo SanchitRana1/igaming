@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import { useSelector } from 'react-redux';
+// import { useSelector } from 'react-redux';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import WelcomeBanner from './components/WelcomeBanner';
 import VIPRanking from './components/VIPRanking';
@@ -14,9 +14,19 @@ import VIPWrapper from './style';
 
 const VIPPage = () => {
   const { headingText, faqAccordionData } = vipPageTextContent.faqTextContent;
-  const { allVipRanks, vipUser } = useSelector((state) => state.vip);
-  const { data } = useVip(allVipRanks, vipUser);
-  console.log(data);
+  // const { isLoggedIn } = useSelector((state) => state.auth);
+  // const bannerProps = isLoggedIn
+  //   ? { customContent } // If logged in, pass customContent
+  //   : { titleText, paraText, btnText };
+  // const navigate = useNavigate();
+  // const { handleOpen } = useAuthHooks();
+  // const { allVipRanks, vipUser, allVipSubcategories, allVipSubcategoriesLoading,  allVipRanksLoading, vipUserLoading} = useSelector((state) => state.vip);
+  const {
+    allVipRanks,
+    //  vipUser,
+    allVipSubcategories,
+    //  allVipSubcategoriesLoading,  allVipRanksLoading, vipUserLoading
+  } = useVip();
 
   return (
     <VIPWrapper className="vip-wrapper">
@@ -44,7 +54,7 @@ const VIPPage = () => {
               ))}
             </Box>
 
-            <VIPRanking />
+            <VIPRanking vipRanks={allVipRanks} vipSubCategories={allVipSubcategories} />
 
             <RealLifePrizes />
 

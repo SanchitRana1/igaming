@@ -8,6 +8,7 @@ import TrophyIcon from '../../../assets/icons/Trophy';
 const imgPath = '/assets/images/stock-images/';
 
 const vipPageTextContent = {
+  imgPath: '/assets/images/stock-images/',
   vipBannerContent: {
     titleText: 'The unrivalled VIP experience',
     paraText:
@@ -94,7 +95,8 @@ const vipPageTextContent = {
     ],
     rankingItems: [
       {
-        labelText: 'Freshman Level 1',
+        level: 1,
+        labelText: 'Freshman',
         amountText: '$500 USD',
         paraText: 'Wager amount',
         listItems: ['Monthly Bonus', 'Rakeback'],
@@ -102,7 +104,7 @@ const vipPageTextContent = {
         category: 'Freshman',
       },
       {
-        labelText: 'Bronze Level 1',
+        labelText: 'Bronze I',
         amountText: '$5K',
         paraText: 'Wager amount',
         listItems: [
@@ -113,10 +115,11 @@ const vipPageTextContent = {
           'Level up bonuses',
           'Tier Up Bonuses',
         ],
+        level: 1,
         category: 'Bronze',
       },
       {
-        labelText: 'Bronze Level 2',
+        labelText: 'Bronze II',
         amountText: '$10K',
         paraText: 'Wager amount',
         listItems: [
@@ -127,10 +130,11 @@ const vipPageTextContent = {
           'Level up bonuses',
           'Tier Up Bonuses',
         ],
+        level: 2,
         category: 'Bronze',
       },
       {
-        labelText: 'Bronze Level 3',
+        labelText: 'Bronze III',
         amountText: '$20K',
         paraText: 'Wager amount',
         listItems: [
@@ -141,10 +145,11 @@ const vipPageTextContent = {
           'Level up bonuses',
           'Tier Up Bonuses',
         ],
+        level: 3,
         category: 'Bronze',
       },
       {
-        labelText: 'Bronze Level 4',
+        labelText: 'Bronze IV',
         amountText: '$30K',
         paraText: 'Wager amount',
         listItems: [
@@ -155,10 +160,11 @@ const vipPageTextContent = {
           'Level up bonuses',
           'Tier Up Bonuses',
         ],
+        level: 4,
         category: 'Bronze',
       },
       {
-        labelText: 'Bronze Level 5',
+        labelText: 'Bronze V',
         amountText: '$40K',
         paraText: 'Wager amount',
         listItems: [
@@ -169,10 +175,11 @@ const vipPageTextContent = {
           'Level up bonuses',
           'Tier Up Bonuses',
         ],
+        level: 5,
         category: 'Bronze',
       },
       {
-        labelText: 'Silver Level 1',
+        labelText: 'Silver I',
         amountText: '$50K',
         paraText: 'Wager amount',
         listItems: [
@@ -184,10 +191,11 @@ const vipPageTextContent = {
           'Increased Tier Up Bonuses',
           'Birthday Bonus',
         ],
+        level: 1,
         category: 'Silver',
       },
       {
-        labelText: 'Silver Level 2',
+        labelText: 'Silver II',
         amountText: '$75K',
         paraText: 'Wager amount',
         listItems: [
@@ -199,12 +207,14 @@ const vipPageTextContent = {
           'Increased Tier Up Bonuses',
           'Birthday Bonus',
         ],
+        level: 2,
         category: 'Silver',
       },
       {
-        labelText: 'Silver Level 3',
+        labelText: 'Silver III',
         amountText: '$100K',
         paraText: 'Wager amount',
+        level: 3,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -217,9 +227,10 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: 'Silver Level 4',
+        labelText: 'Silver IV',
         amountText: '$125K',
         paraText: 'Wager amount',
+        level: 4,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -232,9 +243,10 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: 'Silver Level 5',
+        labelText: 'Silver V',
         amountText: '$150K',
         paraText: 'Wager amount',
+        level: 5,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -247,7 +259,7 @@ const vipPageTextContent = {
         category: 'Silver',
       },
       {
-        labelText: 'Gold Level 1',
+        labelText: 'Gold I',
         amountText: '$200K',
         paraText: 'Wager amount',
         listItems: [
@@ -259,12 +271,14 @@ const vipPageTextContent = {
           'Increased Tier Up Bonuses',
           'Birthday Bonus',
         ],
+        level: 1,
         category: 'Gold',
       },
       {
-        labelText: 'Gold Level 2',
+        labelText: 'Gold II',
         amountText: '$300K',
         paraText: 'Wager amount',
+        level: 2,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -277,9 +291,10 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: 'Gold Level 3',
+        labelText: 'Gold III',
         amountText: '$400K',
         paraText: 'Wager amount',
+        level: 3,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -292,9 +307,10 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: 'Gold Level 4',
+        labelText: 'Gold IV',
         amountText: '$500K',
         paraText: 'Wager amount',
+        level: 4,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -307,9 +323,10 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: 'Gold Level 5',
+        labelText: 'Gold V',
         amountText: '$600K',
         paraText: 'Wager amount',
+        level: 5,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -323,9 +340,10 @@ const vipPageTextContent = {
         category: 'Gold',
       },
       {
-        labelText: 'Platinum Level 1',
+        labelText: 'Platinum I',
         amountText: '$700K',
         paraText: 'Wager amount',
+        level: 1,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -339,9 +357,10 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: 'Platinum Level 2',
+        labelText: 'Platinum II',
         amountText: '$1.25M',
         paraText: 'Wager amount',
+        level: 2,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -356,9 +375,10 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: 'Platinum Level 3',
+        labelText: 'Platinum III',
         amountText: '$2M',
         paraText: 'Wager amount',
+        level: 3,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -373,9 +393,10 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: 'Platinum Level 4',
+        labelText: 'Platinum IV',
         amountText: '$4M',
         paraText: 'Wager amount',
+        level: 4,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -390,9 +411,10 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: 'Platinum Level 5',
+        labelText: 'Platinum V',
         amountText: '$7M',
         paraText: 'Wager amount',
+        level: 5,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -407,9 +429,10 @@ const vipPageTextContent = {
         category: 'Platinum',
       },
       {
-        labelText: 'Platinum Level 6',
+        labelText: 'Platinum VI',
         amountText: '$10M',
         paraText: 'Wager amount',
+        level: 6,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -427,6 +450,7 @@ const vipPageTextContent = {
         labelText: 'Diamond',
         amountText: '$25M',
         paraText: 'Wager amount',
+        level: 1,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -446,6 +470,7 @@ const vipPageTextContent = {
         labelText: 'Sapphire',
         amountText: '$50M',
         paraText: 'Wager amount',
+        level: 1,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -466,6 +491,7 @@ const vipPageTextContent = {
         labelText: 'Obsidian',
         amountText: '$100M',
         paraText: 'Wager amount',
+        level: 1,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -486,6 +512,7 @@ const vipPageTextContent = {
         labelText: 'Betski Ranger',
         amountText: '$250M',
         paraText: 'Wager amount',
+        level: 1,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
@@ -505,6 +532,7 @@ const vipPageTextContent = {
       {
         labelText: 'Betski Warrior',
         amountText: '$500M',
+        level: 1,
         paraText: 'Wager amount',
         listItems: [
           'Increased Rakeback',
@@ -526,6 +554,7 @@ const vipPageTextContent = {
         labelText: 'Betski Royal',
         amountText: '$1B',
         paraText: 'Wager amount',
+        level: 1,
         listItems: [
           'Increased Rakeback',
           'Increased Daily Bonus/Reload',
