@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
 import LandingBannerSection from '@component/Common_Sections/LandingBannerSection';
 import VIPSection from '@component/Common_Sections/VIPSection';
 import landingPageTextContent from './constant';
@@ -10,16 +11,22 @@ import LandingBannerSliderSection from '../../components/Common_Sections/Landing
 // import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
 import BetsTableSection from '../Casino/BetsTableSection';
 import CasinoHomeWrapper from '../Casino/Home/style';
+import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
 import { getQueryParam } from '../../helpers/helper';
 
 const Landing = () => {
   const { landingBannerContent, vipContent } = landingPageTextContent;
   // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
   const { openSignUpPopup, isLoggedIn, homeBanner, homeBottomBanner, handleRedirectUrl } = useLandingHooks();
+  const dispatch = useDispatch();
+  const { vipUser } = useSelector((state) => state.vip);
   const [btag] = useState(getQueryParam('btag'));
   useEffect(() => {
     if (btag && !isLoggedIn) openSignUpPopup();
-  }, [btag]);
+    if (isLoggedIn && !vipUser) {
+      dispatch(fetchVipUserStart());
+    }
+  }, [btag, isLoggedIn, vipUser]);
 
   return (
     <>

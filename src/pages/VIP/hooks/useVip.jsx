@@ -26,18 +26,17 @@ const useVip = () => {
     useSelector((state) => state.vip);
 
   useEffect(() => {
+    if (!allVipRanks) {
+      dispatch(fetchAllVipRanksStart());
+    }
+    if (!allVipSubcategories) {
+      dispatch(fetchAllVipSubcategoriesStart());
+    }
     if (isLoggedIn) {
-      if (!allVipRanks) {
-        dispatch(fetchAllVipRanksStart());
-      }
-      if (!allVipSubcategories) {
-        dispatch(fetchAllVipSubcategoriesStart());
-      }
       if (!vipUser) {
         dispatch(fetchVipUserStart());
       }
     }
-    // console.log("Inside VIP")
   }, [allVipRanks, vipUser, allVipSubcategories, isLoggedIn]);
 
   //   const { userTransactionData, userTransactionLoading } = useSelector((state) => state.transaction);
