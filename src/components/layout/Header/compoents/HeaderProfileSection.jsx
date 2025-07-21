@@ -9,7 +9,8 @@ import {
   getUserNotificationStart,
   setNotificationId,
 } from '@reduxSaga/notifications/notifications.redux';
-import profileImg from '@stock-images/profile-img.webp';
+// import profileImg from '@stock-images/profile-img.webp';
+import profileImg from '@stock-images/profilePic.png'; // New default image
 import ChatIcon from '@assets/icons/Chat';
 import BellIcon from '@assets/icons/Bell';
 import dayjs from 'dayjs';

@@ -4,7 +4,8 @@ import { Box, styled } from '@mui/material';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import PencilIcon from '@assets/icons/Pencil';
-import defaultImage from '@stock-images/profile-img.webp';
+// import defaultImage from '@stock-images/profile-img.webp';
+import defaultImage from '@stock-images/profilePic.png'; // New default image
 import useProfileUploadHook from './hooks/useProfileUploadHook';
 
 // Properly import default image
