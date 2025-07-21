@@ -19,6 +19,7 @@ import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
 import GiftBoxIcon from '../../../assets/icons/Gift-Box';
 import RankingIcon from '../../../assets/icons/Ranking';
 import TrophyIcon from '../../../assets/icons/Trophy';
+import TicketIcon from '../../../assets/icons/Ticket';
 import ShareIcon from '../../../assets/icons/Share';
 // import BetIcon from '../../../assets/icons/Bet';
 import SettingIcon from '../../../assets/icons/Setting';
@@ -40,6 +41,7 @@ const sideNavBarContent = {
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
     { linkIcon: <RankingIcon />, linkText: 'VIP', route: '/vip' },
     { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
+    { linkIcon: <TicketIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
   ],
 

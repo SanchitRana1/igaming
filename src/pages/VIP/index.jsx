@@ -5,6 +5,7 @@ import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeadin
 import WelcomeBanner from './components/WelcomeBanner';
 import VIPRanking from './components/VIPRanking';
 import RealLifePrizes from './components/RealLifePrizes';
+import VIPMillionDollarClub from './components/VIPMillionDollarClub';
 import VIPPerks from './components/VIPPerks';
 import FAQSection from '../../components/Common_Sections/FAQSection';
 import RankingIcon from '../../assets/icons/Ranking';
@@ -57,6 +58,8 @@ const VIPPage = () => {
             <VIPRanking vipRanks={allVipRanks} vipSubCategories={allVipSubcategories} />
 
             <RealLifePrizes />
+
+            <VIPMillionDollarClub />
 
             <VIPPerks />
 

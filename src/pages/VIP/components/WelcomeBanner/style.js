@@ -1,6 +1,6 @@
 import { Box, styled } from '@mui/material';
 
-const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
+const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
   margin: `${theme.spacing(0)} auto ${theme.spacing(0.75)}`,
 
   '.welcome-banner-section': {
@@ -111,4 +111,4 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default RealLifePrizesWrapper;
+export default WelcomeBannerWrapper;
