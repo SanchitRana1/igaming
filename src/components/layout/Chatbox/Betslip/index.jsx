@@ -69,9 +69,8 @@ const Betslip = () => {
               <BetSlipCardWrapper
                 className={`bet-slip-card-wrapper 
 
-                 ${isCombo ? 'multiple-bets' : ''} 
-
                   ${bets.length === 0 ? 'empty-bet-slip-bets' : ''}`}
+                //  ${isCombo ? 'multiple-bets' : ''}
               >
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 ? <OpenBets /> : null}
