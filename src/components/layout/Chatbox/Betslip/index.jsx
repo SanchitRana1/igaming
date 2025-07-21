@@ -68,7 +68,6 @@ const Betslip = () => {
             <Box className="bet-slip-body-inner">
               <BetSlipCardWrapper
                 className={`bet-slip-card-wrapper 
-
                   ${bets.length === 0 ? 'empty-bet-slip-bets' : ''}`}
                 //  ${isCombo ? 'multiple-bets' : ''}
               >
