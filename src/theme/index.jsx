@@ -92,6 +92,14 @@ const theme = createTheme({
       main: 'rgb(0, 4, 33)',
       mainOpacity: '0, 4, 33',
     },
+    sunglow: {
+      main: 'rgb(255, 199, 48)',
+      mainOpacity: '255, 199, 48',
+    },
+    orangeRYB: {
+      main: 'rgb(244, 160, 0)',
+      mainOpacity: '244, 160, 0',
+    },
     success: {
       main: 'rgb(46, 125, 50)',
       mainOpacity: '46, 125, 50',
