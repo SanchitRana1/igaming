@@ -1,5 +1,5 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
+// import { useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
@@ -16,7 +16,6 @@ import LevelSixIcon from '../../../../assets/icons/Level-Six';
 const RankingTabContent = ({ category, vipSubCategories }) => {
   const { imgPath } = vipPageTextContent;
   const { rankingItems } = vipPageTextContent.vipRankingContent;
-  const { isLoggedIn } = useSelector((state) => state.auth);
 
   function getCategory(name) {
     return name.split(' ')[0];
@@ -46,25 +45,20 @@ const RankingTabContent = ({ category, vipSubCategories }) => {
         listItems: match?.listItems || [], // use listItems from constant
         category: getCategory(item.name),
         firstTimeClaim: item.levelRank === 1 && item.vipLevel === 1, // optional
-        level: match.level || 1,
+        level: match?.level || 1,
       };
     });
-  console.log(formattedItems);
 
   // const subcategoryItems = category
-  //   ? rankingItems.filter((item) => item?.category.toLowerCase() === category)
-  //   : rankingItems;
-
+  //   ? isLoggedIn
+  //     ? formattedItems.filter((item) => item?.category.toLowerCase() === category)
+  //     : rankingItems.filter((item) => item?.category.toLowerCase() === category)
+  //   : isLoggedIn
+  //     ? formattedItems
+  //     : rankingItems;
   const subcategoryItems = category
-    ? isLoggedIn
-      ? formattedItems.filter((item) => item?.category.toLowerCase() === category)
-      : rankingItems.filter((item) => item?.category.toLowerCase() === category)
-    : isLoggedIn
-      ? formattedItems
-      : rankingItems;
-  // const subcategoryItems = category
-  //   ? formattedItems.filter((item) => item?.category.toLowerCase() === category)
-  //   : formattedItems;
+    ? formattedItems.filter((item) => item?.category.toLowerCase() === category)
+    : formattedItems;
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',

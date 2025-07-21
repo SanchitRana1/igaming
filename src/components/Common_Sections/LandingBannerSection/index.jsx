@@ -1,18 +1,20 @@
 import React from 'react';
-import { Box, Typography, useTheme } from '@mui/material';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { Box, Typography, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import LandingBannerWrapper from './style';
 import useSocialHooks from '../../../pages/Auth/components/SocialButtons/hooks/useSocialHooks';
+import UserRankingCard from '../../../pages/VIP/components/VIPRanking/UserRankingCard';
 
 const imgPath = '/assets/images/stock-images/';
 const LandingBannerSection = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { t } = useTranslation();
-
+  const { isLoggedIn } = useSelector((state) => state.auth);
   const {
     handleMetaMaskLogin,
     handlePhantomLogin,
@@ -21,6 +23,7 @@ const LandingBannerSection = (props) => {
     metamaskLoading,
     phantomLoading,
   } = useSocialHooks({ login: false });
+  const { vipUserLoading } = useSelector((state) => state.vip);
 
   const {
     titleText,
@@ -40,41 +43,45 @@ const LandingBannerSection = (props) => {
         <Box className="landing-banner-wrap">
           <Box className="landing-banner-box">
             {/* Left Side Content */}
-            <Box className="text-box">
-              {titleText && (
-                <Typography variant="h1" className="title-text">
-                  {titleText}
-                </Typography>
-              )}
-
-              {isButtonVisible && <CustomButton buttonType="primary">{btnText}</CustomButton>}
-
-              {isButtonVisible && (
-                <Box className="social-signup-wrap">
-                  <Typography component="span" className="label-text">
-                    {t('SignUpWith')}
+            {!isLoggedIn ? (
+              <Box className="text-box">
+                {titleText && (
+                  <Typography variant="h1" className="title-text">
+                    {titleText}
                   </Typography>
+                )}
 
-                  <Box className="social-signup-box">
-                    <CustomButtonIcon buttonType="tertiary" onClick={handleGoogleLogin}>
-                      <img src={`${imgPath}gmail-logo.webp`} alt="Google" />
-                    </CustomButtonIcon>
+                {isButtonVisible && <CustomButton buttonType="primary">{btnText}</CustomButton>}
 
-                    <CustomButtonIcon buttonType="tertiary" onClick={handleTwitchLogin}>
-                      <img src={`${imgPath}twitch-logo.webp`} alt="Twitch" />
-                    </CustomButtonIcon>
+                {isButtonVisible && (
+                  <Box className="social-signup-wrap">
+                    <Typography component="span" className="label-text">
+                      {t('SignUpWith')}
+                    </Typography>
 
-                    <CustomButtonIcon buttonType="tertiary" disabled={metamaskLoading} onClick={handleMetaMaskLogin}>
-                      <img src={`${imgPath}metamask-logo.webp`} alt="MetaMask" />
-                    </CustomButtonIcon>
+                    <Box className="social-signup-box">
+                      <CustomButtonIcon buttonType="tertiary" onClick={handleGoogleLogin}>
+                        <img src={`${imgPath}gmail-logo.webp`} alt="Google" />
+                      </CustomButtonIcon>
 
-                    <CustomButtonIcon buttonType="tertiary" disabled={phantomLoading} onClick={handlePhantomLogin}>
-                      <img src={`${imgPath}phantom-logo.webp`} alt="Phantom" />
-                    </CustomButtonIcon>
+                      <CustomButtonIcon buttonType="tertiary" onClick={handleTwitchLogin}>
+                        <img src={`${imgPath}twitch-logo.webp`} alt="Twitch" />
+                      </CustomButtonIcon>
+
+                      <CustomButtonIcon buttonType="tertiary" disabled={metamaskLoading} onClick={handleMetaMaskLogin}>
+                        <img src={`${imgPath}metamask-logo.webp`} alt="MetaMask" />
+                      </CustomButtonIcon>
+
+                      <CustomButtonIcon buttonType="tertiary" disabled={phantomLoading} onClick={handlePhantomLogin}>
+                        <img src={`${imgPath}phantom-logo.webp`} alt="Phantom" />
+                      </CustomButtonIcon>
+                    </Box>
                   </Box>
-                </Box>
-              )}
-            </Box>
+                )}
+              </Box>
+            ) : (
+              <UserRankingCard vipUserLoading={vipUserLoading} />
+            )}
 
             {/* Right Side Cards */}
             <Box className="card-wrap">
