@@ -50,7 +50,7 @@ const vipPageTextContent = {
 
   vipMillionDollarClubBannerContent: {
     headingText: 'Million Dollar Club',
-    titleText: 'VIP Million Dollar Club',
+    titleText: 'Betski Millionaire Club',
     paraText: (
       <Box className="list-text-box">
         <Typography variant="body1" className="list-item">
@@ -709,6 +709,20 @@ const vipPageTextContent = {
         diamond: <CircleCheckIcon />,
       },
     ],
+    perkGroups: {
+      'High Rakeback': ['Rakeback', 'Increased Rakeback'],
+      'Monthly Bonus': ['Monthly Bonus', 'Monthly Bonuses', 'Increased Monthly Bonuses'],
+      'Weekly Bonus': ['Weekly Bonus', 'Weekly Bonuses'],
+      'Daily Bonus': ['Daily Bonus', 'Daily Bonuses', 'Increased Daily Bonus/Reload'],
+      'Level-Up Bonus': ['Level-Up Bonus', 'Level up bonuses', 'Increased Level up bonuses'],
+      'Tier-Up Bonus': ['Tier-Up Bonus', 'Tier Up Bonuses', 'Increased Tier Up Bonuses'],
+      'Birthday Bonus': ['Birthday Bonus'],
+      'VIP Host': ['VIP Host', 'Dedicated VIP HOST'],
+      'Milestone Rewards': ['Exclusive milestone reward', 'Milestone Rewards'],
+      'Personalized Rewards': ['Personalized rewards', 'Personalized Benefits'],
+    },
+    baseCategories: ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond'],
+    sapphirePlusCategories: ['Sapphire', 'Obsidian', 'Betski Ranger', 'Betski Warrior', 'Betski Royal'],
   },
 
   faqTextContent: {

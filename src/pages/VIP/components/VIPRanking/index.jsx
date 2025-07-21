@@ -62,7 +62,7 @@ const VIPRanking = ({ vipRanks, vipSubCategories }) => {
       : []),
   ];
 
-  const tabPanels = newTabs.map((tab) => {
+  const tabPanels = newTabs?.map((tab) => {
     const category = tab.label === 'All' ? null : tab.label;
     return {
       value: tab.value,

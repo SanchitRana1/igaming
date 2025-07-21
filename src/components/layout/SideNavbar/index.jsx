@@ -221,10 +221,10 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     <RaceSection />
                   </Box>
 
-                  <Box className="race-wrap">
+                  {/* <Box className="race-wrap">
                     <RaceSection />
                     <RaceSection />
-                  </Box>
+                  </Box> */}
                 </>
               ) : null}
 
