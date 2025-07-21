@@ -9,15 +9,15 @@ const useTransactions = () => {
 
   const linkTabs = isLoggedIn
     ? [
-        { label: 'Bets', value: 0, key: '' },
+        { label: 'Latest Bets', value: 0, key: '' },
         { label: 'High Rollers', value: 1, key: 'highrollerBets' },
-        { label: 'Weekly Race', value: 2, key: 'luckyBets' },
+        // { label: 'Weekly Race', value: 2, key: 'luckyBets' },
         { label: 'My Bets', value: 3, key: 'myBets' },
       ]
     : [
-        { label: 'Bets', value: 0, key: '' },
+        { label: 'Latest Bets', value: 0, key: '' },
         { label: 'High Rollers', value: 1, key: 'highrollerBets' },
-        { label: 'Weekly Race', value: 2, key: 'luckyBets' },
+        // { label: 'Weekly Race', value: 2, key: 'luckyBets' },
       ];
 
   const [transactionType, setTransactionType] = useState('all');

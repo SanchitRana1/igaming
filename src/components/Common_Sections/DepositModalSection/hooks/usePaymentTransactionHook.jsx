@@ -6,12 +6,12 @@ import { useTranslation } from 'react-i18next';
 import {
   fetchAllCurrencyStart,
   depositStart,
-  convetActualAmountStart,
   validateAddressStart,
   resetDeposit,
   setSelectedCurrencyStart,
   getTransactionLimitStart,
   depositTipStart,
+  getEstimationFeesStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -37,6 +37,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     selectedCurrency,
     transactionLimit,
     isDepositTipLoading,
+    estimationFees,
+    isEstimationFeesLoading,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -133,9 +135,14 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     dispatch(setForgotPasswordData(null));
   };
 
-  const getActualAmount = ({ values }) => {
+  const getActualAmount = (option, values) => {
     if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
-      dispatch(convetActualAmountStart({ ...values, extraCharge: true }));
+      dispatch(
+        getEstimationFeesStart({
+          currency: option?.value || values?.cryptoCurrencyCode,
+          amount: values?.withdrawalAmount,
+        })
+      );
     }
   };
 
@@ -235,6 +242,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     showCurrencyModal,
     withdrawCurrency,
     tipCurrencyOptions,
+    estimationFees,
+    isEstimationFeesLoading,
 
     setShowCurrencyModal,
     setWithdrawCurrency,
