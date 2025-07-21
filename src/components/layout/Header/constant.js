@@ -10,6 +10,16 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
     onClick: () => changePath('/account/wallets'),
   },
   {
+    title: 'VIP',
+    value: 'vip',
+    onClick: () => changePath('/vip'),
+  },
+  {
+    title: 'Affiliate',
+    value: 'affiliate',
+    onClick: () => changePath('/affiliate'),
+  },
+  {
     title: t('myBets'),
     value: 'myBets',
     onClick: () => changePath('/sportsbook/myBets'),
@@ -23,6 +33,11 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
     title: t('myAccount'),
     value: 'myAccount',
     onClick: () => changePath('/account/profile'),
+  },
+  {
+    title: 'Live Support',
+    value: 'support',
+    onClick: () => changePath('/support'),
   },
   {
     title: t('logout'),

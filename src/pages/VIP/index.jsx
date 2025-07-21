@@ -59,9 +59,9 @@ const VIPPage = () => {
 
             <RealLifePrizes />
 
-            <VIPMillionDollarClub />
-
             <VIPPerks />
+
+            <VIPMillionDollarClub />
 
             <FAQSection headingText={headingText} faqAccordionData={faqAccordionData} />
           </Box>
