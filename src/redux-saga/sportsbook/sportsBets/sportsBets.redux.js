@@ -60,11 +60,15 @@ const sportsBets = createSlice({
       loading: false,
       error: true,
     }),
+    // eslint-disable-next-line consistent-return
     addNewBetByWS: (state, action) => {
       const { betInfo = [] } = action.payload || {};
       const betActionType = betInfo[0]?.actionType;
       const betItem = action.payload;
-
+      // Filter out zero stake bets
+      if (!betItem || betItem.stake === 0) {
+        return state; // skip adding this
+      }
       state.myBetsValuesChanged = false;
       state.newMsgByWS = betItem;
 

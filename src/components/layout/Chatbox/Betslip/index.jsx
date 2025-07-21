@@ -41,6 +41,7 @@ const Betslip = () => {
     },
     [dispatch, isLoggedIn]
   );
+  console.log('Betslip Rendered', isCombo, 'bets');
 
   useEffect(() => {
     if (!isLoggedIn && tabValue === 2) {
@@ -67,7 +68,9 @@ const Betslip = () => {
             <Box className="bet-slip-body-inner">
               <BetSlipCardWrapper
                 className={`bet-slip-card-wrapper 
-                  ${isCombo ? 'multiple-bets' : ''} 
+
+                 ${isCombo ? 'multiple-bets' : ''} 
+
                   ${bets.length === 0 ? 'empty-bet-slip-bets' : ''}`}
               >
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}

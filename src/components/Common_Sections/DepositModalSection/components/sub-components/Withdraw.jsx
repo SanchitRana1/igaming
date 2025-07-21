@@ -18,12 +18,11 @@ import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent'
 const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
   const getCoutry = false;
-
   const {
     currencyOptions,
     networkOptions,
     allCurrenyTypesLoading,
-    // getActualAmount,
+    getActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
     userWallets,
@@ -33,6 +32,8 @@ const Withdraw = ({ handleClose }) => {
     handleWithdrawCurrency,
     transactionLimit,
     isTransactionLimitLoading,
+    estimationFees,
+    isEstimationFeesLoading,
   } = usePaymentTransactionsHooks({ handleClose, getCoutry });
 
   const initialValues = {
@@ -76,6 +77,7 @@ const Withdraw = ({ handleClose }) => {
                         await setFieldTouched('cryptoCurrencyCode', true, true);
                         setWithdrawCurrency(option.value);
                         handleWithdrawCurrency(option.value, setFieldValue);
+                        getActualAmount(option, values);
                       }}
                     />
                     {touched.cryptoCurrencyCode && errors.cryptoCurrencyCode && (
@@ -97,6 +99,7 @@ const Withdraw = ({ handleClose }) => {
                         onSelect={(option) => {
                           setFieldValue('networkCode', option.value, true);
                           setFieldTouched('networkCode', true, true);
+                          getActualAmount(option, values);
                         }}
                       />
                       {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}
@@ -136,7 +139,7 @@ const Withdraw = ({ handleClose }) => {
                     value={values.withdrawalAmount}
                     onChange={handleChange}
                     onKeyDown={NumberFieldValidation}
-                    // onBlur={() => getActualAmount({ values })}
+                    onBlur={() => getActualAmount('', values)}
                   />
 
                   <Box className="currency-amount-btn-box">
@@ -170,6 +173,15 @@ const Withdraw = ({ handleClose }) => {
                         <img alt="" src={currencyIcon} />
                       </Typography>
                     </Typography>
+                    {estimationFees && (
+                      <Typography component="span" className="sub-label-text">
+                        {t('Estimation Fees')}:{' '}
+                        <Typography component="span" className="highlight-success">
+                          {isEstimationFeesLoading ? <CircularProgress size={22} /> : estimationFees?.fee}{' '}
+                          <img alt="" src={currencyIcon} />
+                        </Typography>
+                      </Typography>
+                    )}
                   </Box>
                 </Grid>
 

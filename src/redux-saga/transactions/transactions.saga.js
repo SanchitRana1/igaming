@@ -12,6 +12,7 @@ import {
   getDepositSolutionListFiatService,
   getwithdrawFiatService,
   getTransactionLimitService,
+  getEstimationFeesService,
 } from '@network/services/transactions.service';
 import { notifyError } from '@helpers/helper';
 // import { removeAuthToken } from '@utils/tokenOps';
@@ -60,6 +61,9 @@ import {
   depositTipFailure,
   depositTipSuccess,
   converCryptoAmountSuccess,
+  getEstimationFeesStart,
+  getEstimationFeesFailure,
+  getEstimationFeesSuccess,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
@@ -104,6 +108,27 @@ function* getTransactionLimitWorker(action) {
     notifyError(error);
   }
 }
+function* getEstimationFeesWorker(action) {
+  try {
+    const data = yield getEstimationFeesService(action?.payload);
+    if (data) {
+      yield put(
+        getEstimationFeesSuccess({
+          data,
+        })
+      );
+    }
+    if (data?.errors) {
+      // removeAuthToken();
+      yield put(getEstimationFeesFailure());
+    }
+  } catch (error) {
+    // removeAuthToken();
+    yield put(getEstimationFeesFailure());
+    notifyError(error);
+  }
+}
+
 function* withDrawFiatWorker(action) {
   try {
     const data = yield getwithdrawFiatService(action?.payload);
@@ -302,6 +327,7 @@ function* transactionWatcher() {
   yield takeLatest(depositFiatStart.type, depositFiatWorker);
   yield takeLatest(withDrawFiatStart.type, withDrawFiatWorker);
   yield takeLatest(getTransactionLimitStart.type, getTransactionLimitWorker);
+  yield takeLatest(getEstimationFeesStart.type, getEstimationFeesWorker);
   yield takeLatest(depositSolutionListFiatStart.type, depositSolutionListFiatWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);
   yield takeLatest(withdrawalRequestStart.type, withdrawalRequestWorker);

@@ -673,8 +673,6 @@ export const getOddData = (odd, socketData) => {
             outcome.marketId = matchMarkets.marketId;
             outcome.matchMarketId = matchMarkets.matchMarketId;
             outcome.messageNumber = Number(outcome?.messageNumber || 0);
-            console.log('vfsdfsfsdf', outcome);
-
             return outcome;
           }
           return null;
@@ -691,7 +689,6 @@ export const getCryptoAndFiatWallets = (walletsData) => {
   let activeFiatWallet = null;
   let activeWallet = null;
   const wallet = getLocalStorage('currency');
-  console.log('wallet', wallet, walletsData);
   if (walletsData?.length) {
     walletsData.forEach((item) => {
       if (item?.Currency?.type === 'fiat') {

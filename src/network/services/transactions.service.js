@@ -31,7 +31,14 @@ export const getTransactionLimitService = (payload) =>
       cache: false,
     },
   });
-
+export const getEstimationFeesService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.get, `payment/estimateFee`, payload, {
+    server: microServices.SERVICE_URL_1,
+    params: payload,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
 export const getDepositFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
