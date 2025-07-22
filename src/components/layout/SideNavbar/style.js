@@ -500,6 +500,10 @@ const ResponsiveMenuButtonWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {
     height: theme.layoutComponent.headerHeightSmall,
   },
+
+  [theme.breakpoints.down('md')]: {
+    display: 'none',
+  },
 }));
 
 export { SideNavbarWrapper, ResponsiveMenuButtonWrapper };

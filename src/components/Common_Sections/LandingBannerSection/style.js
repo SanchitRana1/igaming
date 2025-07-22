@@ -144,6 +144,30 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
             gap: theme.spacing(0.375),
           },
         },
+
+        '.user-ranking-wrap': {
+          width: '100%',
+          height: '100%',
+          backgroundImage: 'url(/assets/images/stock-images/vip-banner-bg-img-01.webp)',
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover',
+          backgroundPosition: 'left center',
+          border: `1px solid ${theme.palette.policeBlue.main}`,
+          borderRadius: theme.spacing(1),
+          padding: theme.spacing(0, 2.875),
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    '.landing-banner-section': {
+      '.landing-banner-wrap': {
+        '.landing-banner-box': {
+          '.user-ranking-wrap': {
+            padding: theme.spacing(0, 2),
+          },
+        },
       },
     },
   },
@@ -174,6 +198,10 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
               },
             },
           },
+
+          '.user-ranking-wrap': {
+            padding: theme.spacing(0, 1.5),
+          },
         },
       },
     },
@@ -189,6 +217,10 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
 
           '.text-box': {
             maxWidth: 'unset',
+          },
+
+          '.user-ranking-wrap': {
+            padding: theme.spacing(0, 1),
           },
         },
       },

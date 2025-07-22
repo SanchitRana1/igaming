@@ -4,13 +4,11 @@ import { Box, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } fr
 import useWalletHooks from '../hooks/useHeaderWallet';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 import { formatCurrency } from '../../../../helpers/helper';
-// import { CURRENCY_SYMBOL } from '../../../../utils/constants';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import SearchIcon from '../../../../assets/icons/Search';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
-import DepositModal from '../../../Common_Sections/DepositModalSection';
 
-const HeaderWalletSection = () => {
+const HeaderWalletSection = ({ onDepositClick }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const {
@@ -18,33 +16,21 @@ const HeaderWalletSection = () => {
     getWalletsLoading,
     displayInFiat,
     filteredWallets,
-    // nonZeroDisplay,
-    // activeFiatWallet,
-    // walletAmount,
-    // anchorEl,
-    // open,
-    // handleClick,
-    // t,
     handleCurrencyItem,
     handleSearchChange,
     handleFiatChange,
-    // handleNonZeroDisplay,
-    // handleOpen,
     searchTerm,
   } = useWalletHooks();
 
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
+
+  const handleClick = (event) => setAnchorEl(event.currentTarget);
+  const handleClose = () => setAnchorEl(null);
 
   return (
     <Box className="header-wallet-wrap">
-      {!getWalletsLoading ? (
+      {!getWalletsLoading && (
         <Box className="wallet-dropdown-box">
           <CustomButton
             buttonType="tertiary"
@@ -69,9 +55,7 @@ const HeaderWalletSection = () => {
             anchorEl={anchorEl}
             open={open}
             onClose={handleClose}
-            MenuListProps={{
-              'aria-labelledby': 'common-menu-button',
-            }}
+            MenuListProps={{ 'aria-labelledby': 'common-menu-button' }}
             transformOrigin={{ horizontal: 'left', vertical: 'top' }}
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             classCustomMenu="wallet-dropdown-menu"
@@ -134,28 +118,15 @@ const HeaderWalletSection = () => {
                 onChange={handleFiatChange}
                 switchChecked={!!displayInFiat}
               />
-
-              {/* <CustomTextField
-                inputType="switchField"
-                switchLabel="Hide Zero Balances"
-                labelPlacement="start"
-                onChange={handleNonZeroDisplay}
-                name="DisplayInFiat"
-                switchChecked={nonZeroDisplay}
-              /> */}
             </Box>
           </CustomMenu>
         </Box>
-      ) : null}
+      )}
 
       {!isMobileScreen && (
-        <>
-          {/* <CustomButton buttonType="primary" onClick={() => handleOpen('Deposit')}>
-            {t('wallet')}
-          </CustomButton> */}
-
-          <DepositModal />
-        </>
+        <CustomButton buttonType="primary" onClick={onDepositClick}>
+          Deposit
+        </CustomButton>
       )}
     </Box>
   );

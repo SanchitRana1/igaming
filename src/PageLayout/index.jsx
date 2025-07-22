@@ -28,6 +28,8 @@ const PageLayout = ({ className }) => {
 
       <Header
         onBetSlipToggle={() => handleChatboxOpen()}
+        handleClickSideNavbarOpen={() => setIsSideNavbarOpen((prev) => !prev)}
+        isSideNavbarOpen={isSideNavbarOpen}
         className={`${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${isChatBoxOpen ? 'bet-slip-open' : ''} `}
       />
 
