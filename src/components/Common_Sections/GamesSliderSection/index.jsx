@@ -58,7 +58,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
       <Box className="games-slider-section">
         <Box className="games-slider-wrap">
           <Box className="games-slider-box">
-            {games?.CasinoGames.length > 0 && (
+            {games?.CasinoGames?.length > 0 && (
               <>
                 <Box className="heading-wrap">
                   {games && (
@@ -85,7 +85,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                 <Box className="embla">
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
-                      {games?.CasinoGames.map((gameCard, index) => (
+                      {games?.CasinoGames?.map((gameCard, index) => (
                         <motion.div
                           key={gameCard.id || index}
                           className="embla__slide"

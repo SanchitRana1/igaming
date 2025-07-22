@@ -3,6 +3,8 @@ import { Box } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import LandingBannerSection from '@component/Common_Sections/LandingBannerSection';
 import VIPSection from '@component/Common_Sections/VIPSection';
+import { useTranslation } from 'react-i18next';
+import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
 import landingPageTextContent from './constant';
 import useLandingHooks from './hooks/useLandingHooks';
 import LandingWrapper from './style';
@@ -13,20 +15,46 @@ import BetsTableSection from '../Casino/BetsTableSection';
 import CasinoHomeWrapper from '../Casino/Home/style';
 import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
 import { getQueryParam } from '../../helpers/helper';
+import { getCasinoGamesStart } from '../../redux-saga/casino/allGames/allGames.redux';
+import GamesSliderSection from '../../components/Common_Sections/GamesSliderSection';
 
 const Landing = () => {
+  const { t } = useTranslation();
   const { landingBannerContent, vipContent } = landingPageTextContent;
   // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
-  const { openSignUpPopup, isLoggedIn, homeBanner, homeBottomBanner, handleRedirectUrl } = useLandingHooks();
+  const {
+    openSignUpPopup,
+    isLoggedIn,
+    homeBanner,
+    homeBottomBanner,
+    handleRedirectUrl,
+    homeGames,
+    handleFavouriteGame,
+    onGamePlayRedirect,
+  } = useLandingHooks(t);
   const dispatch = useDispatch();
   const { vipUser } = useSelector((state) => state.vip);
   const [btag] = useState(getQueryParam('btag'));
+  const { loginData: userInfo } = useSelector((state) => state.auth);
+  const { casinoGames } = useSelector((state) => state.casino.allGames);
   useEffect(() => {
     if (btag && !isLoggedIn) openSignUpPopup();
     if (isLoggedIn && !vipUser) {
       dispatch(fetchVipUserStart());
     }
   }, [btag, isLoggedIn, vipUser]);
+
+  useEffect(() => {
+    if (!casinoGames) {
+      dispatch(
+        getCasinoGamesStart({
+          userId: userInfo?.id,
+          pageNo: 1,
+          limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
+        })
+      );
+    }
+  }, [userInfo?.id, dispatch, casinoGames?.count]);
 
   return (
     <>
@@ -69,6 +97,25 @@ const Landing = () => {
               {/* <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} /> */}
 
               <WinningListSliderSection />
+
+              {homeGames.map((games, index) => (
+                <GamesSliderSection
+                  key={index}
+                  games={games}
+                  categoryId={Number(games?.gameCategoryId)}
+                  handleFavouriteGame={handleFavouriteGame}
+                  onGamePlayRedirect={onGamePlayRedirect}
+                  isLoggedIn={isLoggedIn}
+                />
+              ))}
+              {/* <GamesSliderSection   
+              // key={index}
+              games={categoriesGames}
+              categoryId={Number(categoriesGames?.gameCategoryId)}
+              handleFavouriteGame={handleFavouriteGame}
+              onGamePlayRedirect={onGamePlayRedirect}
+              isLoggedIn={isLoggedIn}
+              /> */}
 
               <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} />
 
