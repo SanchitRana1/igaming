@@ -32,6 +32,7 @@ const Sports = ({ isSideNavbarOpen }) => {
 
   useEffect(() => {
     dispatch(getSportsStart());
+    dispatch(getSportsAllStart({ type: 'non-esport' }));
   }, [dispatch]);
 
   const handleAllSportsToggle = () => {
