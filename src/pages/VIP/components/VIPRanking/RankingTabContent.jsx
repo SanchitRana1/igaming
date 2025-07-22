@@ -13,13 +13,13 @@ import LevelFourIcon from '../../../../assets/icons/Level-Four';
 import LevelFiveIcon from '../../../../assets/icons/Level-Five';
 import LevelSixIcon from '../../../../assets/icons/Level-Six';
 
-const RankingTabContent = ({ category, vipSubCategories }) => {
+const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
   const { imgPath } = vipPageTextContent;
   const { rankingItems } = vipPageTextContent.vipRankingContent;
 
-  function getCategory(name) {
-    return name.split(' ')[0];
-  }
+  // function getCategory(name) {
+  //   return name.split(' ')[0];
+  // }
 
   const getIcon = (level) => {
     const icons = {
@@ -33,21 +33,19 @@ const RankingTabContent = ({ category, vipSubCategories }) => {
 
     return icons[level] || LevelOneIcon; // Default to LevelOneIcon if level is out of range
   };
-  // console.log("vipSubCategories",vipSubCategories)
-  const formattedItems = vipSubCategories
-    // ?.sort((a, b) => Number(a.id) - Number(b.id))
-    ?.map((item) => {
-      const match = rankingItems.find((level) => level.labelText === item.name);
-      return {
-        labelText: item.name,
-        amountText: `$ ${Number(item.minWagerAmount)} USD`,
-        paraText: 'Wager amount',
-        listItems: match?.listItems || [], // use listItems from constant
-        category: getCategory(item.name),
-        firstTimeClaim: item.levelRank === 1 && item.vipLevel === 1, // optional
-        level: match?.level || 1,
-      };
-    });
+  const formattedItems = vipSubCategories?.map((item) => {
+    const match = rankingItems.find((level) => level.labelText === item.name);
+    const itemcategory = vipCategories.find((cat) => cat.id === item.vipId)?.name;
+    return {
+      labelText: item.name,
+      amountText: `$ ${Number(item.minWagerAmount)} USD`,
+      paraText: 'Wager amount',
+      listItems: match?.listItems || [], // use listItems from constant
+      category: itemcategory,
+      // firstTimeClaim: item.levelRank === 1 && item.vipLevel === 1,
+      level: item?.levelRank || 1,
+    };
+  });
 
   // const subcategoryItems = category
   //   ? isLoggedIn
@@ -57,7 +55,7 @@ const RankingTabContent = ({ category, vipSubCategories }) => {
   //     ? formattedItems
   //     : rankingItems;
   const subcategoryItems = category
-    ? formattedItems.filter((item) => item?.category.toLowerCase() === category)
+    ? formattedItems.filter((item) => category.includes(item?.category.toLowerCase()))
     : formattedItems;
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -72,10 +70,11 @@ const RankingTabContent = ({ category, vipSubCategories }) => {
     },
     [wheelGesturePlugin]
   );
-  return subcategoryItems?.length === 1 && subcategoryItems[0]?.single === true ? (
+
+  return subcategoryItems?.length === 1 && subcategoryItems[0].level >= 23 ? (
     <Box className="vip-card-box">
       {subcategoryItems?.map((item, index) => {
-        const IconComponent = getIcon(item.level || 1); // ✅ Dynamic icon
+        const IconComponent = getIcon(item.level || 1);
         return (
           <Box className={`single-vip-card ${item.category?.toLowerCase()}-card`} key={index}>
             <Box className="list-text-box">
@@ -119,7 +118,7 @@ const RankingTabContent = ({ category, vipSubCategories }) => {
       <Box className="embla__viewport" ref={emblaRef}>
         <Box className="embla__container">
           {subcategoryItems?.map((item, index) => {
-            const IconComponent = getIcon(item.level || 1); // ✅ Dynamic icon
+            const IconComponent = getIcon(item.level || 1);
             return (
               <Box className="embla__slide" key={index}>
                 <Box className="vip-card-box">
