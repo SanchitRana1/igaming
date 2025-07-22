@@ -1,5 +1,10 @@
 import React from 'react';
-import { Box, LinearProgress, Typography } from '@mui/material';
+import {
+  Box,
+  // CircularProgress,
+  LinearProgress,
+  Typography,
+} from '@mui/material';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
@@ -7,10 +12,15 @@ import LockIcon from '../../../../assets/icons/Lock';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import VIPBonusWrapper from './style';
 
-const VIPBonus = () => {
-  const bgImgSrc = '/assets/images/stock-images/promotion-bg-icon.webp';
+const VIPBonus = ({
+  vipUser,
+  // vipUserLoading
+}) => {
+  // const bgImgSrc = '/assets/images/stock-images/promotion-bg-icon.webp';
   const imgPath = '/assets/images/stock-images';
-
+  const vipUserWagerProgress = vipUser
+    ? Number(vipUser.nextVipTier.minWagerAmount - vipUser.totalWagerAmount).toFixed(2)
+    : 0;
   const vipBonusType = [
     {
       titleText: 'Weekly Cashback',
@@ -48,27 +58,37 @@ const VIPBonus = () => {
 
             <Box className="vip-bonus-grid">
               <Box className="vip-bonus-card">
+                {/* {!vipUserLoading ? (
+                  <Box width={100}>
+                  <CircularProgress />
+                  </Box>
+                ) : ( */}
                 <Box className="vip-bonus-card-body">
                   <Box className="img-box">
-                    <img src={bgImgSrc} alt="Icon" />
+                    {/* <img src={bgImgSrc} alt="Icon" /> */}
+                    <img src={vipUser?.currentVipTier?.imageUrl} alt="Icon" />
                   </Box>
 
                   <Box className="vip-progress-wrap">
                     <Typography variant="h6" className="vip-progress-title-text">
-                      VIP 0
+                      {/* VIP 0 */}
+                      {vipUser?.currentVipTier?.name || 'VIP 0'}
                     </Typography>
                     <Box className="vip-progress-box">
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">X USD</Typography>
-                        <Typography component="span">X USD</Typography>
+                        <Typography component="span">
+                          {`${vipUser?.currentVipTier?.minWagerAmount || '0.00'} USD`}{' '}
+                        </Typography>
+                        <Typography component="span">{`${vipUser?.nextVipTier?.minWagerAmount} USD`}</Typography>
                       </Typography>
-                      <LinearProgress variant="determinate" value={25} />
+                      <LinearProgress variant="determinate" value={vipUser?.progress} />
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">X USD until VIP 1</Typography>
+                        <Typography component="span">{`${vipUserWagerProgress} USD until ${vipUser?.nextVipTier?.name}`}</Typography>
                       </Typography>
                     </Box>
                   </Box>
                 </Box>
+                {/* )} */}
 
                 <Typography variant="label" className="btn-label-text">
                   <Typography component="span">Total VIP Level-Up Bonus Claimed:</Typography>
