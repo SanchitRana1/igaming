@@ -4,7 +4,8 @@ import FacebookIcon from '@assets/icons/Facebook';
 import LinkedinIcon from '@assets/icons/Linkedin';
 import InstagramIcon from '@assets/icons/Instagram';
 import TwitterXIcon from '@assets/icons/Twitter-X';
-import brandLogo from '@stock-images/brand-logo.webp';
+// import brandLogo from '@stock-images/brand-logo.webp';
+import brandLogo from '@stock-images/brand-logo-white.png';
 
 const footerTextContent = {
   footerLinksContent: [

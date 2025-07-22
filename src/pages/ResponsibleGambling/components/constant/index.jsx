@@ -2,7 +2,8 @@ const imgPath = '/assets/images/stock-images/';
 
 const responsibleGamblingTextContent = {
   bgImgSrc: `${imgPath}cms-bg-heading-img.webp`,
-  brandLogo: `${imgPath}brand-logo.webp`,
+  // brandLogo: `${imgPath}brand-logo.webp`,
+  brandLogo: `${imgPath}brand-logo-white.png`,
 
   smartGamblingContent: {
     headingText: 'Smart Gambling',
