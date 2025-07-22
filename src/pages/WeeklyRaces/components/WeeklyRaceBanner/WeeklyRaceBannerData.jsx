@@ -9,9 +9,14 @@ const WeeklyRaceBannerData = () => {
   return (
     <Box className="weekly-race-banner-data-wrap">
       <Box className="weekly-race-banner-data-box">
-        <Typography variant="h2" className="title-text">
-          Weekly Race
-        </Typography>
+        <Box className="title-text-box">
+          <Typography variant="h2" className="amount-text">
+            $100K
+          </Typography>
+          <Typography variant="h2" className="title-text">
+            Weekly Race
+          </Typography>
+        </Box>
 
         <Box className="btn-box">
           <CustomButton buttonType="primary">Weekly</CustomButton>

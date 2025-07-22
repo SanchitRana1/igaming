@@ -38,11 +38,33 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
 
       '.weekly-race-banner-data-wrap': {
         '.weekly-race-banner-data-box': {
-          '.title-text': {
-            color: theme.palette.white.main,
-            fontSize: theme.spacing(2.25),
-            fontWeight: 600,
-            lineHeight: 1.3,
+          '.title-text-box': {
+            fontStyle: 'italic',
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'baseline',
+            gap: theme.spacing(1),
+            filter: `drop-shadow(0.25rem 0.25rem 0.125rem ${theme.palette.black.main})`,
+
+            '.title-text': {
+              background: `linear-gradient(${theme.palette.sunglow.main}, ${theme.palette.orangeRYB.main})`,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              fontSize: theme.spacing(1.75),
+              fontWeight: 800,
+              lineHeight: 1.3,
+              textTransform: 'uppercase',
+              paddingRight: theme.spacing(0.5),
+              filter: `drop-shadow(0 0 0.375rem ${theme.palette.orangeRYB.main})`,
+            },
+
+            '.amount-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(2.25),
+              fontWeight: 800,
+              lineHeight: 1.3,
+              filter: `drop-shadow(0 0 0.375rem ${theme.palette.white.main})`,
+            },
           },
 
           '.btn-box': {
@@ -118,8 +140,14 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
 
         '.weekly-race-banner-data-wrap': {
           '.weekly-race-banner-data-box': {
-            '.title-text': {
-              fontSize: theme.spacing(1.75),
+            '.title-text-box': {
+              '.title-text': {
+                fontSize: theme.spacing(1.25),
+              },
+
+              '.amount-text': {
+                fontSize: theme.spacing(1.75),
+              },
             },
           },
         },
@@ -150,8 +178,14 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
 
         '.weekly-race-banner-data-wrap': {
           '.weekly-race-banner-data-box': {
-            '.title-text': {
-              fontSize: theme.spacing(1.125),
+            '.title-text-box': {
+              '.title-text': {
+                fontSize: theme.spacing(0.875),
+              },
+
+              '.amount-text': {
+                fontSize: theme.spacing(1.125),
+              },
             },
           },
         },

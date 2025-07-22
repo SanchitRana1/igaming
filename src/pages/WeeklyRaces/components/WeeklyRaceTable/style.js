@@ -8,7 +8,27 @@ const WeeklyRaceTableWrapper = styled(Box)(({ theme }) => ({
     maxWidth: theme.layoutComponent.containerWidth,
     margin: `${theme.spacing(0)} auto`,
 
-    '.weekly-races-table-wrap': {},
+    '.weekly-races-table-wrap': {
+      '.table-wrapper': {
+        '.MuiTableContainer-root': {
+          '.MuiTable-root': {
+            '.MuiTableCell-root': {
+              '.ranking-icon-box': {
+                width: theme.spacing(2),
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+
+                'img, svg': {
+                  width: 'auto !important',
+                  height: theme.spacing(2),
+                },
+              },
+            },
+          },
+        },
+      },
+    },
   },
 
   [theme.breakpoints.down('lg')]: {
