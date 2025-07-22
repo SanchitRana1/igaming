@@ -45,9 +45,9 @@ function* sportWorker() {
   }
 }
 
-function* sportAllWorker() {
+function* sportAllWorker(action) {
   try {
-    const data = yield getSportsAllService();
+    const data = yield getSportsAllService(action.payload);
     if (data) {
       yield put(getSportsAllSuccess(data));
     }

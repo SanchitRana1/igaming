@@ -5,7 +5,7 @@ import { getOddName, isOddActive } from '../../../../helpers/sportsBookHelper';
 import { removeQuickBetLoadingState } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 // import { removeQuickBetLoadingState } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 
-const useOutcome = (outcome, is2Column, match, isLive) => {
+const useOutcome = (teamName, outcome, is2Column, match, isLive) => {
   const [quickBetError, setQuickBetError] = useState(false);
   const { i18n } = useTranslation();
   const dispatch = useDispatch();
@@ -26,8 +26,14 @@ const useOutcome = (outcome, is2Column, match, isLive) => {
   const isActive = isOddActive(bets, outcome, isLive);
 
   const oddName = useMemo(
-    () => getOddName(outcome?.marketOutcome?.outcomeName?.[i18n.language] || '', outcome?.specialBetValue, is2Column),
-    [i18n.language, is2Column, outcome?.specialBetValue, outcome?.marketOutcome?.outcomeName]
+    () =>
+      getOddName(
+        teamName,
+        outcome?.marketOutcome?.outcomeName?.[i18n.language] || '',
+        outcome?.specialBetValue,
+        is2Column
+      ),
+    [i18n.language, is2Column, outcome?.specialBetValue, outcome?.marketOutcome?.outcomeName, teamName]
   );
 
   useEffect(() => {

@@ -18,9 +18,10 @@ export const getSportsService = () =>
       cache: true,
     },
   });
-export const getSportsAllService = () =>
-  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-sports', {
+export const getSportsAllService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-sports', data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     cacheConfigs: {
       cache: true,
     },

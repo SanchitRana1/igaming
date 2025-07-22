@@ -89,7 +89,11 @@
       window.onload = function () {
         const supportBtn = document.getElementById('support-btn');
         let intercomVisible = false;
-
+        const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+        if (isMobile) {
+          supportBtn.style.display = 'none';
+          return;
+        }
         const intercomCheck = setInterval(() => {
           if (typeof window.Intercom === 'function') {
             supportBtn.style.display = 'block';

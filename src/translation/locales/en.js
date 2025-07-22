@@ -133,6 +133,8 @@ const en = {
   transactionType: 'Transaction Type',
   Authenticate: 'Authentication',
   AllSportsViewAll: 'All Sports',
+  AllESportsViewAll: 'All ESports',
+
   // sports
   sportsBook: 'Sports Book',
   live: 'Live',

@@ -15,7 +15,7 @@ import BonusesWrapper from './style';
 const Bonuses = () => {
   const bonusesType = [
     {
-      titleText: 'Daily Bonus',
+      titleText: 'Daily Reload',
       paraText: 'Claim exciting rewards every day just by logging in and playing!',
       icon: <RewardDailyIcon />,
     },
