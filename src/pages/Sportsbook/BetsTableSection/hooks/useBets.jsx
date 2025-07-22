@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import UserIcon from '../../../../assets/icons/User';
+import { formatCurrency } from '../../../../helpers/helper';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
@@ -44,7 +45,13 @@ const useBets = ({ betData }) => {
             val = bet?.username || '-';
             break;
           case 'stake':
-            val = bet?.stake?.toFixed(2) || '0.00';
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={bet?.Currency?.symbol} alt="currency" />
+                <Typography component="span">{formatCurrency(bet?.stake?.toFixed(2) || '0.00', 5)}</Typography>
+              </Box>
+            );
+
             break;
           case 'price':
             val = bet?.price?.toFixed(2) || '0.00';

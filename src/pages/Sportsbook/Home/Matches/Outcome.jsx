@@ -9,8 +9,14 @@ import usePrevious from '../hooks/usePrevious';
 import useOutcome from '../hooks/useOutcome';
 // import LockIcon from '../../../../assets/icons/Lock';
 
-const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive }) => {
-  const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(outcome, is2Column, match, isLive);
+const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName }) => {
+  const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
+    teamName,
+    outcome,
+    is2Column,
+    match,
+    isLive
+  );
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();

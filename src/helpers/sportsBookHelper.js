@@ -38,12 +38,12 @@ export const getSpecialBetValue = (specialBetValue = '') => {
   return specialArr;
 };
 
-export const getOddName = (name = '', specialBetValue = '', is2Column = false) => {
+export const getOddName = (teamName, name = '', specialBetValue = '', is2Column = false) => {
   let oddName = name;
   const specialArr = getSpecialBetValue(specialBetValue);
   if (is2Column && specialArr.length === 0) {
-    oddName = oddName.replaceAll('{$competitor1}', '1');
-    oddName = oddName.replaceAll('{$competitor2}', '2');
+    oddName = oddName.replaceAll('{$competitor1}', teamName?.[0]?.team?.teamName?.[i18next.language] || '1');
+    oddName = oddName.replaceAll('{$competitor2}', teamName?.[1]?.team?.teamName?.[i18next.language] || '2');
     oddName = oddName.replaceAll('{', '');
     oddName = oddName.replaceAll('}', '');
     return oddName;
@@ -82,8 +82,9 @@ export const getOddName = (name = '', specialBetValue = '', is2Column = false) =
       oddName = oddName.replace(specialName, value);
     }
   }
-  oddName = oddName.replaceAll('{$competitor1}', '1');
-  oddName = oddName.replaceAll('{$competitor2}', '2');
+
+  oddName = oddName.replaceAll('{$competitor1}', teamName?.[0]?.team?.teamName?.[i18next.language] || '1');
+  oddName = oddName.replaceAll('{$competitor2}', teamName?.[1]?.team?.teamName?.[i18next.language] || '2');
   oddName = oddName.replaceAll('{', '');
   oddName = oddName.replaceAll('}', '');
   return oddName;

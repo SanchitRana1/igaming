@@ -6,7 +6,7 @@ import BetDetailModal from './BetDetailsModal';
 
 const transformSimpleBets = (betslipList) =>
   betslipList.map((betslip) => {
-    const { User, stake, createdAt, Bets, betType } = betslip;
+    const { User, stake, createdAt, Bets, betType, Currency } = betslip;
 
     const isMultiple = betType === 2;
     const totalPrice = Bets?.reduce((acc, b) => acc + (b?.price || 1), 0);
@@ -17,6 +17,7 @@ const transformSimpleBets = (betslipList) =>
         : `${Bets[0]?.homeTeam?.teamName?.en || ''} vs ${Bets[0]?.awayTeam?.teamName?.en || ''}`,
       username: User?.userName || '',
       stake,
+      Currency,
       price: totalPrice,
       createdAt,
       profileImage: '',

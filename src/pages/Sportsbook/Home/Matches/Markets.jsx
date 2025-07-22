@@ -6,7 +6,7 @@ import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
 
-const Markets = ({ match, betStatus, isLive, market, key }) => {
+const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
   const { i18n } = useTranslation();
   // const { is2Column } = checkIs2Column(market?.matchMarket?.specifier);
   const outcomes = getFormattedOutcomes(market?.outcome, false, false);
@@ -32,6 +32,7 @@ const Markets = ({ match, betStatus, isLive, market, key }) => {
               i18n={i18n}
               match={match}
               market={market}
+              teamName={teamName}
               // outcomeSpecifier={outcomeSpecifier}
               betStatus={betStatus}
               isLive={isLive}
