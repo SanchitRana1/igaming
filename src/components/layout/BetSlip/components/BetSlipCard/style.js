@@ -199,7 +199,7 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    '.empty-bet-slip-card': {
+    '.empty-bet-slip-card, .bet-placed-card': {
       width: '100%',
       display: 'flex',
       flexDirection: 'column',
@@ -221,6 +221,21 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
           opacity: 0.65,
           filter:
             'brightness(0) saturate(100%) invert(74%) sepia(18%) saturate(4426%) hue-rotate(187deg) brightness(97%) contrast(80%)',
+        },
+
+        '.lottie-animation-box': {
+          pointerEvents: 'none',
+          transform: `scale(2.3) translateY(${theme.spacing(0.125)})`,
+
+          svg: {
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            objectPosition: 'center',
+            opacity: 0.65,
+            filter:
+              'brightness(0) saturate(100%) invert(74%) sepia(18%) saturate(4426%) hue-rotate(187deg) brightness(97%) contrast(80%)',
+          },
         },
       },
 

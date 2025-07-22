@@ -10,6 +10,7 @@ import useSocialHooks from '../../../pages/Auth/components/SocialButtons/hooks/u
 import UserRankingCard from '../../../pages/VIP/components/VIPRanking/UserRankingCard';
 
 const imgPath = '/assets/images/stock-images/';
+
 const LandingBannerSection = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -80,7 +81,9 @@ const LandingBannerSection = (props) => {
                 )}
               </Box>
             ) : (
-              <UserRankingCard vipUserLoading={vipUserLoading} />
+              <Box className="user-ranking-wrap">
+                <UserRankingCard vipUserLoading={vipUserLoading} />
+              </Box>
             )}
 
             {/* Right Side Cards */}

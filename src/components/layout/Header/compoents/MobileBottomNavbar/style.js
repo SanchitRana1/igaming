@@ -74,7 +74,7 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
           width: '100%',
           color: 'var(--nav-link-color)',
           fontSize: theme.spacing(0.75),
-          fontWeight: 400,
+          fontWeight: 600,
           lineHeight: 1.4,
           textAlign: 'center',
           display: 'block',

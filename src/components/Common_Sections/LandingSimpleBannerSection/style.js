@@ -110,6 +110,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             width: '130%',
             aspectRatio: '1/1',
             borderRadius: '100%',
+            display: 'none',
             zIndex: -1,
             filter: 'blur(50px)',
             position: 'absolute',
@@ -232,7 +233,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
-  }
+  },
 }));
 
 export default LandingSimpleBannerWrapper;

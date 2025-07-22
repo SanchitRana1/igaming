@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import CustomSkeleton from '../../../../../components/Common_UI/CustomSkeleton';
 import UserRankingCardWrapper from './style';
 
 const UserRankingCard = ({ vipUserLoading }) => {
@@ -9,11 +10,21 @@ const UserRankingCard = ({ vipUserLoading }) => {
   return (
     <UserRankingCardWrapper className="user-ranking-card-wrapper">
       {vipUserLoading ? (
-        <CircularProgress />
+        <>
+          <Box className="card-img-box">
+            <CustomSkeleton variant="circular" />
+          </Box>
+          <Box className="card-text-box">
+            <CustomSkeleton variant="text" height="1.25rem" />
+            <CustomSkeleton variant="text" height="2.125rem" />
+            <CustomSkeleton height="4.75rem" />
+            <CustomSkeleton variant="text" height="1.375rem" />
+            <CustomSkeleton variant="text" height="1.375rem" />
+          </Box>
+        </>
       ) : (
         <>
           <Box className="card-img-box">
-            {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
             <img src={vipUser?.currentVipTier?.imageUrl} alt="User" />
           </Box>
           <Box className="card-text-box">

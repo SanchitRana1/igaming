@@ -80,6 +80,10 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         '.MuiTab-iconWrapper': {
           margin: `${theme.spacing(0)} !important`,
         },
+
+        '&:hover:not([aria-current="page"])': {
+          backgroundColor: theme.palette.primary.main,
+        },
       },
 
       '.MuiTabs-flexContainer': {

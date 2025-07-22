@@ -34,6 +34,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
     gap: theme.spacing(0.5),
 
     '.welcome-text': {
+      width: '100%',
       color: theme.palette.white.main,
       fontSize: theme.spacing(1),
       fontWeight: 500,
@@ -41,6 +42,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
     },
 
     '.user-name-text': {
+      width: '100%',
       color: theme.palette.secondary.main,
       fontSize: theme.spacing(1.5),
       fontWeight: 500,
@@ -60,6 +62,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
       padding: theme.spacing(0.75),
 
       '.wagered-box': {
+        width: '100%',
         display: 'flex',
         justifyContent: 'flex-start',
         alignItems: 'center',
@@ -94,6 +97,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
     },
 
     '.progress-text, .rank-text': {
+      width: '100%',
       color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
       fontSize: theme.spacing(1),
       fontWeight: 400,
@@ -125,6 +129,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
   },
 
   '.para-text': {
+    width: '100%',
     color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
     fontSize: theme.spacing(0.875),
     fontWeight: 400,

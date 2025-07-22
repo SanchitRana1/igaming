@@ -1,27 +1,24 @@
-import { Box, Card, CardContent, Skeleton, Typography } from '@mui/material';
 import React from 'react';
+import { Box, Card } from '@mui/material';
+import CustomSkeleton from '../../../Common_UI/CustomSkeleton';
 
 const OpenBetsLoader = () =>
   Array(10)
     .fill('')
     .map(() => (
-      <Card className="betslip-card">
-        <CardContent>
-          <Box className="text-box">
-            <Typography variant="subtitle1" className="text-1">
-              <Skeleton />
-            </Typography>
-            <Typography variant="subtitle2" className="text-2">
-              <Skeleton />
-            </Typography>
-            <Typography variant="subtitle1" className="text-3">
-              <Skeleton />
-            </Typography>
-          </Box>
-          <Box className="amount-box">
-            <Skeleton />
-          </Box>
-        </CardContent>
+      <Card className="open-bets-card">
+        <Box className="card-header">
+          <CustomSkeleton variant="text" height="1.25rem" />
+        </Box>
+
+        <Box className="card-body">
+          <CustomSkeleton variant="text" height="1.25rem" />
+          <CustomSkeleton height="2.5rem" />
+          <CustomSkeleton variant="text" height="1rem" />
+          <CustomSkeleton variant="text" height="1rem" />
+          <CustomSkeleton variant="text" height="1rem" />
+          <CustomSkeleton height="2.5rem" />
+        </Box>
       </Card>
     ));
 

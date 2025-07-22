@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Box, Typography, useTheme } from '@mui/material';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
-import SideMenuIcon from '@assets/icons/Side-Menu';
+import MenuRightIcon from '@assets/icons/Menu-Right';
+import MenuLeftIcon from '@assets/icons/Menu-Left';
 import CasinoIcon from '@assets/icons/Casino';
 import SportsIcon from '@assets/icons/Sports';
 import DiamondIcon from '@assets/icons/Diamond';
@@ -14,13 +15,13 @@ import categoryIcons from '@page/ViewAll/constant';
 import sideNavBarContent from './constant';
 import LanguageSelector from './components/LanguageSelector';
 import useSideNavbar from './hooks/useSideNavbar';
-import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import CustomTooltip from '../../Common_UI/CustomTooltip';
 import MyProfileDropdown from './components/MyProfileDropdown';
 import { formatName } from '../../../helpers/helper';
 import SportsBookSidebar from '../SideNavbarSportsBook';
 import RaceSection from '../../Common_Sections/RaceSection';
 import useAuthHooks from '../Header/hooks/useAuthHooks';
+import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -64,6 +65,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
     [casinoGames?.rows, categoryIcons]
   );
   const classNameCoinValue = coinValue < 0 ? 'minus-value' : 'plus-value';
+
   return (
     <>
       <SideNavbarWrapper theme={theme} className={`sidenavbar-section ${isSideNavbarOpen ? 'sidenavbar-open' : ''}`}>
@@ -71,7 +73,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
           <Box className="sidenavbar-header">
             <Box className="menu-btn-box">
               <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
-                <SideMenuIcon />
+                {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
               </CustomButtonIcon>
             </Box>
 
@@ -378,7 +380,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
       <ResponsiveMenuButtonWrapper className="responsive-menu-btn-wrap">
         <Box className="menu-btn-box">
           <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
-            <SideMenuIcon />
+            {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
           </CustomButtonIcon>
         </Box>
       </ResponsiveMenuButtonWrapper>
