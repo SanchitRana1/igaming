@@ -66,7 +66,13 @@ const VIPRanking = ({ vipRanks, vipSubCategories }) => {
     const category = tab.label === 'All' ? null : tab.label;
     return {
       value: tab.value,
-      content: <RankingTabContent category={category?.toLowerCase()} vipSubCategories={vipSubCategories} />,
+      content: (
+        <RankingTabContent
+          category={category?.toLowerCase()}
+          vipSubCategories={vipSubCategories}
+          vipCategories={vipRanks}
+        />
+      ),
     };
   });
 

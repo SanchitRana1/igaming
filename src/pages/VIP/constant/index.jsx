@@ -49,7 +49,7 @@ const vipPageTextContent = {
   },
 
   vipMillionDollarClubBannerContent: {
-    headingText: 'Million Dollar Club',
+    headingText: 'Betski Millionaire Club',
     titleText: 'Betski Millionaire Club',
     paraText: (
       <Box className="list-text-box">
