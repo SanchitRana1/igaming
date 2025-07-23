@@ -88,7 +88,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
       switch (event) {
         case 'balance':
-          if (data?.balance || data?.payload?.balance || data?.payload?.amount) {
+          if (data?.balance || data?.payload?.balance || data?.payload?.amount || data?.payload?.totalBalance) {
             dispatch(updateWalletBalance({ ...data?.payload }));
           }
           break;

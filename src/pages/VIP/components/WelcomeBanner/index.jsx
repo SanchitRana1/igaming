@@ -4,7 +4,6 @@ import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
 import LandingSimpleBannerSection from '../../../../components/Common_Sections/LandingSimpleBannerSection';
 import useAuthHooks from '../../../../components/layout/Header/hooks/useAuthHooks';
-// import useVip from '../../hooks/useVip';
 
 import vipPageTextContent from '../../constant';
 import WelcomeBannerWrapper from './style';

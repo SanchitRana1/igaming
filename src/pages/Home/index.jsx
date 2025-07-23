@@ -39,10 +39,11 @@ const Landing = () => {
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   useEffect(() => {
     if (btag && !isLoggedIn) openSignUpPopup();
-    if (isLoggedIn && !vipUser) {
+    if (isLoggedIn) {
       dispatch(fetchVipUserStart());
     }
-  }, [btag, isLoggedIn, vipUser]);
+    // console.log("btag, isLoggedIn, vipUser",btag, isLoggedIn, vipUser)
+  }, [btag, isLoggedIn, vipUser?.progress]);
 
   useEffect(() => {
     if (!casinoGames) {

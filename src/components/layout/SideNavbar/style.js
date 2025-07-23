@@ -410,6 +410,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         justifyContent: 'flex-start',
         alignItems: 'flex-start',
         flexDirection: 'column',
+        cursor: 'pointer',
         gap: theme.spacing(0.125),
       },
     },
