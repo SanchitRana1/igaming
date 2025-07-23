@@ -347,13 +347,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                   <Box component="ul" className="list-item-box">
                     {sideNavBarContent.otherLinkContent.map((link, index) => (
-                      <Box
-                        component="li"
-                        className="list-item"
-                        key={`{bottomLinks-${link}-${index}`}
-                        onClick={() => handleOtherClick(link?.linkText)}
-                      >
-                        <NavLink className="nav-link">
+                      <Box component="li" className="list-item" key={`primaryLinkContent-${link.linkText}-${index}`}>
+                        <Box
+                          className="nav-link"
+                          key={`{bottomLinks-${link}-${index}`}
+                          onClick={() => handleOtherClick(link?.linkText)}
+                        >
+                          {/* <NavLink className="nav-link"> */}
                           <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                             <Box component="span" className="icon-box">
                               {link.linkIcon}
@@ -370,7 +370,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                               {link.linkText}
                             </motion.span>
                           ) : null}
-                        </NavLink>
+                          {/* </NavLink> */}
+                        </Box>
                       </Box>
                     ))}
 
