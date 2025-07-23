@@ -139,7 +139,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
       dispatch(
         getEstimationFeesStart({
-          currency: option?.value || values?.cryptoCurrencyCode,
+          currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
           amount: values?.withdrawalAmount,
         })
       );
@@ -157,7 +157,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     );
   };
 
-  const handleWithdrawCurrency = async (currencyCode, setFieldValue) => {
+  const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
     if (currencyCode === selectedCurrency) return;
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
@@ -166,6 +166,14 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
+    if (values?.withdrawalAmount > 0 && currencyCode) {
+      dispatch(
+        getEstimationFeesStart({
+          currency: filteredNetworks?.[0]?.value || currencyCode,
+          amount: values?.withdrawalAmount,
+        })
+      );
+    }
   };
 
   const handleCurrency = async (currencyCode, values, setFieldValue) => {
