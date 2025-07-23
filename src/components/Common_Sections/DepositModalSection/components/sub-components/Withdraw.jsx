@@ -78,8 +78,7 @@ const Withdraw = ({ handleClose }) => {
                         await setFieldValue('cryptoCurrencyCode', option.value);
                         await setFieldTouched('cryptoCurrencyCode', true, true);
                         setWithdrawCurrency(option.value);
-                        handleWithdrawCurrency(option.value, setFieldValue);
-                        getActualAmount(option, values);
+                        handleWithdrawCurrency(option.value, setFieldValue, values);
                       }}
                     />
                     {touched.cryptoCurrencyCode && errors.cryptoCurrencyCode && (
