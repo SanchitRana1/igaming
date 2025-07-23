@@ -14,6 +14,7 @@ import { CommonStyleWrapper, WithdrawWrapper } from './style';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
+import { getTransactionLimitStart } from '../../../../../redux-saga/transactions/transactions.redux';
 
 const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -34,6 +35,7 @@ const Withdraw = ({ handleClose }) => {
     isTransactionLimitLoading,
     estimationFees,
     isEstimationFeesLoading,
+    dispatch,
   } = usePaymentTransactionsHooks({ handleClose, getCoutry });
 
   const initialValues = {
@@ -99,7 +101,10 @@ const Withdraw = ({ handleClose }) => {
                         onSelect={(option) => {
                           setFieldValue('networkCode', option.value, true);
                           setFieldTouched('networkCode', true, true);
+                          if (!option.value || option.value === values?.networkCode) return;
                           getActualAmount(option, values);
+
+                          dispatch(getTransactionLimitStart({ fromcurrencyCode: option.value }));
                         }}
                       />
                       {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}

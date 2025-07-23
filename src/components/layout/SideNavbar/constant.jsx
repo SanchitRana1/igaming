@@ -63,7 +63,9 @@ const sideNavBarContent = {
     { linkIcon: <TransactionIcon />, linkText: 'Transactions', route: '/transactions' },
   ],
 
-  otherLinkContent: [{ linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', route: '/support' }],
+  otherLinkContent: [
+    { linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', onClick: () => window.Intercom('show') },
+  ],
 };
 
 export default sideNavBarContent;
