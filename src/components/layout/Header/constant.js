@@ -37,7 +37,10 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
   {
     title: 'Live Support',
     value: 'support',
-    onClick: () => changePath('/support'),
+    onClick: () => window.Intercom('show'),
+    //   const handleOtherClick = (link) => {
+    //   if (link === 'Support') window.Intercom('show');
+    // };
   },
   {
     title: t('logout'),
