@@ -222,7 +222,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
               {isSideNavbarOpen ? (
                 <>
-                  <Box className="race-wrap">
+                  <Box className="race-wrap" onClick={() => navigate('/weekly-races')}>
                     <RaceSection />
                   </Box>
 

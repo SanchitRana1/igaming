@@ -1,7 +1,12 @@
 export const profileMenuList = (t, changePath, logoutFunc) => [
+  // {
+  //   title: t('profile'),
+  //   value: 'profile',
+  //   onClick: () => changePath('/account/profile'),
+  // },
   {
-    title: t('profile'),
-    value: 'profile',
+    title: t('myAccount'),
+    value: 'myAccount',
     onClick: () => changePath('/account/profile'),
   },
   {
@@ -28,11 +33,6 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
     title: t('transactions'),
     value: 'Transactions',
     onClick: () => changePath('/Transactions'),
-  },
-  {
-    title: t('myAccount'),
-    value: 'myAccount',
-    onClick: () => changePath('/account/profile'),
   },
   {
     title: 'Live Support',

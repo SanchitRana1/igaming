@@ -6,39 +6,19 @@ import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 // import StarStrokeIcon from '../../../../assets/icons/Star-Stroke';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import vipPageTextContent from '../../constant';
-import LevelOneIcon from '../../../../assets/icons/Level-One';
-import LevelTwoIcon from '../../../../assets/icons/Level-Two';
-import LevelThreeIcon from '../../../../assets/icons/Level-Three';
-import LevelFourIcon from '../../../../assets/icons/Level-Four';
-import LevelFiveIcon from '../../../../assets/icons/Level-Five';
-import LevelSixIcon from '../../../../assets/icons/Level-Six';
+import useVip from '../../hooks/useVip';
 
 const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
   const { imgPath } = vipPageTextContent;
   const { rankingItems } = vipPageTextContent.vipRankingContent;
+  const { formatCurrency } = useVip();
 
-  // function getCategory(name) {
-  //   return name.split(' ')[0];
-  // }
-
-  const getIcon = (level) => {
-    const icons = {
-      1: LevelOneIcon,
-      2: LevelTwoIcon,
-      3: LevelThreeIcon,
-      4: LevelFourIcon,
-      5: LevelFiveIcon,
-      6: LevelSixIcon,
-    };
-
-    return icons[level] || LevelOneIcon; // Default to LevelOneIcon if level is out of range
-  };
   const formattedItems = vipSubCategories?.map((item) => {
     const match = rankingItems.find((level) => level.labelText === item.name);
-    const itemcategory = vipCategories.find((cat) => cat.id === item.vipId)?.name;
+    const itemcategory = vipCategories?.find((cat) => cat.id === item.vipId)?.name;
     return {
       labelText: item.name,
-      amountText: `$ ${Number(item.minWagerAmount)} USD`,
+      amountText: formatCurrency(Number(item.minWagerAmount)) || '0.00',
       paraText: 'Wager amount',
       listItems: match?.listItems || [], // use listItems from constant
       category: itemcategory,
@@ -74,15 +54,16 @@ const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
   return subcategoryItems?.length === 1 && subcategoryItems[0].level >= 23 ? (
     <Box className="vip-card-box">
       {subcategoryItems?.map((item, index) => {
-        const IconComponent = getIcon(item.level || 1);
+        // const IconComponent = getIcon(item.level || 1);
+        console.log();
         return (
           <Box className={`single-vip-card ${item.category?.toLowerCase()}-card`} key={index}>
             <Box className="list-text-box">
               <Box className="label-wrap">
-                <Box className="icon-box">
-                  {/* <LevelOneIcon /> */}
-                  <IconComponent />
-                </Box>
+                {/* <Box className="icon-box"> */}
+                {/* <LevelOneIcon /> */}
+                {/* <IconComponent /> */}
+                {/* </Box> */}
                 <Typography className="label-text">{item.labelText}</Typography>
               </Box>
               <Typography className="amount-text">{item.amountText}</Typography>
@@ -118,16 +99,17 @@ const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
       <Box className="embla__viewport" ref={emblaRef}>
         <Box className="embla__container">
           {subcategoryItems?.map((item, index) => {
-            const IconComponent = getIcon(item.level || 1);
+            // const IconComponent = getIcon(item.level || 1);
+            console.log();
             return (
               <Box className="embla__slide" key={index}>
                 <Box className="vip-card-box">
                   <Box className={`vip-card ${item.category?.toLowerCase()}-card`}>
                     <Box className="label-wrap">
-                      <Box className="icon-box">
-                        {/* <LevelOneIcon /> */}
-                        <IconComponent />
-                      </Box>
+                      {/* <Box className="icon-box"> */}
+                      {/* <LevelOneIcon /> */}
+                      {/* <IconComponent /> */}
+                      {/* </Box> */}
                       <Typography className="label-text">{item.labelText}</Typography>
                     </Box>
                     <Typography className="amount-text">{item.amountText}</Typography>

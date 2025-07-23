@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box } from '@mui/material';
 import PromoBannerSection from '@component/Common_Sections/PromoBannerSection';
 import CustomSearchField from '@component/Common_UI/CustomSearchField';
+import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import { toggleSignUpModal } from '@reduxSaga/UI/UI.redux';
 import HomeIcon from '@assets/icons/Home';
@@ -165,6 +166,8 @@ const Home = () => {
             <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
 
             <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
+
+            <ProvidersSliderSection />
 
             <BetsTableSection />
             {/* <LiveCasinoBets/> */}

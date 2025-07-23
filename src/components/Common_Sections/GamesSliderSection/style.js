@@ -50,6 +50,7 @@ const GamesSliderWrapper = styled(Box)(({ theme }) => ({
               color: theme.palette.white.main,
               fontSize: theme.spacing(1.25),
               fontWeight: 600,
+              cursor: 'pointer',
               lineHeight: 1.4,
             },
           },

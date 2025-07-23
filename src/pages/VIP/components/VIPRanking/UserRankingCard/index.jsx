@@ -65,7 +65,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
               Next rank -{' '}
               <Typography component="span" className="text">
                 {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
-                <img src={vipUser?.nextVipTier?.imageUrl} alt="User" />
+                {/* <img src={vipUser?.nextVipTier?.imageUrl} alt="User" /> */}
                 {vipUser?.nextVipTier?.name}
               </Typography>
             </Typography>

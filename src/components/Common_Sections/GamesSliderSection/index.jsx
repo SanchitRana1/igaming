@@ -64,7 +64,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                   {games && (
                     <Box className="heading-text-box">
                       <Box className="icon-box">{games?.icon}</Box>
-                      <Typography variant="h2" className="heading-text">
+                      <Typography variant="h2" className="heading-text" onClick={handleViewAll}>
                         {formatName(games?.name?.en)}
                       </Typography>
                     </Box>
