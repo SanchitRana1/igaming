@@ -101,6 +101,8 @@ const transactionSlice = createSlice({
       state.payAddress = null;
       state.selectedCurrency = null;
       state.transactionLimit = null;
+      state.estimationFees = null;
+      state.isEstimationFeesLoading = false;
     },
     validateAddressStart: (state) => {
       state.validateAddressLoading = true;

@@ -155,7 +155,10 @@ const Withdraw = ({ handleClose }) => {
                           key={idx}
                           buttonType="tertiary"
                           fullWidth
-                          onClick={() => setFieldValue('withdrawalAmount', (availableAmount * percent).toFixed(8))}
+                          onClick={() => {
+                            setFieldValue('withdrawalAmount', (availableAmount * percent).toFixed(8));
+                            getActualAmount('', values);
+                          }}
                         >
                           {label}
                         </CustomButton>
@@ -178,7 +181,7 @@ const Withdraw = ({ handleClose }) => {
                         <img alt="" src={currencyIcon} />
                       </Typography>
                     </Typography>
-                    {estimationFees && (
+                    {estimationFees && values.withdrawalAmount && (
                       <Typography component="span" className="sub-label-text">
                         {t('Estimation Fees')}:{' '}
                         <Typography component="span" className="highlight-success">
