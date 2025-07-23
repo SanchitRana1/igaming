@@ -42,6 +42,9 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const handleClickSideNavbarOpen = () => {
     setIsSideNavbarOpen(!isSideNavbarOpen);
   };
+  const handleOtherClick = (link) => {
+    if (link === 'Support') window.Intercom('show');
+  };
 
   const casinoGamesTab = useMemo(
     () => [
@@ -344,8 +347,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                   <Box component="ul" className="list-item-box">
                     {sideNavBarContent.otherLinkContent.map((link, index) => (
-                      <Box component="li" className="list-item" key={`{bottomLinks-${link}-${index}`}>
-                        <NavLink to={link.route} className="nav-link">
+                      <Box
+                        component="li"
+                        className="list-item"
+                        key={`{bottomLinks-${link}-${index}`}
+                        onClick={() => handleOtherClick(link?.linkText)}
+                      >
+                        <NavLink className="nav-link">
                           <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                             <Box component="span" className="icon-box">
                               {link.linkIcon}

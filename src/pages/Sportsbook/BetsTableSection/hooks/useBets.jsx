@@ -15,7 +15,7 @@ const useBets = ({ betData }) => {
     () => [
       { col: 'Match', alignment: 'left', mapTo: 'matchName' },
       { col: 'Player', alignment: 'left', mapTo: 'username' },
-      { col: 'Stake', alignment: 'right', mapTo: 'stake' },
+      { col: 'Stake', alignment: 'left', mapTo: 'stake' },
       { col: 'Odds', alignment: 'right', mapTo: 'price' },
       { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
     ],

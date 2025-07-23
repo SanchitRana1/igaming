@@ -261,6 +261,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     handleSendTip,
     handleTipCurrency,
     isTransactionLimitLoading,
+    dispatch,
   };
 };
 
