@@ -38,6 +38,7 @@ const BetTabContent = () => {
     <>
       <CustomTable
         stickyHeader
+        isClickable
         columns={columns}
         data={data}
         loading={loading}

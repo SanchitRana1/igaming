@@ -53,7 +53,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
     '.wagered-wrap': {
       width: 'fit-content',
       backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.3)`,
-      borderRadius: theme.spacing(0.75),
+      borderRadius: theme.spacing(0.5),
       display: 'flex',
       justifyContent: 'flex-start',
       alignItems: 'flex-start',

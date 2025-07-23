@@ -148,6 +148,11 @@ const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
       position: 'static',
       top: 'unset',
     },
+
+    '.single-event-wrapper': {
+      width: 'var(--tracker-width)',
+      minWidth: 'var(--tracker-width)',
+    },
   },
 }));
 

@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import TableWrapper from './style';
 
-const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClick }) => {
+const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClick, isClickable = false }) => {
   console.log();
 
   return (
@@ -30,7 +30,11 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClic
             <CircularProgress />
           </div>
         ) : (
-          <Table stickyHeader={stickyHeader} aria-label="custom table">
+          <Table
+            stickyHeader={stickyHeader}
+            aria-label="custom table"
+            className={`${isClickable ? 'rox-clickable' : ''}`}
+          >
             <TableHead>
               <TableRow>
                 {columns.length > 0 ? (

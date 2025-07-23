@@ -9,7 +9,6 @@ const TableWrapper = styled(Box)(({ theme }) => ({
       backgroundColor: theme.palette.oxfordBlue.main,
       backgroundImage: 'none !important',
       borderRadius: `calc(var(--table-border-radius) + ${theme.spacing(0.125)})`,
-      overflow: 'hidden',
       padding: theme.spacing(0.125, 0.25),
 
       '.MuiTable-root': {
@@ -65,6 +64,15 @@ const TableWrapper = styled(Box)(({ theme }) => ({
 
           '&:last-child': {
             borderRadius: '0 var(--table-border-radius) var(--table-border-radius) 0',
+          },
+        },
+
+        '&.rox-clickable': {
+          '.MuiTableRow-root:hover:not(.MuiTableRow-head)': {
+            '.MuiTableCell-root': {
+              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.15)`,
+              cursor: 'pointer',
+            },
           },
         },
       },

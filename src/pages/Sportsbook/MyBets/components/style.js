@@ -12,7 +12,7 @@ const BetsCardWrapper = styled(Card)(({ theme }) => ({
     position: 'relative',
     transition: '200ms all ease-in-out',
 
-    '&::before': {
+    '&::after': {
       content: "''",
       width: '100%',
       height: theme.spacing(0.375),
