@@ -26,8 +26,8 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         height: `${theme.spacing(1.5)} !important`,
         padding: `${theme.spacing(0.375)} !important`,
         position: 'absolute !important',
-        top: theme.spacing(0.09),
-        right: theme.spacing(0.09),
+        top: theme.spacing(-0.06),
+        right: theme.spacing(-0.12),
         transition: '200ms all ease-in-out !important',
 
         svg: {
@@ -104,7 +104,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
           alignItems: 'center',
           flexDirection: 'column',
           gap: theme.spacing(2),
-          padding: theme.spacing(2.5, 2),
+          padding: theme.spacing(2.5, 1.25),
 
           '.brand-logo': {
             width: '100%',
@@ -119,6 +119,14 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
             height: 'auto',
             display: 'block',
             margin: 'auto',
+          },
+
+          '.auth-img-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(1),
+            fontWeight: 600,
+            lineHeight: 1.4,
+            textAlign: 'center',
           },
         },
       },
@@ -149,10 +157,14 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
           '.dialog-auth-bg-img': {
             maxWidth: theme.spacing(15),
             gap: theme.spacing(1.5),
-            padding: theme.spacing(2, 1.5),
+            padding: theme.spacing(2, 1.25),
 
             '.bi-logo': {
               maxWidth: theme.spacing(10),
+            },
+
+            '.auth-img-text': {
+              fontSize: theme.spacing(0.875),
             },
           },
         },

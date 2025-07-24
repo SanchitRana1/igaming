@@ -44,6 +44,10 @@ const AuthModel = () => {
           <>
             <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
             <img src={BILogo} className="bi-logo" alt="BI Logo" />
+            <Typography className="auth-img-text">
+              Enjoy a 200% deposit bonus,
+              <br /> Match upto $25,000
+            </Typography>
           </>
         ) : modalContent === 'Register' ? null : null
       }

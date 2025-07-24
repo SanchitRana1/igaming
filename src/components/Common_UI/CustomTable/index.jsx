@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Box,
   CircularProgress,
   Paper,
   Table,
@@ -9,17 +10,19 @@ import {
   TableHead,
   TableRow,
 } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import DataNotFound from '../DataNotFound/DataNotFound';
 import TableWrapper from './style';
 
 const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClick, isClickable = false }) => {
-  console.log();
+  const { t } = useTranslation();
 
   return (
     <TableWrapper className="table-wrapper">
       <TableContainer component={Paper}>
         {loading ? (
-          <div
-            style={{
+          <Box
+            sx={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -28,7 +31,7 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClic
             }}
           >
             <CircularProgress />
-          </div>
+          </Box>
         ) : (
           <Table
             stickyHeader={stickyHeader}
@@ -61,8 +64,8 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClic
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={columns.length || 1} align="center">
-                    No data available
+                  <TableCell colSpan={columns.length || 1} align="center" className="no-data-cell">
+                    <DataNotFound label={t('No Data Available')} />
                   </TableCell>
                 </TableRow>
               )}

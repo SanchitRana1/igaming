@@ -38,6 +38,23 @@ const WalletListWrapper = styled(Box)(({ theme }) => ({
     marginBottom: theme.spacing(1),
   },
 
+  '.wallet-section': {
+    '&:not(:last-child)': {
+      marginBottom: theme.spacing(1),
+    },
+
+    '.wallet-section-title': {
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 400,
+      lineHeight: 1.4,
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: theme.spacing(0.5),
+      marginBottom: theme.spacing(0.25),
+    },
+  },
+
   [theme.breakpoints.down('lg')]: {
     marginBottom: theme.spacing(1.25),
   },
