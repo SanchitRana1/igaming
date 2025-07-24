@@ -12,8 +12,14 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import LockIcon from '../../../../assets/icons/Lock';
 
 const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
-  const singleEvent = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
-  const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(outcome, is2Column, singleEvent, isLive);
+  const { singleEvent, teams } = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
+  const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
+    teams,
+    outcome,
+    is2Column,
+    singleEvent,
+    isLive
+  );
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();

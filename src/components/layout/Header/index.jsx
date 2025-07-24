@@ -89,7 +89,15 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       switch (event) {
         case 'balance':
           if (data?.balance || data?.payload?.balance || data?.payload?.amount || data?.payload?.totalBalance) {
-            dispatch(updateWalletBalance({ ...data?.payload }));
+            const walletData = userWalletsRef.current?.filter(
+              (info) =>
+                info?.Currency?.code === data?.payload?.currencyId || info?.Currency?.id === data?.payload.currencyId
+            );
+            if (walletData?.length > 0) {
+              dispatch(
+                updateWalletBalance({ balance: `${data?.payload?.balance}`, currencyId: walletData[0]?.Currency?.id })
+              );
+            }
           }
           break;
         default:

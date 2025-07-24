@@ -38,7 +38,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
           <Box className="winning-list-slider-box">
             {winningListSlider.length > 0 && (
               <>
-                <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Recent Big Wins" />
+                <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Recent Wins" />
 
                 <Box className="winning-list-slider-container">
                   <Box className="embla">

@@ -86,7 +86,13 @@ const ViewAll = () => {
                           }}
                         >
                           <CustomGameCard
-                            gameImgSrc={game?.thumbnailUrl?.s1 || game?.thumbnailUrl}
+                            gameImgSrc={
+                              game?.thumbnailUrl?.s1 ||
+                              game?.thumbnailUrl ||
+                              (game?.casinoGameId === 192
+                                ? '../../../public/assets/images/stock-images/wheelImage.png'
+                                : null)
+                            }
                             game={game}
                             handleFavouriteGame={handleFavouriteGame}
                             onGamePlayRedirect={onGamePlayRedirect}

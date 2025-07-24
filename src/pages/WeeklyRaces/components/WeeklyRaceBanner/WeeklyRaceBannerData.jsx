@@ -11,7 +11,7 @@ const WeeklyRaceBannerData = () => {
       <Box className="weekly-race-banner-data-box">
         <Box className="title-text-box">
           <Typography variant="h2" className="amount-text">
-            $100K
+            $10K
           </Typography>
           <Typography variant="h2" className="title-text">
             Weekly Race

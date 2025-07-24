@@ -9,9 +9,8 @@ import BetDetailModalWrapper from './style';
 import DotIcon from '../../../../assets/icons/Dot';
 
 const BetDetailModal = ({ bet, onClose }) => {
-  const { username, stake, price, createdAt, profileImage, fullData } = bet || {};
+  const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
   const { Bets = [] } = fullData || {};
-
   return (
     <CustomModalDialog
       open
@@ -42,9 +41,14 @@ const BetDetailModal = ({ bet, onClose }) => {
               <Typography component="span" className="label-text">
                 Stake
               </Typography>
-              <Typography variant="h6" className="text">
-                ${stake?.toFixed(2)}
-              </Typography>
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <Typography variant="h6" className="text">
+                  {stake?.toFixed(2)}
+                </Typography>
+                {Currency?.symbol && (
+                  <Box component="img" src={Currency.symbol} alt="Currency" sx={{ width: 16, height: 16 }} />
+                )}
+              </Box>
             </Box>
 
             <Box className="text-box">
@@ -60,9 +64,14 @@ const BetDetailModal = ({ bet, onClose }) => {
               <Typography component="span" className="label-text">
                 Payout
               </Typography>
-              <Typography variant="h6" className="text">
-                ${(stake * price).toFixed(2)}
-              </Typography>
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <Typography variant="h6" className="text">
+                  {(stake * price).toFixed(2)}
+                </Typography>
+                {Currency?.symbol && (
+                  <Box component="img" src={Currency.symbol} alt="Currency" sx={{ width: 16, height: 16 }} />
+                )}
+              </Box>
             </Box>
           </Box>
         </Box>
@@ -121,7 +130,7 @@ const BetDetailModal = ({ bet, onClose }) => {
                 Odds
               </Typography>
               <Typography component="span" className="text-right text-highlight">
-                0.00
+                {price?.toFixed(2)}
               </Typography>
             </Box>
 
@@ -130,9 +139,9 @@ const BetDetailModal = ({ bet, onClose }) => {
                 Stake
               </Typography>
               <Typography component="span" className="text-right">
-                0.00
+                {stake?.toFixed(2)}
                 <Box className="currency-name-box">
-                  <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" />
+                  <img src={Currency?.symbol || ''} alt="Currency" />
                 </Box>
               </Typography>
             </Box>
@@ -142,9 +151,9 @@ const BetDetailModal = ({ bet, onClose }) => {
                 Est. Payout
               </Typography>
               <Typography component="span" className="text-right">
-                0.00
+                {(stake * price).toFixed(2)}
                 <Box className="currency-name-box">
-                  <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" />
+                  <img src={Currency?.symbol || ''} alt="Currency" />
                 </Box>
               </Typography>
             </Box>

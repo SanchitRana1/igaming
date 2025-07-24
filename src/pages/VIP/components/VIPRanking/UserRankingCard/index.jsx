@@ -3,10 +3,12 @@ import { useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import CustomSkeleton from '../../../../../components/Common_UI/CustomSkeleton';
 import UserRankingCardWrapper from './style';
+import useVip from '../../../hooks/useVip';
 
 const UserRankingCard = ({ vipUserLoading }) => {
   const imgPath = '/assets/images/stock-images/';
   const { vipUser } = useSelector((state) => state.vip);
+  const { formatCurrency } = useVip();
   return (
     <UserRankingCardWrapper className="user-ranking-card-wrapper">
       {vipUserLoading ? (
@@ -25,7 +27,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
       ) : (
         <>
           <Box className="card-img-box">
-            <img src={vipUser?.currentVipTier?.imageUrl} alt="User" />
+            <img src={vipUser?.categoryImage || vipUser?.currentVipTier?.imageUrl} alt="User" />
           </Box>
           <Box className="card-text-box">
             <Typography variant="h5" className="welcome-text">
@@ -43,13 +45,13 @@ const UserRankingCard = ({ vipUserLoading }) => {
                 <Typography variant="h5" className="wagered-text">
                   <img src={`${imgPath}dollar-yellow.webp`} alt="Icon" />
                   {/* 0.00 */}
-                  {Number(vipUser?.totalWagerAmount).toFixed(2) || '0.00'}
+                  {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'}
                 </Typography>{' '}
                 /{' '}
                 <Typography variant="h5" className="wagered-text">
                   <img src={`${imgPath}dollar-yellow.webp`} alt="Icon" />
                   {/* 10,000.00 */}
-                  {vipUser?.nextVipTier?.minWagerAmount}
+                  {formatCurrency(vipUser?.nextVipTier?.minWagerAmount)}
                 </Typography>
               </Box>
             </Box>
@@ -58,6 +60,15 @@ const UserRankingCard = ({ vipUserLoading }) => {
               Your progress -{' '}
               <Typography component="span" className="text">
                 {Number(vipUser?.progress).toFixed(2) || '0.00'}%
+              </Typography>
+            </Typography>
+
+            <Typography variant="h6" className="rank-text">
+              Current rank -{' '}
+              <Typography component="span" className="text">
+                {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
+                {/* <img src={vipUser?.nextVipTier?.imageUrl} alt="User" /> */}
+                {vipUser?.currentVipTier?.name}
               </Typography>
             </Typography>
 

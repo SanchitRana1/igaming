@@ -93,15 +93,19 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                           animate={cardAnimation.animate}
                           transition={cardAnimation.transition(index)}
                         >
-                          {gameCard?.thumbnailUrl && (
-                            <CustomGameCard
-                              gameImgSrc={gameCard?.thumbnailUrl?.s1 || gameCard?.thumbnailUrl}
-                              game={{ ...gameCard, subCategory: games?.subCategory }}
-                              handleFavouriteGame={handleFavouriteGame}
-                              onGamePlayRedirect={onGamePlayRedirect}
-                              isLoggedIn={isLoggedIn}
-                            />
-                          )}
+                          <CustomGameCard
+                            gameImgSrc={
+                              gameCard?.thumbnailUrl?.s1 ||
+                              gameCard?.thumbnailUrl ||
+                              (gameCard?.casinoGameId === 192
+                                ? '../../../public/assets/images/stock-images/wheelImage.png'
+                                : null)
+                            }
+                            game={{ ...gameCard, subCategory: games?.subCategory }}
+                            handleFavouriteGame={handleFavouriteGame}
+                            onGamePlayRedirect={onGamePlayRedirect}
+                            isLoggedIn={isLoggedIn}
+                          />
                         </motion.div>
                       ))}
                     </Box>

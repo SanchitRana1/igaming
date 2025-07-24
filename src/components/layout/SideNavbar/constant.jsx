@@ -24,6 +24,7 @@ import ShareIcon from '../../../assets/icons/Share';
 // import BetIcon from '../../../assets/icons/Bet';
 import SettingIcon from '../../../assets/icons/Setting';
 import TransactionIcon from '../../../assets/icons/Transaction';
+import MonthlyRace from '../../../assets/icons/MonthlyRace';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-coin.webp',
@@ -42,6 +43,7 @@ const sideNavBarContent = {
     { linkIcon: <RankingIcon />, linkText: 'VIP', route: '/vip' },
     { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
     { linkIcon: <TicketIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
+    { linkIcon: <MonthlyRace />, linkText: 'Monthly Races', route: '/monthly-races' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
   ],
 
