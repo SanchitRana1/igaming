@@ -65,6 +65,10 @@ const TableWrapper = styled(Box)(({ theme }) => ({
           '&:last-child': {
             borderRadius: '0 var(--table-border-radius) var(--table-border-radius) 0',
           },
+
+          '&.no-data-cell': {
+            padding: theme.spacing(0),
+          },
         },
 
         '&.rox-clickable': {

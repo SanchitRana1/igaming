@@ -81,7 +81,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           margin: `${theme.spacing(0)} !important`,
         },
 
-        '&:hover:not([aria-current="page"])': {
+        '&:hover:not([aria-current="page"], [aria-selected=true])': {
           backgroundColor: theme.palette.primary.main,
         },
       },
@@ -147,8 +147,8 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           justifyContent: 'flex-start',
           padding: theme.spacing(0.5, 1.25),
 
-          '&:hover:not([aria-current=page])': {
-            backgroundColor: `rgba(${theme.palette.indigoRainbow.mainOpacity}, 0.5)`,
+          '&:hover:not([aria-current=page], [aria-selected=true])': {
+            backgroundColor: theme.palette.primary.main,
           },
         },
 
@@ -158,25 +158,26 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
 
         '.MuiTabs-scroller': {
           '.MuiTabs-indicator': {
-            background: 'none',
-            backgroundColor: theme.palette.tertiary.main,
             borderRadius: theme.spacing(0),
-            zIndex: -1,
+            // background: 'none',
+            // backgroundColor: theme.palette.tertiary.main,
+            // borderRadius: theme.spacing(0),
+            // zIndex: -1,
           },
 
-          '&.MuiTabs-scrollableX': {
-            '.MuiTabs-indicator': {
-              height: '100%',
-              borderBottom: `3px solid ${theme.palette.primary.main}`,
-            },
-          },
+          // '&.MuiTabs-scrollableX': {
+          //   '.MuiTabs-indicator': {
+          //     height: '100%',
+          //     borderBottom: `3px solid ${theme.palette.primary.main}`,
+          //   },
+          // },
 
-          '&.MuiTabs-scrollableY': {
-            '.MuiTabs-indicator': {
-              width: '100%',
-              borderLeft: `3px solid ${theme.palette.primary.main}`,
-            },
-          },
+          // '&.MuiTabs-scrollableY': {
+          //   '.MuiTabs-indicator': {
+          //     width: '100%',
+          //     borderLeft: `3px solid ${theme.palette.primary.main}`,
+          //   },
+          // },
         },
 
         '.MuiTabScrollButton-root': {
