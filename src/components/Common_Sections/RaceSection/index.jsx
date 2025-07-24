@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import RaceWrapper from './style';
 
-const RaceSection = () => {
+const RaceSection = ({ title, amount }) => {
   console.log();
 
   return (
@@ -13,10 +13,10 @@ const RaceSection = () => {
         </Box>
         <Box className="text-box">
           <Typography variant="h5" className="title-text">
-            $20,000
+            ${amount}
           </Typography>
           <Typography variant="h6" className="subtitle-text">
-            Weekly Races
+            {title}
           </Typography>
         </Box>
 
