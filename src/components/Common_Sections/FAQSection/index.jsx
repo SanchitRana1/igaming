@@ -2,12 +2,9 @@ import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import FAQWrapper from './style';
 import CustomAccordion from '../../Common_UI/CustomAccordion/CustomAccordion';
-import faqTextContent from './constant';
 import CustomHeading from '../../Common_UI/CustomHeading/CustomHeading';
 
-const FAQSection = () => {
-  const { headingText, faqAccordionData } = faqTextContent;
-
+const FAQSection = ({ headingText, faqAccordionData = [] }) => {
   const [expandedPanels, setExpandedPanels] = useState({}); // Store multiple expanded states
 
   const handleAccordionChange = (panelId) => {
@@ -32,7 +29,7 @@ const FAQSection = () => {
                 onChange={() => handleAccordionChange(id)}
                 disabled={false}
                 titleText={title}
-                accordionContent={<p>{content}</p>}
+                accordionContent={content}
               />
             ))}
           </Box>

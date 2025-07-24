@@ -1,13 +1,17 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import TrophyIcon from '../../../../assets/icons/Trophy';
+import InfoIcon from '../../../../assets/icons/Info';
 import {
   NextButton,
   PrevButton,
   usePrevNextButtons,
 } from '../../../../components/Common_Sections/GamesSliderSection/components/EmblaArrowButtons';
+import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
+import OtherBonusesTooltip from './components/ClaimedBonusesTooltip';
 import ClaimedRewardsWrapper from './style';
 
 const ClaimedRewards = () => {
@@ -17,14 +21,23 @@ const ClaimedRewards = () => {
     'Daily Bonuses',
     'Weekly Bonuses',
     'Monthly Bonuses',
-    'Rankup Bonuses',
+    'Level-Up Bonuses',
+    'Tier-Up Bonuses',
+    'Other Bonuses',
   ];
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    slidesToScroll: 'auto',
-    align: 'start',
-    loop: false,
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
   });
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      slidesToScroll: 'auto',
+      align: 'start',
+      loop: false,
+    },
+    [wheelGesturePlugin]
+  );
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
@@ -50,6 +63,11 @@ const ClaimedRewards = () => {
                         <Box className="text-box">
                           <Typography variant="body1" className="label-text">
                             {label}
+                            <CustomTooltip title={<OtherBonusesTooltip />}>
+                              <Box className="info-icon-box">
+                                <InfoIcon className="info-icon" />
+                              </Box>
+                            </CustomTooltip>
                           </Typography>
                           <Typography variant="h6" className="amount-text">
                             $0.00
@@ -61,6 +79,22 @@ const ClaimedRewards = () => {
                 </Box>
               </Box>
             </Box>
+
+            {/* <Box className="other-bonuses-box">
+              <Box className="text-box">
+                <Typography variant="body1" className="label-text">
+                  Other Bonuses
+                  <CustomTooltip title={<OtherBonusesTooltip />}>
+                    <Box className="info-icon-box">
+                      <InfoIcon className="info-icon" />
+                    </Box>
+                  </CustomTooltip>
+                </Typography>
+                <Typography variant="h6" className="amount-text">
+                  $0.00
+                </Typography>
+              </Box>
+            </Box> */}
           </Box>
         </Box>
       </Box>

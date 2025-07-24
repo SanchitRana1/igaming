@@ -8,6 +8,8 @@ import socketOps from '../../../utils/SocketOps';
 function connect() {
   const manager = socketOps.getSocketManager(config.SOCKET.BACKEND_SOCKET_URL);
   const socket = manager.socket('/public');
+  console.log('socket', socket);
+
   return socket;
 }
 

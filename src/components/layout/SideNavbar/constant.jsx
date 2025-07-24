@@ -17,15 +17,18 @@ import RouletteIcon from '@assets/icons/Roulette';
 import ProviderIcon from '@assets/icons/Provider';
 import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
 import GiftBoxIcon from '../../../assets/icons/Gift-Box';
+import RankingIcon from '../../../assets/icons/Ranking';
+import TrophyIcon from '../../../assets/icons/Trophy';
+import TicketIcon from '../../../assets/icons/Ticket';
 import ShareIcon from '../../../assets/icons/Share';
 // import BetIcon from '../../../assets/icons/Bet';
 import SettingIcon from '../../../assets/icons/Setting';
 import TransactionIcon from '../../../assets/icons/Transaction';
 
 const sideNavBarContent = {
-  coinImg: '/assets/images/stock-images/b-logo.webp',
+  coinImg: '/assets/images/stock-images/b-coin.webp',
   buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
-  dashboardImg: '/assets/images/stock-images/tickets-img.webp',
+  dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
@@ -36,7 +39,9 @@ const sideNavBarContent = {
 
   secondaryLinkContent: [
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
-    { linkIcon: <GiftBoxIcon />, linkText: 'Rewards', route: '/rewards' },
+    { linkIcon: <RankingIcon />, linkText: 'VIP', route: '/vip' },
+    { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
+    { linkIcon: <TicketIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
   ],
 
@@ -58,7 +63,9 @@ const sideNavBarContent = {
     { linkIcon: <TransactionIcon />, linkText: 'Transactions', route: '/transactions' },
   ],
 
-  otherLinkContent: [{ linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', route: '/support' }],
+  otherLinkContent: [
+    { linkIcon: <HeadphoneSupportIcon />, linkText: 'Support', onClick: () => window.Intercom('show') },
+  ],
 };
 
 export default sideNavBarContent;

@@ -24,6 +24,8 @@ const initialState = {
   transactionLimit: null,
   convertCryptoAmountLoading: false,
   convertedCryptoAmount: null,
+  estimationFees: null,
+  isEstimationFeesLoading: false,
 };
 
 const transactionSlice = createSlice({
@@ -99,6 +101,8 @@ const transactionSlice = createSlice({
       state.payAddress = null;
       state.selectedCurrency = null;
       state.transactionLimit = null;
+      state.estimationFees = null;
+      state.isEstimationFeesLoading = false;
     },
     validateAddressStart: (state) => {
       state.validateAddressLoading = true;
@@ -182,6 +186,17 @@ const transactionSlice = createSlice({
       state.isDepositTipLoading = false;
       state.paymentURL = null;
     },
+    getEstimationFeesStart: (state) => {
+      state.isEstimationFeesLoading = true;
+    },
+    getEstimationFeesSuccess: (state, action) => {
+      state.isEstimationFeesLoading = false;
+      state.estimationFees = action?.payload?.data;
+    },
+    getEstimationFeesFailure: (state) => {
+      state.isEstimationFeesLoading = false;
+      state.estimationFees = null;
+    },
   },
 });
 export const {
@@ -226,6 +241,9 @@ export const {
   depositTipStart,
   depositTipSuccess,
   depositTipFailure,
+  getEstimationFeesStart,
+  getEstimationFeesFailure,
+  getEstimationFeesSuccess,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

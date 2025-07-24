@@ -115,6 +115,8 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       scrollbarWidth: 'none',
 
       '.bet-slip-body-inner': {
+        width: '100%',
+        height: '100%',
         borderRadius: theme.spacing(0.5),
         display: 'flex',
         justifyContent: 'flex-start',

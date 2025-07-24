@@ -1,8 +1,8 @@
 import React from 'react';
 import {
+  Box,
   CircularProgress,
   Paper,
-  Stack,
   Table,
   TableBody,
   TableCell,
@@ -10,17 +10,19 @@ import {
   TableHead,
   TableRow,
 } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import DataNotFound from '../DataNotFound/DataNotFound';
 import TableWrapper from './style';
 
-const CustomTable = ({ columns = [], data = [], stickyHeader, loading }) => {
-  console.log();
+const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClick, isClickable = false }) => {
+  const { t } = useTranslation();
 
   return (
     <TableWrapper className="table-wrapper">
       <TableContainer component={Paper}>
         {loading ? (
-          <div
-            style={{
+          <Box
+            sx={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -29,15 +31,19 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading }) => {
             }}
           >
             <CircularProgress />
-          </div>
+          </Box>
         ) : (
-          <Table stickyHeader={stickyHeader} aria-label="custom table">
+          <Table
+            stickyHeader={stickyHeader}
+            aria-label="custom table"
+            className={`${isClickable ? 'rox-clickable' : ''}`}
+          >
             <TableHead>
               <TableRow>
                 {columns.length > 0 ? (
                   columns.map((column) => (
                     <TableCell key={column.id} align={column?.align || 'left'}>
-                      <Stack direction="row">{column.label || '-'}</Stack>
+                      {column.label || '-'}
                     </TableCell>
                   ))
                 ) : (
@@ -47,19 +53,19 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading }) => {
             </TableHead>
             <TableBody>
               {data.length > 0 ? (
-                data.map((row) => (
-                  <TableRow key={row}>
+                data.map((row, index) => (
+                  <TableRow key={row} onClick={() => onRowClick && onRowClick(row, index)}>
                     {columns.map((column) => (
                       <TableCell key={column.id} align={column?.align || 'left'}>
-                        <Stack direction="row">{row[column.id] ?? '-'}</Stack>
+                        {row[column.id] ?? '-'}
                       </TableCell>
                     ))}
                   </TableRow>
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={columns.length || 1} align="center">
-                    No data available
+                  <TableCell colSpan={columns.length || 1} align="center" className="no-data-cell">
+                    <DataNotFound label={t('No Data Available')} />
                   </TableCell>
                 </TableRow>
               )}

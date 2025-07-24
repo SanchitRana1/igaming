@@ -1,40 +1,51 @@
 import React from 'react';
-import { Box, LinearProgress, Typography } from '@mui/material';
+import {
+  Box,
+  // CircularProgress,
+  LinearProgress,
+  Typography,
+} from '@mui/material';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 import LockIcon from '../../../../assets/icons/Lock';
+import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import VIPBonusWrapper from './style';
 
-const VIPBonus = () => {
-  const bgImgSrc = '/assets/images/stock-images/promotion-bg-icon.webp';
+const VIPBonus = ({
+  vipUser,
+  // vipUserLoading
+}) => {
+  // const bgImgSrc = '/assets/images/stock-images/promotion-bg-icon.webp';
   const imgPath = '/assets/images/stock-images';
-
+  const vipUserWagerProgress = vipUser
+    ? Number(vipUser.nextVipTier.minWagerAmount - vipUser.totalWagerAmount).toFixed(2)
+    : 0;
   const vipBonusType = [
     {
       titleText: 'Weekly Cashback',
-      paraText: 'Get rewarded every week with a percentage of your losses back!',
-      image: `${imgPath}/level-chairman.svg`,
+      // paraText: 'Get rewarded every week with a percentage of your losses back!',
+      // image: `${imgPath}/level-chairman.svg`,
     },
     {
       titleText: 'Monthly Cashback',
-      paraText: 'Enjoy a monthly bonus with cashback on all your gameplay!',
-      image: `${imgPath}/level-chairman.svg`,
+      // paraText: 'Enjoy a monthly bonus with cashback on all your gameplay!',
+      // image: `${imgPath}/level-chairman.svg`,
     },
     {
       titleText: 'Sports Weekly Cashback',
-      paraText: 'Score weekly cashback on all your sports bets—win or lose!',
-      image: `${imgPath}/level-chairman.svg`,
+      // paraText: 'Score weekly cashback on all your sports bets—win or lose!',
+      // image: `${imgPath}/level-chairman.svg`,
     },
     {
       titleText: 'Recharge Boost',
-      paraText: 'Top up and get an instant bonus to boost your balance!',
-      image: `${imgPath}/level-chairman.svg`,
+      // paraText: 'Top up and get an instant bonus to boost your balance!',
+      // image: `${imgPath}/level-chairman.svg`,
     },
     {
       titleText: 'Taco Tuesday',
-      paraText: 'Spice up your Tuesdays with tasty bonuses and special offers!',
-      image: `${imgPath}/level-chairman.svg`,
+      // paraText: 'Spice up your Tuesdays with tasty bonuses and special offers!',
+      // image: `${imgPath}/level-chairman.svg`,
     },
   ];
 
@@ -43,34 +54,44 @@ const VIPBonus = () => {
       <Box className="vip-bonus-section">
         <Box className="vip-bonus-wrap">
           <Box className="vip-bonus-box">
-            <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="VIP Bonus" />
+            <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="VIP Level-Up Bonus" />
 
             <Box className="vip-bonus-grid">
               <Box className="vip-bonus-card">
+                {/* {!vipUserLoading ? (
+                  <Box width={100}>
+                  <CircularProgress />
+                  </Box>
+                ) : ( */}
                 <Box className="vip-bonus-card-body">
                   <Box className="img-box">
-                    <img src={bgImgSrc} alt="Icon" />
+                    {/* <img src={bgImgSrc} alt="Icon" /> */}
+                    <img src={vipUser?.currentVipTier?.imageUrl} alt="Icon" />
                   </Box>
 
                   <Box className="vip-progress-wrap">
                     <Typography variant="h6" className="vip-progress-title-text">
-                      VIP 0
+                      {/* VIP 0 */}
+                      {vipUser?.currentVipTier?.name || 'VIP 0'}
                     </Typography>
                     <Box className="vip-progress-box">
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">0 XP</Typography>
-                        <Typography component="span">1 XP</Typography>
+                        <Typography component="span">
+                          {`${vipUser?.currentVipTier?.minWagerAmount || '0.00'} USD`}{' '}
+                        </Typography>
+                        <Typography component="span">{`${vipUser?.nextVipTier?.minWagerAmount} USD`}</Typography>
                       </Typography>
-                      <LinearProgress variant="determinate" value={25} />
+                      <LinearProgress variant="determinate" value={vipUser?.progress} />
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">1 XP until VIP 1</Typography>
+                        <Typography component="span">{`${vipUserWagerProgress} USD until ${vipUser?.nextVipTier?.name}`}</Typography>
                       </Typography>
                     </Box>
                   </Box>
                 </Box>
+                {/* )} */}
 
                 <Typography variant="label" className="btn-label-text">
-                  <Typography component="span">Total VIP Bonus Claimed:</Typography>
+                  <Typography component="span">Total VIP Level-Up Bonus Claimed:</Typography>
                   <Typography component="span">$0.00</Typography>
                 </Typography>
 
@@ -80,25 +101,40 @@ const VIPBonus = () => {
               </Box>
 
               <Box className="vip-bonus-details-card">
-                <Typography className="heading-text">Hit VIP 22 - Your Bonus Buffet Awaits!</Typography>
-
                 <Box className="vip-bonus-details-card-body">
-                  <Box className="vip-bonus-grid">
-                    {vipBonusType.map(({ titleText, paraText, image }) => (
-                      <Box key={titleText} className="vip-bonus-details-card-box">
-                        <Box className="img-box">
-                          <img src={`${image}`} alt={titleText} />
+                  <Box className="text-box">
+                    <Typography className="heading-text">VIP Real Life Rewards</Typography>
+
+                    <Box className="vip-bonus-grid">
+                      {vipBonusType.map(({ titleText, paraText, image }) => (
+                        <Box key={titleText} className="vip-bonus-details-card-box">
+                          {image && (
+                            <Box className="img-box">
+                              <img src={`${image}`} alt={titleText} />
+                            </Box>
+                          )}
+                          {(titleText || paraText) && (
+                            <Box className="text-box">
+                              {titleText && (
+                                <Typography variant="h6" className="title-text">
+                                  <CircleCheckIcon />
+                                  {titleText}
+                                </Typography>
+                              )}
+                              {paraText && (
+                                <Typography variant="body1" className="para-text">
+                                  {paraText}
+                                </Typography>
+                              )}
+                            </Box>
+                          )}
                         </Box>
-                        <Box className="text-box">
-                          <Typography variant="h6" className="title-text">
-                            {titleText}
-                          </Typography>
-                          <Typography variant="body1" className="para-text">
-                            {paraText}
-                          </Typography>
-                        </Box>
-                      </Box>
-                    ))}
+                      ))}
+                    </Box>
+                  </Box>
+
+                  <Box className="img-box">
+                    <img src={`${imgPath}/vip-real-life-rewards-img.webp`} alt="Img" />
                   </Box>
                 </Box>
               </Box>

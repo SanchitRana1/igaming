@@ -12,13 +12,14 @@ const OpenBetsCardWrapper = styled(Box)(({ theme }) => ({
     '.open-bets-card': {
       width: '100%',
       backgroundColor: theme.palette.tertiary.main,
-      borderRadius: theme.spacing(0.5),
+      borderRadius: theme.spacing(0.5, 0.5, 0, 0),
+      overflow: 'unset',
       filter: `drop-shadow(0 4px 4px 0 rgba(${theme.palette.black.mainOpacity}, 0.15))`,
       margin: theme.spacing(0),
       position: 'relative',
       transition: '200ms all ease-in-out',
 
-      '&::before': {
+      '&::after': {
         content: "''",
         width: '100%',
         height: theme.spacing(0.375),

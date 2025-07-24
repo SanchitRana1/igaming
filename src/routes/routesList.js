@@ -4,6 +4,8 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 // const Settings = lazy(() => import('../pages/Account/Settings'));
 const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
+const VIP = lazy(() => import('@page/VIP'));
+const WeeklyRaces = lazy(() => import('@page/WeeklyRaces'));
 const Profile = lazy(() => import('@page/Profile'));
 const Wallets = lazy(() => import('@page/Wallets'));
 const GameContainer = lazy(() => import('@page/Casino/Home/components/GameContainer'));
@@ -139,6 +141,20 @@ const routesList = [
     path: ROUTE_PATHS.AFFILIATE,
     component: Affiliate,
     isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.VIP,
+    component: VIP,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.WEEKLYRACES,
+    component: WeeklyRaces,
+    // isPrivate: true,
     showHeader: false,
     showFooter: false,
   },

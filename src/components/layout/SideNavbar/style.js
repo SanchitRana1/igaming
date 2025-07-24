@@ -410,6 +410,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         justifyContent: 'flex-start',
         alignItems: 'flex-start',
         flexDirection: 'column',
+        cursor: 'pointer',
         gap: theme.spacing(0.125),
       },
     },
@@ -499,6 +500,10 @@ const ResponsiveMenuButtonWrapper = styled(Box)(({ theme }) => ({
 
   [theme.breakpoints.down('lg')]: {
     height: theme.layoutComponent.headerHeightSmall,
+  },
+
+  [theme.breakpoints.down('md')]: {
+    display: 'none',
   },
 }));
 

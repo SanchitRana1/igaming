@@ -5,7 +5,8 @@ import ForgetPassword from '@page/Auth/ForgetPassword/ForgetPassword';
 import Signup from '@page/Auth/Signup/Signup';
 import DispostWithdraw from '@page/DepositWithdrawModal';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
-import BrandLogo from '@stock-images/brand-logo.webp';
+// import BrandLogo from '@stock-images/brand-logo.webp';
+import BrandLogo from '@stock-images/brand-logo-white.png';
 import BILogo from '@stock-images/bi-logo.webp';
 import useAuthHooks from '../hooks/useAuthHooks';
 import FiatCurrencyModal from './FiatCurrencyModal';
@@ -43,6 +44,10 @@ const AuthModel = () => {
           <>
             <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
             <img src={BILogo} className="bi-logo" alt="BI Logo" />
+            <Typography className="auth-img-text">
+              Enjoy a 200% deposit bonus,
+              <br /> Match upto $25,000
+            </Typography>
           </>
         ) : modalContent === 'Register' ? null : null
       }

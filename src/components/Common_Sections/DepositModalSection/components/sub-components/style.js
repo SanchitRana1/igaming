@@ -441,6 +441,7 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     width: '100%',
     backgroundColor: theme.palette.cetaceanBlue.main,
     borderRadius: theme.spacing(0.5),
+    overflow: 'hidden',
     cursor: 'pointer',
     padding: theme.spacing(0.5),
     position: 'relative',
@@ -449,7 +450,7 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
       borderRadius: theme.spacing(0.375),
-      aspectRatio: '2/1',
+      aspectRatio: '3/1',
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
@@ -457,9 +458,10 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       marginBottom: theme.spacing(0.5),
 
       img: {
-        width: '80%',
-        maxWidth: '80%',
-        height: 'auto',
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain',
+        objectPosition: 'center',
       },
     },
 
@@ -469,6 +471,9 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
         fontSize: theme.spacing(0.875),
         fontWeight: 500,
         lineHeight: 1.4,
+        whiteSpace: 'nowrap',
+        textOverflow: 'ellipsis',
+        overflow: 'hidden',
         marginBottom: theme.spacing(0.125),
       },
 
@@ -486,12 +491,16 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     },
 
     '.card-label': {
+      maxWidth: '100%',
       background: `linear-gradient(to bottom left, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
       borderRadius: theme.spacing(0.5, 0, 0.5, 0),
       color: theme.palette.white.main,
       fontSize: theme.spacing(0.75),
       fontWeight: 500,
       lineHeight: 1.4,
+      whiteSpace: 'nowrap',
+      textOverflow: 'ellipsis',
+      overflow: 'hidden',
       padding: theme.spacing(0.125, 0.5),
       position: 'absolute',
       top: theme.spacing(0),

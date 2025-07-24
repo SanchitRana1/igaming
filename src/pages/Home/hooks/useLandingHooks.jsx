@@ -1,15 +1,44 @@
+/* eslint-disable consistent-return */
+import { useCallback, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
+import { Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import categoryIcons from '@page/ViewAll/constant';
 import { filterByValue } from '../../../helpers/helper';
+import { addToFavGamesStart } from '../../../redux-saga/casino/allGames/allGames.redux';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const useLandingHooks = () => {
+const useLandingHooks = (t) => {
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { banners } = useSelector((state) => state.banner);
   const homeBanner = filterByValue(banners, 'Home');
   const homeBottomBanner = filterByValue(banners, 'HomeBottom');
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { loginData: userInfo } = useSelector((state) => state.auth);
+  const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const formattedGames = useMemo(
+    () =>
+      casinoGames?.rows
+        ?.filter((item) => [53, 56].includes(item.gameSubCategoryId))
+        ?.map((game) => ({
+          ...game,
+          subCategory: game?.name,
+          icon: game?.imageUrl ? (
+            <Box
+              component="img"
+              src={game?.imageUrl}
+              alt="subcategory-icon"
+              sx={{ maxWidth: '100%', height: 'auto' }}
+            />
+          ) : (
+            categoryIcons[game?.gameCategoryId]
+          ),
+        })) || [],
+    [casinoGames?.rows, categoryIcons]
+  );
+
   const openSignUpPopup = () => {
     dispatch(setModalContent('Register'));
     dispatch(setOpenAuthPopup(true));
@@ -22,12 +51,46 @@ const useLandingHooks = () => {
       openSignUpPopup();
     }
   };
+
+  // Handle adding to favorites
+  const handleFavouriteGame = useCallback(
+    (game) => {
+      if (!isLoggedIn) {
+        return openErrorToaster({ message: 'loginFirst' });
+      }
+
+      dispatch(
+        addToFavGamesStart({
+          casinoGameId: game?.casinoGameId,
+          userId: userInfo?.id,
+        })
+      );
+      // return;
+    },
+    [isLoggedIn, dispatch, userInfo?.id]
+  );
+
+  // Handle game play navigation
+  const onGamePlayRedirect = useCallback(
+    (game) => {
+      if (isLoggedIn) {
+        navigate(`/casino/play-game/${game?.gameSubCategoryId}/${game?.casinoGameId}`);
+      } else {
+        openErrorToaster({ message: t('loginFirstPlay') });
+      }
+    },
+    [isLoggedIn, navigate]
+  );
+
   return {
     openSignUpPopup,
     isLoggedIn,
     homeBanner,
     handleRedirectUrl,
     homeBottomBanner,
+    homeGames: formattedGames,
+    handleFavouriteGame,
+    onGamePlayRedirect,
   };
 };
 

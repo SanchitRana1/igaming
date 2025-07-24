@@ -1,19 +1,34 @@
 import React from 'react';
 import { Box, useTheme } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import currenciesTextContent from './constant/index';
 import CurrenciesWrapper from './style';
 
 const CurrenciesSection = () => {
   const theme = useTheme();
+
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
+  });
+
   const [emblaRef] = useEmblaCarousel(
     {
       slidesToScroll: 'auto',
       align: 'start',
       loop: true,
     },
-    [AutoScroll({ playOnInit: true, stopOnInteraction: false, stopOnMouseEnter: true, speed: 1.5, startDelay: 0 })]
+    [
+      AutoScroll({
+        playOnInit: true,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+        speed: 1.5,
+        startDelay: 0,
+      }),
+      wheelGesturePlugin,
+    ]
   );
 
   return (

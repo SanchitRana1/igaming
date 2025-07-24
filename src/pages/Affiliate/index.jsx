@@ -16,7 +16,8 @@ import { registerAffiliateService } from '../../network/services/affiliate.servi
 
 const Affiliate = () => {
   const profile = useSelector((state) => state.profile);
-  const { statisticsData, bgImgSrc } = affiliatePageTextContent;
+  const { statisticsData, bgImgSrc } = affiliatePageTextContent.affiliateBannerContent;
+  const { headingText, faqAccordionData } = affiliatePageTextContent.faqTextContent;
   const { t } = useTranslation();
 
   const handleCopyCode = (e) => {
@@ -68,7 +69,7 @@ const Affiliate = () => {
             )}
             <ReferralStepsDemoSection />
 
-            <FAQSection />
+            <FAQSection headingText={headingText} faqAccordionData={faqAccordionData} />
           </Box>
         </Box>
       </Box>

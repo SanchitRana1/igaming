@@ -34,18 +34,25 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
                 alignItems: 'stretch',
 
                 '.icon-box': {
-                  width: theme.spacing(3.5),
-                  minWidth: theme.spacing(3.5),
+                  width: theme.spacing(3.875),
+                  minWidth: theme.spacing(3.875),
                   backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.2)`,
                   display: 'flex',
                   justifyContent: 'center',
                   alignItems: 'center',
-                  padding: theme.spacing(0.5),
+                  padding: theme.spacing(0.75),
 
                   svg: {
-                    width: theme.spacing(1.25),
-                    height: theme.spacing(1.25),
+                    width: theme.spacing(2),
+                    height: theme.spacing(2),
                     fill: theme.palette.secondary.main,
+                  },
+
+                  img: {
+                    width: theme.spacing(2),
+                    height: theme.spacing(2),
+                    objectFit: 'contain',
+                    objectPosition: 'center',
                   },
                 },
 
@@ -56,7 +63,7 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
                   alignItems: 'flex-start',
                   flexDirection: 'column',
                   gap: theme.spacing(0.125),
-                  padding: theme.spacing(0.5, 1),
+                  padding: theme.spacing(0.75, 1),
 
                   '.title-text': {
                     color: theme.palette.secondary.main,

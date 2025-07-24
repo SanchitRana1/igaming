@@ -5,7 +5,7 @@ import { logoutStart } from '../auth/auth.redux';
 import config from '../../config/app.config';
 import notify from '../../helpers/notify.helpers';
 // import { getAuthToken } from '../../utils/tokenOps';
-import { startPoll, updateWalletBalance } from './user.redux';
+import { startPoll } from './user.redux';
 import { addNewWSBetInMyBets } from '../casino/casinoBets/casinoBets.redux';
 import socketOps from '../../utils/SocketOps';
 // import session from "../../../utils/session";
@@ -39,18 +39,18 @@ function* read(socket, userId) {
 function subscribe(socket) {
   return eventChannel((emitter) => {
     // eslint-disable-next-line consistent-return
-    const getBalance = (data) => {
-      if (data) {
-        return emitter(updateWalletBalance(data));
-      }
-    };
+    // const getBalance = (data) => {
+    //   if (data) {
+    //     return emitter(updateWalletBalance(data));
+    //   }
+    // };
     // eslint-disable-next-line consistent-return
     const updateMyBets = (data) => {
       if (data) {
         return emitter(addNewWSBetInMyBets(data));
       }
     };
-    socket.on('getBalance', getBalance);
+    // socket.on('getBalance', getBalance);
     socket.on('player_own_bets_live', updateMyBets);
     return () => {};
   });

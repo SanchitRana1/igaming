@@ -30,3 +30,36 @@ body {
   background-color: #ff0000 !important; /* Red background for testing */
   border: 2px solid #800000; /* Red border */
 }
+
+.support-btn {
+  width: 3rem;
+  height: 3rem;
+  background-color: rgba(141, 225, 165);
+  border: 0;
+  border-radius: 100%;
+  z-index: 100;
+  cursor: pointer;
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  transition: 200ms all ease-in-out;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: rgba(2, 27, 68, 1);
+  }
+
+  &:hover {
+    background-color: rgba(98, 157, 115);
+  }
+
+  @media screen and (max-width: 769.98px) {
+    bottom: 5rem;
+  }
+}
+
+.intercom-namespace .intercom-messenger-frame {
+  right: 1rem !important;
+  bottom: 1rem !important;
+}

@@ -2,11 +2,15 @@
 import React, { useMemo } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
+import { useTranslation } from 'react-i18next';
 import useWithdraw from '../hooks/useWithdraw';
+import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import { CommonWrapper, TransactionWrapper } from '../../style';
+import InnerTabsWrapper from './style';
 
 const Withdraw = () => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { activeTab, linkTabs, handleTabChange } = useWithdraw();
 
@@ -26,15 +30,19 @@ const Withdraw = () => {
           <Box className="account-wrap">
             {/* <CustomSectionHeading headingIcon={<SettingIcon />} headingText="Transactions" /> */}
 
-            <CustomTabs
-              tabs={linkTabs}
-              tabPanels={linkTabPanels}
-              defaultValue={activeTab}
-              onChange={handleTabChange}
-              useButtonTabs={false}
-              orientation={isSmallScreen ? 'horizontal' : 'horizontal'}
-              className="account-tabs-wrapper"
-            />
+            <AccountContentCard title={t('Withdraw')}>
+              <InnerTabsWrapper className="inner-tabs-wrapper">
+                <CustomTabs
+                  tabs={linkTabs}
+                  tabPanels={linkTabPanels}
+                  defaultValue={activeTab}
+                  onChange={handleTabChange}
+                  useButtonTabs={false}
+                  orientation={isSmallScreen ? 'horizontal' : 'horizontal'}
+                  className="inner-tabs-box"
+                />
+              </InnerTabsWrapper>
+            </AccountContentCard>
           </Box>
         </Box>
       </TransactionWrapper>

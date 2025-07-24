@@ -6,12 +6,12 @@ import { useTranslation } from 'react-i18next';
 import {
   fetchAllCurrencyStart,
   depositStart,
-  convetActualAmountStart,
   validateAddressStart,
   resetDeposit,
   setSelectedCurrencyStart,
   getTransactionLimitStart,
   depositTipStart,
+  getEstimationFeesStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -22,7 +22,7 @@ import BuyCrypto from '../components/sub-components/BuyCrypto';
 import Withdraw from '../components/sub-components/Withdraw';
 import DepositCrypto from '../components/sub-components/DepositCrypto';
 
-const usePaymentTransactionsHooks = () => {
+const usePaymentTransactionsHooks = ({ handleClose }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -37,6 +37,8 @@ const usePaymentTransactionsHooks = () => {
     selectedCurrency,
     transactionLimit,
     isDepositTipLoading,
+    estimationFees,
+    isEstimationFeesLoading,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -87,9 +89,9 @@ const usePaymentTransactionsHooks = () => {
   ];
 
   const linkTabPanels = [
-    { value: 0, content: <DepositCrypto /> },
-    { value: 1, content: <Withdraw /> },
-    { value: 2, content: <BuyCrypto /> },
+    { value: 0, content: <DepositCrypto handleClose={handleClose} /> },
+    { value: 1, content: <Withdraw handleClose={handleClose} /> },
+    { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
   ];
 
   const ensureProfileComplete = () => {
@@ -127,14 +129,20 @@ const usePaymentTransactionsHooks = () => {
       validateAddressStart({
         data: { ...params, actualAmount: values?.withdrawalAmount },
         dispatch,
+        handleClose,
       })
     );
     dispatch(setForgotPasswordData(null));
   };
 
-  const getActualAmount = ({ values }) => {
+  const getActualAmount = (option, values) => {
     if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
-      dispatch(convetActualAmountStart({ ...values, extraCharge: true }));
+      dispatch(
+        getEstimationFeesStart({
+          currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
+          amount: values?.withdrawalAmount,
+        })
+      );
     }
   };
 
@@ -149,7 +157,7 @@ const usePaymentTransactionsHooks = () => {
     );
   };
 
-  const handleWithdrawCurrency = async (currencyCode, setFieldValue) => {
+  const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
     if (currencyCode === selectedCurrency) return;
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
@@ -158,6 +166,14 @@ const usePaymentTransactionsHooks = () => {
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
+    if (values?.withdrawalAmount > 0 && currencyCode) {
+      dispatch(
+        getEstimationFeesStart({
+          currency: filteredNetworks?.[0]?.value || currencyCode,
+          amount: values?.withdrawalAmount,
+        })
+      );
+    }
   };
 
   const handleCurrency = async (currencyCode, values, setFieldValue) => {
@@ -205,6 +221,7 @@ const usePaymentTransactionsHooks = () => {
       return;
     }
     dispatch(depositTipStart(values));
+    handleClose();
   };
 
   const handleTipCurrency = async (currencyCode, setFieldValue) => {
@@ -233,6 +250,8 @@ const usePaymentTransactionsHooks = () => {
     showCurrencyModal,
     withdrawCurrency,
     tipCurrencyOptions,
+    estimationFees,
+    isEstimationFeesLoading,
 
     setShowCurrencyModal,
     setWithdrawCurrency,
@@ -250,6 +269,7 @@ const usePaymentTransactionsHooks = () => {
     handleSendTip,
     handleTipCurrency,
     isTransactionLimitLoading,
+    dispatch,
   };
 };
 

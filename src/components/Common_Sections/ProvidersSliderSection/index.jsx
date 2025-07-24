@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import ProvidersSliderWrapper from './style';
 // import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
@@ -12,11 +13,18 @@ const ProvidersSliderSection = ({
   // viewAllBtnText = providersSliderTextContent.viewAllBtnText,
   providersSlider = providersSliderTextContent.providersSlider,
 }) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    slidesToScroll: 'auto',
-    align: 'start',
-    loop: false,
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
   });
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      slidesToScroll: 'auto',
+      align: 'start',
+      loop: false,
+    },
+    [wheelGesturePlugin]
+  );
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 

@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
-// import './HeaderStyle.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
-import brandLogoImg from '@stock-images/brand-logo.webp';
+// import brandLogoImg from '@stock-images/brand-logo.webp';
+import brandLogoImg from '@stock-images/brand-logo-white.png';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import AuthSection from './compoents/AuthSection';
@@ -21,8 +21,10 @@ import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 import { customGameId } from './constant';
 import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
+import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
+import DepositModal from '../../Common_Sections/DepositModalSection';
 
-const Header = ({ className, onBetSlipToggle }) => {
+const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { isLoggedIn } = useAuthHooks();
@@ -34,16 +36,31 @@ const Header = ({ className, onBetSlipToggle }) => {
   const token = !!authToken;
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
+  const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
+
+  const [openDepositModal, setOpenDepositModal] = useState(false);
+  const handleOpenDepositModal = () => setOpenDepositModal(true);
+  const handleCloseDepositModal = () => setOpenDepositModal(false);
 
   useEffect(() => {
     if (token && userData?.id) {
       dispatch(pusherStart(userData?.id));
+      window.Intercom('boot', {
+        app_id: IntercomId,
+        name: userData?.username,
+        email: userData?.email,
+        user_id: userData?.userId,
+      });
+    } else {
+      window.Intercom('shutdown');
+      window.Intercom('boot', { app_id: IntercomId });
     }
   }, [dispatch, token, userData]);
 
   useEffect(() => {
     gameIdRef.current = gameId;
   }, [gameId]);
+
   useEffect(() => {
     if (isLoggedIn) {
       dispatch(fetchUserStart());
@@ -52,50 +69,59 @@ const Header = ({ className, onBetSlipToggle }) => {
     dispatch(getBannerListStart());
   }, [dispatch, isLoggedIn]);
 
-  const handlePrivateSocketData = useCallback((event, data) => {
-    const currentGameId = gameIdRef.current;
-    if (data?.daily_loss_limit !== null && Number(data?.total_todays_net_loss) > Number(data?.daily_loss_limit)) {
-      openErrorToaster({ message: 'You have reached todays loss limit' });
-    }
-    if (data?.weekly_loss_limit !== null && Number(data?.total_week_net_loss) > Number(data?.weekly_loss_limit)) {
-      openErrorToaster({ message: 'You have reached weekly loss limit' });
-    }
-    if (data?.monthly_loss_limit !== null && Number(data?.total_month_net_loss) > Number(data?.monthly_loss_limit)) {
-      openErrorToaster({ message: 'You have reached monthly loss limit' });
-    }
-    if (data?.daily_bet_limit !== null && Number(data?.total_todays_place_bet) > Number(data?.daily_bet_limit)) {
-      openErrorToaster({ message: 'You have reached the daily bet limit' });
-    }
-    if (customGameId.includes(currentGameId)) return;
-    switch (event) {
-      case 'balance': {
-        if (data?.balance || data?.payload?.balance || data?.payload?.amount) {
-          dispatch(updateWalletBalance({ ...data?.payload }));
-        }
-        break;
+  const handlePrivateSocketData = useCallback(
+    (event, data) => {
+      const currentGameId = gameIdRef.current;
+      if (data?.daily_loss_limit !== null && Number(data?.total_todays_net_loss) > Number(data?.daily_loss_limit)) {
+        openErrorToaster({ message: 'You have reached todays loss limit' });
       }
-      default:
-        break;
-    }
-  }, []);
+      if (data?.weekly_loss_limit !== null && Number(data?.total_week_net_loss) > Number(data?.weekly_loss_limit)) {
+        openErrorToaster({ message: 'You have reached weekly loss limit' });
+      }
+      if (data?.monthly_loss_limit !== null && Number(data?.total_month_net_loss) > Number(data?.monthly_loss_limit)) {
+        openErrorToaster({ message: 'You have reached monthly loss limit' });
+      }
+      if (data?.daily_bet_limit !== null && Number(data?.total_todays_place_bet) > Number(data?.daily_bet_limit)) {
+        openErrorToaster({ message: 'You have reached the daily bet limit' });
+      }
+      if (customGameId.includes(currentGameId)) return;
+
+      switch (event) {
+        case 'balance':
+          if (data?.balance || data?.payload?.balance || data?.payload?.amount || data?.payload?.totalBalance) {
+            dispatch(updateWalletBalance({ ...data?.payload }));
+          }
+          break;
+        default:
+          break;
+      }
+    },
+    [dispatch]
+  );
 
   useEffect(() => {
     userWalletsRef.current = userWallets;
   }, [userWallets]);
 
   useEffect(() => {
-    window.addEventListener('message', (event) => {
+    const messageHandler = (event) => {
       const { eventName, data } = event.data || {};
       if (eventName === 'BALANCE_UPDATED') {
         const walletData = userWalletsRef.current?.filter((info) => info?.Currency?.code === data?.currency);
-        if (walletData)
+        if (walletData?.length) {
           dispatch(updateWalletBalance({ balance: `${data?.balance}`, currencyId: walletData[0]?.Currency?.id }));
+        }
       }
-    });
-    dispatch(startLiveBetsPoll());
+    };
 
-    // return () => removeEventListener('message', () => {})
-  }, []);
+    window.addEventListener('message', messageHandler);
+    dispatch(startLiveBetsPoll());
+    dispatch(startLiveSportsBetsPoll());
+
+    return () => {
+      window.removeEventListener('message', messageHandler);
+    };
+  }, [dispatch]);
 
   useWebSocket(
     `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`,
@@ -113,7 +139,7 @@ const Header = ({ className, onBetSlipToggle }) => {
 
           {isLoggedIn ? (
             <>
-              <HeaderWalletSection />
+              <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} />
             </>
           ) : (
@@ -123,7 +149,16 @@ const Header = ({ className, onBetSlipToggle }) => {
         </Box>
       </HeaderWrapper>
 
-      {isMobileScreen ? <MobileBottomNavbar onBetSlipToggle={onBetSlipToggle} /> : null}
+      {isMobileScreen && (
+        <MobileBottomNavbar
+          onBetSlipToggle={onBetSlipToggle}
+          handleClickSideNavbarOpen={handleClickSideNavbarOpen}
+          isSideNavbarOpen={isSideNavbarOpen}
+          onWalletClick={handleOpenDepositModal}
+        />
+      )}
+
+      <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
     </>
   );
 };

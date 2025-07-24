@@ -3,11 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography, Card } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
-import {
-  getCashoutStart,
-  // getCashoutStart,
-  getMyBetsStart,
-} from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
+import { getCashoutStart, getMyBetsStart, startPoll } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 import { BET_STATUS, BET_SETTLEMENT_STATUS } from '../../../../utils/constants';
 import { compareInString } from '../../../../helpers/helper';
 import { checkIs2Column, getOddName } from '../../../../helpers/sportsBookHelper';
@@ -17,6 +13,20 @@ import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import OpenBetsCardWrapper from './style';
 import CopyIcon from '../../../../assets/icons/Copy';
 import { openErrorToaster, openSuccessToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
+
+const calculateCashoutAmount = (bet, stake) => {
+  const currentOdds = bet?.outcome?.odd;
+  const initialOdds = bet?.price;
+  const decimalPercentage = 10 / 100;
+
+  if (!currentOdds || !initialOdds || !stake) return 0;
+
+  const baseValue = (currentOdds * stake) / initialOdds;
+  const fee = decimalPercentage * baseValue;
+  const formattedPayoutValue = baseValue - fee;
+
+  return Number(formattedPayoutValue.toFixed(9));
+};
 
 const OpenBets = () => {
   const dispatch = useDispatch();
@@ -32,25 +42,24 @@ const OpenBets = () => {
       dispatch(getCashoutStart({ betslipId }));
     }
   };
+
   const copyBetslipId = async (id, isBet) => {
     if (window.isSecureContext && navigator?.clipboard) {
       await navigator.clipboard
         .writeText(id)
         .then(() => {
-          if (isBet) {
-            openSuccessToaster({ message: 'Bet Id copied' });
-          } else {
-            openSuccessToaster({ message: 'Betslip Id copied' });
-          }
+          openSuccessToaster({ message: isBet ? 'Bet Id copied' : 'Betslip Id copied' });
         })
         .catch(() => {
           openErrorToaster({ message: 'Copy Failed' });
         });
     }
   };
+
   useEffect(() => {
     let obsTarget = null;
     let observer = null;
+
     if (page.current === 0) {
       dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
       page.current += 1;
@@ -59,33 +68,53 @@ const OpenBets = () => {
         (entries) => {
           if (entries[0].isIntersecting) {
             page.current += 1;
-            const resObject = {
-              page: page.current,
-              limit: 10,
-              loadMoreBets: page.current !== 1,
-              openBets: true,
-            };
-            dispatch(getMyBetsStart(resObject));
+            dispatch(
+              getMyBetsStart({
+                page: page.current,
+                limit: 10,
+                loadMoreBets: true,
+                openBets: true,
+              })
+            );
           }
         },
         { threshold: 1 }
       );
 
       obsTarget = observerTarget.current;
-      if (obsTarget) {
-        observer.observe(obsTarget);
-      }
+      if (obsTarget) observer.observe(obsTarget);
       if ((openBetsCount !== -1 && openBets.length >= openBetsCount) || error === 'API_FAIL') {
-        observer.unobserve(obsTarget);
+        observer?.unobserve(obsTarget);
       }
     }
 
     return () => {
-      if (obsTarget && observer) {
-        observer.unobserve(obsTarget);
-      }
+      if (obsTarget && observer) observer.unobserve(obsTarget);
     };
   }, [observerTarget, dispatch, error, openBetsCount, openBets]);
+
+  useEffect(() => {
+    if (!openBets?.length) return;
+
+    openBets.forEach((transaction) => {
+      transaction?.Bets?.forEach((bet) => {
+        const betDetails = {
+          matchId: bet?.matchId,
+          sportId: bet?.sportId,
+          tournamentId: bet?.tournamentId,
+          marketId: bet?.marketId,
+          outcomeId: bet?.outcomeId,
+          providerOutcomeId: bet?.providerOutcomeId,
+          specialBetValue: bet?.specialBetValue,
+          matchMarketId: bet?.matchMarketId,
+        };
+
+        if (betDetails.matchId && betDetails.marketId && betDetails.outcomeId) {
+          dispatch(startPoll({ betDetails }));
+        }
+      });
+    });
+  }, [openBets]);
 
   return (
     <OpenBetsCardWrapper className="open-bets-card-wrapper">
@@ -109,12 +138,6 @@ const OpenBets = () => {
                   {BET_STATUS?.[transaction?.settlementStatus] || ''}
                 </Typography>
               </Typography>
-
-              {/* {compareInString(bet?.settlementStatus, '0') ? (
-                <SvgIcon component="div" className="icon-box">
-                  CloseXIcon
-                </SvgIcon>
-              ) : null} */}
             </Box>
 
             <Box className="card-body">
@@ -163,22 +186,22 @@ const OpenBets = () => {
                     Wager
                   </Typography>
                   <Typography component="span" className="text-right">
-                    {Number(transaction?.stake).toFixed(9) || ''}
+                    {Number(transaction?.stake).toFixed(9)}
                     <Box className="currency-name-box">{transaction?.currency}</Box>
                   </Typography>
                 </Box>
 
-                {transaction?.cashoutAmount && (
-                  <Box className="text-box">
-                    <Typography component="span" className="text-left">
-                      Cashout
-                    </Typography>
-                    <Typography component="span" className="text-right">
-                      {Number(transaction?.cashoutAmount).toFixed(9) || ''}
-                      <Box className="currency-name-box">{transaction.currency}</Box>
-                    </Typography>
-                  </Box>
-                )}
+                <Box className="text-box">
+                  <Typography component="span" className="text-left">
+                    Cashout
+                  </Typography>
+                  <Typography component="span" className="text-right">
+                    {Number(
+                      transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                    ).toFixed(9)}
+                    <Box className="currency-name-box">{transaction.currency}</Box>
+                  </Typography>
+                </Box>
 
                 {transaction?.settlementStatus === 'in_game' && (
                   <Box className="text-box">
@@ -216,16 +239,20 @@ const OpenBets = () => {
                   </Box>
                 )}
               </Box>
+
               {transaction?.settlementStatus === 'in_game' && (
                 <CustomButton buttonType="secondary" fullWidth onClick={() => handleCashout(transaction?.betslipId)}>
-                  Cashout
+                  {Number(
+                    transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                  ).toFixed(9)}{' '}
+                  &nbsp;
+                  {transaction.currency}
                 </CustomButton>
               )}
             </Box>
           </Card>
         ))
       )}
-
       <Box ref={observerTarget}>{loadMoreLoading ? <Box>Loading More...</Box> : null}</Box>
     </OpenBetsCardWrapper>
   );

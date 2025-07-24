@@ -1,30 +1,69 @@
-import React from 'react'
+import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { NavLink } from 'react-router-dom';
+import MenuRightIcon from '@assets/icons/Menu-Right';
+import MenuLeftIcon from '@assets/icons/Menu-Left';
+import CasinoIcon from '@assets/icons/Casino';
+import BetIcon from '@assets/icons/Bet';
+import SportsIcon from '@assets/icons/Sports';
+import WalletIcon from '@assets/icons/Wallet';
 import MobileBottomNavbarWrapper from './style';
-import mobileNavbarTextContent from './constant';
 
-const MobileBottomNavbar = () => {
+const MobileBottomNavbar = ({ handleClickSideNavbarOpen, isSideNavbarOpen, onWalletClick, onBetSlipToggle }) => {
   console.log();
 
   return (
     <MobileBottomNavbarWrapper className="mobile-bottom-navbar-wrapper">
       <Box className="mobile-bottom-navbar-section">
         <Box className="mobile-bottom-navbar-wrap">
-          {mobileNavbarTextContent.map((item, index) => (
-            <NavLink key={index} to={item.href} className="mobile-nav-link">
-              <Box component="span" className="icon-box">
-                {item.linkIcon}
-              </Box>
-              <Typography component="span" className="text">
-                {item.linkText}
-              </Typography>
-            </NavLink>
-          ))}
+          <Box className="mobile-nav-link" onClick={handleClickSideNavbarOpen}>
+            <Box component="span" className="icon-box">
+              {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
+            </Box>
+            <Typography component="span" className="text">
+              {isSideNavbarOpen ? 'Close' : 'Browse'}
+            </Typography>
+          </Box>
+
+          <NavLink to="/casino" className="mobile-nav-link">
+            <Box component="span" className="icon-box">
+              <CasinoIcon />
+            </Box>
+            <Typography component="span" className="text">
+              Casino
+            </Typography>
+          </NavLink>
+
+          <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
+            <Box component="span" className="icon-box">
+              <BetIcon />
+            </Box>
+            <Typography component="span" className="text">
+              Bets
+            </Typography>
+          </Box>
+
+          <NavLink to="/sports" className="mobile-nav-link">
+            <Box component="span" className="icon-box">
+              <SportsIcon />
+            </Box>
+            <Typography component="span" className="text">
+              Sports
+            </Typography>
+          </NavLink>
+
+          <Box className="mobile-nav-link" onClick={onWalletClick}>
+            <Box component="span" className="icon-box">
+              <WalletIcon />
+            </Box>
+            <Typography component="span" className="text">
+              Wallet
+            </Typography>
+          </Box>
         </Box>
       </Box>
     </MobileBottomNavbarWrapper>
-  )
-}
+  );
+};
 
-export default MobileBottomNavbar
+export default MobileBottomNavbar;

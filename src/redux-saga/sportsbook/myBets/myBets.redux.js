@@ -65,6 +65,41 @@ const myBetsSlice = createSlice({
         state.loadMoreLoading = false;
       }
     },
+    // eslint-disable-next-line no-unused-vars
+    startPoll: (state, action) => {},
+    updateBets: (state, action) => {
+      const newOutcome = action.payload?.data || null;
+      const matchId = action.payload?.matchId || null;
+
+      for (let betIndex = 0; betIndex < state.openBets.length; betIndex += 1) {
+        const bet = { ...state.openBets[betIndex] };
+
+        if (
+          newOutcome &&
+          newOutcome.matchId === bet.matchId &&
+          newOutcome.matchMarketId === bet.matchMarketId &&
+          // eslint-disable-next-line eqeqeq
+          newOutcome.marketId == bet.marketId &&
+          newOutcome.outcomeId === bet.outcomeId &&
+          newOutcome.providerOutcomeId === bet.providerOutcomeId &&
+          newOutcome.specialBetValue === bet.specialBetValue
+        ) {
+          bet.odds = newOutcome?.odd;
+          bet.status = newOutcome?.active;
+          bet.betStatus = newOutcome?.betStatus;
+          bet.marketStatus = newOutcome?.marketStatus;
+          state.openBets[betIndex] = bet;
+          break;
+        }
+
+        if (matchId && matchId === bet?.matchId) {
+          bet.betStatus = action.payload?.betStatus;
+          bet.marketStatus = action.payload?.marketStatus;
+          state.openBets[betIndex] = bet;
+          break;
+        }
+      }
+    },
     getMyBetsFailure: (state) => {
       state.loading = false;
       state.error = 'API_FAIL';
@@ -92,10 +127,12 @@ const myBetsSlice = createSlice({
     getCashoutFailure: (state) => {
       state.getCashoutLoading = initialState.getCashoutLoading;
     },
+    // startPoll: () => { },
   },
 });
 
 export const {
+  startPoll,
   getMyBetsStart,
   getMyBetsSuccess,
   getMyBetsFailure,
@@ -106,6 +143,7 @@ export const {
   getCashoutStart,
   getCashoutSuccess,
   getCashoutFailure,
+  updateBets,
 } = myBetsSlice.actions;
 
 export default myBetsSlice.reducer;

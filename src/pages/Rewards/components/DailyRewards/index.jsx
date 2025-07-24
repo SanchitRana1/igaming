@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Divider, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import TrophyIcon from '../../../../assets/icons/Trophy';
@@ -14,11 +15,18 @@ import DailyRewardsWrapper from './style';
 const DailyRewards = () => {
   const imgPath = '/assets/images/stock-images';
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    slidesToScroll: 'auto',
-    align: 'start',
-    loop: false,
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
   });
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      slidesToScroll: 'auto',
+      align: 'start',
+      loop: false,
+    },
+    [wheelGesturePlugin]
+  );
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
@@ -50,7 +58,7 @@ const DailyRewards = () => {
                       <Box key={i} className="daily-rewards-card">
                         <Box className="daily-rewards-card-body">
                           <Box className="img-box">
-                            <img src={`${imgPath}/level-chairman.svg`} alt="Calendar Icon" />
+                            <img src={`${imgPath}/treasure-img.webp`} alt="Calendar Icon" />
                           </Box>
                           <Box className="text-box">
                             <Typography variant="h5" className="title-text">

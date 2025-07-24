@@ -14,16 +14,16 @@ import { CommonStyleWrapper, WithdrawWrapper } from './style';
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
+import { getTransactionLimitStart } from '../../../../../redux-saga/transactions/transactions.redux';
 
-const Withdraw = () => {
+const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
   const getCoutry = false;
-
   const {
     currencyOptions,
     networkOptions,
     allCurrenyTypesLoading,
-    // getActualAmount,
+    getActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
     userWallets,
@@ -33,7 +33,10 @@ const Withdraw = () => {
     handleWithdrawCurrency,
     transactionLimit,
     isTransactionLimitLoading,
-  } = usePaymentTransactionsHooks({ getCoutry });
+    estimationFees,
+    isEstimationFeesLoading,
+    dispatch,
+  } = usePaymentTransactionsHooks({ handleClose, getCoutry });
 
   const initialValues = {
     // cryptoCurrencyCode: withdrawCurrency || '',
@@ -75,7 +78,7 @@ const Withdraw = () => {
                         await setFieldValue('cryptoCurrencyCode', option.value);
                         await setFieldTouched('cryptoCurrencyCode', true, true);
                         setWithdrawCurrency(option.value);
-                        handleWithdrawCurrency(option.value, setFieldValue);
+                        handleWithdrawCurrency(option.value, setFieldValue, values);
                       }}
                     />
                     {touched.cryptoCurrencyCode && errors.cryptoCurrencyCode && (
@@ -97,6 +100,10 @@ const Withdraw = () => {
                         onSelect={(option) => {
                           setFieldValue('networkCode', option.value, true);
                           setFieldTouched('networkCode', true, true);
+                          if (!option.value || option.value === values?.networkCode) return;
+                          getActualAmount(option, values);
+
+                          dispatch(getTransactionLimitStart({ fromcurrencyCode: option.value }));
                         }}
                       />
                       {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}
@@ -136,7 +143,7 @@ const Withdraw = () => {
                     value={values.withdrawalAmount}
                     onChange={handleChange}
                     onKeyDown={NumberFieldValidation}
-                    // onBlur={() => getActualAmount({ values })}
+                    onBlur={() => getActualAmount('', values)}
                   />
 
                   <Box className="currency-amount-btn-box">
@@ -147,7 +154,10 @@ const Withdraw = () => {
                           key={idx}
                           buttonType="tertiary"
                           fullWidth
-                          onClick={() => setFieldValue('withdrawalAmount', (availableAmount * percent).toFixed(8))}
+                          onClick={() => {
+                            setFieldValue('withdrawalAmount', (availableAmount * percent).toFixed(8));
+                            getActualAmount('', values);
+                          }}
                         >
                           {label}
                         </CustomButton>
@@ -170,6 +180,15 @@ const Withdraw = () => {
                         <img alt="" src={currencyIcon} />
                       </Typography>
                     </Typography>
+                    {estimationFees && values.withdrawalAmount && (
+                      <Typography component="span" className="sub-label-text">
+                        {t('Estimation Fees')}:{' '}
+                        <Typography component="span" className="highlight-success">
+                          {isEstimationFeesLoading ? <CircularProgress size={22} /> : estimationFees?.fee}{' '}
+                          <img alt="" src={currencyIcon} />
+                        </Typography>
+                      </Typography>
+                    )}
                   </Box>
                 </Grid>
 

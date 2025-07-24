@@ -88,14 +88,15 @@ const userSlice = createSlice({
       const activeWalletIndex = state.userWallets.findIndex((curr) =>
         compareInString(curr?.Currency?.id, action.payload?.currencyId)
       );
-      if (state.activeWallet?.Currency?.id === action?.payload?.currencyId) {
-        state.activeWallet.totalAmount = action.payload?.balance || action.payload?.amount;
+      if (state.activeWallet?.Currency?.id === Number(action?.payload?.currencyId)) {
+        state.activeWallet.totalAmount =
+          action.payload?.balance || action.payload?.amount || action.payload?.totalBalance;
         setLocalStorage('activeWallet', state.activeWallet);
       }
       if (activeWalletIndex !== -1) {
         state.userWallets[activeWalletIndex] = {
           ...state.userWallets[activeWalletIndex],
-          totalAmount: action.payload?.balance || action.payload?.amount,
+          totalAmount: action.payload?.balance || action.payload?.amount || action.payload?.totalBalance,
         };
       }
       if (compareInString(state.activeWallet?.Currency?.id, action?.payload?.currencyId)) {

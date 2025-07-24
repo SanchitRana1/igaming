@@ -1,17 +1,30 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import Autoplay from 'embla-carousel-autoplay';
 import PromoBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
 const PromoBannerSection = ({ cardContent = [] }) => {
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
+  });
+
   const [emblaRef] = useEmblaCarousel(
     {
       align: 'start',
       loop: true,
     },
-    [Autoplay({ playOnInit: true, stopOnInteraction: false, stopOnMouseEnter: true, delay: 3000 })]
+    [
+      Autoplay({
+        playOnInit: true,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+        delay: 3000,
+      }),
+      wheelGesturePlugin,
+    ]
   );
 
   return (

@@ -9,8 +9,8 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
-  paddingLeft: theme.layoutComponent.sideNavBarWidth,
   zIndex: 50,
+  paddingLeft: theme.layoutComponent.sideNavBarWidth,
   position: 'fixed',
   top: theme.spacing(0),
   left: theme.spacing(0),
@@ -107,7 +107,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
     paddingLeft: theme.layoutComponent.sideNavBarWidth,
 
     '.header-wrap': {
-      padding: theme.spacing(0.5, 0.875, 0.5, 0),
+      padding: theme.spacing(0.5, 0.875),
     },
 
     '&.sidenavbar-open': {
@@ -120,8 +120,10 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
+    paddingLeft: theme.spacing(0),
+
     '.header-wrap': {
-      gap: theme.spacing(0.25),
+      gap: theme.spacing(0.5),
 
       '.brand-logo-box': {
         maxWidth: theme.spacing(6),

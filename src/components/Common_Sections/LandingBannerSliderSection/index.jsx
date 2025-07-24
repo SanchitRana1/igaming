@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import Autoplay from 'embla-carousel-autoplay';
 import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
 import LandingBannerSliderWrapper from './style';
@@ -8,13 +9,24 @@ import LandingBannerSliderWrapper from './style';
 const LandingBannerSliderSection = (props) => {
   const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
 
+  const wheelGesturePlugin = WheelGesturesPlugin({
+    forceWheelAxis: 'x',
+  });
+
   const [emblaRef] = useEmblaCarousel(
     {
       slidesToScroll: 'auto',
       align: 'start',
       loop: true,
     },
-    [Autoplay({ playOnInit: true, stopOnInteraction: false, delay: 3000 })]
+    [
+      Autoplay({
+        playOnInit: true,
+        stopOnInteraction: false,
+        delay: 3000,
+      }),
+      wheelGesturePlugin,
+    ]
   );
 
   return (

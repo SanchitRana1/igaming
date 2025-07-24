@@ -9,8 +9,9 @@ import {
   getUserNotificationStart,
   setNotificationId,
 } from '@reduxSaga/notifications/notifications.redux';
-import profileImg from '@stock-images/profile-img.webp';
-import ChatIcon from '@assets/icons/Chat';
+// import profileImg from '@stock-images/profile-img.webp';
+import profileImg from '@stock-images/profilePic.png'; // New default image
+import BetIcon from '@assets/icons/Bet';
 import BellIcon from '@assets/icons/Bell';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -148,7 +149,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
 
       {isMobileScreen ? null : (
         <CustomButtonIcon onClick={onBetSlipToggle}>
-          <ChatIcon />
+          <BetIcon />
         </CustomButtonIcon>
       )}
 

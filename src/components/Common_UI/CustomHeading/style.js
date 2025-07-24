@@ -9,6 +9,7 @@ const HeadingWrapper = styled(Box)(({ theme }) => ({
     fontSize: theme.spacing(1.75),
     fontWeight: 600,
     lineHeight: 1.4,
+    textTransform: 'capitalize',
   },
 
   [theme.breakpoints.down('md')]: {

@@ -141,7 +141,7 @@ const MatchDetail = ({
         <Box className="three-view-wrap">
           {matchDetails?.matchMarkets?.map((item, idx) => (
             <Box key={idx} className={`three-view-box three-view-count-${idx + 1}`}>
-              <Markets match={matchDetails} market={item} betStatus={betStatus} isLive={isLive} />
+              <Markets match={matchDetails} market={item} betStatus={betStatus} isLive={isLive} teamName={teams} />
             </Box>
           ))}
         </Box>
@@ -151,6 +151,7 @@ const MatchDetail = ({
           market={matchDetails?.matchMarkets?.[0] || matchDetails?.matchMarkets}
           betStatus={betStatus}
           isLive={isLive}
+          teamName={teams}
         />
       )}
 

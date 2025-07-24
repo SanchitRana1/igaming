@@ -2,20 +2,20 @@ import React, { useEffect } from 'react';
 // import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
+import Lottie from 'lottie-react';
+import loadingAnimation from '../../../../../public/assets/images/json-animation/loading.json';
 // import { CheckMarkIcon, CloseXIcon } from '../../../../assets/icons';
 import { setBetPlaced } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
-import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
-import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
-import CloseXIcon from '../../../../assets/icons/Close-X';
-import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
+// import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
+// import CloseXIcon from '../../../../assets/icons/Close-X';
 
 const BetPlaced = () => {
   // const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const handleBetPlacedModal = () => {
-    dispatch(setBetPlaced(false));
-  };
+  // const handleBetPlacedModal = () => {
+  //   dispatch(setBetPlaced(false));
+  // };
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -29,16 +29,19 @@ const BetPlaced = () => {
   }, [dispatch]);
 
   return (
-    <BetSlipCardWrapper className="bet-slip-card ">
-      <Box className="card-header">
-        <Typography variant="h5" className="heading-text">
-          <CircleCheckIcon className="copied" /> <Typography>Bet sent for Processing</Typography>
-        </Typography>
-        <CustomButtonIcon onClick={handleBetPlacedModal} className="close-btn">
-          <CloseXIcon />
-        </CustomButtonIcon>
+    <Box className="bet-placed-card">
+      <Box className="img-box">
+        <Box className="lottie-animation-box">
+          <Lottie animationData={loadingAnimation} loop />
+        </Box>
       </Box>
-    </BetSlipCardWrapper>
+      <Typography variant="h6" className="text">
+        Bet sent for Processing
+      </Typography>
+      {/* <CustomButtonIcon onClick={handleBetPlacedModal} className="close-btn">
+        <CloseXIcon />
+      </CustomButtonIcon> */}
+    </Box>
   );
 };
 
