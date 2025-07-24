@@ -26,6 +26,7 @@ export const ROUTE_PATHS = Object.freeze({
   AFFILIATE: '/affiliate',
   VIP: '/vip',
   WEEKLYRACES: '/weekly-races',
+  MONTHLYRACE: '/monthly-races',
   BALANCE: '/account/balances',
   DEPOSIT: '/account/deposits',
   DEPOSIT_RESULT: '/account/deposits/:result',

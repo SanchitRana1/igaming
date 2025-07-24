@@ -4,7 +4,7 @@ import WeeklyRaceBanner from './components/WeeklyRaceBanner';
 import WeeklyRaceTable from './components/WeeklyRaceTable';
 import WeeklyRacesWrapper from './style';
 
-const WeeklyRaces = () => {
+const MonthlyRaces = () => {
   console.log();
 
   return (
@@ -22,4 +22,4 @@ const WeeklyRaces = () => {
   );
 };
 
-export default WeeklyRaces;
+export default MonthlyRaces;
