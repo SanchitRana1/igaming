@@ -10,6 +10,7 @@ const initialState = {
   marketLoading: false,
   selectedMarketCategory: 0,
   marketIds: [],
+  teams: null,
   // score: null
 };
 
@@ -64,11 +65,13 @@ const singleEventSlice = createSlice({
       state.marketLoading = true;
       state.marketIds = initialState.marketIds;
       state.singleEventMarket = initialState.singleEventMarket;
+      state.teams = initialState.teams;
     },
     getSingleEventMarketSuccess: (state, action) => {
       state.marketLoading = false;
       state.singleEventMarket = action.payload?.markets || {};
       state.marketIds = action.payload.marketIds;
+      state.teams = action.payload.teams;
     },
     getSingleEventMarketFailure: (state) => {
       state.marketLoading = false;

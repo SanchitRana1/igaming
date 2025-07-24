@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Markets from './Markets';
 import { compareInString, logData } from '../../../../helpers/helper';
-// import { liveMatchSingleEvent, preMatchSingleEvent } from '../../../../utils/socket.config';
 import { decodeSocketData } from '../../../../helpers/decompressSocketData';
 import { updateSingleMatchMarket } from '../../../../helpers/sportsBookHelper';
 import sportsbookSocketInstance from '../../../../helpers/socketInstance';
@@ -24,7 +23,6 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
 
   const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
   const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
-  // const selectedMarketCategory = useSelector((state) => state.sportsbook.singleEvent.selectedMarketCategory);
   const marketLoading = useSelector((state) => state.sportsbook.singleEvent.marketLoading);
 
   const [matchDetails, setMatchDetails] = useState(null);
@@ -59,6 +57,21 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     setMatchDetails(singleEvent);
     setMatchMarket((current) => ({ ...current, markets: singleEventMarket, marketIds }));
   }, [singleEvent, singleEventMarket, marketIds]);
+
+  useEffect(() => {
+    if (singleEvent && singleEvent.matchId) {
+      dispatch(
+        getSingleEventMarketStart({
+          matchId: singleEvent.matchId,
+          sportId: singleEvent.sportId,
+          tournamentId: singleEvent.tournamentId,
+          isLive,
+          categoryId: 'All',
+        })
+      );
+      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+    }
+  }, [singleEvent, isLive, dispatch]);
 
   const socketHandler = useCallback(
     (data) => {
@@ -200,13 +213,28 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   }, [singleEvent, isLive, singleEventMarket, roomActions]);
 
   const handleCategoryChange = (index, value) => {
+    if (!matchDetails) return;
+
+    if (value === 'All') {
+      dispatch(
+        getSingleEventMarketStart({
+          matchId: matchDetails.matchId,
+          sportId: matchDetails.sportId,
+          tournamentId: matchDetails.tournamentId,
+          isLive,
+        })
+      );
+      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+      return;
+    }
+
     const selectedCategory = marketCategories.find((cat) => cat.marketCategoryId === value);
     if (selectedCategory) {
       dispatch(
         getSingleEventMarketStart({
-          matchId: matchDetails?.matchId,
-          sportId: matchDetails?.sportId,
-          tournamentId: matchDetails?.tournamentId,
+          matchId: matchDetails.matchId,
+          sportId: matchDetails.sportId,
+          tournamentId: matchDetails.tournamentId,
           isLive,
           categoryId: selectedCategory.marketCategoryId,
         })
@@ -214,12 +242,30 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       dispatch(selectMarketCategory({ categoryId: selectedCategory.marketCategoryId, isLive }));
     }
   };
-  const linkGamesTab = marketCategories.map((cat) => ({
-    label: cat.name[i18n.language] || cat.name.en,
-    value: cat.marketCategoryId,
-  }));
-  const linkGamesTabPanel = marketCategories.map(
-    (cat) => ({
+
+  const linkGamesTab = [
+    {
+      label: t('ALL'),
+      value: 'All',
+    },
+    ...marketCategories.map((cat) => ({
+      label: cat.name[i18n.language] || cat.name.en,
+      value: cat.marketCategoryId,
+    })),
+  ];
+  const linkGamesTabPanel = [
+    {
+      content: (
+        <Markets
+          singleEventMarket={matchMarket?.markets}
+          marketIds={matchMarket?.marketIds}
+          isLive={isLive}
+          betStatus={betStatus}
+        />
+      ),
+      value: 'All',
+    },
+    ...marketCategories.map((cat) => ({
       content: (
         <Markets
           singleEventMarket={matchMarket?.markets}
@@ -229,16 +275,16 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         />
       ),
       value: cat.marketCategoryId,
-    }),
-    [matchMarket?.markets]
-  );
+    })),
+  ];
+
   return matchDetails?.currentState !== 'ended' ? (
     <>
       <ScoreCard matchDetails={matchDetails} />
       <CustomTabs
         tabs={linkGamesTab}
         tabPanels={linkGamesTabPanel}
-        defaultValue={linkGamesTab.length > 0 ? linkGamesTab[0]?.value : '0'}
+        defaultValue="All"
         onChange={handleCategoryChange}
         useButtonTabs
         loading={marketLoading}

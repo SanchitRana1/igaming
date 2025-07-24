@@ -25,16 +25,16 @@ function* singleEventWorker(action) {
     if (data?.matchesData && data?.marketCategory.length) {
       const category = data?.marketCategory[0];
       yield put(selectMarketCategory({ categoryId: category?.marketCategoryId || 0 }));
-      yield put(
-        getSingleEventMarketStart({
-          // matchId: data?.matchesData?.matchId,
-          // sportId: data?.matchesData?.sportId,
-          // tournamentId: data?.matchesData?.tournamentId,
-          // isLive: compareInString(data?.matchesData?.betStatus, '1') && data?.matchesData?.isLive,
-          ...action.payload,
-          categoryId: category?.marketCategoryId || null,
-        })
-      );
+      // yield put(
+      //   getSingleEventMarketStart({
+      //     // matchId: data?.matchesData?.matchId,
+      //     // sportId: data?.matchesData?.sportId,
+      //     // tournamentId: data?.matchesData?.tournamentId,
+      //     // isLive: compareInString(data?.matchesData?.betStatus, '1') && data?.matchesData?.isLive,
+      //     ...action.payload,
+      //     categoryId: category?.marketCategoryId || null,
+      //   })
+      // );
     }
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
@@ -52,7 +52,7 @@ function* singleEventMarketWorker(action) {
       ...(categoryId ? { marketCategoryId: categoryId } : {}),
     });
     const { markets, marketIds } = marketTransformer(data?.matchesData?.matchMarkets || []);
-    yield put(getSingleEventMarketSuccess({ markets, marketIds }));
+    yield put(getSingleEventMarketSuccess({ markets, marketIds, teams: data?.matchesData?.teams }));
 
     // if (data) {
     // const matchRoomId = [
