@@ -49,8 +49,11 @@ function* betslipWorker() {
       yield put(placeBetFailure());
       return;
     }
-    yield placeBetService(formattedData);
-    yield put(placeBetSuccess());
+    const data = yield placeBetService(formattedData);
+    if (data?.placed) {
+      notify('SUCCESS', 'Bet Sent for Processing through notify', 'top-right');
+      yield put(placeBetSuccess());
+    }
   } catch (error) {
     openErrorToaster({ message: error?.errorMsg || 'An error occurred while placing the bet.' });
     yield put(placeBetFailure());

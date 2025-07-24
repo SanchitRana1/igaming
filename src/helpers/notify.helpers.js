@@ -21,7 +21,7 @@ const notify = (type = 'INFO', message = '', position = 'top-center', configs = 
     pauseOnHover: true,
     draggable: false,
     progress: undefined,
-    theme: 'colored',
+    // theme: 'colored',
     ...configs,
   };
   switch (type) {
