@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import LandingBannerSection from '@component/Common_Sections/LandingBannerSection';
-import VIPSection from '@component/Common_Sections/VIPSection';
+// import VIPSection from '@component/Common_Sections/VIPSection';
 import { useTranslation } from 'react-i18next';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
 import landingPageTextContent from './constant';
@@ -17,16 +17,20 @@ import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
 import { getQueryParam } from '../../helpers/helper';
 import { getCasinoGamesStart } from '../../redux-saga/casino/allGames/allGames.redux';
 import GamesSliderSection from '../../components/Common_Sections/GamesSliderSection';
+import RealLifePrizes from '../VIP/components/RealLifePrizes';
 
 const Landing = () => {
   const { t } = useTranslation();
-  const { landingBannerContent, vipContent } = landingPageTextContent;
+  const {
+    landingBannerContent,
+    // vipContent
+  } = landingPageTextContent;
   // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
   const {
     openSignUpPopup,
     isLoggedIn,
     homeBanner,
-    homeBottomBanner,
+    // homeBottomBanner,
     handleRedirectUrl,
     homeGames,
     handleFavouriteGame,
@@ -99,6 +103,8 @@ const Landing = () => {
 
               <WinningListSliderSection />
 
+              <RealLifePrizes />
+
               {homeGames.map((games, index) => (
                 <GamesSliderSection
                   key={index}
@@ -118,14 +124,14 @@ const Landing = () => {
               isLoggedIn={isLoggedIn}
               /> */}
 
-              <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} />
+              {/* <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} /> */}
 
-              <LandingBannerSliderSection
+              {/* <LandingBannerSliderSection
                 bannerSlider={homeBottomBanner}
                 handleRedirectUrl={handleRedirectUrl}
                 isLoggedIn={isLoggedIn}
                 sx={{ marginTop: '0 !important' }}
-              />
+              /> */}
 
               {/* <LandingSimpleBannerSection
                 titleText={landingSimpleBannerContent.content[1].titleText}
@@ -138,13 +144,13 @@ const Landing = () => {
                 buttonType="primary"
               /> */}
 
-              <VIPSection
+              {/* <VIPSection
                 vipSectionRow
                 titleText={vipContent.content[1].titleText}
                 paraText={vipContent.content[1].paraText}
                 btnText={vipContent.content[1].btnText}
                 cardContent={vipContent.content[1].cardContent}
-              />
+              /> */}
             </Box>
           </Box>
         </Box>
