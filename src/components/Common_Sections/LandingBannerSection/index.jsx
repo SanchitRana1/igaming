@@ -5,9 +5,9 @@ import { Box, Typography, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
-import LandingBannerWrapper from './style';
 import useSocialHooks from '../../../pages/Auth/components/SocialButtons/hooks/useSocialHooks';
-import UserRankingCard from '../../../pages/VIP/components/VIPRanking/UserRankingCard';
+import RankingProgressCard from '../../Common_UI/RankingProgressCard';
+import LandingBannerWrapper from './style';
 
 const imgPath = '/assets/images/stock-images/';
 
@@ -24,7 +24,6 @@ const LandingBannerSection = (props) => {
     metamaskLoading,
     phantomLoading,
   } = useSocialHooks({ login: false });
-  const { vipUserLoading } = useSelector((state) => state.vip);
 
   const {
     titleText,
@@ -81,9 +80,7 @@ const LandingBannerSection = (props) => {
                 )}
               </Box>
             ) : (
-              <Box className="user-ranking-wrap">
-                <UserRankingCard vipUserLoading={vipUserLoading} />
-              </Box>
+              <RankingProgressCard />
             )}
 
             {/* Right Side Cards */}

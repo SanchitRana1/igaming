@@ -5,24 +5,25 @@ const TableWrapper = styled(Box)(({ theme }) => ({
     margin: `${theme.spacing(0)} auto`,
 
     '.MuiTableContainer-root': {
-      '--table-border-radius': theme.spacing(0.25),
-      backgroundColor: theme.palette.oxfordBlue.main,
+      '--table-border-radius': theme.spacing(0.375),
+      backgroundColor: 'transparent',
       backgroundImage: 'none !important',
       borderRadius: `calc(var(--table-border-radius) + ${theme.spacing(0.125)})`,
-      padding: theme.spacing(0.125, 0.25),
 
       '.MuiTable-root': {
         backgroundColor: 'transparent',
-        borderSpacing: theme.spacing(0, 0.125),
+        // borderSpacing: theme.spacing(0, 0.125),
 
         '.MuiTableRow-root': {
-          '.MuiTableCell-root': {
-            backgroundColor: `rgba(${theme.palette.cetaceanBlue.mainOpacity}, 0.85)`,
+          '&:nth-child(odd)': {
+            '.MuiTableCell-root': {
+              backgroundColor: theme.palette.oxfordBlue.main,
+            },
           },
 
           '&:nth-child(even)': {
             '.MuiTableCell-root': {
-              backgroundColor: `rgba(${theme.palette.cetaceanBlue.mainOpacity}, 0.65)`,
+              backgroundColor: theme.palette.cetaceanBlue.main,
             },
           },
         },
@@ -33,16 +34,31 @@ const TableWrapper = styled(Box)(({ theme }) => ({
           borderBottom: 0,
           color: 'var(--text-color)',
           fontSize: theme.spacing(0.875),
-          fontWeight: 500,
+          fontWeight: 600,
           lineHeight: 1.4,
           whiteSpace: 'nowrap',
           textOverflow: 'ellipsis',
-          overFlow: 'hidden',
+          overflow: 'hidden',
           padding: theme.spacing(1),
 
           '&.MuiTableCell-head': {
-            backgroundColor: theme.palette.oxfordBlue.main,
+            backgroundColor: 'transparent !important',
             fontWeight: 500,
+            padding: theme.spacing(0.75, 1),
+
+            '.MuiTypography-root': {
+              fontWeight: 500,
+            },
+          },
+
+          '.MuiTypography-root': {
+            color: 'var(--text-color)',
+            fontSize: theme.spacing(0.875),
+            fontWeight: 600,
+            lineHeight: 1.4,
+            whiteSpace: 'nowrap',
+            textOverflow: 'ellipsis',
+            overflow: 'hidden',
           },
 
           svg: {
@@ -74,7 +90,7 @@ const TableWrapper = styled(Box)(({ theme }) => ({
         '&.rox-clickable': {
           '.MuiTableRow-root:hover:not(.MuiTableRow-head)': {
             '.MuiTableCell-root': {
-              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.15)`,
+              backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.35)`,
               cursor: 'pointer',
             },
           },

@@ -36,7 +36,7 @@ const DailyRewardsWrapper = styled(Box)(({ theme }) => ({
             textAlign: 'center',
             whiteSpace: 'nowrap',
             display: 'block',
-            padding: theme.spacing(0.375, 0.75),
+            padding: theme.spacing(0.25, 0.625),
           },
 
           '.MuiDivider-root': {

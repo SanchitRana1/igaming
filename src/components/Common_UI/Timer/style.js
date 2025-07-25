@@ -42,7 +42,7 @@ const TimerWrapper = styled(Box)(({ theme }) => ({
           color: theme.palette.white.main,
           fontSize: theme.spacing(0.75),
           fontWeight: 400,
-          lineHeight: 1.4,
+          lineHeight: 1,
           textAlign: 'center',
           display: 'flex',
           justifyContent: 'center',

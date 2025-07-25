@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
-import WeeklyRaceTableWrapper from './style';
+import RaceTableWrapper from './style';
 // import LevelOneIcon from '../../../../assets/icons/Level-One';
 // import LevelTwoIcon from '../../../../assets/icons/Level-Two';
 // import LevelThreeIcon from '../../../../assets/icons/Level-Three';
@@ -79,18 +79,18 @@ const data = [
   },
 ];
 
-const WeeklyRaceTable = () => {
+const RaceTable = () => {
   console.log();
 
   return (
-    <WeeklyRaceTableWrapper className="weekly-races-table-wrapper">
-      <Box className="weekly-races-table-section">
-        <Box className="weekly-races-table-wrap">
+    <RaceTableWrapper className="races-table-wrapper">
+      <Box className="races-table-section">
+        <Box className="races-table-wrap">
           <CustomTable stickyHeader columns={columns} data={data} />
         </Box>
       </Box>
-    </WeeklyRaceTableWrapper>
+    </RaceTableWrapper>
   );
 };
 
-export default WeeklyRaceTable;
+export default RaceTable;

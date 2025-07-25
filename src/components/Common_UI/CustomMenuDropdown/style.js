@@ -24,6 +24,7 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
       padding: `${theme.spacing(0.5)} !important`,
 
       '.MuiMenuItem-root': {
+        '--item-color': theme.palette.white.main,
         backgroundColor: theme.palette.indigoRainbow.main,
         border: 0,
         borderRadius: theme.spacing(0.25),
@@ -31,14 +32,41 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
         color: theme.palette.white.main,
         fontSize: theme.spacing(0.875),
         lineHeight: 1.4,
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        gap: theme.spacing(0.75),
         overflow: 'hidden',
-        padding: theme.spacing(0.5, 1),
+        padding: theme.spacing(0.5, 0.75),
         position: 'relative',
         transition: '200ms all ease-in-out',
 
+        '.icon-box': {
+          width: theme.spacing(1),
+          minWidth: theme.spacing(1),
+          height: theme.spacing(1),
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          'svg, img': {
+            width: '100%',
+            height: '100%',
+          },
+
+          svg: {
+            fill: 'var(--item-color)',
+          },
+
+          img: {
+            objectFit: 'contain',
+            objectPosition: 'center',
+          },
+        },
+
         '.MuiTypography-root': {
           fontFamily: "'Lexend', serif",
-          color: theme.palette.white.main,
+          color: 'var(--item-color)',
           fontSize: theme.spacing(0.875),
           lineHeight: 1.4,
         },

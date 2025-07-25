@@ -1,14 +1,14 @@
 import { Box, styled } from '@mui/material';
 
-const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
+const RaceBanner = styled(Box)(({ theme }) => ({
   margin: `${theme.spacing(0)} auto ${theme.spacing(3.75)}`,
 
-  '.weekly-races-banner-section': {
+  '.races-banner-section': {
     width: '100%',
     maxWidth: theme.layoutComponent.containerWidth,
     margin: `${theme.spacing(0)} auto`,
 
-    '.weekly-races-banner-wrap': {
+    '.races-banner-wrap': {
       '.landing-simple-banner-wrapper': {
         margin: theme.spacing(0),
 
@@ -22,7 +22,7 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
                 backgroundPosition: 'right center',
               },
 
-              '.weekly-race-banner-data-wrap': {
+              '.race-banner-data-wrap': {
                 maxWidth: theme.spacing(35.75),
                 padding: theme.spacing(3, 0),
               },
@@ -36,8 +36,8 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
         },
       },
 
-      '.weekly-race-banner-data-wrap': {
-        '.weekly-race-banner-data-box': {
+      '.race-banner-data-wrap': {
+        '.race-banner-data-box': {
           '.title-text-box': {
             fontStyle: 'italic',
             display: 'flex',
@@ -67,10 +67,20 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
             },
           },
 
-          '.btn-box': {
+          '.btn-wrap': {
             display: 'flex',
-            gap: theme.spacing(0.5),
+            alignItems: 'center',
+            gap: theme.spacing(0.75),
             marginTop: theme.spacing(1),
+
+            '.btn-grp-box': {
+              width: 'fit-content',
+              backgroundColor: theme.palette.cetaceanBlue.main,
+              borderRadius: theme.spacing(0.5),
+              display: 'flex',
+              gap: theme.spacing(0.25),
+              padding: theme.spacing(0.25),
+            },
           },
         },
 
@@ -96,8 +106,8 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {
     margin: `${theme.spacing(0)} auto ${theme.spacing(2.5)}`,
 
-    '.weekly-races-banner-section': {
-      '.weekly-races-banner-wrap': {
+    '.races-banner-section': {
+      '.races-banner-wrap': {
         '.landing-simple-banner-wrapper': {
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
@@ -118,15 +128,15 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     margin: `${theme.spacing(0)} auto ${theme.spacing(2)}`,
 
-    '.weekly-races-banner-section': {
-      '.weekly-races-banner-wrap': {
+    '.races-banner-section': {
+      '.races-banner-wrap': {
         '.landing-simple-banner-wrapper': {
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
                 padding: theme.spacing(0, 1.5),
 
-                '.weekly-race-banner-data-wrap': {
+                '.race-banner-data-wrap': {
                   padding: theme.spacing(2.5, 0),
                 },
 
@@ -138,8 +148,8 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
           },
         },
 
-        '.weekly-race-banner-data-wrap': {
-          '.weekly-race-banner-data-box': {
+        '.race-banner-data-wrap': {
+          '.race-banner-data-box': {
             '.title-text-box': {
               '.title-text': {
                 fontSize: theme.spacing(1.25),
@@ -156,15 +166,15 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('sm')]: {
-    '.weekly-races-banner-section': {
-      '.weekly-races-banner-wrap': {
+    '.races-banner-section': {
+      '.races-banner-wrap': {
         '.landing-simple-banner-wrapper': {
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
                 padding: theme.spacing(0, 1),
 
-                '.weekly-race-banner-data-wrap': {
+                '.race-banner-data-wrap': {
                   padding: theme.spacing(1, 0),
                 },
 
@@ -176,8 +186,8 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
           },
         },
 
-        '.weekly-race-banner-data-wrap': {
-          '.weekly-race-banner-data-box': {
+        '.race-banner-data-wrap': {
+          '.race-banner-data-box': {
             '.title-text-box': {
               '.title-text': {
                 fontSize: theme.spacing(0.875),
@@ -194,4 +204,4 @@ const WeeklyRaceBannerWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default WeeklyRaceBannerWrapper;
+export default RaceBanner;

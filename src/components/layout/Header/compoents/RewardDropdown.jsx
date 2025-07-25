@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, MenuItem, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 import RewardInstantIcon from '../../../../assets/icons/Reward-Instant';
@@ -9,6 +10,7 @@ import RewardMonthlyIcon from '../../../../assets/icons/Reward-Monthly';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import RaceSection from '../../../Common_Sections/RaceSection';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
+import CustomTooltip from '../../../Common_UI/CustomTooltip';
 
 const bonusesType = [
   {
@@ -39,6 +41,7 @@ const bonusesType = [
 ];
 
 const RewardDropdown = () => {
+  const { t } = useTranslation();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
@@ -52,9 +55,12 @@ const RewardDropdown = () => {
 
   return (
     <Box className="rewards-dropdown-box">
-      <CustomButtonIcon onClick={handleClick}>
-        <GiftBoxIcon />
-      </CustomButtonIcon>
+      <CustomTooltip placement="bottom" title={t('Bell')}>
+        <CustomButtonIcon onClick={handleClick}>
+          <GiftBoxIcon />
+        </CustomButtonIcon>
+      </CustomTooltip>
+
       <CustomMenu
         id="common-menu"
         anchorEl={anchorEl}

@@ -81,7 +81,7 @@ const ScoreCardWrapper = styled(Box)(({ theme }) => ({
               lineHeight: 1.4,
               whiteSpace: 'nowrap',
               textOverflow: 'ellipsis',
-              overFlow: 'hidden',
+              overflow: 'hidden',
               padding: theme.spacing(0.5, 0.75),
 
               '&.MuiTableCell-head, &.MuiTableCell-head:first-child, &.MuiTableCell-head:last-child': {

@@ -144,6 +144,25 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
     },
   },
 
+  '&.races-modal-dialog': {
+    '.MuiDialog-container': {
+      '.MuiDialog-paper': {
+        '.MuiDialogContent-root': {
+          '.para-text': {
+            color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+
+            '&:not(:last-child)': {
+              marginBottom: theme.spacing(0.5),
+            },
+          },
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('md')]: {
     '.MuiDialog-container': {
       '.MuiDialog-paper': {

@@ -8,7 +8,7 @@ import RealLifePrizes from './components/RealLifePrizes';
 import VIPMillionDollarClub from './components/VIPMillionDollarClub';
 import VIPPerks from './components/VIPPerks';
 import FAQSection from '../../components/Common_Sections/FAQSection';
-import RankingIcon from '../../assets/icons/Ranking';
+import CrownVIPIcon from '../../assets/icons/Crown-VIP';
 import vipPageTextContent from './constant';
 import useVip from './hooks/useVip';
 import VIPWrapper from './style';
@@ -34,7 +34,7 @@ const VIPPage = () => {
       <Box className="vip-page-wrap">
         <Box className="vip-section">
           <Box className="vip-wrap">
-            <CustomSectionHeading headingIcon={<RankingIcon />} headingText="VIP" />
+            <CustomSectionHeading headingIcon={<CrownVIPIcon />} headingText="VIP" />
 
             <WelcomeBanner />
 

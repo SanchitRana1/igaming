@@ -25,8 +25,8 @@ const theme = createTheme({
       mainOpacity: '29, 55, 98',
       light: 'rgb(74, 95, 129)',
       lightOpacity: '74, 95, 129',
-      dark: 'rgb(20, 38, 68)',
-      darkOpacity: '20, 38, 68',
+      dark: 'rgb(16, 40, 78)',
+      darkOpacity: '16, 40, 78',
     },
     oxfordBlue: {
       main: 'rgb(2, 27, 68)',
