@@ -10,6 +10,7 @@ const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column,
   const formattedOutcomes = getFormattedOutcomes(market.outcome, is2Column, true, specifier);
   const panelId = `panel_SportsbookMarkets_${index}`;
   const [expandedPanels, setExpandedPanels] = useState([panelId]);
+  const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
@@ -17,7 +18,29 @@ const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column,
   if (!formattedOutcomes.length) {
     return null;
   }
-  return isMarketActive && !isOutcomesLocked ? (
+  if (LockStatus) {
+    return isMarketActive && !isOutcomesLocked ? (
+      <CustomAccordion
+        key={panelId}
+        panelId={panelId}
+        expanded={expandedPanels.includes(panelId)}
+        onChange={() => handleToggle(panelId)}
+        titleText={marketName}
+        accordionContent={
+          <Outcomes
+            isMarketActive={isMarketActive}
+            market={market}
+            outcomes={formattedOutcomes}
+            is2Column={is2Column}
+            marketName={marketName}
+            isLive={isLive}
+            betStatus={betStatus}
+          />
+        }
+      />
+    ) : null;
+  }
+  return (
     <CustomAccordion
       key={panelId}
       panelId={panelId}
@@ -36,7 +59,7 @@ const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column,
         />
       }
     />
-  ) : null;
+  );
 };
 
 export default memo(MarketAccordian);

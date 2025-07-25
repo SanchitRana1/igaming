@@ -11,6 +11,8 @@ import CloseXIcon from '../../../../assets/icons/Close-X';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
 
+const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
+
 const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
   const { singleEvent, teams } = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
@@ -96,7 +98,9 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
       disabled={quickBetError || isQuickBetLoading}
       ref={btnRef}
       onClick={() =>
-        outcome?.active && addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
+        LockStatus
+          ? outcome?.active && addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
+          : addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
       }
       key={outcome?.outcomeId}
       className={`odds-btn ${isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}`}
@@ -108,7 +112,15 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
           <>
             <Typography component="span">{oddName}</Typography>
             <Typography component="span" className="odds-value-text">
-              {outcome?.active ? <OutcomeValue oddValue={outcome?.odd} /> : <LockIcon />}
+              {LockStatus ? (
+                outcome?.active ? (
+                  <OutcomeValue oddValue={outcome?.odd} />
+                ) : (
+                  <LockIcon />
+                )
+              ) : (
+                <OutcomeValue oddValue={outcome?.odd} />
+              )}
             </Typography>
           </>
         )

@@ -7,6 +7,8 @@ import Market from './Market';
 import { isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 
+const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
+
 const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
 
@@ -19,12 +21,23 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
     //   );
     // }
     const marketsArr = [];
-
     marketIds.forEach((marketId) => {
       const market = singleEventMarket?.[marketId];
       const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
       const isMarketActive = market?.status === 'active';
-      if (market?.outcome?.length > 0 && !isOutcomesLocked && isMarketActive) {
+      if (LockStatus) {
+        if (market?.outcome?.length > 0 && !isOutcomesLocked && isMarketActive) {
+          marketsArr.push(
+            <Market
+              key={market.matchMarketId}
+              market={market}
+              isMarketActive={isMarketActive}
+              isLive={isLive}
+              betStatus={betStatus}
+            />
+          );
+        }
+      } else if (market?.outcome?.length > 0) {
         marketsArr.push(
           <Market
             key={market.matchMarketId}
