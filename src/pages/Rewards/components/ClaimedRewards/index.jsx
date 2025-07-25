@@ -1,15 +1,15 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import useEmblaCarousel from 'embla-carousel-react';
-import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
+// import useEmblaCarousel from 'embla-carousel-react';
+// import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import TrophyIcon from '../../../../assets/icons/Trophy';
 import InfoIcon from '../../../../assets/icons/Info';
-import {
-  NextButton,
-  PrevButton,
-  usePrevNextButtons,
-} from '../../../../components/Common_Sections/GamesSliderSection/components/EmblaArrowButtons';
+// import {
+//   NextButton,
+//   PrevButton,
+//   usePrevNextButtons,
+// } from '../../../../components/Common_Sections/GamesSliderSection/components/EmblaArrowButtons';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 import OtherBonusesTooltip from './components/ClaimedBonusesTooltip';
 import ClaimedRewardsWrapper from './style';
@@ -26,20 +26,20 @@ const ClaimedRewards = () => {
     'Other Bonuses',
   ];
 
-  const wheelGesturePlugin = WheelGesturesPlugin({
-    forceWheelAxis: 'x',
-  });
+  // const wheelGesturePlugin = WheelGesturesPlugin({
+  //   forceWheelAxis: 'x',
+  // });
 
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    {
-      slidesToScroll: 'auto',
-      align: 'start',
-      loop: false,
-    },
-    [wheelGesturePlugin]
-  );
+  // const [emblaRef, emblaApi] = useEmblaCarousel(
+  //   {
+  //     slidesToScroll: 'auto',
+  //     align: 'start',
+  //     loop: false,
+  //   },
+  //   [wheelGesturePlugin]
+  // );
 
-  const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
+  // const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
   return (
     <ClaimedRewardsWrapper className="claimed-rewards-wrapper">
@@ -48,13 +48,33 @@ const ClaimedRewards = () => {
           <Box className="claimed-rewards-box">
             <Box className="heading-box">
               <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Claimed Rewards" />
-              <Box className="slider-btn-box">
+              {/* <Box className="slider-btn-box">
                 <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
                 <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
-              </Box>
+              </Box> */}
             </Box>
 
-            <Box className="embla">
+            <Box className="claimed-rewards-cards-grid-box">
+              {claimedRewardTypes.map((label) => (
+                <Box className="claimed-rewards-card" key={label}>
+                  <Box className="text-box">
+                    <Typography variant="body1" className="label-text">
+                      {label}
+                      <CustomTooltip title={<OtherBonusesTooltip />}>
+                        <Box className="info-icon-box">
+                          <InfoIcon className="info-icon" />
+                        </Box>
+                      </CustomTooltip>
+                    </Typography>
+                    <Typography variant="h6" className="amount-text">
+                      $0.00
+                    </Typography>
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+
+            {/* <Box className="embla">
               <Box className="embla__viewport" ref={emblaRef}>
                 <Box className="embla__container">
                   {claimedRewardTypes.map((label) => (
@@ -78,7 +98,7 @@ const ClaimedRewards = () => {
                   ))}
                 </Box>
               </Box>
-            </Box>
+            </Box> */}
 
             {/* <Box className="other-bonuses-box">
               <Box className="text-box">

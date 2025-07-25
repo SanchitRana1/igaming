@@ -17,14 +17,17 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import timezone from 'dayjs/plugin/timezone';
+import { useTranslation } from 'react-i18next';
 import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import RewardDropdown from './RewardDropdown';
+import CustomTooltip from '../../../Common_UI/CustomTooltip';
 
 const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { renderProfileMenuList, userData } = useAuthHooks();
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -72,11 +75,14 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
 
       {isLoggedIn ? (
         <Box className="notification-dropdown-box">
-          <CustomButtonIcon onClick={handleClick}>
-            {/* <Badge variant="dot"> */}
-            <BellIcon />
-            {/* </Badge> */}
-          </CustomButtonIcon>
+          <CustomTooltip placement="bottom" title={t('Notifications')}>
+            <CustomButtonIcon onClick={handleClick}>
+              {/* <Badge variant="dot"> */}
+              <BellIcon />
+              {/* </Badge> */}
+            </CustomButtonIcon>
+          </CustomTooltip>
+
           <CustomMenu
             id="common-menu"
             anchorEl={anchorEl}
@@ -148,9 +154,11 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
       ) : null}
 
       {isMobileScreen ? null : (
-        <CustomButtonIcon onClick={onBetSlipToggle}>
-          <BetIcon />
-        </CustomButtonIcon>
+        <CustomTooltip placement="bottom" title={t('Bell')}>
+          <CustomButtonIcon onClick={onBetSlipToggle}>
+            <BetIcon />
+          </CustomButtonIcon>
+        </CustomTooltip>
       )}
 
       <Box className="profile-dropdown-box">
@@ -158,8 +166,8 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
           buttonMode="customButtonIcon"
           buttonContent={<Avatar src={userData?.profileImage || profileImg} alt="Profile" />}
           menuItems={renderProfileMenuList}
-          transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         />
       </Box>
     </Box>

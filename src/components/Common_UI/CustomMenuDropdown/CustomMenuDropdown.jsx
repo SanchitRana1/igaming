@@ -93,11 +93,12 @@ const CustomMenuDropdown = ({
             onClick={() => handleSelect(menuItem)}
             selected={selectedItem?.value === menuItem.value}
           >
-            {menuItem?.icon && (
-              <Box>
-                <img src={menuItem.icon || ''} alt="Currency" />
+            {menuItem?.img && (
+              <Box className="icon-box">
+                <img src={menuItem.img || ''} alt="Currency" />
               </Box>
             )}
+            {menuItem?.icon && <Box className="icon-box">{menuItem.icon || ''}</Box>}
             <Typography component="span">{menuItem?.title || `Item ${index + 1}`}</Typography> {/* Fallback title */}
           </MenuItem>
         ))}

@@ -1,0 +1,101 @@
+import { Box, styled } from '@mui/material';
+
+const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
+  width: '100%',
+  maxWidth: theme.spacing(32.75),
+  height: '100%',
+  backgroundColor: theme.palette.tertiary.main,
+  borderRadius: theme.spacing(0.75),
+  overflow: 'hidden',
+
+  '.header-box': {
+    backgroundColor: theme.palette.tertiary.dark,
+    padding: theme.spacing(1),
+
+    '.header-text': {
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(1),
+      fontWeight: 600,
+      lineHeight: 1.4,
+    },
+  },
+
+  '.body-box': {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+    gap: theme.spacing(0.375),
+    padding: theme.spacing(1),
+
+    '.progress-text-box, .ranking-text-box': {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: theme.spacing(0.75),
+
+      '.MuiTypography-root': {
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        gap: theme.spacing(0.375),
+
+        img: {
+          width: theme.spacing(1.375),
+          height: theme.spacing(1.375),
+          objectFit: 'contain',
+          objectPosition: 'center',
+        },
+      },
+    },
+
+    '.progress-text-box': {
+      '.wagered-text': {
+        color: theme.palette.white.main,
+        fontWeight: 700,
+
+        span: {
+          color: `rgba(${theme.palette.white.mainOpacity}, 0.4)`,
+          fontWeight: 700,
+        },
+      },
+
+      '.progress-text': {
+        color: theme.palette.white.main,
+        fontWeight: 700,
+      },
+
+      '.chip-text': {
+        width: 'fit-content',
+        minHeight: theme.spacing(1.5),
+        backgroundColor: theme.palette.metallicBlue.main,
+        borderRadius: theme.spacing(1.5),
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 400,
+        lineHeight: 1.2,
+        textAlign: 'center',
+        whiteSpace: 'nowrap',
+        display: 'block',
+        padding: theme.spacing(0.25, 0.625),
+      },
+    },
+
+    '.ranking-text-box': {
+      '.text': {
+        color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+      },
+
+      '.ranking-text': {
+        color: theme.palette.white.main,
+      },
+    },
+  },
+}));
+
+export default RankingProgressCardWrapper;

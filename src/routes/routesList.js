@@ -5,8 +5,8 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
 const VIP = lazy(() => import('@page/VIP'));
-const WeeklyRaces = lazy(() => import('@page/WeeklyRaces'));
-const MonthlyRaces = lazy(() => import('@page/MonthlyRaces'));
+const WeeklyRaces = lazy(() => import('@page/Races/WeeklyRaces'));
+const MonthlyRaces = lazy(() => import('@page/Races/MonthlyRaces'));
 
 const Profile = lazy(() => import('@page/Profile'));
 const Wallets = lazy(() => import('@page/Wallets'));
@@ -18,7 +18,7 @@ const Home = lazy(() => import('@page/Home'));
 const Promotions = lazy(() => import('@page/Promotions'));
 const PromotionsContent = lazy(() => import('@page/Promotions/components/PromotionContent'));
 
-const Races = lazy(() => import('@page/Races'));
+// const Races = lazy(() => import('@page/Races'));
 const Notifications = lazy(() => import('@page/Notifications'));
 const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
 const Cms = lazy(() => import('@page/Cms'));
@@ -182,13 +182,13 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  {
-    path: ROUTE_PATHS.RACES,
-    component: Races,
-    // isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: ROUTE_PATHS.RACES,
+  //   component: Races,
+  //   // isPrivate: true,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
   {
     path: ROUTE_PATHS.NOTIFICATIONS,
     component: Notifications,

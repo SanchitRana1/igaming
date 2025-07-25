@@ -23,7 +23,9 @@ const slideVariants = {
 
 const Sports = ({ isSideNavbarOpen }) => {
   const dispatch = useDispatch();
-  const { sports, allSports, allLoading, loading, selectedSport } = useSelector((state) => state.sportsbook.sport);
+  const { sports, allSidebarSports, allSidebarLoading, loading, selectedSport } = useSelector(
+    (state) => state.sportsbook.sport
+  );
   const { i18n, t } = useTranslation();
 
   // Local state to control "AllSportsViewAll" accordion expand/collapse
@@ -32,19 +34,18 @@ const Sports = ({ isSideNavbarOpen }) => {
 
   useEffect(() => {
     dispatch(getSportsStart());
-    dispatch(getSportsAllStart({ type: 'non-esport' }));
   }, [dispatch]);
 
   const handleAllSportsToggle = () => {
     if (!isAllSportsExpanded) {
-      dispatch(getSportsAllStart({ type: 'non-esport' }));
+      dispatch(getSportsAllStart({ type: 'non-esport', isSidebar: true }));
       setIsAllESportsExpanded(false);
     }
     setIsAllSportsExpanded((prev) => !prev);
   };
   const handleAllESportsToggle = () => {
     if (!isAllESportsExpanded) {
-      dispatch(getSportsAllStart({ type: 'esport' }));
+      dispatch(getSportsAllStart({ type: 'esport', isSidebar: true }));
       setIsAllSportsExpanded(false);
     }
     setIsAllESportsExpanded((prev) => !prev);
@@ -111,7 +112,7 @@ const Sports = ({ isSideNavbarOpen }) => {
           }
           accordionContent={
             <Box component="ul" className="list-item-box">
-              {allLoading
+              {allSidebarLoading
                 ? [...Array(10).keys()].map((item) => (
                     <Accordion key={`skeleton-${item}`} disabled>
                       <AccordionSummary>
@@ -122,7 +123,7 @@ const Sports = ({ isSideNavbarOpen }) => {
                       </AccordionSummary>
                     </Accordion>
                   ))
-                : allSports.map((sport) => (
+                : allSidebarSports?.map((sport) => (
                     <Box
                       component="li"
                       className="list-item"
@@ -182,7 +183,7 @@ const Sports = ({ isSideNavbarOpen }) => {
           }
           accordionContent={
             <Box component="ul" className="list-item-box">
-              {allLoading
+              {allSidebarLoading
                 ? [...Array(10).keys()].map((item) => (
                     <Accordion key={`skeleton-${item}`} disabled>
                       <AccordionSummary>
@@ -193,7 +194,7 @@ const Sports = ({ isSideNavbarOpen }) => {
                       </AccordionSummary>
                     </Accordion>
                   ))
-                : allSports.map((sport) => (
+                : allSidebarSports?.map((sport) => (
                     <Box
                       component="li"
                       className="list-item"

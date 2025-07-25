@@ -20,7 +20,7 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.vip-bonus-card': {
-          backgroundColor: theme.palette.tertiary.main,
+          backgroundColor: theme.palette.oxfordBlue.main,
           borderRadius: theme.spacing(0.75),
           display: 'flex',
           justifyContent: 'flex-start',
@@ -70,7 +70,7 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
 
               '.vip-progress-box': {
                 width: '100%',
-                backgroundColor: theme.palette.oxfordBlue.main,
+                backgroundColor: theme.palette.cetaceanBlue.main,
                 border: `1px solid ${theme.palette.indigoRainbow.main}`,
                 borderRadius: theme.spacing(0.5),
                 display: 'flex',
@@ -79,18 +79,6 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
                 flexDirection: 'column',
                 gap: theme.spacing(0.375),
                 padding: theme.spacing(0.75),
-
-                '.MuiLinearProgress-root': {
-                  width: '100%',
-                  height: theme.spacing(0.5),
-                  backgroundColor: theme.palette.indigoRainbow.main,
-                  borderRadius: theme.spacing(0.5),
-
-                  '.MuiLinearProgress-bar': {
-                    backgroundColor: theme.palette.secondary.main,
-                    borderRadius: 'inherit',
-                  },
-                },
 
                 '.vip-progress-text': {
                   width: '100%',
@@ -132,7 +120,7 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.vip-bonus-details-card': {
-          backgroundColor: theme.palette.tertiary.main,
+          backgroundColor: theme.palette.oxfordBlue.main,
           borderRadius: theme.spacing(0.75),
           padding: theme.spacing(1),
 

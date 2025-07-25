@@ -1,12 +1,8 @@
 import React from 'react';
-import {
-  Box,
-  // CircularProgress,
-  LinearProgress,
-  Typography,
-} from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import CustomLinearProgress from '../../../../components/Common_UI/CustomLinearProgress';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 import LockIcon from '../../../../assets/icons/Lock';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
@@ -81,7 +77,7 @@ const VIPBonus = ({
                         </Typography>
                         <Typography component="span">{`${vipUser?.nextVipTier?.minWagerAmount} USD`}</Typography>
                       </Typography>
-                      <LinearProgress variant="determinate" value={vipUser?.progress} />
+                      <CustomLinearProgress value={vipUser?.progress} />
                       <Typography variant="label" className="vip-progress-text">
                         <Typography component="span">{`${vipUserWagerProgress} USD until ${vipUser?.nextVipTier?.name}`}</Typography>
                       </Typography>

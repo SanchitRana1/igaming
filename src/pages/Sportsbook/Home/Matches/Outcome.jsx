@@ -8,6 +8,7 @@ import OutcomeValue from '../../shared/OutcomeValue';
 import usePrevious from '../hooks/usePrevious';
 import useOutcome from '../hooks/useOutcome';
 // import LockIcon from '../../../../assets/icons/Lock';
+const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
 const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName }) => {
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
@@ -80,7 +81,62 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
   //     </Typography>
   //   );
   // }
-  return outcome?.active && betStatus && market?.status === 'active' ? (
+  if (LockStatus) {
+    return outcome?.active && betStatus && market?.status === 'active' ? (
+      <CustomButton
+        buttonType="quaternary"
+        fullWidth
+        disabled={quickBetError || isQuickBetLoading}
+        ref={btnRef}
+        key={outcome?.outcomeId}
+        className={`odds-btn ${isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          addOrRemoveToBetslip(
+            outcome,
+            match,
+            market,
+            oddName,
+            formatMarketName(
+              market?.matchMarket?.marketName?.[i18n?.language],
+              market?.matchMarket?.specifier || '',
+              null
+            ),
+            isActive,
+            isLive
+          );
+        }}
+      >
+        {!isQuickBetLoading ? (
+          quickBetError ? (
+            <>dsfsdf</>
+          ) : (
+            <>
+              <Typography component="span">{oddName}</Typography>
+              <Typography component="span" className="odds-value-text">
+                <OutcomeValue oddValue={outcome?.odd} />
+              </Typography>
+            </>
+          )
+        ) : (
+          <CircularProgress size="35px" />
+        )}
+      </CustomButton>
+    ) : (
+      <CustomButton
+        fullWidth
+        buttonType="quaternary"
+        key={outcome?.outcomeId}
+        className="locked-market-btn odds-btn"
+        disabled
+      >
+        Suspended
+        {/* <LockIcon /> */}
+      </CustomButton>
+    );
+  }
+
+  return (
     <CustomButton
       buttonType="quaternary"
       fullWidth
@@ -119,17 +175,6 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
       ) : (
         <CircularProgress size="35px" />
       )}
-    </CustomButton>
-  ) : (
-    <CustomButton
-      fullWidth
-      buttonType="quaternary"
-      key={outcome?.outcomeId}
-      className="locked-market-btn odds-btn"
-      disabled
-    >
-      Suspended
-      {/* <LockIcon /> */}
     </CustomButton>
   );
 };

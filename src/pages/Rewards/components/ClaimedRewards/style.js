@@ -15,13 +15,23 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
         borderRadius: theme.spacing(0.625),
         padding: theme.spacing(1),
 
+        '.claimed-rewards-cards-grid-box': {
+          '--cards-grid-number': '4',
+          '--cards-grid-gap': theme.spacing(1.5),
+          display: 'grid',
+          gridTemplateColumns: 'repeat(var(--cards-grid-number), 1fr)',
+          gap: 'var(--cards-grid-gap)',
+        },
+
         '.claimed-rewards-card': {
+          height: '100%',
           background: `linear-gradient(160deg, rgba(${theme.palette.success.lightOpacity}, 0.5), transparent)`,
           borderRadius: theme.spacing(0.625),
           padding: theme.spacing(0.125),
 
           '.text-box': {
             width: '100%',
+            height: '100%',
             backgroundColor: theme.palette.cetaceanBlue.main,
             borderRadius: theme.spacing(0.5),
             padding: theme.spacing(0.75),
