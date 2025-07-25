@@ -124,7 +124,9 @@ const useBets = ({ betData }) => {
                         ? bet?.profileImage
                         : bet?.uptProviderImage
                           ? bet?.uptProviderImage
-                          : bet?.thumbnailUrl || '/assets/images/stock-images/table-game-thumbanil.png'
+                          : bet?.subCategoryImageUrl ||
+                            bet?.thumbnailUrl ||
+                            '/assets/images/stock-images/table-game-thumbanil.png'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                   />
