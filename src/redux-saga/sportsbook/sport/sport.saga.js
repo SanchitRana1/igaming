@@ -13,6 +13,8 @@ import {
   getTournamentEventStart,
   getTournamentEventSuccess,
   getTournamentEventFailure,
+  getSportsAllSidebarSuccess,
+  getSportsAllSidebarFailure,
 } from './sport.redux';
 import {
   getSportsAllService,
@@ -49,15 +51,20 @@ function* sportAllWorker(action) {
   try {
     const data = yield getSportsAllService(action.payload);
     if (data) {
-      yield put(getSportsAllSuccess(data));
+      if (action.payload?.isSidebar) {
+        yield put(getSportsAllSidebarSuccess(data));
+      } else yield put(getSportsAllSuccess(data));
     }
     if (!data) {
       // yield put(showErrorMessage({ msg: error.message }));
-      yield put(getSportsAllFailure());
+      if (action.payload?.isSidebar) {
+        yield put(getSportsAllSidebarFailure());
+      } else yield put(getSportsAllFailure());
     }
   } catch (error) {
-    // yield put(showErrorMessage({ msg: error.message }));
-    yield put(getSportsAllFailure());
+    if (action.payload?.isSidebar) {
+      yield put(getSportsAllSidebarFailure());
+    } else yield put(getSportsAllFailure());
   }
 }
 

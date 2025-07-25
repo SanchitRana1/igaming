@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import MyBets from '@page/Sportsbook/MyBets';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import SportsbookHomeWrapper from './style';
 import PromoBannerSection from '../../../components/Common_Sections/PromoBannerSection';
 import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
@@ -15,10 +15,11 @@ import promoBannerTextContent from '../../../components/Common_Sections/PromoBan
 import Prematches from './Prematches';
 import { getAuthToken } from '../../../utils/tokenOps';
 import BetsTableSection from '../BetsTableSection';
+import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 
 const Home = () => {
   const { userData } = useSelector((state) => state.profile);
-
+  const dispatch = useDispatch();
   const isLoggedIn = getAuthToken() && userData;
   const [searchVal, setSearchVal] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -36,12 +37,16 @@ const Home = () => {
         { label: 'Starting Soon', icon: <StartingSoonIcon />, href: '/' },
       ];
 
-  const linkGamesTabPanel = [
-    { content: <LobbyTabContent searchText={debouncedSearch} /> },
-    { content: <MyBets /> },
-    // { content: <LobbyTabContent /> },
-    { content: <Prematches /> },
-  ];
+  const linkGamesTabPanel = isLoggedIn
+    ? [
+        { content: <LobbyTabContent searchText={debouncedSearch} /> },
+        { content: <MyBets /> },
+        { content: <Prematches /> },
+      ]
+    : [{ content: <LobbyTabContent searchText={debouncedSearch} /> }, { content: <Prematches /> }];
+  useEffect(() => {
+    dispatch(getSportsAllStart());
+  }, []);
 
   // Debounce search input
   useEffect(() => {

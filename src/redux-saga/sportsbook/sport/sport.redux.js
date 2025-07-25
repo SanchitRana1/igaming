@@ -12,6 +12,8 @@ const initialState = {
   isSportEventError: false,
   allLoading: false,
   allSports: [],
+  allSidebarLoading: false,
+  allSidebarSports: [],
 };
 
 const sportSlice = createSlice({
@@ -30,8 +32,12 @@ const sportSlice = createSlice({
       state.loading = false;
       state.error = true;
     },
-    getSportsAllStart: (state) => {
-      state.allLoading = true;
+    getSportsAllStart: (state, action) => {
+      if (action.payload?.isSidebar) {
+        state.allSidebarLoading = true;
+      } else {
+        state.allLoading = true;
+      }
     },
     getSportsAllSuccess: (state, action) => {
       state.allLoading = false;
@@ -40,6 +46,15 @@ const sportSlice = createSlice({
     },
     getSportsAllFailure: (state) => {
       state.allLoading = false;
+      state.error = true;
+    },
+    getSportsAllSidebarSuccess: (state, action) => {
+      state.allSidebarLoading = false;
+      state.success = true;
+      state.allSidebarSports = action.payload;
+    },
+    getSportsAllSidebarFailure: (state) => {
+      state.allSidebarLoading = false;
       state.error = true;
     },
     getSportsEventStart: (state) => {
@@ -146,6 +161,8 @@ export const {
   getTournamentEventSuccess,
   getTournamentEventFailure,
   getSingleTournamentEventSuccess,
+  getSportsAllSidebarFailure,
+  getSportsAllSidebarSuccess,
   setSelectedSport,
 } = sportSlice.actions;
 

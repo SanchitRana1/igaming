@@ -33,7 +33,7 @@ const LobbyTabContent = ({ searchText }) => {
       id: sport.sportId,
       gameCardContent: (
         <CustomGameCard
-          gameImgSrc={sport?.imageUrl}
+          gameImgSrc={sport?.imageUrl || '../../../public/assets/images/stock-images/default-game-img.webp'}
           gameRankNumber={index + 1}
           game={sport}
           onGamePlayRedirect={onSelectedSports}
