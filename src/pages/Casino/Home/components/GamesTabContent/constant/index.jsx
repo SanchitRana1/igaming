@@ -1,6 +1,6 @@
 import React from 'react';
 import DiamondIcon from '../../../../../../assets/icons/Diamond';
-import LiveCasinoIcon from '../../../../../../assets/icons/Live-Casino';
+import LiveIcon from '../../../../../../assets/icons/Live';
 import SlotIcon from '../../../../../../assets/icons/Slot';
 import TableGamesIcon from '../../../../../../assets/icons/Table-Games';
 import GameShowsIcon from '../../../../../../assets/icons/Game-Shows';
@@ -108,7 +108,7 @@ const casinoPageTabsTextContent = {
       gamesSlider: betskiOriginalsGamesSliderCards,
     },
     {
-      headingIcon: <LiveCasinoIcon />,
+      headingIcon: <LiveIcon />,
       headingText: 'Live Casino',
       viewAllBtnText: 'View All',
       playingText: '304',

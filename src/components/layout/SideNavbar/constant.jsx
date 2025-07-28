@@ -8,7 +8,7 @@ import AffiliateIcon from '@assets/icons/Affiliate';
 // import ChallengeIcon from '@assets/icons/Challenge';
 import DiamondIcon from '@assets/icons/Diamond';
 import SlotIcon from '@assets/icons/Slot';
-import LiveCasinoIcon from '@assets/icons/Live-Casino';
+import LiveIcon from '@assets/icons/Live';
 import GameShowsIcon from '@assets/icons/Game-Shows';
 import TableGamesIcon from '@assets/icons/Table-Games';
 import BlackjackIcon from '@assets/icons/Blackjack';
@@ -49,7 +49,7 @@ const sideNavBarContent = {
   gamesLinkContent: [
     { linkIcon: <DiamondIcon />, linkText: 'XP Originals', route: '/xp-originals' },
     { linkIcon: <SlotIcon />, linkText: 'Slots', route: '/slots' },
-    { linkIcon: <LiveCasinoIcon />, linkText: 'Live Casino', route: '/live-casino' },
+    { linkIcon: <LiveIcon />, linkText: 'Live Casino', route: '/live-casino' },
     { linkIcon: <GameShowsIcon />, linkText: 'Game Shows', route: '/game-shows' },
     { linkIcon: <TableGamesIcon />, linkText: 'Table Games', route: '/table-games' },
     { linkIcon: <BlackjackIcon />, linkText: 'Blackjack', route: '/blackjack' },

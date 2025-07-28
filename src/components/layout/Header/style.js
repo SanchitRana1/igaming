@@ -141,6 +141,10 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
         marginLeft: 'auto',
       },
     },
+
+    '&.sidenavbar-open': {
+    paddingLeft: theme.spacing(0),
+    },
   },
 
   [theme.breakpoints.down('sm')]: {

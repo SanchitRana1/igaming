@@ -26,14 +26,14 @@ const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
     flexDirection: 'column',
-    gap: theme.spacing(0.375),
+    gap: theme.spacing(0.625),
     padding: theme.spacing(1),
 
     '.progress-text-box, .ranking-text-box': {
       width: '100%',
       display: 'flex',
       justifyContent: 'space-between',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       gap: theme.spacing(0.75),
 
       '.MuiTypography-root': {
@@ -41,7 +41,7 @@ const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
         fontWeight: 400,
         lineHeight: 1.4,
         display: 'flex',
-        justifyContent: 'flex-end',
+        justifyContent: 'flex-start',
         alignItems: 'center',
         gap: theme.spacing(0.375),
 
@@ -58,6 +58,7 @@ const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
       '.wagered-text': {
         color: theme.palette.white.main,
         fontWeight: 700,
+        flexWrap: 'wrap',
 
         span: {
           color: `rgba(${theme.palette.white.mainOpacity}, 0.4)`,
@@ -72,17 +73,17 @@ const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
 
       '.chip-text': {
         width: 'fit-content',
-        minHeight: theme.spacing(1.5),
+        minHeight: theme.spacing(1.25),
         backgroundColor: theme.palette.metallicBlue.main,
-        borderRadius: theme.spacing(1.5),
+        borderRadius: theme.spacing(1.25),
         color: theme.palette.white.main,
-        fontSize: theme.spacing(0.75),
+        fontSize: theme.spacing(0.625),
         fontWeight: 400,
         lineHeight: 1.2,
         textAlign: 'center',
         whiteSpace: 'nowrap',
         display: 'block',
-        padding: theme.spacing(0.25, 0.625),
+        padding: theme.spacing(0.25, 0.5),
       },
     },
 
