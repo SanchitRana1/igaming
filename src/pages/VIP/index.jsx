@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
-// import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import WelcomeBanner from './components/WelcomeBanner';
 import VIPRanking from './components/VIPRanking';
@@ -10,24 +10,41 @@ import VIPPerks from './components/VIPPerks';
 import FAQSection from '../../components/Common_Sections/FAQSection';
 import CrownVIPIcon from '../../assets/icons/Crown-VIP';
 import vipPageTextContent from './constant';
-import useVip from './hooks/useVip';
 import VIPWrapper from './style';
+import {
+  fetchAllVipRanksStart,
+  fetchAllVipSubcategoriesStart,
+  fetchVipUserStart,
+} from '../../redux-saga/vip/vip.redux';
 
 const VIPPage = () => {
   const { headingText, faqAccordionData } = vipPageTextContent.faqTextContent;
-  // const { isLoggedIn } = useSelector((state) => state.auth);
-  // const bannerProps = isLoggedIn
-  //   ? { customContent } // If logged in, pass customContent
-  //   : { titleText, paraText, btnText };
-  // const navigate = useNavigate();
+  const dispatch = useDispatch();
   // const { handleOpen } = useAuthHooks();
-  // const { allVipRanks, vipUser, allVipSubcategories, allVipSubcategoriesLoading,  allVipRanksLoading, vipUserLoading} = useSelector((state) => state.vip);
-  const {
-    allVipRanks,
-    //  vipUser,
-    allVipSubcategories,
-    //  allVipSubcategoriesLoading,  allVipRanksLoading, vipUserLoading
-  } = useVip();
+
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { allVipRanks, vipUser, allVipSubcategories } = useSelector((state) => state.vip);
+  useEffect(() => {
+    if (!allVipRanks) {
+      dispatch(fetchAllVipRanksStart());
+    }
+  }, [allVipRanks, dispatch]);
+
+  useEffect(() => {
+    if (!allVipSubcategories) {
+      dispatch(fetchAllVipSubcategoriesStart());
+    }
+  }, [allVipSubcategories, dispatch]);
+
+  // Fetch vip user when logged in OR when vipUser changes
+  useEffect(() => {
+    if (isLoggedIn) {
+      // if (!prevVipUserRef.current || !isEqual(prevVipUserRef.current, vipUser)) {
+      dispatch(fetchVipUserStart());
+      // prevVipUserRef.current = vipUser;
+      // }
+    }
+  }, [isLoggedIn, vipUser?.progress, dispatch]);
 
   return (
     <VIPWrapper className="vip-wrapper">

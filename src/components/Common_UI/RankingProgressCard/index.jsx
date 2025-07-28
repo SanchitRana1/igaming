@@ -3,18 +3,13 @@ import { useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import CustomLinearProgress from '../CustomLinearProgress';
 import RankingProgressCardWrapper from './style';
+import useVip from '../../../pages/VIP/hooks/useVip';
 
 const RankingProgressCard = () => {
-  const formatCurrency = (value) => {
-    if (!value) return '';
-    // Remove all characters except numbers and decimal
-    const cleaned = value.toString().replace(/[^\d.]/g, '');
-    const [integerPart, decimalPart] = cleaned.split('.');
-
-    const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return decimalPart ? `$ ${formattedInteger}.${decimalPart} USD` : `$ ${formattedInteger} USD`;
-  };
   const { vipUser } = useSelector((state) => state.vip);
+  const { formatCurrency } = useVip();
+  const formattedProgress =
+    vipUser?.progress && Number(vipUser?.progress) > 100 ? '100.00' : Number(vipUser?.progress).toFixed(2);
 
   return (
     <RankingProgressCardWrapper className="ranking-progress-card-wrapper">
@@ -37,7 +32,7 @@ const RankingProgressCard = () => {
           </Typography>
         </Box>
 
-        <CustomLinearProgress value={Number(vipUser?.progress).toFixed(2)} />
+        <CustomLinearProgress value={Number(formattedProgress).toFixed(2)} />
 
         <Box className="ranking-text-box">
           <Typography component="span" className="text">
