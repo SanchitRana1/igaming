@@ -26,6 +26,8 @@ const initialState = {
   convertedCryptoAmount: null,
   estimationFees: null,
   isEstimationFeesLoading: false,
+  availableAmountConveted: null,
+  isAvailableAmountConvetedLoading: false,
 };
 
 const transactionSlice = createSlice({
@@ -195,7 +197,18 @@ const transactionSlice = createSlice({
     },
     getEstimationFeesFailure: (state) => {
       state.isEstimationFeesLoading = false;
-      state.estimationFees = null;
+      state.availableAmountConveted = null;
+    },
+    getAvailableAmountConvetedStart: (state) => {
+      state.isAvailableAmountConvetedLoading = true;
+    },
+    getAvailableAmountConvetedSuccess: (state, action) => {
+      state.isAvailableAmountConvetedLoading = false;
+      state.availableAmountConveted = action?.payload?.data;
+    },
+    getAvailableAmountConvetedFailure: (state) => {
+      state.isAvailableAmountConvetedLoading = false;
+      state.availableAmountConveted = null;
     },
   },
 });
@@ -244,6 +257,9 @@ export const {
   getEstimationFeesStart,
   getEstimationFeesFailure,
   getEstimationFeesSuccess,
+  getAvailableAmountConvetedStart,
+  getAvailableAmountConvetedSuccess,
+  getAvailableAmountConvetedFailure,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

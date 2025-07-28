@@ -39,6 +39,15 @@ export const getEstimationFeesService = (payload) =>
       cache: false,
     },
   });
+export const getAvailableAmountConvetedService = (payload) =>
+  axiosInstanceService(METHOD_TYPES.get, `payment/fait-equivalent`, payload, {
+    server: microServices.SERVICE_URL_1,
+    params: payload,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+
 export const getDepositFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,

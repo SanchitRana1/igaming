@@ -1,7 +1,7 @@
 /* eslint-disable array-bracket-spacing */
 /* eslint-disable computed-property-spacing */
 /* eslint-disable template-curly-spacing */
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import Decimal from 'decimal.js-light';
 import i18next from 'i18next';
 import { useMemo } from 'react';
@@ -12,16 +12,26 @@ import UserIcon from '../../../../assets/icons/User';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
+
   // cloumns and their mappings (common for all)
   const col = useMemo(
-    () => [
-      { col: 'Game', alignment: 'left', mapTo: 'gameName' },
-      { col: 'Player', alignment: 'left', mapTo: 'user' },
-      // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
-      { col: 'Wager', alignment: 'left', mapTo: 'amount' },
-      { col: 'Multiplier', alignment: 'left', mapTo: 'multiplier' },
-      { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
-    ],
+    () =>
+      isMobile
+        ? [
+            { col: 'Game', alignment: 'left', mapTo: 'gameName' },
+            // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
+            { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
+          ]
+        : [
+            { col: 'Game', alignment: 'left', mapTo: 'gameName' },
+            { col: 'Player', alignment: 'left', mapTo: 'user' },
+            // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
+            { col: 'Wager', alignment: 'left', mapTo: 'amount' },
+            { col: 'Multiplier', alignment: 'left', mapTo: 'multiplier' },
+            { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
+          ],
     []
   );
 

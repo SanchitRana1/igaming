@@ -1,12 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useMediaQuery, useTheme } from '@mui/material';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import useBets from '../hooks/useBets';
 import BetDetailModal from './BetDetailsModal';
 
-const transformSimpleBets = (betslipList) =>
+const getInitials = (name) =>
+  name
+    ?.split(' ')
+    .map((word) => word[0]?.toUpperCase())
+    .join('');
+
+const transformSimpleBets = (betslipList, isMobile) =>
   betslipList.map((betslip) => {
-    const { User, stake, createdAt, Bets, betType, Currency } = betslip;
+    const { User, stake, createdAt, Bets, betType, Currency, possibleWinAmount } = betslip;
 
     const isMultiple = betType === 2;
     const totalPrice = Bets?.reduce((acc, b) => acc + (b?.price || 1), 0);
@@ -14,7 +21,9 @@ const transformSimpleBets = (betslipList) =>
     return {
       matchName: isMultiple
         ? 'Multiple'
-        : `${Bets[0]?.homeTeam?.teamName?.en || ''} vs ${Bets[0]?.awayTeam?.teamName?.en || ''}`,
+        : isMobile
+          ? `${getInitials(Bets[0]?.homeTeam?.teamName?.en || '')} vs ${getInitials(Bets[0]?.awayTeam?.teamName?.en)}`
+          : `${Bets[0]?.homeTeam?.teamName?.en || ''} vs ${Bets[0]?.awayTeam?.teamName?.en || ''}`,
       username: User?.userName || '',
       stake,
       Currency,
@@ -22,6 +31,7 @@ const transformSimpleBets = (betslipList) =>
       createdAt,
       profileImage: '',
       isMultiple,
+      possibleWinAmount,
       fullData: { User, stake, createdAt, Bets, betType },
     };
   });
@@ -29,8 +39,10 @@ const transformSimpleBets = (betslipList) =>
 const BetTabContent = () => {
   const { bets, loading } = useSelector((state) => state.sportsbook.sportsBets);
   const [selectedBet, setSelectedBet] = useState(null);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const transformed = useMemo(() => transformSimpleBets(bets), [bets]);
+  const transformed = useMemo(() => transformSimpleBets(bets, isMobile), [bets]);
 
   const { columns, data } = useBets({ betData: transformed });
 

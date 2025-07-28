@@ -1,25 +1,34 @@
 /* eslint-disable template-curly-spacing */
 /* eslint-disable array-bracket-spacing */
 /* eslint-disable computed-property-spacing */
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery } from '@mui/material';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
+import { useTheme } from '@mui/material/styles';
 import UserIcon from '../../../../assets/icons/User';
 import { formatCurrency } from '../../../../helpers/helper';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
 
   const col = useMemo(
-    () => [
-      { col: 'Match', alignment: 'left', mapTo: 'matchName' },
-      { col: 'Player', alignment: 'left', mapTo: 'username' },
-      { col: 'Stake', alignment: 'left', mapTo: 'stake' },
-      { col: 'Odds', alignment: 'right', mapTo: 'price' },
-      { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
-    ],
-    []
+    () =>
+      isMobile
+        ? [
+            { col: 'Match', alignment: 'left', mapTo: 'matchName' },
+            { col: 'Payout', alignment: 'left', mapTo: 'payout' },
+          ]
+        : [
+            { col: 'Match', alignment: 'left', mapTo: 'matchName' },
+            { col: 'Player', alignment: 'left', mapTo: 'username' },
+            { col: 'Stake', alignment: 'left', mapTo: 'stake' },
+            { col: 'Odds', alignment: 'right', mapTo: 'price' },
+            { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
+          ],
+    [isMobile]
   );
 
   const columns = useMemo(
@@ -51,7 +60,16 @@ const useBets = ({ betData }) => {
                 <Typography component="span">{formatCurrency(bet?.stake?.toFixed(2) || '0.00', 5)}</Typography>
               </Box>
             );
-
+            break;
+          case 'payout':
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={bet?.Currency?.symbol} alt="currency" />
+                <Typography component="span">
+                  {formatCurrency(bet?.possibleWinAmount?.toFixed(2) || '0.00', 5)}
+                </Typography>
+              </Box>
+            );
             break;
           case 'price':
             val = bet?.price?.toFixed(2) || '0.00';
