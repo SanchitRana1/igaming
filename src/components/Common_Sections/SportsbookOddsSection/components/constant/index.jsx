@@ -1,6 +1,6 @@
 import React from 'react';
 import { Stack } from '@mui/material';
-import LiveCasinoIcon from '../../../../../assets/icons/Live-Casino';
+import LiveIcon from '../../../../../assets/icons/Live';
 
 const imgPath = '/assets/images/stock-images/';
 
@@ -19,7 +19,7 @@ const casinoPageTabsTextContent = {
         {
           game: (
             <Stack direction="row">
-              <LiveCasinoIcon /> <span>Lightning Roulette</span>
+              <LiveIcon /> <span>Lightning Roulette</span>
             </Stack>
           ),
           username: (
@@ -46,7 +46,7 @@ const casinoPageTabsTextContent = {
         {
           game: (
             <Stack direction="row">
-              <LiveCasinoIcon /> <span>Lightning Roulette</span>
+              <LiveIcon /> <span>Lightning Roulette</span>
             </Stack>
           ),
           username: (
@@ -73,7 +73,7 @@ const casinoPageTabsTextContent = {
         {
           game: (
             <Stack direction="row">
-              <LiveCasinoIcon /> <span>Lightning Roulette</span>
+              <LiveIcon /> <span>Lightning Roulette</span>
             </Stack>
           ),
           username: (
@@ -100,7 +100,7 @@ const casinoPageTabsTextContent = {
         {
           game: (
             <Stack direction="row">
-              <LiveCasinoIcon /> <span>Lightning Roulette</span>
+              <LiveIcon /> <span>Lightning Roulette</span>
             </Stack>
           ),
           username: (
@@ -127,7 +127,7 @@ const casinoPageTabsTextContent = {
         {
           game: (
             <Stack direction="row">
-              <LiveCasinoIcon /> <span>Lightning Roulette</span>
+              <LiveIcon /> <span>Lightning Roulette</span>
             </Stack>
           ),
           username: (
@@ -154,7 +154,7 @@ const casinoPageTabsTextContent = {
         {
           game: (
             <Stack direction="row">
-              <LiveCasinoIcon /> <span>Lightning Roulette</span>
+              <LiveIcon /> <span>Lightning Roulette</span>
             </Stack>
           ),
           username: (
@@ -181,7 +181,7 @@ const casinoPageTabsTextContent = {
         {
           game: (
             <Stack direction="row">
-              <LiveCasinoIcon /> <span>Lightning Roulette</span>
+              <LiveIcon /> <span>Lightning Roulette</span>
             </Stack>
           ),
           username: (

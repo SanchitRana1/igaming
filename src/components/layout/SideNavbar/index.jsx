@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography, useTheme } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import MenuRightIcon from '@assets/icons/Menu-Right';
@@ -35,6 +35,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const { isLoggedIn } = useSelector((state) => state.auth);
   const location = useLocation();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const navigate = useNavigate();
   const { handleOpen } = useAuthHooks();
@@ -74,11 +75,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
       <SideNavbarWrapper theme={theme} className={`sidenavbar-section ${isSideNavbarOpen ? 'sidenavbar-open' : ''}`}>
         <Box className="sidenavbar-wrap">
           <Box className="sidenavbar-header">
-            <Box className="menu-btn-box">
-              <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
-                {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
-              </CustomButtonIcon>
-            </Box>
+            {isMobile ? null : (
+              <Box className="menu-btn-box">
+                <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
+                  {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
+                </CustomButtonIcon>
+              </Box>
+            )}
 
             {isSideNavbarOpen ? (
               <motion.Box

@@ -2,6 +2,42 @@ import { Box, styled } from '@mui/material';
 
 const LandingWrapper = styled(Box)(({ theme }) => ({
   margin: theme.spacing(0),
+
+  '.landing-page-wrap': {
+    '.landing-section': {
+      '.landing-wrap': {
+        '.tabs-wrapper': {
+          width: '100%',
+          maxWidth: theme.layoutComponent.containerWidth,
+          margin: `${theme.spacing(1.75)} auto`,
+        },
+      }
+    }
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    '.landing-page-wrap': {
+      '.landing-section': {
+        '.landing-wrap': {
+          '.tabs-wrapper': {
+            margin: `${theme.spacing(1.25)} auto`,
+          },
+        },
+      },
+    },
+  },
+  
+  [theme.breakpoints.down('md')]: {
+    '.landing-page-wrap': {
+      '.landing-section': {
+        '.landing-wrap': {
+          '.tabs-wrapper': {
+            margin: `${theme.spacing(1)} auto`,
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default LandingWrapper;

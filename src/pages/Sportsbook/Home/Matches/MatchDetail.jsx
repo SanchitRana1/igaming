@@ -155,23 +155,24 @@ const MatchDetail = ({
         />
       )}
 
-      <Box
-        className="odds-markets-count-box"
-        onClick={(e) => {
-          e.stopPropagation();
-          navigateToPage(
-            '/sportsbook/event',
-            {
-              matchId,
-              // sportId,
-              isLive,
-              providerMatchId,
-            },
-            navigate
-          );
-        }}
-      >
-        <CustomButton buttonType="secondary" className="markets-count-btn">
+      <Box className="odds-markets-count-box">
+        <CustomButton 
+          buttonType="secondary" 
+          onClick={(e) => {
+            e.stopPropagation();
+            navigateToPage(
+              '/sportsbook/event',
+              {
+                matchId,
+                // sportId,
+                isLive,
+                providerMatchId,
+              },
+              navigate
+            );
+          }}
+          className="markets-count-btn"
+        >
           {marketsLength === 0 ? marketsLength : `+${marketsLength}`}
         </CustomButton>
       </Box>

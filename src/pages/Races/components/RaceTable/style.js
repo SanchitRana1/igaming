@@ -9,7 +9,14 @@ const RaceTableWrapper = styled(Box)(({ theme }) => ({
     margin: `${theme.spacing(0)} auto`,
 
     '.races-table-wrap': {
+      display: 'flex',
+      justifyContent: 'flex-start',
+      alignItems: 'flex-start',
+      gap: theme.spacing(2.5),
+
       '.table-wrapper': {
+        width: '100%',
+
         '.MuiTableContainer-root': {
           '.MuiTable-root': {
             '.MuiTableCell-root': {
@@ -28,6 +35,35 @@ const RaceTableWrapper = styled(Box)(({ theme }) => ({
           },
         },
       },
+
+      '.status-wrap': {
+        width: '100%',
+        maxWidth: theme.spacing(16.25),
+        backgroundColor: theme.palette.oxfordBlue.main,
+        borderRadius: theme.spacing(0.5),
+        padding: theme.spacing(1),
+
+        '.status-box': {
+          '.custom-input-field-box': {
+            marginBottom: theme.spacing(0.75),
+          }
+        },
+
+        '.para-text': {
+          color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 400,
+          lineHeight: 1.4,
+        },
+
+        '.amount-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          marginTop: theme.spacing(0.75),
+        }
+      }
     },
   },
 

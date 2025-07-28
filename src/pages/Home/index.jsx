@@ -7,17 +7,18 @@ import { useTranslation } from 'react-i18next';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
 import landingPageTextContent from './constant';
 import useLandingHooks from './hooks/useLandingHooks';
-import LandingWrapper from './style';
 import WinningListSliderSection from '../../components/Common_Sections/WinningListSliderSection';
 import LandingBannerSliderSection from '../../components/Common_Sections/LandingBannerSliderSection';
 // import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
 import BetsTableSection from '../Casino/BetsTableSection';
-import CasinoHomeWrapper from '../Casino/Home/style';
 import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
 import { getQueryParam } from '../../helpers/helper';
 import { getCasinoGamesStart } from '../../redux-saga/casino/allGames/allGames.redux';
 import GamesSliderSection from '../../components/Common_Sections/GamesSliderSection';
 import RealLifePrizes from '../VIP/components/RealLifePrizes';
+import SportsSliderSection from '../../components/Common_Sections/SportsSliderSection';
+import LiveIcon from '../../assets/icons/Live';
+import LandingWrapper from './style';
 
 const Landing = () => {
   const { t } = useTranslation();
@@ -62,32 +63,31 @@ const Landing = () => {
   }, [userInfo?.id, dispatch, casinoGames?.count]);
 
   return (
-    <>
-      <LandingWrapper>
-        <Box className="landing-page-wrap">
-          <Box className="landing-section">
-            <Box className="landing-wrap">
-              <LandingBannerSection
-                titleText={landingBannerContent.titleText}
-                btnText={landingBannerContent.btnText}
-                imgSrcCasino={landingBannerContent.imgSrcCasino}
-                casinoIcon={landingBannerContent.casinoIcon}
-                casinoText={landingBannerContent.casinoText}
-                imgSrcSports={landingBannerContent.imgSrcSports}
-                sportsIcon={landingBannerContent.sportsIcon}
-                sportsText={landingBannerContent.sportsText}
-                onClick={openSignUpPopup}
-                isButtonVisible={!isLoggedIn}
-              />
+    <LandingWrapper className="landing-wrapper">
+      <Box className="landing-page-wrap">
+        <Box className="landing-section">
+          <Box className="landing-wrap">
+            <LandingBannerSection
+              titleText={landingBannerContent.titleText}
+              btnText={landingBannerContent.btnText}
+              imgSrcCasino={landingBannerContent.imgSrcCasino}
+              casinoIcon={landingBannerContent.casinoIcon}
+              casinoText={landingBannerContent.casinoText}
+              imgSrcSports={landingBannerContent.imgSrcSports}
+              sportsIcon={landingBannerContent.sportsIcon}
+              sportsText={landingBannerContent.sportsText}
+              onClick={openSignUpPopup}
+              isButtonVisible={!isLoggedIn}
+            />
 
-              <LandingBannerSliderSection
-                bannerSlider={homeBanner}
-                handleRedirectUrl={handleRedirectUrl}
-                isLoggedIn={isLoggedIn}
-                sx={{ marginTop: '0 !important' }}
-              />
+            <LandingBannerSliderSection
+              bannerSlider={homeBanner}
+              handleRedirectUrl={handleRedirectUrl}
+              isLoggedIn={isLoggedIn}
+              sx={{ marginTop: '0 !important' }}
+            />
 
-              {/* <LandingSimpleBannerSection
+            {/* <LandingSimpleBannerSection
               titleText={landingSimpleBannerContent.content[0].titleText}
               btnText={landingSimpleBannerContent.content[0].btnText}
               characterImgSrc={landingSimpleBannerContent.content[0].characterImgSrc}
@@ -99,72 +99,71 @@ const Landing = () => {
               sx={{ marginTop: '0 !important' }}
             /> */}
 
-              {/* <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} /> */}
+            {/* <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} /> */}
 
-              <WinningListSliderSection />
+            <WinningListSliderSection />
 
-              <RealLifePrizes />
+            <RealLifePrizes />
 
-              {homeGames.map((games, index) => (
-                <GamesSliderSection
-                  key={index}
-                  games={games}
-                  categoryId={Number(games?.gameCategoryId)}
-                  handleFavouriteGame={handleFavouriteGame}
-                  onGamePlayRedirect={onGamePlayRedirect}
-                  isLoggedIn={isLoggedIn}
-                />
-              ))}
-              {/* <GamesSliderSection   
-              // key={index}
-              games={categoriesGames}
-              categoryId={Number(categoriesGames?.gameCategoryId)}
-              handleFavouriteGame={handleFavouriteGame}
-              onGamePlayRedirect={onGamePlayRedirect}
-              isLoggedIn={isLoggedIn}
-              /> */}
-
-              {/* <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} /> */}
-
-              {/* <LandingBannerSliderSection
-                bannerSlider={homeBottomBanner}
-                handleRedirectUrl={handleRedirectUrl}
+            {homeGames.map((games, index) => (
+              <GamesSliderSection
+                key={index}
+                games={games}
+                categoryId={Number(games?.gameCategoryId)}
+                handleFavouriteGame={handleFavouriteGame}
+                onGamePlayRedirect={onGamePlayRedirect}
                 isLoggedIn={isLoggedIn}
-                sx={{ marginTop: '0 !important' }}
-              /> */}
+              />
+            ))}
 
-              {/* <LandingSimpleBannerSection
-                titleText={landingSimpleBannerContent.content[1].titleText}
-                btnText={landingSimpleBannerContent.content[1].btnText}
-                characterImgSrc={landingSimpleBannerContent.content[1].characterImgSrc}
-                bgCircle={landingSimpleBannerContent.content[1].bgCircle}
-                bgImgSrc={landingSimpleBannerContent.content[1].bgImgSrc}
-                onClick={openSignUpPopup}
-                isButtonVisible={!isLoggedIn}
-                buttonType="primary"
-              /> */}
+            <SportsSliderSection 
+              headingIcon={<LiveIcon />}
+              headingText={t('Live Sports')}
+              sports={landingPageTextContent.sportsMockData}
+            />
 
-              {/* <VIPSection
-                vipSectionRow
-                titleText={vipContent.content[1].titleText}
-                paraText={vipContent.content[1].paraText}
-                btnText={vipContent.content[1].btnText}
-                cardContent={vipContent.content[1].cardContent}
-              /> */}
-            </Box>
+            {/* <GamesSliderSection   
+            // key={index}
+            games={categoriesGames}
+            categoryId={Number(categoriesGames?.gameCategoryId)}
+            handleFavouriteGame={handleFavouriteGame}
+            onGamePlayRedirect={onGamePlayRedirect}
+            isLoggedIn={isLoggedIn}
+            /> */}
+
+            {/* <VIPSection titleText={vipContent.content[0].titleText} cardContent={vipContent.content[0].cardContent} /> */}
+
+            {/* <LandingBannerSliderSection
+              bannerSlider={homeBottomBanner}
+              handleRedirectUrl={handleRedirectUrl}
+              isLoggedIn={isLoggedIn}
+              sx={{ marginTop: '0 !important' }}
+            /> */}
+
+            {/* <LandingSimpleBannerSection
+              titleText={landingSimpleBannerContent.content[1].titleText}
+              btnText={landingSimpleBannerContent.content[1].btnText}
+              characterImgSrc={landingSimpleBannerContent.content[1].characterImgSrc}
+              bgCircle={landingSimpleBannerContent.content[1].bgCircle}
+              bgImgSrc={landingSimpleBannerContent.content[1].bgImgSrc}
+              onClick={openSignUpPopup}
+              isButtonVisible={!isLoggedIn}
+              buttonType="primary"
+            /> */}
+
+            {/* <VIPSection
+              vipSectionRow
+              titleText={vipContent.content[1].titleText}
+              paraText={vipContent.content[1].paraText}
+              btnText={vipContent.content[1].btnText}
+              cardContent={vipContent.content[1].cardContent}
+            /> */}
+
+            <BetsTableSection />
           </Box>
         </Box>
-      </LandingWrapper>
-      <CasinoHomeWrapper>
-        <Box className="casino-home-page-wrap">
-          <Box className="casino-home-section">
-            <Box className="casino-home-wrap">
-              <BetsTableSection />
-            </Box>
-          </Box>
-        </Box>
-      </CasinoHomeWrapper>
-    </>
+      </Box>
+    </LandingWrapper>
   );
 };
 

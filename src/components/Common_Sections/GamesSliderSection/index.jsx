@@ -6,10 +6,10 @@ import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import greenDotImage from '@stock-images/green-dot-img.webp';
 import { useNavigate } from 'react-router-dom';
-import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import { formatName } from '../../../helpers/helper';
+import GamesSliderWrapper from './style';
 
 const cardAnimation = {
   initial: {
