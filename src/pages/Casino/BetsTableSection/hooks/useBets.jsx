@@ -126,7 +126,14 @@ const useBets = ({ betData }) => {
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
                 {el?.mapTo === 'user' && !bet?.profileImage ? (
-                  <UserIcon />
+                  bet?.vipImageUrl ? (
+                    <img
+                      src={el?.mapTo === 'user' && bet?.vipImageUrl}
+                      alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                    />
+                  ) : (
+                    <UserIcon />
+                  )
                 ) : (
                   <img
                     src={
