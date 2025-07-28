@@ -55,7 +55,7 @@ function* betslipWorker() {
       yield put(placeBetSuccess());
     }
   } catch (error) {
-    openErrorToaster({ message: error?.errorMsg || 'An error occurred while placing the bet.' });
+    openErrorToaster({ message: error?.errorMsg || error?.message || 'An error occurred while placing the bet.' });
     yield put(placeBetFailure());
   }
 }
