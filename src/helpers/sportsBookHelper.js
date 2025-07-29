@@ -74,7 +74,7 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
       }
     }
   } else if (oddName.includes('hcp')) {
-    const splitValue = specialBetValue.split('=')?.[1];
+    const splitValue = specialBetValue?.split('=')?.[1];
     oddName = oddName.replace(`{hcp}`, `${splitValue}`);
   } else {
     for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {

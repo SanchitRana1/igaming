@@ -145,6 +145,7 @@ const OpenBets = () => {
                 {transaction?.Bets?.map((bet) => {
                   const { is2Column } = checkIs2Column(bet?.market?.specifier);
                   const oddName = getOddName(
+                    null,
                     bet?.outcome?.marketOutcome?.outcomeName.en,
                     bet?.outcome?.specialBetValue,
                     is2Column

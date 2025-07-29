@@ -51,6 +51,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
   const [withdrawCurrency, setWithdrawCurrency] = useState('');
+  const [withdrawNetworkCurrency, setNetworkWithdrawCurrency] = useState('');
+
   const [networkOptions, setNetworkOptions] = useState([]);
   const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
   const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === withdrawCurrency);
@@ -282,6 +284,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     isTransactionLimitLoading,
     isAvailableAmountConvetedLoading,
     availableAmountConveted,
+    setNetworkWithdrawCurrency,
+    withdrawNetworkCurrency,
     dispatch,
   };
 };
