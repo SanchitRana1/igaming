@@ -26,6 +26,7 @@ const BetDetailModal = ({ bet, onClose }) => {
       isOddActive(oldValue, bet?.[0]?.outcome, bet?.[0]?.outcome?.isLive) ===
       isOddActive(newValue, bet?.[0]?.outcome, bet?.[0]?.outcome?.isLive)
   );
+  // console.log("fullData.Bets",fullData.Bets)
   const transformedBets = fullData.Bets.map((betInfo) => ({
     outcome: betInfo.outcome,
     market: {
@@ -34,7 +35,8 @@ const BetDetailModal = ({ bet, onClose }) => {
         providerMarketId: betInfo.Market?.providerMarketId,
       },
       matchMarketId: betInfo?.matchMarketId,
-      status: betInfo?.Market?.isLive ? 'active' : 'inActive',
+      // status: betInfo?.Market?.isLive ? 'active' : 'inActive',
+      status: 'active',
     },
     oddName: getOddName(
       [
@@ -88,6 +90,7 @@ const BetDetailModal = ({ bet, onClose }) => {
       maxWidth="sm"
       dialogTitleContent="Bet Details"
       customModalDialog="bet-detail-modal-dialog"
+      betsModal
     >
       <BetDetailModalWrapper className="bet-detail-modal-wrapper">
         <Box className="bet-detail-wrap">
