@@ -26,8 +26,8 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         height: `${theme.spacing(1.5)} !important`,
         padding: `${theme.spacing(0.375)} !important`,
         position: 'absolute !important',
-        top: theme.spacing(-0.06),
-        right: theme.spacing(-0.12),
+        top: theme.spacing(0.8),
+        right: theme.spacing(0.8),
         transition: '200ms all ease-in-out !important',
 
         svg: {
@@ -77,6 +77,12 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         display: 'flex',
         flexDirection: 'column',
         overflowY: 'auto',
+      },
+
+      // to be edited
+      '.dialog-title-content': {
+        display: 'flex',
+        gap: theme.spacing(0.625),
       },
 
       '.dialog-auth-bg-img': {

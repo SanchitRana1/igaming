@@ -157,6 +157,7 @@ const useBets = ({ betData }) => {
                             '/assets/images/stock-images/table-game-thumbanil.png'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                    style={{ width: '85%', height: '85%' }}
                   />
                 )}
               </Box>

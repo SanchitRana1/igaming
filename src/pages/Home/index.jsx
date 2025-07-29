@@ -47,7 +47,6 @@ const Landing = () => {
     if (isLoggedIn) {
       dispatch(fetchVipUserStart());
     }
-    // console.log("btag, isLoggedIn, vipUser",btag, isLoggedIn, vipUser)
   }, [btag, isLoggedIn, vipUser?.progress]);
 
   useEffect(() => {
@@ -105,7 +104,16 @@ const Landing = () => {
 
             <RealLifePrizes />
 
-            {homeGames.map((games, index) => (
+            {/* Betski Originals */}
+            <GamesSliderSection
+              key={homeGames?.[0]}
+              games={homeGames?.[0]}
+              categoryId={Number(homeGames?.[0]?.gameCategoryId)}
+              handleFavouriteGame={handleFavouriteGame}
+              onGamePlayRedirect={onGamePlayRedirect}
+              isLoggedIn={isLoggedIn}
+            />
+            {/* {homeGames.map((games, index) => (
               <GamesSliderSection
                 key={index}
                 games={games}
@@ -114,12 +122,23 @@ const Landing = () => {
                 onGamePlayRedirect={onGamePlayRedirect}
                 isLoggedIn={isLoggedIn}
               />
-            ))}
+            ))} */}
 
-            <SportsSliderSection 
+            {/* Live Sports */}
+            <SportsSliderSection
               headingIcon={<LiveIcon />}
               headingText={t('Live Sports')}
               sports={landingPageTextContent.sportsMockData}
+            />
+
+            {/* Live Casino */}
+            <GamesSliderSection
+              key={homeGames?.[1]}
+              games={homeGames?.[1]}
+              categoryId={Number(homeGames?.[1]?.gameCategoryId)}
+              handleFavouriteGame={handleFavouriteGame}
+              onGamePlayRedirect={onGamePlayRedirect}
+              isLoggedIn={isLoggedIn}
             />
 
             {/* <GamesSliderSection   

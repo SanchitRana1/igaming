@@ -89,11 +89,13 @@ const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
 
     '.ranking-text-box': {
       '.text': {
-        color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+        color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.85)`,
+        fontWeight: 800,
       },
 
       '.ranking-text': {
         color: theme.palette.white.main,
+        fontWeight: 800,
       },
     },
   },
