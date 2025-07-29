@@ -58,7 +58,7 @@ const Betslip = () => {
             <Divider />
 
             <Box className="clear-btn-box">
-              <ClearBtn />
+              <ClearBtn tabValue={tabValue} />
             </Box>
           </Box>
 

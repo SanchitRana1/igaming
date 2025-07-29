@@ -89,7 +89,7 @@ const useWalletHooks = () => {
   const currencyOptions =
     filteredWallets?.map((item) => ({
       title: item?.Currency?.name,
-      value: item?.Currency.code,
+      value: item?.Currency?.code,
       icon: item?.Currency?.symbol,
       amount: Number(item?.totalAmount).toFixed(2),
     })) || [];

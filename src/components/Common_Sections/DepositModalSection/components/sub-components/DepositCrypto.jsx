@@ -16,6 +16,8 @@ import ExclamationCircleIcon from '../../../../../assets/icons/Exclamation-Circl
 import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { depositValidationSchema } from '../../schema';
 import { CommonStyleWrapper, DepositWrapper } from './style';
+import { openSuccessToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
+import { copyToClipboard } from '../../../../../helpers/helper';
 
 const DepositCrypto = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -43,6 +45,12 @@ const DepositCrypto = ({ handleClose }) => {
   const currencyDropdownRef = useRef();
   const handleChipClick = (e) => {
     currencyDropdownRef.current?.openMenu(e);
+  };
+
+  const handleCopyToClipboard = (text) => {
+    if (copyToClipboard(text)) {
+      openSuccessToaster({ message: 'Amount copied' });
+    }
   };
 
   return (
@@ -235,16 +243,39 @@ const DepositCrypto = ({ handleClose }) => {
                   <Grid item xs={12}>
                     <Box className="note-text-box success-box">
                       <ExclamationCircleIcon />
-                      <Typography variant="body1" className="text">
-                        {/* <Typography variant="body1" className="text">
+                      {/* <Typography variant="body1" className="text">
+                        <Typography variant="body1" className="text">
                         {t('Get extra')} <Typography component="span">100%</Typography> {t('bonus')} +{' '}
                         <Typography component="span">100 FS</Typography> {t('on minimum of')}{' '}
                         <Typography component="span">
                           {transactionLimit?.min_amount} {transactionLimit?.currency_from?.toUpperCase()}
                         </Typography>{' '}
                         {t('deposit')}.
-                      </Typography> */}
+                      </Typography>
                         {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from?.toUpperCase()} ( ${transactionLimit?.fiat_equivalent} USD ) will not be credited.`}
+                      </Typography> */}
+                      <Typography variant="body1" className="text">
+                        {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below `}
+                        <Typography
+                          variant="body1"
+                          component="span"
+                          className="text"
+                          style={{ color: 'inherit', cursor: 'pointer' }}
+                          onClick={() => handleCopyToClipboard(transactionLimit?.min_amount)}
+                        >
+                          {transactionLimit?.min_amount}
+                        </Typography>{' '}
+                        {transactionLimit?.currency_from?.toUpperCase()}{' '}
+                        <Typography
+                          variant="body1"
+                          component="span"
+                          className="text"
+                          style={{ color: 'inherit', cursor: 'pointer' }}
+                          onClick={() => handleCopyToClipboard(transactionLimit?.fiat_equivalent)}
+                        >
+                          ( {transactionLimit?.fiat_equivalent}
+                        </Typography>{' '}
+                        USD ) will not be credited.
                       </Typography>
                     </Box>
                   </Grid>

@@ -14,6 +14,7 @@ import LiveStreamIcon from '../../../../assets/icons/Live-Stream';
 import Markets from './Markets';
 import { navigateToPage } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 // import CaretLeftIcon from '../../../../assets/icons/Caret-Left';
 
 dayjs.extend(relativeTime);
@@ -128,12 +129,21 @@ const MatchDetail = ({
         )}
 
         <Box className="odds-options-box">
-          <CustomButtonIcon>
-            <StatsIcon />
-          </CustomButtonIcon>
-          <CustomButtonIcon>
-            <LiveStreamIcon />
-          </CustomButtonIcon>
+          <CustomTooltip title="Live Status" placement="right">
+            <Box>
+              <CustomButtonIcon>
+                <StatsIcon />
+              </CustomButtonIcon>
+            </Box>
+          </CustomTooltip>
+
+          <CustomTooltip title="Live Stream" placement="right">
+            <Box>
+              <CustomButtonIcon>
+                <LiveStreamIcon />
+              </CustomButtonIcon>
+            </Box>
+          </CustomTooltip>
         </Box>
       </Box>
 
@@ -156,8 +166,8 @@ const MatchDetail = ({
       )}
 
       <Box className="odds-markets-count-box">
-        <CustomButton 
-          buttonType="secondary" 
+        <CustomButton
+          buttonType="secondary"
           onClick={(e) => {
             e.stopPropagation();
             navigateToPage(

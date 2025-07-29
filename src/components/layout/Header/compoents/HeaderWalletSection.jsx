@@ -125,7 +125,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
 
       {!isMobileScreen && (
         <CustomButton buttonType="primary" onClick={onDepositClick}>
-          Wallets
+          Wallet
         </CustomButton>
       )}
     </Box>

@@ -11,7 +11,11 @@ import BetDetailModalWrapper from './style';
 import DotIcon from '../../../../assets/icons/Dot';
 import { formatMarketName, getOddName, isOddActive } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
-import { openInfoToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
+import {
+  openErrorToaster,
+  openInfoToaster,
+  openSuccessToaster,
+} from '../../../../network/interceptors/handlers/toaster.helpers';
 
 const BetDetailModal = ({ bet, onClose }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
@@ -64,6 +68,18 @@ const BetDetailModal = ({ bet, onClose }) => {
   }));
 
   const { Bets = [] } = fullData || {};
+  console.log(fullData);
+
+  const handleClick = async () => {
+    try {
+      await navigator.clipboard.writeText(fullData?.Bets?.[0]?.betId);
+      openSuccessToaster({ message: 'Bet Id copied' });
+    } catch (err) {
+      console.error('Failed to copy text:', err);
+      openErrorToaster({ message: 'Copy Failed' });
+    }
+  };
+
   return (
     <CustomModalDialog
       open
@@ -81,7 +97,7 @@ const BetDetailModal = ({ bet, onClose }) => {
             <Box className="text-box">
               <Typography variant="h6" className="username-text">
                 {username}
-                <CopyIcon />
+                <CopyIcon onClick={handleClick} />
               </Typography>
               <Typography component="span" className="date-time-text">
                 {dayjs(createdAt).format('YYYY-MM-DD HH:mm')}
