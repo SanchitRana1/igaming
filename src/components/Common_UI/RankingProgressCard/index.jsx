@@ -36,10 +36,11 @@ const RankingProgressCard = () => {
 
         <Box className="ranking-text-box">
           <Typography component="span" className="text">
+            <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Icon" />
             {vipUser?.currentVipTier?.name}
           </Typography>
           <Typography component="span" className="ranking-text">
-            {/* <img src="../../../../public/assets/images/stock-images/rank-bronze.webp" alt="Icon" /> */}
+            <img src={vipUser?.nextVipTier?.Vip?.imageUrl} alt="Icon" />
             {vipUser?.nextVipTier?.name}
           </Typography>
         </Box>
