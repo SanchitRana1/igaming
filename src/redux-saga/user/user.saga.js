@@ -199,7 +199,12 @@ function* getWalletWorker(action) {
   try {
     const data = yield getUserWallets();
     if (data) {
-      const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(data?.rows);
+      const updatedRows = data.rows.map((row) => ({
+        ...row,
+        Currency: row?.Currency || row?.CurrencyNetwork,
+      }));
+
+      const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(updatedRows);
       yield put(
         getUserWalletsSuccess({
           isFiat: !!action.payload?.isFiat,
