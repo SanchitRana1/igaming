@@ -32,6 +32,7 @@ function* betslipWorker() {
       convertToCrypto: currState.user.displayInFiat,
     });
     const { bets: formattedBets = [], betType, stake = 0 } = formattedData;
+    const forLive = formattedBets?.some((bet) => bet?.isLive === true) ?? false;
     const betCount = formattedBets?.length;
     const errorMessage =
       betCount === 0
@@ -49,7 +50,7 @@ function* betslipWorker() {
       yield put(placeBetFailure());
       return;
     }
-    const data = yield placeBetService(formattedData);
+    const data = yield placeBetService({ ...formattedData, forLive });
     if (data?.placed) {
       notify('SUCCESS', 'Bet Sent for Processing through notify', 'top-right');
       yield put(placeBetSuccess());

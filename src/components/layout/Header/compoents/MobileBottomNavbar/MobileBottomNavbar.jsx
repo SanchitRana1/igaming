@@ -43,7 +43,7 @@ const MobileBottomNavbar = ({ handleClickSideNavbarOpen, isSideNavbarOpen, onWal
             </Typography>
           </Box>
 
-          <NavLink to="/sports" className="mobile-nav-link">
+          <NavLink to="/sportsbook" className="mobile-nav-link">
             <Box component="span" className="icon-box">
               <SportsIcon />
             </Box>

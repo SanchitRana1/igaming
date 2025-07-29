@@ -277,7 +277,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 ))}
               </Box>
 
-              {location.pathname.includes('/sports') ? (
+              {location.pathname.includes('/sportsbook') ? (
                 <SportsBookSidebar isSideNavbarOpen={isSideNavbarOpen} />
               ) : (
                 <>

@@ -38,7 +38,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     socketPayload: null,
   });
 
-  const isLive = compareInString(matchDetails?.status, '1');
+  const isLive = compareInString(singleEvent?.status, '1');
   const betStatus = isConnectionActive === false ? false : `${matchDetails?.betStatus}` === '1';
   const msgNumber = useRef(0);
 
@@ -60,6 +60,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
 
   useEffect(() => {
     if (singleEvent && singleEvent.matchId) {
+      console.log('Fetching Single Event Data', singleEvent.matchId, isLive);
       dispatch(
         getSingleEventMarketStart({
           matchId: singleEvent.matchId,
@@ -71,7 +72,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       );
       dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
     }
-  }, [singleEvent, isLive, dispatch]);
+  }, [singleEvent, dispatch]);
 
   const socketHandler = useCallback(
     (data) => {
