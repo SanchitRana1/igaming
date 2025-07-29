@@ -32,18 +32,19 @@ const sideNavBarContent = {
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
-    { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
+    // { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
     // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
     // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },
+    { linkIcon: <CrownVIPIcon />, linkText: 'VIP', route: '/vip' },
   ],
 
   secondaryLinkContent: [
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
-    { linkIcon: <CrownVIPIcon />, linkText: 'VIP', route: '/vip' },
     { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
-    { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
-    { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
+    { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
   ],
 
   gamesLinkContent: [
@@ -62,6 +63,11 @@ const sideNavBarContent = {
     { linkIcon: <SettingIcon />, linkText: 'Profile', route: '/account/profile' },
     // { linkIcon: <BetIcon />, linkText: 'My Bets', route: '' },
     { linkIcon: <TransactionIcon />, linkText: 'Transactions', route: '/transactions' },
+  ],
+
+  racesLinkContent: [
+    { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
+    { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
   ],
 
   otherLinkContent: [
