@@ -15,6 +15,7 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
         '.landing-simple-banner-section': {
           '.landing-simple-banner-wrap': {
             '.landing-simple-banner-box': {
+              alignItems: 'unset',
               gap: theme.spacing(0),
               padding: theme.spacing(0, 0, 0, 2.875),
 
@@ -25,12 +26,38 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
 
               '.text-box': {
                 maxWidth: theme.spacing(31),
-                padding: theme.spacing(4.5, 0),
+                padding: theme.spacing(4, 0),
+                position: 'absolute',
+                top: '50%',
+                left: theme.spacing(2.875),
+                transform: 'translateY(-50%)',
               },
 
               '.img-box': {
-                maxWidth: theme.spacing(51.5),
-                margin: `${theme.spacing(0)} ${theme.spacing(0)} ${theme.spacing(0)} auto}`,
+                maxWidth: '59.71% !important',
+                aspectRatio: '824/350',
+                margin: `${theme.spacing(0)} ${theme.spacing(0)} ${theme.spacing(0)} auto`,
+
+                img: {
+                  objectFit: 'cover',
+                  objectPosition: 'left center',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xl')]: {
+    '.real-life-prizes-section': {
+      '.real-life-prizes-wrap': {
+        '.landing-simple-banner-wrapper': {
+          '.landing-simple-banner-section': {
+            '.landing-simple-banner-wrap': {
+              '.landing-simple-banner-box': {
+                '.img-box': {},
               },
             },
           },
@@ -48,10 +75,16 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 0, 0, 2),
+                padding: `${theme.spacing(0, 0, 0, 2)} !important`,
+
+                '.text-box': {
+                  maxWidth: '50% !important',
+                  left: theme.spacing(2),
+                },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(14),
+                  maxWidth: '100% !important',
+                  opacity: 0.5,
                 },
               },
             },
@@ -70,14 +103,20 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 0, 0, 1.5),
+                padding: `${theme.spacing(0, 0, 0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(2.5, 0),
+                  padding: `${theme.spacing(2.5, 0)} !important`,
+                  position: 'static !important',
+                  left: 'unset !important',
+                  transform: 'none !important',
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(10),
+                  maxWidth: `${theme.spacing(31)} !important`,
+                  position: 'absolute',
+                  right: theme.spacing(0),
+                  bottom: theme.spacing(0),
                 },
               },
             },
@@ -94,14 +133,15 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 0, 0, 1),
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(1, 0),
+                  maxWidth: '100% !important',
+                  padding: `${theme.spacing(2, 0)} !important`,
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(9),
+                  minHeight: `${theme.spacing(10)} !important`,
                 },
               },
             },

@@ -4,14 +4,6 @@ import CircleCheckIcon from '../../../assets/icons/Circle-Check';
 import DepositIcon from '../../../assets/icons/Deposit';
 import WagerIcon from '../../../assets/icons/Wager';
 import TrophyIcon from '../../../assets/icons/Trophy';
-import UserPlusIcon from '../../../assets/icons/User-Plus';
-import StarGiftBoxIcon from '../../../assets/icons/Star-Gift-Box';
-import CrownIcon from '../../../assets/icons/Crown';
-import EventIcon from '../../../assets/icons/Event';
-import WithdrawIcon from '../../../assets/icons/Withdraw';
-import StarCheckIcon from '../../../assets/icons/Star-Check';
-import SurpriseGiftBoxIcon from '../../../assets/icons/Surprise-Gift-Box';
-import LifetimeHeartIcon from '../../../assets/icons/Lifetime-Heart';
 
 const imgPath = '/assets/images/stock-images/';
 
@@ -37,58 +29,6 @@ const vipPageTextContent = {
     bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,
 
     customContent: <UserRankingCard />,
-  },
-
-  realLifePrizesBannerContent: {
-    headingText: 'Real Life Prizes',
-    titleText: 'Real Life Prizes',
-    paraText:
-      'Unlock ultra-luxury rewards through the VIP journey. The more you play, the closer you get to your dream lifestyle.',
-    characterImgSrc: `${imgPath}real-life-prizes-banner-character-img-01.webp`,
-    bgImgSrc: `${imgPath}real-life-prizes-banner-bg-img-01.webp`,
-  },
-
-  vipMillionDollarClubBannerContent: {
-    headingText: 'Betski Millionaire Club',
-    titleText: 'Betski Millionaire Club',
-    paraText: (
-      <Box className="list-text-box">
-        <Typography variant="body1" className="list-item">
-          <UserPlusIcon />
-          Invitation Only access
-        </Typography>
-        <Typography variant="body1" className="list-item">
-          <StarGiftBoxIcon />
-          Tailored Bonus Packages crafted just for you
-        </Typography>
-        <Typography variant="body1" className="list-item">
-          <CrownIcon />
-          Private VIP Host – available 24/7
-        </Typography>
-        <Typography variant="body1" className="list-item">
-          <EventIcon />
-          Invites to Ultra-Luxury Events & Getaways
-        </Typography>
-        <Typography variant="body1" className="list-item">
-          <WithdrawIcon />
-          Higher Withdrawal Limits & Instant Payouts
-        </Typography>
-        <Typography variant="body1" className="list-item">
-          <StarCheckIcon />
-          Early Access to New Features & Games
-        </Typography>
-        <Typography variant="body1" className="list-item">
-          <SurpriseGiftBoxIcon />
-          Surprise Gifts & Custom Rewards
-        </Typography>
-        <Typography variant="body1" className="list-item">
-          <LifetimeHeartIcon />
-          Lifetime Elite Status – once you’re in, you’re family
-        </Typography>
-      </Box>
-    ),
-    characterImgSrc: `${imgPath}vip-million-dollar-club-character-img-01.webp`,
-    bgImgSrc: `${imgPath}vip-million-dollar-club-banner-bg-img-01.webp`,
   },
 
   vipStepsContent: [

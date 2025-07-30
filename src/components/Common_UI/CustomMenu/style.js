@@ -426,6 +426,13 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             lineHeight: 1.4,
           },
         },
+
+        '.currency-search-box': {
+          '.custom-input-field-box': {
+            width: '100%',
+            marginBottom: theme.spacing(0),
+          },
+        },
       },
     },
   },
