@@ -181,13 +181,13 @@ const Withdraw = ({ handleClose }) => {
                         </Typography>
                       </Box>
 
-                      {transactionLimit?.faitEquivalent && (
+                      {transactionLimit?.fiat_equivalent && (
                         <Box className="currency-amount-text-box-inner">
                           <Typography className="highlight-danger" sx={{ marginLeft: 'auto' }}>
                             {isTransactionLimitLoading ? (
                               <CircularProgress size={14} />
                             ) : (
-                              transactionLimit?.faitEquivalent
+                              transactionLimit?.fiat_equivalent
                             )}
                             <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                           </Typography>

@@ -127,6 +127,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const handleWithdrawSubmit = (values) => {
     if (!ensureProfileComplete()) return;
     const params = {
+      primaryCurrencyCode: values?.currencyCode || withdrawCurrency,
       cryptoCurrencyCode: values?.networkCode || withdrawCurrency,
       withdrawalAddress: values?.withdrawalAddress || '',
       withdrawalAmount: values?.withdrawalAmount || '',
