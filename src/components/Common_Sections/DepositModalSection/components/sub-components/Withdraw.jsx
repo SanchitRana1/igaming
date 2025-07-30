@@ -24,6 +24,7 @@ const Withdraw = ({ handleClose }) => {
     networkOptions,
     allCurrenyTypesLoading,
     getActualAmount,
+    debouncedGetActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
     userWallets,
@@ -142,10 +143,13 @@ const Withdraw = ({ handleClose }) => {
                     name="withdrawalAmount"
                     inputLabel={t('Withdraw Amount')}
                     placeholder={t('Withdraw Amount')}
+                    type="number"
                     value={values.withdrawalAmount}
-                    onChange={handleChange}
+                    onChange={(e) => {
+                      handleChange(e);
+                      debouncedGetActualAmount(e.target.value, values);
+                    }}
                     onKeyDown={NumberFieldValidation}
-                    onBlur={() => getActualAmount('', values)}
                   />
 
                   <Box className="currency-amount-btn-box">
@@ -157,7 +161,13 @@ const Withdraw = ({ handleClose }) => {
                           buttonType="tertiary"
                           fullWidth
                           onClick={() => {
-                            setFieldValue('withdrawalAmount', (availableAmount * percent).toFixed(8));
+                            const amount =
+                              label === 'Min'
+                                ? transactionLimit && typeof transactionLimit.min_amount === 'number'
+                                  ? transactionLimit.min_amount
+                                  : 0
+                                : availableAmount * percent;
+                            setFieldValue('withdrawalAmount', Number(amount).toFixed(8));
                             getActualAmount('', values);
                           }}
                         >
