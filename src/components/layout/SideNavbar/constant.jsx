@@ -36,11 +36,10 @@ const sideNavBarContent = {
     // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
     // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },
     { linkIcon: <CrownVIPIcon />, linkText: 'VIP', route: '/vip' },
+    { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
   ],
 
   secondaryLinkContent: [
-    { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
-    { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
     // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
     // { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
@@ -68,6 +67,7 @@ const sideNavBarContent = {
   racesLinkContent: [
     { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
     { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
+    { linkIcon: <GiftBoxIcon />, linkText: 'All Promotions', route: '/promotions' },
   ],
 
   otherLinkContent: [

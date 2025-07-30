@@ -22,7 +22,7 @@ import SportsBookSidebar from '../SideNavbarSportsBook';
 import RaceSection from '../../Common_Sections/RaceSection';
 import useAuthHooks from '../Header/hooks/useAuthHooks';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
-import RacesDropdown from './components/RacesDropdown';
+import PromotionsDropdown from './components/PromotionsDropdown';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -316,6 +316,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   </Box>
                 )}
 
+                {/* Promotions dropdown */}
+                <Box component="li" className="list-item">
+                  <PromotionsDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                </Box>
+
                 {sideNavBarContent?.secondaryLinkContent.map((link, index) => (
                   <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
                     {/* <NavLink to={link.route} className="nav-link"> */}
@@ -349,12 +354,6 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       ) : null}
                     </Box>
 
-                    {/* placing Races below Promotions */}
-                    {link?.linkText === 'Promotions' && (
-                      <Box component="li" className="list-item">
-                        <RacesDropdown isSideNavbarOpen={isSideNavbarOpen} />
-                      </Box>
-                    )}
                     {/* </NavLink> */}
                   </Box>
                 ))}
