@@ -101,6 +101,108 @@ const landingPageTextContent = {
       },
     ],
   },
+
+  sportsMockData: {
+    sportSubCategoryId: 1,
+    sportsGames: [
+      {
+        id: 1,
+        sportName: 'Soccer - Int. Friendly Games',
+        teamNameA: 'Team Alpha',
+        teamImgA: `https://cdn-icons-png.flaticon.com/512/5140/5140285.png`,
+        teamNameB: 'Team Beta',
+        teamImgB: `https://cdn-icons-png.flaticon.com/512/5140/5140285.png`,
+        scoreText: '2 : 1',
+        scoreSubtext: 'Half Time',
+        oddsList: [
+          { text: 'Win A', value: 1.65 },
+          { text: 'Draw', value: 3.20 },
+          { text: 'Win B', value: 2.45 }
+        ],
+        oddsMarketsCount: '+50'
+      },
+      {
+        id: 2,
+        sportName: 'American Football - Int. Friendly Games',
+        teamNameA: 'Team Alpha',
+        teamImgA: `https://cdn-icons-png.flaticon.com/512/6723/6723043.png`,
+        teamNameB: 'Team Beta',
+        teamImgB: `https://cdn-icons-png.flaticon.com/512/6723/6723043.png`,
+        scoreText: '2 : 1',
+        scoreSubtext: 'Half Time',
+        oddsList: [
+          { text: 'Win A', value: 1.65 },
+          { text: 'Draw', value: 3.20 },
+          { text: 'Win B', value: 2.45 }
+        ],
+        oddsMarketsCount: '+12'
+      },
+      {
+        id: 3,
+        sportName: 'Cricket - Int. Friendly Games',
+        teamNameA: 'Team Alpha',
+        teamImgA: `https://cdn-icons-png.flaticon.com/512/11699/11699435.png`,
+        teamNameB: 'Team Beta',
+        teamImgB: `https://cdn-icons-png.flaticon.com/512/11699/11699435.png`,
+        scoreText: '2 : 1',
+        scoreSubtext: 'Half Time',
+        oddsList: [
+          { text: 'Win A', value: 1.65 },
+          { text: 'Draw', value: 3.20 },
+          { text: 'Win B', value: 2.45 }
+        ],
+        oddsMarketsCount: '+12'
+      },
+      {
+        id: 4,
+        sportName: 'Soccer - Int. Friendly Games',
+        teamNameA: 'Team Alpha',
+        teamImgA: `https://cdn-icons-png.flaticon.com/512/5140/5140285.png`,
+        teamNameB: 'Team Beta',
+        teamImgB: `https://cdn-icons-png.flaticon.com/512/5140/5140285.png`,
+        scoreText: '2 : 1',
+        scoreSubtext: 'Half Time',
+        oddsList: [
+          { text: 'Win A', value: 1.65 },
+          { text: 'Draw', value: 3.20 },
+          { text: 'Win B', value: 2.45 }
+        ],
+        oddsMarketsCount: '+50'
+      },
+      {
+        id: 5,
+        sportName: 'American Football - Int. Friendly Games',
+        teamNameA: 'Team Alpha',
+        teamImgA: `https://cdn-icons-png.flaticon.com/512/6723/6723043.png`,
+        teamNameB: 'Team Beta',
+        teamImgB: `https://cdn-icons-png.flaticon.com/512/6723/6723043.png`,
+        scoreText: '2 : 1',
+        scoreSubtext: 'Half Time',
+        oddsList: [
+          { text: 'Win A', value: 1.65 },
+          { text: 'Draw', value: 3.20 },
+          { text: 'Win B', value: 2.45 }
+        ],
+        oddsMarketsCount: '+12'
+      },
+      {
+        id: 6,
+        sportName: 'Cricket - Int. Friendly Games',
+        teamNameA: 'Team Alpha',
+        teamImgA: `https://cdn-icons-png.flaticon.com/512/11699/11699435.png`,
+        teamNameB: 'Team Beta',
+        teamImgB: `https://cdn-icons-png.flaticon.com/512/11699/11699435.png`,
+        scoreText: '2 : 1',
+        scoreSubtext: 'Half Time',
+        oddsList: [
+          { text: 'Win A', value: 1.65 },
+          { text: 'Draw', value: 3.20 },
+          { text: 'Win B', value: 2.45 }
+        ],
+        oddsMarketsCount: '+12'
+      },
+    ]
+  }
 };
 
 export default landingPageTextContent;

@@ -19,6 +19,7 @@ const initialState = {
   openBetsLoading: false,
   openBetsCount: -1,
   loadMoreLoading: false,
+  clearedOpenBets: false,
 };
 
 const myBetsSlice = createSlice({
@@ -127,6 +128,22 @@ const myBetsSlice = createSlice({
     getCashoutFailure: (state) => {
       state.getCashoutLoading = initialState.getCashoutLoading;
     },
+    clearMyBets: (state) => {
+      state.loading = initialState.loading;
+      state.success = initialState.success;
+      state.notFound = initialState.notFound;
+
+      state.transactions = initialState.transactions;
+      state.page = initialState.page;
+      state.totalPage = initialState.totalPage;
+      state.count = initialState.count;
+
+      state.openBets = initialState.openBets;
+      state.openBetsLoading = initialState.openBetsLoading;
+      state.openBetsCount = initialState.openBetsCount;
+      state.loadMoreLoading = initialState.loadMoreLoading;
+      state.clearedOpenBets = true;
+    },
     // startPoll: () => { },
   },
 });
@@ -144,6 +161,7 @@ export const {
   getCashoutSuccess,
   getCashoutFailure,
   updateBets,
+  clearMyBets,
 } = myBetsSlice.actions;
 
 export default myBetsSlice.reducer;

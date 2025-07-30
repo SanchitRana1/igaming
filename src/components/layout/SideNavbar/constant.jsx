@@ -8,7 +8,7 @@ import AffiliateIcon from '@assets/icons/Affiliate';
 // import ChallengeIcon from '@assets/icons/Challenge';
 import DiamondIcon from '@assets/icons/Diamond';
 import SlotIcon from '@assets/icons/Slot';
-import LiveCasinoIcon from '@assets/icons/Live-Casino';
+import LiveIcon from '@assets/icons/Live';
 import GameShowsIcon from '@assets/icons/Game-Shows';
 import TableGamesIcon from '@assets/icons/Table-Games';
 import BlackjackIcon from '@assets/icons/Blackjack';
@@ -32,24 +32,25 @@ const sideNavBarContent = {
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
-    { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
+    // { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
     // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
     // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },
+    { linkIcon: <CrownVIPIcon />, linkText: 'VIP', route: '/vip' },
   ],
 
   secondaryLinkContent: [
     { linkIcon: <GiftBoxIcon />, linkText: 'Promotions', route: '/promotions' },
-    { linkIcon: <CrownVIPIcon />, linkText: 'VIP', route: '/vip' },
     { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
-    { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
-    { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
+    { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
   ],
 
   gamesLinkContent: [
     { linkIcon: <DiamondIcon />, linkText: 'XP Originals', route: '/xp-originals' },
     { linkIcon: <SlotIcon />, linkText: 'Slots', route: '/slots' },
-    { linkIcon: <LiveCasinoIcon />, linkText: 'Live Casino', route: '/live-casino' },
+    { linkIcon: <LiveIcon />, linkText: 'Live Casino', route: '/live-casino' },
     { linkIcon: <GameShowsIcon />, linkText: 'Game Shows', route: '/game-shows' },
     { linkIcon: <TableGamesIcon />, linkText: 'Table Games', route: '/table-games' },
     { linkIcon: <BlackjackIcon />, linkText: 'Blackjack', route: '/blackjack' },
@@ -62,6 +63,11 @@ const sideNavBarContent = {
     { linkIcon: <SettingIcon />, linkText: 'Profile', route: '/account/profile' },
     // { linkIcon: <BetIcon />, linkText: 'My Bets', route: '' },
     { linkIcon: <TransactionIcon />, linkText: 'Transactions', route: '/transactions' },
+  ],
+
+  racesLinkContent: [
+    { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
+    { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
   ],
 
   otherLinkContent: [

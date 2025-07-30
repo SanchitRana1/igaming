@@ -12,6 +12,7 @@ import {
   getTransactionLimitStart,
   depositTipStart,
   getEstimationFeesStart,
+  getAvailableAmountConvetedStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -39,6 +40,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     isDepositTipLoading,
     estimationFees,
     isEstimationFeesLoading,
+    isAvailableAmountConvetedLoading,
+    availableAmountConveted,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -48,8 +51,11 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
   const [withdrawCurrency, setWithdrawCurrency] = useState('');
+  const [withdrawNetworkCurrency, setNetworkWithdrawCurrency] = useState('');
+
   const [networkOptions, setNetworkOptions] = useState([]);
   const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
+  const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === withdrawCurrency);
 
   const currencyOptions =
     allCurrencyTypes
@@ -104,7 +110,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   };
 
   const handleDeposit = (values) => {
-    if (!ensureProfileComplete()) return;
+    // if (!ensureProfileComplete()) return;
 
     const currencyCode = values?.networkCode || values?.currencyCode;
     if (currencyCode) {
@@ -166,6 +172,13 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
+    dispatch(
+      getAvailableAmountConvetedStart({
+        from_currency: filteredNetworks?.[0]?.value || currencyCode,
+        amount: Number(filteredWallets?.[0]?.totalAmount || 0),
+        to_currency: 'USD',
+      })
+    );
     if (values?.withdrawalAmount > 0 && currencyCode) {
       dispatch(
         getEstimationFeesStart({
@@ -269,6 +282,10 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     handleSendTip,
     handleTipCurrency,
     isTransactionLimitLoading,
+    isAvailableAmountConvetedLoading,
+    availableAmountConveted,
+    setNetworkWithdrawCurrency,
+    withdrawNetworkCurrency,
     dispatch,
   };
 };

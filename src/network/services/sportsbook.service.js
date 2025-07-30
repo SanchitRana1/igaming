@@ -7,7 +7,7 @@ export const getTournamentsService = (data) =>
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
-      cache: false,
+      cache: true,
     },
   });
 
@@ -52,7 +52,7 @@ export const getmatches = (data) =>
 
     cacheConfigs: {
       params: data,
-      cache: false,
+      cache: true,
     },
   });
 
@@ -81,7 +81,7 @@ export const singleEventService = (data) =>
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
-      cache: false,
+      cache: true,
       params: data,
     },
   });
@@ -91,7 +91,7 @@ export const getEventMarketService = (data) =>
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
-      cache: false,
+      cache: true,
     },
   });
 
@@ -100,7 +100,7 @@ export const topSportMatchesService = (data = {}) =>
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
-      cache: false,
+      cache: true,
     },
   });
 
@@ -111,7 +111,7 @@ export const favoriteService = (data) =>
     {
       server: microServices.SERVICE_URL_1,
       cacheConfigs: {
-        cache: false,
+        cache: true,
       },
     },
     data

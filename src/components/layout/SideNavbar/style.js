@@ -53,7 +53,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
 
           '&.active': {
             backgroundColor: `${theme.palette.primary.main} !important`,
-            // pointerEvents: 'none',
+            pointerEvents: 'none',
           },
         },
       },
@@ -476,7 +476,24 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
-    height: `calc(100dvh - ${theme.layoutComponent.mobileNavbarHeight})`,
+    height: `calc(100dvh - ${theme.layoutComponent.mobileNavbarHeight} - ${theme.layoutComponent.headerHeightSmall})`,
+    top: theme.layoutComponent.headerHeightSmall,
+
+    '.sidenavbar-wrap': {
+      '.sidenavbar-header': {
+        '.btn-grp-box': {
+          width: '100%',
+
+          button: {
+            width: '100% !important',
+          }
+        }
+      }
+    },
+
+    '&.sidenavbar-open': {
+      maxWidth: '100%',
+    },
   },
 }));
 

@@ -152,6 +152,7 @@ const TransactionRow = ({ type, date, setDate }) => {
                         {transaction?.Bets?.map((bet) => {
                           const { is2Column } = checkIs2Column(bet?.market?.specifier);
                           const oddName = getOddName(
+                            null,
                             bet?.outcome?.marketOutcome?.outcomeName?.[i18n.language],
                             bet?.outcome?.specialBetValue,
                             is2Column

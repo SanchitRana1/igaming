@@ -14,7 +14,7 @@ import CustomTooltip from '../../../Common_UI/CustomTooltip';
 
 const bonusesType = [
   {
-    titleText: 'Daily Reward',
+    titleText: 'Daily Reload',
     paraText: 'Pending: $0.00',
     icon: <RewardDailyIcon />,
   },
@@ -24,17 +24,17 @@ const bonusesType = [
     icon: <RewardInstantIcon />,
   },
   {
-    titleText: 'Daily Rakeback',
+    titleText: 'Daily Bonus',
     paraText: 'Pending: $0.00',
     icon: <RewardDailyIcon />,
   },
   {
-    titleText: 'Weekly Rakeback',
+    titleText: 'Weekly Bonus',
     paraText: 'Pending: $0.00',
     icon: <RewardWeeklyIcon />,
   },
   {
-    titleText: 'Monthly Cashback',
+    titleText: 'Monthly Bonus',
     paraText: 'Pending: $0.00',
     icon: <RewardMonthlyIcon />,
   },

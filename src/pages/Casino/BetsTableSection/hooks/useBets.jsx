@@ -1,7 +1,7 @@
 /* eslint-disable array-bracket-spacing */
 /* eslint-disable computed-property-spacing */
 /* eslint-disable template-curly-spacing */
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import Decimal from 'decimal.js-light';
 import i18next from 'i18next';
 import { useMemo } from 'react';
@@ -12,16 +12,26 @@ import UserIcon from '../../../../assets/icons/User';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
+
   // cloumns and their mappings (common for all)
   const col = useMemo(
-    () => [
-      { col: 'Game', alignment: 'left', mapTo: 'gameName' },
-      { col: 'Player', alignment: 'left', mapTo: 'user' },
-      // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
-      { col: 'Wager', alignment: 'left', mapTo: 'amount' },
-      { col: 'Multiplier', alignment: 'left', mapTo: 'multiplier' },
-      { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
-    ],
+    () =>
+      isMobile
+        ? [
+            { col: 'Game', alignment: 'left', mapTo: 'gameName' },
+            // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
+            { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
+          ]
+        : [
+            { col: 'Game', alignment: 'left', mapTo: 'gameName' },
+            { col: 'Player', alignment: 'left', mapTo: 'user' },
+            // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
+            { col: 'Wager', alignment: 'left', mapTo: 'amount' },
+            { col: 'Multiplier', alignment: 'left', mapTo: 'multiplier' },
+            { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
+          ],
     []
   );
 
@@ -59,16 +69,27 @@ const useBets = ({ betData }) => {
           case 'user':
             val = bet?.username || '';
             break;
-          case 'amount':
-            val = betObj?.[el?.mapTo] ? (
+          case 'amount': {
+            const formatedAmount = betObj?.[el.mapTo] ?? 0;
+            // val = betObj?.[el?.mapTo] ? (
+            //   <Box display="flex" alignItems="center" gap={0.5}>
+            //     <img src={betObj?.currencySymbol} alt="currency" />
+            //     <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 5)}</Typography>
+            //   </Box>
+            // ) : (
+            //   <Box display="flex" alignItems="center" gap={0.5}>
+            //     <img src={betObj?.currencySymbol} alt="currency" />
+            //     <Typography component="span">{formatCurrency(0, 2)}</Typography>
+            //   </Box>
+            // );
+            val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                <img src={betObj?.currencySymbol} alt="currency" />
-                <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 5)}</Typography>
+                <img src={betObj?.currencySymbol} alt="currebetObj?.[el?.mapTo], betObj?.[el?.mapTo] ncy" />
+                <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography>
               </Box>
-            ) : (
-              <Typography component="span">{formatCurrency(0, 2)}</Typography>
             );
             break;
+          }
           case 'multiplier': {
             val = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
             textColor = multiplierVal && Number(multiplierVal) > 0 ? '#72F238' : '';
@@ -116,7 +137,14 @@ const useBets = ({ betData }) => {
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
                 {el?.mapTo === 'user' && !bet?.profileImage ? (
-                  <UserIcon />
+                  bet?.vipImageUrl ? (
+                    <img
+                      src={el?.mapTo === 'user' && bet?.vipImageUrl}
+                      alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                    />
+                  ) : (
+                    <UserIcon />
+                  )
                 ) : (
                   <img
                     src={
@@ -124,9 +152,12 @@ const useBets = ({ betData }) => {
                         ? bet?.profileImage
                         : bet?.uptProviderImage
                           ? bet?.uptProviderImage
-                          : bet?.thumbnailUrl || '/assets/images/stock-images/table-game-thumbanil.png'
+                          : bet?.subCategoryImageUrl ||
+                            bet?.thumbnailUrl ||
+                            '/assets/images/stock-images/table-game-thumbanil.png'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                    style={{ width: '85%', height: '85%' }}
                   />
                 )}
               </Box>

@@ -62,7 +62,7 @@ const VIPBonus = ({
                 <Box className="vip-bonus-card-body">
                   <Box className="img-box">
                     {/* <img src={bgImgSrc} alt="Icon" /> */}
-                    <img src={vipUser?.currentVipTier?.imageUrl} alt="Icon" />
+                    <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Icon" />
                   </Box>
 
                   <Box className="vip-progress-wrap">

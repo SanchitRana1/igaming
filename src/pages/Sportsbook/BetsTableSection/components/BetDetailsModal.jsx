@@ -1,4 +1,6 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { Box, Typography, Card, Avatar } from '@mui/material';
 import dayjs from 'dayjs';
 import UserIcon from '@mui/icons-material/Person';
@@ -7,10 +9,79 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import CopyIcon from '../../../../assets/icons/Copy';
 import BetDetailModalWrapper from './style';
 import DotIcon from '../../../../assets/icons/Dot';
+import { formatMarketName, getOddName, isOddActive } from '../../../../helpers/sportsBookHelper';
+import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
+import {
+  openErrorToaster,
+  openInfoToaster,
+  openSuccessToaster,
+} from '../../../../network/interceptors/handlers/toaster.helpers';
 
 const BetDetailModal = ({ bet, onClose }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
+  const { i18n } = useTranslation();
+  const bets = useSelector(
+    (state) => state.sportsbook.betslip.bets,
+    (oldValue, newValue) =>
+      isOddActive(oldValue, bet?.[0]?.outcome, bet?.[0]?.outcome?.isLive) ===
+      isOddActive(newValue, bet?.[0]?.outcome, bet?.[0]?.outcome?.isLive)
+  );
+  // console.log("fullData.Bets",fullData.Bets)
+  const transformedBets = fullData.Bets.map((betInfo) => ({
+    outcome: betInfo.outcome,
+    market: {
+      matchMarket: {
+        marketId: Number(betInfo.Market?.marketId),
+        providerMarketId: betInfo.Market?.providerMarketId,
+      },
+      matchMarketId: betInfo?.matchMarketId,
+      // status: betInfo?.Market?.isLive ? 'active' : 'inActive',
+      status: 'active',
+    },
+    oddName: getOddName(
+      [
+        { type: 'home', team: { ...betInfo?.homeTeam, teamId: Number(betInfo?.homeTeamId) } },
+        { type: 'away', team: { ...betInfo?.awayTeam, teamId: Number(betInfo?.awayTeamId) } },
+      ],
+      betInfo.outcome?.marketOutcome?.outcomeName?.[i18n.language] || '',
+      betInfo.outcome?.specialBetValue,
+      true
+    ),
+    match: {
+      teams: [
+        { type: 'home', team: { ...betInfo?.homeTeam, teamId: Number(betInfo?.homeTeamId) } },
+        { type: 'away', team: { ...betInfo?.awayTeam, teamId: Number(betInfo?.awayTeamId) } },
+      ],
+      countryId: betInfo?.Match?.countryId,
+      sportId: betInfo?.Match?.sportId,
+      tournamentId: betInfo?.Match?.tournamentId,
+      matchId: betInfo?.Match?.matchId,
+      matchDate: betInfo?.Match?.matchDate,
+      betStatus: betInfo?.Match?.betStatus,
+      status: betInfo?.Match?.status,
+      isLive: betInfo?.Match?.isLive,
+    },
+    formatMarketName: formatMarketName(
+      betInfo?.Market?.marketName?.[i18n?.language],
+      betInfo?.Market?.specifier || '',
+      null
+    ),
+    isLive: betInfo?.outcome?.isLive ?? null,
+  }));
+
   const { Bets = [] } = fullData || {};
+  console.log(fullData);
+
+  const handleClick = async () => {
+    try {
+      await navigator.clipboard.writeText(fullData?.Bets?.[0]?.betId);
+      openSuccessToaster({ message: 'Bet Id copied' });
+    } catch (err) {
+      console.error('Failed to copy text:', err);
+      openErrorToaster({ message: 'Copy Failed' });
+    }
+  };
+
   return (
     <CustomModalDialog
       open
@@ -19,6 +90,7 @@ const BetDetailModal = ({ bet, onClose }) => {
       maxWidth="sm"
       dialogTitleContent="Bet Details"
       customModalDialog="bet-detail-modal-dialog"
+      betsModal
     >
       <BetDetailModalWrapper className="bet-detail-modal-wrapper">
         <Box className="bet-detail-wrap">
@@ -28,7 +100,7 @@ const BetDetailModal = ({ bet, onClose }) => {
             <Box className="text-box">
               <Typography variant="h6" className="username-text">
                 {username}
-                <CopyIcon />
+                <CopyIcon onClick={handleClick} />
               </Typography>
               <Typography component="span" className="date-time-text">
                 {dayjs(createdAt).format('YYYY-MM-DD HH:mm')}
@@ -161,7 +233,27 @@ const BetDetailModal = ({ bet, onClose }) => {
         </Card>
 
         <Box className="bottom-btn-box">
-          <CustomButton buttonType="tertiary">Add 1 bet to my Bet Slip</CustomButton>
+          <CustomButton
+            buttonType="tertiary"
+            onClick={(e) => {
+              e.stopPropagation();
+
+              transformedBets?.forEach((betInfo) => {
+                const { outcome, match, market, oddName, formatMarketName: name } = betInfo;
+                const isLive = `${betInfo?.match?.status}` === '1' && betInfo?.match?.isLive;
+                const isActive = isOddActive(bets, outcome, isLive);
+
+                if (isActive) {
+                  openInfoToaster({ message: 'This bet is already in your bet slip' });
+                  return;
+                }
+                addOrRemoveToBetslip(outcome, match, market, oddName, name, isActive, isLive);
+              });
+              onClose();
+            }}
+          >
+            Add 1 bet to my Bet Slip
+          </CustomButton>
         </Box>
       </BetDetailModalWrapper>
     </CustomModalDialog>

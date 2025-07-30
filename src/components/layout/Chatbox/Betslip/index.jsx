@@ -41,8 +41,6 @@ const Betslip = () => {
     },
     [dispatch, isLoggedIn]
   );
-  console.log('Betslip Rendered', isCombo, 'bets');
-
   useEffect(() => {
     if (!isLoggedIn && tabValue === 2) {
       dispatch(setTabValue(0));
@@ -60,7 +58,7 @@ const Betslip = () => {
             <Divider />
 
             <Box className="clear-btn-box">
-              <ClearBtn />
+              <ClearBtn tabValue={tabValue} />
             </Box>
           </Box>
 

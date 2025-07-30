@@ -13,6 +13,7 @@ import {
   getwithdrawFiatService,
   getTransactionLimitService,
   getEstimationFeesService,
+  getAvailableAmountConvetedService,
 } from '@network/services/transactions.service';
 import { notifyError } from '@helpers/helper';
 // import { removeAuthToken } from '@utils/tokenOps';
@@ -62,8 +63,11 @@ import {
   depositTipSuccess,
   converCryptoAmountSuccess,
   getEstimationFeesStart,
+  getAvailableAmountConvetedStart,
   getEstimationFeesFailure,
   getEstimationFeesSuccess,
+  getAvailableAmountConvetedFailure,
+  getAvailableAmountConvetedSuccess,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
@@ -125,6 +129,27 @@ function* getEstimationFeesWorker(action) {
   } catch (error) {
     // removeAuthToken();
     yield put(getEstimationFeesFailure());
+    notifyError(error);
+  }
+}
+
+function* getAvailableAmountConvetedWorker(action) {
+  try {
+    const data = yield getAvailableAmountConvetedService(action?.payload);
+    if (data) {
+      yield put(
+        getAvailableAmountConvetedSuccess({
+          data,
+        })
+      );
+    }
+    if (data?.errors) {
+      // removeAuthToken();
+      yield put(getAvailableAmountConvetedFailure());
+    }
+  } catch (error) {
+    // removeAuthToken();
+    yield put(getAvailableAmountConvetedFailure());
     notifyError(error);
   }
 }
@@ -328,6 +353,8 @@ function* transactionWatcher() {
   yield takeLatest(withDrawFiatStart.type, withDrawFiatWorker);
   yield takeLatest(getTransactionLimitStart.type, getTransactionLimitWorker);
   yield takeLatest(getEstimationFeesStart.type, getEstimationFeesWorker);
+  yield takeLatest(getAvailableAmountConvetedStart.type, getAvailableAmountConvetedWorker);
+
   yield takeLatest(depositSolutionListFiatStart.type, depositSolutionListFiatWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);
   yield takeLatest(withdrawalRequestStart.type, withdrawalRequestWorker);

@@ -129,23 +129,21 @@ const SportsbookOddsSection = ({
                   />
                   {/* </Box>  */}
 
-                  <Box
-                    className="odds-markets-count-box"
-                    onClick={() =>
-                      navigateToPage(
-                        '/sportsbook/event',
-                        {
-                          matchId,
-                          // sportId,
-                          isLive,
-                          providerMatchId,
-                        },
-                        navigate
-                      )
-                    }
-                  >
+                  <Box className="odds-markets-count-box">
                     <CustomButton
                       buttonType="secondary"
+                      onClick={() =>
+                        navigateToPage(
+                          '/sportsbook/event',
+                          {
+                            matchId,
+                            // sportId,
+                            isLive,
+                            providerMatchId,
+                          },
+                          navigate
+                        )
+                      }
                       sx={{ minHeight: 'unset !important', padding: '0.125rem 0.375rem!important' }}
                     >
                       {marketsLength === 0 ? marketsLength : `+${marketsLength}`}

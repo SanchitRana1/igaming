@@ -30,7 +30,7 @@ const calculateCashoutAmount = (bet, stake) => {
 
 const OpenBets = () => {
   const dispatch = useDispatch();
-  const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading } = useSelector(
+  const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading, clearedOpenBets } = useSelector(
     (state) => state.sportsbook.myBets
   );
   const { t } = useTranslation();
@@ -59,7 +59,7 @@ const OpenBets = () => {
   useEffect(() => {
     let obsTarget = null;
     let observer = null;
-
+    if (clearedOpenBets) return null;
     if (page.current === 0) {
       dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
       page.current += 1;
@@ -91,7 +91,7 @@ const OpenBets = () => {
     return () => {
       if (obsTarget && observer) observer.unobserve(obsTarget);
     };
-  }, [observerTarget, dispatch, error, openBetsCount, openBets]);
+  }, [dispatch, error]);
 
   useEffect(() => {
     if (!openBets?.length) return;
@@ -145,6 +145,7 @@ const OpenBets = () => {
                 {transaction?.Bets?.map((bet) => {
                   const { is2Column } = checkIs2Column(bet?.market?.specifier);
                   const oddName = getOddName(
+                    null,
                     bet?.outcome?.marketOutcome?.outcomeName.en,
                     bet?.outcome?.specialBetValue,
                     is2Column

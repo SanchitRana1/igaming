@@ -13,6 +13,7 @@ import CustomTextField from '../../../../components/Common_UI/CustomTextField/Cu
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
+import { openErrorToaster, openSuccessToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
 dayjs.extend(localizedFormat);
 
@@ -25,9 +26,11 @@ const BetsModalDialog = ({ transaction }) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
+      openSuccessToaster({ message: 'Bet Id copied' });
       setTimeout(() => setCopied(false), 1500);
     } catch (err) {
       console.error('Failed to copy text:', err);
+      openErrorToaster({ message: 'Copy Failed' });
     }
   };
 

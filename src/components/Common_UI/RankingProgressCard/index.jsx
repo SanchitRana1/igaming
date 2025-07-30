@@ -1,10 +1,15 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import CustomLinearProgress from '../CustomLinearProgress';
 import RankingProgressCardWrapper from './style';
+import useVip from '../../../pages/VIP/hooks/useVip';
 
 const RankingProgressCard = () => {
-  const value = 50; // Example value for progress
+  const { vipUser } = useSelector((state) => state.vip);
+  const { formatCurrency } = useVip();
+  const formattedProgress =
+    vipUser?.progress && Number(vipUser?.progress) > 100 ? '100.00' : Number(vipUser?.progress).toFixed(2);
 
   return (
     <RankingProgressCardWrapper className="ranking-progress-card-wrapper">
@@ -16,25 +21,27 @@ const RankingProgressCard = () => {
       <Box className="body-box">
         <Box className="progress-text-box">
           <Typography component="span" className="wagered-text">
-            $29.90 / <Typography component="span">$4,000.00</Typography>{' '}
+            {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'} /{' '}
+            <Typography component="span">{formatCurrency(vipUser?.nextVipTier?.minWagerAmount)} </Typography>{' '}
             <Typography component="div" className="chip-text">
               Wagered
             </Typography>
           </Typography>
           <Typography component="span" className="progress-text">
-            {value}%
+            {Number(vipUser?.progress).toFixed(2)}%
           </Typography>
         </Box>
 
-        <CustomLinearProgress value={value} />
+        <CustomLinearProgress value={Number(formattedProgress).toFixed(2)} />
 
         <Box className="ranking-text-box">
           <Typography component="span" className="text">
-            Unranked
+            <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Icon" />
+            {vipUser?.currentVipTier?.name}
           </Typography>
           <Typography component="span" className="ranking-text">
-            <img src="../../../../public/assets/images/stock-images/rank-bronze.webp" alt="Icon" />
-            Bronze 1
+            <img src={vipUser?.nextVipTier?.Vip?.imageUrl} alt="Icon" />
+            {vipUser?.nextVipTier?.name}
           </Typography>
         </Box>
       </Box>

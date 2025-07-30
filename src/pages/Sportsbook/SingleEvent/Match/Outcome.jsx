@@ -14,7 +14,9 @@ import LockIcon from '../../../../assets/icons/Lock';
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
 const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
-  const { singleEvent, teams } = useSelector((state) => state.sportsbook.singleEvent.singleEvent);
+  const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
+  const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
+
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teams,
     outcome,

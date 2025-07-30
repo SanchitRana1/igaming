@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography, useTheme } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import MenuRightIcon from '@assets/icons/Menu-Right';
@@ -22,6 +22,7 @@ import SportsBookSidebar from '../SideNavbarSportsBook';
 import RaceSection from '../../Common_Sections/RaceSection';
 import useAuthHooks from '../Header/hooks/useAuthHooks';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
+import RacesDropdown from './components/RacesDropdown';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
@@ -35,6 +36,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const { isLoggedIn } = useSelector((state) => state.auth);
   const location = useLocation();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const navigate = useNavigate();
   const { handleOpen } = useAuthHooks();
@@ -74,11 +76,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
       <SideNavbarWrapper theme={theme} className={`sidenavbar-section ${isSideNavbarOpen ? 'sidenavbar-open' : ''}`}>
         <Box className="sidenavbar-wrap">
           <Box className="sidenavbar-header">
-            <Box className="menu-btn-box">
-              <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
-                {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
-              </CustomButtonIcon>
-            </Box>
+            {isMobile ? null : (
+              <Box className="menu-btn-box">
+                <CustomButtonIcon onClick={handleClickSideNavbarOpen}>
+                  {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
+                </CustomButtonIcon>
+              </Box>
+            )}
 
             {isSideNavbarOpen ? (
               <motion.Box
@@ -243,7 +247,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     <Box
                       className="nav-link"
                       onClick={(e) => {
-                        if ((link.linkText === 'Favorites' || link.linkText === 'Affiliate') && !isLoggedIn) {
+                        if (link.linkText === 'Favorites' && !isLoggedIn) {
                           e.preventDefault();
                           handleOpen('Login');
                         } else {
@@ -274,7 +278,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 ))}
               </Box>
 
-              {location.pathname.includes('/sports') ? (
+              {location.pathname.includes('/sportsbook') ? (
                 <SportsBookSidebar isSideNavbarOpen={isSideNavbarOpen} />
               ) : (
                 <>
@@ -314,19 +318,19 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                 {sideNavBarContent?.secondaryLinkContent.map((link, index) => (
                   <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
-                    <NavLink to={link.route} className="nav-link">
-                      {/* <Box
-                            className="nav-link"
-                            onClick={(e) => {
-                              if (link.linkText === 'Referrals' && !isLoggedIn) {
-                                e.preventDefault();
-                                handleOpen('Login');
-                              } else {
-                                navigate(link.route);
-                              }
-                            }}
-                            sx={{ cursor: 'pointer' }}
-                          > */}
+                    {/* <NavLink to={link.route} className="nav-link"> */}
+                    <Box
+                      className="nav-link"
+                      onClick={(e) => {
+                        if (link?.linkText === 'Affiliate' && !isLoggedIn) {
+                          e.preventDefault();
+                          handleOpen('Login');
+                        } else {
+                          navigate(link.route);
+                        }
+                      }}
+                      sx={{ cursor: 'pointer' }}
+                    >
                       <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                         <Box component="span" className="icon-box">
                           {link.linkIcon}
@@ -343,8 +347,15 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           {link.linkText}
                         </motion.span>
                       ) : null}
-                      {/* </Box> */}
-                    </NavLink>
+                    </Box>
+
+                    {/* placing Races below Promotions */}
+                    {link?.linkText === 'Promotions' && (
+                      <Box component="li" className="list-item">
+                        <RacesDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                      </Box>
+                    )}
+                    {/* </NavLink> */}
                   </Box>
                 ))}
               </Box>
