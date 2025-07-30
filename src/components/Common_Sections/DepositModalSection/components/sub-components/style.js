@@ -375,12 +375,34 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     marginTop: theme.spacing(0.25),
   },
 
-  '.currency-amount-text-box': {
+  '.currency-amount-text-wrap': {
     width: '100%',
+    backgroundColor: theme.palette.oxfordBlue.main,
+    borderRadius: theme.spacing(0.25),
     display: 'flex',
-    justifyContent: 'space-between',
+    flexDirection: 'column',
     gap: theme.spacing(0.5),
+    padding: theme.spacing(1),
     marginTop: theme.spacing(0.25),
+
+    '.currency-amount-text-box': {
+      width: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: theme.spacing(0.25),
+
+      '&:not(:last-child)': {
+        borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
+        paddingBottom: theme.spacing(0.5),
+      },
+    },
+
+    '.currency-amount-text-box-inner': {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: theme.spacing(0.5),
+    },
 
     '.sub-label-text': {
       color: theme.palette.coolGrey.main,
@@ -391,49 +413,37 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       justifyContent: 'center',
       alignItems: 'center',
       gap: theme.spacing(0.25),
+    },
 
-      '&.highlight, .highlight': {
-        color: theme.palette.white.main,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 500,
-        lineHeight: 1.2,
-      },
+    '.highlight, .highlight-danger, .highlight-success, .highlight-warning': {
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 500,
+      lineHeight: 1.2,
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: theme.spacing(0.375),
+    },
 
-      '&.highlight-danger, .highlight-danger': {
-        color: theme.palette.danger.light,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 500,
-        lineHeight: 1.2,
-      },
+    '.highlight-danger': {
+      color: theme.palette.danger.light,
+    },
 
-      '&.highlight-success, .highlight-success': {
-        color: theme.palette.success.light,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 500,
-        lineHeight: 1.2,
-      },
+    '.highlight-success': {
+      color: theme.palette.success.light,
+    },
 
-      '&.highlight-warning, .highlight-warning': {
-        color: theme.palette.warning.light,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 500,
-        lineHeight: 1.2,
-      },
+    '.highlight-warning': {
+      color: theme.palette.warning.light,
+    },
 
-      '.highlight, .highlight-danger, .highlight-success, .highlight-warning': {
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: theme.spacing(0.25),
-      },
-
-      img: {
-        width: theme.spacing(1.125),
-        minWidth: theme.spacing(1.125),
-        height: theme.spacing(1.125),
-        objectFit: 'contain',
-        objectPosition: 'center',
-      },
+    img: {
+      width: theme.spacing(0.875),
+      minWidth: theme.spacing(0.875),
+      height: theme.spacing(0.875),
+      objectFit: 'contain',
+      objectPosition: 'center',
     },
   },
 

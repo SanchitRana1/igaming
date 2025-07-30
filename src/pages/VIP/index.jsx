@@ -4,18 +4,18 @@ import { useDispatch, useSelector } from 'react-redux';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import WelcomeBanner from './components/WelcomeBanner';
 import VIPRanking from './components/VIPRanking';
-import RealLifePrizes from './components/RealLifePrizes';
-import VIPMillionDollarClub from './components/VIPMillionDollarClub';
+import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
+import VIPMillionDollarClubSection from '../../components/Common_Sections/VIPMillionDollarClubSection';
 import VIPPerks from './components/VIPPerks';
 import FAQSection from '../../components/Common_Sections/FAQSection';
 import CrownVIPIcon from '../../assets/icons/Crown-VIP';
 import vipPageTextContent from './constant';
-import VIPWrapper from './style';
 import {
   fetchAllVipRanksStart,
   fetchAllVipSubcategoriesStart,
   fetchVipUserStart,
 } from '../../redux-saga/vip/vip.redux';
+import VIPWrapper from './style';
 
 const VIPPage = () => {
   const { headingText, faqAccordionData } = vipPageTextContent.faqTextContent;
@@ -74,11 +74,11 @@ const VIPPage = () => {
 
             <VIPRanking vipRanks={allVipRanks} vipSubCategories={allVipSubcategories} />
 
-            <RealLifePrizes />
+            <RealLifePrizesSection />
 
             <VIPPerks />
 
-            <VIPMillionDollarClub />
+            <VIPMillionDollarClubSection />
 
             <FAQSection headingText={headingText} faqAccordionData={faqAccordionData} />
           </Box>

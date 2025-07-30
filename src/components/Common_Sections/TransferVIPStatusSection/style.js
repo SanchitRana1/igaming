@@ -1,22 +1,24 @@
 import { Box, styled } from '@mui/material';
 
-const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
+const TransferVIPStatusWrapper = styled(Box)(({ theme }) => ({
   margin: `${theme.spacing(3.75)} auto`,
 
-  '.vip-million-dollar-club-section': {
+  '.transfer-vip-status-section': {
     width: '100%',
     maxWidth: theme.layoutComponent.containerWidth,
     margin: `${theme.spacing(0)} auto`,
 
-    '.vip-million-dollar-club-wrap': {
+    '.transfer-vip-status-wrap': {
       '.landing-simple-banner-wrapper': {
         margin: theme.spacing(0),
 
         '.landing-simple-banner-section': {
           '.landing-simple-banner-wrap': {
             '.landing-simple-banner-box': {
+              minHeight: theme.spacing(21.875),
+              alignItems: 'unset',
               gap: theme.spacing(0),
-              padding: theme.spacing(0, 2.875),
+              padding: theme.spacing(0, 0, 0, 2.875),
 
               '.bg-img-box': {
                 height: '100%',
@@ -24,13 +26,15 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
               },
 
               '.text-box': {
-                maxWidth: theme.spacing(31),
-                padding: theme.spacing(2, 0),
+                maxWidth: theme.spacing(39.625),
+                padding: theme.spacing(4, 0),
+                position: 'absolute',
+                top: '50%',
+                left: theme.spacing(2.875),
+                transform: 'translateY(-50%)',
 
                 '.title-text': {
-                  background: `linear-gradient(${theme.palette.sunglow.main}, ${theme.palette.orangeRYB.main})`,
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
+                  color: theme.palette.secondary.main,
                 },
 
                 '.list-text-box': {
@@ -51,8 +55,9 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
                     gap: theme.spacing(0.75),
 
                     svg: {
-                      width: theme.spacing(1.25),
-                      height: theme.spacing(1.25),
+                      width: theme.spacing(1),
+                      minWidth: theme.spacing(1),
+                      height: theme.spacing(1),
                       fill: theme.palette.sunglow.main,
                     },
                   },
@@ -60,8 +65,23 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
               },
 
               '.img-box': {
-                maxWidth: theme.spacing(40),
-                margin: `${theme.spacing(1.5)} auto}`,
+                maxWidth: '34.93% !important',
+                aspectRatio: '482/338',
+                margin: `${theme.spacing(0)} ${theme.spacing(8.125)} ${theme.spacing(0)} auto`,
+
+                img: {
+                  objectFit: 'contain',
+                  objectPosition: 'center bottom',
+                },
+
+                '.bg-circle': {
+                  width: '75%',
+                  filter: 'blur(100px)',
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                },
               },
             },
           },
@@ -73,16 +93,22 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {
     margin: `${theme.spacing(2.5, 0)}`,
 
-    '.vip-million-dollar-club-section': {
-      '.vip-million-dollar-club-wrap': {
+    '.transfer-vip-status-section': {
+      '.transfer-vip-status-wrap': {
         '.landing-simple-banner-wrapper': {
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 2),
+                padding: `${theme.spacing(0, 0, 0, 2)} !important`,
+
+                '.text-box': {
+                  maxWidth: '50% !important',
+                  left: theme.spacing(2),
+                },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(14),
+                  maxWidth: '100% !important',
+                  opacity: 0.5,
                 },
               },
             },
@@ -95,20 +121,28 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     margin: `${theme.spacing(2, 0)}`,
 
-    '.vip-million-dollar-club-section': {
-      '.vip-million-dollar-club-wrap': {
+    '.transfer-vip-status-section': {
+      '.transfer-vip-status-wrap': {
         '.landing-simple-banner-wrapper': {
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1.5),
+                minHeight: 'unset',
+                padding: `${theme.spacing(0, 0, 0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(2, 0),
+                  maxWidth: '100% !important',
+                  padding: `${theme.spacing(2.5, 0)} !important`,
+                  position: 'static !important',
+                  left: 'unset !important',
+                  transform: 'none !important',
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(10),
+                  maxWidth: `${theme.spacing(31)} !important`,
+                  position: 'absolute',
+                  right: theme.spacing(0),
+                  bottom: theme.spacing(0),
                 },
               },
             },
@@ -119,20 +153,21 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('sm')]: {
-    '.vip-million-dollar-club-section': {
-      '.vip-million-dollar-club-wrap': {
+    '.transfer-vip-status-section': {
+      '.transfer-vip-status-wrap': {
         '.landing-simple-banner-wrapper': {
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1),
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(1, 0),
+                  padding: `${theme.spacing(2, 0)} !important`,
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(9),
+                  minHeight: `${theme.spacing(10)} !important`,
+                  margin: `${theme.spacing(0)} ${theme.spacing(0)} ${theme.spacing(0)} auto`,
                 },
               },
             },
@@ -143,4 +178,4 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default VIPMillionDollarClubWrapper;
+export default TransferVIPStatusWrapper;

@@ -1,13 +1,12 @@
 import React from 'react';
 import { Box } from '@mui/material';
-import CustomHeading from '../../../../components/Common_UI/CustomHeading/CustomHeading';
-import LandingSimpleBannerSection from '../../../../components/Common_Sections/LandingSimpleBannerSection';
-import vipPageTextContent from '../../constant';
+import CustomHeading from '../../Common_UI/CustomHeading/CustomHeading';
+import LandingSimpleBannerSection from '../LandingSimpleBannerSection';
+import realLifePrizesBannerContent from './constant';
 import RealLifePrizesWrapper from './style';
 
-const RealLifePrizes = () => {
-  const { headingText, titleText, paraText, characterImgSrc, bgImgSrc } =
-    vipPageTextContent.realLifePrizesBannerContent;
+const RealLifePrizesSection = () => {
+  const { headingText, titleText, paraText, characterImgSrc, bgImgSrc } = realLifePrizesBannerContent;
 
   return (
     <RealLifePrizesWrapper className="real-life-prizes-wrapper">
@@ -28,4 +27,4 @@ const RealLifePrizes = () => {
   );
 };
 
-export default RealLifePrizes;
+export default RealLifePrizesSection;

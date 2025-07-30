@@ -167,16 +167,9 @@ const Withdraw = ({ handleClose }) => {
                     })}
                   </Box>
 
-                  <Box
-                    className="currency-amount-text-box"
-                    display="flex"
-                    gap={4}
-                    flexWrap="wrap"
-                    alignItems="flex-start"
-                  >
-                    {/* Min Amount */}
-                    <Box>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                  <Box className="currency-amount-text-wrap">
+                    <Box className="currency-amount-text-box">
+                      <Box className="currency-amount-text-box-inner">
                         <Typography className="sub-label-text">{t('Min')}:</Typography>
                         <Typography className="highlight-danger">
                           {isTransactionLimitLoading ? (
@@ -184,63 +177,62 @@ const Withdraw = ({ handleClose }) => {
                           ) : (
                             transactionLimit?.min_amount || 0
                           )}
+                          <img src={currencyIcon} alt="icon" />
                         </Typography>
-                        <img src={currencyIcon} alt="icon" style={{ width: 14, height: 14 }} />
                       </Box>
+
                       {transactionLimit?.faitEquivalent && (
-                        <Box display="flex" alignItems="center" gap={0.5} mt={0.5}>
-                          <Typography className="highlight-danger" variant="caption">
+                        <Box className="currency-amount-text-box-inner">
+                          <Typography className="highlight-danger" sx={{ marginLeft: 'auto' }}>
                             {isTransactionLimitLoading ? (
                               <CircularProgress size={14} />
                             ) : (
                               transactionLimit?.faitEquivalent
                             )}
-                          </Typography>
-                          <Typography variant="caption" color="error.main">
-                            $
+                            <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                           </Typography>
                         </Box>
                       )}
                     </Box>
 
-                    <Box>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                    <Box className="currency-amount-text-box">
+                      <Box className="currency-amount-text-box-inner">
                         <Typography className="sub-label-text">{t('Available')}:</Typography>
-                        <Typography className="highlight-success">{availableAmount}</Typography>
-                        <img src={currencyIcon} alt="icon" style={{ width: 14, height: 14 }} />
+                        <Typography className="highlight-success">
+                          {availableAmount}
+                          <img src={currencyIcon} alt="icon" />
+                        </Typography>
                       </Box>
+
                       {availableAmountConveted?.estimated_amount && (
-                        <Box display="flex" alignItems="center" gap={0.5} mt={0.5}>
-                          <Typography className="highlight-danger" variant="caption">
+                        <Box className="currency-amount-text-box-inner">
+                          <Typography className="highlight-danger" sx={{ marginLeft: 'auto' }}>
                             {isAvailableAmountConvetedLoading ? (
                               <CircularProgress size={14} />
                             ) : (
                               availableAmountConveted?.estimated_amount
                             )}
-                          </Typography>
-                          <Typography variant="caption" color="error.main">
-                            $
+                            <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                           </Typography>
                         </Box>
                       )}
                     </Box>
 
                     {estimationFees && values.withdrawalAmount && (
-                      <Box>
-                        <Box display="flex" alignItems="center" gap={0.5}>
+                      <Box className="currency-amount-text-box">
+                        <Box className="currency-amount-text-box-inner">
                           <Typography className="sub-label-text">{t('Estimation Fees')}:</Typography>
                           <Typography className="highlight-success">
                             {isEstimationFeesLoading ? <CircularProgress size={16} /> : estimationFees?.fee}
+                            <img src={currencyIcon} alt="icon" />
                           </Typography>
-                          <img src={currencyIcon} alt="icon" style={{ width: 14, height: 14 }} />
                         </Box>
+
                         {estimationFees?.faitEquivalent && (
-                          <Box display="flex" alignItems="center" gap={0.5} mt={0.5}>
-                            <Typography className="highlight-success" variant="caption">
+                          <Box className="currency-amount-text-box-inner">
+                            <Typography className="highlight-success" sx={{ marginLeft: 'auto' }}>
                               {isEstimationFeesLoading ? <CircularProgress size={14} /> : estimationFees.faitEquivalent}
-                            </Typography>
-                            <Typography variant="caption" color="success.main">
-                              $
+                              <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                             </Typography>
                           </Box>
                         )}

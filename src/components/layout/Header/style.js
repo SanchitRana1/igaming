@@ -77,6 +77,69 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
             },
           },
         },
+
+        '.profile-dropdown-progress-box': {
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          position: 'relative',
+
+          '.circle-progress-wrap': {
+            width: '100% !important',
+            height: '100% !important',
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+
+            '.circle-progress-box': {
+              width: '100% !important',
+              height: '100% !important',
+
+              '&.progress-animate': {
+                animation: 'shrinkGrow 1.25s ease-in-out infinite',
+
+                '@keyframes shrinkGrow': {
+                  '0%': {
+                    transform: 'scale(1.1)',
+                  },
+
+                  '50%': {
+                    transform: 'scale(0.9)',
+                  },
+
+                  '100%': {
+                    transform: 'scale(1.1)',
+                  },
+                },
+              },
+
+              '.MuiCircularProgress-root': {
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+
+                '.MuiCircularProgress-svg': {
+                  width: '100% !important',
+                  height: '100% !important',
+                  color: `${theme.palette.caribbeanGreen.main} !important`,
+
+                  '.MuiCircularProgress-circle': {
+                    strokeWidth: '4px',
+                    color: 'inherit',
+                  },
+                },
+              },
+            },
+          },
+
+          '.MuiAvatar-root': {
+            width: 'calc(100% - 8px)',
+            height: 'calc(100% - 8px)',
+          },
+        },
       },
     },
 
@@ -143,7 +206,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
     },
 
     '&.sidenavbar-open': {
-    paddingLeft: theme.spacing(0),
+      paddingLeft: theme.spacing(0),
     },
   },
 

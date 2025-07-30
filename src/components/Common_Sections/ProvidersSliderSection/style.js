@@ -15,13 +15,13 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: theme.spacing(1),
-          marginBottom: theme.spacing(1),
 
           '.heading-text-box': {
             display: 'flex',
             justifyContent: 'flex-start',
             alignItems: 'center',
             gap: theme.spacing(0.75),
+            cursor: 'pointer',
 
             '.icon-box': {
               width: theme.spacing(1.5),
@@ -35,6 +35,7 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
                 width: 'inherit',
                 height: 'inherit',
                 fill: theme.palette.vistaBlue.main,
+                transition: '200ms all ease-in-out',
               },
 
               img: {
@@ -44,6 +45,7 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
                 objectPosition: 'center',
                 filter:
                   'brightness(0) saturate(100%) invert(70%) sepia(7%) saturate(4004%) hue-rotate(188deg) brightness(94%) contrast(85%);',
+                transition: '200ms all ease-in-out',
               },
             },
 
@@ -52,6 +54,24 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
               fontSize: theme.spacing(1.25),
               fontWeight: 600,
               lineHeight: 1.4,
+              transition: '200ms all ease-in-out',
+            },
+
+            '&:hover': {
+              '.icon-box': {
+                svg: {
+                  fill: theme.palette.secondary.main,
+                },
+
+                img: {
+                  filter:
+                    'brightness(0) saturate(100%) invert(96%) sepia(6%) saturate(2756%) hue-rotate(66deg) brightness(97%) contrast(81%)',
+                },
+              },
+
+              '.heading-text': {
+                color: theme.palette.secondary.main,
+              },
             },
           },
 
