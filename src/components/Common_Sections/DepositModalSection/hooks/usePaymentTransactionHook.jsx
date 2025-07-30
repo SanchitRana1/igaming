@@ -110,7 +110,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   };
 
   const handleDeposit = (values) => {
-    if (!ensureProfileComplete()) return;
+    // if (!ensureProfileComplete()) return;
 
     const currencyCode = values?.networkCode || values?.currencyCode;
     if (currencyCode) {

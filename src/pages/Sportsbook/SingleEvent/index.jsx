@@ -2,7 +2,10 @@ import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Box } from '@mui/material';
-import { getSingleEventStart } from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
+import {
+  closeSingleEventSocket,
+  getSingleEventStart,
+} from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import Match from './Match';
 import SingleEventWrapper from './style';
 import Tracker from './Tracker/Tracker';
@@ -19,15 +22,17 @@ const SingleEvent = () => {
   const matchId = urlParams.get('matchId');
   const providerMatchId = urlParams.get('providerMatchId');
   const isLive = urlParams.get('isLive');
-
   useEffect(() => {
     if (!matchId) {
       navigate('/sportsbook');
     } else {
-      // dispatch(closeSingleEventSocket());
       dispatch(getSingleEventStart({ matchId, isLive }));
     }
-    // dispatch(closeSingleEventSocket());
+
+    return () => {
+      dispatch(closeSingleEventSocket());
+    };
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
 
@@ -50,6 +55,7 @@ const SingleEvent = () => {
                       items={[
                         { label: 'Home', href: '/' },
                         { label: 'Sportsbook', href: '/sportsbook' },
+                        { label: 'Market', href: '/sportsbook' },
                       ]}
                     />
                   </BackButtonWrapper>

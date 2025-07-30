@@ -60,7 +60,6 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
 
   useEffect(() => {
     if (singleEvent && singleEvent.matchId) {
-      console.log('Fetching Single Event Data', singleEvent.matchId, isLive);
       dispatch(
         getSingleEventMarketStart({
           matchId: singleEvent.matchId,

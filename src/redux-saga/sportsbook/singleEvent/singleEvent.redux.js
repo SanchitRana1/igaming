@@ -60,7 +60,15 @@ const singleEventSlice = createSlice({
     //     // console.log(error)
     //   }
     // },
-    // closeSingleEventSocket: () => {},
+    // closeSingleEventSocket: () => {},'
+
+    closeSingleEventSocket: (state) => {
+      state.singleEvent = null;
+      state.singleEventMarket = {};
+      state.marketIds = [];
+      state.teams = null;
+    },
+
     getSingleEventMarketStart: (state) => {
       state.marketLoading = true;
       state.marketIds = initialState.marketIds;
