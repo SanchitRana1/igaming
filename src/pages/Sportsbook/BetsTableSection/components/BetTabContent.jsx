@@ -56,7 +56,13 @@ const BetTabContent = () => {
         loading={loading}
         onRowClick={(_, rowIndex) => setSelectedBet(transformed[rowIndex])}
       />
-      {selectedBet && <BetDetailModal bet={selectedBet} onClose={() => setSelectedBet(null)} />}
+      {selectedBet && (
+        <BetDetailModal
+          bet={selectedBet}
+          onClose={() => setSelectedBet(null)}
+          betSlipId={selectedBet?.fullData?.Bets?.[0]?.betslipId}
+        />
+      )}
     </>
   );
 };

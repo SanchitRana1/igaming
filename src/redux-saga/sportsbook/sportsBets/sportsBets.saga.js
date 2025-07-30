@@ -1,6 +1,6 @@
 import { put, takeEvery } from 'redux-saga/effects';
 import { getAllSportsBetsStart, getAllSportsBetsFailure, getAllSportsBetsSuccess } from './sportsBets.redux';
-import getAllSportsBetsService from '../../../network/services/sportsBets.service';
+import { getAllSportsBetsService } from '../../../network/services/sportsBets.service';
 
 function* sportsBetsWatcher() {
   yield takeEvery(getAllSportsBetsStart.type, getSportsBetsWorker);
