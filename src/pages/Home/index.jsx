@@ -21,6 +21,7 @@ import GamesSliderSection from '../../components/Common_Sections/GamesSliderSect
 import SportsSliderSection from '../../components/Common_Sections/SportsSliderSection';
 import LiveIcon from '../../assets/icons/Live';
 import LandingWrapper from './style';
+import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
 
 const Landing = () => {
   const { t } = useTranslation();
@@ -103,6 +104,8 @@ const Landing = () => {
             {/* <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} /> */}
 
             <WinningListSliderSection />
+
+            <RealLifePrizesSection />
 
             {/* Betski Originals */}
             <GamesSliderSection
