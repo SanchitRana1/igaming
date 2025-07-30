@@ -37,6 +37,8 @@ const initialState = {
   quickBetLoading: {},
   oddFormat: ODDS_FORMAT.EU,
   tabValue: 0,
+  currentBetInfo: [],
+  currentBetInfoLoading: false,
 };
 
 const betslipSlice = createSlice({
@@ -388,6 +390,18 @@ const betslipSlice = createSlice({
     setTabValue: (state, action) => {
       state.tabValue = action.payload;
     },
+    getBetInfoStart: (state) => {
+      state.currentBetInfoLoading = true;
+      state.currentBetInfo = [];
+    },
+    getBetInfoSuccess: (state, action) => {
+      state.currentBetInfoLoading = false;
+      state.currentBetInfo = action.payload?.betInfo || [];
+    },
+    getBetInfoFailure: (state) => {
+      state.currentBetInfoLoading = false;
+      state.currentBetInfo = [];
+    },
   },
 });
 
@@ -416,6 +430,9 @@ export const {
   setBetslipOddFormat,
   disableBets,
   setTabValue,
+  getBetInfoStart,
+  getBetInfoSuccess,
+  getBetInfoFailure,
 } = betslipSlice.actions;
 
 export default betslipSlice.reducer;
