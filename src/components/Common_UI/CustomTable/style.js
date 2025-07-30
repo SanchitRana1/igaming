@@ -61,6 +61,12 @@ const TableWrapper = styled(Box)(({ theme }) => ({
             overflow: 'hidden',
           },
 
+          '.img-box': {
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+
           svg: {
             width: 'var(--icon-img-width)',
             height: 'var(--icon-img-width)',

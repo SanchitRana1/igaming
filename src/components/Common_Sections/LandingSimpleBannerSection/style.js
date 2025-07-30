@@ -8,6 +8,9 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
 
       '.landing-simple-banner-box': {
+        '--banner-border-radius': theme.spacing(1),
+        maxHeight: theme.spacing(21.875),
+        borderRadius: 'var(--banner-border-radius)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -22,7 +25,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          borderRadius: theme.spacing(1),
+          borderRadius: 'var(--banner-border-radius)',
           zIndex: -1,
           position: 'absolute',
           left: theme.spacing(0),
@@ -37,6 +40,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           alignItems: 'flex-start',
           flexDirection: 'column',
           gap: theme.spacing(1.25),
+          zIndex: 1,
           padding: theme.spacing(4.5, 0, 2),
 
           '.title-text': {
@@ -44,6 +48,15 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             fontSize: theme.spacing(2.25),
             fontWeight: 600,
             lineHeight: 1.3,
+            textShadow: `0 0 10px rgba(${theme.palette.black.mainOpacity}, 0.5)`,
+          },
+
+          '.subtitle-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(1.25),
+            fontWeight: 400,
+            lineHeight: 1.4,
+            textShadow: `0 0 10px rgba(${theme.palette.black.mainOpacity}, 0.5)`,
           },
 
           '.para-text': {
@@ -51,6 +64,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             fontSize: theme.spacing(0.875),
             fontWeight: 400,
             lineHeight: 1.4,
+            textShadow: `0 0 10px rgba(${theme.palette.black.mainOpacity}, 0.5)`,
           },
 
           button: {
@@ -110,7 +124,6 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             width: '130%',
             aspectRatio: '1/1',
             borderRadius: '100%',
-            display: 'none',
             zIndex: -1,
             filter: 'blur(50px)',
             position: 'absolute',
@@ -169,6 +182,10 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
 
             '.title-text': {
               fontSize: theme.spacing(1.75),
+            },
+
+            '.subtitle-text': {
+              fontSize: theme.spacing(0.875),
             },
 
             button: {

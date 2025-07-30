@@ -26,8 +26,8 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         height: `${theme.spacing(1.5)} !important`,
         padding: `${theme.spacing(0.375)} !important`,
         position: 'absolute !important',
-        top: theme.spacing(0.8),
-        right: theme.spacing(0.8),
+        top: theme.spacing(0.375),
+        right: theme.spacing(0.375),
         transition: '200ms all ease-in-out !important',
 
         svg: {
@@ -41,11 +41,16 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
       },
 
       '.MuiDialogTitle-root': {
+        '--title-text-color': theme.palette.white.main,
         backgroundColor: theme.palette.tertiary.main,
-        color: theme.palette.white.main,
+        color: 'var(--title-text-color)',
         fontSize: theme.spacing(1.25),
         fontWeight: 700,
         lineHeight: 1.4,
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        gap: theme.spacing(0.75),
         padding: theme.spacing(1, 1.25),
 
         '.dialog-title-text': {
@@ -53,6 +58,26 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
           fontSize: 'inherit',
           fontWeight: 'inherit',
           lineHeight: 'inherit',
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          gap: theme.spacing(0.75),
+
+          'svg, img': {
+            width: theme.spacing(1.375),
+            height: theme.spacing(1.375),
+          },
+
+          svg: {
+            fill: 'var(--title-text-color)',
+          },
+
+          img: {
+            objectFit: 'contain',
+            objectPosition: 'center',
+            filter:
+              'brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(307deg) brightness(104%) contrast(103%)',
+          },
         },
 
         '.brand-logo-box': {
@@ -77,12 +102,6 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         display: 'flex',
         flexDirection: 'column',
         overflowY: 'auto',
-      },
-
-      // to be edited
-      '.dialog-title-content': {
-        display: 'flex',
-        gap: theme.spacing(0.625),
       },
 
       '.dialog-auth-bg-img': {

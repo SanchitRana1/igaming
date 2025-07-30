@@ -198,6 +198,10 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
           '.text-box': {
             maxWidth: 'unset',
           },
+
+          '.ranking-progress-card-wrapper': {
+            maxWidth: '100%',
+          },
         },
       },
     },

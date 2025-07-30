@@ -31,7 +31,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
           </Box>
           <Box className="card-text-box">
             <Typography variant="h5" className="welcome-text">
-              Welcome back,{' '}
+              Welcome back{' '}
               <Typography component="span" className="user-name-text">
                 {vipUser && vipUser?.userName}
               </Typography>
