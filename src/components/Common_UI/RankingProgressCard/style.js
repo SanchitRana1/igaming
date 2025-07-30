@@ -1,6 +1,9 @@
 import { Box, styled } from '@mui/material';
 
 const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
+  width: '100%',
+  maxWidth: theme.spacing(32.75),
+
   '.welcome-text-box': {
     width: '100%',
     display: 'flex',
@@ -27,7 +30,6 @@ const RankingProgressCardWrapper = styled(Box)(({ theme }) => ({
 
   '.ranking-progress-card': {
     width: '100%',
-    maxWidth: theme.spacing(32.75),
     height: '100%',
     backgroundColor: theme.palette.tertiary.main,
     borderRadius: theme.spacing(0.75),
