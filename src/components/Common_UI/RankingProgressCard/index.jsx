@@ -49,10 +49,13 @@ const RankingProgressCard = () => {
               <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Icon" />
               {vipUser?.currentVipTier?.name}
             </Typography>
-            <Typography component="span" className="ranking-text">
-              <img src={vipUser?.nextVipTier?.Vip?.imageUrl} alt="Icon" />
-              {vipUser?.nextVipTier?.name}
-            </Typography>
+
+            {vipUser?.nextVipTier && (
+              <Typography component="span" className="ranking-text">
+                <img src={vipUser?.nextVipTier?.Vip?.imageUrl} alt="Icon" />
+                {vipUser?.nextVipTier?.name}
+              </Typography>
+            )}
           </Box>
         </Box>
       </Box>
