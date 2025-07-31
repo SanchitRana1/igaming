@@ -462,16 +462,34 @@ export function makeConnection({
 //   return { tempMarkets, isMarketUpdated };
 // };
 
-export const marketTransformer = (markets) => {
+export const marketTransformer = (matchMarkets, page) => {
+  const rows = matchMarkets?.rows || [];
+  const count = matchMarkets?.count || 0;
+  const pageSize = matchMarkets?.pageSize || 2;
+  console.log(page, 'page');
+  const currentPage = page || 1;
+  const totalPage = Math.ceil(count / pageSize);
+
   const tempMarket = {};
   const marketIds = [];
 
-  for (let marketCount = 0; marketCount < markets.length; marketCount += 1) {
-    const market = markets[marketCount];
+  for (let marketCount = 0; marketCount < rows.length; marketCount += 1) {
+    const market = rows[marketCount];
     tempMarket[market.matchMarketId] = market;
     marketIds.push(market.matchMarketId);
   }
-  return { markets: tempMarket, marketIds };
+
+  return {
+    markets: {
+      matchesData: tempMarket,
+      marketIds,
+      count,
+      pageSize,
+      currentPage,
+      totalPage,
+    },
+    marketIds,
+  };
 };
 
 // export const updateTopAndTournamentEvents = (

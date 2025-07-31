@@ -6,12 +6,13 @@ import { useSelector } from 'react-redux';
 import Market from './Market';
 import { isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
+const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, showLoadMore }) => {
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
-
+  const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
   const getMarkets = () => {
     // if (!Array.isArray(marketIds) || marketIds.length === 0) {
     //   return (
@@ -60,7 +61,16 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds }) => {
       <CircularProgress />
     </Box>
   ) : (
-    getMarkets()
+    <>
+      {getMarkets()}
+      {showLoadMore && (
+        <Box display="flex" justifyContent="center" mt={2}>
+          <CustomButton buttonType="tertiary" onClick={onLoadMore} disabled={isLoadingMoreMarkets}>
+            {isLoadingMoreMarkets ? <CircularProgress size={20} /> : 'Load More'}
+          </CustomButton>
+        </Box>
+      )}
+    </>
   );
 };
 
