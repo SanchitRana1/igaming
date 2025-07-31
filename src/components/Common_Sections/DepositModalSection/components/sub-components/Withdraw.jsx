@@ -15,6 +15,8 @@ import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 import { getTransactionLimitStart } from '../../../../../redux-saga/transactions/transactions.redux';
+import { formatCurrency } from '../../../../../helpers/helper';
+import { CURRENCY_SYMBOL } from '../../../../../utils/constants';
 
 const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -70,9 +72,25 @@ const Withdraw = ({ handleClose }) => {
               <Grid container spacing={1}>
                 <Grid item us={12}>
                   <Box className="currency-dropdown-box">
-                    <Typography component="label" className="label-text">
-                      {t('Withdraw Currency')}
-                    </Typography>
+                    <Box className="withdraw-label-text-wrap">
+                      <Box className="withdraw-label-text-box">
+                        <Box className="withdraw-label-text-box-inner">
+                          <Typography component="label" className="label-text">
+                            {t('Withdraw Currency')}
+                          </Typography>
+                          {isAvailableAmountConvetedLoading ? (
+                            <CircularProgress size={14} />
+                          ) : (
+                            availableAmountConveted?.estimated_amount && (
+                              <Typography className="highlight-success">
+                                {availableAmountConveted?.estimated_amount}
+                                <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
+                              </Typography>
+                            )
+                          )}
+                        </Box>
+                      </Box>
+                    </Box>
                     <CurrencyDropdown
                       btnText="Select Currency"
                       menuItems={currencyOptions}
@@ -142,6 +160,11 @@ const Withdraw = ({ handleClose }) => {
                     inputType="textField"
                     name="withdrawalAmount"
                     inputLabel={t('Withdraw Amount')}
+                    inputSubLabel={
+                      values?.withdrawalAmount
+                        ? `${CURRENCY_SYMBOL.USD} ${formatCurrency(values?.withdrawalAmount, 2)}`
+                        : null
+                    }
                     placeholder={t('Withdraw Amount')}
                     type="number"
                     value={values.withdrawalAmount}

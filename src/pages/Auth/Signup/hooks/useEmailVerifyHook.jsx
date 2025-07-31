@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { setModalContent, verifyEmailStart, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 import { ROUTE_PATHS } from '@routes/routesPath';
+import { openSuccessToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
 const useEmailVerifyHook = () => {
   const { t } = useTranslation();
@@ -38,6 +39,13 @@ const useEmailVerifyHook = () => {
     dispatch(setOpenAuthPopup(true));
     dispatch(setModalContent('Login'));
   };
+
+  useEffect(() => {
+    if (responseMessage?.isEmailVerified && isLoggedIn) {
+      openSuccessToaster({ message: t('emailVerifiedSuccessfully') });
+      handleClose();
+    }
+  }, [responseMessage?.isEmailVerified, isLoggedIn]);
 
   useEffect(() => {
     if (verifyEmailData?.emailVerified) {

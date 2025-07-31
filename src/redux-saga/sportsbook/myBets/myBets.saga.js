@@ -31,7 +31,7 @@ function* cashoutWorker(action) {
       yield put(cashoutSuccess());
       openSuccessToaster('SBhome.CASHOUT_SUCCESS');
       if (window?.location?.href?.includes('/sportsbook/myBets')) {
-        yield put(getMyBetsStart({ page: 1, limit: MY_BETS_TRANSACTION_LIMIT, settlementStatus: BET_FILTER.CASHOUT }));
+        yield put(getMyBetsStart({ page: 1, limit: MY_BETS_TRANSACTION_LIMIT, settlementStatus: BET_FILTER.IN_GAME }));
       }
       openSuccessToaster({ message: data?.msg || 'Cashout Successfully' });
       const isChatBoxOpen = yield select((state) => state.UI.isChatBoxOpen);
