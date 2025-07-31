@@ -20,6 +20,7 @@ const TransferVIPStatusSection = () => {
             characterImgSrc={characterImgSrc}
             bgImgSrc={bgImgSrc}
             bgCircle={bgCircle}
+            onClick={() => window.Intercom('show')}
           />
         </Box>
       </Box>

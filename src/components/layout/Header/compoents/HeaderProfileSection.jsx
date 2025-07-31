@@ -31,6 +31,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { renderProfileMenuList, userData } = useAuthHooks();
   const { isLoggedIn } = useSelector((state) => state.auth);
+  const { vipUser } = useSelector((state) => state?.vip);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [selectedItem, setSelectedItem] = useState();
@@ -68,8 +69,6 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
     navigate('/notifications');
     handleClose();
   };
-
-  const progressValue = 90;
 
   return (
     <Box className="header-profile-wrap">
@@ -169,8 +168,8 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
           buttonContent={
             <Box className="profile-dropdown-progress-box">
               <Box className="circle-progress-wrap">
-                <Box className={`circle-progress-box ${progressValue >= 90 ? 'progress-animate' : ''}`}>
-                  <CircularProgress variant="determinate" value={progressValue} />
+                <Box className={`circle-progress-box ${vipUser?.progress >= 90 ? 'progress-animate' : ''}`}>
+                  <CircularProgress variant="determinate" value={vipUser?.progress} />
                 </Box>
               </Box>
               <Avatar src={userData?.profileImage || profileImg} alt="Profile" />
