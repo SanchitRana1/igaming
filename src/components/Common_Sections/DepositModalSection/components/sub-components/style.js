@@ -95,6 +95,45 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
 
+    '.withdraw-label-text-wrap': {
+      width: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: theme.spacing(0.5),
+      marginTop: theme.spacing(0.25),
+
+      '.withdraw-label-text-box': {
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.25),
+      },
+
+      '.withdraw-label-text-box-inner': {
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: theme.spacing(0.5),
+      },
+      '.highlight, .highlight-danger, .highlight-success, .highlight-warning': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1.2,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: theme.spacing(0.375),
+      },
+      img: {
+        width: theme.spacing(0.875),
+        minWidth: theme.spacing(0.875),
+        height: theme.spacing(0.875),
+        objectFit: 'contain',
+        objectPosition: 'center',
+      },
+    },
+
     '.label-text': {
       color: theme.palette.white.main,
       fontSize: theme.spacing(0.875),
