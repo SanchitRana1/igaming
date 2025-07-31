@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
 // import brandLogoImg from '@stock-images/brand-logo.webp';
-import brandLogoImg from '@stock-images/brand-logo-white.png';
+import brandLogoImg from '@stock-images/brand-logo-white.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import AuthSection from './compoents/AuthSection';

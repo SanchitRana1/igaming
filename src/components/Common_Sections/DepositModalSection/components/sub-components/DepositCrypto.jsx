@@ -103,7 +103,7 @@ const DepositCrypto = ({ handleClose }) => {
               </Box>
 
               <Grid container spacing={1}>
-                {/* <Grid item xs={12}>
+                {/* <Grid item us={12}>
                   <Box className="add-currency-box">
                     <Typography variant="body1" className="add-currency-text">
                       Didn&#39;t see your currency?
@@ -125,7 +125,7 @@ const DepositCrypto = ({ handleClose }) => {
                   </Box>
                 </Grid> */}
 
-                <Grid item xs={12} md={12}>
+                <Grid item us={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
                       {t('Deposit Currency')}
@@ -150,7 +150,7 @@ const DepositCrypto = ({ handleClose }) => {
                 </Grid>
 
                 {networkOptions.length > 0 && (
-                  <Grid item xs={12} md={12}>
+                  <Grid item us={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
                         {t('Choose Coin Network')}
@@ -168,7 +168,7 @@ const DepositCrypto = ({ handleClose }) => {
                   </Grid>
                 )}
 
-                <Grid item xs={12} md={12}>
+                <Grid item us={12}>
                   <Box className="bonus-dropdown-box">
                     <Typography component="label" className="label-text">
                       {t('Choose Your Bonus')}
@@ -190,7 +190,7 @@ const DepositCrypto = ({ handleClose }) => {
                   </Box>
                 </Grid>
 
-                {/* <Grid item xs={12}>
+                {/* <Grid item us={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
                     <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Currency" />
                     <Typography variant="body1" className="text">
@@ -205,21 +205,21 @@ const DepositCrypto = ({ handleClose }) => {
                 </Grid> */}
 
                 {isDepositLoading ? (
-                  <Grid item xs={12}>
+                  <Grid item us={12}>
                     <ThreeDotLoader />
                   </Grid>
                 ) : (
                   values.currencyCode &&
                   payAddress && (
-                    <Grid item xs={12}>
+                    <Grid item us={12}>
                       <Grid container spacing={1}>
-                        <Grid item xs={12} md={3}>
+                        <Grid item us={12} md={3}>
                           <Box className="qr-code-box">
                             <QRCodeSVG value={payAddress} />
                           </Box>
                         </Grid>
 
-                        <Grid item xs={12} md={9}>
+                        <Grid item us={12} md={9}>
                           <Box className="deposit-address-box">
                             <Typography component="label" className="label-text">
                               {t('Deposit Address')}
@@ -240,7 +240,7 @@ const DepositCrypto = ({ handleClose }) => {
                 )}
 
                 {transactionLimit?.currency_from && transactionLimit?.min_amount && (
-                  <Grid item xs={12}>
+                  <Grid item us={12}>
                     <Box className="note-text-box success-box">
                       <ExclamationCircleIcon />
                       {/* <Typography variant="body1" className="text">

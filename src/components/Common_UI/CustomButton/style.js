@@ -8,7 +8,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
   fontFamily: '"Lexend", serif !important',
   fontSize: `${theme.spacing(0.875)} !important`,
   fontWeight: `600 !important`,
-  lineHeight: `1.3 !important`,
+  lineHeight: `1.2 !important`,
   textTransform: 'capitalize !important',
   textDecoration: 'none !important',
   display: 'flex !important',
@@ -34,6 +34,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
 
     'svg, img': {
       width: `${theme.spacing(1)} !important`,
+      minWidth: `${theme.spacing(1)} !important`,
       height: `${theme.spacing(1)} !important`,
       transition: '200ms all ease-in-out !important',
     },
@@ -170,7 +171,8 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
-    padding: `${theme.spacing(0.5, 0.875)} !important`,
+    minHeight: `${theme.spacing(2)} !important`,
+    padding: `${theme.spacing(0.25, 0.875)} !important`,
   },
 
   '&.odds-btn': {
@@ -283,8 +285,8 @@ const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
   transition: '200ms all ease-in-out !important',
 
   'svg, img': {
-    width: `${theme.spacing(1.125)} !important`,
-    height: `${theme.spacing(1.125)} !important`,
+    width: `${theme.spacing(1)} !important`,
+    height: `${theme.spacing(1)} !important`,
     transition: '200ms all ease-in-out !important',
   },
 
@@ -391,6 +393,13 @@ const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
     opacity: `0.5 !important`,
     cursor: 'not-allowed !important',
     pointerEvents: 'all !important',
+  },
+
+  [theme.breakpoints.down('md')]: {
+    width: `${theme.spacing(2)} !important`,
+    minWidth: `${theme.spacing(2)} !important`,
+    height: `${theme.spacing(2)} !important`,
+    padding: `${theme.spacing(0.5)} !important`,
   },
 }));
 

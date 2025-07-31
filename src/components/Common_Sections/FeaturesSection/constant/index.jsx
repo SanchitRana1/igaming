@@ -4,7 +4,7 @@ const featuresContent = [
   {
     titleText: 'Rewards',
     paraText: 'Be the First to Experience Our LatestGames!',
-    btnText: 'Play Now',
+    btnText: 'Claim Now',
     cardImg: `${imgPath}feature-rewards.webp`,
     className: 'feature-card-large',
   },
@@ -24,7 +24,7 @@ const featuresContent = [
   {
     titleText: 'Bonuses',
     paraText: 'Be the First to Experience Our LatestGames!',
-    btnText: 'Enter Now',
+    btnText: 'Claim Now',
     cardImg: `${imgPath}feature-bonuses.webp`,
   },
   {

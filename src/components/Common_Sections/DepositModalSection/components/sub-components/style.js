@@ -17,13 +17,14 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
 
     '.more-currencies-chip': {
       '.img-box': {
-        width: theme.spacing(5),
+        width: 'unset',
+
         img: {
           marginLeft: theme.spacing(0),
           position: 'relative',
 
           '&:not(:last-child)': {
-            marginRight: theme.spacing(0.2),
+            marginRight: theme.spacing(0.25),
           },
 
           '&:nth-child(1)': {
@@ -375,10 +376,76 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     marginTop: theme.spacing(0.25),
   },
 
+  // '.currency-amount-text-wrap': {
+  //   width: '100%',
+  //   backgroundColor: theme.palette.oxfordBlue.main,
+  //   borderRadius: theme.spacing(0.25),
+  //   display: 'flex',
+  //   flexDirection: 'column',
+  //   gap: theme.spacing(0.5),
+  //   padding: theme.spacing(1),
+  //   marginTop: theme.spacing(0.25),
+
+  //   '.currency-amount-text-box': {
+  //     width: '100%',
+  //     display: 'flex',
+  //     flexDirection: 'column',
+  //     gap: theme.spacing(0.25),
+
+  //     '&:not(:last-child)': {
+  //       borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
+  //       paddingBottom: theme.spacing(0.5),
+  //     },
+  //   },
+
+  //   '.currency-amount-text-box-inner': {
+  //     width: '100%',
+  //     display: 'flex',
+  //     justifyContent: 'space-between',
+  //     gap: theme.spacing(0.5),
+  //   },
+
+  //   '.MuiTypography-root': {
+  //     fontSize: theme.spacing(0.875),
+  //     fontWeight: 400,
+  //     lineHeight: 1.2,
+  //     display: 'flex',
+  //     justifyContent: 'center',
+  //     alignItems: 'center',
+  //     gap: theme.spacing(0.375),
+  //   },
+
+  //   '.sub-label-text': {
+  //     color: theme.palette.coolGrey.main,
+  //   },
+
+  //   '.highlight': {
+  //     color: theme.palette.white.main,
+  //   },
+
+  //   '.highlight-danger': {
+  //     color: theme.palette.danger.light,
+  //   },
+
+  //   '.highlight-success': {
+  //     color: theme.palette.success.light,
+  //   },
+
+  //   '.highlight-warning': {
+  //     color: theme.palette.warning.light,
+  //   },
+
+  //   img: {
+  //     width: theme.spacing(0.875),
+  //     minWidth: theme.spacing(0.875),
+  //     height: theme.spacing(0.875),
+  //     objectFit: 'contain',
+  //     objectPosition: 'center',
+  //   },
+  // },
+
   '.currency-amount-text-wrap': {
     width: '100%',
-    backgroundColor: theme.palette.oxfordBlue.main,
-    borderRadius: theme.spacing(0.25),
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(0.5),
@@ -390,35 +457,18 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       display: 'flex',
       flexDirection: 'column',
       gap: theme.spacing(0.25),
-
-      '&:not(:last-child)': {
-        borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
-        paddingBottom: theme.spacing(0.5),
-      },
     },
 
     '.currency-amount-text-box-inner': {
       width: '100%',
       display: 'flex',
-      justifyContent: 'space-between',
+      justifyContent: 'center',
       gap: theme.spacing(0.5),
     },
 
-    '.sub-label-text': {
-      color: theme.palette.coolGrey.main,
+    '.MuiTypography-root': {
       fontSize: theme.spacing(0.875),
-      fontWeight: 500,
-      lineHeight: 1.2,
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      gap: theme.spacing(0.25),
-    },
-
-    '.highlight, .highlight-danger, .highlight-success, .highlight-warning': {
-      color: theme.palette.white.main,
-      fontSize: theme.spacing(0.875),
-      fontWeight: 500,
+      fontWeight: 400,
       lineHeight: 1.2,
       display: 'flex',
       justifyContent: 'center',
@@ -426,16 +476,12 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       gap: theme.spacing(0.375),
     },
 
-    '.highlight-danger': {
-      color: theme.palette.danger.light,
+    '.sub-label-text': {
+      color: theme.palette.coolGrey.main,
     },
 
-    '.highlight-success': {
-      color: theme.palette.success.light,
-    },
-
-    '.highlight-warning': {
-      color: theme.palette.warning.light,
+    '.highlight, .highlight-danger, .highlight-success, .highlight-warning': {
+      color: theme.palette.white.main,
     },
 
     img: {

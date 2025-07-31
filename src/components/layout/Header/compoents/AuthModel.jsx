@@ -6,7 +6,7 @@ import Signup from '@page/Auth/Signup/Signup';
 import DispostWithdraw from '@page/DepositWithdrawModal';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 // import BrandLogo from '@stock-images/brand-logo.webp';
-import BrandLogo from '@stock-images/brand-logo-white.png';
+import BrandLogo from '@stock-images/brand-logo-white.webp';
 import BILogo from '@stock-images/bi-logo.webp';
 import useAuthHooks from '../hooks/useAuthHooks';
 import FiatCurrencyModal from './FiatCurrencyModal';

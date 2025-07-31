@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
 // import TimeDisplay from '../components/TimeDisplay';
 import UserIcon from '../../../../assets/icons/User';
-import UpIcon from '../../../../../public/assets/images/stock-images/Up.svg';
-import DownIcon from '../../../../../public/assets/images/stock-images/Down.svg';
+import UpIcon from '../../../../../public/assets/images/stock-images/Up.webp';
+import DownIcon from '../../../../../public/assets/images/stock-images/Down.webp';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();

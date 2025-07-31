@@ -45,7 +45,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        gap: theme.spacing(0.5),
+        gap: theme.spacing(0.25),
         padding: theme.spacing(0.25),
 
         button: {
@@ -122,15 +122,15 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               transition: '200ms all ease-in-out',
 
               svg: {
-                width: theme.spacing(1.125),
-                height: theme.spacing(1.125),
+                width: theme.spacing(1),
+                height: theme.spacing(1),
                 fill: 'var(--nav-link-color)',
                 transition: '200ms all ease-in-out',
               },
 
               img: {
-                width: theme.spacing(1.125),
-                height: theme.spacing(1.125),
+                width: theme.spacing(1),
+                height: theme.spacing(1),
                 objectFit: 'contain',
                 objectPosition: 'center',
               },
@@ -343,7 +343,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: theme.spacing(0.5),
+          gap: theme.spacing(0.25),
           marginTop: theme.spacing(0.75),
 
           button: {
@@ -486,9 +486,9 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
 
           button: {
             width: '100% !important',
-          }
-        }
-      }
+          },
+        },
+      },
     },
 
     '&.sidenavbar-open': {
