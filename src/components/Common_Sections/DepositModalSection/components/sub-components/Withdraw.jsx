@@ -68,7 +68,7 @@ const Withdraw = ({ handleClose }) => {
           {({ values, setFieldValue, handleChange, handleBlur, setFieldTouched, touched, errors }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
                       {t('Withdraw Currency')}
@@ -91,7 +91,7 @@ const Withdraw = ({ handleClose }) => {
                 </Grid>
 
                 {networkOptions?.length > 0 && (
-                  <Grid item xs={12}>
+                  <Grid item us={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
                         {t('Choose Coin Network')}
@@ -114,7 +114,7 @@ const Withdraw = ({ handleClose }) => {
                   </Grid>
                 )}
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
                     name="withdrawalAddress"
@@ -126,7 +126,7 @@ const Withdraw = ({ handleClose }) => {
                   />
                 </Grid>
 
-                {/* <Grid item xs={12}>
+                {/* <Grid item us={12}>
                   <Box className="note-text-box warning-box">
                     <AlertIcon />
                     <Typography variant="body1" className="text">
@@ -137,7 +137,7 @@ const Withdraw = ({ handleClose }) => {
                   </Box>
                 </Grid> */}
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
                     name="withdrawalAmount"
@@ -193,7 +193,7 @@ const Withdraw = ({ handleClose }) => {
 
                       {transactionLimit?.fiat_equivalent && (
                         <Box className="currency-amount-text-box-inner">
-                          <Typography className="highlight-danger" sx={{ marginLeft: 'auto' }}>
+                          <Typography className="highlight-danger">
                             {isTransactionLimitLoading ? (
                               <CircularProgress size={14} />
                             ) : (
@@ -216,7 +216,7 @@ const Withdraw = ({ handleClose }) => {
 
                       {availableAmountConveted?.estimated_amount && (
                         <Box className="currency-amount-text-box-inner">
-                          <Typography className="highlight-danger" sx={{ marginLeft: 'auto' }}>
+                          <Typography className="highlight-danger">
                             {isAvailableAmountConvetedLoading ? (
                               <CircularProgress size={14} />
                             ) : (
@@ -240,7 +240,7 @@ const Withdraw = ({ handleClose }) => {
 
                         {estimationFees?.faitEquivalent && (
                           <Box className="currency-amount-text-box-inner">
-                            <Typography className="highlight-success" sx={{ marginLeft: 'auto' }}>
+                            <Typography className="highlight-success">
                               {isEstimationFeesLoading ? <CircularProgress size={14} /> : estimationFees.faitEquivalent}
                               <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                             </Typography>
@@ -251,13 +251,13 @@ const Withdraw = ({ handleClose }) => {
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomButton buttonType="primary" type="submit" fullWidth disabled={allCurrenyTypesLoading}>
                     {allCurrenyTypesLoading ? <ThreeDotLoader /> : t('Withdraw')}
                   </CustomButton>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
                     <Typography variant="body1" className="text">

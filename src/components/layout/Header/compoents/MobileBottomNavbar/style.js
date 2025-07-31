@@ -89,6 +89,14 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
             opacity: '0.75',
           },
         },
+
+        '&.highlighted-link': {
+          '--nav-link-color': theme.palette.secondary.main,
+
+          '&.active': {
+            '--nav-link-color': theme.palette.white.main,
+          },
+        },
       },
     },
   },

@@ -55,7 +55,7 @@ const BuyCrypto = () => {
           {({ values, errors, touched, setFieldValue, isValid }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
                     inputLabel="You pay with"
@@ -85,7 +85,7 @@ const BuyCrypto = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
                     inputLabel="Estimate to obtain"
@@ -117,24 +117,27 @@ const BuyCrypto = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
-                  <Box sx={{ borderTop: '1px solid rgb(53, 73, 105)', pt: 1 }}>
+                <Grid item us={12}>
+                  <Box className="currency-amount-text-wrap">
                     <Box className="currency-amount-text-box">
-                      <Typography className="sub-label-text">Estimate Total (incl. fee)</Typography>
-                      <Typography className="sub-label-text highlight">
-                        {values?.amount} {values?.fromCurrencyCode}
-                      </Typography>
-                    </Box>
-                    <Box className="currency-amount-text-box">
-                      <Typography className="sub-label-text">Estimate to obtain</Typography>
-                      <Typography className="sub-label-text highlight-success">
-                        {convertedCryptoAmount} {values?.toCurrencyCode || values?.cryptoCode}
-                      </Typography>
+                      <Box className="currency-amount-text-box-inner">
+                        <Typography className="sub-label-text">Estimate Total (incl. fee)</Typography>
+                        <Typography className="sub-label-text highlight">
+                          {values?.amount} {values?.fromCurrencyCode}
+                        </Typography>
+                      </Box>
+
+                      <Box className="currency-amount-text-box-inner">
+                        <Typography className="sub-label-text">Estimate to obtain</Typography>
+                        <Typography className="sub-label-text highlight-success">
+                          {convertedCryptoAmount} {values?.toCurrencyCode || values?.cryptoCode}
+                        </Typography>
+                      </Box>
                     </Box>
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
                     <Typography variant="body1" className="text">
@@ -143,7 +146,7 @@ const BuyCrypto = () => {
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="checkboxField"
                     checkboxLabel={
@@ -159,7 +162,7 @@ const BuyCrypto = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomButton buttonType="primary" fullWidth type="submit" disabled={!agreed || !isValid}>
                     Buy Crypto
                   </CustomButton>

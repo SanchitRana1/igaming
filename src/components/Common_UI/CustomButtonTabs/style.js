@@ -165,6 +165,19 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
+    '.tabs-box': {
+      '.MuiTabs-root': {
+        minHeight: theme.spacing(2.5),
+        borderRadius: theme.spacing(1.25),
+
+        '.MuiButtonBase-root.MuiTab-root': {
+          minHeight: theme.spacing(2),
+          borderRadius: theme.spacing(1),
+          padding: theme.spacing(0.25, 0.875),
+        },
+      },
+    },
+
     '&.account-tabs-wrapper, &.responsible-gambling-tabs-wrapper': {
       '.tabs-box': {
         flexDirection: 'column',

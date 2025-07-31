@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography, useTheme } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import CurrenciesSection from '@component/Common_Sections/CurrenciesSection';
@@ -6,10 +6,15 @@ import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon
 import footerTextContent from './constant/index';
 import FooterWrapper from './style';
 import useFooterContent from './hooks/useFooterContent';
+import UserProfileModal from '../../Common_UI/UserProfileModal';
 
 const Footer = () => {
   const theme = useTheme();
   const { FormattedCms, footerContent } = useFooterContent();
+
+  const [isProfileOpen, setProfileOpen] = useState(false);
+  const handleOpen = () => setProfileOpen(true);
+  const handleClose = () => setProfileOpen(false);
 
   return (
     <FooterWrapper theme={theme} className="footer-wrapper">
@@ -85,9 +90,10 @@ const Footer = () => {
                   </Typography>
                 ))}
               </Box>
-              <Typography variant="p" className="footer-text">
+              <Typography variant="p" className="footer-text" onClick={handleOpen}>
                 {footerTextContent.copyrightText}
               </Typography>
+              <UserProfileModal open={isProfileOpen} onClose={handleClose} />
             </Box>
           </Box>
         </Box>

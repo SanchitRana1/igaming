@@ -40,18 +40,23 @@ const MobileBottomNavbar = ({
             </Typography>
           </NavLink>
 
-          {/* <Box className="mobile-nav-link" onClick={onBetSlipToggle}> */}
-          <NavLink to="/rewards" className="mobile-nav-link">
+          {/* <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
             <Box component="span" className="icon-box">
-              {/* <BetIcon /> */}
-              <TrophyIcon />,
+              <BetIcon />
             </Box>
             <Typography component="span" className="text">
-              {/* Bets */}
+              Bets
+            </Typography>
+          </Box> */}
+
+          <NavLink to="/rewards" className="mobile-nav-link highlighted-link">
+            <Box component="span" className="icon-box">
+              <TrophyIcon />
+            </Box>
+            <Typography component="span" className="text">
               Rewards
             </Typography>
           </NavLink>
-          {/* </Box> */}
 
           <NavLink to="/sportsbook" className="mobile-nav-link">
             <Box component="span" className="icon-box">

@@ -133,14 +133,10 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                   <Typography component="span" className="label-text">
                     Stake
                   </Typography>
-                  <Box display="flex" alignItems="center" gap={0.5}>
-                    <Typography variant="h6" className="text">
-                      {stake?.toFixed(2)}
-                    </Typography>
-                    {Currency?.symbol && (
-                      <Box component="img" src={Currency.symbol} alt="Currency" sx={{ width: 16, height: 16 }} />
-                    )}
-                  </Box>
+                  <Typography variant="h6" className="text">
+                    {stake?.toFixed(2)}
+                    {Currency?.symbol && <img src={Currency.symbol} alt="Currency" />}
+                  </Typography>
                 </Box>
 
                 <Box className="text-box">
@@ -156,14 +152,10 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                   <Typography component="span" className="label-text">
                     Payout
                   </Typography>
-                  <Box display="flex" alignItems="center" gap={0.5}>
-                    <Typography variant="h6" className="text">
-                      {(stake * price).toFixed(2)}
-                    </Typography>
-                    {Currency?.symbol && (
-                      <Box component="img" src={Currency.symbol} alt="Currency" sx={{ width: 16, height: 16 }} />
-                    )}
-                  </Box>
+                  <Typography variant="h6" className="text">
+                    {(stake * price).toFixed(2)}
+                    {Currency?.symbol && <img src={Currency.symbol} alt="Currency" />}
+                  </Typography>
                 </Box>
               </Box>
             </Box>
