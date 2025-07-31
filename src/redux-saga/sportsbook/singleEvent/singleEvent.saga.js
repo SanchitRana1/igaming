@@ -8,6 +8,7 @@ import {
   getSingleEventMarketSuccess,
   getSingleEventMarketFailure,
   selectMarketCategory,
+  loadMoreMarketsStart,
 } from './singleEvent.redux';
 import { getEventMarketService, singleEventService } from '../../../network/services/sportsbook.service';
 // import { compareInString } from '../../../helpers/helper';
@@ -16,6 +17,7 @@ import { marketTransformer } from '../../../helpers/sportsbook-redux-saga-helper
 function* singleEventWatcher() {
   yield takeLatest(getSingleEventStart.type, singleEventWorker);
   yield takeLatest(getSingleEventMarketStart.type, singleEventMarketWorker);
+  yield takeLatest(loadMoreMarketsStart.type, singleEventMarketWorker);
 }
 
 function* singleEventWorker(action) {
@@ -45,13 +47,12 @@ function* singleEventWorker(action) {
 function* singleEventMarketWorker(action) {
   try {
     // const { matchId, sportId, tournamentId, isLive, categoryId } = action.payload;
-    const { matchId, isLive, categoryId } = action.payload;
+    // const { matchId, isLive, categoryId } = action.payload;
     const data = yield getEventMarketService({
-      matchId,
-      isLive,
-      ...(categoryId ? { marketCategoryId: categoryId } : {}),
+      ...action.payload,
+      // ...(categoryId ? { marketCategoryId: categoryId } : {}),
     });
-    const { markets, marketIds } = marketTransformer(data?.matchesData?.matchMarkets || []);
+    const { markets, marketIds } = marketTransformer(data?.matchesData?.matchMarkets || [], action.payload.page || 1);
     yield put(getSingleEventMarketSuccess({ markets, marketIds, teams: data?.matchesData?.teams }));
 
     // if (data) {
