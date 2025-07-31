@@ -71,7 +71,7 @@ const WithDrawFiat = () => {
               <Form>
                 <Grid container spacing={1}>
                   {/* Currency Dropdown */}
-                  <Grid item xs={12}>
+                  <Grid item us={12}>
                     <Box className="currency-dropdown-box">
                       <Typography component="label" className="label-text">
                         withdraw Currency
@@ -91,7 +91,7 @@ const WithDrawFiat = () => {
                     </Box>
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid item us={12}>
                     <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
                       <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Bonus" />
                       <Typography variant="body1" className="text">
@@ -101,7 +101,7 @@ const WithDrawFiat = () => {
                     </Box>
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid item us={12}>
                     <Box className="currency-dropdown-box">
                       {selectedSolutionId ? (
                         <CustomTextField
@@ -133,7 +133,7 @@ const WithDrawFiat = () => {
                   </Grid>
 
                   {selectedSolutionId && (
-                    <Grid item xs={12}>
+                    <Grid item us={12}>
                       <CustomButton buttonType="primary" type="submit" disabled={isWithDrawFiatLoading} fullWidth>
                         {isWithDrawFiatLoading ? 'Processing...' : 'Continue to Withdraw'}
                       </CustomButton>

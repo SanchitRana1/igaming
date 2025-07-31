@@ -117,6 +117,8 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
               },
 
               '.MuiCircularProgress-root': {
+                width: '100% !important',
+                height: '100% !important',
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
@@ -156,8 +158,8 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
 
           '.MuiButton-icon': {
             img: {
-              width: `${theme.spacing(1.25)} !important`,
-              height: `${theme.spacing(1.25)} !important`,
+              width: `${theme.spacing(1)} !important`,
+              height: `${theme.spacing(1)} !important`,
             },
           },
         },

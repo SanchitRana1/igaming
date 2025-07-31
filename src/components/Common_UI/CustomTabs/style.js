@@ -24,8 +24,8 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         transition: '200ms all ease-in-out',
 
         '.icon-box': {
-          width: theme.spacing(1.125),
-          height: theme.spacing(1.125),
+          width: theme.spacing(1),
+          height: theme.spacing(1),
           position: 'relative',
 
           svg: {
@@ -219,6 +219,19 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
+    '.tabs-box': {
+      '.MuiTabs-root': {
+        minHeight: theme.spacing(2.5),
+        borderRadius: theme.spacing(1.25),
+
+        '.MuiButtonBase-root.MuiTab-root': {
+          minHeight: theme.spacing(2),
+          borderRadius: theme.spacing(1),
+          padding: theme.spacing(0.25, 0.875),
+        },
+      },
+    },
+
     '&.account-tabs-wrapper, &.responsible-gambling-tabs-wrapper': {
       '.tabs-box': {
         flexDirection: 'column',

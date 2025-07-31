@@ -93,14 +93,14 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 className="btn-grp-box"
               >
                 <CustomButton
+                  buttonType={location.pathname.includes('/casino') ? 'secondary' : 'tertiary'}
                   onClick={handleCasinoRedirection}
-                  className={location.pathname.includes('/casino') ? 'active' : ''}
                 >
                   Casino
                 </CustomButton>
                 <CustomButton
+                  buttonType={location.pathname.includes('/sportsbook') ? 'secondary' : 'tertiary'}
                   onClick={handleSportRedirection}
-                  className={location.pathname.includes('/sportsbook') ? 'active' : ''}
                 >
                   Sports
                 </CustomButton>

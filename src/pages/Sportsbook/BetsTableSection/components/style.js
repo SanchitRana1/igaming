@@ -37,12 +37,20 @@ const BetDetailModalWrapper = styled(Box)(({ theme }) => ({
           gap: theme.spacing(0.5),
           marginBottom: theme.spacing(0.25),
 
-          svg: {
-            width: theme.spacing(1),
-            height: theme.spacing(1),
-            fill: theme.palette.white.main,
+          'svg, img': {
+            width: theme.spacing(1.5),
+            height: theme.spacing(1.5),
             cursor: 'pointer',
             transition: '200ms all ease-in-out',
+          },
+
+          svg: {
+            fill: theme.palette.white.main,
+          },
+
+          img: {
+            objectFit: 'contain',
+            objectPosition: 'center',
           },
         },
 
@@ -63,8 +71,8 @@ const BetDetailModalWrapper = styled(Box)(({ theme }) => ({
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
-      gap: theme.spacing(0.75),
-      padding: theme.spacing(0.75),
+      gap: theme.spacing(1),
+      padding: theme.spacing(1),
 
       '.text-box': {
         flexGrow: '1',
@@ -72,7 +80,7 @@ const BetDetailModalWrapper = styled(Box)(({ theme }) => ({
         '.label-text': {
           color: theme.palette.vistaBlue.main,
           fontSize: theme.spacing(0.75),
-          fontWeight: 500,
+          fontWeight: 400,
           lineHeight: 1.4,
           display: 'block',
           marginBottom: theme.spacing(0.25),
@@ -81,8 +89,26 @@ const BetDetailModalWrapper = styled(Box)(({ theme }) => ({
         '.text': {
           color: theme.palette.white.main,
           fontSize: theme.spacing(0.875),
-          fontWeight: 600,
+          fontWeight: 500,
           lineHeight: 1.4,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          gap: theme.spacing(0.5),
+
+          'svg, img': {
+            width: theme.spacing(1),
+            height: theme.spacing(1),
+          },
+
+          svg: {
+            fill: theme.palette.white.main,
+          },
+
+          img: {
+            objectFit: 'contain',
+            objectPosition: 'center',
+          },
         },
       },
     },
