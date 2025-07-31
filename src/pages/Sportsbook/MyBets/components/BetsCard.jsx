@@ -9,6 +9,19 @@ import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
 import i18n from '../../../../translation';
 
 dayjs.extend(localizedFormat);
+const calculateCashoutAmount = (bet, stake) => {
+  const currentOdds = bet?.outcome?.odd;
+  const initialOdds = bet?.price;
+  const decimalPercentage = 10 / 100;
+
+  if (!currentOdds || !initialOdds || !stake) return 0;
+
+  const baseValue = (currentOdds * stake) / initialOdds;
+  const fee = decimalPercentage * baseValue;
+  const formattedPayoutValue = baseValue - fee;
+
+  return Number(formattedPayoutValue.toFixed(9));
+};
 
 const BetsCard = ({
   openCashoutModal,
@@ -181,7 +194,11 @@ const BetsCard = ({
                 handleCashout(transaction.betslipId);
               }}
             >
-              Cashout
+              Cashout{' '}
+              {Number(
+                transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+              ).toFixed(3)}{' '}
+              {transaction.currency}
             </CustomButton>
           </Box>
         </Box>

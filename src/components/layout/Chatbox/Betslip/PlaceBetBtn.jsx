@@ -3,9 +3,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { placeBetStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
-import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
+// import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import useAuthHooks from '../../Header/hooks/useAuthHooks';
+import { setOpenAuthPopup } from '../../../../redux-saga/auth/auth.redux';
 
 const PlaceBetBtn = () => {
   const dispatch = useDispatch();
@@ -16,7 +17,7 @@ const PlaceBetBtn = () => {
 
   const handlePlaceBet = () => {
     if (!isLoggedIn) {
-      dispatch(toggleLoginModal());
+      dispatch(setOpenAuthPopup(true));
       return;
     }
     dispatch(placeBetStart());
