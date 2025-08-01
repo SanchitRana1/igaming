@@ -103,14 +103,17 @@ const Home = () => {
     () =>
       formattedGames.length > 0 ? (
         formattedGames.map((games, index) => (
-          <GameShowsTabContent
-            key={index}
-            games={games}
-            categoryId={Number(games?.gameCategoryId)}
-            handleFavouriteGame={handleFavouriteGame}
-            onGamePlayRedirect={onGamePlayRedirect}
-            isLoggedIn={isLoggedIn}
-          />
+          <>
+            <GameShowsTabContent
+              key={index}
+              games={games}
+              categoryId={Number(games?.gameCategoryId)}
+              handleFavouriteGame={handleFavouriteGame}
+              onGamePlayRedirect={onGamePlayRedirect}
+              isLoggedIn={isLoggedIn}
+            />
+            {games?.gameSubCategoryId === 56 && <ProvidersSliderSection />}
+          </>
         ))
       ) : (
         <DataNotFound label={t('No Games Available')} />
@@ -167,7 +170,7 @@ const Home = () => {
 
             <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
-            <ProvidersSliderSection />
+            {/* <ProvidersSliderSection /> */}
 
             <BetsTableSection />
             {/* <LiveCasinoBets/> */}

@@ -4,6 +4,7 @@ import { useMediaQuery, useTheme } from '@mui/material';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import useBets from '../hooks/useBets';
 import BetDetailModal from './BetDetailsModal';
+import UserProfileModal from '../../../../components/Common_UI/UserProfileModal';
 
 const getInitials = (name) =>
   name
@@ -43,8 +44,16 @@ const BetTabContent = ({ bets }) => {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const transformed = useMemo(() => transformSimpleBets(bets, isMobile), [bets]);
+  const [selectedProfileUser, setSelectedProfileUser] = useState(null);
 
   const { columns, data } = useBets({ betData: transformed });
+  const [isProfileOpen, setProfileOpen] = useState(false);
+  const handleClose = () => setProfileOpen(false);
+
+  const handleOpenProfile = (user) => {
+    setSelectedProfileUser(user);
+    setProfileOpen(true);
+  };
 
   return (
     <>
@@ -54,15 +63,19 @@ const BetTabContent = ({ bets }) => {
         columns={columns}
         data={data}
         loading={loading}
-        onRowClick={(_, rowIndex) => setSelectedBet(transformed[rowIndex])}
+        onRowClick={(_, rowIndex) => {
+          setSelectedBet(transformed[rowIndex]);
+        }}
       />
       {selectedBet && (
         <BetDetailModal
           bet={selectedBet}
           onClose={() => setSelectedBet(null)}
           betSlipId={selectedBet?.fullData?.Bets?.[0]?.betslipId}
+          onProfileClick={handleOpenProfile}
         />
       )}
+      <UserProfileModal open={isProfileOpen} onClose={handleClose} user={selectedProfileUser} />
     </>
   );
 };

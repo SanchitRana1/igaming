@@ -8,7 +8,10 @@ import { useTranslation } from 'react-i18next';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
 import UploadIcon from '@assets/icons/Upload';
 import OutcomePrice from '../shared/OutcomePrice';
-import { getCashoutStart } from '../../../redux-saga/sportsbook/myBets/myBets.redux';
+import {
+  cashoutStart,
+  // getCashoutStart
+} from '../../../redux-saga/sportsbook/myBets/myBets.redux';
 import CashoutBtn from './CashoutBtn';
 import { BET_FILTER, BET_STATUS, DATE_FORMAT } from '../../../utils/constants';
 import { checkIs2Column, getOddName } from '../../../helpers/sportsBookHelper';
@@ -23,14 +26,22 @@ import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFoun
 const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
 const TransactionRow = ({ type, date, setDate }) => {
-  const { loading, transactions } = useSelector((state) => state.sportsbook.myBets);
+  const { loading, transactions, cashoutLoading } = useSelector((state) => state.sportsbook.myBets);
   // const { date, setDate } = useTransactions();
   const { i18n, t } = useTranslation();
   const dispatch = useDispatch();
+  const [slipId, setSlipId] = useState('');
+  const [confirmCashout, setConfirmCashout] = useState(false);
 
-  const handleCashout = (betslipId) => {
+  const handleCashout = (betslipId, cashOutAmount) => {
     if (betslipId) {
-      dispatch(getCashoutStart({ betslipId }));
+      setSlipId(betslipId);
+      if (confirmCashout) {
+        dispatch(cashoutStart({ betslipId, cashOutAmount, feedProvider: '1' }));
+        setConfirmCashout(false);
+      } else {
+        setConfirmCashout(true);
+      }
     }
   };
 
@@ -94,7 +105,14 @@ const TransactionRow = ({ type, date, setDate }) => {
             <Grid container spacing={{ sm: 1, us: 0.5 }}>
               {transactions.map((transaction) => (
                 <Grid item md={6} xs={12} us={12}>
-                  <BetsCard openCashoutModal={handleOpen} transaction={transaction} handleCashout={handleCashout} />
+                  <BetsCard
+                    openCashoutModal={handleOpen}
+                    transaction={transaction}
+                    handleCashout={handleCashout}
+                    cashoutLoading={cashoutLoading}
+                    slipId={slipId}
+                    confirmCashout={confirmCashout}
+                  />
                 </Grid>
               ))}
             </Grid>

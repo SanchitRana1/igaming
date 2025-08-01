@@ -9,7 +9,7 @@ import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import DollarCircleIcon from '../../../assets/icons/Dollar-Circle';
 import UserProfileModalWrapper from './style';
 
-const UserProfileModal = ({ open, onClose }) => {
+const UserProfileModal = ({ open, onClose, user }) => {
   console.log();
 
   return (
@@ -32,7 +32,7 @@ const UserProfileModal = ({ open, onClose }) => {
 
             <Box className="text-box">
               <Typography variant="h6" className="username-text">
-                Bamanb123
+                {user?.userName}
               </Typography>
               <Typography component="span" className="level-text">
                 <img src={LevelImg} alt="Level" />

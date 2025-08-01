@@ -1,9 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Typography, Card } from '@mui/material';
+import { Box, Typography, Card, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
-import { getCashoutStart, getMyBetsStart, startPoll } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
+import {
+  cashoutStart,
+  // getCashoutStart,
+  getMyBetsStart,
+  startPoll,
+} from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 import { BET_STATUS, BET_SETTLEMENT_STATUS } from '../../../../utils/constants';
 import { compareInString } from '../../../../helpers/helper';
 import { checkIs2Column, getOddName } from '../../../../helpers/sportsBookHelper';
@@ -18,7 +23,6 @@ const calculateCashoutAmount = (bet, stake) => {
   const currentOdds = bet?.outcome?.odd;
   const initialOdds = bet?.price;
   const decimalPercentage = 10 / 100;
-
   if (!currentOdds || !initialOdds || !stake) return 0;
 
   const baseValue = (currentOdds * stake) / initialOdds;
@@ -30,16 +34,22 @@ const calculateCashoutAmount = (bet, stake) => {
 
 const OpenBets = () => {
   const dispatch = useDispatch();
-  const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading, clearedOpenBets } = useSelector(
-    (state) => state.sportsbook.myBets
-  );
+  const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading, clearedOpenBets, cashoutLoading } =
+    useSelector((state) => state.sportsbook.myBets);
   const { t } = useTranslation();
   const page = useRef(0);
   const observerTarget = useRef(null);
-
-  const handleCashout = (betslipId) => {
+  const [slipId, setSlipId] = useState('');
+  const [confirmCashout, setConfirmCashout] = useState(false);
+  const handleCashout = (betslipId, cashOutAmount) => {
     if (betslipId) {
-      dispatch(getCashoutStart({ betslipId }));
+      setSlipId(betslipId);
+      if (confirmCashout) {
+        dispatch(cashoutStart({ betslipId, cashOutAmount, feedProvider: '1' }));
+        setConfirmCashout(false);
+      } else {
+        setConfirmCashout(true);
+      }
     }
   };
 
@@ -242,12 +252,59 @@ const OpenBets = () => {
               </Box>
 
               {transaction?.settlementStatus === 'in_game' && (
-                <CustomButton buttonType="secondary" fullWidth onClick={() => handleCashout(transaction?.betslipId)}>
-                  {Number(
-                    transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-                  ).toFixed(9)}{' '}
+                <CustomButton
+                  buttonType="secondary"
+                  fullWidth
+                  onClick={() =>
+                    handleCashout(
+                      transaction?.betslipId,
+                      Number(
+                        transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                      ).toFixed(9)
+                    )
+                  }
+                >
+                  {/* {`${(transaction?.betslipId === slipId && confirmCashout)} ? Confirm cashout` :
+                    Number(
+                      transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                    ).toFixed(9)}{' '}
                   &nbsp;
-                  {transaction.currency}
+                  {transaction.currency} */}
+                  {/* {transaction?.betslipId === slipId && confirmCashout ? (
+                    <>
+                      Confirm cashout:{' '}
+                      {Number(
+                        transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                      ).toFixed(9)}{' '}
+                      {transaction.currency}
+
+                    </>
+                  ) : (
+                    <>
+                      {transaction?.betslipId === slipId && cashoutLoading ? (
+                        <CircularProgress size={16} />
+                      ) : (
+                        <>
+                          {Number(
+                            transaction?.cashoutAmount ??
+                            calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                          ).toFixed(9)}{' '}
+                          {transaction.currency}
+                        </>
+                      )}
+                    </>
+                  )} */}
+                  {transaction?.betslipId === slipId && confirmCashout ? (
+                    `Confirm cashout: ${Number(
+                      transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                    ).toFixed(9)} ${transaction.currency}`
+                  ) : transaction?.betslipId === slipId && cashoutLoading ? (
+                    <CircularProgress size={16} />
+                  ) : (
+                    `${Number(
+                      transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                    ).toFixed(9)} ${transaction.currency}`
+                  )}
                 </CustomButton>
               )}
             </Box>

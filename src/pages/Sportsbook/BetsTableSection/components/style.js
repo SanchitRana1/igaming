@@ -33,6 +33,7 @@ const BetDetailModalWrapper = styled(Box)(({ theme }) => ({
           lineHeight: 1.4,
           display: 'flex',
           justifyContent: 'flex-start',
+          cursor: 'pointer',
           alignItems: 'center',
           gap: theme.spacing(0.5),
           marginBottom: theme.spacing(0.25),
