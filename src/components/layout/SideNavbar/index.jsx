@@ -32,17 +32,24 @@ const slideVariants = {
 const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' }) => {
   const theme = useTheme();
   const { t } = useTranslation();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
   const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const { isLoggedIn } = useSelector((state) => state.auth);
   const location = useLocation();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const navigate = useNavigate();
   const { handleOpen } = useAuthHooks();
 
   const handleClickSideNavbarOpen = () => {
-    setIsSideNavbarOpen(!isSideNavbarOpen);
+    setIsSideNavbarOpen((prev) => !prev);
+  };
+  const handleRouteClick = (path) => {
+    if (isMobile) {
+      handleClickSideNavbarOpen();
+    }
+    navigate(path);
   };
   const handleOtherClick = (link) => {
     if (link === 'Support') window.Intercom('show');
@@ -226,10 +233,10 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
               {isSideNavbarOpen ? (
                 <>
-                  <Box className="race-wrap" onClick={() => navigate('/weekly-races')}>
+                  <Box className="race-wrap" onClick={() => handleRouteClick('/weekly-races')}>
                     <RaceSection title="Weekly Race" amount="10000" />
                   </Box>
-                  <Box className="race-wrap" onClick={() => navigate('/monthly-races')}>
+                  <Box className="race-wrap" onClick={() => handleRouteClick('/monthly-races')}>
                     <RaceSection title="Monthly Race" amount="150000" />
                   </Box>
 
@@ -251,7 +258,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           e.preventDefault();
                           handleOpen('Login');
                         } else {
-                          navigate(link.route);
+                          handleRouteClick(link.route);
                         }
                       }}
                       sx={{ cursor: 'pointer' }}
@@ -279,7 +286,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               </Box>
 
               {location.pathname.includes('/sportsbook') ? (
-                <SportsBookSidebar isSideNavbarOpen={isSideNavbarOpen} />
+                <SportsBookSidebar isSideNavbarOpen={isSideNavbarOpen} setIsSideNavbarOpen={setIsSideNavbarOpen} />
               ) : (
                 <>
                   {casinoGamesTab.map((category, idx) => (
