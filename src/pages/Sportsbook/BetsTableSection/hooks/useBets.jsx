@@ -53,14 +53,17 @@ const useBets = ({ betData }) => {
           case 'username':
             val = bet?.username || '-';
             break;
-          case 'stake':
+          case 'stake': {
+            const formattedStake = formatCurrency(bet?.stake, bet?.stake > 0 ? 5 : 2);
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={bet?.Currency?.symbol} alt="currency" />
-                <Typography component="span">{formatCurrency(bet?.stake?.toFixed(2) || '0.00', 5)}</Typography>
+                {/* <Typography component="span">{formatCurrency(bet?.stake?.toFixed(2) || '0.00', 5)}</Typography> */}
+                <Typography component="span">{formattedStake}</Typography>
               </Box>
             );
             break;
+          }
           case 'payout':
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
@@ -85,7 +88,11 @@ const useBets = ({ betData }) => {
           el.mapTo === 'username' ? (
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
-                {bet?.profileImage ? <img src={bet?.profileImage} alt="User" /> : <UserIcon />}
+                {bet?.fullData?.User?.VipTier?.Vip?.imageUrl ? (
+                  <img src={bet?.fullData?.User?.VipTier?.Vip?.imageUrl} alt="User" />
+                ) : (
+                  <UserIcon />
+                )}
               </Box>
               <Typography textAlign={el?.alignment}>{val}</Typography>
             </Box>

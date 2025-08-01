@@ -19,7 +19,7 @@ import BetIcon from '../../../../assets/icons/Bet';
 import BetDetailModalWrapper from './style';
 import { getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 
-const BetDetailModal = ({ bet, onClose, betSlipId }) => {
+const BetDetailModal = ({ bet, onClose, betSlipId, onProfileClick }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
   const { i18n } = useTranslation();
   const bets = useSelector(
@@ -118,7 +118,15 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 <Avatar src={profileImage || ''}>{!profileImage && <UserIcon fontSize="inherit" />}</Avatar>
 
                 <Box className="text-box">
-                  <Typography variant="h6" className="username-text">
+                  <Typography
+                    variant="h6"
+                    className="username-text"
+                    onClick={() => {
+                      if (onProfileClick) {
+                        onProfileClick(bet.fullData?.User);
+                      }
+                    }}
+                  >
                     {username}
                     <CopyIcon onClick={handleClick} />
                   </Typography>

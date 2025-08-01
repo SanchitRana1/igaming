@@ -124,13 +124,13 @@ const useBets = ({ betData }) => {
             const amount = winObj?.amount ?? 0;
             const wager = betObj?.amount ?? 0;
             // const newAmount = multiplierVal === 0 ? wager : (multiplierVal > 0 && multiplierVal < 1) ? (wager - amount ): amount
-            const newAmount = amount === 0 ? wager : amount < wager ? amount - wager : amount;
+            const newAmount = amount === 0 ? 0 - wager : amount < wager ? amount - wager : amount;
             const formattedAmount = formatCurrency(newAmount, newAmount > 0 ? 5 : 2);
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={betObj?.currencySymbol} alt="currency" />
                 <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
-                  {amount > 0 ? formattedAmount : -formattedAmount}
+                  {formattedAmount}
                 </Typography>
               </Box>
             );
