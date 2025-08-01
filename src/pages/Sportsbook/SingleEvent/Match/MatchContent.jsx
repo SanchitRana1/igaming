@@ -28,6 +28,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const marketLoading = useSelector((state) => state.sportsbook.singleEvent.marketLoading);
   const currentPage = useSelector((s) => s.sportsbook.singleEvent.singleMarketCurrentPage);
   const totalPage = useSelector((s) => s.sportsbook.singleEvent.singleMarketTotalPage);
+  const selectedMarketCategory = useSelector((s) => s.sportsbook.singleEvent.selectedMarketCategory);
 
   const [matchDetails, setMatchDetails] = useState(null);
   const [matchMarket, setMatchMarket] = useState({
@@ -100,12 +101,12 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         sportId: matchDetails.sportId,
         tournamentId: matchDetails.tournamentId,
         isLive: compareInString(singleEvent.status, '1'),
-        categoryId: 'All',
+        categoryId: selectedMarketCategory || 'All',
         page: currentPage + 1,
         pageSize: 10,
       })
     );
-  }, [dispatch, matchDetails, currentPage, totalPage, singleEvent?.status]);
+  }, [dispatch, matchDetails, currentPage, totalPage, singleEvent?.status, selectedMarketCategory]);
 
   // Handle incoming socket messages
   const socketHandler = useCallback(
