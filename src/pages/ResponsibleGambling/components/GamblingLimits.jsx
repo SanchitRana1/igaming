@@ -5,7 +5,6 @@ import ResponsibleGamblingContentCard from '@component/Common_UI/ResponsibleGamb
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
-import currencyIcon from '@stock-images/currency-usd-img.webp';
 import responsibleGamblingTextContent from './constant';
 import useResponsibleGambling from '../hooks/useResponsibleGambling';
 import validationSchema from '../schema';
@@ -82,7 +81,7 @@ const GamblingLimits = () => {
                       endAdornment: (
                         <InputAdornment position="end">
                           <Box className="icon-box">
-                            <img src={currencyIcon} alt="Currency" />
+                            {/* <img src='/assets/images/stock-images/currency-usd-img.webp' alt="Currency" /> */}
                           </Box>
                         </InputAdornment>
                       ),

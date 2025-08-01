@@ -24,7 +24,7 @@ export const getDepositService = (payload) =>
     },
   });
 export const getTransactionLimitService = (payload) =>
-  axiosInstanceService(METHOD_TYPES.get, `payment/getMinAmount`, payload, {
+  axiosInstanceService(METHOD_TYPES.get, `payment/getWithdrawMinAmount`, payload, {
     server: microServices.SERVICE_URL_1,
     params: payload,
     cacheConfigs: {

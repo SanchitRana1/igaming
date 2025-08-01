@@ -175,7 +175,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    dispatch(getTransactionLimitStart({ fromcurrencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
@@ -201,7 +201,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    dispatch(getTransactionLimitStart({ fromcurrencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
 
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
     await setFieldValue('currencyCode', currencyCode, false);
@@ -214,7 +214,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     if (!currentCode || currentCode === values?.networkCode) return;
     setFieldValue('networkCode', currentCode);
     dispatch(depositStart({ currencyCode: currentCode }));
-    dispatch(getTransactionLimitStart({ fromcurrencyCode: currentCode }));
+    dispatch(getTransactionLimitStart({ currencyCode: currentCode }));
   };
 
   const NumberFieldValidation = (event) => {
@@ -246,7 +246,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const handleTipCurrency = async (currencyCode, setFieldValue) => {
     if (currencyCode === selectedCurrency) return;
-    // dispatch(getTransactionLimitStart({ fromcurrencyCode: currencyCode }));
+    // dispatch(getTransactionLimitStart({ currencyCode: currencyCode }));
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
   };

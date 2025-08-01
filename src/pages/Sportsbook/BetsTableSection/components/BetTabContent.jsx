@@ -36,8 +36,8 @@ const transformSimpleBets = (betslipList, isMobile) =>
     };
   });
 
-const BetTabContent = () => {
-  const { bets, loading } = useSelector((state) => state.sportsbook.sportsBets);
+const BetTabContent = ({ bets }) => {
+  const { loading } = useSelector((state) => state.sportsbook.sportsBets);
   const [selectedBet, setSelectedBet] = useState(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));

@@ -124,7 +124,7 @@ const Withdraw = ({ handleClose }) => {
                           if (!option.value || option.value === values?.networkCode) return;
                           getActualAmount(option, values);
 
-                          dispatch(getTransactionLimitStart({ fromcurrencyCode: option.value }));
+                          dispatch(getTransactionLimitStart({ currencyCode: option.value }));
                         }}
                       />
                       {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}
@@ -205,11 +205,7 @@ const Withdraw = ({ handleClose }) => {
                       <Box className="currency-amount-text-box-inner">
                         <Typography className="sub-label-text">{t('Min')}:</Typography>
                         <Typography className="highlight-danger">
-                          {isTransactionLimitLoading ? (
-                            <CircularProgress size={16} />
-                          ) : (
-                            transactionLimit?.min_amount || 0
-                          )}
+                          {isTransactionLimitLoading ? <CircularProgress size={16} /> : transactionLimit?.result || 0}
                           <img src={currencyIcon} alt="icon" />
                         </Typography>
                       </Box>
