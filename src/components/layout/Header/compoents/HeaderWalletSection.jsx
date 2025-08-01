@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { Box, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import useWalletHooks from '../hooks/useHeaderWallet';
@@ -7,6 +7,7 @@ import { formatCurrency } from '../../../../helpers/helper';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import SearchIcon from '../../../../assets/icons/Search';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
+import WalletIcon from '../../../../assets/icons/Wallet';
 
 const HeaderWalletSection = ({ onDepositClick }) => {
   const theme = useTheme();
@@ -28,6 +29,16 @@ const HeaderWalletSection = ({ onDepositClick }) => {
   const handleClick = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
 
+  const walletAmountRef = useRef(null);
+  const [isWideAmount, setIsWideAmount] = useState(false);
+
+  useEffect(() => {
+    if (walletAmountRef.current) {
+      const width = walletAmountRef.current.offsetWidth;
+      setIsWideAmount(width > 56);
+    }
+  }, [activeWallet, displayInFiat]);
+
   return (
     <Box className="header-wallet-wrap">
       {!getWalletsLoading && (
@@ -44,10 +55,19 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               )
             }
           >
-            {displayInFiat
-              ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-              : formatCurrency(activeWallet?.totalAmount)}
+            <Typography
+              component="span"
+              className={`wallet-amount ${isWideAmount ? 'text-ellipsis' : ''}`}
+              ref={walletAmountRef}
+            >
+              {displayInFiat
+                ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
+                : formatCurrency(activeWallet?.totalAmount)}
+            </Typography>
             <ChevronDownIcon className="dropdown-icon" />
+            <Box className="icon-box">
+              <WalletIcon />
+            </Box>
           </CustomButton>
 
           <CustomMenu

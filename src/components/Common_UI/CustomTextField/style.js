@@ -31,6 +31,10 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
         lineHeight: 1.4,
         marginLeft: 'auto',
 
+        '&.white-text': {
+          color: theme.palette.white.main,
+        },
+
         '.highlight-text': {
           color: theme.palette.success.light,
           fontSize: theme.spacing(0.875),

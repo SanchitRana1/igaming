@@ -41,22 +41,22 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
         position: 'relative',
         transition: '200ms all ease-in-out',
 
-        '&::before': {
-          content: "''",
-          width: '65%',
-          background: `linear-gradient(${theme.palette.secondary.main}, ${theme.palette.primary.main})`,
-          borderRadius: theme.spacing(1),
-          aspectRatio: '1/1',
-          zIndex: '-1',
-          opacity: '0',
-          pointerEvents: 'none',
-          filter: 'blur(10px)',
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          transition: '200ms all ease-in-out',
-        },
+        // '&::before': {
+        //   content: "''",
+        //   width: '65%',
+        //   background: `linear-gradient(${theme.palette.secondary.main}, ${theme.palette.primary.main})`,
+        //   borderRadius: theme.spacing(1),
+        //   aspectRatio: '1/1',
+        //   zIndex: '-1',
+        //   opacity: '0',
+        //   pointerEvents: 'none',
+        //   filter: 'blur(10px)',
+        //   position: 'absolute',
+        //   top: '50%',
+        //   left: '50%',
+        //   transform: 'translate(-50%, -50%)',
+        //   transition: '200ms all ease-in-out',
+        // },
 
         '.icon-box': {
           width: theme.spacing(1.125),
@@ -85,16 +85,10 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
         },
 
         '&.active': {
-          '&::before': {
-            opacity: '0.75',
-          },
-        },
-
-        '&.highlighted-link': {
           '--nav-link-color': theme.palette.secondary.main,
 
-          '&.active': {
-            '--nav-link-color': theme.palette.white.main,
+          '&::before': {
+            opacity: '0.75',
           },
         },
       },

@@ -1,0 +1,73 @@
+import React, { useState } from 'react';
+import { Box, Typography } from '@mui/material';
+import CustomGameCard from '../../Common_UI/CustomGameCard';
+import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
+import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
+import ChevronUpIcon from '../../../assets/icons/Chevron-Up';
+import GameDetailsWrapper from './style';
+
+const GameDetailsSection = () => {
+  const [isClose, setIsClose] = useState(true);
+
+  const handleClick = () => {
+    setIsClose((prev) => !prev);
+  };
+
+  return (
+    <GameDetailsWrapper className="game-details-wrapper">
+      <Box className="game-details-section">
+        <Box className="game-details-wrap">
+          <Box className={`game-details-box ${isClose ? 'game-details-box-close' : ''}`}>
+            <Box className="game-card-box">
+              <CustomGameCard />
+            </Box>
+
+            <Box className="btn-wrap">
+              <Typography variant="h6" className="game-name">
+                Game Name
+              </Typography>
+              <Box className="btn-box">
+                <CustomButton buttonType="tertiary">Original </CustomButton>
+                <CustomButton buttonType="outlineButton">Shuffle Game</CustomButton>
+                <CustomButton buttonType="outlineButton">Most Popular</CustomButton>
+              </Box>
+
+              <Box className="collapse-btn-box">
+                <CustomButtonIcon buttonType="tertiary" className="collapse-btn" onClick={handleClick}>
+                  {isClose ? <ChevronDownIcon /> : <ChevronUpIcon />}
+                </CustomButtonIcon>
+              </Box>
+            </Box>
+
+            <Box className="text-box">
+              <Typography variant="body1" className="para-text">
+                The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
+                your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional no-cost
+                services to help bring your game to market. For games built on Unreal Engine, engine royalty fees are
+                waived for in-store purchases using Epics payment system. In-app purchases and products using their own
+                payment processor are not exempt from engine royalties.
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
+                your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional no-cost
+                services to help bring your game to market. For games built on Unreal Engine, engine royalty fees are
+                waived for in-store purchases using Epics payment system. In-app purchases and products using their own
+                payment processor are not exempt from engine royalties.
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
+                your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional no-cost
+                services to help bring your game to market. For games built on Unreal Engine, engine royalty fees are
+                waived for in-store purchases using Epics payment system. In-app purchases and products using their own
+                payment processor are not exempt from engine royalties.
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </GameDetailsWrapper>
+  );
+};
+
+export default GameDetailsSection;

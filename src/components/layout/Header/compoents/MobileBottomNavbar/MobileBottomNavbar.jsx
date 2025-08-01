@@ -49,7 +49,7 @@ const MobileBottomNavbar = ({
             </Typography>
           </Box> */}
 
-          <NavLink to="/rewards" className="mobile-nav-link highlighted-link">
+          <NavLink to="/rewards" className="mobile-nav-link">
             <Box component="span" className="icon-box">
               <TrophyIcon />
             </Box>

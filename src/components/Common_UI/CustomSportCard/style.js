@@ -165,10 +165,15 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
           padding: `${theme.spacing(0.5, 0.75)} !important`,
 
           span: {
+            width: '100%',
             color: theme.palette.white.main,
             fontSize: theme.spacing(0.875),
             fontWeight: 500,
             lineHeight: 1,
+            textAlign: 'left',
+            whiteSpace: 'nowrap',
+            textOverflow: 'ellipsis',
+            overflow: 'hidden',
 
             '&.odds-value-text': {
               color: theme.palette.secondary.main,

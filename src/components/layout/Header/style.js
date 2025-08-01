@@ -38,6 +38,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
     '.brand-logo-box': {
       width: '100%',
       maxWidth: theme.spacing(7.125),
+      minWidth: theme.spacing(3.875),
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
@@ -154,12 +155,39 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       '.wallet-dropdown-box': {
         '.base-btn': {
           paddingLeft: `${theme.spacing(0.625)} !important`,
-          paddingRight: `${theme.spacing(0.625)} !important`,
+          paddingRight: `${theme.spacing(0)} !important`,
+
+          '.wallet-amount': {
+            fontSize: theme.spacing(0.875),
+            fontWeight: 600,
+            lineHeight: 1.2,
+            display: 'block',
+          },
 
           '.MuiButton-icon': {
             img: {
               width: `${theme.spacing(1)} !important`,
               height: `${theme.spacing(1)} !important`,
+            },
+          },
+
+          '.icon-box': {
+            minHeight: theme.spacing(2.5),
+            backgroundColor: theme.palette.secondary.main,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: theme.spacing(0, 0.625),
+            margin: theme.spacing(-0.625, 0, -0.625, 0.625),
+
+            'svg, img': {
+              width: theme.spacing(1),
+              height: theme.spacing(1),
+              transition: '200ms all ease-in-out',
+            },
+
+            svg: {
+              fill: `${theme.palette.oxfordBlue.main} !important`,
             },
           },
         },
@@ -203,7 +231,22 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.header-wallet-wrap': {
-        marginLeft: 'auto',
+        '.wallet-dropdown-box': {
+          '.base-btn': {
+            paddingLeft: `${theme.spacing(0.5)} !important`,
+
+            '.icon-box': {
+              minHeight: theme.spacing(2),
+              padding: theme.spacing(0, 0.5),
+              margin: theme.spacing(-0.5, 0, -0.5, 0.5),
+
+              'svg, img': {
+                width: theme.spacing(0.875),
+                height: theme.spacing(0.875),
+              },
+            },
+          },
+        },
       },
     },
 
@@ -224,6 +267,21 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
     '.header-wrap': {
       '.brand-logo-box': {
         maxWidth: theme.spacing(4),
+      },
+
+      '.header-wallet-wrap': {
+        '.wallet-dropdown-box': {
+          '.base-btn': {
+            '.wallet-amount': {
+              '&.text-ellipsis': {
+                width: theme.spacing(3.5),
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+                overflow: 'hidden',
+              },
+            },
+          },
+        },
       },
     },
   },

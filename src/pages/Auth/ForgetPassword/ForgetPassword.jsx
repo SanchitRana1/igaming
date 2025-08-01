@@ -17,17 +17,15 @@ const ForgetPassword = () => {
     <AuthFormWrapper>
       <Box className="auth-form-box auth-forgot-password-form-box">
         {success?.isMailSent ? (
-          <Box>
-            <Typography sx={{ color: '#fff', textAlign: 'center', fontSize: '0.875rem' }}>
+          <Box className="text-box">
+            <Typography variant="body1" className="para-text">
               {t('emailSentSuccessfullyToResetPassword')}
             </Typography>
-            <Typography
-              sx={{ color: 'rgba(255,255,255,0.7)', textAlign: 'center', fontSize: '0.75rem', marginTop: '0.5rem' }}
-            >
+            <Typography variant="body1" className="para-text para-text-grey">
               {t('linkWillExpire', { time: success?.tokenExpireTime })}
             </Typography>
 
-            <Box className="btn-box" sx={{ mb: '0 !important' }}>
+            <Box className="btn-box">
               <CustomButton buttonType="primary" fullWidth onClick={closePopup}>
                 {t('ok')}
               </CustomButton>

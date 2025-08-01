@@ -160,6 +160,10 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
         lineHeight: 1.4,
         marginLeft: 'auto',
 
+        '&.white-text': {
+          color: theme.palette.white.main,
+        },
+
         '.highlight-text': {
           color: theme.palette.success.light,
           fontSize: theme.spacing(0.875),
@@ -529,6 +533,47 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       height: theme.spacing(0.875),
       objectFit: 'contain',
       objectPosition: 'center',
+    },
+  },
+
+  '.withdraw-amount-text-wrap': {
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(0.5),
+    padding: theme.spacing(1),
+    marginTop: theme.spacing(0.25),
+
+    '.withdraw-amount-text-box': {
+      width: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: theme.spacing(0.5),
+    },
+
+    '.withdraw-amount-text-box-inner': {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'center',
+      gap: theme.spacing(0.5),
+    },
+
+    '.MuiTypography-root': {
+      fontSize: theme.spacing(0.875),
+      fontWeight: 500,
+      lineHeight: 1.2,
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: theme.spacing(0.375),
+    },
+
+    '.label-text': {
+      color: theme.palette.coolGrey.main,
+    },
+
+    '.text': {
+      color: theme.palette.white.main,
     },
   },
 

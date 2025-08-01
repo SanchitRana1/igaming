@@ -1,13 +1,13 @@
 import React from 'react';
-import { Box, Grid, Stack, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { Form, Formik } from 'formik';
-import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
 import { resetForgetPasswordInitialValues, resetForgetPasswordSchema } from './schema';
 import useResetForgetPasswordHooks from './hooks/useResetForgetPasswordHooks';
+import AuthFormWrapper from '../style';
 
 const ResetForgetPassword = () => {
   const {
@@ -32,79 +32,78 @@ const ResetForgetPassword = () => {
         </Typography>
       }
     >
-      {resetForgetPasswordData ? (
-        <>
-          {responseMessage?.isResetPasswordSuccess && (
+      <AuthFormWrapper>
+        <Box className="auth-form-box auth-forgot-password-form-box">
+          {resetForgetPasswordData ? (
             <>
-              <Typography>{t('passwordChangedSuccessfully')}</Typography>
-              <Typography>{t('wantLogin')}</Typography>
-              <Box className="btn-box">
-                <CustomButton buttonType="primary" fullWidth onClick={handleLoginPopup}>
-                  {t('login')}
-                </CustomButton>
-              </Box>
+              {responseMessage?.isResetPasswordSuccess && (
+                <Box className="text-box">
+                  <Typography variant="h6" className="title-text">
+                    {t('passwordChangedSuccessfully')}
+                  </Typography>
+                  <Typography variant="body1" className="para-text">
+                    {t('wantLogin')} ?
+                  </Typography>
+                  <Box className="btn-box">
+                    <CustomButton buttonType="primary" fullWidth onClick={handleLoginPopup}>
+                      {t('login')}
+                    </CustomButton>
+                  </Box>
+                </Box>
+              )}
+              {responseMessage?.isTokenExpired && (
+                <Box className="text-box">
+                  <Typography variant="body1" className="para-text">
+                    {t('linkExpired')}
+                  </Typography>
+                  <Box className="btn-box">
+                    <CustomButton buttonType="primary" fullWidth onClick={handleClose}>
+                      {t('ok')}
+                    </CustomButton>
+                  </Box>
+                </Box>
+              )}
             </>
-          )}
-          {responseMessage?.isTokenExpired && (
-            <>
-              <Typography>{t('linkExpired')}</Typography>
-              <Box className="btn-box">
-                <CustomButton buttonType="primary" fullWidth onClick={handleClose}>
-                  {t('ok')}
-                </CustomButton>
-              </Box>
-            </>
-          )}
-        </>
-      ) : (
-        <Stack spacing={2.5}>
-          <Formik
-            enableReinitialize
-            initialValues={resetForgetPasswordInitialValues}
-            validationSchema={resetForgetPasswordSchema}
-            onSubmit={handelResetForgetPassword}
-          >
-            {({ values, handleChange, handleBlur }) => (
-              <Form autoComplete="off">
-                <AccountContentCard
-                  title={t('changePassword')}
-                  cardActions={
-                    <CustomButton buttonType="primary" type="submit" disabled={resetForgetPasswordLoader}>
+          ) : (
+            <Formik
+              enableReinitialize
+              initialValues={resetForgetPasswordInitialValues}
+              validationSchema={resetForgetPasswordSchema}
+              onSubmit={handelResetForgetPassword}
+            >
+              {({ values, handleChange, handleBlur }) => (
+                <Form autoComplete="off">
+                  <CustomTextField
+                    inputType="passwordField"
+                    placeholder={t('enterText', { name: t('newPassword') })}
+                    inputLabel={t('newPassword')}
+                    name="password"
+                    value={values?.password}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  />
+
+                  <CustomTextField
+                    inputType="passwordField"
+                    placeholder={t('enterText', { name: t('confirmPassword') })}
+                    inputLabel={t('confirmPassword')}
+                    name="confirmPassword"
+                    value={values?.confirmPassword}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  />
+
+                  <Box className="btn-box">
+                    <CustomButton buttonType="primary" fullWidth type="submit" disabled={resetForgetPasswordLoader}>
                       {resetForgetPasswordLoader ? <ThreeDotLoader /> : t('save')}
                     </CustomButton>
-                  }
-                >
-                  <Grid container spacing={1.5}>
-                    <Grid item xs={12}>
-                      <CustomTextField
-                        inputType="passwordField"
-                        placeholder={t('enterText', { name: t('newPassword') })}
-                        inputLabel={t('newPassword')}
-                        name="password"
-                        value={values?.password}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                      />
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <CustomTextField
-                        inputType="passwordField"
-                        placeholder={t('enterText', { name: t('confirmPassword') })}
-                        inputLabel={t('confirmPassword')}
-                        name="confirmPassword"
-                        value={values?.confirmPassword}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                      />
-                    </Grid>
-                  </Grid>
-                </AccountContentCard>
-              </Form>
-            )}
-          </Formik>
-        </Stack>
-      )}
+                  </Box>
+                </Form>
+              )}
+            </Formik>
+          )}
+        </Box>
+      </AuthFormWrapper>
     </CustomModalDialog>
   );
 };

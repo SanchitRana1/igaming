@@ -14,6 +14,7 @@ import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 import { resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
 import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
 import { RESTRICTED_PROVIDERS } from '../GamesTabContent/constant';
+import GameDetailsSection from '../../../../../components/Common_Sections/GameDetailsSection';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -122,13 +123,13 @@ const GameContainer = () => {
   }, []);
 
   useEffect(() => {
-    const element = document.getElementById('game-container')
-    if (subCategoryId === '53' && !isFullScreen  && isMobileScreen) {
-      element.style.minHeight = 'calc(100vh - 250px)'
+    const element = document.getElementById('game-container');
+    if (subCategoryId === '53' && !isFullScreen && isMobileScreen) {
+      element.style.minHeight = 'calc(100vh - 250px)';
       setIframeHeigth((prev) => (prev < 1 ? '100%' : prev + 2));
     } else {
-      element.style.minHeight = 'calc(100vh - 130px)'
-      setIframeHeigth('100%')
+      element.style.minHeight = 'calc(100vh - 130px)';
+      setIframeHeigth('100%');
     }
   }, [subCategoryId, isFullScreen, isMobileScreen]);
 
@@ -150,74 +151,78 @@ const GameContainer = () => {
   //     )
   //   }
   return (
-    <Box className="game-container" id="game-container">
-      {loading ||
-        (!iframeLoaded && (
-          <Box className="game-loader">
-            <SBLoader />
-          </Box>
-        ))}
-      <Box className="iframe-container" ref={iframeRef}>
-        {!gameData?.launch_url && error ? (
-          <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
-            {error || 'This game is currently unavailable'}
-          </Typography>
-        ) : (
-          <iframe
-          src={gameData?.launch_url}
-            title={t('casino')}
-            width="100%"
-            height={subCategoryId === '53' && !isFullScreen  && isMobileScreen ? iframeHeigth : '100%'}
-            style={{ display: iframeLoaded ? 'block' : 'none', border: 'none' }}
-            onLoad={() => setIframeLoaded(true)}
-          />
-        )}
-      </Box>
-      {!error && (
-        <Box className="game-action-container">
-          <CustomButtonIcon className="close-btn" onClick={fullScreenHandler}>
-            <FullscreenIcon />
-          </CustomButtonIcon>
-          <CustomButtonIcon
-            className="close-btn"
-            onClick={() => {
-              dispatch(getUserWalletsStart());
-              navigate('/casino', { replace: true });
-            }}
-          >
-            <CloseXIcon />
-          </CustomButtonIcon>
+    <>
+      <Box className="game-container" id="game-container">
+        {loading ||
+          (!iframeLoaded && (
+            <Box className="game-loader">
+              <SBLoader />
+            </Box>
+          ))}
+        <Box className="iframe-container" ref={iframeRef}>
+          {!gameData?.launch_url && error ? (
+            <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
+              {error || 'This game is currently unavailable'}
+            </Typography>
+          ) : (
+            <iframe
+              src={gameData?.launch_url}
+              title={t('casino')}
+              width="100%"
+              height={subCategoryId === '53' && !isFullScreen && isMobileScreen ? iframeHeigth : '100%'}
+              style={{ display: iframeLoaded ? 'block' : 'none', border: 'none' }}
+              onLoad={() => setIframeLoaded(true)}
+            />
+          )}
         </Box>
-      )}
-      <CustomModalDialog
-        open={showConfirm}
-        onClose={() => {
-          navigate(-1, { replace: true });
-        }}
-        dialogTitleContent="Please select a game play mode!"
-      >
-        <Grid sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Grid sx={4} md={4} lg={4}>
-            <Button
-              type="button"
-              className="btn btn-secondary text-uppercase w-100"
-              onClick={() => handleGamePlay(true)}
+        {!error && (
+          <Box className="game-action-container">
+            <CustomButtonIcon className="close-btn" onClick={fullScreenHandler}>
+              <FullscreenIcon />
+            </CustomButtonIcon>
+            <CustomButtonIcon
+              className="close-btn"
+              onClick={() => {
+                dispatch(getUserWalletsStart());
+                navigate('/casino', { replace: true });
+              }}
             >
-              Demo
-            </Button>
+              <CloseXIcon />
+            </CustomButtonIcon>
+          </Box>
+        )}
+        <CustomModalDialog
+          open={showConfirm}
+          onClose={() => {
+            navigate(-1, { replace: true });
+          }}
+          dialogTitleContent="Please select a game play mode!"
+        >
+          <Grid sx={{ display: 'flex', justifyContent: 'space-around' }}>
+            <Grid sx={4} md={4} lg={4}>
+              <Button
+                type="button"
+                className="btn btn-secondary text-uppercase w-100"
+                onClick={() => handleGamePlay(true)}
+              >
+                Demo
+              </Button>
+            </Grid>
+            <Grid sx={4} md={4} lg={4}>
+              <Button
+                type="button"
+                className="btn btn-secondary text-uppercase w-100"
+                onClick={() => handleGamePlay(false)}
+              >
+                Real
+              </Button>
+            </Grid>
           </Grid>
-          <Grid sx={4} md={4} lg={4}>
-            <Button
-              type="button"
-              className="btn btn-secondary text-uppercase w-100"
-              onClick={() => handleGamePlay(false)}
-            >
-              Real
-            </Button>
-          </Grid>
-        </Grid>
-      </CustomModalDialog>
-    </Box>
+        </CustomModalDialog>
+      </Box>
+
+      <GameDetailsSection />
+    </>
   );
 };
 
