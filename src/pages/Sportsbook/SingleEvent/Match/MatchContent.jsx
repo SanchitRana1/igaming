@@ -13,6 +13,7 @@ import {
   getSingleEventMarketStart,
   selectMarketCategory,
   loadMoreMarketsStart,
+  marketTabChangeLoadingStart,
 } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import { singleEventdisableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -60,7 +61,6 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     if (!singleEventMarket || Object.keys(singleEventMarket).length === 0) return;
 
     setMatchDetails(singleEvent);
-
     setMatchMarket((prev) => {
       const newMarkets = { ...prev.markets, ...singleEventMarket };
 
@@ -250,6 +250,8 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
 
   const handleCategoryChange = (index, value) => {
     if (!matchDetails) return;
+    dispatch(marketTabChangeLoadingStart());
+    setMatchMarket((current) => ({ ...current, markets: {}, marketIds }));
 
     if (value === 'All') {
       dispatch(
@@ -258,6 +260,9 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           sportId: matchDetails.sportId,
           tournamentId: matchDetails.tournamentId,
           isLive,
+          categoryId: 'All',
+          page: 1,
+          pageSize: 10,
         })
       );
       dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
@@ -273,6 +278,8 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           tournamentId: matchDetails.tournamentId,
           isLive,
           categoryId: selectedCategory.marketCategoryId,
+          page: 1,
+          pageSize: 10,
         })
       );
       dispatch(selectMarketCategory({ categoryId: selectedCategory.marketCategoryId, isLive }));

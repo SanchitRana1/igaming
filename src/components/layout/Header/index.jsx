@@ -100,7 +100,8 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           if (data?.balance || data?.payload?.balance || data?.payload?.amount || data?.payload?.totalBalance) {
             const walletData = userWalletsRef.current?.filter(
               (info) =>
-                info?.Currency?.code === data?.payload?.currencyId || info?.Currency?.id === data?.payload.currencyId
+                info?.Currency?.code === data?.payload?.currencyId ||
+                info?.Currency?.id === Number(data?.payload.currencyId)
             );
             if (walletData?.length > 0) {
               dispatch(

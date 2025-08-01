@@ -1,10 +1,10 @@
 import React from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
+import { useSelector } from 'react-redux';
 import BetsTableWrapper from './style';
 import BetTabContent from './components/BetTabContent';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import useTransactions from './hooks/useTransactions';
-import HighRollerBets from './components/HighRollerBets';
 import LuckyBets from './components/LuckyBets';
 import MyBets from './components/MyBets';
 
@@ -12,13 +12,14 @@ const BetsTableSection = () => {
   const { activeTab, linkTabs, handleTabChange } = useTransactions();
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const { bets, highrollerBets } = useSelector((state) => state.sportsbook.sportsBets);
   const linkTabPanels = [
     {
-      content: <BetTabContent />,
+      content: <BetTabContent type="latestBets" bets={bets} />,
       value: 0,
     },
     {
-      content: <HighRollerBets />,
+      content: <BetTabContent type="highrollerBets" bets={highrollerBets} />,
       value: 1,
     },
     {

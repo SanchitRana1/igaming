@@ -10,6 +10,7 @@ const initialState = {
   marketLoading: false,
   isLoadingMoreMarkets: false,
   selectedMarketCategory: 0,
+  marketTabChangeLoading: false,
   marketIds: [],
   teams: null,
   singleMarketTotalPage: 1,
@@ -51,6 +52,7 @@ const singleEventSlice = createSlice({
 
     loadMoreMarketsStart: (state) => {
       state.isLoadingMoreMarkets = true;
+      state.marketTabChangeLoading = false;
     },
 
     getSingleEventMarketSuccess: (state, action) => {
@@ -69,15 +71,21 @@ const singleEventSlice = createSlice({
       state.singleMarketTotalPage = Number(totalPage);
       state.marketIds = action.payload.marketIds;
       state.teams = action.payload.teams;
+      state.marketTabChangeLoading = false;
     },
 
     getSingleEventMarketFailure: (state) => {
       state.marketLoading = false;
       state.isLoadingMoreMarkets = false;
+      state.marketTabChangeLoading = false;
     },
 
     selectMarketCategory: (state, action) => {
       state.selectedMarketCategory = action.payload?.categoryId;
+    },
+    marketTabChangeLoadingStart: (state) => {
+      state.marketTabChangeLoading = true;
+      state.singleEventMarket = {};
     },
   },
 });
@@ -92,6 +100,7 @@ export const {
   getSingleEventMarketFailure,
   loadMoreMarketsStart,
   selectMarketCategory,
+  marketTabChangeLoadingStart,
 } = singleEventSlice.actions;
 
 export default singleEventSlice.reducer;
