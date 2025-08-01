@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Avatar, Box, CircularProgress, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
@@ -31,6 +31,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { renderProfileMenuList, userData } = useAuthHooks();
   const { isLoggedIn } = useSelector((state) => state.auth);
+  const { vipUser } = useSelector((state) => state?.vip);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [selectedItem, setSelectedItem] = useState();
@@ -164,7 +165,16 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
       <Box className="profile-dropdown-box">
         <CustomMenuDropdown
           buttonMode="customButtonIcon"
-          buttonContent={<Avatar src={userData?.profileImage || profileImg} alt="Profile" />}
+          buttonContent={
+            <Box className="profile-dropdown-progress-box">
+              <Box className="circle-progress-wrap">
+                <Box className={`circle-progress-box ${vipUser?.progress >= 90 ? 'progress-animate' : ''}`}>
+                  <CircularProgress variant="determinate" value={vipUser?.progress} />
+                </Box>
+              </Box>
+              <Avatar src={userData?.profileImage || profileImg} alt="Profile" />
+            </Box>
+          }
           menuItems={renderProfileMenuList}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}

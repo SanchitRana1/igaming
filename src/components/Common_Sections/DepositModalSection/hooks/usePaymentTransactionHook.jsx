@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-
+import { debounce } from 'lodash';
 import {
   fetchAllCurrencyStart,
   depositStart,
@@ -55,7 +55,6 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const [networkOptions, setNetworkOptions] = useState([]);
   const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
-  const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === withdrawCurrency);
 
   const currencyOptions =
     allCurrencyTypes
@@ -127,6 +126,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const handleWithdrawSubmit = (values) => {
     if (!ensureProfileComplete()) return;
     const params = {
+      primaryCurrencyCode: values?.currencyCode || withdrawCurrency,
       cryptoCurrencyCode: values?.networkCode || withdrawCurrency,
       withdrawalAddress: values?.withdrawalAddress || '',
       withdrawalAmount: values?.withdrawalAmount || '',
@@ -151,6 +151,12 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
       );
     }
   };
+  const debouncedGetActualAmount = useCallback(
+    debounce((amount, currentValues) => {
+      getActualAmount('', { ...currentValues, withdrawalAmount: amount });
+    }, 500),
+    [getActualAmount]
+  );
 
   const getNetworkOptionsByCurrencyCode = (currencyCode) => {
     const selected = allCurrencyTypes?.find((c) => c.code === currencyCode);
@@ -165,6 +171,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
     if (currencyCode === selectedCurrency) return;
+    const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currencyCode);
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
@@ -286,6 +293,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     availableAmountConveted,
     setNetworkWithdrawCurrency,
     withdrawNetworkCurrency,
+    debouncedGetActualAmount,
     dispatch,
   };
 };

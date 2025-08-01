@@ -9,16 +9,19 @@ import landingPageTextContent from './constant';
 import useLandingHooks from './hooks/useLandingHooks';
 import WinningListSliderSection from '../../components/Common_Sections/WinningListSliderSection';
 import LandingBannerSliderSection from '../../components/Common_Sections/LandingBannerSliderSection';
+import FeaturesSection from '../../components/Common_Sections/FeaturesSection';
+import PayOptionsSection from '../../components/Common_Sections/PayOptionsSection';
+import TransferVIPStatusSection from '../../components/Common_Sections/TransferVIPStatusSection';
 // import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
 import BetsTableSection from '../Casino/BetsTableSection';
 import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
 import { getQueryParam } from '../../helpers/helper';
 import { getCasinoGamesStart } from '../../redux-saga/casino/allGames/allGames.redux';
 import GamesSliderSection from '../../components/Common_Sections/GamesSliderSection';
-import RealLifePrizes from '../VIP/components/RealLifePrizes';
 import SportsSliderSection from '../../components/Common_Sections/SportsSliderSection';
 import LiveIcon from '../../assets/icons/Live';
 import LandingWrapper from './style';
+import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
 
 const Landing = () => {
   const { t } = useTranslation();
@@ -102,7 +105,7 @@ const Landing = () => {
 
             <WinningListSliderSection />
 
-            <RealLifePrizes />
+            <RealLifePrizesSection />
 
             {/* Betski Originals */}
             <GamesSliderSection
@@ -113,6 +116,9 @@ const Landing = () => {
               onGamePlayRedirect={onGamePlayRedirect}
               isLoggedIn={isLoggedIn}
             />
+
+            <FeaturesSection />
+
             {/* {homeGames.map((games, index) => (
               <GamesSliderSection
                 key={index}
@@ -124,13 +130,6 @@ const Landing = () => {
               />
             ))} */}
 
-            {/* Live Sports */}
-            <SportsSliderSection
-              headingIcon={<LiveIcon />}
-              headingText={t('Live Sports')}
-              sports={landingPageTextContent.sportsMockData}
-            />
-
             {/* Live Casino */}
             <GamesSliderSection
               key={homeGames?.[1]}
@@ -140,6 +139,17 @@ const Landing = () => {
               onGamePlayRedirect={onGamePlayRedirect}
               isLoggedIn={isLoggedIn}
             />
+
+            {/* Live Sports */}
+            <SportsSliderSection
+              headingIcon={<LiveIcon />}
+              headingText={t('Live Sports')}
+              sports={landingPageTextContent.sportsMockData}
+            />
+
+            <TransferVIPStatusSection />
+
+            <PayOptionsSection />
 
             {/* <GamesSliderSection   
             // key={index}

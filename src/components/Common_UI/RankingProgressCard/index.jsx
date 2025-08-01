@@ -13,36 +13,50 @@ const RankingProgressCard = () => {
 
   return (
     <RankingProgressCardWrapper className="ranking-progress-card-wrapper">
-      <Box className="header-box">
-        <Typography variant="h6" className="header-text">
-          Ranking Progress
+      <Box className="welcome-text-box">
+        <Typography variant="h5" className="welcome-text">
+          Welcome{' '}
+          <Typography component="span" className="user-name-text">
+            {vipUser && vipUser?.userName}
+          </Typography>
         </Typography>
       </Box>
-      <Box className="body-box">
-        <Box className="progress-text-box">
-          <Typography component="span" className="wagered-text">
-            {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'} /{' '}
-            <Typography component="span">{formatCurrency(vipUser?.nextVipTier?.minWagerAmount)} </Typography>{' '}
-            <Typography component="div" className="chip-text">
-              Wagered
-            </Typography>
-          </Typography>
-          <Typography component="span" className="progress-text">
-            {Number(vipUser?.progress).toFixed(2)}%
+
+      <Box className="ranking-progress-card">
+        <Box className="header-box">
+          <Typography variant="h6" className="header-text">
+            Ranking Progress
           </Typography>
         </Box>
+        <Box className="body-box">
+          <Box className="progress-text-box">
+            <Typography component="span" className="wagered-text">
+              {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'} /{' '}
+              <Typography component="span">{formatCurrency(vipUser?.nextVipTier?.minWagerAmount)} </Typography>{' '}
+              <Typography component="div" className="chip-text">
+                Wagered
+              </Typography>
+            </Typography>
+            <Typography component="span" className="progress-text">
+              {Number(vipUser?.progress).toFixed(2)}%
+            </Typography>
+          </Box>
 
-        <CustomLinearProgress value={Number(formattedProgress).toFixed(2)} />
+          <CustomLinearProgress value={Number(formattedProgress).toFixed(2)} />
 
-        <Box className="ranking-text-box">
-          <Typography component="span" className="text">
-            <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Icon" />
-            {vipUser?.currentVipTier?.name}
-          </Typography>
-          <Typography component="span" className="ranking-text">
-            <img src={vipUser?.nextVipTier?.Vip?.imageUrl} alt="Icon" />
-            {vipUser?.nextVipTier?.name}
-          </Typography>
+          <Box className="ranking-text-box">
+            <Typography component="span" className="text">
+              <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Icon" />
+              {vipUser?.currentVipTier?.name}
+            </Typography>
+
+            {vipUser?.nextVipTier && (
+              <Typography component="span" className="ranking-text">
+                <img src={vipUser?.nextVipTier?.Vip?.imageUrl} alt="Icon" />
+                {vipUser?.nextVipTier?.name}
+              </Typography>
+            )}
+          </Box>
         </Box>
       </Box>
     </RankingProgressCardWrapper>

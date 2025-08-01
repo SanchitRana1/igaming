@@ -30,7 +30,7 @@ const TableWrapper = styled(Box)(({ theme }) => ({
 
         '.MuiTableCell-root': {
           '--text-color': theme.palette.white.main,
-          '--icon-img-width': theme.spacing(1.25),
+          '--icon-img-width': theme.spacing(1.125),
           borderBottom: 0,
           color: 'var(--text-color)',
           fontSize: theme.spacing(0.875),
@@ -59,6 +59,12 @@ const TableWrapper = styled(Box)(({ theme }) => ({
             whiteSpace: 'nowrap',
             textOverflow: 'ellipsis',
             overflow: 'hidden',
+          },
+
+          '.img-box': {
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
           },
 
           svg: {

@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
 // import TimeDisplay from '../components/TimeDisplay';
 import UserIcon from '../../../../assets/icons/User';
+import UpIcon from '../../../../../public/assets/images/stock-images/Up.webp';
+import DownIcon from '../../../../../public/assets/images/stock-images/Down.webp';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
@@ -91,8 +93,16 @@ const useBets = ({ betData }) => {
             break;
           }
           case 'multiplier': {
-            val = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
-            textColor = multiplierVal && Number(multiplierVal) > 0 ? '#72F238' : '';
+            const multiplierValue = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={multiplierVal >= 1 ? UpIcon : DownIcon} alt="currency" />
+                <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
+                  {multiplierValue}
+                </Typography>
+              </Box>
+            );
+            textColor = multiplierVal && Number(multiplierVal) >= 1 ? '#72F238' : '';
             break;
           }
           // case 'winAmount': {
@@ -112,15 +122,19 @@ const useBets = ({ betData }) => {
           // }
           case 'winAmount': {
             const amount = winObj?.amount ?? 0;
-            const formattedAmount = formatCurrency(amount, amount > 0 ? 5 : 2);
-
+            const wager = betObj?.amount ?? 0;
+            // const newAmount = multiplierVal === 0 ? wager : (multiplierVal > 0 && multiplierVal < 1) ? (wager - amount ): amount
+            const newAmount = amount === 0 ? wager : amount < wager ? amount - wager : amount;
+            const formattedAmount = formatCurrency(newAmount, newAmount > 0 ? 5 : 2);
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={betObj?.currencySymbol} alt="currency" />
-                <Typography component="span">{formattedAmount}</Typography>
+                <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
+                  {amount > 0 ? formattedAmount : -formattedAmount}
+                </Typography>
               </Box>
             );
-            textColor = amount > 0 ? '#72F238' : '';
+            textColor = multiplierVal >= 1 ? '#72F238' : '';
             break;
           }
           // case 'createdAt': {
@@ -157,7 +171,7 @@ const useBets = ({ betData }) => {
                             '/assets/images/stock-images/table-game-thumbanil.png'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                    style={{ width: '85%', height: '85%' }}
+                    // style={{ width: '85%', height: '85%' }} // to be edited
                   />
                 )}
               </Box>

@@ -10,8 +10,14 @@ const ChipWrapper = styled(Chip)(({ theme }) => ({
     borderRadius: theme.spacing(2.125),
     border: `1px solid`,
     display: 'flex',
+    alignItems: 'center',
     position: 'relative',
     transition: '200ms all ease-in-out',
+
+    '.MuiChip-avatar': {
+      width: theme.spacing(1),
+      height: theme.spacing(1),
+    },
 
     '.MuiChip-label': {
       fontSize: theme.spacing(0.875),
@@ -21,29 +27,29 @@ const ChipWrapper = styled(Chip)(({ theme }) => ({
     },
 
     svg: {
-      width: theme.spacing(1.25),
-      height: theme.spacing(1.25),
+      width: theme.spacing(1),
+      height: theme.spacing(1),
 
       '&.MuiChip-icon': {
-        marginLeft: theme.spacing(0.375),
-        marginRight: theme.spacing(-0.375),
+        marginLeft: theme.spacing(0.625),
+        marginRight: theme.spacing(0),
       },
 
       '&.MuiChip-deleteIcon': {
-        marginLeft: theme.spacing(-0.375),
-        marginRight: theme.spacing(0.375),
+        marginLeft: theme.spacing(0),
+        marginRight: theme.spacing(0.625),
       },
     },
 
     img: {
-      width: theme.spacing(1.5),
-      height: theme.spacing(1.5),
+      width: theme.spacing(1),
+      height: theme.spacing(1),
       borderRadius: '100%',
       fontSize: theme.spacing(0.75),
       objectFit: 'cover',
       objectPosition: 'center',
-      marginLeft: theme.spacing(0.25),
-      marginRight: theme.spacing(-0.375),
+      marginLeft: theme.spacing(0.625),
+      marginRight: theme.spacing(0),
     },
 
     // PRIMARY CHIP START

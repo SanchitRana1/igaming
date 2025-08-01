@@ -60,176 +60,191 @@ const Sports = ({ isSideNavbarOpen }) => {
   };
 
   return (
-    <Box component="ul" className="list-item-box">
-      {loading
-        ? [...Array(10).keys()].map((item) => (
-            <Accordion key={`skeleton-${item}`} disabled>
-              <AccordionSummary>
-                <SvgIcon component="div" className="icon-box">
-                  {/* <BaseballIcon /> */}
-                </SvgIcon>
-                <Skeleton width="100%" />
-              </AccordionSummary>
-            </Accordion>
-          ))
-        : sports.length
-          ? sports.map((sport) => (
-              <Box component="li" className="list-item" key={sport?.sportId}>
-                <TournamentDropdown
-                  isSideNavbarOpen={isSideNavbarOpen}
-                  expanded={selectedSport === sport?.sportId}
-                  onChange={() => handleTopSportClick(sport?.sportId)}
-                  titleText={sport?.sportName?.[i18n.language]}
-                  tournaments={sport?.tournaments}
-                  sport={sport}
-                />
-              </Box>
+    <>
+      <Box component="ul" className="list-item-box">
+        {loading
+          ? [...Array(10).keys()].map((item) => (
+              <Accordion key={`skeleton-${item}`} disabled>
+                <AccordionSummary>
+                  <SvgIcon component="div" className="icon-box">
+                    {/* <BaseballIcon /> */}
+                  </SvgIcon>
+                  <Skeleton width="100%" />
+                </AccordionSummary>
+              </Accordion>
             ))
-          : null}
-
-      <Box component="li" className="list-item">
-        <CustomAccordion
-          expanded={isAllSportsExpanded}
-          onChange={handleAllSportsToggle}
-          expandIcon={
-            isSideNavbarOpen ? (
-              <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants}>
-                <ChevronDownIcon />
-              </motion.span>
-            ) : null
-          }
-          titleText={
-            <Box className="nav-link">
-              <Box component="span" className="icon-box">
-                <DotCircleIcon />
-              </Box>
-              {isSideNavbarOpen ? (
-                <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-                  {t('AllSportsViewAll')}
-                </motion.span>
-              ) : null}
-            </Box>
-          }
-          accordionContent={
-            <Box component="ul" className="list-item-box">
-              {allSidebarLoading
-                ? [...Array(10).keys()].map((item) => (
-                    <Accordion key={`skeleton-${item}`} disabled>
-                      <AccordionSummary>
-                        <SvgIcon component="div" className="icon-box">
-                          {/* <BaseballIcon /> */}
-                        </SvgIcon>
-                        <Skeleton width="100%" />
-                      </AccordionSummary>
-                    </Accordion>
-                  ))
-                : allSidebarSports?.map((sport) => (
-                    <Box
-                      component="li"
-                      className="list-item"
-                      key={sport?.sportId}
-                      // onClick={() => handleSportOnChange(sport?.sportId)}
-                    >
-                      <NavLink to={`/sportsbook/${sport?.sportId}`} className="nav-link">
-                        <CustomTooltip
-                          placement="right"
-                          title={sport?.sportName?.[i18n.language]}
-                          secondary={sport?.count || ''}
-                        >
-                          <Box component="span" className="icon-box">
-                            {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
-                          </Box>
-                        </CustomTooltip>
-                        {isSideNavbarOpen ? (
-                          <motion.span
-                            initial="hidden"
-                            animate="visible"
-                            exit="hidden"
-                            variants={slideVariants}
-                            className="text"
-                          >
-                            {sport?.sportName?.[i18n.language]}
-                          </motion.span>
-                        ) : null}
-                      </NavLink>
-                    </Box>
-                  ))}
-            </Box>
-          }
-        />
+          : sports.length
+            ? sports.map((sport) => (
+                <Box component="li" className="list-item" key={sport?.sportId}>
+                  <TournamentDropdown
+                    isSideNavbarOpen={isSideNavbarOpen}
+                    expanded={selectedSport === sport?.sportId}
+                    onChange={() => handleTopSportClick(sport?.sportId)}
+                    titleText={sport?.sportName?.[i18n.language]}
+                    tournaments={sport?.tournaments}
+                    sport={sport}
+                  />
+                </Box>
+              ))
+            : null}
       </Box>
-      <Box component="li" className="list-item">
-        <CustomAccordion
-          expanded={isAllESportsExpanded}
-          onChange={handleAllESportsToggle}
-          expandIcon={
-            isSideNavbarOpen ? (
-              <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants}>
-                <ChevronDownIcon />
-              </motion.span>
-            ) : null
-          }
-          titleText={
-            <Box className="nav-link">
-              <Box component="span" className="icon-box">
-                <DotCircleIcon />
-              </Box>
-              {isSideNavbarOpen ? (
-                <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-                  {t('AllESportsViewAll')}
+      <Box component="ul" className="list-item-box">
+        <Box component="li" className="list-item">
+          <CustomAccordion
+            expanded={isAllSportsExpanded}
+            onChange={handleAllSportsToggle}
+            expandIcon={
+              isSideNavbarOpen ? (
+                <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants}>
+                  <ChevronDownIcon />
                 </motion.span>
-              ) : null}
-            </Box>
-          }
-          accordionContent={
-            <Box component="ul" className="list-item-box">
-              {allSidebarLoading
-                ? [...Array(10).keys()].map((item) => (
-                    <Accordion key={`skeleton-${item}`} disabled>
-                      <AccordionSummary>
-                        <SvgIcon component="div" className="icon-box">
-                          {/* <BaseballIcon /> */}
-                        </SvgIcon>
-                        <Skeleton width="100%" />
-                      </AccordionSummary>
-                    </Accordion>
-                  ))
-                : allSidebarSports?.map((sport) => (
-                    <Box
-                      component="li"
-                      className="list-item"
-                      key={sport?.sportId}
-                      // onClick={() => handleSportOnChange(sport?.sportId)}
-                    >
-                      <NavLink to={`/sportsbook/${sport?.sportId}`} className="nav-link">
-                        <CustomTooltip
-                          placement="right"
-                          title={sport?.sportName?.[i18n.language]}
-                          secondary={sport?.count || ''}
-                        >
-                          <Box component="span" className="icon-box">
-                            {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
-                          </Box>
-                        </CustomTooltip>
-                        {isSideNavbarOpen ? (
-                          <motion.span
-                            initial="hidden"
-                            animate="visible"
-                            exit="hidden"
-                            variants={slideVariants}
-                            className="text"
+              ) : null
+            }
+            titleText={
+              <Box className="nav-link">
+                <Box component="span" className="icon-box">
+                  <DotCircleIcon />
+                </Box>
+                {isSideNavbarOpen ? (
+                  <motion.span
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={slideVariants}
+                    className="text"
+                  >
+                    {t('AllSportsViewAll')}
+                  </motion.span>
+                ) : null}
+              </Box>
+            }
+            accordionContent={
+              <Box component="ul" className="list-item-box">
+                {allSidebarLoading
+                  ? [...Array(10).keys()].map((item) => (
+                      <Accordion key={`skeleton-${item}`} disabled>
+                        <AccordionSummary>
+                          <SvgIcon component="div" className="icon-box">
+                            {/* <BaseballIcon /> */}
+                          </SvgIcon>
+                          <Skeleton width="100%" />
+                        </AccordionSummary>
+                      </Accordion>
+                    ))
+                  : allSidebarSports?.map((sport) => (
+                      <Box
+                        component="li"
+                        className="list-item"
+                        key={sport?.sportId}
+                        // onClick={() => handleSportOnChange(sport?.sportId)}
+                      >
+                        <NavLink to={`/sportsbook/${sport?.sportId}`} className="nav-link">
+                          <CustomTooltip
+                            placement="right"
+                            title={sport?.sportName?.[i18n.language]}
+                            secondary={sport?.count || ''}
                           >
-                            {sport?.sportName?.[i18n.language]}
-                          </motion.span>
-                        ) : null}
-                      </NavLink>
-                    </Box>
-                  ))}
-            </Box>
-          }
-        />
+                            <Box component="span" className="icon-box">
+                              {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
+                            </Box>
+                          </CustomTooltip>
+                          {isSideNavbarOpen ? (
+                            <motion.span
+                              initial="hidden"
+                              animate="visible"
+                              exit="hidden"
+                              variants={slideVariants}
+                              className="text"
+                            >
+                              {sport?.sportName?.[i18n.language]}
+                            </motion.span>
+                          ) : null}
+                        </NavLink>
+                      </Box>
+                    ))}
+              </Box>
+            }
+          />
+        </Box>
+        <Box component="li" className="list-item">
+          <CustomAccordion
+            expanded={isAllESportsExpanded}
+            onChange={handleAllESportsToggle}
+            expandIcon={
+              isSideNavbarOpen ? (
+                <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants}>
+                  <ChevronDownIcon />
+                </motion.span>
+              ) : null
+            }
+            titleText={
+              <Box className="nav-link">
+                <Box component="span" className="icon-box">
+                  <DotCircleIcon />
+                </Box>
+                {isSideNavbarOpen ? (
+                  <motion.span
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={slideVariants}
+                    className="text"
+                  >
+                    {t('AllESportsViewAll')}
+                  </motion.span>
+                ) : null}
+              </Box>
+            }
+            accordionContent={
+              <Box component="ul" className="list-item-box">
+                {allSidebarLoading
+                  ? [...Array(10).keys()].map((item) => (
+                      <Accordion key={`skeleton-${item}`} disabled>
+                        <AccordionSummary>
+                          <SvgIcon component="div" className="icon-box">
+                            {/* <BaseballIcon /> */}
+                          </SvgIcon>
+                          <Skeleton width="100%" />
+                        </AccordionSummary>
+                      </Accordion>
+                    ))
+                  : allSidebarSports?.map((sport) => (
+                      <Box
+                        component="li"
+                        className="list-item"
+                        key={sport?.sportId}
+                        // onClick={() => handleSportOnChange(sport?.sportId)}
+                      >
+                        <NavLink to={`/sportsbook/${sport?.sportId}`} className="nav-link">
+                          <CustomTooltip
+                            placement="right"
+                            title={sport?.sportName?.[i18n.language]}
+                            secondary={sport?.count || ''}
+                          >
+                            <Box component="span" className="icon-box">
+                              {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
+                            </Box>
+                          </CustomTooltip>
+                          {isSideNavbarOpen ? (
+                            <motion.span
+                              initial="hidden"
+                              animate="visible"
+                              exit="hidden"
+                              variants={slideVariants}
+                              className="text"
+                            >
+                              {sport?.sportName?.[i18n.language]}
+                            </motion.span>
+                          ) : null}
+                        </NavLink>
+                      </Box>
+                    ))}
+              </Box>
+            }
+          />
+        </Box>
       </Box>
-    </Box>
+    </>
   );
 };
 

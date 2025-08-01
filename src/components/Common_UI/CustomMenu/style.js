@@ -23,7 +23,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
         fontSize: theme.spacing(0.875),
         lineHeight: 1.4,
         overflow: 'hidden',
-        padding: theme.spacing(0.5, 1),
+        padding: theme.spacing(0.5, 0.875),
         position: 'relative',
         transition: '200ms all ease-in-out',
 
@@ -369,7 +369,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
 
           '.custom-input-field-box': {
             width: '100%',
-            marginBottom: theme.spacing(0),
+            marginBottom: theme.spacing(0.5),
           },
         },
 
@@ -412,9 +412,9 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
           gap: theme.spacing(0.5),
 
           img: {
-            width: theme.spacing(1.125),
-            minWidth: theme.spacing(1.125),
-            height: theme.spacing(1.125),
+            width: theme.spacing(1),
+            minWidth: theme.spacing(1),
+            height: theme.spacing(1),
             objectFit: 'contain',
             objectPosition: 'center',
           },
@@ -424,6 +424,13 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             fontSize: theme.spacing(0.875),
             fontWeight: 400,
             lineHeight: 1.4,
+          },
+        },
+
+        '.currency-search-box': {
+          '.custom-input-field-box': {
+            width: '100%',
+            marginBottom: theme.spacing(0.5),
           },
         },
       },

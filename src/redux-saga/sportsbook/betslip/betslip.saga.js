@@ -7,16 +7,21 @@ import {
   placeQuickBetStart,
   placeQuickBetSuccess,
   placeQuickBetFailure,
+  getBetInfoStart,
+  getBetInfoSuccess,
+  getBetInfoFailure,
 } from './betslip.redux';
 import { placeBetService } from '../../../network/services/sportsbook.service';
 import { formatPlaceBetData, validatePlaceBetData } from '../../../helpers/sportsbook-redux-saga-helper';
 import { notifyError } from '../../../helpers/helper';
 import notify from '../../../helpers/notify.helpers';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import { getBetInfoService } from '../../../network/services/sportsBets.service';
 
 function* betslipWatcher() {
   yield takeEvery(placeBetStart.type, betslipWorker);
   yield takeEvery(placeQuickBetStart.type, quickBetWorker);
+  yield takeEvery(getBetInfoStart.type, betInfoWorker);
 }
 
 function* betslipWorker() {
@@ -79,6 +84,20 @@ function* quickBetWorker(action) {
   } catch (error) {
     notifyError(error, true);
     yield put(placeQuickBetFailure({ bet: action.payload?.bet }));
+  }
+}
+
+function* betInfoWorker(action) {
+  try {
+    const { betSlipId } = action.payload;
+    const data = yield getBetInfoService(betSlipId);
+    // console.log(data)
+    if (data?.rows?.length > 0) {
+      yield put(getBetInfoSuccess({ betInfo: data?.rows?.[0] }));
+    }
+  } catch (error) {
+    notifyError(error, true);
+    yield put(getBetInfoFailure({ betInfo: [] }));
   }
 }
 

@@ -15,6 +15,8 @@ import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { withdrawValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 import { getTransactionLimitStart } from '../../../../../redux-saga/transactions/transactions.redux';
+import { formatCurrency } from '../../../../../helpers/helper';
+import { CURRENCY_SYMBOL } from '../../../../../utils/constants';
 
 const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -24,6 +26,7 @@ const Withdraw = ({ handleClose }) => {
     networkOptions,
     allCurrenyTypesLoading,
     getActualAmount,
+    debouncedGetActualAmount,
     convertedAmount,
     handleWithdrawSubmit,
     userWallets,
@@ -67,11 +70,27 @@ const Withdraw = ({ handleClose }) => {
           {({ values, setFieldValue, handleChange, handleBlur, setFieldTouched, touched, errors }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <Box className="currency-dropdown-box">
-                    <Typography component="label" className="label-text">
-                      {t('Withdraw Currency')}
-                    </Typography>
+                    <Box className="withdraw-label-text-wrap">
+                      <Box className="withdraw-label-text-box">
+                        <Box className="withdraw-label-text-box-inner">
+                          <Typography component="label" className="label-text">
+                            {t('Withdraw Currency')}
+                          </Typography>
+                          {isAvailableAmountConvetedLoading ? (
+                            <CircularProgress size={14} />
+                          ) : (
+                            availableAmountConveted?.estimated_amount && (
+                              <Typography className="highlight-success">
+                                {availableAmountConveted?.estimated_amount}
+                                <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
+                              </Typography>
+                            )
+                          )}
+                        </Box>
+                      </Box>
+                    </Box>
                     <CurrencyDropdown
                       btnText="Select Currency"
                       menuItems={currencyOptions}
@@ -90,7 +109,7 @@ const Withdraw = ({ handleClose }) => {
                 </Grid>
 
                 {networkOptions?.length > 0 && (
-                  <Grid item xs={12}>
+                  <Grid item us={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
                         {t('Choose Coin Network')}
@@ -113,7 +132,7 @@ const Withdraw = ({ handleClose }) => {
                   </Grid>
                 )}
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
                     name="withdrawalAddress"
@@ -125,7 +144,7 @@ const Withdraw = ({ handleClose }) => {
                   />
                 </Grid>
 
-                {/* <Grid item xs={12}>
+                {/* <Grid item us={12}>
                   <Box className="note-text-box warning-box">
                     <AlertIcon />
                     <Typography variant="body1" className="text">
@@ -136,16 +155,24 @@ const Withdraw = ({ handleClose }) => {
                   </Box>
                 </Grid> */}
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
                     name="withdrawalAmount"
                     inputLabel={t('Withdraw Amount')}
+                    inputSubLabel={
+                      values?.withdrawalAmount
+                        ? `${CURRENCY_SYMBOL.USD} ${formatCurrency(values?.withdrawalAmount, 2)}`
+                        : null
+                    }
                     placeholder={t('Withdraw Amount')}
+                    type="number"
                     value={values.withdrawalAmount}
-                    onChange={handleChange}
+                    onChange={(e) => {
+                      handleChange(e);
+                      debouncedGetActualAmount(e.target.value, values);
+                    }}
                     onKeyDown={NumberFieldValidation}
-                    onBlur={() => getActualAmount('', values)}
                   />
 
                   <Box className="currency-amount-btn-box">
@@ -157,7 +184,13 @@ const Withdraw = ({ handleClose }) => {
                           buttonType="tertiary"
                           fullWidth
                           onClick={() => {
-                            setFieldValue('withdrawalAmount', (availableAmount * percent).toFixed(8));
+                            const amount =
+                              label === 'Min'
+                                ? transactionLimit && typeof transactionLimit.min_amount === 'number'
+                                  ? transactionLimit.min_amount
+                                  : 0
+                                : availableAmount * percent;
+                            setFieldValue('withdrawalAmount', Number(amount).toFixed(8));
                             getActualAmount('', values);
                           }}
                         >
@@ -167,16 +200,9 @@ const Withdraw = ({ handleClose }) => {
                     })}
                   </Box>
 
-                  <Box
-                    className="currency-amount-text-box"
-                    display="flex"
-                    gap={4}
-                    flexWrap="wrap"
-                    alignItems="flex-start"
-                  >
-                    {/* Min Amount */}
-                    <Box>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                  <Box className="currency-amount-text-wrap">
+                    <Box className="currency-amount-text-box">
+                      <Box className="currency-amount-text-box-inner">
                         <Typography className="sub-label-text">{t('Min')}:</Typography>
                         <Typography className="highlight-danger">
                           {isTransactionLimitLoading ? (
@@ -184,63 +210,62 @@ const Withdraw = ({ handleClose }) => {
                           ) : (
                             transactionLimit?.min_amount || 0
                           )}
+                          <img src={currencyIcon} alt="icon" />
                         </Typography>
-                        <img src={currencyIcon} alt="icon" style={{ width: 14, height: 14 }} />
                       </Box>
-                      {transactionLimit?.faitEquivalent && (
-                        <Box display="flex" alignItems="center" gap={0.5} mt={0.5}>
-                          <Typography className="highlight-danger" variant="caption">
+
+                      {transactionLimit?.fiat_equivalent && (
+                        <Box className="currency-amount-text-box-inner">
+                          <Typography className="highlight-danger">
                             {isTransactionLimitLoading ? (
                               <CircularProgress size={14} />
                             ) : (
-                              transactionLimit?.faitEquivalent
+                              transactionLimit?.fiat_equivalent
                             )}
-                          </Typography>
-                          <Typography variant="caption" color="error.main">
-                            $
+                            <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                           </Typography>
                         </Box>
                       )}
                     </Box>
 
-                    <Box>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                    <Box className="currency-amount-text-box">
+                      <Box className="currency-amount-text-box-inner">
                         <Typography className="sub-label-text">{t('Available')}:</Typography>
-                        <Typography className="highlight-success">{availableAmount}</Typography>
-                        <img src={currencyIcon} alt="icon" style={{ width: 14, height: 14 }} />
+                        <Typography className="highlight-success">
+                          {availableAmount}
+                          <img src={currencyIcon} alt="icon" />
+                        </Typography>
                       </Box>
+
                       {availableAmountConveted?.estimated_amount && (
-                        <Box display="flex" alignItems="center" gap={0.5} mt={0.5}>
-                          <Typography className="highlight-danger" variant="caption">
+                        <Box className="currency-amount-text-box-inner">
+                          <Typography className="highlight-danger">
                             {isAvailableAmountConvetedLoading ? (
                               <CircularProgress size={14} />
                             ) : (
                               availableAmountConveted?.estimated_amount
                             )}
-                          </Typography>
-                          <Typography variant="caption" color="error.main">
-                            $
+                            <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                           </Typography>
                         </Box>
                       )}
                     </Box>
 
                     {estimationFees && values.withdrawalAmount && (
-                      <Box>
-                        <Box display="flex" alignItems="center" gap={0.5}>
+                      <Box className="currency-amount-text-box">
+                        <Box className="currency-amount-text-box-inner">
                           <Typography className="sub-label-text">{t('Estimation Fees')}:</Typography>
                           <Typography className="highlight-success">
                             {isEstimationFeesLoading ? <CircularProgress size={16} /> : estimationFees?.fee}
+                            <img src={currencyIcon} alt="icon" />
                           </Typography>
-                          <img src={currencyIcon} alt="icon" style={{ width: 14, height: 14 }} />
                         </Box>
+
                         {estimationFees?.faitEquivalent && (
-                          <Box display="flex" alignItems="center" gap={0.5} mt={0.5}>
-                            <Typography className="highlight-success" variant="caption">
+                          <Box className="currency-amount-text-box-inner">
+                            <Typography className="highlight-success">
                               {isEstimationFeesLoading ? <CircularProgress size={14} /> : estimationFees.faitEquivalent}
-                            </Typography>
-                            <Typography variant="caption" color="success.main">
-                              $
+                              <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                             </Typography>
                           </Box>
                         )}
@@ -249,13 +274,13 @@ const Withdraw = ({ handleClose }) => {
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <CustomButton buttonType="primary" type="submit" fullWidth disabled={allCurrenyTypesLoading}>
                     {allCurrenyTypesLoading ? <ThreeDotLoader /> : t('Withdraw')}
                   </CustomButton>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item us={12}>
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
                     <Typography variant="body1" className="text">

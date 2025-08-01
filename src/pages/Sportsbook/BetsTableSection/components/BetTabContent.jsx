@@ -36,8 +36,8 @@ const transformSimpleBets = (betslipList, isMobile) =>
     };
   });
 
-const BetTabContent = () => {
-  const { bets, loading } = useSelector((state) => state.sportsbook.sportsBets);
+const BetTabContent = ({ bets }) => {
+  const { loading } = useSelector((state) => state.sportsbook.sportsBets);
   const [selectedBet, setSelectedBet] = useState(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -56,7 +56,13 @@ const BetTabContent = () => {
         loading={loading}
         onRowClick={(_, rowIndex) => setSelectedBet(transformed[rowIndex])}
       />
-      {selectedBet && <BetDetailModal bet={selectedBet} onClose={() => setSelectedBet(null)} />}
+      {selectedBet && (
+        <BetDetailModal
+          bet={selectedBet}
+          onClose={() => setSelectedBet(null)}
+          betSlipId={selectedBet?.fullData?.Bets?.[0]?.betslipId}
+        />
+      )}
     </>
   );
 };

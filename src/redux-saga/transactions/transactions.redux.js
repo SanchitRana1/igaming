@@ -105,6 +105,8 @@ const transactionSlice = createSlice({
       state.transactionLimit = null;
       state.estimationFees = null;
       state.isEstimationFeesLoading = false;
+      state.availableAmountConveted = null;
+      state.isAvailableAmountConvetedLoading = false;
     },
     validateAddressStart: (state) => {
       state.validateAddressLoading = true;

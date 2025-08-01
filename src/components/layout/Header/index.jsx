@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
 // import brandLogoImg from '@stock-images/brand-logo.webp';
-import brandLogoImg from '@stock-images/brand-logo-white.png';
+import brandLogoImg from '@stock-images/brand-logo-white.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import AuthSection from './compoents/AuthSection';
@@ -23,6 +23,7 @@ import { customGameId } from './constant';
 import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
 import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
+import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const theme = useTheme();
@@ -37,6 +38,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
+  const { vipUser } = useSelector((state) => state?.vip);
 
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const handleOpenDepositModal = () => setOpenDepositModal(true);
@@ -69,6 +71,13 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     dispatch(getBannerListStart());
   }, [dispatch, isLoggedIn]);
 
+  // Fetch vip user when logged in OR when vipUser changes
+  useEffect(() => {
+    if (isLoggedIn) {
+      dispatch(fetchVipUserStart());
+    }
+  }, [isLoggedIn, vipUser?.progress, dispatch]);
+
   const handlePrivateSocketData = useCallback(
     (event, data) => {
       const currentGameId = gameIdRef.current;
@@ -91,7 +100,8 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           if (data?.balance || data?.payload?.balance || data?.payload?.amount || data?.payload?.totalBalance) {
             const walletData = userWalletsRef.current?.filter(
               (info) =>
-                info?.Currency?.code === data?.payload?.currencyId || info?.Currency?.id === data?.payload.currencyId
+                info?.Currency?.code === data?.payload?.currencyId ||
+                info?.Currency?.id === Number(data?.payload.currencyId)
             );
             if (walletData?.length > 0) {
               dispatch(

@@ -7,6 +7,7 @@ const LandingSimpleBannerSection = (props) => {
   const {
     bgImgSrc,
     titleText,
+    subtitleText,
     paraText,
     statisticsData,
     customContent,
@@ -30,6 +31,12 @@ const LandingSimpleBannerSection = (props) => {
                 {titleText && (
                   <Typography variant="h2" className="title-text">
                     {titleText}
+                  </Typography>
+                )}
+
+                {subtitleText && (
+                  <Typography variant="h5" className="subtitle-text">
+                    {subtitleText}
                   </Typography>
                 )}
 

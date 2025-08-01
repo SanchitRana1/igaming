@@ -24,6 +24,7 @@ const Prematches = ({ matchesRef, searchText }) => {
   const dispatch = useDispatch();
   const { sportId } = useParams();
   const [selectedSport, setSelectedSport] = useState(null);
+  const [uniqueMarkets, setUniqueMarkets] = useState([{ value: null, title: 'All' }]);
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
   const { topSportMatches, topSportMatchesLoading, preMatchesTabChangeLoading, currentPage, totalPage } = useSelector(
     (state) => state.sportsbook.matches
@@ -33,25 +34,50 @@ const Prematches = ({ matchesRef, searchText }) => {
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
 
-  const uniqueMarketMap = new Map();
+  // const uniqueMarketMap = new Map();
 
-  topSportMatches?.forEach((event) => {
-    event?.matches?.forEach((match) => {
-      match?.matchMarkets?.forEach((info) => {
-        const name = info?.matchMarket?.marketName?.en;
-        const id = info?.matchMarket?.marketId;
+  // topSportMatches?.forEach((event) => {
+  //   event?.matches?.forEach((match) => {
+  //     match?.matchMarkets?.forEach((info) => {
+  //       const name = info?.matchMarket?.marketName?.en;
+  //       const id = info?.matchMarket?.marketId;
 
-        if (name && !uniqueMarketMap.has(name)) {
-          uniqueMarketMap.set(name, {
-            value: id,
-            title: name,
-          });
-        }
+  //       if (name && !uniqueMarketMap.has(name)) {
+  //         uniqueMarketMap.set(name, {
+  //           value: id,
+  //           title: name,
+  //         });
+  //       }
+  //     });
+  //   });
+  // });
+
+  // const uniqueMarkets = [{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())];
+
+  useEffect(() => {
+    if (!topSportMatches || uniqueMarkets.length > 1) return;
+
+    const uniqueMarketMap = new Map();
+
+    topSportMatches.forEach((event) => {
+      event?.matches?.forEach((match) => {
+        match?.matchMarkets?.forEach((info) => {
+          const name = info?.matchMarket?.marketName?.en;
+          const id = info?.matchMarket?.marketId;
+
+          if (name && !uniqueMarketMap.has(name)) {
+            uniqueMarketMap.set(name, {
+              value: id,
+              title: name,
+            });
+          }
+        });
       });
     });
-  });
 
-  const uniqueMarkets = [{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())];
+    setUniqueMarkets([{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())]);
+  }, [topSportMatches]);
+
   // const getFilteredMatches = () => {
   //   if (!selectedMarketView) return topSportMatches;
 

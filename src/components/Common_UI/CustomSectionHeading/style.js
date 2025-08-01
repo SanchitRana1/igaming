@@ -7,6 +7,7 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
   alignItems: 'center',
   gap: theme.spacing(0.75),
   marginBottom: theme.spacing(1.5),
+  transition: '200ms all ease-in-out',
 
   '.icon-box': {
     width: theme.spacing(1.5),
@@ -20,6 +21,7 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
       width: 'inherit',
       height: 'inherit',
       fill: theme.palette.vistaBlue.main,
+      transition: '200ms all ease-in-out',
     },
 
     img: {
@@ -29,6 +31,7 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
       objectPosition: 'center',
       filter:
         'brightness(0) saturate(100%) invert(70%) sepia(7%) saturate(4004%) hue-rotate(188deg) brightness(94%) contrast(85%);',
+      transition: '200ms all ease-in-out',
     },
   },
 
@@ -37,6 +40,7 @@ const SectionHeadingWrapper = styled(Box)(({ theme }) => ({
     fontSize: theme.spacing(1.25),
     fontWeight: 600,
     lineHeight: 1.45,
+    transition: '200ms all ease-in-out',
   },
 
   [theme.breakpoints.down('lg')]: {

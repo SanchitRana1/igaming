@@ -785,7 +785,7 @@ export const updateSingleMatchMarket = (
 
 export const isAllOutcomesLocked = (outcomes) => {
   let active = false;
-  for (let count = 0; count < outcomes.length; count += 1) {
+  for (let count = 0; count < outcomes?.length; count += 1) {
     if (outcomes[count]?.active) {
       active = true;
       break;

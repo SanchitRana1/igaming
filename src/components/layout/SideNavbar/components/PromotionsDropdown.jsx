@@ -9,14 +9,14 @@ import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import useLanguageSelectorHooks from '../hooks/useLanguageSelectorHooks';
 import sideNavBarContent from '../constant';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
-import RaceIcon from '../../../../assets/icons/Race';
+import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5 } },
   visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
 };
 
-const RacesDropdown = (props) => {
+const PromotionsDropdown = (props) => {
   const { isSideNavbarOpen } = props;
   const { t, expandedPanels, handleChange } = useLanguageSelectorHooks();
 
@@ -37,12 +37,12 @@ const RacesDropdown = (props) => {
         <Box className="nav-link">
           <CustomTooltip placement="right" title={t(`${'profile'}`)}>
             <Box component="span" className="icon-box">
-              <RaceIcon />
+              <GiftBoxIcon />
             </Box>
           </CustomTooltip>
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-              Races
+              Promotions
             </motion.span>
           ) : null}
         </Box>
@@ -77,4 +77,4 @@ const RacesDropdown = (props) => {
   );
 };
 
-export default RacesDropdown;
+export default PromotionsDropdown;

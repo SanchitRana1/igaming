@@ -8,10 +8,13 @@ const initialState = {
   singleEventMarket: {},
   marketCategories: [],
   marketLoading: false,
+  isLoadingMoreMarkets: false,
   selectedMarketCategory: 0,
+  marketTabChangeLoading: false,
   marketIds: [],
   teams: null,
-  // score: null
+  singleMarketTotalPage: 1,
+  singleMarketCurrentPage: 1,
 };
 
 const singleEventSlice = createSlice({
@@ -31,36 +34,6 @@ const singleEventSlice = createSlice({
       state.loading = false;
       state.error = true;
     },
-    // startSingleEventPolling: () => {},
-    // updateSingleEvent: (state, action) => {
-    //   try {
-    //     const { betStatus, currentState, isLive, matchTime, score, matchScoreResultData, totalMarket, matchMarkets } =
-    //       action.payload.data;
-    //     const { tempMarkets, isMarketUpdated, marketIds } = updateSingleMatchMarket(
-    //       state.singleEventMarket,
-    //       matchMarkets,
-    //       state.marketIds
-    //     );
-
-    //     if (isMarketUpdated) {
-    //       state.marketIds = marketIds;
-    //       state.singleEventMarket = tempMarkets;
-    //     }
-    //     state.singleEvent = {
-    //       ...state.singleEvent,
-    //       betStatus,
-    //       currentState,
-    //       isLive,
-    //       matchTime,
-    //       score,
-    //       totalMarket,
-    //       ...(matchScoreResultData ? { matchScoreResult: matchScoreResultData } : {}),
-    //     };
-    //   } catch (error) {
-    //     // console.log(error)
-    //   }
-    // },
-    // closeSingleEventSocket: () => {},'
 
     closeSingleEventSocket: (state) => {
       state.singleEvent = null;
@@ -71,21 +44,48 @@ const singleEventSlice = createSlice({
 
     getSingleEventMarketStart: (state) => {
       state.marketLoading = true;
+      state.isLoadingMoreMarkets = false;
       state.marketIds = initialState.marketIds;
       state.singleEventMarket = initialState.singleEventMarket;
       state.teams = initialState.teams;
     },
+
+    loadMoreMarketsStart: (state) => {
+      state.isLoadingMoreMarkets = true;
+      state.marketTabChangeLoading = false;
+    },
+
     getSingleEventMarketSuccess: (state, action) => {
       state.marketLoading = false;
-      state.singleEventMarket = action.payload?.markets || {};
+      state.isLoadingMoreMarkets = false;
+
+      const markets = action?.payload?.markets || {};
+      const { matchesData, currentPage, totalPage } = markets;
+
+      if (!matchesData) return;
+
+      const updatedMarkets = { ...state.singleEventMarket, ...matchesData };
+      state.singleEventMarket = updatedMarkets;
+
+      state.singleMarketCurrentPage = Number(currentPage);
+      state.singleMarketTotalPage = Number(totalPage);
       state.marketIds = action.payload.marketIds;
       state.teams = action.payload.teams;
+      state.marketTabChangeLoading = false;
     },
+
     getSingleEventMarketFailure: (state) => {
       state.marketLoading = false;
+      state.isLoadingMoreMarkets = false;
+      state.marketTabChangeLoading = false;
     },
+
     selectMarketCategory: (state, action) => {
       state.selectedMarketCategory = action.payload?.categoryId;
+    },
+    marketTabChangeLoadingStart: (state) => {
+      state.marketTabChangeLoading = true;
+      state.singleEventMarket = {};
     },
   },
 });
@@ -94,13 +94,13 @@ export const {
   getSingleEventStart,
   getSingleEventSuccess,
   getSingleEventFailure,
-  // startSingleEventPolling,
-  // updateSingleEvent,
   closeSingleEventSocket,
   getSingleEventMarketStart,
   getSingleEventMarketSuccess,
   getSingleEventMarketFailure,
+  loadMoreMarketsStart,
   selectMarketCategory,
+  marketTabChangeLoadingStart,
 } = singleEventSlice.actions;
 
 export default singleEventSlice.reducer;

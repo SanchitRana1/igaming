@@ -50,8 +50,8 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
           width: theme.spacing(0.375),
           height: theme.spacing(0.375),
           fill: theme.palette.white.main,
-        }
-      }
+        },
+      },
     },
 
     '.sport-card-body': {
@@ -91,7 +91,8 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
             height: '100%',
             objectFit: 'contain',
             objectPosition: 'center',
-            filter: 'brightness(0) saturate(100%) invert(88%) sepia(0%) saturate(5960%) hue-rotate(58deg) brightness(114%) contrast(95%)',
+            filter:
+              'brightness(0) saturate(100%) invert(88%) sepia(0%) saturate(5960%) hue-rotate(58deg) brightness(114%) contrast(95%)',
           },
         },
 
@@ -105,7 +106,7 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
           textOverflow: 'ellipsis',
           overflow: 'hidden',
           marginTop: 'auto',
-        }
+        },
       },
 
       '.score-content-box': {
@@ -133,8 +134,8 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
           textOverflow: 'ellipsis',
           overflow: 'hidden',
           marginTop: 'auto',
-        }
-      }
+        },
+      },
     },
 
     '.sport-card-footer': {
@@ -144,28 +145,30 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
       '.odds-btn-wrap': {
         display: 'flex',
         justifyContent: 'space-between',
-        gap: theme.spacing(0.5),
+        gap: theme.spacing(0.25),
 
         '.odds-btn-box': {
           width: '100%',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: theme.spacing(0.5),
+          gap: theme.spacing(0.125),
         },
-        
+
         '.base-btn': {
           height: '100% !important',
           display: 'flex',
           justifyContent: 'center !important',
           alignItems: 'center !important',
           flexDirection: 'column !important',
+          gap: theme.spacing(0.25),
           padding: `${theme.spacing(0.5, 0.75)} !important`,
 
           span: {
             color: theme.palette.white.main,
             fontSize: theme.spacing(0.875),
             fontWeight: 500,
+            lineHeight: 1,
 
             '&.odds-value-text': {
               color: theme.palette.secondary.main,
@@ -183,16 +186,16 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
             flexDirection: 'row !important',
           },
         },
-        
+
         '.odds-markets-count-box': {
           '.base-btn': {
             height: '100% !important',
             justifyContent: 'center !important',
             alignItems: 'center !important',
           },
-        }
-      }
-    }
+        },
+      },
+    },
   },
 }));
 
