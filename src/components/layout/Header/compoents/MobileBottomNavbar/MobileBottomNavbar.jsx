@@ -4,17 +4,17 @@ import { NavLink } from 'react-router-dom';
 import MenuRightIcon from '@assets/icons/Menu-Right';
 import MenuLeftIcon from '@assets/icons/Menu-Left';
 import CasinoIcon from '@assets/icons/Casino';
-// import BetIcon from '@assets/icons/Bet';
+import BetIcon from '@assets/icons/Bet';
 import SportsIcon from '@assets/icons/Sports';
-import WalletIcon from '@assets/icons/Wallet';
+// import WalletIcon from '@assets/icons/Wallet';
 import MobileBottomNavbarWrapper from './style';
 import TrophyIcon from '../../../../../assets/icons/Trophy';
 
 const MobileBottomNavbar = ({
   handleClickSideNavbarOpen,
   isSideNavbarOpen,
-  onWalletClick,
-  //  onBetSlipToggle
+  // onWalletClick,
+  onBetSlipToggle,
 }) => {
   console.log();
 
@@ -49,7 +49,8 @@ const MobileBottomNavbar = ({
             </Typography>
           </Box> */}
 
-          <NavLink to="/rewards" className="mobile-nav-link">
+          {/* <NavLink to="/rewards" className="mobile-nav-link"> */}
+          <NavLink to="/rewards" className="mobile-nav-link highlighted-link">
             <Box component="span" className="icon-box">
               <TrophyIcon />
             </Box>
@@ -67,12 +68,20 @@ const MobileBottomNavbar = ({
             </Typography>
           </NavLink>
 
-          <Box className="mobile-nav-link" onClick={onWalletClick}>
+          {/* <Box className="mobile-nav-link" onClick={onWalletClick}>
             <Box component="span" className="icon-box">
               <WalletIcon />
             </Box>
             <Typography component="span" className="text">
               Wallet
+            </Typography>
+          </Box> */}
+          <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
+            <Box component="span" className="icon-box">
+              <BetIcon />
+            </Box>
+            <Typography component="span" className="text">
+              Bets
             </Typography>
           </Box>
         </Box>
