@@ -1,9 +1,10 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import Login from '@page/Auth/Login/Login';
-import ForgetPassword from '@page/Auth/ForgetPassword/ForgetPassword';
 import Signup from '@page/Auth/Signup/Signup';
-import DispostWithdraw from '@page/DepositWithdrawModal';
+import ForgetPassword from '@page/Auth/ForgetPassword/ForgetPassword';
+import Welcome from '@page/Auth/Welcome/Welcome';
+import DepositWithdraw from '@page/DepositWithdrawModal';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 // import BrandLogo from '@stock-images/brand-logo.webp';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
@@ -55,7 +56,8 @@ const AuthModel = () => {
       {modalContent === 'Login' && <Login />}
       {modalContent === 'Register' && <Signup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
-      {modalContent === 'Deposit' && <DispostWithdraw handleClose={handleClose} />}
+      {modalContent === 'Welcome' && <Welcome />}
+      {modalContent === 'Deposit' && <DepositWithdraw handleClose={handleClose} />}
       {modalContent === 'DisplayInFiat' && <FiatCurrencyModal handleClose={handleClose} />}
     </CustomModalDialog>
   );

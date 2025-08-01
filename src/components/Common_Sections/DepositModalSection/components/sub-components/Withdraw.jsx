@@ -72,25 +72,18 @@ const Withdraw = ({ handleClose }) => {
               <Grid container spacing={1}>
                 <Grid item us={12}>
                   <Box className="currency-dropdown-box">
-                    <Box className="withdraw-label-text-wrap">
-                      <Box className="withdraw-label-text-box">
-                        <Box className="withdraw-label-text-box-inner">
-                          <Typography component="label" className="label-text">
-                            {t('Withdraw Currency')}
-                          </Typography>
-                          {isAvailableAmountConvetedLoading ? (
-                            <CircularProgress size={14} />
-                          ) : (
-                            availableAmountConveted?.estimated_amount && (
-                              <Typography className="highlight-success">
-                                {availableAmountConveted?.estimated_amount}
-                                <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
-                              </Typography>
-                            )
-                          )}
-                        </Box>
-                      </Box>
-                    </Box>
+                    <Typography component="label" className="label-text">
+                      {t('Withdraw Currency')}
+                      <Typography component="span" className="input-sub-label-text white-text">
+                        {isAvailableAmountConvetedLoading ? (
+                          <CircularProgress size={14} />
+                        ) : (
+                          availableAmountConveted?.estimated_amount && (
+                            <>= ${availableAmountConveted?.estimated_amount}</>
+                          )
+                        )}
+                      </Typography>
+                    </Typography>
                     <CurrencyDropdown
                       btnText="Select Currency"
                       menuItems={currencyOptions}
@@ -200,7 +193,21 @@ const Withdraw = ({ handleClose }) => {
                     })}
                   </Box>
 
-                  <Box className="currency-amount-text-wrap">
+                  <Box className="withdraw-amount-text-wrap">
+                    <Box className="withdraw-amount-text-box">
+                      <Box className="withdraw-amount-text-box-inner">
+                        <Typography className="label-text">Minimum Withdrawal:</Typography>
+                        <Typography className="text">$10.00 (0.002633 ETH)</Typography>
+                      </Box>
+
+                      <Box className="withdraw-amount-text-box-inner">
+                        <Typography className="label-text">Withdrawal Fee:</Typography>
+                        <Typography className="text">$1.00</Typography>
+                      </Box>
+                    </Box>
+                  </Box>
+
+                  <Box className="currency-amount-text-wrap" sx={{ display: 'none !important' }}>
                     <Box className="currency-amount-text-box">
                       <Box className="currency-amount-text-box-inner">
                         <Typography className="sub-label-text">{t('Min')}:</Typography>
