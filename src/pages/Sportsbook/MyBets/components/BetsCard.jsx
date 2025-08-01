@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Box, Divider, Typography } from '@mui/material';
+import { Box, CircularProgress, Divider, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import Decimal from 'decimal.js-light';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
@@ -30,6 +30,9 @@ const BetsCard = ({
   transaction,
   handleCashout,
   showAllBets = false,
+  cashoutLoading,
+  slipId,
+  confirmCashout,
 }) => {
   const totalOdd = useMemo(() => {
     let totalOdds = 1;
@@ -39,6 +42,9 @@ const BetsCard = ({
     });
     return totalOdds.toFixed(3);
   }, [transaction]);
+
+  // const [slipId, setSlipId] = useState("")
+  // const [confirmCashout, setConfirmCashout] = useState(false)
 
   return (
     <BetsCardWrapper className="bets-card">
@@ -191,14 +197,32 @@ const BetsCard = ({
               buttonType="secondary"
               fullWidth
               onClick={() => {
-                handleCashout(transaction.betslipId);
+                handleCashout(
+                  transaction?.betslipId,
+                  Number(
+                    transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                  ).toFixed(9),
+                  slipId,
+                  confirmCashout
+                );
               }}
             >
-              Cashout{' '}
+              {/* Cashout{' '}
               {Number(
                 transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-              ).toFixed(3)}{' '}
-              {transaction.currency}
+              ).toFixed(9)}{' '}
+              {transaction.currency} */}
+              {transaction?.betslipId === slipId && confirmCashout ? (
+                `Confirm cashout: ${Number(
+                  transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                ).toFixed(9)} ${transaction.currency}`
+              ) : transaction?.betslipId === slipId && cashoutLoading ? (
+                <CircularProgress size={16} />
+              ) : (
+                `${Number(
+                  transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                ).toFixed(9)} ${transaction.currency}`
+              )}
             </CustomButton>
           </Box>
         </Box>
