@@ -175,7 +175,9 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    dispatch(
+      getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'withdraw' })
+    );
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
@@ -201,7 +203,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'deposit' }));
 
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
     await setFieldValue('currencyCode', currencyCode, false);
@@ -214,7 +216,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     if (!currentCode || currentCode === values?.networkCode) return;
     setFieldValue('networkCode', currentCode);
     dispatch(depositStart({ currencyCode: currentCode }));
-    dispatch(getTransactionLimitStart({ currencyCode: currentCode }));
+    dispatch(getTransactionLimitStart({ currencyCode: currentCode, type: 'deposit' }));
   };
 
   const NumberFieldValidation = (event) => {

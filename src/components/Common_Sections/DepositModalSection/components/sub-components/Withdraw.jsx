@@ -78,9 +78,7 @@ const Withdraw = ({ handleClose }) => {
                         {isAvailableAmountConvetedLoading ? (
                           <CircularProgress size={14} />
                         ) : (
-                          availableAmountConveted?.estimated_amount && (
-                            <>= ${availableAmountConveted?.estimated_amount}</>
-                          )
+                          availableAmountConveted?.estimated_amount && <>${availableAmountConveted?.estimated_amount}</>
                         )}
                       </Typography>
                     </Typography>
@@ -117,7 +115,7 @@ const Withdraw = ({ handleClose }) => {
                           if (!option.value || option.value === values?.networkCode) return;
                           getActualAmount(option, values);
 
-                          dispatch(getTransactionLimitStart({ currencyCode: option.value }));
+                          dispatch(getTransactionLimitStart({ currencyCode: option.value, type: 'withdraw' }));
                         }}
                       />
                       {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}
@@ -197,12 +195,14 @@ const Withdraw = ({ handleClose }) => {
                     <Box className="withdraw-amount-text-box">
                       <Box className="withdraw-amount-text-box-inner">
                         <Typography className="label-text">Minimum Withdrawal:</Typography>
-                        <Typography className="text">$10.00 (0.002633 ETH)</Typography>
+                        <Typography className="text">
+                          ${transactionLimit?.fiat_equivalent} {transactionLimit?.result}
+                        </Typography>
                       </Box>
 
                       <Box className="withdraw-amount-text-box-inner">
                         <Typography className="label-text">Withdrawal Fee:</Typography>
-                        <Typography className="text">$1.00</Typography>
+                        <Typography className="text">${estimationFees?.fee}</Typography>
                       </Box>
                     </Box>
                   </Box>

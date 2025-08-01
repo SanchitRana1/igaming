@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Accordion, AccordionSummary, Box, Skeleton, SvgIcon } from '@mui/material';
+import { Accordion, AccordionSummary, Box, Skeleton, SvgIcon, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink } from 'react-router-dom';
@@ -21,7 +21,10 @@ const slideVariants = {
   visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
 };
 
-const Sports = ({ isSideNavbarOpen }) => {
+const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
   const dispatch = useDispatch();
   const { sports, allSidebarSports, allSidebarLoading, loading, selectedSport } = useSelector(
     (state) => state.sportsbook.sport
@@ -83,6 +86,7 @@ const Sports = ({ isSideNavbarOpen }) => {
                     titleText={sport?.sportName?.[i18n.language]}
                     tournaments={sport?.tournaments}
                     sport={sport}
+                    setIsSideNavbarOpen={setIsSideNavbarOpen}
                   />
                 </Box>
               ))
@@ -138,7 +142,11 @@ const Sports = ({ isSideNavbarOpen }) => {
                         key={sport?.sportId}
                         // onClick={() => handleSportOnChange(sport?.sportId)}
                       >
-                        <NavLink to={`/sportsbook/${sport?.sportId}`} className="nav-link">
+                        <NavLink
+                          to={`/sportsbook/${sport?.sportId}`}
+                          onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
+                          className="nav-link"
+                        >
                           <CustomTooltip
                             placement="right"
                             title={sport?.sportName?.[i18n.language]}
@@ -215,7 +223,11 @@ const Sports = ({ isSideNavbarOpen }) => {
                         key={sport?.sportId}
                         // onClick={() => handleSportOnChange(sport?.sportId)}
                       >
-                        <NavLink to={`/sportsbook/${sport?.sportId}`} className="nav-link">
+                        <NavLink
+                          to={`/sportsbook/${sport?.sportId}`}
+                          className="nav-link"
+                          onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
+                        >
                           <CustomTooltip
                             placement="right"
                             title={sport?.sportName?.[i18n.language]}

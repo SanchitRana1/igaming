@@ -1,7 +1,7 @@
 import React from 'react';
 // import '../SideNavbarStyle.scss';
 import { motion } from 'framer-motion';
-import { Box } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import CustomAccordion from '../../../../Common_UI/CustomAccordion/CustomAccordion';
@@ -15,8 +15,9 @@ const slideVariants = {
 };
 
 const TournamentDropdown = (props) => {
-  const { sport, isSideNavbarOpen, expanded, onChange, titleText, tournaments } = props;
-
+  const { sport, isSideNavbarOpen, expanded, onChange, titleText, tournaments, setIsSideNavbarOpen } = props;
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { i18n } = useTranslation();
 
   return (
@@ -51,7 +52,11 @@ const TournamentDropdown = (props) => {
               key={tournament.tournamentId}
               // onClick={() => handleCheckboxChange(tournament)}
             >
-              <NavLink to={`/sportsbook/${sport?.sportId}/${tournament?.tournamentId}`} className="nav-link">
+              <NavLink
+                to={`/sportsbook/${sport?.sportId}/${tournament?.tournamentId}`}
+                onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
+                className="nav-link"
+              >
                 <CustomTooltip placement="right" title={tournament?.tournamentName?.en}>
                   <Box component="span" className="icon-box">
                     {tournament?.iconUrl}
