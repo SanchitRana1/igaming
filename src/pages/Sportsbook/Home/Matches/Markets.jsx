@@ -8,6 +8,8 @@ import LockIcon from '../../../../assets/icons/Lock';
 
 const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
   const { i18n } = useTranslation();
+  const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
+
   // const { is2Column } = checkIs2Column(market?.matchMarket?.specifier);
   const outcomes = getFormattedOutcomes(market?.outcome, false, false);
   // const outcomeSpecifier = market?.outcome?.[ market.outcome.length - 1 ]?.specialBetValue || '';
@@ -21,9 +23,33 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
         </Typography>
         <Divider />
       </Box>
-      <Box className="odds-btn-box">
-        {market && market.status === 'active' && outcomes?.length ? (
-          outcomes.map((odd, index) => (
+      {LockStatus ? (
+        <Box className="odds-btn-box">
+          {market && market.status === 'active' && outcomes?.length ? (
+            outcomes.map((odd, index) => (
+              <Outcome
+                key={`${odd.outcomeId}-${odd.providerOutcomeId}-${odd.matchMarketId}-${key}-${index}`}
+                outcome={odd}
+                is2Column={false}
+                index={index}
+                i18n={i18n}
+                match={match}
+                market={market}
+                teamName={teamName}
+                // outcomeSpecifier={outcomeSpecifier}
+                betStatus={betStatus}
+                isLive={isLive}
+              />
+            ))
+          ) : (
+            <CustomButton fullWidth buttonType="quaternary" className="locked-market-btn odds-btn" disabled>
+              <LockIcon />
+            </CustomButton>
+          )}
+        </Box>
+      ) : (
+        <Box className="odds-btn-box">
+          {outcomes.map((odd, index) => (
             <Outcome
               key={`${odd.outcomeId}-${odd.providerOutcomeId}-${odd.matchMarketId}-${key}-${index}`}
               outcome={odd}
@@ -37,32 +63,9 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
               betStatus={betStatus}
               isLive={isLive}
             />
-          ))
-        ) : (
-          // <CustomButton
-          //   buttonType="quaternary"
-          //   fullWidth
-          //   onClick={(e) => {
-          //     e.stopPropagation();
-          //     navigateToPage(
-          //       '/sportsbook/event',
-          //       {
-          //         matchId: match.matchId,
-          //         isLive: !!match?.isLive,
-          //         providerMatchId: match?.providerMatchId,
-          //       },
-          //       navigate
-          //     );
-          //   }}
-          //   className="all-market-btn odds-btn"
-          // >
-          //   All markets
-          // </CustomButton>
-          <CustomButton fullWidth buttonType="quaternary" className="locked-market-btn odds-btn" disabled>
-            <LockIcon />
-          </CustomButton>
-        )}
-      </Box>
+          ))}
+        </Box>
+      )}
     </>
   );
 };
