@@ -10,6 +10,8 @@ import { getAuthToken } from '../utils/tokenOps';
 import { getLocalStorage } from '../utils/storage';
 import notify from './notify.helpers';
 
+const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
+
 export const formatMatchesData = (matches = []) => {
   if (!matches.length) return [];
   const tempMatches = [...matches];
@@ -215,7 +217,7 @@ export const validatePlaceBetData = (
   }
   if (bets.length >= 2 && !isCombo) {
     bets.forEach((item) => {
-      if (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active') {
+      if (LockStatus && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
         throw new Error('Selection include locked Bets');
       }
       if (!item.stake || Number(item.stake) <= 0 || item.error) {
@@ -239,7 +241,7 @@ export const validatePlaceBetData = (
       }
     }
     bets.forEach((item) => {
-      if (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active') {
+      if (LockStatus && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
         throw new Error('Selection include locked Bets');
       }
       const error = validateLimits(
@@ -466,7 +468,6 @@ export const marketTransformer = (matchMarkets, page) => {
   const rows = matchMarkets?.rows || [];
   const count = matchMarkets?.count || 0;
   const pageSize = matchMarkets?.pageSize || 2;
-  console.log(page, 'page');
   const currentPage = page || 1;
   const totalPage = Math.ceil(count / pageSize);
 
