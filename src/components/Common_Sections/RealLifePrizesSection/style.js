@@ -84,7 +84,7 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
 
                 '.img-box': {
                   maxWidth: '100% !important',
-                  opacity: 0.5,
+                  opacity: 0.25,
                 },
               },
             },

@@ -23,45 +23,44 @@ const GameDetailsSection = () => {
               <CustomGameCard />
             </Box>
 
-            <Box className="btn-wrap">
-              <Typography variant="h6" className="game-name">
-                Game Name
-              </Typography>
-              <Box className="btn-box">
-                <CustomButton buttonType="tertiary">Original </CustomButton>
-                <CustomButton buttonType="outlineButton">Shuffle Game</CustomButton>
-                <CustomButton buttonType="outlineButton">Most Popular</CustomButton>
+            <Box className="text-content-wrap">
+              <Box className="btn-wrap">
+                <Typography variant="h6" className="game-name">
+                  Game Name
+                </Typography>
+                <Box className="btn-box">
+                  <CustomButton buttonType="outlineButton">Betski Game</CustomButton>
+                  <CustomButton buttonType="tertiary">Original </CustomButton>
+                  <CustomButton buttonType="outlineButton">Most Popular</CustomButton>
+                </Box>
+
+                <Box className="collapse-btn-box">
+                  <CustomButtonIcon buttonType="tertiary" className="collapse-btn" onClick={handleClick}>
+                    {isClose ? <ChevronDownIcon /> : <ChevronUpIcon />}
+                  </CustomButtonIcon>
+                </Box>
               </Box>
 
-              <Box className="collapse-btn-box">
-                <CustomButtonIcon buttonType="tertiary" className="collapse-btn" onClick={handleClick}>
-                  {isClose ? <ChevronDownIcon /> : <ChevronUpIcon />}
-                </CustomButtonIcon>
-              </Box>
-            </Box>
+              <Box className="text-box">
+                <Typography variant="body1" className="para-text">
+                  The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
+                  your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional
+                  no-cost services to help bring your game to market. For games built on Unreal Engine, engine royalty
+                  fees are waived for in-store purchases using Epics payment system. In-app purchases and products using
+                  their own payment processor are not exempt from engine royalties.
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
+                  your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional
+                  no-cost services to help bring your game to market. For games built on Unreal Engine, engine royalty
+                  fees are waived for in-store purchases using Epics payment system. In-app purchases and products using
+                  their own payment processor are not exempt from engine royalties.
+                </Typography>
 
-            <Box className="text-box">
-              <Typography variant="body1" className="para-text">
-                The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
-                your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional no-cost
-                services to help bring your game to market. For games built on Unreal Engine, engine royalty fees are
-                waived for in-store purchases using Epics payment system. In-app purchases and products using their own
-                payment processor are not exempt from engine royalties.
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
-                your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional no-cost
-                services to help bring your game to market. For games built on Unreal Engine, engine royalty fees are
-                waived for in-store purchases using Epics payment system. In-app purchases and products using their own
-                payment processor are not exempt from engine royalties.
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
-                your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional no-cost
-                services to help bring your game to market. For games built on Unreal Engine, engine royalty fees are
-                waived for in-store purchases using Epics payment system. In-app purchases and products using their own
-                payment processor are not exempt from engine royalties.
-              </Typography>
+                <Typography variant="body1" className="edge-text">
+                  Edge: 1.00%
+                </Typography>
+              </Box>
             </Box>
           </Box>
         </Box>

@@ -3,7 +3,7 @@ import { Dialog, styled } from '@mui/material';
 const ModalDialog = styled(Dialog)(({ theme }) => ({
   '.MuiModal-backdrop': {
     backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.75)`,
-    backdropFilter: 'blur(4px)',
+    backdropFilter: 'blur(0px)',
   },
 
   '.MuiDialog-container': {
