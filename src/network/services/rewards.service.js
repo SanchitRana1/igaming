@@ -29,4 +29,13 @@ const claim = (data) =>
     data,
   });
 
-export { getTiersData, getUsersReporting, claim };
+const getClaimedRewards = () =>
+  axiosInstance(METHOD_TYPES.get, '/reward', {
+    server: microServices.SERVICE_URL_1,
+    // params: data,
+    // cacheConfigs: {
+    //    cache: true,
+    // },
+  });
+
+export { getTiersData, getUsersReporting, claim, getClaimedRewards };

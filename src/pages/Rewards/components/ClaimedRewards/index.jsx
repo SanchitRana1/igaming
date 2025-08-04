@@ -13,8 +13,20 @@ import InfoIcon from '../../../../assets/icons/Info';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 import OtherBonusesTooltip from './components/ClaimedBonusesTooltip';
 import ClaimedRewardsWrapper from './style';
+import { formatCurrencyWithComma } from '../../../../helpers/helper';
 
-const ClaimedRewards = () => {
+const bonusTypeMap = {
+  level_up_bonus: 'Level-Up Bonuses',
+  tier_up_bonus: 'Tier-Up Bonuses',
+  instant_rakeback: 'Instant Rakeback',
+  daily_bonus: 'Daily Bonuses',
+  weekly_bonus: 'Weekly Bonuses',
+  monthly_bonus: 'Monthly Bonuses',
+  other_bonus: 'Other Bonuses',
+  total_reward: 'Total Rewarded',
+};
+
+const ClaimedRewards = ({ claimedRewards }) => {
   const claimedRewardTypes = [
     'Total Rewarded',
     'Instant Rakeback',
@@ -25,7 +37,14 @@ const ClaimedRewards = () => {
     'Tier-Up Bonuses',
     'Other Bonuses',
   ];
-
+  // console.log("claimedRewards",claimedRewards)
+  const rewardsMap = claimedRewards?.reduce((acc, item) => {
+    const label = bonusTypeMap[item?.bonus_type];
+    if (label) {
+      acc[label] = item?.total_amount;
+    }
+    return acc;
+  }, {});
   // const wheelGesturePlugin = WheelGesturesPlugin({
   //   forceWheelAxis: 'x',
   // });
@@ -55,23 +74,26 @@ const ClaimedRewards = () => {
             </Box>
 
             <Box className="claimed-rewards-cards-grid-box">
-              {claimedRewardTypes.map((label) => (
-                <Box className="claimed-rewards-card" key={label}>
-                  <Box className="text-box">
-                    <Typography variant="body1" className="label-text">
-                      {label}
-                      <CustomTooltip title={<OtherBonusesTooltip />}>
-                        <Box className="info-icon-box">
-                          <InfoIcon className="info-icon" />
-                        </Box>
-                      </CustomTooltip>
-                    </Typography>
-                    <Typography variant="h6" className="amount-text">
-                      $0.00
-                    </Typography>
+              {claimedRewardTypes.map((label) => {
+                const amount = rewardsMap?.[label] || 0;
+                return (
+                  <Box className="claimed-rewards-card" key={label}>
+                    <Box className="text-box">
+                      <Typography variant="body1" className="label-text">
+                        {label}
+                        <CustomTooltip title={<OtherBonusesTooltip />}>
+                          <Box className="info-icon-box">
+                            <InfoIcon className="info-icon" />
+                          </Box>
+                        </CustomTooltip>
+                      </Typography>
+                      <Typography variant="h6" className="amount-text">
+                        {amount > 0 ? formatCurrencyWithComma(Number(amount).toFixed(2)) : '$0.00'}
+                      </Typography>
+                    </Box>
                   </Box>
-                </Box>
-              ))}
+                );
+              })}
             </Box>
 
             {/* <Box className="embla">

@@ -11,6 +11,8 @@ const initialState = {
   isClaimLoading: false,
   isclaimSuccess: false,
   isclaimFailure: false,
+  claimedRewards: null,
+  isClaimRewardsLoading: false,
 };
 
 const rewardsSlice = createSlice({
@@ -53,6 +55,19 @@ const rewardsSlice = createSlice({
       state.isClaimLoading = false;
       state.isclaimFailure = true;
     },
+
+    getClaimedRewardsStart: (state) => {
+      state.claimedRewards = null;
+      state.isClaimRewardsLoading = true;
+    },
+    getClaimedRewardsSuccess: (state, action) => {
+      state.claimedRewards = action.payload;
+      state.isClaimRewardsLoading = false;
+    },
+    getClaimedRewardsFailure: (state) => {
+      state.claimedRewards = [];
+      state.isClaimRewardsLoading = false;
+    },
   },
 });
 
@@ -66,6 +81,9 @@ export const {
   getUserTierReportStart,
   getUserTierReportFailure,
   getUserTierReportSuccess,
+  getClaimedRewardsStart,
+  getClaimedRewardsSuccess,
+  getClaimedRewardsFailure,
 } = rewardsSlice.actions;
 
 export default rewardsSlice.reducer;
