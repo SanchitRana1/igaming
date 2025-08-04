@@ -1,6 +1,35 @@
 import { Box, styled } from '@mui/material';
 
 const CommonStyleWrapper = styled(Box)(({ theme }) => ({
+  '.text-box-wrap': {
+    margin: theme.spacing(1, 0),
+
+    '.text-box': {
+      '.title-text': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(1.25),
+        fontWeight: 700,
+        lineHeight: 1.4,
+        marginBottom: theme.spacing(0.25),
+      },
+
+      '.para-text': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+
+        '&.para-text-grey': {
+          color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+        },
+
+        '&:not(:last-child)': {
+          marginBottom: theme.spacing(1),
+        },
+      },
+    },
+  },
+
   '.multi-currencies-box': {
     width: '100%',
     display: 'flex',
@@ -647,6 +676,32 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       left: theme.spacing(0),
     },
   },
+
+  '.MuiTypography-root.chip-label': {
+    width: 'fit-content',
+    minHeight: theme.spacing(1.25),
+    backgroundColor: theme.palette.oxfordBlue.main,
+    borderRadius: theme.spacing(1.25),
+    color: theme.palette.white.main,
+    fontSize: theme.spacing(0.625),
+    fontWeight: 500,
+    lineHeight: 1.2,
+    textAlign: 'center',
+    whiteSpace: 'nowrap',
+    padding: theme.spacing(0.25, 0.5),
+
+    '&.text-danger': {
+      color: theme.palette.danger.light,
+    },
+
+    '&.text-success': {
+      color: theme.palette.success.light,
+    },
+
+    '&.text-warning': {
+      color: theme.palette.warning.light,
+    },
+  },
 }));
 
 const BuyCryptoWrapper = styled(Box)(({ theme }) => ({
@@ -665,4 +720,28 @@ const TipWrapper = styled(Box)(({ theme }) => ({
   padding: theme.spacing(0),
 }));
 
-export { CommonStyleWrapper, BuyCryptoWrapper, DepositWrapper, WithdrawWrapper, TipWrapper };
+const VerificationWrapper = styled(Box)(({ theme }) => ({
+  padding: theme.spacing(0),
+
+  '.text-box-wrap': {
+    marginTop: theme.spacing(0),
+  },
+
+  '.MuiAccordion-root.accordion': {
+    '.accordion-header': {
+      '.MuiAccordionSummary-content': {
+        '.title-text': {
+          display: 'flex',
+          alignItems: 'baseline',
+          gap: theme.spacing(0.5),
+        },
+      },
+    },
+
+    '.accordion-body': {
+      padding: theme.spacing(0.75),
+    },
+  },
+}));
+
+export { CommonStyleWrapper, BuyCryptoWrapper, DepositWrapper, WithdrawWrapper, TipWrapper, VerificationWrapper };
