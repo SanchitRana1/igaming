@@ -24,7 +24,7 @@ const DepositModal = ({ open, onClose }) => {
       open={open}
       onClose={onClose}
       fullWidth
-      maxWidth="sm"
+      maxWidth="xs"
       dialogTitleContent="Wallets"
       customModalDialog="deposit-modal-dialog"
     >
