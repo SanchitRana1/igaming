@@ -3,7 +3,7 @@
 /* eslint-disable template-curly-spacing */
 import { put, takeLatest } from 'redux-saga/effects';
 
-import { getTiersData, getUsersReporting, claim } from '../../network/services/rewards.service';
+import { getTiersData, getUsersReporting, claim, getClaimedRewards } from '../../network/services/rewards.service';
 import {
   getTiersFailure,
   getTiersStart,
@@ -14,12 +14,16 @@ import {
   getUserTierReportStart,
   getUserTierReportFailure,
   getUserTierReportSuccess,
+  getClaimedRewardsStart,
+  getClaimedRewardsSuccess,
+  getClaimedRewardsFailure,
 } from './rewards.redux';
 
 function* rewardsWatcher() {
   yield takeLatest(getTiersStart.type, tierWorker);
   yield takeLatest(getUserTierReportStart.type, userReportWorker);
   yield takeLatest(claimStart.type, claimWorker);
+  yield takeLatest(getClaimedRewardsStart.type, claimedRewardsWorker);
 }
 
 function* tierWorker(action) {
@@ -61,6 +65,20 @@ function* claimWorker(action) {
     }
   } catch (error) {
     yield put(claimFailure());
+  }
+}
+
+function* claimedRewardsWorker(action) {
+  try {
+    const data = yield getClaimedRewards(action.payload);
+    if (data) {
+      yield put(getClaimedRewardsSuccess(data?.reward));
+    }
+    if (data?.errors) {
+      yield put(getClaimedRewardsFailure());
+    }
+  } catch (error) {
+    yield put(getClaimedRewardsFailure());
   }
 }
 
