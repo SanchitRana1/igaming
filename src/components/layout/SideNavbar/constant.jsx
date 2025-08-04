@@ -32,6 +32,7 @@ const sideNavBarContent = {
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
+    { linkIcon: <HeartStrokeIcon />, linkText: 'Recently Played', route: '/casino' },
     // { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
     // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
     // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },
