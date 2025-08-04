@@ -13,6 +13,7 @@ import {
   depositTipStart,
   getEstimationFeesStart,
   getAvailableAmountConvetedStart,
+  getWithdrawalAmountConvetedStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
@@ -42,6 +43,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     isEstimationFeesLoading,
     isAvailableAmountConvetedLoading,
     availableAmountConveted,
+    WithdrawalAmountConveted,
+    isWithdrawalAmountConvetedLoading,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -143,6 +146,14 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const getActualAmount = (option, values) => {
     if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
+      console.log(values);
+      dispatch(
+        getWithdrawalAmountConvetedStart({
+          from_currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
+          amount: values?.withdrawalAmount,
+          to_currency: 'USD',
+        })
+      );
       dispatch(
         getEstimationFeesStart({
           currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
@@ -151,6 +162,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
       );
     }
   };
+
   const debouncedGetActualAmount = useCallback(
     debounce((amount, currentValues) => {
       getActualAmount('', { ...currentValues, withdrawalAmount: amount });
@@ -297,6 +309,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     withdrawNetworkCurrency,
     debouncedGetActualAmount,
     dispatch,
+    WithdrawalAmountConveted,
+    isWithdrawalAmountConvetedLoading,
   };
 };
 
