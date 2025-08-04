@@ -23,7 +23,7 @@ const Withdraw = ({ handleClose }) => {
   const getCoutry = false;
   const {
     currencyOptions,
-    networkOptions,
+    // networkOptions,
     allCurrenyTypesLoading,
     getActualAmount,
     debouncedGetActualAmount,
@@ -43,13 +43,16 @@ const Withdraw = ({ handleClose }) => {
     dispatch,
     WithdrawalAmountConveted,
     isWithdrawalAmountConvetedLoading,
+    withdrawNetworkOptions,
+    withdrawRequestLoading,
+    validateAddressLoading,
   } = usePaymentTransactionsHooks({ handleClose, getCoutry });
 
   const initialValues = {
-    // cryptoCurrencyCode: withdrawCurrency || '',
-    cryptoCurrencyCode: '',
-    // networkCode: networkOptions?.[0]?.value || '',
-    networkCode: '',
+    cryptoCurrencyCode: withdrawCurrency || '',
+    // cryptoCurrencyCode: '',
+    networkCode: withdrawCurrency === 'USDT' ? withdrawNetworkOptions?.[1]?.value : '',
+    // networkCode: '',
     withdrawalAddress: '',
     withdrawalAmount: '',
     actualAmount: '',
@@ -101,7 +104,8 @@ const Withdraw = ({ handleClose }) => {
                   </Box>
                 </Grid>
 
-                {networkOptions?.length > 0 && (
+                {/* {networkOptions?.length > 0 && ( */}
+                {withdrawNetworkOptions?.length > 0 && (
                   <Grid item us={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
@@ -109,8 +113,10 @@ const Withdraw = ({ handleClose }) => {
                       </Typography>
                       <CurrencyDropdown
                         btnText="Select Network"
-                        menuItems={networkOptions}
-                        defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
+                        // menuItems={networkOptions}
+                        menuItems={withdrawNetworkOptions}
+                        // defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
+                        defaultSelected={withdrawNetworkOptions?.find((n) => n.value === values.networkCode)}
                         onSelect={(option) => {
                           setFieldValue('networkCode', option.value, true);
                           setFieldTouched('networkCode', true, true);
@@ -284,8 +290,17 @@ const Withdraw = ({ handleClose }) => {
                 </Grid>
 
                 <Grid item us={12}>
-                  <CustomButton buttonType="primary" type="submit" fullWidth disabled={allCurrenyTypesLoading}>
-                    {allCurrenyTypesLoading ? <ThreeDotLoader /> : t('Withdraw')}
+                  <CustomButton
+                    buttonType="primary"
+                    type="submit"
+                    fullWidth
+                    disabled={allCurrenyTypesLoading || withdrawRequestLoading || validateAddressLoading}
+                  >
+                    {allCurrenyTypesLoading || withdrawRequestLoading || validateAddressLoading ? (
+                      <ThreeDotLoader />
+                    ) : (
+                      t('Withdraw')
+                    )}
                   </CustomButton>
                 </Grid>
 
