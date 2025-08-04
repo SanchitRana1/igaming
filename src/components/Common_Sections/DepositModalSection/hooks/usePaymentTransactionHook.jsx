@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Typography } from '@mui/material';
 import { debounce } from 'lodash';
 import {
   fetchAllCurrencyStart,
@@ -20,7 +21,7 @@ import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
 import { openErrorToaster, openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
 import { copyToClipboard } from '@helpers/helper';
 
-import BuyCrypto from '../components/sub-components/BuyCrypto';
+// import BuyCrypto from '../components/sub-components/BuyCrypto';
 import Withdraw from '../components/sub-components/Withdraw';
 import DepositCrypto from '../components/sub-components/DepositCrypto';
 
@@ -45,6 +46,8 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     availableAmountConveted,
     WithdrawalAmountConveted,
     isWithdrawalAmountConvetedLoading,
+    withdrawRequestLoading,
+    validateAddressLoading,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -53,10 +56,11 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
-  const [withdrawCurrency, setWithdrawCurrency] = useState('');
+  const [withdrawCurrency, setWithdrawCurrency] = useState('USDT');
   const [withdrawNetworkCurrency, setNetworkWithdrawCurrency] = useState('');
 
   const [networkOptions, setNetworkOptions] = useState([]);
+  const [withdrawNetworkOptions, setWithdrawNetworkOptions] = useState([]);
   const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
 
   const currencyOptions =
@@ -73,12 +77,6 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
       value: code,
       icon: symbol,
     })) || [];
-
-  // useEffect(() => {
-  //   if (currencyOptions.length && !withdrawCurrency) {
-  //     setWithdrawCurrency(currencyOptions[0].value);
-  //   }
-  // }, [currencyOptions]);
 
   useEffect(() => {
     if (!allCurrencyTypes?.length) {
@@ -99,7 +97,16 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const linkTabPanels = [
     { value: 0, content: <DepositCrypto handleClose={handleClose} /> },
     { value: 1, content: <Withdraw handleClose={handleClose} /> },
-    { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
+    // { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
+    // To be completed
+    {
+      value: 2,
+      content: (
+        <Typography variant="h6" sx={{ textAlign: 'center', padding: '1.5rem 0' }}>
+          Coming Soon
+        </Typography>
+      ),
+    },
   ];
 
   const ensureProfileComplete = () => {
@@ -181,12 +188,20 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     );
   };
 
+  useEffect(() => {
+    if (withdrawCurrency === 'USDT') {
+      const filteredNetworks = getNetworkOptionsByCurrencyCode(withdrawCurrency);
+      // setNetworkOptions(filteredNetworks);
+      setWithdrawNetworkOptions(filteredNetworks);
+    }
+  }, []);
+
   const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
     if (currencyCode === selectedCurrency) return;
     const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currencyCode);
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
-    setNetworkOptions(filteredNetworks);
+    setWithdrawNetworkOptions(filteredNetworks);
     dispatch(
       getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'withdraw' })
     );
@@ -311,6 +326,9 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     dispatch,
     WithdrawalAmountConveted,
     isWithdrawalAmountConvetedLoading,
+    withdrawNetworkOptions,
+    withdrawRequestLoading,
+    validateAddressLoading,
   };
 };
 
