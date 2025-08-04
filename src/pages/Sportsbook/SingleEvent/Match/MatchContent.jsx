@@ -85,7 +85,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           isLive,
           categoryId: 'All',
           page: 1,
-          pageSize: 10,
+          pageSize: 4,
         })
       );
       dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
@@ -103,7 +103,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         isLive: compareInString(singleEvent.status, '1'),
         categoryId: selectedMarketCategory || 'All',
         page: currentPage + 1,
-        pageSize: 10,
+        pageSize: 4,
       })
     );
   }, [dispatch, matchDetails, currentPage, totalPage, singleEvent?.status, selectedMarketCategory]);
@@ -263,7 +263,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           isLive,
           categoryId: 'All',
           page: 1,
-          pageSize: 10,
+          pageSize: 4,
         })
       );
       dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
@@ -280,7 +280,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           isLive,
           categoryId: selectedCategory.marketCategoryId,
           page: 1,
-          pageSize: 10,
+          pageSize: 4,
         })
       );
       dispatch(selectMarketCategory({ categoryId: selectedCategory.marketCategoryId, isLive }));
