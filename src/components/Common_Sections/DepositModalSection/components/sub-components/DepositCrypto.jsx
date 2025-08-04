@@ -17,7 +17,7 @@ import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { depositValidationSchema } from '../../schema';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 import { openSuccessToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
-import { copyToClipboard } from '../../../../../helpers/helper';
+import { copyToClipboard, formatCurrency } from '../../../../../helpers/helper';
 
 const DepositCrypto = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -265,7 +265,7 @@ const DepositCrypto = ({ handleClose }) => {
                         >
                           {transactionLimit?.min_amount}
                         </Typography>{' '}
-                        {transactionLimit?.currency_from?.toUpperCase()}{' '}
+                        {transactionLimit?.currency_from?.toUpperCase()} ( $
                         <Typography
                           variant="body1"
                           component="span"
@@ -273,9 +273,9 @@ const DepositCrypto = ({ handleClose }) => {
                           style={{ color: 'inherit', cursor: 'pointer' }}
                           onClick={() => handleCopyToClipboard(transactionLimit?.fiat_equivalent)}
                         >
-                          ( {transactionLimit?.fiat_equivalent}
+                          {formatCurrency(transactionLimit?.fiat_equivalent, 2)} )
                         </Typography>{' '}
-                        USD ) will not be credited.
+                        will not be credited.
                       </Typography>
                     </Box>
                   </Grid>

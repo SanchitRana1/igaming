@@ -16,7 +16,7 @@ import { withdrawValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 import { getTransactionLimitStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import { formatCurrency } from '../../../../../helpers/helper';
-import { CURRENCY_SYMBOL } from '../../../../../utils/constants';
+// import { CURRENCY_SYMBOL } from '../../../../../utils/constants';
 
 const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -41,6 +41,8 @@ const Withdraw = ({ handleClose }) => {
     isAvailableAmountConvetedLoading,
     availableAmountConveted,
     dispatch,
+    WithdrawalAmountConveted,
+    isWithdrawalAmountConvetedLoading,
   } = usePaymentTransactionsHooks({ handleClose, getCoutry });
 
   const initialValues = {
@@ -152,9 +154,13 @@ const Withdraw = ({ handleClose }) => {
                     name="withdrawalAmount"
                     inputLabel={t('Withdraw Amount')}
                     inputSubLabel={
-                      values?.withdrawalAmount
-                        ? `${CURRENCY_SYMBOL.USD} ${formatCurrency(values?.withdrawalAmount, 2)}`
-                        : null
+                      isWithdrawalAmountConvetedLoading ? (
+                        <CircularProgress size={14} />
+                      ) : (
+                        WithdrawalAmountConveted?.estimated_amount && (
+                          <>${formatCurrency(WithdrawalAmountConveted?.estimated_amount, 2)}</>
+                        )
+                      )
                     }
                     placeholder={t('Withdraw Amount')}
                     type="number"
