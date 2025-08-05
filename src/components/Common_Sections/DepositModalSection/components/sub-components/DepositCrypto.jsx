@@ -37,8 +37,9 @@ const DepositCrypto = ({ handleClose }) => {
     handleNetworkCurrency,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose });
   const depositInitialValues = {
-    cryptoCurrencyCode: depositCurrency || '',
+    // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',
+    currencyCode: depositCurrency || '',
     networkCode:
       depositCurrency === 'USDT'
         ? networkOptions?.find((item) => item.label.toLowerCase().includes('ethereum'))?.value
@@ -140,7 +141,7 @@ const DepositCrypto = ({ handleClose }) => {
                       ref={currencyDropdownRef}
                       btnText={t('Select Currency')}
                       menuItems={currencyOptions}
-                      defaultSelected={currencyOptions.find((c) => c.value === values.cryptoCurrencyCode)}
+                      defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
                       onSelect={async (option) => {
                         setFieldTouched('currencyCode', true, false);
                         await handleCurrency(option.value, values, setFieldValue);
