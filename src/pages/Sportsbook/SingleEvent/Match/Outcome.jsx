@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import useOutcome from '../../Home/hooks/useOutcome';
@@ -27,6 +27,8 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();
+  const theme = useTheme();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   useEffect(() => {
     const clearClasses = () => {
       // Remove the animation classes
@@ -101,8 +103,9 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
       ref={btnRef}
       onClick={() =>
         LockStatus
-          ? outcome?.active && addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
-          : addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isActive, isLive)
+          ? outcome?.active &&
+            addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isMobileScreen, isActive, isLive)
+          : addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isMobileScreen, isActive, isLive)
       }
       key={outcome?.outcomeId}
       className={`odds-btn ${isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}`}
