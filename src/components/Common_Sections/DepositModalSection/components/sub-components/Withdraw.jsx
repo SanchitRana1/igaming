@@ -51,7 +51,10 @@ const Withdraw = ({ handleClose }) => {
   const initialValues = {
     cryptoCurrencyCode: withdrawCurrency || '',
     // cryptoCurrencyCode: '',
-    networkCode: withdrawCurrency === 'USDT' ? withdrawNetworkOptions?.[1]?.value : '',
+    networkCode:
+      withdrawCurrency === 'USDT'
+        ? withdrawNetworkOptions.find((item) => item.label.toLowerCase().includes('ethereum'))?.value
+        : '',
     // networkCode: '',
     withdrawalAddress: '',
     withdrawalAmount: '',
@@ -208,7 +211,11 @@ const Withdraw = ({ handleClose }) => {
                       <Box className="withdraw-amount-text-box-inner">
                         <Typography className="label-text">Minimum Withdrawal:</Typography>
                         <Typography className="text">
-                          ${transactionLimit?.fiat_equivalent} {transactionLimit?.result}
+                          {isTransactionLimitLoading ? (
+                            <CircularProgress size={16} />
+                          ) : (
+                            `${formatCurrency(transactionLimit?.fiat_equivalent, 2)} (${transactionLimit?.result} ${withdrawCurrency})`
+                          )}
                         </Typography>
                       </Box>
 
