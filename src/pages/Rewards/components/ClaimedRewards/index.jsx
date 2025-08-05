@@ -81,11 +81,13 @@ const ClaimedRewards = ({ claimedRewards }) => {
                     <Box className="text-box">
                       <Typography variant="body1" className="label-text">
                         {label}
-                        <CustomTooltip title={<OtherBonusesTooltip />}>
-                          <Box className="info-icon-box">
-                            <InfoIcon className="info-icon" />
-                          </Box>
-                        </CustomTooltip>
+                        {label === 'Other Bonuses' && (
+                          <CustomTooltip title={<OtherBonusesTooltip />}>
+                            <Box className="info-icon-box">
+                              <InfoIcon className="info-icon" />
+                            </Box>
+                          </CustomTooltip>
+                        )}
                       </Typography>
                       <Typography variant="h6" className="amount-text">
                         {amount > 0 ? formatCurrencyWithComma(Number(amount).toFixed(2)) : '$0.00'}

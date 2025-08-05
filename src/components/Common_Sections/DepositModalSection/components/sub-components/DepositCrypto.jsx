@@ -31,14 +31,19 @@ const DepositCrypto = ({ handleClose }) => {
     networkOptions,
     // selectedCurrency,
     transactionLimit,
+    depositCurrency,
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose });
   const depositInitialValues = {
-    // currencyCode: selectedCurrency || '',
-    currencyCode: '',
-    networkCode: networkOptions?.[0]?.value || '',
+    cryptoCurrencyCode: depositCurrency || '',
+    // cryptoCurrencyCode: '',
+    networkCode:
+      depositCurrency === 'USDT'
+        ? networkOptions?.find((item) => item.label.toLowerCase().includes('ethereum'))?.value
+        : '',
+    // networkCode: '',
   };
 
   // This allows us to open the dropdown when the chip is clicked
@@ -135,7 +140,7 @@ const DepositCrypto = ({ handleClose }) => {
                       ref={currencyDropdownRef}
                       btnText={t('Select Currency')}
                       menuItems={currencyOptions}
-                      defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
+                      defaultSelected={currencyOptions.find((c) => c.value === values.cryptoCurrencyCode)}
                       onSelect={async (option) => {
                         setFieldTouched('currencyCode', true, false);
                         await handleCurrency(option.value, values, setFieldValue);

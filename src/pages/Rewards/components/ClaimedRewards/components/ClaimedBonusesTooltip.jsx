@@ -15,7 +15,7 @@ const ClaimedBonusesTooltip = () => {
         <Typography className="list-text">Races</Typography>
         <Typography className="list-text">Challenges</Typography>
         <Typography className="list-text">Raffles</Typography>
-        <Typography className="list-text">Keys</Typography>
+        {/* <Typography className="list-text">Keys</Typography> */}
       </Box>
     </ClaimedBonusesTooltipWrapper>
   );

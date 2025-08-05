@@ -56,6 +56,7 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
+  const [depositCurrency, setDepositCurrency] = useState('USDT');
   const [withdrawCurrency, setWithdrawCurrency] = useState('USDT');
   const [withdrawNetworkCurrency, setNetworkWithdrawCurrency] = useState('');
 
@@ -153,7 +154,6 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const getActualAmount = (option, values) => {
     if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
-      console.log(values);
       dispatch(
         getWithdrawalAmountConvetedStart({
           from_currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
@@ -161,11 +161,15 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
           to_currency: 'USD',
         })
       );
-      dispatch(
-        getEstimationFeesStart({
-          currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
-          amount: values?.withdrawalAmount,
-        })
+      setTimeout(
+        () =>
+          dispatch(
+            getEstimationFeesStart({
+              currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
+              amount: values?.withdrawalAmount,
+            })
+          ),
+        1000
       );
     }
   };
@@ -192,7 +196,19 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     if (withdrawCurrency === 'USDT') {
       const filteredNetworks = getNetworkOptionsByCurrencyCode(withdrawCurrency);
       // setNetworkOptions(filteredNetworks);
+      if (filteredNetworks) {
+        dispatch(
+          getTransactionLimitStart({
+            currencyCode: filteredNetworks.find((item) => item.label.toLowerCase().includes('ethereum'))?.value,
+            type: 'withdraw',
+          })
+        );
+      }
       setWithdrawNetworkOptions(filteredNetworks);
+    }
+    if (depositCurrency === 'USDT') {
+      const filteredNetworks = getNetworkOptionsByCurrencyCode(withdrawCurrency);
+      setNetworkOptions(filteredNetworks);
     }
   }, []);
 
@@ -297,11 +313,13 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     linkTabs,
     linkTabPanels,
     showCurrencyModal,
+    depositCurrency,
     withdrawCurrency,
     tipCurrencyOptions,
     estimationFees,
     isEstimationFeesLoading,
 
+    setDepositCurrency,
     setShowCurrencyModal,
     setWithdrawCurrency,
     handleWithdrawCurrency,
