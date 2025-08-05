@@ -59,16 +59,29 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               component="span"
               className={`wallet-amount ${isWideAmount ? 'text-ellipsis' : ''}`}
               ref={walletAmountRef}
+              onClick={handleClick}
             >
               {displayInFiat
                 ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
                 : formatCurrency(activeWallet?.totalAmount)}
             </Typography>
             <ChevronDownIcon className="dropdown-icon" />
-            <Box className="icon-box">
+          </CustomButton>
+
+          {isMobileScreen && (
+            <Box
+              className="icon-box"
+              onClick={onDepositClick}
+              sx={{
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
               <WalletIcon />
             </Box>
-          </CustomButton>
+          )}
 
           <CustomMenu
             id="customized-menu"

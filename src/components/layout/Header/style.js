@@ -155,7 +155,8 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       '.wallet-dropdown-box': {
         '.base-btn': {
           paddingLeft: `${theme.spacing(0.625)} !important`,
-          paddingRight: `${theme.spacing(0)} !important`,
+          // paddingRight: `${theme.spacing(0)} !important`, // changed for wallet icon
+          paddingRight: `${theme.spacing(0.625)} !important`,
 
           '.wallet-amount': {
             fontSize: theme.spacing(0.875),
@@ -170,27 +171,43 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
               height: `${theme.spacing(1)} !important`,
             },
           },
+          // changed for wallet icon
+          // '.icon-box': {
+          //   minHeight: theme.spacing(2.5),
+          //   backgroundColor: theme.palette.secondary.main,
+          //   display: 'flex',
+          //   justifyContent: 'center',
+          //   alignItems: 'center',
+          //   padding: theme.spacing(0, 0.625),
+          //   margin: theme.spacing(-0.625, 0, -0.625, 0.625),
 
-          '.icon-box': {
-            minHeight: theme.spacing(2.5),
-            backgroundColor: theme.palette.secondary.main,
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: theme.spacing(0, 0.625),
-            margin: theme.spacing(-0.625, 0, -0.625, 0.625),
+          'svg, img': {
+            width: theme.spacing(1),
+            height: theme.spacing(1),
+            transition: '200ms all ease-in-out',
+          },
 
-            'svg, img': {
-              width: theme.spacing(1),
-              height: theme.spacing(1),
-              transition: '200ms all ease-in-out',
-            },
-
-            svg: {
-              fill: `${theme.palette.oxfordBlue.main} !important`,
-            },
+          svg: {
+            fill: `${theme.palette.oxfordBlue.main} !important`,
           },
         },
+      },
+      '.icon-box': {
+        minHeight: theme.spacing(2.5),
+        backgroundColor: theme.palette.secondary.main,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: theme.spacing(0, 0.625),
+        // margin: theme.spacing(-0.625, 0, -0.625, 0.625),
+      },
+      // 'svg, img': {
+      //   width: theme.spacing(1),
+      //   height: theme.spacing(1),
+      //   transition: '200ms all ease-in-out',
+      // },
+      svg: {
+        fill: `${theme.palette.oxfordBlue.main} !important`,
       },
     },
   },
@@ -232,20 +249,27 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
 
       '.header-wallet-wrap': {
         '.wallet-dropdown-box': {
+          display: 'flex',
+          alignItems: 'center',
           '.base-btn': {
             paddingLeft: `${theme.spacing(0.5)} !important`,
 
-            '.icon-box': {
-              minHeight: theme.spacing(2),
-              padding: theme.spacing(0, 0.5),
-              margin: theme.spacing(-0.5, 0, -0.5, 0.5),
+            // '.icon-box': {
+            //   minHeight: theme.spacing(2),
+            //   padding: theme.spacing(0, 0.5),
+            //   margin: theme.spacing(-0.5, 0, -0.5, 0.5),
 
-              'svg, img': {
-                width: theme.spacing(0.875),
-                height: theme.spacing(0.875),
-              },
+            'svg, img': {
+              width: theme.spacing(0.875),
+              height: theme.spacing(0.875),
             },
           },
+        },
+        // changed for wallet icon
+        '.icon-box': {
+          minHeight: theme.spacing(2),
+          padding: theme.spacing(0, 0.5),
+          // margin: theme.spacing(-0.5, 0, -0.5, 0.5),
         },
       },
     },
@@ -272,6 +296,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       '.header-wallet-wrap': {
         '.wallet-dropdown-box': {
           '.base-btn': {
+            paddingRight: `${theme.spacing(0.625)} !important`, // changed for wallet icon
             '.wallet-amount': {
               '&.text-ellipsis': {
                 width: theme.spacing(3.5),
