@@ -14,7 +14,7 @@ import { useSelector } from 'react-redux';
 import categoryIcons from '@page/ViewAll/constant';
 import sideNavBarContent from './constant';
 import LanguageSelector from './components/LanguageSelector';
-import useSideNavbar from './hooks/useSideNavbar';
+// import useSideNavbar from './hooks/useSideNavbar';
 import CustomTooltip from '../../Common_UI/CustomTooltip';
 import MyProfileDropdown from './components/MyProfileDropdown';
 import { formatName } from '../../../helpers/helper';
@@ -34,7 +34,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
+  // const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const { isLoggedIn } = useSelector((state) => state.auth);
   const location = useLocation();
@@ -101,13 +101,15 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               >
                 <CustomButton
                   buttonType={location.pathname.includes('/casino') ? 'secondary' : 'tertiary'}
-                  onClick={handleCasinoRedirection}
+                  // onClick={handleCasinoRedirection}
+                  onClick={() => handleRouteClick('/casino')}
                 >
                   Casino
                 </CustomButton>
                 <CustomButton
                   buttonType={location.pathname.includes('/sportsbook') ? 'secondary' : 'tertiary'}
-                  onClick={handleSportRedirection}
+                  // onClick={handleSportRedirection}
+                  onClick={() => handleRouteClick('/sportsbook')}
                 >
                   Sports
                 </CustomButton>

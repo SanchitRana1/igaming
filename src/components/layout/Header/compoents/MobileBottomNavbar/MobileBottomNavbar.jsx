@@ -1,5 +1,6 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
+import { Badge, Box, Typography } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import MenuRightIcon from '@assets/icons/Menu-Right';
 import MenuLeftIcon from '@assets/icons/Menu-Left';
@@ -17,6 +18,8 @@ const MobileBottomNavbar = ({
   onBetSlipToggle,
 }) => {
   console.log();
+
+  const { bets } = useSelector((state) => state.sportsbook.betslip);
 
   return (
     <MobileBottomNavbarWrapper className="mobile-bottom-navbar-wrapper">
@@ -76,10 +79,32 @@ const MobileBottomNavbar = ({
               Wallet
             </Typography>
           </Box> */}
+
           <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
-            <Box component="span" className="icon-box">
-              <BetIcon />
-            </Box>
+            <Badge
+              badgeContent={bets?.length || 0}
+              overlap="circular"
+              anchorOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
+              sx={{
+                '& .MuiBadge-badge': {
+                  backgroundColor: 'rgb(50, 92, 232)',
+                  fontSize: '0.7rem',
+                  // fontWeight: 800,
+                  minHeight: 17,
+                  minWidth: 14,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                },
+              }}
+            >
+              <Box component="span" className="icon-box">
+                <BetIcon />
+              </Box>
+            </Badge>
             <Typography component="span" className="text">
               Bets
             </Typography>

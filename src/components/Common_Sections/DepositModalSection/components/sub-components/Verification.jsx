@@ -19,7 +19,7 @@ const countryOptions = [
   { value: 'BR', label: 'Brazil' },
 ];
 
-const Tip = () => {
+const Tip = ({ isProfileComplete, emailVerified }) => {
   const [selectedDate, setSelectedDate] = useState(dayjs());
   const [selectedCountry, setSelectedCountry] = useState('');
 
@@ -48,12 +48,12 @@ const Tip = () => {
         <CustomAccordion
           panelId="panel1"
           expanded={expandedPanel === 'panel1'}
-          onChange={handleAccordionChange('panel1')}
+          onChange={!emailVerified ? handleAccordionChange('panel1') : () => {}}
           titleText={
             <>
               Email
               <Typography component="span" className={`chip-label ${isVerified ? 'text-success' : 'text-warning'}`}>
-                Verification Completed!
+                {emailVerified ? 'Verification Completed !' : 'Required'}
               </Typography>
             </>
           }
@@ -84,12 +84,13 @@ const Tip = () => {
         <CustomAccordion
           panelId="panel2"
           expanded={expandedPanel === 'panel2'}
-          onChange={handleAccordionChange('panel2')}
+          onChange={!isProfileComplete ? handleAccordionChange('panel2') : () => {}}
           titleText={
             <>
               Verify Level 1
               <Typography component="span" className={`chip-label ${isVerified ? 'text-success' : 'text-warning'}`}>
-                Required
+                {/* Required */}
+                {isProfileComplete ? 'Profile Complete' : `Required`}
               </Typography>
             </>
           }

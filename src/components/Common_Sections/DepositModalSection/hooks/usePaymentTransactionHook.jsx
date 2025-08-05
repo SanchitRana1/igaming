@@ -2,7 +2,10 @@ import { useEffect, useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Typography } from '@mui/material';
+import {
+  Box,
+  // Typography
+} from '@mui/material';
 import { debounce } from 'lodash';
 import {
   fetchAllCurrencyStart,
@@ -24,6 +27,8 @@ import { copyToClipboard } from '@helpers/helper';
 // import BuyCrypto from '../components/sub-components/BuyCrypto';
 import Withdraw from '../components/sub-components/Withdraw';
 import DepositCrypto from '../components/sub-components/DepositCrypto';
+
+import comingSoon from '../../../../../public/assets/images/stock-images/coming-soon.webp';
 
 const usePaymentTransactionsHooks = ({ handleClose }) => {
   const dispatch = useDispatch();
@@ -103,9 +108,9 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     {
       value: 2,
       content: (
-        <Typography variant="h6" sx={{ textAlign: 'center', padding: '1.5rem 0' }}>
-          Coming Soon
-        </Typography>
+        <Box display="flex" alignItems="center" justifyContent="center">
+          <img src={comingSoon} alt="coming-soon" />
+        </Box>
       ),
     },
   ];
