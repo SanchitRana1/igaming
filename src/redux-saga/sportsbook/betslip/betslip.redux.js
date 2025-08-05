@@ -80,7 +80,10 @@ const betslipSlice = createSlice({
         state.tabValue = 1;
         state.isCombo = true;
       }
-      state.openBetslip = !!state.bets.length;
+      // commented for not opening betslip on click on outcomes
+      if (!action?.payload?.isMobile) {
+        state.openBetslip = !!state.bets.length;
+      }
     },
     removeOddfromBetslip: (state, action) => {
       if (action.payload.index || action.payload.index === 0) {
@@ -90,7 +93,11 @@ const betslipSlice = createSlice({
         if (betIndex !== -1) {
           state.bets.splice(betIndex, 1);
         }
-        state.openBetslip = !!state.bets.length;
+
+        // commented for not opening betslip on click on outcomes
+        if (!action?.payload?.isMobile) {
+          state.openBetslip = !!state.bets.length;
+        }
       }
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
         state.bets,

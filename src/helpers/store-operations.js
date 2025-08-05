@@ -9,7 +9,16 @@ import { addOrRemoveGameStart } from '../redux-saga/casino/favorite/favorite.red
 import { favoriteMatchStart } from '../redux-saga/sportsbook/favorite/favorite.redux';
 import { getEventTeams } from './sportsBookHelper';
 
-export const addOrRemoveToBetslip = (odd, match, oddMarket, oddName, marketName, isActive = false, isLive = false) => {
+export const addOrRemoveToBetslip = (
+  odd,
+  match,
+  oddMarket,
+  oddName,
+  marketName,
+  isMobile,
+  isActive = false,
+  isLive = false
+) => {
   const { awayTeam, homeTeam, homeTeamName, awayTeamName } = getEventTeams(match?.teams);
   const state = store.getState();
   const betDetails = {
@@ -49,9 +58,9 @@ export const addOrRemoveToBetslip = (odd, match, oddMarket, oddName, marketName,
       store.dispatch(toggleLoginModal());
     }
   } else if (isActive) {
-    store.dispatch(removeOddfromBetslip({ betDetails }));
+    store.dispatch(removeOddfromBetslip({ betDetails, isMobile }));
   } else {
-    store.dispatch(addOddToBetslip({ betDetails }));
+    store.dispatch(addOddToBetslip({ betDetails, isMobile }));
   }
 };
 

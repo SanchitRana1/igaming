@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -21,6 +21,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();
+  const theme = useTheme();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   useEffect(() => {
     const clearClasses = () => {
       if (btnRef.current.classList.contains('animation-green')) {
@@ -102,6 +104,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
               market?.matchMarket?.specifier || '',
               null
             ),
+            isMobileScreen,
             isActive,
             isLive
           );
@@ -156,6 +159,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
             market?.matchMarket?.specifier || '',
             null
           ),
+          isMobileScreen,
           isActive,
           isLive
         );
