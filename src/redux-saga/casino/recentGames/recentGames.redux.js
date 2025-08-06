@@ -32,8 +32,6 @@ const recentGamesSlice = createSlice({
       state.loadMoreLoading = false;
       state.games = action.payload?.games;
       state.totalCount = action.payload?.count;
-      // eslint-disable-next-line no-debugger
-      debugger;
       const countToAdd = action.payload?.games?.length || 0;
       state.count += countToAdd;
       state.error = false;
