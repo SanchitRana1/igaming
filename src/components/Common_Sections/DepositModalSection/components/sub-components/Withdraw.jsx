@@ -46,7 +46,7 @@ const Withdraw = ({ handleClose }) => {
     withdrawNetworkOptions,
     withdrawRequestLoading,
     validateAddressLoading,
-  } = usePaymentTransactionsHooks({ handleClose, getCoutry });
+  } = usePaymentTransactionsHooks({ handleClose, getCoutry, currentRef: 'withdraw' });
 
   const initialValues = {
     cryptoCurrencyCode: withdrawCurrency || '',

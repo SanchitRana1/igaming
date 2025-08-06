@@ -35,7 +35,7 @@ const DepositCrypto = ({ handleClose }) => {
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
-  } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose });
+  } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
   const depositInitialValues = {
     // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',

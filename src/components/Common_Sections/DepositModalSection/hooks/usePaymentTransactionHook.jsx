@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +30,7 @@ import DepositCrypto from '../components/sub-components/DepositCrypto';
 
 import comingSoon from '../../../../../public/assets/images/stock-images/coming-soon.webp';
 
-const usePaymentTransactionsHooks = ({ handleClose }) => {
+const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -68,6 +68,10 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const [networkOptions, setNetworkOptions] = useState([]);
   const [withdrawNetworkOptions, setWithdrawNetworkOptions] = useState([]);
   const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
+  const onceFlags = useRef({
+    deposit: false,
+    withdraw: false,
+  });
 
   const currencyOptions =
     allCurrencyTypes
@@ -197,25 +201,47 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     );
   };
 
+  // fetching initial values for Deposit and withdraw
+  const handleTransactionInit = ({ currency, type, setOptions, onceFlag }) => {
+    if (currency !== 'USDT' || !allCurrencyTypes?.length || currentRef !== type || onceFlags.current[onceFlag]) return;
+
+    const networks = getNetworkOptionsByCurrencyCode(currency);
+    const ethNetwork = networks.find((item) => item.label.toLowerCase().includes('ethereum'));
+
+    if (!networks || !ethNetwork?.value) return;
+
+    setOptions(networks);
+
+    dispatch(getTransactionLimitStart({ currencyCode: ethNetwork.value, type }));
+    if (type === 'deposit') {
+      dispatch(depositStart({ currencyCode: ethNetwork.value }));
+    }
+    onceFlags.current[onceFlag] = true;
+  };
+
   useEffect(() => {
-    if (withdrawCurrency === 'USDT') {
-      const filteredNetworks = getNetworkOptionsByCurrencyCode(withdrawCurrency);
-      // setNetworkOptions(filteredNetworks);
-      if (filteredNetworks) {
-        dispatch(
-          getTransactionLimitStart({
-            currencyCode: filteredNetworks.find((item) => item.label.toLowerCase().includes('ethereum'))?.value,
-            type: 'withdraw',
-          })
-        );
-      }
-      setWithdrawNetworkOptions(filteredNetworks);
+    if (currentRef === 'withdraw') {
+      handleTransactionInit({
+        currency: withdrawCurrency,
+        type: 'withdraw',
+        setOptions: setWithdrawNetworkOptions,
+        onceFlag: 'withdraw',
+      });
     }
-    if (depositCurrency === 'USDT') {
-      const filteredNetworks = getNetworkOptionsByCurrencyCode(withdrawCurrency);
-      setNetworkOptions(filteredNetworks);
+    if (currentRef === 'deposit') {
+      handleTransactionInit({
+        currency: depositCurrency,
+        type: 'deposit',
+        setOptions: setNetworkOptions,
+        onceFlag: 'deposit',
+      });
     }
-  }, []);
+  }, [depositCurrency, withdrawCurrency, allCurrencyTypes, currentRef]);
+
+  useEffect(() => {
+    const otherFlag = currentRef === 'deposit' ? 'withdraw' : 'deposit';
+    onceFlags.current[otherFlag] = false;
+  }, [currentRef]);
 
   const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
     if (currencyCode === selectedCurrency) return;
