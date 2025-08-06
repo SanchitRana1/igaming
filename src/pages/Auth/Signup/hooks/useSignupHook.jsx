@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { signupStart, setModalContent } from '@reduxSaga/auth/auth.redux';
+import { signupStart, setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 import { getQueryParam } from '../../../../helpers/helper';
 
 const useSignupHook = () => {
   const dispatch = useDispatch();
-  const { signupLoading, basicFormData, signupData } = useSelector((state) => state.auth);
+  const { signupLoading, basicFormData, signupData, isLoggedIn } = useSelector((state) => state.auth);
   const [captcha, setCaptcha] = useState(null);
   const [resetCaptchaTrigger, setResetCaptchaTrigger] = useState(false);
   const [btag] = useState(getQueryParam('btag'));
@@ -99,6 +99,13 @@ const useSignupHook = () => {
       setError((prevError) => ({ ...prevError, resolveErrorFirst: false }));
     }
   }, [error]);
+
+  useEffect(() => {
+    if (signupData?.isUserSignup && isLoggedIn) {
+      dispatch(setModalContent('Welcome'));
+      dispatch(setOpenAuthPopup(true));
+    }
+  }, [signupData?.isUserSignup]);
 
   return {
     handleSignupSubmit,
