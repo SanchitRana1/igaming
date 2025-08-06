@@ -154,7 +154,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           <NavLink to="/" className="brand-logo-box">
             <img src={brandLogoImg} alt="Brand Logo" />
           </NavLink>
-
           {isLoggedIn ? (
             <>
               <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
