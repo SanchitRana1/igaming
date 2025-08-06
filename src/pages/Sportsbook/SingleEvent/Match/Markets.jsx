@@ -4,7 +4,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 // import MarketFilters from './MarketFilters';
 import Market from './Market';
-import { isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
+// import { isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
@@ -24,10 +24,10 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
     const marketsArr = [];
     marketIds.forEach((marketId) => {
       const market = singleEventMarket?.[marketId];
-      const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
+      // const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
       const isMarketActive = market?.status === 'active';
       if (LockStatus) {
-        if (market?.outcome?.length > 0 && !isOutcomesLocked && isMarketActive) {
+        if (market?.outcome?.length > 0 && isMarketActive) {
           marketsArr.push(
             <Market
               key={market.matchMarketId}
