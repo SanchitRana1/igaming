@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -6,22 +6,27 @@ import { useTranslation } from 'react-i18next';
 import './GamePlay.scss';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import CloseXIcon from '@assets/icons/Close-X';
+import categoryIcons from '@page/ViewAll/constant';
 import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import { launchGameStart, resetLaunchGameData } from '../../../../../redux-saga/casino/launchGame/launchGame.redux';
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
-import { resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
+import { getCasinoGamesStart, resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
 import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
 import { RESTRICTED_PROVIDERS } from '../GamesTabContent/constant';
 import GameDetailsSection from '../../../../../components/Common_Sections/GameDetailsSection';
+import useLandingHooks from '../../../../Home/hooks/useLandingHooks';
+import GamesSliderSection from '../../../../../components/Common_Sections/GamesSliderSection';
+import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../../../utils/constants';
+import BetsTableSection from '../../../BetsTableSection';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   //   const location = useLocation();
   const theme = useTheme();
-
+  const { handleFavouriteGame, onGamePlayRedirect, isLoggedIn } = useLandingHooks();
   const { gameId, subCategoryId } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -35,6 +40,8 @@ const GameContainer = () => {
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeHeigth, setIframeHeigth] = useState('100%');
 
+  const { casinoGames } = useSelector((state) => state.casino.allGames);
+
   useEffect(() => {
     const element = document.getElementById('game-container');
     element.scrollIntoView({ block: 'start', behavior: 'smooth', inline: 'start' });
@@ -43,6 +50,40 @@ const GameContainer = () => {
       dispatch(resetGames());
     };
   }, []);
+
+  useEffect(() => {
+    if (!casinoGames) {
+      dispatch(
+        getCasinoGamesStart({
+          userId: userInfo?.id,
+          pageNo: 1,
+          limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
+        })
+      );
+    }
+  }, [userInfo?.id, dispatch, casinoGames?.count]);
+
+  const BetskiOriginalGames = useMemo(
+    () =>
+      casinoGames?.rows
+        ?.filter((item) => [53].includes(item.gameSubCategoryId))
+        ?.map((game) => ({
+          ...game,
+          name: { en: 'More from Betski Games' },
+          subCategory: game?.name,
+          icon: game?.imageUrl ? (
+            <Box
+              component="img"
+              src={game?.imageUrl}
+              alt="subcategory-icon"
+              sx={{ maxWidth: '100%', height: 'auto' }}
+            />
+          ) : (
+            categoryIcons[game?.gameCategoryId]
+          ),
+        })) || [],
+    [casinoGames?.rows, categoryIcons]
+  );
 
   const initGame = (mode) => {
     setShowConfirm(false);
@@ -222,6 +263,18 @@ const GameContainer = () => {
       </Box>
 
       <GameDetailsSection />
+
+      {/* Betski Originals */}
+      <GamesSliderSection
+        key={BetskiOriginalGames?.[0]}
+        games={BetskiOriginalGames?.[0]}
+        categoryId={Number(BetskiOriginalGames?.[0]?.gameCategoryId)}
+        handleFavouriteGame={handleFavouriteGame}
+        onGamePlayRedirect={onGamePlayRedirect}
+        isLoggedIn={isLoggedIn}
+      />
+
+      <BetsTableSection />
     </>
   );
 };

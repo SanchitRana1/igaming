@@ -32,7 +32,7 @@ const UserProfileModal = ({ open, onClose, user }) => {
 
             <Box className="text-box">
               <Typography variant="h6" className="username-text">
-                {user?.userName}
+                {user?.username}
               </Typography>
               <Typography component="span" className="level-text">
                 <img src={LevelImg} alt="Level" />
