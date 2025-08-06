@@ -1,10 +1,10 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+// import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import CustomLinearProgress from '../../../../components/Common_UI/CustomLinearProgress';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
-import LockIcon from '../../../../assets/icons/Lock';
+// import LockIcon from '../../../../assets/icons/Lock';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import VIPBonusWrapper from './style';
 
@@ -62,7 +62,10 @@ const VIPBonus = ({
                 <Box className="vip-bonus-card-body">
                   <Box className="img-box">
                     {/* <img src={bgImgSrc} alt="Icon" /> */}
-                    <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Icon" />
+                    <img
+                      src={vipUser?.currentVipTier?.Vip?.imageUrl || `${imgPath}/rank-betski-royal.webp`}
+                      alt={vipUser?.currentVipTier?.name || 'VIP Rank'}
+                    />
                   </Box>
 
                   <Box className="vip-progress-wrap">
@@ -75,11 +78,11 @@ const VIPBonus = ({
                         <Typography component="span">
                           {`${vipUser?.currentVipTier?.minWagerAmount || '0.00'} USD`}{' '}
                         </Typography>
-                        <Typography component="span">{`${vipUser?.nextVipTier?.minWagerAmount} USD`}</Typography>
+                        <Typography component="span">{`${vipUser?.nextVipTier?.minWagerAmount || '1000.00'} USD`}</Typography>
                       </Typography>
                       <CustomLinearProgress value={vipUser?.progress} />
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">{`${vipUserWagerProgress} USD until ${vipUser?.nextVipTier?.name}`}</Typography>
+                        <Typography component="span">{`${vipUserWagerProgress} USD until ${vipUser?.nextVipTier?.name || '1000.00'}`}</Typography>
                       </Typography>
                     </Box>
                   </Box>
@@ -91,9 +94,9 @@ const VIPBonus = ({
                   <Typography component="span">$0.00</Typography>
                 </Typography>
 
-                <CustomButton buttonType="secondary" fullWidth startIcon={<LockIcon />}>
+                {/* <CustomButton buttonType="secondary" fullWidth startIcon={<LockIcon />}>
                   Available at VIP 22
-                </CustomButton>
+                </CustomButton> */}
               </Box>
 
               <Box className="vip-bonus-details-card">
