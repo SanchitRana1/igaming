@@ -57,7 +57,7 @@ function* betslipWorker() {
     }
     const data = yield placeBetService({ ...formattedData, forLive });
     if (data?.placed) {
-      notify('SUCCESS', 'Bet Sent for Processing', 'top-right');
+      notify('SUCCESS', 'Bet placed successfully', 'top-right');
       yield put(placeBetSuccess());
     }
   } catch (error) {

@@ -166,7 +166,7 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     '.label-text': {
       color: theme.palette.white.main,
       fontSize: theme.spacing(0.875),
-      fontWeight: 400,
+      fontWeight: 600,
       lineHeight: 1.4,
       display: 'flex',
       justifyContent: 'space-between',
