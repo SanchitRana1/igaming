@@ -16,14 +16,16 @@ const WalletListWrapper = styled(Box)(({ theme }) => ({
       padding: theme.spacing(1),
 
       '.label-text': {
-        color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+        // color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+        color: `rgba(${theme.palette.brightGray.mainOpacity})`,
         fontSize: theme.spacing(0.75),
+        fontWeight: 600,
         display: 'block',
       },
 
       '.amount-text': {
         fontWeight: 600,
-        color: theme.palette.success.main,
+        color: theme.palette.success.light,
         fontSize: theme.spacing(0.875),
         display: 'block',
       },
