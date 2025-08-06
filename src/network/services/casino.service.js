@@ -129,7 +129,7 @@ export const getFavoriteGamesService = (data) =>
   });
 
 export const getRecentGamesService = (data) =>
-  axiosInstanceService(METHOD_TYPES.get, '/casino/recents-casino-games', {
+  axiosInstanceService(METHOD_TYPES.get, '/casino/v2/recents-casino-games', data, {
     server: microServices.SERVICE_URL_1,
     params: data,
     cacheConfigs: {
