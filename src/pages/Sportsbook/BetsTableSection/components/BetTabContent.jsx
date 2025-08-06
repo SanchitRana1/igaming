@@ -51,7 +51,7 @@ const BetTabContent = ({ bets }) => {
   const handleClose = () => setProfileOpen(false);
 
   const handleOpenProfile = (user) => {
-    setSelectedProfileUser(user);
+    setSelectedProfileUser(transformed[user]);
     setProfileOpen(true);
   };
 
@@ -66,13 +66,13 @@ const BetTabContent = ({ bets }) => {
         onRowClick={(_, rowIndex) => {
           setSelectedBet(transformed[rowIndex]);
         }}
+        onProfileClick={handleOpenProfile}
       />
       {selectedBet && (
         <BetDetailModal
           bet={selectedBet}
           onClose={() => setSelectedBet(null)}
           betSlipId={selectedBet?.fullData?.Bets?.[0]?.betslipId}
-          onProfileClick={handleOpenProfile}
         />
       )}
       <UserProfileModal open={isProfileOpen} onClose={handleClose} user={selectedProfileUser} />
