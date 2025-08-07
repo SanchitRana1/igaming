@@ -11,29 +11,32 @@ import { disableBets } from '../../../redux-saga/sportsbook/betslip/betslip.redu
 const MtsToast = () => {
   const mtsMsg = useSelector((state) => state.sportsbook.mts.mtsMsg);
   const dispatch = useDispatch();
-
   useEffect(() => {
     if (mtsMsg) {
       notify('INFO', mtsMsg || '', 'top-center', { icon: MtsToastIcon });
       dispatch(resetMtsMsg());
     }
-  }, [ mtsMsg, dispatch ]);
+  }, [mtsMsg, dispatch]);
 
   useEffect(() => {
-    const manager = socketOps.getSocketManager(config.SOCKET_URL);
+    const manager = socketOps.getSocketManager(config.SOCKET.BACKEND_SOCKET_URL);
     const socket = manager.socket('/public');
+    console.log('MtsToast socket', socket);
     const handler = (data) => {
+      // eslint-disable-next-line no-debugger
+      console.log('MtsToast socket feed-status', socket);
+
       const connection = data?.connection;
       dispatch(setConnectionStatus(connection === 'open'));
       if (connection !== 'open') {
         dispatch(disableBets());
       }
     };
-    socket.on('connection', handler);
+    socket.on('feed-status', handler);
     return () => {
-      socket.off('connection', () => {});
+      socket.off('feed-status', () => {});
     };
-  }, [ dispatch ]);
+  }, [dispatch]);
 
   return null;
 };

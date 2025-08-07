@@ -15,11 +15,12 @@ function subscribe(socket) {
   return eventChannel((emitter) => {
     // eslint-disable-next-line consistent-return
     const updateBets = (data) => {
+      console.log('Received data from public-update:', data);
       if (data) {
         return emitter(addNewBetByWS(data));
       }
     };
-    socket.on('player_live_sb_bets', updateBets);
+    socket.on('public-update', updateBets);
     return () => {};
   });
 }
