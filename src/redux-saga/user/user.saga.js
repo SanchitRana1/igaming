@@ -26,6 +26,9 @@ import {
   setDefaultCurrencySuccess,
   setDefaultCurrencyFailure,
   setDisplayInFiat,
+  fetchBetPlayerInfoStart,
+  fetchBetPlayerInfoSuccess,
+  fetchBetPlayerInfoFail,
 } from './user.redux';
 import { getUserData, getUserUpdatedInfo, isUserIsAllowedToChat } from '../../network/services/auth.service';
 import { getDefaultWallet, notifyError } from '../../helpers/helper';
@@ -36,6 +39,7 @@ import {
   deleteUsersMetaMaskId,
   getUserWallets,
   setDefaultCurrencyService,
+  fetchBetPlayerInfoService,
 } from '../../network/services/user.service';
 import notify from '../../helpers/notify.helpers';
 import { removeAuthToken } from '../../utils/tokenOps';
@@ -53,6 +57,8 @@ function* userWatcher() {
   yield takeEvery(deleteUserMetaMaskIDStart, deleteMetaMaskIDWorker);
   yield takeEvery(getUserWalletsStart, getWalletWorker);
   yield takeEvery(setDefaultCurrencyStart, defaultCurrencyWorker);
+
+  yield takeLatest(fetchBetPlayerInfoStart.type, fetchBetPlayerInfoWorker);
 }
 
 function* userWorker(action) {
@@ -260,6 +266,26 @@ function* defaultCurrencyWorker(action) {
     }
   } catch (error) {
     yield put(setDefaultCurrencyFailure(error[0]?.description));
+    notifyError(error);
+  }
+}
+
+function* fetchBetPlayerInfoWorker(action) {
+  try {
+    console.log('payload', action?.payload);
+    const data = yield fetchBetPlayerInfoService(action?.payload);
+    if (data) {
+      yield put(
+        fetchBetPlayerInfoSuccess({
+          betPlayerInfo: data,
+        })
+      );
+    }
+    if (data?.errors) {
+      yield put(fetchBetPlayerInfoFail());
+    }
+  } catch (error) {
+    yield put(fetchBetPlayerInfoFail());
     notifyError(error);
   }
 }

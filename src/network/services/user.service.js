@@ -82,3 +82,11 @@ export const twoFactorAuthToggleService = (data) =>
     },
     data
   );
+
+export const fetchBetPlayerInfoService = (id) =>
+  axiosInstanceService(METHOD_TYPES.get, `user/player-details?userId=${id}`, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });

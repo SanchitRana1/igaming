@@ -20,11 +20,12 @@ const BetTabContent = () => {
   const [selectedProfileUser, setSelectedProfileUser] = useState(null);
 
   const [isProfileOpen, setProfileOpen] = useState(false);
+  const { isLoggedIn } = useSelector((state) => state?.auth);
+
   const handleClose = () => setProfileOpen(false);
 
   const handleOpenProfile = (user) => {
     setSelectedProfileUser(transformed[user]);
-    setSelectedProfileUser(null);
     setProfileOpen(true);
   };
 
@@ -39,11 +40,11 @@ const BetTabContent = () => {
         onRowClick={(_, rowIndex) => {
           setSelectedBet(transformed[rowIndex]);
         }}
-        onProfileClick={handleOpenProfile}
+        onProfileClick={isLoggedIn && handleOpenProfile}
       />
 
       <CasinoDetDetailsModal open={selectedBet} bet={selectedBet} onClose={() => setSelectedBet(null)} />
-      <UserProfileModal open={isProfileOpen} onClose={handleClose} user={selectedProfileUser} />
+      <UserProfileModal open={isProfileOpen} onClose={handleClose} userId={selectedProfileUser?.userId} />
     </>
   );
 };
