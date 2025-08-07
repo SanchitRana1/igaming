@@ -2,6 +2,7 @@ import { Box, Collapse, Typography } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 // import { CloseXIcon, LockIcon } from '../../../../../assets/icons';
+import { useNavigate } from 'react-router-dom';
 import { addStakeInBet, removeOddfromBetslip } from '../../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { validateBetAmountWithDecimal } from '../../../../../utils/formValidation';
 import OutcomeValue from '../../../../../pages/Sportsbook/shared/OutcomeValue';
@@ -11,12 +12,14 @@ import BetSlipCardWrapper from '../../../BetSlip/components/BetSlipCard/style';
 import CloseXIcon from '../../../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../../../Common_UI/CustomButton/CustomButtonIcon';
 import LockIcon from '../../../../../assets/icons/Lock';
+import { navigateToPage } from '../../../../../helpers/store-operations';
 
 const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
   const dispatch = useDispatch();
   const prevOdd = usePrevious(Number(outcome?.odds));
   const [oddChanged, setOddChanged] = useState(false);
   const timer = useRef();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (timer.current) {
@@ -54,7 +57,22 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
             Live
           </Typography>
         ) : null}
-        <Typography variant="h5" className="heading-text">
+        <Typography
+          variant="h5"
+          className="heading-text"
+          sx={{ cursor: 'pointer' }}
+          onClick={() =>
+            navigateToPage(
+              '/sportsbook/event',
+              {
+                matchId: outcome.matchId,
+                isLive: outcome.isLive,
+                providerMatchId: outcome.providerMatchId,
+              },
+              navigate
+            )
+          }
+        >
           {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
         </Typography>
         <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome)} className="close-btn">

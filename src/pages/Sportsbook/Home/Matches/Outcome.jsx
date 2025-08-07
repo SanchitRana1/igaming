@@ -10,7 +10,7 @@ import useOutcome from '../hooks/useOutcome';
 // import LockIcon from '../../../../assets/icons/Lock';
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName }) => {
+const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName, providerMatchId }) => {
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teamName,
     outcome,
@@ -105,6 +105,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
               null
             ),
             isMobileScreen,
+            providerMatchId,
             isActive,
             isLive
           );
