@@ -293,7 +293,12 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 <>
                   {casinoGamesTab.map((category, idx) => (
                     <Box component="ul" className="list-item-box">
-                      <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}-${idx}`}>
+                      <Box
+                        component="li"
+                        className="list-item"
+                        key={`sidebar-Casino-${category?.categoryId}-${idx}`}
+                        onClick={() => isMobile && handleClickSideNavbarOpen()}
+                      >
                         <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
                           <CustomTooltip placement="right" title={t(`${category.label}`)}>
                             <Box component="span" className="icon-box">
@@ -340,7 +345,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           e.preventDefault();
                           handleOpen('Login');
                         } else {
-                          navigate(link.route);
+                          handleRouteClick(link.route);
                         }
                       }}
                       sx={{ cursor: 'pointer' }}

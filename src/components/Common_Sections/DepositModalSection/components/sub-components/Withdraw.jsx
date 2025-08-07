@@ -214,7 +214,7 @@ const Withdraw = ({ handleClose }) => {
                           {isTransactionLimitLoading ? (
                             <CircularProgress size={16} />
                           ) : (
-                            `${formatCurrency(transactionLimit?.fiat_equivalent, 2)} (${transactionLimit?.result} ${withdrawCurrency})`
+                            `$${formatCurrency(transactionLimit?.fiat_equivalent, 2)} (${formatCurrency(transactionLimit?.result, 2)} ${withdrawCurrency})`
                           )}
                         </Typography>
                       </Box>

@@ -17,10 +17,10 @@ const MtsToast = () => {
       notify('INFO', mtsMsg || '', 'top-center', { icon: MtsToastIcon });
       dispatch(resetMtsMsg());
     }
-  }, [ mtsMsg, dispatch ]);
+  }, [mtsMsg, dispatch]);
 
   useEffect(() => {
-    const manager = socketOps.getSocketManager(config.SOCKET_URL);
+    const manager = socketOps.getSocketManager(config.SOCKET.BACKEND_SOCKET_URL);
     const socket = manager.socket('/public');
     const handler = (data) => {
       const connection = data?.connection;
@@ -33,7 +33,7 @@ const MtsToast = () => {
     return () => {
       socket.off('connection', () => {});
     };
-  }, [ dispatch ]);
+  }, [dispatch]);
 
   return null;
 };
