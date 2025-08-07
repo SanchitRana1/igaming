@@ -1,59 +1,48 @@
 import { Box, styled } from '@mui/material';
 
-const UserProfileModalWrapper = styled(Box)(({ theme }) => ({
-  '.user-profile-wrap': {
+const CasinoBetDetailsModalWrapper = styled(Box)(({ theme }) => ({
+  '.bet-details-wrap': {
     display: 'flex',
     justifyContent: 'flex-start',
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: theme.spacing(1),
 
-    '.user-profile-box': {
+    '.bet-details-box': {
       flexGrow: '1',
       display: 'flex',
       justifyContent: 'flex-start',
       alignItems: 'center',
       gap: theme.spacing(0.75),
 
-      '.MuiAvatar-root': {
-        width: theme.spacing(4.375),
-        height: theme.spacing(4.375),
-        backgroundColor: theme.palette.secondary.main,
-      },
       '.text-box': {
-        '.username-text': {
+        '.title-text': {
           color: theme.palette.white.main,
-          fontSize: theme.spacing(1.25),
-          fontWeight: 700,
+          fontSize: theme.spacing(1),
+          fontWeight: 500,
           lineHeight: 1.4,
           display: 'flex',
           justifyContent: 'flex-start',
           alignItems: 'center',
+          flexWrap: 'wrap',
           gap: theme.spacing(0.5),
-          marginBottom: theme.spacing(0.25),
+        },
 
-          'svg, img': {
-            width: theme.spacing(1.5),
-            height: theme.spacing(1.5),
-          },
-
-          svg: {
-            fill: theme.palette.white.main,
-          },
+        '.level-chip': {
+          backgroundColor: theme.palette.indigoRainbow.main,
+          borderRadius: theme.spacing(0.25),
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: theme.spacing(0.375),
+          padding: theme.spacing(0.125, 0.375),
 
           img: {
+            width: theme.spacing(1.25),
+            height: theme.spacing(1.25),
             objectFit: 'contain',
             objectPosition: 'center',
           },
-        },
-        '.image-chip': {
-          backgroundColor: `rgba(${theme.palette.brightGray.mainOpacity}, 0.2)`,
-          padding: `${theme.spacing(0.5)} ${theme.spacing(0.8)}`,
-          borderRadius: theme.spacing(0.4),
-          display: 'flex',
-          gap: theme.spacing(0.4),
-          alignItems: 'center',
-          justifyContent: 'center',
         },
 
         '.level-text': {
@@ -89,7 +78,7 @@ const UserProfileModalWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  '.user-profile-statistics-box': {
+  '.bet-details-statistics-box': {
     width: '100%',
     backgroundColor: theme.palette.tertiary.main,
     borderRadius: theme.spacing(0.5),
@@ -142,6 +131,21 @@ const UserProfileModalWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  '.bet-details-form-box': {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+    gap: theme.spacing(1),
+    marginTop: theme.spacing(1.5),
+
+    '.custom-input-field-box': {
+      width: '100%',
+      marginBottom: theme.spacing(0),
+    },
+  },
 }));
 
-export default UserProfileModalWrapper;
+export default CasinoBetDetailsModalWrapper;

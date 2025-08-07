@@ -18,12 +18,14 @@ import utc from 'dayjs/plugin/utc';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import timezone from 'dayjs/plugin/timezone';
 import { useTranslation } from 'react-i18next';
+import Lottie from 'lottie-react';
 import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import RewardDropdown from './RewardDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
+import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 
 const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const theme = useTheme();
@@ -163,6 +165,10 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
       )}
 
       <Box className="profile-dropdown-box">
+        <Box className="profile-dropdown-animation-box">
+          <Lottie animationData={profileAnimation} loop />
+        </Box>
+
         <CustomMenuDropdown
           buttonMode="customButtonIcon"
           buttonContent={

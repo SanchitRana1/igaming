@@ -4,17 +4,20 @@ import { NavLink } from 'react-router-dom';
 import CurrenciesSection from '@component/Common_Sections/CurrenciesSection';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import footerTextContent from './constant/index';
-import FooterWrapper from './style';
 import useFooterContent from './hooks/useFooterContent';
-import UserProfileModal from '../../Common_UI/UserProfileModal';
+import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
+import FooterWrapper from './style';
 
 const Footer = () => {
   const theme = useTheme();
   const { FormattedCms, footerContent } = useFooterContent();
 
-  const [isProfileOpen, setProfileOpen] = useState(false);
-  const handleOpen = () => setProfileOpen(true);
-  const handleClose = () => setProfileOpen(false);
+  const [language, setLanguage] = useState('en');
+
+  const languageOptions = [
+    { value: 'en', label: 'English' },
+    { value: 'pt', label: 'Portuguese' },
+  ];
 
   return (
     <FooterWrapper theme={theme} className="footer-wrapper">
@@ -22,6 +25,26 @@ const Footer = () => {
         <Box className="footer-wrap">
           <Box className="footer-container">
             <Box className="footer-nav-links-grid">
+              <Box className="brand-logo-wrap">
+                <NavLink to="/" className="brand-logo-box">
+                  <img src={footerTextContent.brandLogo} alt="Brand Logo" />
+                </NavLink>
+
+                <Box className="footer-social-box">
+                  {footerTextContent.footerSocialContent.map((social, idx) => (
+                    <CustomButtonIcon
+                      key={social.href || idx}
+                      component="a"
+                      href={social.href}
+                      target={social.external ? '_blank' : '_self'}
+                      rel={social.external ? 'noopener noreferrer' : ''}
+                    >
+                      {social.socialIcon}
+                    </CustomButtonIcon>
+                  ))}
+                </Box>
+              </Box>
+
               {FormattedCms?.map((section, idx) => (
                 <Box key={`fommatedCms-${section.category}-${idx}`} className="footer-nav-link-wrap">
                   <Typography variant="h6" className="title-text">
@@ -47,53 +70,45 @@ const Footer = () => {
                   </Box>
                 </Box>
               ))}
+
+              <Box className="language-dropdown-box">
+                <CustomTextField
+                  inputType="selectField"
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value)}
+                  options={languageOptions}
+                />
+              </Box>
             </Box>
 
-            <CurrenciesSection />
+            <Box className="footer-text-wrap">
+              <CurrenciesSection />
 
-            <Box className="footer-text-box">
-              <Box className="footer-social-box">
-                {footerTextContent.footerSocialContent.map((social, idx) => (
-                  <CustomButtonIcon
-                    key={social.href || idx}
-                    component="a"
-                    href={social.href}
-                    target={social.external ? '_blank' : '_self'}
-                    rel={social.external ? 'noopener noreferrer' : ''}
-                  >
-                    {social.socialIcon}
-                  </CustomButtonIcon>
-                ))}
+              <Box className="footer-text-box">
+                <Box
+                  id="anj-0d7a736b-bcd0-4316-8728-256936808686"
+                  data-anj-seal-id="0d7a736b-bcd0-4316-8728-256936808686"
+                  data-anj-image-size="60"
+                  data-anj-image-type="basic-small"
+                />
+                <Typography variant="p" className="footer-text">
+                  <Box dangerouslySetInnerHTML={{ __html: footerContent?.content }} />
+                </Typography>
+
+                <Box className="footer-text-link-box">
+                  {footerTextContent.footerContactContent.map((contact, idx) => (
+                    <Typography key={contact.href || idx} variant="body1" className="footer-text">
+                      {contact.labelText}{' '}
+                      <NavLink to={contact.href} className="footer-text-link">
+                        {contact.linkText}
+                      </NavLink>
+                    </Typography>
+                  ))}
+                </Box>
+                <Typography variant="p" className="footer-text">
+                  {footerTextContent.copyrightText}
+                </Typography>
               </Box>
-
-              <NavLink to="/" className="brand-logo-box">
-                <img src={footerTextContent.brandLogo} alt="Brand Logo" />
-              </NavLink>
-
-              <Box
-                id="anj-0d7a736b-bcd0-4316-8728-256936808686"
-                data-anj-seal-id="0d7a736b-bcd0-4316-8728-256936808686"
-                data-anj-image-size="60"
-                data-anj-image-type="basic-small"
-              />
-              <Typography variant="p" className="footer-text">
-                <Box dangerouslySetInnerHTML={{ __html: footerContent?.content }} />
-              </Typography>
-
-              <Box className="footer-text-link-box">
-                {footerTextContent.footerContactContent.map((contact, idx) => (
-                  <Typography key={contact.href || idx} variant="body1" className="footer-text">
-                    {contact.labelText}{' '}
-                    <NavLink to={contact.href} className="footer-text-link">
-                      {contact.linkText}
-                    </NavLink>
-                  </Typography>
-                ))}
-              </Box>
-              <Typography variant="p" className="footer-text" onClick={handleOpen}>
-                {footerTextContent.copyrightText}
-              </Typography>
-              <UserProfileModal open={isProfileOpen} onClose={handleClose} />
             </Box>
           </Box>
         </Box>

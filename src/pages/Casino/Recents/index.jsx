@@ -9,9 +9,9 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
 import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import useFetchGames from './useFetchGames';
-import ViewAllWrapper from './style';
-import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
+import RecentlyPlayedIcon from '../../../assets/icons/Recently-Played';
 import BetsTableSection from '../BetsTableSection';
+import ViewAllWrapper from './style';
 
 const cardAnimation = {
   initial: {
@@ -50,7 +50,7 @@ const Favorites = () => {
   return (
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
-        <PageHeadingSection pageHeadingText="Recents Games" pageHeadingIcon={<HeartStrokeIcon />} />
+        <PageHeadingSection pageHeadingText="Recently Played" pageHeadingIcon={<RecentlyPlayedIcon />} />
 
         <Box className="view-all-section">
           <Box className="view-all-wrap">

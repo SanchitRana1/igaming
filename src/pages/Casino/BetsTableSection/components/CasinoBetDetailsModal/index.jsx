@@ -1,21 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import Decimal from 'decimal.js-light';
-// import ProfileImg from '@stock-images/profile-img.webp';
-// import LevelImg from '@stock-images/star.webp';
-// import CustomModalDialog from '../CustomModalDialog/CustomModalDialog';
 import dayjs from 'dayjs';
 import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
-// import CustomButton from '../CustomButton/CustomButton';
-// import EyeHideIcon from '../../../assets/icons/Eye-Hide';
-// import DollarCircleIcon from '../../../assets/icons/Dollar-Circle';
-import UserProfileModalWrapper from './style';
-// import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
-// import EyeHideIcon from '../../../../../assets/icons/Eye-Hide';
-// import DollarCircleIcon from '../../../../../assets/icons/Dollar-Circle';
+import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
+import CustomTextField from '../../../../../components/Common_UI/CustomTextField/CustomTextField';
+import CasinoBetDetailsModalWrapper from './style';
 
-const UserProfileModal = ({ open, onClose, bet }) => {
+const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
   const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
   const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
@@ -23,6 +16,16 @@ const UserProfileModal = ({ open, onClose, bet }) => {
   const multiplierVal = winObj
     ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
     : 0;
+
+  const [riskOption, setRiskOption] = useState('');
+
+  const riskOptions = [
+    { value: '', label: 'Select your country' },
+    { value: 'us', label: 'United States' },
+    { value: 'in', label: 'India' },
+    { value: 'uk', label: 'United Kingdom' },
+    { value: 'au', label: 'Australia' },
+  ];
 
   return (
     <CustomModalDialog
@@ -35,32 +38,25 @@ const UserProfileModal = ({ open, onClose, bet }) => {
           <img src={BrandLogo} alt="Brand Logo" />
         </Box>
       }
-      customModalDialog="user-profile-modal-dialog"
+      customModalDialog="bet-details-modal-dialog"
     >
-      <UserProfileModalWrapper>
-        <Box className="user-profile-wrap">
-          <Box className="user-profile-box">
-            {/* <Avatar src={ProfileImg || ''} /> */}
-
+      <CasinoBetDetailsModalWrapper>
+        <Box className="bet-details-wrap">
+          <Box className="bet-details-box">
             <Box className="text-box">
-              <Typography variant="h6" className="username-text">
+              <Typography variant="h6" className="title-text">
                 Placed by:
-                <Typography className="image-chip">
+                <Typography className="level-chip">
                   <img src={bet?.vipImageUrl} alt="Level" />
                   {bet?.username || 'Rank999'}
                 </Typography>
+                {dayjs(betObj?.createdAt).format('YYYY-MM-DD HH:mm')}
               </Typography>
             </Box>
           </Box>
-
-          <Box className="text-box">
-            <Typography variant="h6" className="username-text">
-              {dayjs(betObj?.createdAt).format('YYYY-MM-DD HH:mm')}
-            </Typography>
-          </Box>
         </Box>
 
-        <Box className="user-profile-statistics-box">
+        <Box className="bet-details-statistics-box">
           <Box className="text-box">
             <Typography component="span" className="label-text">
               Bet
@@ -90,9 +86,30 @@ const UserProfileModal = ({ open, onClose, bet }) => {
             </Typography>
           </Box>
         </Box>
-      </UserProfileModalWrapper>
+
+        <Box className="bet-details-form-box">
+          <CustomTextField
+            inputType="textField"
+            inputLabel="Risk"
+            placeholder="Risk type"
+            // value={name}
+            // onChange={(e) => setName(e.target.value)}
+          />
+
+          <CustomButton buttonType="primary" fullWidth>
+            Play Game
+          </CustomButton>
+
+          <CustomTextField
+            inputType="selectField"
+            value={riskOption}
+            onChange={(e) => setRiskOption(e.target.value)}
+            options={riskOptions}
+          />
+        </Box>
+      </CasinoBetDetailsModalWrapper>
     </CustomModalDialog>
   );
 };
 
-export default UserProfileModal;
+export default CasinoBetDetailsModal;

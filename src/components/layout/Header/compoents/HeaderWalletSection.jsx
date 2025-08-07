@@ -45,7 +45,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
         <Box className="wallet-dropdown-box">
           <CustomButton
             buttonType="tertiary"
-            className="active-currency-wrapper"
+            className="wallet-dropdown-btn active-currency-wrapper"
             onClick={handleClick}
             startIcon={
               activeWallet?.Currency?.symbol ? (
@@ -69,18 +69,9 @@ const HeaderWalletSection = ({ onDepositClick }) => {
           </CustomButton>
 
           {isMobileScreen && (
-            <Box
-              className="icon-box"
-              onClick={onDepositClick}
-              sx={{
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
+            <CustomButton buttonType="secondary" onClick={onDepositClick} className="mobile-wallet-btn">
               <WalletIcon />
-            </Box>
+            </CustomButton>
           )}
 
           <CustomMenu
