@@ -66,23 +66,28 @@ const GameContainer = () => {
   const BetskiOriginalGames = useMemo(
     () =>
       casinoGames?.rows
-        ?.filter((item) => [53].includes(item.gameSubCategoryId))
-        ?.map((game) => ({
-          ...game,
-          name: { en: 'More from Betski Games' },
-          subCategory: game?.name,
-          icon: game?.imageUrl ? (
+        ?.filter((item) => [53].includes(item?.gameSubCategoryId))
+        ?.map((subcategory) => {
+          const icon = subcategory?.imageUrl ? (
             <Box
               component="img"
-              src={game?.imageUrl}
+              src={subcategory?.imageUrl}
               alt="subcategory-icon"
               sx={{ maxWidth: '100%', height: 'auto' }}
             />
           ) : (
-            categoryIcons[game?.gameCategoryId]
-          ),
-        })) || [],
-    [casinoGames?.rows, categoryIcons]
+            categoryIcons[subcategory?.gameCategoryId]
+          );
+
+          return {
+            ...subcategory,
+            name: { en: 'More from Betski Games' },
+            subCategory: subcategory?.name,
+            icon,
+            CasinoGames: (subcategory?.CasinoGames || []).filter((game) => game?.casinoGameId !== Number(gameId)),
+          };
+        }) || [],
+    [casinoGames?.rows, categoryIcons, gameId]
   );
 
   const initGame = (mode) => {

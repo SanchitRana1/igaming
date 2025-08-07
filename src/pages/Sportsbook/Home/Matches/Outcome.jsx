@@ -10,13 +10,14 @@ import useOutcome from '../hooks/useOutcome';
 // import LockIcon from '../../../../assets/icons/Lock';
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName }) => {
+const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName, providerMatchId }) => {
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teamName,
     outcome,
     is2Column,
     match,
-    isLive
+    isLive,
+    providerMatchId
   );
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
@@ -105,6 +106,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
               null
             ),
             isMobileScreen,
+            providerMatchId,
             isActive,
             isLive
           );
@@ -160,6 +162,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
             null
           ),
           isMobileScreen,
+          providerMatchId,
           isActive,
           isLive
         );

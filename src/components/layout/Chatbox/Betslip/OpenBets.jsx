@@ -36,6 +36,7 @@ const OpenBets = () => {
   const dispatch = useDispatch();
   const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading, clearedOpenBets, cashoutLoading } =
     useSelector((state) => state.sportsbook.myBets);
+  const { betPlacedSuccess } = useSelector((state) => state.sportsbook.betslip);
   const { t } = useTranslation();
   const page = useRef(0);
   const observerTarget = useRef(null);
@@ -69,7 +70,13 @@ const OpenBets = () => {
   useEffect(() => {
     let obsTarget = null;
     let observer = null;
-    if (clearedOpenBets) return null;
+
+    if (betPlacedSuccess) {
+      page.current = 1;
+      dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
+    }
+
+    if (clearedOpenBets) return undefined;
     if (page.current === 0) {
       dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
       page.current += 1;
@@ -99,9 +106,11 @@ const OpenBets = () => {
     }
 
     return () => {
-      if (obsTarget && observer) observer.unobserve(obsTarget);
+      if (observer && typeof observer.disconnect === 'function') {
+        observer.disconnect();
+      }
     };
-  }, [dispatch, error]);
+  }, [observerTarget, dispatch, error, betPlacedSuccess]);
 
   useEffect(() => {
     if (!openBets?.length) return;
@@ -202,7 +211,7 @@ const OpenBets = () => {
                   </Typography>
                 </Box>
 
-                <Box className="text-box">
+                {/* <Box className="text-box">
                   <Typography component="span" className="text-left">
                     Cashout
                   </Typography>
@@ -212,7 +221,7 @@ const OpenBets = () => {
                     ).toFixed(9)}
                     <Box className="currency-name-box">{transaction.currency}</Box>
                   </Typography>
-                </Box>
+                </Box> */}
 
                 {transaction?.settlementStatus === 'in_game' && (
                   <Box className="text-box">

@@ -22,6 +22,7 @@ const initialState = {
   isCombo: false,
   // betsPresent: false,
   betPlaced: false,
+  betPlacedSuccess: false,
   openBetslip: false,
   limits: {
     maxBet: 1000,
@@ -155,6 +156,7 @@ const betslipSlice = createSlice({
       state.error = initialState.error;
       state.stake = initialState.stake;
       state.loading = false;
+      state.betPlacedSuccess = true;
       state.betPlaced = true;
       state.comboStake = Number(state?.limits?.minBet || 0).toFixed(9);
       state.totalWageredAmount = Number(state?.limits?.minBet || 0).toFixed(9);
@@ -409,6 +411,9 @@ const betslipSlice = createSlice({
       state.currentBetInfoLoading = false;
       state.currentBetInfo = [];
     },
+    clearBetPlacedSuccess: (state, action) => {
+      state.betPlacedSuccess = action.payload;
+    },
   },
 });
 
@@ -440,6 +445,7 @@ export const {
   getBetInfoStart,
   getBetInfoSuccess,
   getBetInfoFailure,
+  clearBetPlacedSuccess,
 } = betslipSlice.actions;
 
 export default betslipSlice.reducer;

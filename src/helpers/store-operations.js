@@ -16,6 +16,7 @@ export const addOrRemoveToBetslip = (
   oddName,
   marketName,
   isMobile,
+  providerMatchId,
   isActive = false,
   isLive = false
 ) => {
@@ -40,6 +41,7 @@ export const addOrRemoveToBetslip = (
     outcomeId: odd?.outcomeId,
     marketName,
     isLive,
+    providerMatchId,
     matchTime: match?.matchDate,
     matchScoreResult: '',
     status: odd?.active,
