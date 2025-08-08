@@ -19,7 +19,7 @@ import './App.scss';
 
 const App = () => (
   <ThemeProvider theme={theme}>
-    <Notifications />
+    <Notifications position="top-right" />
     <CssBaseline />
     <GoogleOAuthProvider clientId={config.googleKey}>
       <I18nextProvider i18n={i18n}>

@@ -6,7 +6,7 @@ import { placeBetStart } from '../../../../redux-saga/sportsbook/betslip/betslip
 // import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import useAuthHooks from '../../Header/hooks/useAuthHooks';
-import { setOpenAuthPopup } from '../../../../redux-saga/auth/auth.redux';
+import { setOpenAuthPopup, setModalContent } from '../../../../redux-saga/auth/auth.redux';
 
 const PlaceBetBtn = () => {
   const dispatch = useDispatch();
@@ -17,6 +17,7 @@ const PlaceBetBtn = () => {
 
   const handlePlaceBet = () => {
     if (!isLoggedIn) {
+      dispatch(setModalContent('Login'));
       dispatch(setOpenAuthPopup(true));
       return;
     }
