@@ -21,6 +21,21 @@ const AuthStep = () => {
       <Formik initialValues={initialValues} validationSchema={userSignupSchema} onSubmit={handleSignupSubmit}>
         {({ values, handleChange, handleBlur }) => (
           <Form autoComplete="off">
+            {/* hidden input fields to prevent autofill */}
+            <input
+              type="text"
+              name="username"
+              style={{ position: 'absolute', left: '-9999px' }}
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+            <input
+              type="password"
+              name="fakepassword"
+              style={{ position: 'absolute', left: '-9999px' }}
+              tabIndex={-1}
+              aria-hidden="true"
+            />
             <Box>
               <CustomTextField
                 inputType="textField"
