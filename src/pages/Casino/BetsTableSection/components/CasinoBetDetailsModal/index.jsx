@@ -1,12 +1,20 @@
-import React, { useState } from 'react';
+import React, {
+  // useCallback,
+  useState,
+} from 'react';
 import { Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import Decimal from 'decimal.js-light';
 import dayjs from 'dayjs';
+// import { useSelector } from 'react-redux';
+// import { useNavigate } from 'react-router-dom';
+// import { t } from 'i18next';
 import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '../../../../../components/Common_UI/CustomTextField/CustomTextField';
 import CasinoBetDetailsModalWrapper from './style';
+// import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
+// import { formatCurrencyWithComma } from '../../../../../helpers/helper';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
@@ -16,8 +24,21 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const multiplierVal = winObj
     ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
     : 0;
-
   const [riskOption, setRiskOption] = useState('');
+  // const {isLoggedIn} =useSelector(state=> state?.user)
+  // const navigate = useNavigate()
+  // console.log("bet",bet)
+  // const onGamePlayRedirect = useCallback(
+  //     (game) => {
+  //       if (isLoggedIn) {
+  //         navigate(`/casino/play-game/${game?.gameSubCategoryId}/${game?.casinoGameId}`);
+  //         return; // Explicit return
+  //       }
+
+  //       openErrorToaster({ message: t('loginFirstPlay') });
+  //     },
+  //     [isLoggedIn, navigate]
+  //   );
 
   const riskOptions = [
     { value: '', label: 'Select your country' },
@@ -50,7 +71,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
                   <img src={bet?.vipImageUrl} alt="Level" />
                   {bet?.username || 'Rank999'}
                 </Typography>
-                {dayjs(betObj?.createdAt).format('YYYY-MM-DD HH:mm')}
+                on {dayjs(betObj?.createdAt).format('YYYY-MM-DD HH:mm')}
               </Typography>
             </Box>
           </Box>
@@ -82,7 +103,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
             </Typography>
             <Typography variant="h6" className="text">
               <img src={winObj?.currencySymbol} alt="" />
-              {winObj?.amount}
+              {Number(winObj?.amount).toFixed(2)}
             </Typography>
           </Box>
         </Box>
