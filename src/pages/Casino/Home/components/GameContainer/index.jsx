@@ -124,7 +124,7 @@ const GameContainer = () => {
       setShowConfirm(true);
     }
     // return () => dispatch(resetLaunchUrlData())
-  }, [activeWallet?.Currency?.code]);
+  }, [activeWallet?.Currency?.code, gameId, subCategoryId]);
 
   const handleGamePlay = (mode) => {
     if (gameId && activeWallet?.amount <= 0 && !mode) {

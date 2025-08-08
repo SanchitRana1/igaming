@@ -261,7 +261,18 @@ const DepositCrypto = ({ handleClose }) => {
                         {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from?.toUpperCase()} ( ${transactionLimit?.fiat_equivalent} USD ) will not be credited.`}
                       </Typography> */}
                       <Typography variant="body1" className="text">
-                        {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below `}
+                        Send only{' '}
+                        <Typography
+                          variant="body1"
+                          component="span"
+                          style={{ color: 'inherit', cursor: 'pointer' }}
+                          className="text bold"
+                        >
+                          {transactionLimit?.currency_from === 'usdterc20'
+                            ? 'USDT ERC 20'
+                            : transactionLimit?.currency_from.toUpperCase()}
+                        </Typography>{' '}
+                        to this deposit address. Transfers below
                         <Typography
                           variant="body1"
                           component="span"
@@ -269,9 +280,13 @@ const DepositCrypto = ({ handleClose }) => {
                           style={{ color: 'inherit', cursor: 'pointer' }}
                           onClick={() => handleCopyToClipboard(transactionLimit?.min_amount)}
                         >
-                          {transactionLimit?.min_amount}
+                          {' '}
+                          {formatCurrency(transactionLimit?.min_amount, 2)}
                         </Typography>{' '}
-                        {transactionLimit?.currency_from?.toUpperCase()} ( $
+                        {transactionLimit?.currency_from === 'usdterc20'
+                          ? 'USDT ERC 20'
+                          : transactionLimit?.currency_from.toUpperCase()}{' '}
+                        ( $
                         <Typography
                           variant="body1"
                           component="span"
@@ -279,6 +294,7 @@ const DepositCrypto = ({ handleClose }) => {
                           style={{ color: 'inherit', cursor: 'pointer' }}
                           onClick={() => handleCopyToClipboard(transactionLimit?.fiat_equivalent)}
                         >
+                          {' '}
                           {formatCurrency(transactionLimit?.fiat_equivalent, 2)} )
                         </Typography>{' '}
                         will not be credited.

@@ -90,7 +90,7 @@ const VIPBonus = ({
                 {/* )} */}
 
                 <Typography variant="label" className="btn-label-text">
-                  <Typography component="span">Total VIP Level-Up Bonus Claimed:</Typography>
+                  {/* <Typography component="span">Total VIP Level-Up Bonus Claimed:</Typography> */}
                   <Typography component="span">$0.00</Typography>
                 </Typography>
 
