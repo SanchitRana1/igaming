@@ -216,6 +216,17 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     if (type === 'deposit') {
       dispatch(depositStart({ currencyCode: ethNetwork.value }));
     }
+
+    const withdrawAmount = Number(ethNetwork?.[0]?.totalAmount || 0);
+    if (type === 'withdraw' && withdrawAmount > 0) {
+      dispatch(
+        getAvailableAmountConvetedStart({
+          from_currency: ethNetwork?.[0]?.value || currency,
+          amount: Number(ethNetwork?.[0]?.totalAmount || 0),
+          to_currency: 'USD',
+        })
+      );
+    }
     onceFlags.current[onceFlag] = true;
   };
 
