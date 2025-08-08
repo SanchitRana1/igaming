@@ -22,6 +22,7 @@ import SportsSliderSection from '../../components/Common_Sections/SportsSliderSe
 import LiveIcon from '../../assets/icons/Live';
 import LandingWrapper from './style';
 import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
+import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
 
 const Landing = () => {
   const { t } = useTranslation();
@@ -62,6 +63,14 @@ const Landing = () => {
         })
       );
     }
+    // if(to){
+    dispatch(
+      getTopLiveMatchesStart({
+        page: 1,
+        limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
+      })
+    );
+    // }
   }, [userInfo?.id, dispatch, casinoGames?.count]);
 
   return (

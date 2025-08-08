@@ -22,10 +22,14 @@ import {
   getLiveTournamentMatchesStart,
   getLiveTournamentMatchesSuccess,
   getLiveTournamentMatchesFailure,
+  getTopLiveMatchesStart,
+  getTopLiveMatchesSuccess,
+  getTopLiveMatchesFailure,
 } from './matches.redux';
 import {
   getmatches,
   getSearchedMatchesService,
+  topLiveMatchesService,
   topSportMatchesService,
 } from '../../../network/services/sportsbook.service';
 import { selectRemoveTournaments } from '../tournament/tournament.redux';
@@ -41,6 +45,8 @@ function* matchesWatcher() {
   yield takeLatest(getSearchedLiveMatchesStart.type, searchLiveMatchesWorker);
   yield takeLatest(getTournamentMatchesStart.type, getTournamentMatchesWorker);
   yield takeLatest(getLiveTournamentMatchesStart.type, getLiveTournamentMatchesWorker);
+
+  yield takeLatest(getTopLiveMatchesStart.type, topLiveMatchesWorker);
 }
 
 function* matchesWorker(action) {
@@ -213,4 +219,22 @@ function* getLiveTournamentMatchesWorker(action) {
   }
 }
 
+function* topLiveMatchesWorker(action) {
+  try {
+    const data = yield topLiveMatchesService(action.payload);
+    // const matches = formatMatchesData(data?.rows);
+    console.log('data', data);
+    if (data) {
+      // const { sportMatches } = formatTopMatchesData(data);
+      // console.log('topSportMatchesWorker', sportMatches);
+
+      // if (eventNames.length) {
+      //   yield put(startEventsPolling({ eventNames, topMatches: true, isLive: !!action.payload?.isLive }));
+      // }
+      yield put(getTopLiveMatchesSuccess({ matches: data || {} }));
+    }
+  } catch {
+    yield put(getTopLiveMatchesFailure());
+  }
+}
 export default matchesWatcher;

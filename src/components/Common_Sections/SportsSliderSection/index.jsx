@@ -6,10 +6,12 @@ import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import greenDotImage from '@stock-images/green-dot-img.webp';
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 import CustomSportCard from '../../Common_UI/CustomSportCard';
 // import { formatName } from '../../../helpers/helper';
 import SportsSliderWrapper from './style';
+import i18n from '../../../translation';
 
 const cardAnimation = {
   initial: {
@@ -32,6 +34,11 @@ const cardAnimation = {
 };
 
 const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
+  const {
+    topLiveMatches,
+    topLiveMatchesLoading,
+    // liveMatchesCurrentPage, liveMatchesTabChangeLoading, liveMatchesTotalPage
+  } = useSelector((state) => state.sportsbook.matches);
   const navigate = useNavigate();
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -50,7 +57,7 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
   const handleViewAll = () => {
-    navigate(`/sports/view-all/${sports?.sportSubCategoryId || 1}`);
+    navigate(`/sportsbook`);
   };
 
   return (
@@ -58,7 +65,8 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
       <Box className="sports-slider-section">
         <Box className="sports-slider-wrap">
           <Box className="sports-slider-box">
-            {sports?.sportsGames?.length > 0 && (
+            {/* {sports?.sportsGames?.length > 0 && ( */}
+            {!topLiveMatchesLoading && topLiveMatches?.length > 0 && (
               <>
                 <Box className="heading-wrap">
                   {sports && (
@@ -85,27 +93,74 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
                 <Box className="embla">
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
-                      {sports?.sportsGames?.map((sportCard, index) => (
+                      {/* {sports?.sportsGames?.map((sportCard, index) => ( */}
+                      {/* {topSportMatches?.[0]?.matches?.map((matchDetails, index) => (
                         <motion.div
-                          key={sportCard.id || index}
+                          key={matchDetails?.matchId || index}
                           className="embla__slide"
                           initial={cardAnimation.initial}
                           animate={cardAnimation.animate}
                           transition={cardAnimation.transition(index)}
                         >
                           <CustomSportCard
-                            sportName={sportCard.sportName}
-                            teamNameA={sportCard.teamNameA}
-                            teamImgA={sportCard.teamImgA}
-                            teamNameB={sportCard.teamNameB}
-                            teamImgB={sportCard.teamImgB}
-                            scoreText={sportCard.scoreText}
-                            scoreSubtext={sportCard.scoreSubtext}
-                            oddsList={sportCard.oddsList}
-                            oddsMarketsCount={sportCard.oddsMarketsCount}
+                            // sportName={sportCard.sportName}
+                            // teamNameA={sportCard.teamNameA}
+                            teamImgA={sports?.sportsGames?.[0].teamImgA}
+                            // teamNameB={sportCard.teamNameB}
+                            teamImgB={sports?.sportsGames?.[0].teamImgB}
+                            scoreText={sports?.sportsGames?.[0].scoreText}
+                            // scoreSubtext={sportCard.scoreSubtext}
+                            // oddsList={sportCard.oddsList}
+                            // oddsMarketsCount={sportCard.oddsMarketsCount}
+                            matchDate={matchDetails?.matchDate}
+                            teams={matchDetails?.teams}
+                            marketsLength={matchDetails?.totalMarket || 0}
+                            matchId={matchDetails?.matchId}
+                            sportId={matchDetails?.sportId}
+                            isFav={!!matchDetails?.favoriteMatch?.length}
+                            // isLive
+                            providerMatchId={matchDetails?.providerMatchId}
+                            matchTime={matchDetails?.matchTime}
+                            matchStatus={matchDetails?.currentState || ''}
+                            countryName={matchDetails?.country?.countryName?.en || ''}
+                            matchDetails={matchDetails}
+                            // betStatus={betStatus}
+                            matchScore={matchDetails?.score}
                           />
                         </motion.div>
-                      ))}
+                      ))} */}
+                      {topLiveMatches?.flatMap((tournament) => {
+                        const matchTitle = tournament?.tournamentName?.[i18n.language];
+
+                        return tournament?.matches?.map((matchDetails, index) => (
+                          <motion.div
+                            key={matchDetails?.matchId || index}
+                            className="embla__slide"
+                            initial={cardAnimation.initial}
+                            animate={cardAnimation.animate}
+                            transition={cardAnimation.transition(index)}
+                          >
+                            <CustomSportCard
+                              matchTitle={matchTitle}
+                              teamImgA={sports?.sportsGames?.[0]?.teamImgA}
+                              teamImgB={sports?.sportsGames?.[0]?.teamImgB}
+                              scoreText={sports?.sportsGames?.[0]?.scoreText}
+                              matchDate={matchDetails?.matchDate}
+                              teams={matchDetails?.teams}
+                              marketsLength={matchDetails?.totalMarket || 0}
+                              matchId={matchDetails?.matchId}
+                              sportId={matchDetails?.sportId}
+                              isFav={!!matchDetails?.favoriteMatch?.length}
+                              providerMatchId={matchDetails?.providerMatchId}
+                              matchTime={matchDetails?.matchTime}
+                              matchStatus={matchDetails?.currentState || ''}
+                              countryName={matchDetails?.country?.countryName?.en || ''}
+                              matchDetails={matchDetails}
+                              matchScore={matchDetails?.score}
+                            />
+                          </motion.div>
+                        ));
+                      })}
                     </Box>
                   </Box>
                 </Box>
