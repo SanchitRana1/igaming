@@ -10,13 +10,12 @@ const TipTabContent = () => {
 
   const { userData } = useSelector((state) => state.profile);
   const { isProfileComplete, emailVerified } = userData;
-
   return (
     <TipTabContentWrapper className="tip-tab-content-wrapper">
       {/* <Typography variant="h6" sx={{ textAlign: "center", padding: "1.5rem 0" }}>Coming Soon</Typography> */}
       {/* put changes here */}
-      {!isProfileComplete || !emailVerified ? (
-        <Verification isProfileComplete={isProfileComplete} emailVerified={emailVerified} />
+      {(userData && !isProfileComplete) || !emailVerified ? (
+        <Verification userData={userData} isProfileComplete={isProfileComplete} emailVerified={emailVerified} />
       ) : (
         <Tip />
       )}
