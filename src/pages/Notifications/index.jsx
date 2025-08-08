@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import timezone from 'dayjs/plugin/timezone';
+import { useTranslation } from 'react-i18next';
 import { getUserNotificationStart } from '@reduxSaga/notifications/notifications.redux';
 import CustomAccordion from '@component/Common_UI/CustomAccordion/CustomAccordion';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
@@ -14,6 +15,7 @@ import NotificationsWrapper from './style';
 import CustomPagination from '../../components/Common_UI/CustomPagination/CustomPagination';
 
 const Notifications = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
   const { notificationData, notificationLoading, notificationId } = useSelector((state) => state.notifications) || {};
@@ -57,43 +59,49 @@ const Notifications = () => {
           <Box className="notifications-box">
             <CustomSectionHeading headingIcon={<BellIcon />} headingText="All Notifications" />
 
-            {notiArray &&
-              notiArray.length &&
-              notiArray.map((item, index) => (
-                <CustomAccordion
-                  key={item?.notification_id || index}
-                  expanded={expanded === item?.notification_id}
-                  onChange={handleChange(item?.notification_id)}
-                  titleText={
-                    <>
-                      <Box className="icon-box">
-                        <EmailNotificationIcon />
-                      </Box>
-                      <Box className="text-box">
-                        <Typography variant="h5" className="title-text">
-                          {item.reference_type}
-                        </Typography>
-                        <Typography variant="h6" className="subtitle-text">
-                          {item.reference_type}
-                        </Typography>
-                        <Typography component="span" className="time-text">
-                          {item.created_at
-                            ? dayjs.utc(item.created_at).local().format('YYYY-MM-DD hh:mm A')
-                            : 'Invalid Date'}{' '}
-                        </Typography>
-                      </Box>
-                    </>
-                  }
-                  accordionContent={<Typography component="span">{item.notification_message}</Typography>}
-                />
-              ))}
+            {notiArray.length > 0 ? (
+              <>
+                {notiArray.map((item, index) => (
+                  <CustomAccordion
+                    key={item?.notification_id || index}
+                    expanded={expanded === item?.notification_id}
+                    onChange={handleChange(item?.notification_id)}
+                    titleText={
+                      <>
+                        <Box className="icon-box">
+                          <EmailNotificationIcon />
+                        </Box>
+                        <Box className="text-box">
+                          <Typography variant="h5" className="title-text">
+                            {item.reference_type}
+                          </Typography>
+                          <Typography variant="h6" className="subtitle-text">
+                            {item.reference_type}
+                          </Typography>
+                          <Typography component="span" className="time-text">
+                            {item.created_at
+                              ? dayjs.utc(item.created_at).local().format('YYYY-MM-DD hh:mm A')
+                              : 'Invalid Date'}{' '}
+                          </Typography>
+                        </Box>
+                      </>
+                    }
+                    accordionContent={<Typography component="span">{item.notification_message}</Typography>}
+                  />
+                ))}
 
-            <CustomPagination
-              count={pageCount}
-              page={page}
-              onChange={handlePageChange}
-              disabled={notificationLoading}
-            />
+                <CustomPagination
+                  count={pageCount}
+                  page={page}
+                  onChange={handlePageChange}
+                  disabled={notificationLoading}
+                />
+              </>
+            ) : (
+              !notificationLoading && (
+                <Typography sx={{ textAlign: 'center', py: 5 }}>{t('noNotifications')}</Typography>
+              )
+            )}
           </Box>
         </Box>
       </Box>
