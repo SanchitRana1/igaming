@@ -281,7 +281,11 @@ const DepositCrypto = ({ handleClose }) => {
                           onClick={() => handleCopyToClipboard(transactionLimit?.min_amount)}
                         >
                           {' '}
-                          {formatCurrency(transactionLimit?.min_amount, 2)}
+                          {(() => {
+                            const crypto = values?.currencyCode?.toLowerCase();
+                            const isUsdCurrency = ['usdt', 'usdc'].includes(crypto);
+                            return formatCurrency(transactionLimit?.min_amount, isUsdCurrency ? 2 : undefined);
+                          })()}
                         </Typography>{' '}
                         {transactionLimit?.currency_from === 'usdterc20'
                           ? 'USDT ERC 20'

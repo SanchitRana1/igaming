@@ -78,13 +78,15 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
 
       {isLoggedIn ? (
         <Box className="notification-dropdown-box">
-          <CustomTooltip placement="bottom" title={t('Notifications')}>
-            <CustomButtonIcon onClick={handleClick}>
-              {/* <Badge variant="dot"> */}
-              <BellIcon />
-              {/* </Badge> */}
-            </CustomButtonIcon>
-          </CustomTooltip>
+          {isMobileScreen ? null : (
+            <CustomTooltip placement="bottom" title={t('Notifications')}>
+              <CustomButtonIcon onClick={handleClick}>
+                {/* <Badge variant="dot"> */}
+                <BellIcon />
+                {/* </Badge> */}
+              </CustomButtonIcon>
+            </CustomTooltip>
+          )}
 
           <CustomMenu
             id="common-menu"

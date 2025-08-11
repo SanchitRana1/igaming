@@ -105,7 +105,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
             );
             if (walletData?.length > 0) {
               dispatch(
-                updateWalletBalance({ balance: `${data?.payload?.balance}`, currencyId: walletData[0]?.Currency?.id })
+                updateWalletBalance({
+                  amount: `${data?.payload?.totalBalance || data?.balance}`,
+                  currencyId: walletData[0]?.Currency?.id,
+                })
               );
             }
           }
