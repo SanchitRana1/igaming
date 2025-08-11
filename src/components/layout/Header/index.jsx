@@ -116,6 +116,14 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     },
     [dispatch]
   );
+  const handlePaymentStatus = useCallback(
+    (event, data) => {
+      if (data?.message !== null) {
+        openErrorToaster({ message: data?.message });
+      }
+    },
+    [dispatch]
+  );
 
   useEffect(() => {
     userWalletsRef.current = userWallets;
@@ -144,6 +152,11 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   useWebSocket(
     `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`,
     (event, data) => handlePrivateSocketData(event, data),
+    authToken
+  );
+  useWebSocket(
+    `${config.SOCKET.BACKEND_SOCKET_URL}/paymentStatus`,
+    (event, data) => handlePaymentStatus(event, data),
     authToken
   );
 
