@@ -24,10 +24,8 @@ import { navigateToPage } from '../../../helpers/store-operations';
 const CustomSportCard = ({
   matchTitle,
   // teamNameA,
-  teamImgA,
   // teamNameB,
-  teamImgB,
-  scoreText,
+  // scoreText,
   scoreSubtext,
   // oddsList = [],
   // oddsMarketsCount = 0,
@@ -44,6 +42,7 @@ const CustomSportCard = ({
   matchDetails,
   // matchScore,
   // key,
+  sportInfo,
 }) => {
   const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(teams), [teams]);
   // console.log("matchDetails", matchDetails)
@@ -85,7 +84,7 @@ const CustomSportCard = ({
         <Box className="sport-details-box">
           <Box className="team-content-box">
             <Box className="team-logo-box">
-              <img src={teamImgA} alt={`${homeTeamName} logo`} />
+              <img src={sportInfo?.iconUrl} alt={`${sportInfo?.sportName?.en} logo`} />
             </Box>
             <Typography variant="h6" className="team-name">
               {homeTeamName}
@@ -94,7 +93,8 @@ const CustomSportCard = ({
 
           <Box className="score-content-box">
             <Typography variant="h5" className="score-text">
-              {scoreText}
+              {/* {scoreText} */}
+              vs
             </Typography>
             <Typography variant="h6" className="score-subtext">
               {scoreSubtext}
@@ -103,7 +103,7 @@ const CustomSportCard = ({
 
           <Box className="team-content-box">
             <Box className="team-logo-box">
-              <img src={teamImgB} alt={`${awayTeamName} logo`} />
+              <img src={sportInfo?.iconUrl} alt={`${sportInfo?.sportName?.en} logo`} />
             </Box>
             <Typography variant="h6" className="team-name">
               {awayTeamName}

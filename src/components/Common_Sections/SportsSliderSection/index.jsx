@@ -131,6 +131,7 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
                       ))} */}
                       {topLiveMatches?.flatMap((tournament) => {
                         const matchTitle = tournament?.tournamentName?.[i18n.language];
+                        const sportInfo = tournament?.Sport;
 
                         return tournament?.matches?.map((matchDetails, index) => (
                           <motion.div
@@ -142,9 +143,10 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
                           >
                             <CustomSportCard
                               matchTitle={matchTitle}
-                              teamImgA={sports?.sportsGames?.[0]?.teamImgA}
-                              teamImgB={sports?.sportsGames?.[0]?.teamImgB}
+                              // teamImgA={sports?.sportsGames?.[0]?.teamImgA}
+                              // teamImgB={sports?.sportsGames?.[0]?.teamImgB}
                               scoreText={sports?.sportsGames?.[0]?.scoreText}
+                              sportInfo={sportInfo}
                               matchDate={matchDetails?.matchDate}
                               teams={matchDetails?.teams}
                               marketsLength={matchDetails?.totalMarket || 0}
