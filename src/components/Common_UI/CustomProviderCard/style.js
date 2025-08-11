@@ -12,6 +12,7 @@ const ProviderCardWrapper = styled(Box)(({ theme }) => ({
     position: 'relative',
     transition: '200ms all ease-in-out',
 
+    // change here
     '.provider-img-box': {
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
@@ -24,9 +25,9 @@ const ProviderCardWrapper = styled(Box)(({ theme }) => ({
 
       img: {
         width: '100%',
-        maxWidth: '70%',
+        maxWidth: '80%',
         height: '100%',
-        maxHeight: '70%',
+        maxHeight: '80%',
         objectFit: 'contain',
         objectPosition: 'center',
         filter:
@@ -42,6 +43,14 @@ const ProviderCardWrapper = styled(Box)(({ theme }) => ({
           // filter:
           //   'brightness(0) saturate(100%) invert(87%) sepia(87%) saturate(3911%) hue-rotate(81deg) brightness(89%) contrast(85%)',
         },
+      },
+    },
+  },
+  [theme.breakpoints.down('md')]: {
+    '&.provider-card': {
+      width: theme.spacing(7.8),
+      '.provider-img-box': {
+        height: theme.spacing(4.8),
       },
     },
   },
