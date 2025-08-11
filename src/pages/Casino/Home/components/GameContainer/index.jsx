@@ -66,7 +66,7 @@ const GameContainer = () => {
   const BetskiOriginalGames = useMemo(
     () =>
       casinoGames?.rows
-        ?.filter((item) => [53].includes(item?.gameSubCategoryId))
+        ?.filter((item) => Number(subCategoryId) === item?.gameSubCategoryId)
         ?.map((subcategory) => {
           const icon = subcategory?.imageUrl ? (
             <Box
@@ -81,7 +81,7 @@ const GameContainer = () => {
 
           return {
             ...subcategory,
-            name: { en: 'More from Betski Games' },
+            name: { en: Number(subCategoryId) === 53 ? `More from ${subcategory?.name?.en}` : 'Recommended' },
             subCategory: subcategory?.name,
             icon,
             CasinoGames: (subcategory?.CasinoGames || []).filter((game) => game?.casinoGameId !== Number(gameId)),

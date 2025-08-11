@@ -9,7 +9,15 @@ import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game, onGamePlayRedirect, isLoggedIn }) => {
+const CustomGameCard = ({
+  gameImgSrc,
+  gameRankNumber,
+  handleFavouriteGame,
+  game,
+  onGamePlayRedirect,
+  isLoggedIn,
+  noPlayBtn,
+}) => {
   const [isFavourite, setIsFavourite] = useState(
     game?.isFavorite || game?.favoriteGameId || game?.favouriteGame || false
   );
@@ -49,9 +57,11 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
           </CustomButtonIcon>
         )}
 
-        <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
-          <PlayIcon />
-        </CustomButtonIcon>
+        {!noPlayBtn && (
+          <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
+            <PlayIcon />
+          </CustomButtonIcon>
+        )}
       </Box>
     </GameCardWrapper>
   );

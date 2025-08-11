@@ -223,11 +223,8 @@ function* topLiveMatchesWorker(action) {
   try {
     const data = yield topLiveMatchesService(action.payload);
     // const matches = formatMatchesData(data?.rows);
-    console.log('data', data);
     if (data) {
       // const { sportMatches } = formatTopMatchesData(data);
-      // console.log('topSportMatchesWorker', sportMatches);
-
       // if (eventNames.length) {
       //   yield put(startEventsPolling({ eventNames, topMatches: true, isLive: !!action.payload?.isLive }));
       // }

@@ -272,7 +272,6 @@ function* defaultCurrencyWorker(action) {
 
 function* fetchBetPlayerInfoWorker(action) {
   try {
-    console.log('payload', action?.payload);
     const data = yield fetchBetPlayerInfoService(action?.payload);
     if (data) {
       yield put(

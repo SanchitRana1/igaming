@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Box, CircularProgress, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -41,6 +41,32 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const open = Boolean(anchorEl);
   const { notificationData } = useSelector((state) => state.notifications) || {};
   const notiArray = notificationData?.data || [];
+  const [showProfileAnimation, setShowProfileAnimation] = useState(false);
+  const prevProgressRef = useRef(vipUser?.progress);
+
+  useEffect(() => {
+    const prevProgress = prevProgressRef.current;
+    const currentProgress = vipUser?.progress ?? 0;
+    let timerId = null;
+
+    if (prevProgress >= 99 && currentProgress >= 0) {
+      setShowProfileAnimation(true);
+
+      timerId = setTimeout(() => {
+        setShowProfileAnimation(false);
+      }, 5000);
+    }
+
+    // update prev for next run
+    prevProgressRef.current = currentProgress;
+
+    return () => {
+      if (timerId) {
+        clearTimeout(timerId);
+      }
+    };
+  }, [vipUser?.progress]);
+
   dayjs.extend(localizedFormat);
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -167,17 +193,18 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
       )}
 
       <Box className="profile-dropdown-box">
-        <Box className="profile-dropdown-animation-box">
-          <Lottie animationData={profileAnimation} loop />
-        </Box>
-
+        {showProfileAnimation && (
+          <Box className="profile-dropdown-animation-box">
+            <Lottie animationData={profileAnimation} loop />
+          </Box>
+        )}
         <CustomMenuDropdown
           buttonMode="customButtonIcon"
           buttonContent={
             <Box className="profile-dropdown-progress-box">
               <Box className="circle-progress-wrap">
                 <Box className={`circle-progress-box ${vipUser?.progress >= 90 ? 'progress-animate' : ''}`}>
-                  <CircularProgress variant="determinate" value={vipUser?.progress} />
+                  <CircularProgress variant="determinate" value={vipUser?.progress > 100 ? 100 : vipUser?.progress} />
                 </Box>
               </Box>
               <Avatar src={userData?.profileImage || profileImg} alt="Profile" />
