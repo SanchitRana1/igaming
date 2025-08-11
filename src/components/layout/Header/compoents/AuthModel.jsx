@@ -19,7 +19,7 @@ const AuthModel = () => {
       onClose={handleClose}
       open={openAuthPopUp}
       fullWidth
-      maxWidth={modalContent === 'Login' ? 'md' : 'sm'}
+      maxWidth={modalContent === 'Login' ? 'md' : modalContent === 'Welcome' ? 'xs' : 'sm'}
       customModalDialog={modalContent === 'Login' ? 'login-modal-dialog' : ''}
       dialogTitleContent={
         modalContent === 'Login' ? (

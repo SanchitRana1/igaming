@@ -6,6 +6,7 @@ import Lottie from 'lottie-react';
 import loadingAnimation from '../../../../../public/assets/images/json-animation/loading.json';
 // import { CheckMarkIcon, CloseXIcon } from '../../../../assets/icons';
 import { setBetPlaced } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import notify from '../../../../helpers/notify.helpers';
 // import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
 // import CloseXIcon from '../../../../assets/icons/Close-X';
 
@@ -20,6 +21,7 @@ const BetPlaced = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       dispatch(setBetPlaced(false));
+      notify('SUCCESS', 'Bet placed successfully', 'top-right');
     }, 4000);
     return () => {
       if (timer) {

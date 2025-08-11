@@ -37,6 +37,8 @@ const initialState = {
   selectedLanguageIndex:
     localStorage.getItem('selectedLanguageIndex') ||
     languageOptions?.findIndex((data) => data.name === defaultLanguage),
+  betPlayerInfoLoading: false,
+  betPlayerInfo: null,
 };
 
 const userSlice = createSlice({
@@ -274,6 +276,18 @@ const userSlice = createSlice({
       };
     },
     resetUser: () => initialState,
+
+    // Get Bet Player info
+    fetchBetPlayerInfoStart: (state) => {
+      state.betPlayerInfoLoading = true;
+    },
+    fetchBetPlayerInfoSuccess: (state, action) => {
+      state.betPlayerInfoLoading = false;
+      state.betPlayerInfo = action?.payload?.betPlayerInfo;
+    },
+    fetchBetPlayerInfoFail: (state) => {
+      state.betPlayerInfoLoading = false;
+    },
   },
 });
 
@@ -316,6 +330,10 @@ export const {
   updateLanguageStart,
   updateLanguageSuccess,
   updateLanguageFailure,
+
+  fetchBetPlayerInfoStart,
+  fetchBetPlayerInfoSuccess,
+  fetchBetPlayerInfoFail,
 } = userSlice.actions;
 
 export default userSlice.reducer;

@@ -4,7 +4,14 @@ import { Box, Typography } from '@mui/material';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import FeatureCardWrapper from './style';
 
-const FeatureCard = ({ titleText, paraText, btnText, cardImg, className, link }) => {
+const FeatureCard = ({
+  titleText,
+  // paraText,
+  btnText,
+  cardImg,
+  className,
+  link,
+}) => {
   const navigate = useNavigate();
   const handleCardClick = () => {
     if (!link) return;
@@ -24,11 +31,11 @@ const FeatureCard = ({ titleText, paraText, btnText, cardImg, className, link })
               {titleText}
             </Typography>
           )}
-          {paraText && (
+          {/* {paraText && (
             <Typography variant="body1" className="para-text">
               {paraText}
             </Typography>
-          )}
+          )} */}
         </Box>
 
         {btnText && <CustomButton buttonType="outlineButton">{btnText}</CustomButton>}

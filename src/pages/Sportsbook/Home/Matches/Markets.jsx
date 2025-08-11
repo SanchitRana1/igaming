@@ -6,7 +6,7 @@ import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
 
-const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
+const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatchId, isHome }) => {
   const { i18n } = useTranslation();
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -16,13 +16,15 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
   // const marketName = formatMarketName(market?.matchMarket?.marketName?.en, market?.matchMarket?.specifier?.[0] || null, outcomeSpecifier);
   return (
     <>
-      <Box className="odds-market-name-box">
-        <Divider />
-        <Typography variant="h6" className="odds-market-name">
-          {market?.matchMarket?.marketName?.en}
-        </Typography>
-        <Divider />
-      </Box>
+      {!isHome && (
+        <Box className="odds-market-name-box">
+          <Divider />
+          <Typography variant="h6" className="odds-market-name">
+            {market?.matchMarket?.marketName?.en}
+          </Typography>
+          <Divider />
+        </Box>
+      )}
       {LockStatus ? (
         <Box className="odds-btn-box">
           {market && market.status === 'active' && outcomes?.length ? (
@@ -36,6 +38,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
                 match={match}
                 market={market}
                 teamName={teamName}
+                providerMatchId={providerMatchId}
                 // outcomeSpecifier={outcomeSpecifier}
                 betStatus={betStatus}
                 isLive={isLive}
@@ -59,6 +62,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName }) => {
               match={match}
               market={market}
               teamName={teamName}
+              providerMatchId={providerMatchId}
               // outcomeSpecifier={outcomeSpecifier}
               betStatus={betStatus}
               isLive={isLive}

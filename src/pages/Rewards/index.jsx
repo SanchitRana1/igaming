@@ -14,6 +14,7 @@ const RewardsPage = () => {
     // allVipRanks,
     vipUser,
     vipUserLoading,
+    claimedRewards,
   } = useReward();
   return (
     <RewardsWrapper className="rewards-wrapper">
@@ -25,7 +26,7 @@ const RewardsPage = () => {
             <RedeemCode />
             <Bonuses />
             <VIPBonus vipUser={vipUser} vipUserLoading={vipUserLoading} />
-            <ClaimedRewards />
+            <ClaimedRewards claimedRewards={claimedRewards} />
           </Box>
         </Box>
       </Box>

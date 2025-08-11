@@ -220,3 +220,13 @@ export function getQueryParam(param) {
   const urlParams = new URLSearchParams(window.location.search);
   return urlParams.get(param);
 }
+
+export const formatCurrencyWithComma = (value) => {
+  if (!value) return '';
+  // Remove all characters except numbers and decimal
+  const cleaned = value.toString().replace(/[^\d.]/g, '');
+  const [integerPart, decimalPart] = cleaned.split('.');
+
+  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return decimalPart ? `$ ${formattedInteger}.${decimalPart} USD` : `$ ${formattedInteger} USD`;
+};

@@ -28,6 +28,8 @@ const initialState = {
   isEstimationFeesLoading: false,
   availableAmountConveted: null,
   isAvailableAmountConvetedLoading: false,
+  isWithdrawalAmountConvetedLoading: false,
+  WithdrawalAmountConveted: null,
 };
 
 const transactionSlice = createSlice({
@@ -107,6 +109,8 @@ const transactionSlice = createSlice({
       state.isEstimationFeesLoading = false;
       state.availableAmountConveted = null;
       state.isAvailableAmountConvetedLoading = false;
+      state.isWithdrawalAmountConvetedLoading = false;
+      state.WithdrawalAmountConveted = null;
     },
     validateAddressStart: (state) => {
       state.validateAddressLoading = true;
@@ -212,6 +216,17 @@ const transactionSlice = createSlice({
       state.isAvailableAmountConvetedLoading = false;
       state.availableAmountConveted = null;
     },
+    getWithdrawalAmountConvetedStart: (state) => {
+      state.isWithdrawalAmountConvetedLoading = true;
+    },
+    getWithdrawalAmountConvetedSuccess: (state, action) => {
+      state.isWithdrawalAmountConvetedLoading = false;
+      state.WithdrawalAmountConveted = action?.payload?.data;
+    },
+    getWithdrawalAmountConvetedFailure: (state) => {
+      state.isWithdrawalAmountConvetedLoading = false;
+      state.WithdrawalAmountConveted = null;
+    },
   },
 });
 export const {
@@ -262,6 +277,9 @@ export const {
   getAvailableAmountConvetedStart,
   getAvailableAmountConvetedSuccess,
   getAvailableAmountConvetedFailure,
+  getWithdrawalAmountConvetedStart,
+  getWithdrawalAmountConvetedSuccess,
+  getWithdrawalAmountConvetedFailure,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

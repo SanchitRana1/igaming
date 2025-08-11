@@ -1,12 +1,15 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useState } from 'react';
-import { getFormattedOutcomes, isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
+import {
+  getFormattedOutcomes,
+  // isAllOutcomesLocked
+} from '../../../../helpers/sportsBookHelper';
 // import { CaretDownIcon } from '../../../../assets/icons';
 import Outcomes from './Outcomes';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 
 const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column, marketName, specifier, index }) => {
-  const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
+  // const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
   const formattedOutcomes = getFormattedOutcomes(market.outcome, is2Column, true, specifier);
   const panelId = `panel_SportsbookMarkets_${index}`;
   const [expandedPanels, setExpandedPanels] = useState([panelId]);
@@ -19,7 +22,7 @@ const MarketAccordian = ({ market, isLive, betStatus, isMarketActive, is2Column,
     return null;
   }
   if (LockStatus) {
-    return isMarketActive && !isOutcomesLocked ? (
+    return isMarketActive ? (
       <CustomAccordion
         key={panelId}
         panelId={panelId}

@@ -1,0 +1,135 @@
+import React, {
+  useCallback,
+  // useState,
+} from 'react';
+import { Box, Typography } from '@mui/material';
+import BrandLogo from '@stock-images/brand-logo-white.webp';
+import Decimal from 'decimal.js-light';
+import dayjs from 'dayjs';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+// import { t } from 'i18next';
+import { t } from 'i18next';
+import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
+import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
+// import CustomTextField from '../../../../../components/Common_UI/CustomTextField/CustomTextField';
+import CasinoBetDetailsModalWrapper from './style';
+import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
+// import { formatCurrencyWithComma } from '../../../../../helpers/helper';
+
+const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
+  const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
+  const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
+  const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
+  const winObj = winIndex !== -1 ? bet?.betInfo?.[winIndex] || null : null;
+  const multiplierVal = winObj
+    ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
+    : 0;
+  const { isLoggedIn } = useSelector((state) => state?.user);
+  const navigate = useNavigate();
+  // console.log("bet",bet)
+  const onGamePlayRedirect = useCallback(
+    (game) => {
+      if (isLoggedIn) {
+        navigate(`/casino/play-game/${game?.gamesubcategoryid}/${game?.casinogameid}`);
+        return; // Explicit return
+      }
+
+      openErrorToaster({ message: t('loginFirstPlay') });
+    },
+    [isLoggedIn, navigate]
+  );
+
+  return (
+    <CustomModalDialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      dialogTitleContent={
+        <Box className="brand-logo-box">
+          <img src={BrandLogo} alt="Brand Logo" />
+        </Box>
+      }
+      customModalDialog="bet-details-modal-dialog"
+    >
+      <CasinoBetDetailsModalWrapper>
+        <Box className="bet-details-wrap">
+          <Box className="bet-details-box">
+            <Box className="text-box">
+              <Typography variant="h6" className="title-text">
+                Placed by:
+                <Typography className="level-chip">
+                  <img src={bet?.vipImageUrl} alt="Level" />
+                  {bet?.username || 'Rank999'}
+                </Typography>
+                on {dayjs(betObj?.createdAt).format('YYYY-MM-DD HH:mm')}
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+
+        <Box className="bet-details-statistics-box">
+          <Box className="text-box">
+            <Typography component="span" className="label-text">
+              Bet
+            </Typography>
+            <Typography variant="h6" className="text">
+              <img src={betObj?.currencySymbol} alt="" />
+              {betObj?.amount}
+            </Typography>
+          </Box>
+
+          <Box className="text-box">
+            <Typography component="span" className="label-text">
+              Multiplier
+            </Typography>
+            <Typography variant="h6" className="text">
+              {multiplierVal}x
+            </Typography>
+          </Box>
+
+          <Box className="text-box">
+            <Typography component="span" className="label-text">
+              Payout
+            </Typography>
+            <Typography variant="h6" className="text">
+              <img src={betObj?.currencySymbol} alt="" />
+              {Number(winObj ? winObj?.amount : 0).toFixed(2)}
+            </Typography>
+          </Box>
+        </Box>
+
+        <Box className="bet-details-form-box">
+          {/* <CustomTextField
+            inputType="textField"
+            inputLabel="Risk"
+            placeholder="Risk type"
+            // value={name}
+            // onChange={(e) => setName(e.target.value)}
+          /> */}
+
+          <CustomButton
+            buttonType="primary"
+            fullWidth
+            onClick={() => {
+              onGamePlayRedirect(bet);
+              onClose();
+            }}
+          >
+            Play {bet?.gameName?.en}
+          </CustomButton>
+
+          {/* <CustomTextField
+            inputType="selectField"
+            value={riskOption}
+            onChange={(e) => setRiskOption(e.target.value)}
+            options={riskOptions}
+          /> */}
+        </Box>
+      </CasinoBetDetailsModalWrapper>
+    </CustomModalDialog>
+  );
+};
+
+export default CasinoBetDetailsModal;

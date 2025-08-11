@@ -14,7 +14,15 @@ import { useTranslation } from 'react-i18next';
 import DataNotFound from '../DataNotFound/DataNotFound';
 import TableWrapper from './style';
 
-const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClick, isClickable = false }) => {
+const CustomTable = ({
+  columns = [],
+  data = [],
+  stickyHeader,
+  loading,
+  onRowClick,
+  isClickable = false,
+  onProfileClick,
+}) => {
   const { t } = useTranslation();
 
   return (
@@ -55,11 +63,34 @@ const CustomTable = ({ columns = [], data = [], stickyHeader, loading, onRowClic
               {data.length > 0 ? (
                 data.map((row, index) => (
                   <TableRow key={row} onClick={() => onRowClick && onRowClick(row, index)}>
-                    {columns.map((column) => (
+                    {/* {columns.map((column) => (
                       <TableCell key={column.id} align={column?.align || 'left'}>
                         {row[column.id] ?? '-'}
                       </TableCell>
-                    ))}
+                    ))} */}
+                    {columns.map((column) => {
+                      const isPlayerCol = column.id === 'player';
+
+                      return (
+                        <TableCell
+                          key={column.id}
+                          align={column?.align || 'left'}
+                          onClick={
+                            isPlayerCol
+                              ? (e) => {
+                                  e.stopPropagation();
+                                  if (onProfileClick) {
+                                    onProfileClick(index);
+                                  }
+                                }
+                              : undefined
+                          }
+                          style={isPlayerCol ? { cursor: 'pointer' } : {}}
+                        >
+                          {row[column.id] ?? '-'}
+                        </TableCell>
+                      );
+                    })}
                   </TableRow>
                 ))
               ) : (

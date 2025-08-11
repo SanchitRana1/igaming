@@ -39,6 +39,20 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
       height: `${theme.spacing(1)} !important`,
       transition: '200ms all ease-in-out !important',
     },
+
+    '.MuiBadge-root': {
+      fontSize: `${theme.spacing(1)}`,
+
+      '.MuiBadge-badge': {
+        minWidth: `${theme.spacing(1.125)} !important`,
+        height: `${theme.spacing(1.125)} !important`,
+        backgroundColor: `${theme.palette.secondary.main} !important`,
+        color: `${theme.palette.oxfordBlue.main} !important`,
+        padding: `${theme.spacing(0, 0.25)} !important`,
+        position: 'static !important',
+        transform: 'unset !important',
+      },
+    },
   },
 
   // PRIMARY BUTTON START

@@ -30,6 +30,8 @@ const initialState = {
   searchValue: '',
   searched: false,
   tournamentMatchesLoading: false,
+  topLiveMatchesLoading: false,
+  topLiveMatches: [],
 };
 
 const matchesSlice = createSlice({
@@ -285,6 +287,20 @@ const matchesSlice = createSlice({
       state.liveMatchesTabChangeLoading = true;
       state.liveMatches = [];
     },
+    getTopLiveMatchesStart: (state) => {
+      state.topLiveMatchesLoading = true;
+    },
+    getTopLiveMatchesSuccess: (state, action) => {
+      const matches = action?.payload?.matches || {};
+      const { matchesData } = matches;
+      state.topLiveMatchesLoading = false;
+      state.topLiveMatches = [...state.topLiveMatches, ...matchesData];
+    },
+    getTopLiveMatchesFailure: (state) => {
+      state.topLiveMatchesLoading = false;
+      state.preMatchesTabChangeLoading = false;
+      state.liveMatchesTabChangeLoading = false;
+    },
   },
 });
 
@@ -320,6 +336,9 @@ export const {
   getLiveTournamentMatchesFailure,
   preMatchesTabChangeLoadingStart,
   liveMatchesTabChangeLoadingStart,
+  getTopLiveMatchesStart,
+  getTopLiveMatchesSuccess,
+  getTopLiveMatchesFailure,
 } = matchesSlice.actions;
 
 export default matchesSlice.reducer;

@@ -1,8 +1,9 @@
 import React from 'react';
 import FlagUSA from '@stock-images/flag-usa.webp';
 import FlagBrazil from '@stock-images/flag-brazil.webp';
-import HeartStrokeIcon from '@assets/icons/Heart-Stroke';
 import HomeIcon from '@assets/icons/Home';
+import HeartStrokeIcon from '@assets/icons/Heart-Stroke';
+import RecentlyPlayedIcon from '@/assets/icons/Recently-Played';
 import AffiliateIcon from '@assets/icons/Affiliate';
 // import RocketIcon from '@assets/icons/Rocket';
 // import ChallengeIcon from '@assets/icons/Challenge';
@@ -32,6 +33,7 @@ const sideNavBarContent = {
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
+    { linkIcon: <RecentlyPlayedIcon />, linkText: 'Recently Played', route: '/casino/recents' },
     // { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
     // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
     // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },

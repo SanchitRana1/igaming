@@ -9,8 +9,18 @@ import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game, onGamePlayRedirect, isLoggedIn }) => {
-  const [isFavourite, setIsFavourite] = useState(game?.isFavorite || game?.favoriteGameId || false);
+const CustomGameCard = ({
+  gameImgSrc,
+  gameRankNumber,
+  handleFavouriteGame,
+  game,
+  onGamePlayRedirect,
+  isLoggedIn,
+  noPlayBtn,
+}) => {
+  const [isFavourite, setIsFavourite] = useState(
+    game?.isFavorite || game?.favoriteGameId || game?.favouriteGame || false
+  );
   const { addToFavGamesLoading } = useSelector((state) => state.casino.allGames);
   const { t } = useTranslation();
 
@@ -24,7 +34,7 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
   };
 
   return (
-    <GameCardWrapper className="game-card">
+    <GameCardWrapper className="game-card" onClick={() => onGamePlayRedirect(game)}>
       <Box className="game-img-box">
         <img src={gameImgSrc || '../../../../public/assets/images/stock-images/default-game-img.webp'} alt="Game" />
 
@@ -47,9 +57,11 @@ const CustomGameCard = ({ gameImgSrc, gameRankNumber, handleFavouriteGame, game,
           </CustomButtonIcon>
         )}
 
-        <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
-          <PlayIcon />
-        </CustomButtonIcon>
+        {!noPlayBtn && (
+          <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
+            <PlayIcon />
+          </CustomButtonIcon>
+        )}
       </Box>
     </GameCardWrapper>
   );

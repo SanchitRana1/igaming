@@ -1,16 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Avatar, Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import ProfileImg from '@stock-images/profile-img.webp';
-import LevelImg from '@stock-images/star.webp';
+// import LevelImg from '@stock-images/star.webp';
+import { useDispatch, useSelector } from 'react-redux';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
+import dayjs from 'dayjs';
 import CustomModalDialog from '../CustomModalDialog/CustomModalDialog';
 import CustomButton from '../CustomButton/CustomButton';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
 import DollarCircleIcon from '../../../assets/icons/Dollar-Circle';
 import UserProfileModalWrapper from './style';
+import { fetchBetPlayerInfoStart } from '../../../redux-saga/user/user.redux';
+import { formatCurrencyWithComma } from '../../../helpers/helper';
 
-const UserProfileModal = ({ open, onClose, user }) => {
-  console.log();
+const UserProfileModal = ({ open, onClose, userId }) => {
+  const dispatch = useDispatch();
+  const { betPlayerInfoLoading, betPlayerInfo } = useSelector((state) => state?.user);
+
+  useEffect(() => {
+    if (userId) {
+      dispatch(fetchBetPlayerInfoStart(userId));
+    }
+  }, [userId]);
 
   return (
     <CustomModalDialog
@@ -26,59 +38,65 @@ const UserProfileModal = ({ open, onClose, user }) => {
       customModalDialog="user-profile-modal-dialog"
     >
       <UserProfileModalWrapper>
-        <Box className="user-profile-wrap">
-          <Box className="user-profile-box">
-            <Avatar src={ProfileImg || ''} />
+        {betPlayerInfoLoading ? (
+          <ThreeDotLoader />
+        ) : (
+          <>
+            <Box className="user-profile-wrap">
+              <Box className="user-profile-box">
+                <Avatar src={betPlayerInfo?.profileImage || ProfileImg} />
 
-            <Box className="text-box">
-              <Typography variant="h6" className="username-text">
-                {user?.userName}
-              </Typography>
-              <Typography component="span" className="level-text">
-                <img src={LevelImg} alt="Level" />
-                Gold 1
-              </Typography>
+                <Box className="text-box">
+                  <Typography variant="h6" className="username-text">
+                    {betPlayerInfo?.userName}
+                  </Typography>
+                  <Typography component="span" className="level-text">
+                    <img src={betPlayerInfo?.vipImageUrl} alt="Level" />
+                    {betPlayerInfo?.vipRankName}
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Box className="btn-box">
+                <CustomButton buttonType="primary" startIcon={<DollarCircleIcon />}>
+                  Tip
+                </CustomButton>
+                <CustomButton buttonType="tertiary" startIcon={<EyeHideIcon />}>
+                  Ignore
+                </CustomButton>
+              </Box>
             </Box>
-          </Box>
 
-          <Box className="btn-box">
-            <CustomButton buttonType="primary" startIcon={<DollarCircleIcon />}>
-              Tip
-            </CustomButton>
-            <CustomButton buttonType="tertiary" startIcon={<EyeHideIcon />}>
-              Ignore
-            </CustomButton>
-          </Box>
-        </Box>
+            <Box className="user-profile-statistics-box">
+              <Box className="text-box">
+                <Typography component="span" className="label-text">
+                  Join date
+                </Typography>
+                <Typography variant="h6" className="text">
+                  {dayjs(betPlayerInfo?.createdAt).format('YYYY-MM-DD HH:mm')}
+                </Typography>
+              </Box>
 
-        <Box className="user-profile-statistics-box">
-          <Box className="text-box">
-            <Typography component="span" className="label-text">
-              Join date
-            </Typography>
-            <Typography variant="h6" className="text">
-              3.28.2025
-            </Typography>
-          </Box>
+              <Box className="text-box">
+                <Typography component="span" className="label-text">
+                  Total bets
+                </Typography>
+                <Typography variant="h6" className="text">
+                  {betPlayerInfo?.totalBets}
+                </Typography>
+              </Box>
 
-          <Box className="text-box">
-            <Typography component="span" className="label-text">
-              Total bets
-            </Typography>
-            <Typography variant="h6" className="text">
-              358615
-            </Typography>
-          </Box>
-
-          <Box className="text-box">
-            <Typography component="span" className="label-text">
-              Total wagered
-            </Typography>
-            <Typography variant="h6" className="text">
-              $156,669.98
-            </Typography>
-          </Box>
-        </Box>
+              <Box className="text-box">
+                <Typography component="span" className="label-text">
+                  Total wagered
+                </Typography>
+                <Typography variant="h6" className="text">
+                  {formatCurrencyWithComma(Number(betPlayerInfo?.totalWager).toFixed(2))}
+                </Typography>
+              </Box>
+            </Box>
+          </>
+        )}
       </UserProfileModalWrapper>
     </CustomModalDialog>
   );

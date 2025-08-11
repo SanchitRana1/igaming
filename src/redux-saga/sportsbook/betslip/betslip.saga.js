@@ -45,7 +45,7 @@ function* betslipWorker() {
         : betCount === 1 && stake <= 0
           ? 'Bet amount should be greater than 0'
           : betCount > 1 && betType === '1' && formattedBets?.some((b) => b.stake <= 0)
-            ? 'One or more bets have a bet amount less than or equal to 0'
+            ? 'One or more bets have a bet amount less than to 0'
             : betCount > 1 && betType !== '1' && stake <= 0
               ? 'Bet amount should be greater than 0'
               : null;
@@ -57,7 +57,7 @@ function* betslipWorker() {
     }
     const data = yield placeBetService({ ...formattedData, forLive });
     if (data?.placed) {
-      notify('SUCCESS', 'Bet Sent for Processing', 'top-right');
+      // notify('SUCCESS', 'Bet placed successfully', 'top-right');
       yield put(placeBetSuccess());
     }
   } catch (error) {

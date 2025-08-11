@@ -17,7 +17,7 @@ import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { depositValidationSchema } from '../../schema';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 import { openSuccessToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
-import { copyToClipboard } from '../../../../../helpers/helper';
+import { copyToClipboard, formatCurrency } from '../../../../../helpers/helper';
 
 const DepositCrypto = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -31,14 +31,20 @@ const DepositCrypto = ({ handleClose }) => {
     networkOptions,
     // selectedCurrency,
     transactionLimit,
+    depositCurrency,
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
-  } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose });
+  } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
   const depositInitialValues = {
-    // currencyCode: selectedCurrency || '',
-    currencyCode: '',
-    networkCode: networkOptions?.[0]?.value || '',
+    // cryptoCurrencyCode: depositCurrency || '',
+    // cryptoCurrencyCode: '',
+    currencyCode: depositCurrency || '',
+    networkCode:
+      depositCurrency === 'USDT'
+        ? networkOptions?.find((item) => item.label.toLowerCase().includes('ethereum'))?.value
+        : '',
+    // networkCode: '',
   };
 
   // This allows us to open the dropdown when the chip is clicked
@@ -255,7 +261,18 @@ const DepositCrypto = ({ handleClose }) => {
                         {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from?.toUpperCase()} ( ${transactionLimit?.fiat_equivalent} USD ) will not be credited.`}
                       </Typography> */}
                       <Typography variant="body1" className="text">
-                        {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below `}
+                        Send only{' '}
+                        <Typography
+                          variant="body1"
+                          component="span"
+                          style={{ color: 'inherit', cursor: 'pointer' }}
+                          className="text bold"
+                        >
+                          {transactionLimit?.currency_from === 'usdterc20'
+                            ? 'USDT ERC 20'
+                            : transactionLimit?.currency_from.toUpperCase()}
+                        </Typography>{' '}
+                        to this deposit address. Transfers below
                         <Typography
                           variant="body1"
                           component="span"
@@ -263,9 +280,17 @@ const DepositCrypto = ({ handleClose }) => {
                           style={{ color: 'inherit', cursor: 'pointer' }}
                           onClick={() => handleCopyToClipboard(transactionLimit?.min_amount)}
                         >
-                          {transactionLimit?.min_amount}
+                          {' '}
+                          {(() => {
+                            const crypto = values?.currencyCode?.toLowerCase();
+                            const isUsdCurrency = ['usdt', 'usdc'].includes(crypto);
+                            return formatCurrency(transactionLimit?.min_amount, isUsdCurrency ? 2 : undefined);
+                          })()}
                         </Typography>{' '}
-                        {transactionLimit?.currency_from?.toUpperCase()}{' '}
+                        {transactionLimit?.currency_from === 'usdterc20'
+                          ? 'USDT ERC 20'
+                          : transactionLimit?.currency_from.toUpperCase()}{' '}
+                        ( $
                         <Typography
                           variant="body1"
                           component="span"
@@ -273,9 +298,10 @@ const DepositCrypto = ({ handleClose }) => {
                           style={{ color: 'inherit', cursor: 'pointer' }}
                           onClick={() => handleCopyToClipboard(transactionLimit?.fiat_equivalent)}
                         >
-                          ( {transactionLimit?.fiat_equivalent}
+                          {' '}
+                          {formatCurrency(transactionLimit?.fiat_equivalent, 2)} )
                         </Typography>{' '}
-                        USD ) will not be credited.
+                        will not be credited.
                       </Typography>
                     </Box>
                   </Grid>

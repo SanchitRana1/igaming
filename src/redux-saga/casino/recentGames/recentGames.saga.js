@@ -17,6 +17,7 @@ function* getRecentGamesWorker(action) {
     yield put(
       getRecentGamesSuccess({
         games: data?.recentsGames || [],
+        count: data?.count,
         initialLoading: !!action.payload?.initialLoading,
         loadMoreGames: !!action.payload?.loadMoreGames,
       })

@@ -68,6 +68,9 @@ import {
   getEstimationFeesSuccess,
   getAvailableAmountConvetedFailure,
   getAvailableAmountConvetedSuccess,
+  getWithdrawalAmountConvetedStart,
+  getWithdrawalAmountConvetedSuccess,
+  getWithdrawalAmountConvetedFailure,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
 import { getCasinoTransaction } from '../../network/services/casino.service';
@@ -150,6 +153,27 @@ function* getAvailableAmountConvetedWorker(action) {
   } catch (error) {
     // removeAuthToken();
     yield put(getAvailableAmountConvetedFailure());
+    notifyError(error);
+  }
+}
+
+function* getWithdrawalAmountConvetedWorker(action) {
+  try {
+    const data = yield getAvailableAmountConvetedService(action?.payload);
+    if (data) {
+      yield put(
+        getWithdrawalAmountConvetedSuccess({
+          data,
+        })
+      );
+    }
+    if (data?.errors) {
+      // removeAuthToken();
+      yield put(getWithdrawalAmountConvetedFailure());
+    }
+  } catch (error) {
+    // removeAuthToken();
+    yield put(getWithdrawalAmountConvetedFailure());
     notifyError(error);
   }
 }
@@ -354,6 +378,7 @@ function* transactionWatcher() {
   yield takeLatest(getTransactionLimitStart.type, getTransactionLimitWorker);
   yield takeLatest(getEstimationFeesStart.type, getEstimationFeesWorker);
   yield takeLatest(getAvailableAmountConvetedStart.type, getAvailableAmountConvetedWorker);
+  yield takeLatest(getWithdrawalAmountConvetedStart.type, getWithdrawalAmountConvetedWorker);
 
   yield takeLatest(depositSolutionListFiatStart.type, depositSolutionListFiatWorker);
   yield takeLatest(validateAddressStart.type, validateAddressWorker);

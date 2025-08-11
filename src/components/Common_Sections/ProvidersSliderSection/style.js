@@ -234,7 +234,7 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
       '.providers-slider-wrap': {
         '.providers-slider-box': {
           '.embla': {
-            '--embla-slide-number': 'calc(100% / 3)',
+            '--embla-slide-number': 'calc(100% / 2.9)',
             '--embla-slide-gap': theme.spacing(0.188),
           },
         },

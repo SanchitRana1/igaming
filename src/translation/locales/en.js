@@ -6,7 +6,7 @@ const en = {
   isRequired: '{{name}} is required',
   minAge: 'Minimum age of {{age}} years is required',
   // authentication
-  emailUserName: 'Email/Username',
+  emailUserName: 'Email or Username',
   invalidCredentials: 'Invalid Credentials',
   google: 'Google',
   twitch: 'Twitch',

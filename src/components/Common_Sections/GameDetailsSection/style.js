@@ -10,77 +10,97 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
       margin: `${theme.spacing(0)} auto`,
 
       '.game-details-box': {
-        '--game-details-column': '12',
-        '--game-details-row': 'auto auto',
-        '--game-details-gap': theme.spacing(1),
+        '--game-card-width': theme.spacing(9.5),
+        '--content-gap': theme.spacing(1),
         width: '100%',
         backgroundColor: theme.palette.oxfordBlue.main,
         borderRadius: theme.spacing(0.75),
-        display: 'grid',
-        gridTemplateColumns: 'repeat(var(--game-details-column), 1fr)',
-        gridTemplateRows: 'var(--game-details-row)',
-        gap: 'var(--game-details-gap)',
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        gap: 'var(--content-gap)',
         padding: theme.spacing(1.25),
         transition: '200ms all ease-in-out',
 
         '.game-card-box': {
-          gridColumn: 'span 2 / span 2',
-          gridRow: 'span 2 / span 2',
+          width: 'var(--game-card-width)',
+          maxWidth: 'var(--game-card-width)',
         },
 
-        '.btn-wrap': {
-          height: 'fit-content',
+        '.text-content-wrap': {
+          width: 'calc(100% - var(--game-card-width) - var(--content-gap))',
           display: 'flex',
           justifyContent: 'flex-start',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: theme.spacing(0.75),
-          gridColumn: 'span 10 / span 10',
-          gridColumnStart: '3',
-          gridRowStart: '1',
-          gridRowEnd: '2',
-          paddingRight: theme.spacing(3),
-          position: 'relative',
+          alignItems: 'flex-start',
+          flexDirection: 'column',
+          gap: theme.spacing(1),
 
-          '.btn-box': {
+          '.btn-wrap': {
+            width: '100%',
+            minHeight: theme.spacing(2.5),
             display: 'flex',
             justifyContent: 'flex-start',
-            alignItems: 'flex-start',
+            alignItems: 'center',
             flexWrap: 'wrap',
-            gap: theme.spacing(0.5),
-          },
+            gap: theme.spacing(0.75),
+            paddingRight: theme.spacing(3),
+            position: 'relative',
 
-          '.collapse-btn-box': {
-            position: 'absolute',
-            top: theme.spacing(0),
-            right: theme.spacing(0),
+            '.btn-box': {
+              display: 'flex',
+              justifyContent: 'flex-start',
+              alignItems: 'flex-start',
+              flexWrap: 'wrap',
+              gap: theme.spacing(0.5),
 
-            button: {
-              svg: {
-                width: `${theme.spacing(0.75)} !important`,
-                height: `${theme.spacing(0.75)} !important`,
+              '.base-btn': {
+                minHeight: `${theme.spacing(1.625)} !important`,
+                fontSize: `${theme.spacing(0.75)} !important`,
+                padding: `${theme.spacing(0.25, 0.75)} !important`,
+              },
+            },
+
+            '.collapse-btn-box': {
+              position: 'absolute',
+              top: theme.spacing(0),
+              right: theme.spacing(0),
+
+              button: {
+                svg: {
+                  width: `${theme.spacing(0.75)} !important`,
+                  height: `${theme.spacing(0.75)} !important`,
+                },
               },
             },
           },
-        },
 
-        '.text-box': {
-          gridColumn: 'span 10 / span 10',
-          gridColumnStart: '3',
-          gridRowStart: '2',
+          '.text-box': {
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'flex-start',
+            flexDirection: 'column',
+            gap: theme.spacing(0.75),
 
-          '.para-text': {
-            color: theme.palette.white.main,
-            fontSize: theme.spacing(0.875),
-            fontWeight: 400,
-            lineHeight: 1.4,
-            marginBottom: theme.spacing(0.75),
+            '.para-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              lineHeight: 1.4,
+            },
+
+            '.edge-text': {
+              color: theme.palette.coolGrey.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              lineHeight: 1.4,
+            },
           },
         },
 
         '.game-name': {
           color: theme.palette.white.main,
-          fontSize: theme.spacing(1.25),
+          fontSize: theme.spacing(1.125),
           fontWeight: 500,
           lineHeight: 1.4,
         },

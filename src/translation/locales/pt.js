@@ -2,7 +2,7 @@ const pt = {
   save: 'Salvar',
   enterText: 'Digitar {{name}}',
   isRequired: '{{name}} é necessário',
-  emailUserName: 'Email/nome de usuário',
+  emailUserName: 'Email ou Nome de usuário',
   invalidCredentials: 'Credenciais inválidas',
   google: 'Google',
   twitch: 'Contração muscular',

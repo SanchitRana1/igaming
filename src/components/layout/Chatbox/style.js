@@ -57,6 +57,24 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
         },
       },
 
+      '.custom-menu-dropdown-box': {
+        '.text-btn': {
+          padding: `${theme.spacing(0)} !important`,
+
+          '&:hover': {
+            backgroundColor: `transparent !important`,
+          },
+
+          '&:hover:not(:disabled)': {
+            transform: 'none !important',
+          },
+
+          '&:active:not(:disabled)': {
+            transform: 'none !important',
+          },
+        },
+      },
+
       '.close-btn-box': {
         height: '100%',
         backgroundColor: theme.palette.oxfordBlue.main,

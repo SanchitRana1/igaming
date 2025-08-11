@@ -44,7 +44,7 @@ const SingleBet = () => {
             <Box className="amount-input-box">
               <TextField
                 type="text"
-                placeholder="0"
+                // placeholder="0"
                 value={bet?.stake}
                 onChange={(e) => addStake(e, index, bet)}
                 InputProps={{

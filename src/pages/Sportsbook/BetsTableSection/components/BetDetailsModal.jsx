@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography, Card, Avatar, CircularProgress } from '@mui/material';
+import { Box, Typography, Card, Avatar, CircularProgress, useMediaQuery, useTheme } from '@mui/material';
 import dayjs from 'dayjs';
 import UserIcon from '@mui/icons-material/Person';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
@@ -19,7 +19,7 @@ import BetIcon from '../../../../assets/icons/Bet';
 import BetDetailModalWrapper from './style';
 import { getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 
-const BetDetailModal = ({ bet, onClose, betSlipId, onProfileClick }) => {
+const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
   const { i18n } = useTranslation();
   const bets = useSelector(
@@ -28,6 +28,8 @@ const BetDetailModal = ({ bet, onClose, betSlipId, onProfileClick }) => {
       isOddActive(oldValue, bet?.[0]?.outcome, bet?.[0]?.outcome?.isLive) ===
       isOddActive(newValue, bet?.[0]?.outcome, bet?.[0]?.outcome?.isLive)
   );
+  const theme = useTheme();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const { currentBetInfoLoading, currentBetInfo } = useSelector((state) => state.sportsbook.betslip);
   const dispatch = useDispatch();
@@ -118,15 +120,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId, onProfileClick }) => {
                 <Avatar src={profileImage || ''}>{!profileImage && <UserIcon fontSize="inherit" />}</Avatar>
 
                 <Box className="text-box">
-                  <Typography
-                    variant="h6"
-                    className="username-text"
-                    onClick={() => {
-                      if (onProfileClick) {
-                        onProfileClick(bet.fullData?.User);
-                      }
-                    }}
-                  >
+                  <Typography variant="h6" className="username-text">
                     {username}
                     <CopyIcon onClick={handleClick} />
                   </Typography>
@@ -267,7 +261,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId, onProfileClick }) => {
                       openInfoToaster({ message: 'This bet is already in your bet slip' });
                       return;
                     }
-                    addOrRemoveToBetslip(outcome, match, market, oddName, name, isActive, isLive);
+                    addOrRemoveToBetslip(outcome, match, market, oddName, name, isMobileScreen, isActive, isLive);
                   });
                   onClose();
                 }}

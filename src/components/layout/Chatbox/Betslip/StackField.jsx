@@ -28,7 +28,7 @@ const StackField = () => {
           inputType="textField"
           error={!!stakeError}
           type="text"
-          placeholder="0"
+          // placeholder="0"
           value={comboStake}
           onChange={handleOnChange}
           InputProps={{

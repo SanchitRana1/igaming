@@ -105,13 +105,24 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
             );
             if (walletData?.length > 0) {
               dispatch(
-                updateWalletBalance({ balance: `${data?.payload?.balance}`, currencyId: walletData[0]?.Currency?.id })
+                updateWalletBalance({
+                  amount: `${data?.payload?.totalBalance || data?.balance}`,
+                  currencyId: walletData[0]?.Currency?.id,
+                })
               );
             }
           }
           break;
         default:
           break;
+      }
+    },
+    [dispatch]
+  );
+  const handlePaymentStatus = useCallback(
+    (event, data) => {
+      if (data?.message !== null) {
+        openErrorToaster({ message: data?.message });
       }
     },
     [dispatch]
@@ -146,6 +157,11 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     (event, data) => handlePrivateSocketData(event, data),
     authToken
   );
+  useWebSocket(
+    `${config.SOCKET.BACKEND_SOCKET_URL}/paymentStatus`,
+    (event, data) => handlePaymentStatus(event, data),
+    authToken
+  );
 
   return (
     <>
@@ -154,7 +170,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           <NavLink to="/" className="brand-logo-box">
             <img src={brandLogoImg} alt="Brand Logo" />
           </NavLink>
-
           {isLoggedIn ? (
             <>
               <HeaderWalletSection onDepositClick={handleOpenDepositModal} />

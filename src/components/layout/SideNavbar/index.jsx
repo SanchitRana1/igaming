@@ -14,7 +14,7 @@ import { useSelector } from 'react-redux';
 import categoryIcons from '@page/ViewAll/constant';
 import sideNavBarContent from './constant';
 import LanguageSelector from './components/LanguageSelector';
-import useSideNavbar from './hooks/useSideNavbar';
+// import useSideNavbar from './hooks/useSideNavbar';
 import CustomTooltip from '../../Common_UI/CustomTooltip';
 import MyProfileDropdown from './components/MyProfileDropdown';
 import { formatName } from '../../../helpers/helper';
@@ -34,7 +34,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
+  // const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const { isLoggedIn } = useSelector((state) => state.auth);
   const location = useLocation();
@@ -101,13 +101,15 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               >
                 <CustomButton
                   buttonType={location.pathname.includes('/casino') ? 'secondary' : 'tertiary'}
-                  onClick={handleCasinoRedirection}
+                  // onClick={handleCasinoRedirection}
+                  onClick={() => handleRouteClick('/casino')}
                 >
                   Casino
                 </CustomButton>
                 <CustomButton
                   buttonType={location.pathname.includes('/sportsbook') ? 'secondary' : 'tertiary'}
-                  onClick={handleSportRedirection}
+                  // onClick={handleSportRedirection}
+                  onClick={() => handleRouteClick('/sportsbook')}
                 >
                   Sports
                 </CustomButton>
@@ -291,7 +293,12 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 <>
                   {casinoGamesTab.map((category, idx) => (
                     <Box component="ul" className="list-item-box">
-                      <Box component="li" className="list-item" key={`sidebar-Casino-${category?.categoryId}-${idx}`}>
+                      <Box
+                        component="li"
+                        className="list-item"
+                        key={`sidebar-Casino-${category?.categoryId}-${idx}`}
+                        onClick={() => isMobile && handleClickSideNavbarOpen()}
+                      >
                         <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
                           <CustomTooltip placement="right" title={t(`${category.label}`)}>
                             <Box component="span" className="icon-box">
@@ -338,7 +345,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           e.preventDefault();
                           handleOpen('Login');
                         } else {
-                          navigate(link.route);
+                          handleRouteClick(link.route);
                         }
                       }}
                       sx={{ cursor: 'pointer' }}

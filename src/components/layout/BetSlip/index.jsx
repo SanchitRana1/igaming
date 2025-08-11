@@ -1,15 +1,27 @@
 import React, { useState } from 'react';
-import { Box, Divider, Typography, useTheme } from '@mui/material';
+import { Badge, Box, Divider, Typography, useTheme } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import CloseXIcon from '../../../assets/icons/Close-X';
-import BetSlipWrapper from './style';
 import BetIcon from '../../../assets/icons/Bet';
 import BetSlipCard from './components/BetSlipCard/BetSlipCard';
 import CustomButtonTabs from '../../Common_UI/CustomButtonTabs/CustomButtonTabs';
+import CustomMenuDropdown from '../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
+import BetSlipWrapper from './style';
+
+const menuItems = [
+  { value: 'betSlip', title: 'Bet Slip' },
+  { value: 'myBets', title: 'My Bets' },
+];
 
 const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
   const theme = useTheme();
+
+  const [selectedItem, setSelectedItem] = useState(menuItems[0]);
+
+  const handleMenuClick = (item) => {
+    console.log('Selected menu item:', item);
+  };
 
   const [buttonTabIndex, setButtonTabIndex] = useState(0);
 
@@ -27,12 +39,25 @@ const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
     <BetSlipWrapper theme={theme} className={`bet-slip-section ${isBetSlipSidebarOpen ? 'bet-slip-open' : ''}`}>
       <Box className="bet-slip-wrap">
         <Box className="bet-slip-header">
-          <Box className="header-text-box">
+          {/* <Box className="header-text-box">
             <BetIcon />
             <Typography variant="h6" className="header-text">
               Betslip
             </Typography>
-          </Box>
+          </Box> */}
+
+          <CustomMenuDropdown
+            buttonType="textButton"
+            startIcon={<BetIcon />}
+            endIcon={<Badge badgeContent={1} />}
+            buttonContent={selectedItem?.title}
+            menuItems={menuItems}
+            selectedItem={selectedItem}
+            setSelectedItem={setSelectedItem}
+            onMenuItemClick={handleMenuClick}
+            transformOrigin={{ horizontal: 'center', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
+          />
 
           <Box className="close-btn-box">
             <CustomButtonIcon onClick={handleClickBetSlipSidebarOpen}>

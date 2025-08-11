@@ -62,8 +62,6 @@ const sportsBets = createSlice({
     }),
     // eslint-disable-next-line consistent-return
     addNewBetByWS: (state, action) => {
-      const { betInfo = [] } = action.payload || {};
-      const betActionType = betInfo[0]?.actionType;
       const betItem = action.payload;
       // Filter out zero stake bets
       if (!betItem || betItem.stake === 0) {
@@ -72,10 +70,15 @@ const sportsBets = createSlice({
       state.myBetsValuesChanged = false;
       state.newMsgByWS = betItem;
 
-      state.bets = [betItem, ...state.bets.slice(0, 9)];
-
+      // state.bets = [betItem, ...state.bets.slice(0, 9)];
+      const betActionType = betItem?.type || 'bets'; // Default to 'bet' if actionType is not defined
       switch (betActionType) {
-        case 'bet': {
+        case 'bets': {
+          state.myBetsValuesChanged = true;
+          state.bets = [betItem, ...state.bets.slice(0, 9)];
+          break;
+        }
+        case 'highroller': {
           state.highrollerBetsValuesChanged = true;
           state.highrollerBets = [betItem, ...state.highrollerBets.slice(0, 9)];
           break;

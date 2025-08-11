@@ -8,7 +8,7 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
     '.input-label-text': {
       color: theme.palette.white.main,
       fontSize: theme.spacing(0.875),
-      fontWeight: 400,
+      fontWeight: 700,
       lineHeight: 1.4,
       display: 'flex',
       justifyContent: 'space-between',
@@ -241,6 +241,15 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
           '.MuiAutocomplete-popupIndicator': {
             borderRadius: theme.spacing(0.25),
           },
+        },
+      },
+    },
+
+    '.MuiFormControl-root.custom-text-field.search-field': {
+      '.MuiInputBase-input': {
+        fontWeight: 800,
+        '&::placeholder': {
+          fontWeight: 800,
         },
       },
     },

@@ -69,7 +69,7 @@ const Tip = () => {
           {({ values, setFieldValue, setFieldTouched, touched, errors }) => (
             <Form autoComplete="off">
               <Grid container spacing={1}>
-                <Grid item md={12} sm={12} xs={12} us={12}>
+                <Grid item us={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
                       Currency
@@ -88,7 +88,7 @@ const Tip = () => {
                   </Box>
                 </Grid>
 
-                <Grid item md={12} sm={12} xs={12} us={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
                     name="username"
@@ -101,7 +101,7 @@ const Tip = () => {
                   />
                 </Grid>
 
-                <Grid item md={12} sm={12} xs={12} us={12}>
+                <Grid item us={12}>
                   <CustomTextField
                     name="amount"
                     inputType="numberField"
@@ -135,7 +135,7 @@ const Tip = () => {
                   />
                 </Grid>
 
-                <Grid item md={12} sm={12} xs={12} us={12}>
+                <Grid item us={12}>
                   <CustomButton buttonType="primary" fullWidth type="submit" disabled={isDepositTipLoading}>
                     {isDepositTipLoading ? 'Sending...' : 'Send Tip'}
                   </CustomButton>

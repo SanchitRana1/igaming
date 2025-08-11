@@ -2,7 +2,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 // import { CloseXIcon } from '../../../../assets/icons';
-import { clearOdds } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import { clearBetPlacedSuccess, clearOdds } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { clearMyBets } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 
 const ClearBtn = ({ tabValue }) => {
@@ -12,6 +12,7 @@ const ClearBtn = ({ tabValue }) => {
 
   const betsData = tabValue === 2 ? openBets : bets;
   const onClickClearBetsBtn = () => {
+    dispatch(clearBetPlacedSuccess(false));
     dispatch(tabValue === 2 ? clearMyBets() : clearOdds());
   };
 

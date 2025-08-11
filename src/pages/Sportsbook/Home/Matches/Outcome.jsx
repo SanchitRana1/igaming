@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -10,17 +10,20 @@ import useOutcome from '../hooks/useOutcome';
 // import LockIcon from '../../../../assets/icons/Lock';
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName }) => {
+const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName, providerMatchId }) => {
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teamName,
     outcome,
     is2Column,
     match,
-    isLive
+    isLive,
+    providerMatchId
   );
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();
+  const theme = useTheme();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   useEffect(() => {
     const clearClasses = () => {
       if (btnRef.current.classList.contains('animation-green')) {
@@ -102,6 +105,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
               market?.matchMarket?.specifier || '',
               null
             ),
+            isMobileScreen,
+            providerMatchId,
             isActive,
             isLive
           );
@@ -156,6 +161,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
             market?.matchMarket?.specifier || '',
             null
           ),
+          isMobileScreen,
+          providerMatchId,
           isActive,
           isLive
         );

@@ -1,7 +1,11 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import {
+  Box,
+  // Typography
+} from '@mui/material';
 import { debounce } from 'lodash';
 import {
   fetchAllCurrencyStart,
@@ -13,17 +17,20 @@ import {
   depositTipStart,
   getEstimationFeesStart,
   getAvailableAmountConvetedStart,
+  getWithdrawalAmountConvetedStart,
 } from '@reduxSaga/transactions/transactions.redux';
 
 import { setForgotPasswordData } from '@reduxSaga/auth/auth.redux';
 import { openErrorToaster, openSuccessToaster } from '@network/interceptors/handlers/toaster.helpers';
 import { copyToClipboard } from '@helpers/helper';
 
-import BuyCrypto from '../components/sub-components/BuyCrypto';
+// import BuyCrypto from '../components/sub-components/BuyCrypto';
 import Withdraw from '../components/sub-components/Withdraw';
 import DepositCrypto from '../components/sub-components/DepositCrypto';
 
-const usePaymentTransactionsHooks = ({ handleClose }) => {
+import comingSoon from '../../../../../public/assets/images/stock-images/coming-soon.webp';
+
+const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -42,6 +49,10 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     isEstimationFeesLoading,
     isAvailableAmountConvetedLoading,
     availableAmountConveted,
+    WithdrawalAmountConveted,
+    isWithdrawalAmountConvetedLoading,
+    withdrawRequestLoading,
+    validateAddressLoading,
   } = useSelector((state) => state.transaction);
 
   const { isLoggedIn } = useSelector((state) => state.auth);
@@ -50,11 +61,17 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
 
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
-  const [withdrawCurrency, setWithdrawCurrency] = useState('');
+  const [depositCurrency, setDepositCurrency] = useState('USDT');
+  const [withdrawCurrency, setWithdrawCurrency] = useState('USDT');
   const [withdrawNetworkCurrency, setNetworkWithdrawCurrency] = useState('');
 
   const [networkOptions, setNetworkOptions] = useState([]);
+  const [withdrawNetworkOptions, setWithdrawNetworkOptions] = useState([]);
   const { isTransactionLimitLoading } = useSelector((state) => state?.transaction);
+  const onceFlags = useRef({
+    deposit: false,
+    withdraw: false,
+  });
 
   const currencyOptions =
     allCurrencyTypes
@@ -70,12 +87,6 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
       value: code,
       icon: symbol,
     })) || [];
-
-  // useEffect(() => {
-  //   if (currencyOptions.length && !withdrawCurrency) {
-  //     setWithdrawCurrency(currencyOptions[0].value);
-  //   }
-  // }, [currencyOptions]);
 
   useEffect(() => {
     if (!allCurrencyTypes?.length) {
@@ -96,7 +107,16 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const linkTabPanels = [
     { value: 0, content: <DepositCrypto handleClose={handleClose} /> },
     { value: 1, content: <Withdraw handleClose={handleClose} /> },
-    { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
+    // { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
+    // To be completed
+    {
+      value: 2,
+      content: (
+        <Box display="flex" alignItems="center" justifyContent="center">
+          <img src={comingSoon} alt="coming-soon" />
+        </Box>
+      ),
+    },
   ];
 
   const ensureProfileComplete = () => {
@@ -144,13 +164,25 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
   const getActualAmount = (option, values) => {
     if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
       dispatch(
-        getEstimationFeesStart({
-          currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
+        getWithdrawalAmountConvetedStart({
+          from_currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
           amount: values?.withdrawalAmount,
+          to_currency: 'USD',
         })
+      );
+      setTimeout(
+        () =>
+          dispatch(
+            getEstimationFeesStart({
+              currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
+              amount: values?.withdrawalAmount,
+            })
+          ),
+        1000
       );
     }
   };
+
   const debouncedGetActualAmount = useCallback(
     debounce((amount, currentValues) => {
       getActualAmount('', { ...currentValues, withdrawalAmount: amount });
@@ -169,12 +201,65 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     );
   };
 
+  // fetching initial values for Deposit and withdraw
+  const handleTransactionInit = ({ currency, type, setOptions, onceFlag }) => {
+    if (currency !== 'USDT' || !allCurrencyTypes?.length || currentRef !== type || onceFlags.current[onceFlag]) return;
+
+    const networks = getNetworkOptionsByCurrencyCode(currency);
+    const ethNetwork = networks.find((item) => item.label.toLowerCase().includes('ethereum'));
+
+    if (!networks || !ethNetwork?.value) return;
+
+    setOptions(networks);
+
+    dispatch(getTransactionLimitStart({ currencyCode: ethNetwork.value, type }));
+    if (type === 'deposit') {
+      dispatch(depositStart({ currencyCode: ethNetwork.value }));
+    }
+
+    const withdrawAmount = Number(ethNetwork?.[0]?.totalAmount || 0);
+    if (type === 'withdraw' && withdrawAmount > 0) {
+      dispatch(
+        getAvailableAmountConvetedStart({
+          from_currency: ethNetwork?.[0]?.value || currency,
+          amount: Number(ethNetwork?.[0]?.totalAmount || 0),
+          to_currency: 'USD',
+        })
+      );
+    }
+    onceFlags.current[onceFlag] = true;
+  };
+
+  useEffect(() => {
+    if (currentRef === 'withdraw') {
+      handleTransactionInit({
+        currency: withdrawCurrency,
+        type: 'withdraw',
+        setOptions: setWithdrawNetworkOptions,
+        onceFlag: 'withdraw',
+      });
+    }
+    if (currentRef === 'deposit') {
+      handleTransactionInit({
+        currency: depositCurrency,
+        type: 'deposit',
+        setOptions: setNetworkOptions,
+        onceFlag: 'deposit',
+      });
+    }
+  }, [depositCurrency, withdrawCurrency, allCurrencyTypes, currentRef]);
+
+  useEffect(() => {
+    const otherFlag = currentRef === 'deposit' ? 'withdraw' : 'deposit';
+    onceFlags.current[otherFlag] = false;
+  }, [currentRef]);
+
   const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
     if (currencyCode === selectedCurrency) return;
     const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currencyCode);
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
-    setNetworkOptions(filteredNetworks);
+    setWithdrawNetworkOptions(filteredNetworks);
     dispatch(
       getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'withdraw' })
     );
@@ -270,11 +355,13 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     linkTabs,
     linkTabPanels,
     showCurrencyModal,
+    depositCurrency,
     withdrawCurrency,
     tipCurrencyOptions,
     estimationFees,
     isEstimationFeesLoading,
 
+    setDepositCurrency,
     setShowCurrencyModal,
     setWithdrawCurrency,
     handleWithdrawCurrency,
@@ -297,6 +384,11 @@ const usePaymentTransactionsHooks = ({ handleClose }) => {
     withdrawNetworkCurrency,
     debouncedGetActualAmount,
     dispatch,
+    WithdrawalAmountConveted,
+    isWithdrawalAmountConvetedLoading,
+    withdrawNetworkOptions,
+    withdrawRequestLoading,
+    validateAddressLoading,
   };
 };
 

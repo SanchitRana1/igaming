@@ -16,14 +16,14 @@ import { withdrawValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 import { getTransactionLimitStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import { formatCurrency } from '../../../../../helpers/helper';
-import { CURRENCY_SYMBOL } from '../../../../../utils/constants';
+// import { CURRENCY_SYMBOL } from '../../../../../utils/constants';
 
 const Withdraw = ({ handleClose }) => {
   const { t } = useTranslation();
   const getCoutry = false;
   const {
     currencyOptions,
-    networkOptions,
+    // networkOptions,
     allCurrenyTypesLoading,
     getActualAmount,
     debouncedGetActualAmount,
@@ -41,13 +41,21 @@ const Withdraw = ({ handleClose }) => {
     isAvailableAmountConvetedLoading,
     availableAmountConveted,
     dispatch,
-  } = usePaymentTransactionsHooks({ handleClose, getCoutry });
+    WithdrawalAmountConveted,
+    isWithdrawalAmountConvetedLoading,
+    withdrawNetworkOptions,
+    withdrawRequestLoading,
+    validateAddressLoading,
+  } = usePaymentTransactionsHooks({ handleClose, getCoutry, currentRef: 'withdraw' });
 
   const initialValues = {
-    // cryptoCurrencyCode: withdrawCurrency || '',
-    cryptoCurrencyCode: '',
-    // networkCode: networkOptions?.[0]?.value || '',
-    networkCode: '',
+    cryptoCurrencyCode: withdrawCurrency || '',
+    // cryptoCurrencyCode: '',
+    networkCode:
+      withdrawCurrency === 'USDT'
+        ? withdrawNetworkOptions.find((item) => item.label.toLowerCase().includes('ethereum'))?.value
+        : '',
+    // networkCode: '',
     withdrawalAddress: '',
     withdrawalAmount: '',
     actualAmount: '',
@@ -78,7 +86,12 @@ const Withdraw = ({ handleClose }) => {
                         {isAvailableAmountConvetedLoading ? (
                           <CircularProgress size={14} />
                         ) : (
-                          availableAmountConveted?.estimated_amount && <>${availableAmountConveted?.estimated_amount}</>
+                          <>
+                            ${' '}
+                            {(availableAmountConveted?.estimated_amount &&
+                              Number(availableAmountConveted?.estimated_amount).toFixed(2)) ||
+                              0}
+                          </>
                         )}
                       </Typography>
                     </Typography>
@@ -99,7 +112,8 @@ const Withdraw = ({ handleClose }) => {
                   </Box>
                 </Grid>
 
-                {networkOptions?.length > 0 && (
+                {/* {networkOptions?.length > 0 && ( */}
+                {withdrawNetworkOptions?.length > 0 && (
                   <Grid item us={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
@@ -107,8 +121,10 @@ const Withdraw = ({ handleClose }) => {
                       </Typography>
                       <CurrencyDropdown
                         btnText="Select Network"
-                        menuItems={networkOptions}
-                        defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
+                        // menuItems={networkOptions}
+                        menuItems={withdrawNetworkOptions}
+                        // defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
+                        defaultSelected={withdrawNetworkOptions?.find((n) => n.value === values.networkCode)}
                         onSelect={(option) => {
                           setFieldValue('networkCode', option.value, true);
                           setFieldTouched('networkCode', true, true);
@@ -152,9 +168,13 @@ const Withdraw = ({ handleClose }) => {
                     name="withdrawalAmount"
                     inputLabel={t('Withdraw Amount')}
                     inputSubLabel={
-                      values?.withdrawalAmount
-                        ? `${CURRENCY_SYMBOL.USD} ${formatCurrency(values?.withdrawalAmount, 2)}`
-                        : null
+                      isWithdrawalAmountConvetedLoading ? (
+                        <CircularProgress size={14} />
+                      ) : (
+                        WithdrawalAmountConveted?.estimated_amount && (
+                          <>${formatCurrency(WithdrawalAmountConveted?.estimated_amount, 2)}</>
+                        )
+                      )
                     }
                     placeholder={t('Withdraw Amount')}
                     type="number"
@@ -196,13 +216,19 @@ const Withdraw = ({ handleClose }) => {
                       <Box className="withdraw-amount-text-box-inner">
                         <Typography className="label-text">Minimum Withdrawal:</Typography>
                         <Typography className="text">
-                          ${transactionLimit?.fiat_equivalent} {transactionLimit?.result}
+                          {isTransactionLimitLoading ? (
+                            <CircularProgress size={16} />
+                          ) : (
+                            `$${formatCurrency(transactionLimit?.fiat_equivalent, 2)} (${formatCurrency(transactionLimit?.result, 2)} ${withdrawCurrency})`
+                          )}
                         </Typography>
                       </Box>
 
                       <Box className="withdraw-amount-text-box-inner">
                         <Typography className="label-text">Withdrawal Fee:</Typography>
-                        <Typography className="text">${estimationFees?.fee}</Typography>
+                        <Typography className="text">
+                          $ {estimationFees?.fee ? Number(estimationFees?.fee).toFixed(2) : 0}
+                        </Typography>
                       </Box>
                     </Box>
                   </Box>
@@ -259,7 +285,11 @@ const Withdraw = ({ handleClose }) => {
                         <Box className="currency-amount-text-box-inner">
                           <Typography className="sub-label-text">{t('Estimation Fees')}:</Typography>
                           <Typography className="highlight-success">
-                            {isEstimationFeesLoading ? <CircularProgress size={16} /> : estimationFees?.fee}
+                            {isEstimationFeesLoading ? (
+                              <CircularProgress size={16} />
+                            ) : (
+                              Number(estimationFees?.fee).toFixed(2)
+                            )}
                             <img src={currencyIcon} alt="icon" />
                           </Typography>
                         </Box>
@@ -267,7 +297,11 @@ const Withdraw = ({ handleClose }) => {
                         {estimationFees?.faitEquivalent && (
                           <Box className="currency-amount-text-box-inner">
                             <Typography className="highlight-success">
-                              {isEstimationFeesLoading ? <CircularProgress size={14} /> : estimationFees.faitEquivalent}
+                              {isEstimationFeesLoading ? (
+                                <CircularProgress size={14} />
+                              ) : (
+                                Number(estimationFees.faitEquivalent).toFixed(2)
+                              )}
                               <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
                             </Typography>
                           </Box>
@@ -278,8 +312,17 @@ const Withdraw = ({ handleClose }) => {
                 </Grid>
 
                 <Grid item us={12}>
-                  <CustomButton buttonType="primary" type="submit" fullWidth disabled={allCurrenyTypesLoading}>
-                    {allCurrenyTypesLoading ? <ThreeDotLoader /> : t('Withdraw')}
+                  <CustomButton
+                    buttonType="primary"
+                    type="submit"
+                    fullWidth
+                    disabled={allCurrenyTypesLoading || withdrawRequestLoading || validateAddressLoading}
+                  >
+                    {allCurrenyTypesLoading || withdrawRequestLoading || validateAddressLoading ? (
+                      <ThreeDotLoader />
+                    ) : (
+                      t('Withdraw')
+                    )}
                   </CustomButton>
                 </Grid>
 

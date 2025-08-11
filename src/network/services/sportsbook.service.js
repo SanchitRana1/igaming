@@ -165,3 +165,12 @@ export const cashoutService = (data) =>
     },
     data
   );
+
+export const topLiveMatchesService = (data = {}) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/getTopEvents', data, {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+    cacheConfigs: {
+      cache: true,
+    },
+  });

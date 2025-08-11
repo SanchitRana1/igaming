@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Box, CircularProgress, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -18,12 +18,14 @@ import utc from 'dayjs/plugin/utc';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import timezone from 'dayjs/plugin/timezone';
 import { useTranslation } from 'react-i18next';
+import Lottie from 'lottie-react';
 import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import RewardDropdown from './RewardDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
+import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 
 const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const theme = useTheme();
@@ -39,6 +41,32 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const open = Boolean(anchorEl);
   const { notificationData } = useSelector((state) => state.notifications) || {};
   const notiArray = notificationData?.data || [];
+  const [showProfileAnimation, setShowProfileAnimation] = useState(false);
+  const prevProgressRef = useRef(vipUser?.progress);
+
+  useEffect(() => {
+    const prevProgress = prevProgressRef.current;
+    const currentProgress = vipUser?.progress ?? 0;
+    let timerId = null;
+
+    if (prevProgress >= 99 && currentProgress >= 0) {
+      setShowProfileAnimation(true);
+
+      timerId = setTimeout(() => {
+        setShowProfileAnimation(false);
+      }, 5000);
+    }
+
+    // update prev for next run
+    prevProgressRef.current = currentProgress;
+
+    return () => {
+      if (timerId) {
+        clearTimeout(timerId);
+      }
+    };
+  }, [vipUser?.progress]);
+
   dayjs.extend(localizedFormat);
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -76,13 +104,15 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
 
       {isLoggedIn ? (
         <Box className="notification-dropdown-box">
-          <CustomTooltip placement="bottom" title={t('Notifications')}>
-            <CustomButtonIcon onClick={handleClick}>
-              {/* <Badge variant="dot"> */}
-              <BellIcon />
-              {/* </Badge> */}
-            </CustomButtonIcon>
-          </CustomTooltip>
+          {isMobileScreen ? null : (
+            <CustomTooltip placement="bottom" title={t('Notifications')}>
+              <CustomButtonIcon onClick={handleClick}>
+                {/* <Badge variant="dot"> */}
+                <BellIcon />
+                {/* </Badge> */}
+              </CustomButtonIcon>
+            </CustomTooltip>
+          )}
 
           <CustomMenu
             id="common-menu"
@@ -163,13 +193,18 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
       )}
 
       <Box className="profile-dropdown-box">
+        {showProfileAnimation && (
+          <Box className="profile-dropdown-animation-box">
+            <Lottie animationData={profileAnimation} loop />
+          </Box>
+        )}
         <CustomMenuDropdown
           buttonMode="customButtonIcon"
           buttonContent={
             <Box className="profile-dropdown-progress-box">
               <Box className="circle-progress-wrap">
                 <Box className={`circle-progress-box ${vipUser?.progress >= 90 ? 'progress-animate' : ''}`}>
-                  <CircularProgress variant="determinate" value={vipUser?.progress} />
+                  <CircularProgress variant="determinate" value={vipUser?.progress > 100 ? 100 : vipUser?.progress} />
                 </Box>
               </Box>
               <Avatar src={userData?.profileImage || profileImg} alt="Profile" />
