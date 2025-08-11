@@ -364,4 +364,290 @@ const BetsModalDialogWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export { BetsCardWrapper, BetsModalDialogWrapper };
+const MyBetsCardWrapper = styled(Card)(({ theme }) => ({
+  '&.my-bets-card': {
+    width: '100%',
+    backgroundColor: theme.palette.cetaceanBlue.main,
+    backgroundImage: 'none',
+    borderRadius: theme.spacing(0.625),
+    margin: theme.spacing(0),
+    position: 'relative',
+    transition: '200ms all ease-in-out',
+
+    '.card-header': {
+      width: '100%',
+      backgroundColor: theme.palette.tertiary.main,
+      display: 'flex',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      gap: theme.spacing(0.5),
+      zIndex: 1,
+      padding: theme.spacing(0.25, 0.25, 0.25, 1),
+      position: 'relative',
+
+      '.heading-text': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+      },
+
+      '.header-label': {
+        width: 'fit-content',
+        minHeight: theme.spacing(1.25),
+        backgroundColor: theme.palette.secondary.light,
+        borderRadius: theme.spacing(0.25),
+        color: theme.palette.oxfordBlue.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 500,
+        lineHeight: 1,
+        textAlign: 'center',
+        whiteSpace: 'nowrap',
+        padding: theme.spacing(0.25, 0.375),
+      },
+
+      '.view-more-btn': {
+        marginLeft: 'auto',
+      },
+    },
+
+    '.card-body': {
+      width: '100%',
+      marginTop: theme.spacing(-0.875),
+      marginBottom: theme.spacing(-1),
+
+      '.card-body-inner': {
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+
+        '.card-body-content-wrap': {
+          width: '100%',
+          backgroundColor: theme.palette.tertiary.main,
+          borderRadius: theme.spacing(0.625),
+          padding: theme.spacing(1),
+          position: 'relative',
+
+          '&::before': {
+            content: '""',
+            width: `calc(100% - ${theme.spacing(1.75)})`,
+            height: '2px',
+            backgroundColor: theme.palette.tertiary.main,
+            border: `2px dashed ${theme.palette.cetaceanBlue.main}`,
+            zIndex: '1',
+            position: 'absolute',
+            left: '50%',
+            bottom: '-2px',
+            transform: 'translateX(-50%)',
+          },
+
+          '.card-body-content-box': {
+            width: '100%',
+            backgroundColor: theme.palette.oxfordBlue.main,
+            borderRadius: theme.spacing(0.625),
+            padding: theme.spacing(0.875),
+          },
+        },
+
+        '&:not(:last-child)': {
+          '.dashed-line': {
+            display: 'none',
+          },
+        },
+      },
+
+      '.team-name-box': {
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        gap: theme.spacing(0.5),
+        marginBottom: theme.spacing(0.5),
+
+        '.icon-box': {
+          width: theme.spacing(1.125),
+          minWidth: theme.spacing(1.125),
+          height: theme.spacing(1.125),
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          'svg, img': {
+            width: '100%',
+            height: '100%',
+          },
+
+          svg: {
+            fill: theme.palette.white.main,
+          },
+
+          img: {
+            objectFit: 'contain',
+            objectPosition: 'center',
+          },
+        },
+
+        '.team-name': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          textAlign: 'left',
+        },
+      },
+
+      '.date-time-text, .winner-text': {
+        color: theme.palette.coolGrey.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        marginBottom: theme.spacing(0.5),
+      },
+
+      '.winner-team-box': {
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        gap: theme.spacing(0.5),
+        marginBottom: theme.spacing(0.5),
+
+        '.icon-box': {
+          width: theme.spacing(1.125),
+          minWidth: theme.spacing(1.125),
+          height: theme.spacing(1.125),
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          'svg, img': {
+            width: '100%',
+            height: '100%',
+          },
+
+          svg: {
+            fill: theme.palette.success.light,
+          },
+
+          img: {
+            objectFit: 'contain',
+            objectPosition: 'center',
+            filter:
+              'brightness(0) saturate(100%) invert(59%) sepia(30%) saturate(891%) hue-rotate(73deg) brightness(95%) contrast(83%)',
+          },
+        },
+
+        '.winner-team-name': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          textAlign: 'left',
+        },
+
+        '.winner-odds-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          textAlign: 'right',
+          marginLeft: 'auto',
+        },
+      },
+
+      '.score-text': {
+        width: 'fit-content',
+        minHeight: theme.spacing(1.625),
+        backgroundColor: theme.palette.tertiary.main,
+        borderRadius: theme.spacing(0.25),
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        lineHeight: 1,
+        textAlign: 'center',
+        whiteSpace: 'nowrap',
+        padding: theme.spacing(0.375, 0.375),
+      },
+    },
+
+    '.card-footer': {
+      width: '100%',
+      backgroundColor: theme.palette.tertiary.main,
+      padding: theme.spacing(2, 1, 1),
+
+      '.cashout-list-text-wrap': {
+        borderTop: `2px dashed ${theme.palette.tertiary.main}`,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.375),
+
+        '.text-box': {
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: theme.spacing(0.375),
+
+          '.text-left': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 500,
+            lineHeight: 1.2,
+            textAlign: 'left',
+            display: 'block',
+          },
+
+          '.text-right': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 600,
+            lineHeight: 1.2,
+            textAlign: 'right',
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            gap: theme.spacing(0.375),
+
+            img: {
+              width: theme.spacing(1),
+              height: theme.spacing(1),
+              objectFit: 'contain',
+              objectPosition: 'center',
+            },
+
+            '&.text-highlight': {
+              color: theme.palette.secondary.main,
+            },
+
+            '&.odds-text': {
+              color: theme.palette.primary.main,
+            },
+          },
+        },
+
+        '.currency-name-box': {
+          width: 'auto',
+          color: theme.palette.warning.main,
+          fontSize: theme.spacing(0.75),
+          fontWeight: 500,
+          lineHeight: 1,
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          img: {
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            objectPosition: 'center',
+          },
+        },
+      },
+    },
+  },
+}));
+
+export { BetsCardWrapper, BetsModalDialogWrapper, MyBetsCardWrapper };

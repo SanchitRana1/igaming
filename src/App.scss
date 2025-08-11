@@ -8,6 +8,12 @@
   scrollbar-color: var(--primaryLight-500) var(--primaryMain-250);
 }
 
+// html {
+//   overscroll-behavior: none;
+//   padding-right: 0px !important;
+//   scrollbar-gutter: stable;
+// }
+
 body {
   background-color: var(--cetaceanBlue-1000) !important;
   font-family: 'Lexend', serif !important;

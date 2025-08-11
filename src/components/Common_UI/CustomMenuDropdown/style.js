@@ -5,6 +5,7 @@ const DropdownWrapper = styled(Box)(({ theme }) => ({
     width: `${theme.spacing(0.625)} !important`,
     height: `${theme.spacing(0.625)} !important`,
     fill: `${theme.palette.coolGrey.main} !important`,
+    order: '1 !important',
     marginLeft: `${theme.spacing(0.625)} !important`,
     transition: '200ms all ease-in-out !important',
   },
