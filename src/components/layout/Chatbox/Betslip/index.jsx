@@ -19,7 +19,7 @@ import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 import EmptyBetSlip from './EmptyBetSlip';
 
-const Betslip = () => {
+const Betslip = ({ selectedTab }) => {
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   const quickBet = useSelector((state) => state.sportsbook.betslip.quickBet);
   const tabValue = useSelector((state) => state.sportsbook.betslip.tabValue);
@@ -37,9 +37,13 @@ const Betslip = () => {
         dispatch(toggleLoginModal());
         return;
       }
-      dispatch(setTabValue(newValue));
+      if (selectedTab === 'betSlip') {
+        dispatch(setTabValue(0));
+      } else {
+        dispatch(setTabValue(2));
+      }
     },
-    [dispatch, isLoggedIn]
+    [dispatch, isLoggedIn, selectedTab]
   );
   useEffect(() => {
     if (!isLoggedIn && tabValue === 2) {
@@ -52,7 +56,12 @@ const Betslip = () => {
         <>
           <Box className="bet-slip-sub-header">
             <Box className="btn-tabs-box">
-              <NavTabs value={tabValue} handleTabChange={handleTabChange} isLoggedIn={isLoggedIn} />
+              <NavTabs
+                value={tabValue}
+                handleTabChange={handleTabChange}
+                isLoggedIn={isLoggedIn}
+                selectedTab={selectedTab}
+              />
             </Box>
 
             <Divider />

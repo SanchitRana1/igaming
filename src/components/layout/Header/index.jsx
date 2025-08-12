@@ -38,7 +38,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
-  const { vipUser } = useSelector((state) => state?.vip);
+  const fetchingVipRef = useRef(false);
 
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const handleOpenDepositModal = () => setOpenDepositModal(true);
@@ -76,7 +76,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     if (isLoggedIn) {
       dispatch(fetchVipUserStart());
     }
-  }, [isLoggedIn, vipUser?.progress, dispatch]);
+  }, [isLoggedIn, dispatch]);
 
   const handlePrivateSocketData = useCallback(
     (event, data) => {
@@ -139,6 +139,13 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
         const walletData = userWalletsRef.current?.filter((info) => info?.Currency?.code === data?.currency);
         if (walletData?.length) {
           dispatch(updateWalletBalance({ balance: `${data?.balance}`, currencyId: walletData[0]?.Currency?.id }));
+        }
+        if (!fetchingVipRef.current) {
+          fetchingVipRef.current = true;
+          dispatch(fetchVipUserStart());
+          setTimeout(() => {
+            fetchingVipRef.current = false;
+          }, 5000);
         }
       }
     };
