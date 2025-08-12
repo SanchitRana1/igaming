@@ -1,6 +1,7 @@
 /* eslint-disable template-curly-spacing */
 import React, { useState } from 'react';
 import { Badge, Box, useTheme } from '@mui/material';
+import { useSelector } from 'react-redux';
 import Betslip from './Betslip';
 import BetIcon from '../../../assets/icons/Bet';
 import CloseXIcon from '../../../assets/icons/Close-X';
@@ -15,7 +16,7 @@ const menuItems = [
 
 const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
   const theme = useTheme();
-
+  const { bets } = useSelector((state) => state.sportsbook.betslip);
   const [selectedItem, setSelectedItem] = useState(menuItems[0]);
 
   const handleMenuClick = (item) => {
@@ -36,7 +37,7 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
           <CustomMenuDropdown
             buttonType="textButton"
             startIcon={<BetIcon />}
-            endIcon={<Badge badgeContent={1} />}
+            endIcon={bets?.length > 0 && <Badge badgeContent={bets?.length} />}
             buttonContent={selectedItem?.title}
             menuItems={menuItems}
             selectedItem={selectedItem}
@@ -53,7 +54,7 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
           </Box>
         </Box>
 
-        <Betslip />
+        <Betslip selectedTab={selectedItem?.value} />
       </Box>
     </BetSlipWrapper>
   );
