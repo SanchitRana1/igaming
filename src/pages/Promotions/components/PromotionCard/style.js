@@ -1,81 +1,136 @@
 import { Box, styled } from '@mui/material';
 
 const PromotionCardWrapper = styled(Box)(({ theme }) => ({
-  width: '100%',
-  backgroundColor: theme.palette.oxfordBlue.main,
-  borderRadius: theme.spacing(0.75),
-  overflow: 'hidden',
-
-  '.img-wrap': {
-    padding: theme.spacing(1.5, 1.5, 0, 1.5),
-
-    '.img-box': {
-      width: '100%',
-      maxWidth: theme.spacing(13.75),
-      border: `1px solid ${theme.palette.white.main}`,
-      borderBottom: 0,
-      borderRadius: theme.spacing(0.5, 0.5, 0, 0),
-      aspectRatio: '220/162',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      overflow: 'hidden',
-      margin: `${theme.spacing(0)} auto`,
-
-      img: {
-        width: '100%',
-        height: '100%',
-        borderRadius: 'inherit',
-        objectFit: 'cover',
-        objectPosition: 'center',
-      },
-    },
-  },
-
-  '.text-box': {
-    height: '100%',
-    backgroundColor: theme.palette.tertiary.main,
+  '&.promotion-card': {
+    width: '100%',
+    borderRadius: theme.spacing(0.75, 0.75, 0, 0),
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(0.25),
-    padding: theme.spacing(1),
+    gap: theme.spacing(1),
+    cursor: 'pointer',
+    transition: '200ms all ease-in-out',
 
-    '.date-time-text': {
+    '.promotion-card-body': {
+      '--img-width': theme.spacing(10),
       width: '100%',
-      color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
-      fontSize: theme.spacing(0.75),
-      fontWeight: 400,
-      lineHeight: 1.4,
+      minHeight: theme.spacing(14.125),
+      backgroundRepeat: 'no-repeat',
+      backgroundSize: 'cover',
+      backgroundPosition: 'right bottom',
+      borderRadius: theme.spacing(0.75),
+      display: 'flex',
+      alignItems: 'center',
+      gap: theme.spacing(0.5),
+      padding: theme.spacing(1),
+      position: 'relative',
+      transition: '200ms all ease-in-out',
+
+      '.img-wrap': {
+        width: '100%',
+        maxWidth: 'var(--img-width)',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        filter: `drop-shadow(0 0 40px ${theme.palette.secondary.main})`,
+        position: 'absolute',
+        top: '50%',
+        right: theme.spacing(1),
+        transform: 'translateY(-50%)',
+
+        '.img-box': {
+          width: '80%',
+          aspectRatio: '1/1',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          img: {
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            transformOrigin: 'right center',
+          },
+        },
+      },
+
+      '.body-text-box': {
+        width: `calc(100% - var(--img-width))`,
+        display: 'flex',
+        alignItems: 'flex-start',
+        flexDirection: 'column',
+        gap: theme.spacing(0.25),
+
+        '.title-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1.5),
+          fontWeight: 700,
+          lineHeight: 1.3,
+          textTransform: 'uppercase',
+        },
+
+        '.subtitle-text': {
+          color: theme.palette.secondary.main,
+          fontSize: theme.spacing(1.125),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          textTransform: 'uppercase',
+        },
+
+        '.para-text': {
+          color: theme.palette.coolGrey.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.4,
+        },
+      },
     },
 
-    '.amount-text': {
+    '.promotion-card-footer': {
       width: '100%',
-      color: theme.palette.white.main,
-      fontSize: theme.spacing(0.875),
-      fontWeight: 600,
-      lineHeight: 1.4,
+
+      '.footer-text-box': {
+        width: '100%',
+        display: 'flex',
+        alignItems: 'flex-start',
+        flexDirection: 'column',
+        gap: theme.spacing(0.5),
+
+        '.title-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1.125),
+          fontWeight: 600,
+          lineHeight: 1.4,
+        },
+
+        '.para-text': {
+          color: theme.palette.coolGrey.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.4,
+        },
+
+        '.date-time-text': {
+          color: theme.palette.coolGrey.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1.4,
+        },
+      },
+    },
+
+    '&:hover': {
+      '.promotion-card-body': {
+        transform: `translateY(${theme.spacing(-0.5)})`,
+      },
     },
   },
 
   [theme.breakpoints.down('lg')]: {},
 
-  [theme.breakpoints.down('md')]: {
-    '.img-wrap': {
-      padding: theme.spacing(1.25, 1.25, 0, 1.25),
-    },
-  },
+  [theme.breakpoints.down('md')]: {},
 
-  [theme.breakpoints.down('sm')]: {
-    '.img-wrap': {
-      padding: theme.spacing(0.75, 0.75, 0, 0.75),
-    },
-  },
-
-  [theme.breakpoints.down('xs')]: {
-    '.img-wrap': {
-      padding: theme.spacing(0.25, 0.25, 0, 0.25),
-    },
-  },
+  [theme.breakpoints.down('sm')]: {},
 }));
 
 export default PromotionCardWrapper;
