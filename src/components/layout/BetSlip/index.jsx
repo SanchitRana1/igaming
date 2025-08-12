@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Badge, Box, Divider, Typography, useTheme } from '@mui/material';
+import { useSelector } from 'react-redux';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import CloseXIcon from '../../../assets/icons/Close-X';
@@ -18,6 +19,7 @@ const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
   const theme = useTheme();
 
   const [selectedItem, setSelectedItem] = useState(menuItems[0]);
+  const { bets } = useSelector((state) => state.sportsbook.betslip);
 
   const handleMenuClick = (item) => {
     console.log('Selected menu item:', item);
@@ -49,7 +51,7 @@ const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
           <CustomMenuDropdown
             buttonType="textButton"
             startIcon={<BetIcon />}
-            endIcon={<Badge badgeContent={1} />}
+            endIcon={<Badge badgeContent={bets?.length || 0} />}
             buttonContent={selectedItem?.title}
             menuItems={menuItems}
             selectedItem={selectedItem}
