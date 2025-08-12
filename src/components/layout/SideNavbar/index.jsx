@@ -326,13 +326,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 {/* remove my profile link if not logged in */}
                 {isLoggedIn && (
                   <Box component="li" className="list-item">
-                    <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                    <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} handleRouteClick={handleRouteClick} />
                   </Box>
                 )}
 
                 {/* Promotions dropdown */}
                 <Box component="li" className="list-item">
-                  <PromotionsDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                  <PromotionsDropdown isSideNavbarOpen={isSideNavbarOpen} handleRouteClick={handleRouteClick} />
                 </Box>
 
                 {sideNavBarContent?.secondaryLinkContent.map((link, index) => (

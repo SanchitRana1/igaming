@@ -2,7 +2,7 @@ import React from 'react';
 // import '../SideNavbarStyle.scss';
 import { motion } from 'framer-motion';
 import { Box } from '@mui/material';
-import { NavLink } from 'react-router-dom';
+// import { NavLink } from 'react-router-dom';
 import CustomAccordion from '../../../Common_UI/CustomAccordion/CustomAccordion';
 import UserIcon from '../../../../assets/icons/User';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
@@ -16,7 +16,7 @@ const slideVariants = {
 };
 
 const MyProfileDropdown = (props) => {
-  const { isSideNavbarOpen } = props;
+  const { isSideNavbarOpen, handleRouteClick } = props;
   const { t, expandedPanels, handleChange } = useLanguageSelectorHooks();
 
   return (
@@ -50,7 +50,14 @@ const MyProfileDropdown = (props) => {
         <Box component="ul" className="list-item-box">
           {sideNavBarContent.myProfileLinkContent.map((link) => (
             <Box component="li" className="list-item" key={link}>
-              <NavLink to={link.route} className="nav-link">
+              {/* <NavLink to={link.route} className="nav-link"> */}
+              <Box
+                className="nav-link"
+                onClick={() => {
+                  handleRouteClick(link.route);
+                }}
+                sx={{ cursor: 'pointer' }}
+              >
                 <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
                   <Box component="span" className="icon-box">
                     {link.linkIcon}
@@ -67,7 +74,8 @@ const MyProfileDropdown = (props) => {
                     {link.linkText}
                   </motion.span>
                 ) : null}
-              </NavLink>
+              </Box>
+              {/* </NavLink> */}
             </Box>
           ))}
         </Box>
