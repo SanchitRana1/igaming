@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
+import i18next from 'i18next';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -7,7 +8,7 @@ import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 import ChevronUpIcon from '../../../assets/icons/Chevron-Up';
 import GameDetailsWrapper from './style';
 
-const GameDetailsSection = () => {
+const GameDetailsSection = ({ nowPlayingGame }) => {
   const [isClose, setIsClose] = useState(true);
 
   const handleClick = () => {
@@ -20,13 +21,13 @@ const GameDetailsSection = () => {
         <Box className="game-details-wrap">
           <Box className={`game-details-box ${isClose ? 'game-details-box-close' : ''}`}>
             <Box className="game-card-box">
-              <CustomGameCard />
+              <CustomGameCard gameImgSrc={nowPlayingGame?.thumbnailUrl} noPlayBtn />
             </Box>
 
             <Box className="text-content-wrap">
               <Box className="btn-wrap">
                 <Typography variant="h6" className="game-name">
-                  Game Name
+                  {nowPlayingGame?.name[i18next?.language]}
                 </Typography>
                 <Box className="btn-box">
                   <CustomButton buttonType="outlineButton">Betski Game</CustomButton>

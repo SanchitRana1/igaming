@@ -41,6 +41,7 @@ const GameContainer = () => {
   const [iframeHeigth, setIframeHeigth] = useState('100%');
 
   const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const [nowPlayingGame, setNowPlayingGame] = useState(null);
 
   useEffect(() => {
     const element = document.getElementById('game-container');
@@ -79,6 +80,7 @@ const GameContainer = () => {
             categoryIcons[subcategory?.gameCategoryId]
           );
 
+          setNowPlayingGame(subcategory?.CasinoGames.filter((game) => game?.casinoGameId === Number(gameId)));
           return {
             ...subcategory,
             name: { en: Number(subCategoryId) === 53 ? `More from ${subcategory?.name?.en}` : 'Recommended' },
@@ -267,7 +269,7 @@ const GameContainer = () => {
         </CustomModalDialog>
       </Box>
 
-      <GameDetailsSection />
+      <GameDetailsSection nowPlayingGame={nowPlayingGame?.[0]} />
 
       {/* Betski Originals */}
       <GamesSliderSection
