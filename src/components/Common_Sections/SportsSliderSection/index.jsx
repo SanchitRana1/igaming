@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import { motion } from 'framer-motion';
+// import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
@@ -8,30 +8,11 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
-import CustomSportCard from '../../Common_UI/CustomSportCard';
+// import CustomSportCard from '../../Common_UI/CustomSportCard';
 // import { formatName } from '../../../helpers/helper';
 import SportsSliderWrapper from './style';
 import i18n from '../../../translation';
-
-const cardAnimation = {
-  initial: {
-    opacity: 0,
-    x: '-100vw',
-    y: '100%',
-    scale: 0,
-  },
-  animate: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    scale: 1,
-  },
-  transition: (index) => ({
-    duration: 0.5,
-    ease: 'easeOut',
-    delay: index * 0.1,
-  }),
-};
+import LiveMatchContent from './components/LiveMatchContent';
 
 const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
   const {
@@ -134,33 +115,12 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
                         const sportInfo = tournament?.Sport;
 
                         return tournament?.matches?.map((matchDetails, index) => (
-                          <motion.div
-                            key={matchDetails?.matchId || index}
-                            className="embla__slide"
-                            initial={cardAnimation.initial}
-                            animate={cardAnimation.animate}
-                            transition={cardAnimation.transition(index)}
-                          >
-                            <CustomSportCard
-                              matchTitle={matchTitle}
-                              // teamImgA={sports?.sportsGames?.[0]?.teamImgA}
-                              // teamImgB={sports?.sportsGames?.[0]?.teamImgB}
-                              scoreText={sports?.sportsGames?.[0]?.scoreText}
-                              sportInfo={sportInfo}
-                              matchDate={matchDetails?.matchDate}
-                              teams={matchDetails?.teams}
-                              marketsLength={matchDetails?.totalMarket || 0}
-                              matchId={matchDetails?.matchId}
-                              sportId={matchDetails?.sportId}
-                              isFav={!!matchDetails?.favoriteMatch?.length}
-                              providerMatchId={matchDetails?.providerMatchId}
-                              matchTime={matchDetails?.matchTime}
-                              matchStatus={matchDetails?.currentState || ''}
-                              countryName={matchDetails?.country?.countryName?.en || ''}
-                              matchDetails={matchDetails}
-                              matchScore={matchDetails?.score}
-                            />
-                          </motion.div>
+                          <LiveMatchContent
+                            match={matchDetails}
+                            index={index}
+                            matchTitle={matchTitle}
+                            sportInfo={sportInfo}
+                          />
                         ));
                       })}
                     </Box>

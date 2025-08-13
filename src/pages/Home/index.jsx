@@ -21,7 +21,7 @@ import GamesSliderSection from '../../components/Common_Sections/GamesSliderSect
 import SportsSliderSection from '../../components/Common_Sections/SportsSliderSection';
 import LiveIcon from '../../assets/icons/Live';
 import LandingWrapper from './style';
-import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
+// import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
 import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
 
 const Landing = () => {
@@ -114,7 +114,7 @@ const Landing = () => {
 
             <WinningListSliderSection />
 
-            <RealLifePrizesSection />
+            {/* <RealLifePrizesSection /> */}
 
             {/* Betski Originals */}
             <GamesSliderSection
