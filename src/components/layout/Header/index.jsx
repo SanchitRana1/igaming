@@ -24,6 +24,7 @@ import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoB
 import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
+import { disableBets } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const theme = useTheme();
@@ -159,6 +160,16 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     };
   }, [dispatch]);
 
+  const handleFeedStatus = useCallback(
+    (event, data) => {
+      console.log('Feed Status:', data);
+      if (data?.connection !== 'open') {
+        dispatch(disableBets());
+      }
+    },
+    [dispatch]
+  );
+
   useWebSocket(
     `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`,
     (event, data) => handlePrivateSocketData(event, data),
@@ -167,6 +178,11 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   useWebSocket(
     `${config.SOCKET.BACKEND_SOCKET_URL}/paymentStatus`,
     (event, data) => handlePaymentStatus(event, data),
+    authToken
+  );
+  useWebSocket(
+    `${config.SOCKET.BACKEND_SOCKET_URL}/feed-status`,
+    (event, data) => handleFeedStatus(event, data),
     authToken
   );
 
