@@ -33,7 +33,7 @@ const promotionsPageTextContent = {
           Claim Your Share!
         </>
       ),
-      btnTextFooter: '',
+      btnTextFooter: 'New Feature',
       titleTextFooter: '$15,000 Weekly Wager Race!',
       paraTextFooter: 'Every week, we’re giving away $15,000 to our top wagerers',
       dateTimeTextFooter: '31.12.2028',
@@ -69,7 +69,7 @@ const promotionsPageTextContent = {
           Claim Your Share!
         </>
       ),
-      btnTextFooter: '',
+      btnTextFooter: 'New Feature',
       titleTextFooter: '$10,000 Hacksaw Multiplier Race',
       paraTextFooter: 'Score the 10-day highest multiplier on selected Hacksaw Slots and win your share.',
       dateTimeTextFooter: '31.12.2028',

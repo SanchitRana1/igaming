@@ -116,6 +116,16 @@ const PromotionCardWrapper = styled(Box)(({ theme }) => ({
           fontWeight: 600,
           lineHeight: 1.4,
         },
+        '.level-chip': {
+          backgroundColor: theme.palette.primary.main,
+          borderRadius: theme.spacing(0.25),
+          fontWeight: 600,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: theme.spacing(0.375),
+          padding: theme.spacing(0.375, 0.7),
+        },
       },
     },
 
