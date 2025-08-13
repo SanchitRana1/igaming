@@ -8,6 +8,7 @@ import { getAuthToken } from '@utils/tokenOps';
 import brandLogoImg from '@stock-images/brand-logo-white.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
+import { debounce } from 'lodash';
 import AuthSection from './compoents/AuthSection';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './compoents/HeaderWalletSection';
@@ -39,7 +40,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
-  const fetchingVipRef = useRef(false);
 
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const handleOpenDepositModal = () => setOpenDepositModal(true);
@@ -134,6 +134,9 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   }, [userWallets]);
 
   useEffect(() => {
+    const debouncedFetchVipUser = debounce(() => {
+      dispatch(fetchVipUserStart());
+    }, 100);
     const messageHandler = (event) => {
       const { eventName, data } = event.data || {};
       if (eventName === 'BALANCE_UPDATED') {
@@ -141,13 +144,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
         if (walletData?.length) {
           dispatch(updateWalletBalance({ balance: `${data?.balance}`, currencyId: walletData[0]?.Currency?.id }));
         }
-        if (!fetchingVipRef.current) {
-          fetchingVipRef.current = true;
-          dispatch(fetchVipUserStart());
-          setTimeout(() => {
-            fetchingVipRef.current = false;
-          }, 5000);
-        }
+        debouncedFetchVipUser();
       }
     };
 

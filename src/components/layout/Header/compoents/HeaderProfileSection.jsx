@@ -42,30 +42,29 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const { notificationData } = useSelector((state) => state.notifications) || {};
   const notiArray = notificationData?.data || [];
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
-  const prevProgressRef = useRef(vipUser?.progress);
+  const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
 
   useEffect(() => {
-    const prevProgress = prevProgressRef.current;
-    const currentProgress = vipUser?.progress ?? 0;
+    const prevTierLevel = prevTierLevelRef.current;
+    const currentTierLevel = vipUser?.currentVipTier?.levelRank ?? null;
     let timerId = null;
 
-    if (prevProgress >= 99 && currentProgress >= 0) {
+    if (prevTierLevel !== null && currentTierLevel !== null && currentTierLevel > prevTierLevel) {
       setShowProfileAnimation(true);
 
       timerId = setTimeout(() => {
         setShowProfileAnimation(false);
       }, 5000);
     }
-
     // update prev for next run
-    prevProgressRef.current = currentProgress;
+    prevTierLevelRef.current = currentTierLevel;
 
     return () => {
       if (timerId) {
         clearTimeout(timerId);
       }
     };
-  }, [vipUser?.progress]);
+  }, [vipUser?.currentVipTier?.levelRank]);
 
   dayjs.extend(localizedFormat);
   dayjs.extend(utc);
