@@ -35,6 +35,15 @@ const MyBetsSection = () => {
     [linkTabs, date, setDate]
   );
 
+  // const linkTabPanels = useMemo(
+  //   () =>
+  //     linkTabs.map((tab) => ({
+  //       content: <MyBetsGridBox />,
+  //       value: tab.value,
+  //     })),
+  //   [linkTabs, date, setDate]
+  // );
+
   return (
     <CommonWrapper className="common-wrapper">
       <MyBetsWrapper className="my-bets-wrapper">
