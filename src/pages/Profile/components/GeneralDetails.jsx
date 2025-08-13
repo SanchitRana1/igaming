@@ -106,7 +106,7 @@ const GeneralDetails = () => {
                     maxDate={dayjs().subtract(18, 'year')}
                     value={values?.dateOfBirth ? dayjs(values.dateOfBirth) : null}
                     onChange={(newValue) => {
-                      setFieldValue('dateOfBirth', newValue ? newValue.toISOString() : '');
+                      setFieldValue('dateOfBirth', newValue ? newValue.toDate() : '');
                     }}
                     onBlur={handleBlur}
                     required

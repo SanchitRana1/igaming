@@ -101,7 +101,7 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
           '.btn-label-text': {
             width: '100%',
             display: 'flex',
-            justifyContent: 'space-between',
+            justifyContent: 'flex-end',
             alignItems: 'flex-start',
             gap: theme.spacing(0.75),
             marginTop: 'auto',

@@ -367,6 +367,9 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
         lineHeight: 1.2,
       },
     },
+    '.bold': {
+      fontWeight: 600,
+    },
 
     '&.danger-box': {
       backgroundColor: `rgba(${theme.palette.danger.lightOpacity}, 0.35)`,

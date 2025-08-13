@@ -106,7 +106,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
             if (walletData?.length > 0) {
               dispatch(
                 updateWalletBalance({
-                  amount: `${data?.payload?.totalBalance || data?.balance}`,
+                  amount: data?.payload?.totalBalance || data?.payload?.balance,
                   currencyId: walletData[0]?.Currency?.id,
                 })
               );
@@ -138,7 +138,12 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       if (eventName === 'BALANCE_UPDATED') {
         const walletData = userWalletsRef.current?.filter((info) => info?.Currency?.code === data?.currency);
         if (walletData?.length) {
-          dispatch(updateWalletBalance({ balance: `${data?.balance}`, currencyId: walletData[0]?.Currency?.id }));
+          dispatch(
+            updateWalletBalance({
+              amount: `${data?.payload?.totalBalance || data?.balance}`,
+              currencyId: walletData[0]?.Currency?.id,
+            })
+          );
         }
         if (!fetchingVipRef.current) {
           fetchingVipRef.current = true;

@@ -129,7 +129,7 @@ const MatchDetail = ({
         )}
 
         <Box className="odds-options-box">
-          <CustomTooltip title="Live Status" placement="right">
+          <CustomTooltip title="Live Status" placement="left">
             <Box>
               <CustomButtonIcon>
                 <StatsIcon />
@@ -137,7 +137,7 @@ const MatchDetail = ({
             </Box>
           </CustomTooltip>
 
-          <CustomTooltip title="Live Stream" placement="right">
+          <CustomTooltip title="Live Stream" placement="left">
             <Box>
               <CustomButtonIcon>
                 <LiveStreamIcon />

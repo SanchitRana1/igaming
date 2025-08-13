@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import * as yup from 'yup';
 
 export const changePasswordInitialValues = {
@@ -68,14 +69,10 @@ export const personalDetailsSchema = (t) =>
       .required(t('isRequired', { name: t('username') })),
     dateOfBirth: yup
       .date()
+      .typeError(t('invalidDate')) // Ensures it's a valid date
       .required(t('isRequired', { name: t('dateOfBirth') }))
       .min(new Date('1950-01-01'), t('Date must be after 01/01/1950', { date: '01/01/1950' }))
-      .max(
-        new Date(
-          new Date().setFullYear(new Date().getFullYear() - 18, new Date().getMonth(), new Date().getDate() + 1)
-        ),
-        t('minAge', { age: 18 })
-      ),
+      .max(dayjs().subtract(18, 'year').endOf('day').toDate(), t('minAge', { age: 18 })),
     gender: yup.string().required(t('isRequired', { name: t('gender') })),
   });
 
