@@ -106,7 +106,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
             if (walletData?.length > 0) {
               dispatch(
                 updateWalletBalance({
-                  amount: `${data?.payload?.totalBalance || data?.balance}`,
+                  amount: `${data?.payload?.totalBalance || data?.balance || data?.payload?.balance || data?.payload?.amount}`,
                   currencyId: walletData[0]?.Currency?.id,
                 })
               );
