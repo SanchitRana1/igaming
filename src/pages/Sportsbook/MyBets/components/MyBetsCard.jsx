@@ -1,32 +1,88 @@
-import React from 'react';
-import { Box, Typography } from '@mui/material';
+import React, { useMemo } from 'react';
+import { Box, CircularProgress, Typography } from '@mui/material';
+import Decimal from 'decimal.js-light';
+import dayjs from 'dayjs';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import MenuDotIcon from '../../../../assets/icons/Menu-Dot';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import { MyBetsCardWrapper } from './style';
+import i18n from '../../../../translation';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import { BET_STATUS } from '../../../../utils/constants';
 
-const MyBetsCard = () => {
-  console.log();
+dayjs.extend(localizedFormat);
+const calculateCashoutAmount = (bet, stake) => {
+  const currentOdds = bet?.outcome?.odd;
+  const initialOdds = bet?.price;
+  const decimalPercentage = 10 / 100;
+
+  if (!currentOdds || !initialOdds || !stake) return 0;
+
+  const baseValue = (currentOdds * stake) / initialOdds;
+  const fee = decimalPercentage * baseValue;
+  const formattedPayoutValue = baseValue - fee;
+
+  return Number(formattedPayoutValue.toFixed(9));
+};
+// const copyBetslipId = async (id, isBet) => {
+//   if (window.isSecureContext && navigator?.clipboard) {
+//     await navigator.clipboard
+//       .writeText(id)
+//       .then(() => {
+//         openSuccessToaster({ message: isBet ? 'Bet Id copied' : 'Betslip Id copied' });
+//       })
+//       .catch(() => {
+//         openErrorToaster({ message: 'Copy Failed' });
+//       });
+//   }
+// };
+const MyBetsCard = ({
+  openCashoutModal,
+  showViewMoreBtn = true,
+  showCashoutBtn = true,
+  transaction,
+  handleCashout,
+  // showAllBets = false,
+  cashoutLoading,
+  slipId,
+  confirmCashout,
+}) => {
+  const totalOdd = useMemo(() => {
+    let totalOdds = 1;
+    transaction?.Bets?.forEach((bet) => {
+      const odd = new Decimal(bet?.outcome?.odd || 1);
+      totalOdds = new Decimal(totalOdds).times(odd);
+    });
+    return totalOdds.toFixed(3);
+  }, [transaction]);
 
   return (
     <MyBetsCardWrapper className="my-bets-card">
       <Box className="card-header">
         <Typography component="span" className="header-label">
-          Win
+          {BET_STATUS?.[transaction?.settlementStatus] || ''}
         </Typography>
         <Typography variant="h5" className="heading-text">
-          6:53 PM 7/16/2025
+          {`${dayjs(transaction?.createdAt).format('MMM D, YYYY')} ${dayjs(transaction?.createdAt).format('h:mm A')}`}
         </Typography>
-        <CustomButtonIcon className="view-more-btn">
-          <MenuDotIcon />
-        </CustomButtonIcon>
+        {showViewMoreBtn && (
+          <CustomButtonIcon
+            className="view-more-btn"
+            onClick={() => {
+              openCashoutModal(transaction);
+            }}
+          >
+            <MenuDotIcon />
+          </CustomButtonIcon>
+        )}
       </Box>
 
       <Box className="card-body">
         <Box className="card-body-inner">
-          {[...Array(2)].map((_, index) => (
+          {transaction?.Bets?.map((bet, index) => (
             <Box className="card-body-content-wrap" key={index}>
               <Box className="card-body-content-box">
                 <Box className="team-name-box">
@@ -34,16 +90,17 @@ const MyBetsCard = () => {
                     <DotCircleIcon />
                   </Box>
                   <Typography variant="h5" className="team-name">
-                    Nanda, Govind - Shapovalow, Denis
+                    {transaction?.Bets[0]?.homeTeam?.teamName?.[i18n?.language] || ''}-{' '}
+                    {transaction?.Bets[0]?.awayTeam?.teamName?.[i18n?.language] || ''}
                   </Typography>
                 </Box>
 
                 <Typography variant="h6" className="date-time-text">
-                  Wed, Jul 16 8:00 PM
+                  {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(bet?.Match?.matchDate).format('h:mm A')}`}
                 </Typography>
 
                 <Typography variant="h6" className="winner-text">
-                  Winner
+                  {bet?.Market?.marketName?.[i18n.language]}
                 </Typography>
 
                 <Box className="winner-team-box">
@@ -51,16 +108,16 @@ const MyBetsCard = () => {
                     <CircleCheckIcon />
                   </Box>
                   <Typography variant="h5" className="winner-team-name">
-                    Shapovalow, Denis
+                    {bet?.homeTeam?.teamName?.[i18n?.language] || ''}, {bet?.awayTeam?.teamName?.[i18n?.language] || ''}
                   </Typography>
 
                   <Typography variant="h5" className="winner-odds-text">
-                    1:19
+                    {bet?.outcome?.odd}
                   </Typography>
                 </Box>
 
                 <Typography commponent="span" className="score-text">
-                  0-2
+                  {bet?.Match?.score ? bet?.Match?.score : '0 - 0'}
                 </Typography>
               </Box>
             </Box>
@@ -75,7 +132,7 @@ const MyBetsCard = () => {
               Odds
             </Typography>
             <Typography component="span" className="text-right odds-text">
-              1.20
+              {totalOdd}
             </Typography>
           </Box>
 
@@ -84,7 +141,7 @@ const MyBetsCard = () => {
               Betski
             </Typography>
             <Typography component="span" className="text-right">
-              0.200100000 ETH
+              {transaction?.stake}
               <Box className="currency-name-box">
                 <CurrencyName sx={{ height: 'unset', padding: '0' }} />
                 {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}
@@ -97,7 +154,7 @@ const MyBetsCard = () => {
               Payout
             </Typography>
             <Typography component="span" className="text-right text-highlight">
-              0.235480000 ETH
+              {transaction.possibleWinAmount}
               <Box className="currency-name-box">
                 <CurrencyName sx={{ height: 'unset', padding: '0' }} />
                 {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}
@@ -106,6 +163,43 @@ const MyBetsCard = () => {
           </Box>
         </Box>
       </Box>
+      {showCashoutBtn && transaction?.settlementStatus === 'in_game' && (
+        <Box className="card-footer">
+          <Box className="btn-box">
+            <CustomButton
+              buttonType="secondary"
+              fullWidth
+              onClick={() => {
+                handleCashout(
+                  transaction?.betslipId,
+                  Number(
+                    transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                  ).toFixed(9),
+                  slipId,
+                  confirmCashout
+                );
+              }}
+            >
+              {/* Cashout{' '}
+              {Number(
+                transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+              ).toFixed(9)}{' '}
+              {transaction.currency} */}
+              {transaction?.betslipId === slipId && confirmCashout ? (
+                `Confirm cashout: ${Number(
+                  transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                ).toFixed(9)} ${transaction.currency}`
+              ) : transaction?.betslipId === slipId && cashoutLoading ? (
+                <CircularProgress size={16} />
+              ) : (
+                `${Number(
+                  transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
+                ).toFixed(9)} ${transaction.currency}`
+              )}
+            </CustomButton>
+          </Box>
+        </Box>
+      )}
     </MyBetsCardWrapper>
   );
 };

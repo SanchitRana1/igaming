@@ -5,10 +5,11 @@ import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import BetIcon from '../../../assets/icons/Bet';
 import useTransactions from './hooks/useTransactions';
-// import TransactionRow from './TransactionRow';
-import MyBetsGridBox from './MyBetsGridBox';
+import TransactionRow from './TransactionRow';
+// import MyBetsGridBox from './MyBetsGridBox';
 import CustomPagination from '../../../components/Common_UI/CustomPagination/CustomPagination';
 import MyBetsWrapper from './style';
+import MyBets from '../../Casino/BetsTableSection/components/MyBets';
 
 const MyBetsSection = () => {
   const {
@@ -16,6 +17,9 @@ const MyBetsSection = () => {
     totalPage,
     page,
     loading,
+    activeFilter,
+    setActiveFilter,
+    filterOption,
     // renderTransactionTypeList,
     linkTabs,
     handleTabChange,
@@ -24,19 +28,22 @@ const MyBetsSection = () => {
     setDate,
   } = useTransactions();
 
-  // const linkTabPanels = useMemo(
-  //   () =>
-  //     linkTabs.map((tab) => ({
-  //       content: <TransactionRow type={tab.label} date={date} setDate={setDate} />,
-  //       value: tab.value,
-  //     })),
-  //   [linkTabs, date, setDate]
-  // );
-
   const linkTabPanels = useMemo(
     () =>
       linkTabs.map((tab) => ({
-        content: <MyBetsGridBox />,
+        content:
+          tab.value === 1 ? (
+            <MyBets />
+          ) : (
+            <TransactionRow
+              type={tab.label}
+              date={date}
+              setDate={setDate}
+              activeFilter={activeFilter}
+              filterOption={filterOption}
+              setActiveFilter={setActiveFilter}
+            />
+          ),
         value: tab.value,
       })),
     [linkTabs, date, setDate]
