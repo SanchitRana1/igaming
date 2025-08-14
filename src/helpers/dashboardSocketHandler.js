@@ -46,7 +46,7 @@ const disableMarketAndOutcomes = (market) => {
   if (!market) return null;
   const tempMarket = { ...market };
   tempMarket.status = 'inactive';
-  tempMarket.outcome = market?.outcome.map((odd) => ({ ...odd, active: false }));
+  tempMarket.outcome = market?.outcome?.map((odd) => ({ ...odd, active: false }));
   return tempMarket;
 };
 
@@ -56,7 +56,7 @@ const singleEventdisableMarketAndOutcomes = ({ markets, marketIds }) => {
     const marketId = marketIds[marketCount];
     const market = { ...tempMarkets[marketId] };
     market.status = 'inactive';
-    market.outcome = market?.outcome.map((odd) => ({ ...odd, active: false }));
+    market.outcome = market?.outcome?.map((odd) => ({ ...odd, active: false }));
     tempMarkets[marketId] = market;
   }
   return tempMarkets;

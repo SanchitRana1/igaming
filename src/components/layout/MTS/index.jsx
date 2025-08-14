@@ -22,13 +22,13 @@ const MtsToast = () => {
   useEffect(() => {
     const manager = socketOps.getSocketManager(config.SOCKET.BACKEND_SOCKET_URL);
     const socket = manager.socket('/public');
-    console.log('Socket connected:', socket.connected);
     const handler = async (data) => {
       const decompressedData = await decodeSocketData(data);
       const connection = decompressedData?.data?.online;
       dispatch(setConnectionStatus(connection));
+      console.log('decompressedData:', decompressedData);
       console.log('Feed Status:', connection);
-      if (connection) {
+      if (!connection) {
         dispatch(disableBets());
       }
     };
