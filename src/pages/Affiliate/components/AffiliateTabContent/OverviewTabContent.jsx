@@ -1,0 +1,148 @@
+import React from 'react';
+import { Box, Typography } from '@mui/material';
+import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
+import CustomHeading from '@component/Common_UI/CustomHeading/CustomHeading';
+import FAQSection from '@component/Common_Sections/FAQSection';
+import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import affiliatePageTextContent from '../../constant';
+import AffiliateTabContentWrapper from './style';
+
+const OverviewTabContent = () => {
+  const { headingText, faqAccordionData } = affiliatePageTextContent.faqTextContent;
+  const { titleText, paraText, characterImgSrc, bgImgSrc, btnText, bgCircle } =
+    affiliatePageTextContent.affiliateStepsContent;
+
+  return (
+    <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
+      <Box className="link-share-wrap">
+        <Box className="link-share-box">
+          <Box className="text-box">
+            <Typography variant="h3" className="title-text">
+              Share Your Link!
+            </Typography>
+            <Typography variant="body1" className="para-text">
+              Earn lifetime commission for your referrals on all their wager amount across Casino and Sportsbook with
+              advanced real-time campaign performance tracking. Share your link to get started.{' '}
+              <Typography component="span" className="link-text">
+                Terms and Conditions
+              </Typography>
+            </Typography>
+          </Box>
+
+          <Box className="link-share-form-box">
+            <CustomTextField
+              inputType="textField"
+              value="https://platform.com/ery/dfiu/sdufhiush454545hd=85464dfdfhfjk"
+            />
+            <CustomButton buttonType="primary">Copy</CustomButton>
+          </Box>
+        </Box>
+
+        <Box className="img-box">
+          <img src="/assets/images/stock-images/affiliate-overview-img.webp" alt="Affiliate" />
+        </Box>
+      </Box>
+
+      <Box className="affiliate-steps-grid-box">
+        {affiliatePageTextContent.affiliateStatisticsContent.map((step, index) => (
+          <Box key={index} className="affiliate-step-card">
+            <Box className="text-box">
+              <Typography variant="body1" className="affiliate-step-label-text">
+                {step.labelText}
+              </Typography>
+              <Typography variant="h5" className="affiliate-step-text">
+                {step.text}
+              </Typography>
+            </Box>
+
+            <Box className="icon-box">{step.icon}</Box>
+          </Box>
+        ))}
+      </Box>
+
+      <LandingSimpleBannerSection
+        titleText={titleText}
+        paraText={paraText}
+        characterImgSrc={characterImgSrc}
+        bgImgSrc={bgImgSrc}
+        btnText={btnText}
+        bgCircle={bgCircle}
+      />
+
+      <Box className="affiliate-details-box">
+        <CustomHeading headingText={affiliatePageTextContent.commissionStructureContent.headingText} />
+
+        <Box className="affiliate-details-grid-box">
+          {affiliatePageTextContent.commissionStructureContent.data.map((item) => (
+            <Box key={item.id} className="affiliate-details-card">
+              {item.icon && (
+                <Box className="img-box">
+                  <img src={item.icon} alt={item.title} />
+                </Box>
+              )}
+
+              <Box className="text-box">
+                {item.titleText && (
+                  <Typography variant="h6" className="title-text">
+                    {item.titleText}
+                  </Typography>
+                )}
+                {item.descriptionText && (
+                  <Typography variant="body1" className="para-text">
+                    {item.descriptionText}
+                  </Typography>
+                )}
+                {item.inputText && (
+                  <Typography variant="h6" className="input-text">
+                    {item.inputText}
+                  </Typography>
+                )}
+                {item.btnText && <CustomButton buttonType="primary">{item.btnText}</CustomButton>}
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box className="affiliate-details-box">
+        <CustomHeading headingText={affiliatePageTextContent.moreInformationContent.headingText} />
+
+        <Box className="affiliate-details-grid-box">
+          {affiliatePageTextContent.moreInformationContent.data.map((item) => (
+            <Box key={item.id} className="affiliate-details-card">
+              {item.icon && (
+                <Box className="img-box">
+                  <img src={item.icon} alt={item.title} />
+                </Box>
+              )}
+
+              <Box className="text-box">
+                {item.titleText && (
+                  <Typography variant="h6" className="title-text">
+                    {item.titleText}
+                  </Typography>
+                )}
+                {item.descriptionText && (
+                  <Typography variant="body1" className="para-text">
+                    {item.descriptionText}
+                  </Typography>
+                )}
+                {item.inputText && (
+                  <Typography variant="h6" className="input-text">
+                    {item.inputText}
+                  </Typography>
+                )}
+                {item.btnText && <CustomButton buttonType="primary">{item.btnText}</CustomButton>}
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <FAQSection headingText={headingText} faqAccordionData={faqAccordionData} />
+    </AffiliateTabContentWrapper>
+  );
+};
+
+export default OverviewTabContent;

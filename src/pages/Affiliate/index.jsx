@@ -1,18 +1,46 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import CustomHeading from '@component/Common_UI/CustomHeading/CustomHeading';
-import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
-import FAQSection from '@component/Common_Sections/FAQSection';
+import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import AffiliateIcon from '@assets/icons/Affiliate';
-import CustomButton from '../../components/Common_UI/CustomButton/CustomButton';
-import affiliatePageTextContent from './constant';
+import OverviewTabContent from './components/AffiliateTabContent/OverviewTabContent';
+import ReferredUsersTabContent from './components/AffiliateTabContent/ReferredUsersTabContent';
+import CampaignsTabContent from './components/AffiliateTabContent/CampaignsTabContent';
+import EarningsTabContent from './components/AffiliateTabContent/EarningsTabContent';
 import AffiliateWrapper from './style';
 
+const tabs = [
+  {
+    label: 'Overview',
+    href: '#overview',
+    value: 0,
+  },
+  {
+    label: 'Referred Users',
+    href: '#referredUsers',
+    value: 1,
+  },
+  {
+    label: 'Campaigns',
+    href: '#campaigns',
+    value: 2,
+  },
+  {
+    label: 'Earnings',
+    href: '#earnings',
+    value: 3,
+  },
+];
+
+const panels = [
+  { value: 0, content: <OverviewTabContent /> },
+  { value: 1, content: <ReferredUsersTabContent /> },
+  { value: 2, content: <CampaignsTabContent /> },
+  { value: 3, content: <EarningsTabContent /> },
+];
+
 const Affiliate = () => {
-  const { headingText, faqAccordionData } = affiliatePageTextContent.faqTextContent;
-  const { titleText, paraText, characterImgSrc, bgImgSrc, btnText, bgCircle } =
-    affiliatePageTextContent.affiliateStepsContent;
+  console.log();
 
   return (
     <AffiliateWrapper className="affiliate-wrapper">
@@ -21,103 +49,16 @@ const Affiliate = () => {
           <Box className="affiliate-wrap">
             <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText="Affiliate" />
 
-            <Box className="affiliate-steps-grid-box">
-              {affiliatePageTextContent.affiliateStatisticsContent.map((step, index) => (
-                <Box key={index} className="affiliate-step-card">
-                  <Box className="text-box">
-                    <Typography variant="body1" className="affiliate-step-label-text">
-                      {step.labelText}
-                    </Typography>
-                    <Typography variant="h5" className="affiliate-step-text">
-                      {step.text}
-                    </Typography>
-                  </Box>
-
-                  <Box className="icon-box">{step.icon}</Box>
-                </Box>
-              ))}
-            </Box>
-
-            <LandingSimpleBannerSection
-              titleText={titleText}
-              paraText={paraText}
-              characterImgSrc={characterImgSrc}
-              bgImgSrc={bgImgSrc}
-              btnText={btnText}
-              bgCircle={bgCircle}
-            />
-
-            <Box className="affiliate-details-box">
-              <CustomHeading headingText={affiliatePageTextContent.commissionStructureContent.headingText} />
-
-              <Box className="affiliate-details-grid-box">
-                {affiliatePageTextContent.commissionStructureContent.data.map((item) => (
-                  <Box key={item.id} className="affiliate-details-card">
-                    {item.icon && (
-                      <Box className="img-box">
-                        <img src={item.icon} alt={item.title} />
-                      </Box>
-                    )}
-
-                    <Box className="text-box">
-                      {item.titleText && (
-                        <Typography variant="h6" className="title-text">
-                          {item.titleText}
-                        </Typography>
-                      )}
-                      {item.descriptionText && (
-                        <Typography variant="body1" className="para-text">
-                          {item.descriptionText}
-                        </Typography>
-                      )}
-                      {item.inputText && (
-                        <Typography variant="h6" className="input-text">
-                          {item.inputText}
-                        </Typography>
-                      )}
-                      {item.btnText && <CustomButton buttonType="primary">{item.btnText}</CustomButton>}
-                    </Box>
-                  </Box>
-                ))}
+            <Box className="heading-text-box">
+              <Box className="logo-box">
+                <img src="/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
               </Box>
+              <Typography variant="h2" className="heading-text">
+                Affiliate program
+              </Typography>
             </Box>
 
-            <Box className="affiliate-details-box">
-              <CustomHeading headingText={affiliatePageTextContent.moreInformationContent.headingText} />
-
-              <Box className="affiliate-details-grid-box">
-                {affiliatePageTextContent.moreInformationContent.data.map((item) => (
-                  <Box key={item.id} className="affiliate-details-card">
-                    {item.icon && (
-                      <Box className="img-box">
-                        <img src={item.icon} alt={item.title} />
-                      </Box>
-                    )}
-
-                    <Box className="text-box">
-                      {item.titleText && (
-                        <Typography variant="h6" className="title-text">
-                          {item.titleText}
-                        </Typography>
-                      )}
-                      {item.descriptionText && (
-                        <Typography variant="body1" className="para-text">
-                          {item.descriptionText}
-                        </Typography>
-                      )}
-                      {item.inputText && (
-                        <Typography variant="h6" className="input-text">
-                          {item.inputText}
-                        </Typography>
-                      )}
-                      {item.btnText && <CustomButton buttonType="primary">{item.btnText}</CustomButton>}
-                    </Box>
-                  </Box>
-                ))}
-              </Box>
-            </Box>
-
-            <FAQSection headingText={headingText} faqAccordionData={faqAccordionData} />
+            <CustomTabs tabs={tabs} tabPanels={panels} useButtonTabs={false} defaultValue={0} />
           </Box>
         </Box>
       </Box>
