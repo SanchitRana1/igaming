@@ -110,7 +110,7 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
                           />
                         </motion.div>
                       ))} */}
-                      {topLiveMatches?.flatMap((tournament) => {
+                      {topLiveMatches?.map((tournament) => {
                         const matchTitle = tournament?.tournamentName?.[i18n.language];
                         const sportInfo = tournament?.Sport;
 

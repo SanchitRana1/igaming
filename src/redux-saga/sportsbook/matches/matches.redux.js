@@ -294,7 +294,7 @@ const matchesSlice = createSlice({
       const matches = action?.payload?.matches || {};
       const { matchesData } = matches;
       state.topLiveMatchesLoading = false;
-      state.topLiveMatches = [...state.topLiveMatches, ...matchesData];
+      state.topLiveMatches = matchesData;
     },
     getTopLiveMatchesFailure: (state) => {
       state.topLiveMatchesLoading = false;
