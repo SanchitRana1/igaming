@@ -7,6 +7,7 @@ import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 // import LockIcon from '../../../../assets/icons/Lock';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import VIPBonusWrapper from './style';
+import { formatCurrencyWithComma } from '../../../../helpers/helper';
 
 const VIPBonus = ({
   vipUser,
@@ -17,6 +18,9 @@ const VIPBonus = ({
   const vipUserWagerProgress = vipUser
     ? Number(vipUser.nextVipTier.minWagerAmount - vipUser.totalWagerAmount).toFixed(2)
     : 0;
+  const currentMinWager = vipUser ? vipUser?.currentVipTier?.minWagerAmount : 500000000.0;
+  const nextMinWager = vipUser ? vipUser?.nextVipTier?.minWagerAmount : 1000000000.0;
+
   const vipBonusType = [
     {
       titleText: 'Weekly Cashback',
@@ -63,7 +67,7 @@ const VIPBonus = ({
                   <Box className="img-box">
                     {/* <img src={bgImgSrc} alt="Icon" /> */}
                     <img
-                      src={vipUser?.currentVipTier?.Vip?.imageUrl || `${imgPath}/rank-betski-royal.webp`}
+                      src={vipUser?.currentVipTier?.Vip?.imageUrl || `${imgPath}/rank-betski-warrior.webp`}
                       alt={vipUser?.currentVipTier?.name || 'VIP Rank'}
                     />
                   </Box>
@@ -71,28 +75,35 @@ const VIPBonus = ({
                   <Box className="vip-progress-wrap">
                     <Typography variant="h6" className="vip-progress-title-text">
                       {/* VIP 0 */}
-                      {vipUser?.currentVipTier?.name || 'VIP 0'}
+                      {vipUser?.currentVipTier?.name || 'VIP 14'}
                     </Typography>
+
                     <Box className="vip-progress-box">
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">
-                          {`${vipUser?.currentVipTier?.minWagerAmount || '0.00'} USD`}{' '}
-                        </Typography>
-                        <Typography component="span">{`${vipUser?.nextVipTier?.minWagerAmount || '1000.00'} USD`}</Typography>
+                        <Typography component="span">{`${formatCurrencyWithComma(currentMinWager)}`} </Typography>
+                        <Typography component="span">{`${formatCurrencyWithComma(nextMinWager)}`}</Typography>
                       </Typography>
-                      <CustomLinearProgress value={vipUser?.progress} />
+
+                      <CustomLinearProgress value={vipUser?.progress || 98} />
+
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">{`${vipUserWagerProgress} USD until ${vipUser?.nextVipTier?.name || '1000.00'}`}</Typography>
+                        <Typography component="span">
+                          {`${formatCurrencyWithComma(vipUserWagerProgress || '1000.00')} until ${vipUser?.nextVipTier?.name || 'Betski Royal'}`}
+                          <img
+                            src={vipUser?.nextVipTier?.Vip?.imageUrl || `${imgPath}/rank-betski-royal.webp`}
+                            alt="next-vip-tier"
+                          />
+                        </Typography>
                       </Typography>
                     </Box>
                   </Box>
                 </Box>
                 {/* )} */}
 
-                <Typography variant="label" className="btn-label-text">
-                  {/* <Typography component="span">Total VIP Level-Up Bonus Claimed:</Typography> */}
+                {/* <Typography variant="label" className="btn-label-text">
+                  <Typography component="span">Total VIP Level-Up Bonus Claimed:</Typography>
                   <Typography component="span">$0.00</Typography>
-                </Typography>
+                </Typography> */}
 
                 {/* <CustomButton buttonType="secondary" fullWidth startIcon={<LockIcon />}>
                   Available at VIP 22

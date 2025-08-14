@@ -90,8 +90,16 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
                   span: {
                     color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
                     fontSize: theme.spacing(0.875),
-                    fontWeight: 400,
+                    fontWeight: 600,
                     lineHeight: 1.4,
+                    display: 'flex',
+                    alignItems: 'center',
+                  },
+                  img: {
+                    width: theme.spacing(1.475),
+                    height: theme.spacing(1.475),
+                    objectFit: 'contain',
+                    margin: `0px ${theme.spacing(0.475)}`,
                   },
                 },
               },
