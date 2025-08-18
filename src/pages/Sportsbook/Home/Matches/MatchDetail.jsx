@@ -34,6 +34,7 @@ const MatchDetail = ({
   matchDetails,
   betStatus,
   matchScore,
+  sportName,
 }) => {
   const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(teams), [teams]);
   const formattedDate = useMemo(() => {
@@ -158,6 +159,7 @@ const MatchDetail = ({
                 isLive={isLive}
                 teamName={teams}
                 providerMatchId={providerMatchId}
+                sportName={sportName}
               />
             </Box>
           ))}
@@ -170,6 +172,7 @@ const MatchDetail = ({
           isLive={isLive}
           teamName={teams}
           providerMatchId={providerMatchId}
+          sportName={sportName}
         />
       )}
 

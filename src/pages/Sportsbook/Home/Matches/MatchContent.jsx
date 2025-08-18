@@ -5,7 +5,7 @@ import MatchDetail from './MatchDetail';
 import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
 
-const MatchContent = ({ match, filterType }) => {
+const MatchContent = ({ match, filterType, sportName }) => {
   const [matchDetails, setMatchDetails] = useState(match);
   const { i18n } = useTranslation();
   const currentLang = i18n.language.split('-')[0];
@@ -58,6 +58,7 @@ const MatchContent = ({ match, filterType }) => {
         matchDetails={matchDetails}
         betStatus={betStatus}
         matchScore={matchDetails?.score}
+        sportName={sportName}
       />
 
       {/* <Markets match={matchDetails} market={matchDetails.matchMarkets} betStatus={betStatus} isLive={isLive} /> */}
