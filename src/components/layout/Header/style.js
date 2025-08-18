@@ -283,7 +283,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
 
             '.wallet-amount': {
               '&.text-ellipsis': {
-                width: theme.spacing(3.5),
+                width: theme.spacing(5),
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
                 overflow: 'hidden',
