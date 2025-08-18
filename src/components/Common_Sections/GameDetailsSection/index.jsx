@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import i18next from 'i18next';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
@@ -10,7 +10,8 @@ import GameDetailsWrapper from './style';
 
 const GameDetailsSection = ({ nowPlayingGame }) => {
   const [isClose, setIsClose] = useState(true);
-
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const handleClick = () => {
     setIsClose((prev) => !prev);
   };
@@ -30,9 +31,13 @@ const GameDetailsSection = ({ nowPlayingGame }) => {
                   {nowPlayingGame?.name[i18next?.language]}
                 </Typography>
                 <Box className="btn-box">
-                  <CustomButton buttonType="outlineButton">Betski Game</CustomButton>
-                  <CustomButton buttonType="tertiary">Original </CustomButton>
-                  <CustomButton buttonType="outlineButton">Most Popular</CustomButton>
+                  {(!isMobile || !isClose) && (
+                    <>
+                      <CustomButton buttonType="outlineButton">Betski Game</CustomButton>
+                      <CustomButton buttonType="tertiary">Original </CustomButton>
+                      <CustomButton buttonType="outlineButton">Most Popular</CustomButton>
+                    </>
+                  )}
                 </Box>
 
                 <Box className="collapse-btn-box">
