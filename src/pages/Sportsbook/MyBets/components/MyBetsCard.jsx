@@ -48,7 +48,8 @@ const MyBetsCard = ({
   // showAllBets = false,
   cashoutLoading,
   slipId,
-  confirmCashout,
+  // confirmCashout,
+  confirmCashoutSlipId,
 }) => {
   const totalOdd = useMemo(() => {
     let totalOdds = 1;
@@ -174,9 +175,7 @@ const MyBetsCard = ({
                   transaction?.betslipId,
                   Number(
                     transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-                  ).toFixed(9),
-                  slipId,
-                  confirmCashout
+                  ).toFixed(9)
                 );
               }}
             >
@@ -185,7 +184,7 @@ const MyBetsCard = ({
                 transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
               ).toFixed(9)}{' '}
               {transaction.currency} */}
-              {transaction?.betslipId === slipId && confirmCashout ? (
+              {transaction?.betslipId === confirmCashoutSlipId ? (
                 `Confirm cashout: ${Number(
                   transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
                 ).toFixed(9)} ${transaction.currency}`

@@ -23,18 +23,19 @@ const OpenBets = () => {
   const page = useRef(0);
   const observerTarget = useRef(null);
   const [slipId, setSlipId] = useState('');
-  const [confirmCashout, setConfirmCashout] = useState(false);
+  // const [confirmCashout, setConfirmCashout] = useState(false);
   const [openTransaction, setOpenTransaction] = useState(null);
   const [open, setOpen] = useState(false);
 
+  const [confirmCashoutSlipId, setConfirmCashoutSlipId] = useState(null);
   const handleCashout = (betslipId, cashOutAmount) => {
     if (betslipId) {
-      setSlipId(betslipId);
-      if (confirmCashout) {
+      if (confirmCashoutSlipId === betslipId) {
         dispatch(cashoutStart({ betslipId, cashOutAmount, feedProvider: '1' }));
-        setConfirmCashout(false);
+        setConfirmCashoutSlipId(null);
       } else {
-        setConfirmCashout(true);
+        setSlipId(betslipId);
+        setConfirmCashoutSlipId(betslipId);
       }
     }
   };
@@ -142,7 +143,7 @@ const OpenBets = () => {
               handleCashout={handleCashout}
               cashoutLoading={cashoutLoading}
               slipId={slipId}
-              confirmCashout={confirmCashout}
+              confirmCashoutSlipId={confirmCashoutSlipId}
             />
           ))
         )}
