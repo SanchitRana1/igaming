@@ -6,7 +6,7 @@ import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
 
-const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatchId, isHome }) => {
+const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatchId, isHome, sportName }) => {
   const { i18n } = useTranslation();
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -20,7 +20,11 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
         <Box className="odds-market-name-box">
           <Divider />
           <Typography variant="h6" className="odds-market-name">
-            {market?.matchMarket?.marketName?.en}
+            {sportName?.en === 'Soccer'
+              ? market?.matchMarket?.marketName?.en === '1x2'
+                ? 'Winner'
+                : market?.matchMarket?.marketName?.en
+              : market?.matchMarket?.marketName?.en}
           </Typography>
           <Divider />
         </Box>

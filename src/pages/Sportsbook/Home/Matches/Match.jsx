@@ -9,13 +9,14 @@ const Match = ({
   matchArray,
   handleLoadMoreClick,
   filterType = '',
+  sportName = '',
   loadMoreButtonDisabled = false,
   loadMoreButtonLoading = false,
 }) => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
   <>
     {matchArray?.map((match) => (
-      <MatchContent match={match} filterType={filterType} />
+      <MatchContent match={match} filterType={filterType} sportName={sportName} />
     ))}
     {!loadMoreButtonDisabled && (
       <Box className="load-more-btn-box">
