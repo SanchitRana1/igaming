@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box } from '@mui/material';
+import { Box, Tooltip } from '@mui/material';
 import CopyIcon from '../../../assets/icons/Copy';
 import CircleCheckIcon from '../../../assets/icons/Circle-Check';
 
@@ -14,13 +14,17 @@ const CopyToClipboard = ({ data }) => {
     navigator.clipboard.writeText(data).toLowercase();
   };
   return !copied ? (
-    <Box className="copy-icon-box" onClick={copyToClipboard}>
-      <CopyIcon />
-    </Box>
+    <Tooltip title="Copy" placement="top">
+      <Box className="copy-icon-box" onClick={copyToClipboard}>
+        <CopyIcon />
+      </Box>
+    </Tooltip>
   ) : (
-    <Box className="copy-icon-box" onClick={copyToClipboard}>
-      <CircleCheckIcon className="copied" />
-    </Box>
+    <Tooltip title="Copied" placement="top">
+      <Box className="copy-icon-box" onClick={copyToClipboard}>
+        <CircleCheckIcon className="copied" />
+      </Box>
+    </Tooltip>
   );
 };
 

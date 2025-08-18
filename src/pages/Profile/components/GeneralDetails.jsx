@@ -41,12 +41,12 @@ const GeneralDetails = () => {
         validationSchema={renderUserSignupSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.personalDetails)}
       >
-        {({ values, handleChange, handleBlur, setFieldValue }) => (
+        {({ values, handleChange, handleBlur, setFieldValue, dirty }) => (
           <Form autoComplete="off">
             <AccountContentCard
               title={t('personalDetails')}
               cardActions={
-                <CustomButton type="submit" buttonType="primary" disabled={isUpdateProfileLoader}>
+                <CustomButton type="submit" buttonType="primary" disabled={!dirty || isUpdateProfileLoader}>
                   {updateProfileLoader?.[formsTypes?.personalDetails] ? <ThreeDotLoader /> : t('save')}
                 </CustomButton>
               }
@@ -105,6 +105,7 @@ const GeneralDetails = () => {
                     // minDate={dayjs().subtract(100, 'year')}
                     maxDate={dayjs().subtract(18, 'year')}
                     value={values?.dateOfBirth ? dayjs(values.dateOfBirth) : null}
+                    format="MM/DD/YYYY"
                     onChange={(newValue) => {
                       setFieldValue('dateOfBirth', newValue ? newValue.toISOString() : '');
                     }}
@@ -137,12 +138,12 @@ const GeneralDetails = () => {
         validationSchema={renderAddressSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.address)}
       >
-        {({ values, handleChange, handleBlur }) => (
+        {({ values, handleChange, handleBlur, dirty }) => (
           <Form autoComplete="off">
             <AccountContentCard
               title={t('address')}
               cardActions={
-                <CustomButton buttonType="primary" type="submit" disabled={isUpdateProfileLoader}>
+                <CustomButton buttonType="primary" type="submit" disabled={!dirty || isUpdateProfileLoader}>
                   {updateProfileLoader?.[formsTypes?.address] ? <ThreeDotLoader /> : t('save')}
                 </CustomButton>
               }
@@ -252,13 +253,13 @@ const GeneralDetails = () => {
         validationSchema={renderPhoneNumberSchema}
         onSubmit={(values) => handleProfileSubmit(values, formsTypes?.phoneNumber)}
       >
-        {({ values, handleChange, handleBlur }) => (
+        {({ values, handleChange, handleBlur, dirty }) => (
           <Form autoComplete="off">
             <AccountContentCard
               title={t('phoneNumber')}
               subheader={t('weServiceAvailableCountryCodeList')}
               cardActions={
-                <CustomButton buttonType="primary" type="submit" disabled={isUpdateProfileLoader}>
+                <CustomButton buttonType="primary" type="submit" disabled={!dirty || isUpdateProfileLoader}>
                   {updateProfileLoader?.[formsTypes?.phoneNumber] ? <ThreeDotLoader /> : t('submit')}
                 </CustomButton>
               }

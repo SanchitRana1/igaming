@@ -1,5 +1,5 @@
 /* eslint-disable consistent-return */
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 import { Box } from '@mui/material';
@@ -18,6 +18,7 @@ const useLandingHooks = (t) => {
   const dispatch = useDispatch();
   const { loginData: userInfo } = useSelector((state) => state.auth);
   const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const toasterLock = useRef(false);
   const formattedGames = useMemo(
     () =>
       casinoGames?.rows
@@ -76,10 +77,17 @@ const useLandingHooks = (t) => {
       if (isLoggedIn) {
         navigate(`/casino/play-game/${game?.gameSubCategoryId}/${game?.casinoGameId}`);
       } else {
+        if (toasterLock.current) {
+          return;
+        }
+        toasterLock.current = true;
         openErrorToaster({ message: t('loginFirstPlay') });
+        setTimeout(() => {
+          toasterLock.current = false;
+        }, 2000);
       }
     },
-    [isLoggedIn, navigate]
+    [isLoggedIn, navigate, t]
   );
 
   return {
