@@ -61,7 +61,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
 
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
-  const [depositCurrency, setDepositCurrency] = useState('USDT');
+  const [depositCurrency, setDepositCurrency] = useState('SOL');
   const [withdrawCurrency, setWithdrawCurrency] = useState('USDT');
   const [withdrawNetworkCurrency, setNetworkWithdrawCurrency] = useState('');
 

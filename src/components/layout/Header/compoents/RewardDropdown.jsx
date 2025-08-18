@@ -83,12 +83,12 @@ const RewardDropdown = () => {
               <Box className="icon-box">{image ? <img src={image} alt={titleText} /> : icon}</Box>
               <Box className="text-box">
                 {titleText && (
-                  <Typography variant="h5" className="title-text">
+                  <Typography variant="h5" className="title-text" style={{ fontWeight: 700 }}>
                     {titleText}
                   </Typography>
                 )}
                 {paraText && (
-                  <Typography variant="h6" className="subtitle-text">
+                  <Typography variant="h6" className="subtitle-text" style={{ fontWeight: 600 }}>
                     {paraText}
                   </Typography>
                 )}
