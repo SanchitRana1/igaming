@@ -87,7 +87,7 @@ const Withdraw = ({ handleClose }) => {
                           <CircularProgress size={14} />
                         ) : (
                           <>
-                            ${' '}
+                            <span style={{ color: 'rgb(141, 225, 165)' }}>Available : </span>${' '}
                             {(availableAmountConveted?.estimated_amount &&
                               Number(availableAmountConveted?.estimated_amount).toFixed(2)) ||
                               0}
