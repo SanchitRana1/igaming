@@ -1,11 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import MatchDetail from './MatchDetail';
 import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
 
 const MatchContent = ({ match, filterType }) => {
   const [matchDetails, setMatchDetails] = useState(match);
+  const { i18n } = useTranslation();
+  const currentLang = i18n.language.split('-')[0];
   const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
   const betStatus = isConnectionActive === false ? false : `${matchDetails?.betStatus}` === '1';
   const isLive = `${matchDetails?.status}` === '1' && matchDetails?.isLive;
@@ -50,7 +53,7 @@ const MatchContent = ({ match, filterType }) => {
         isLive={isLive}
         providerMatchId={matchDetails?.providerMatchId}
         matchTime={matchDetails?.matchTime}
-        matchStatus={matchDetails?.currentState || ''}
+        matchStatus={matchDetails?.matchStatus?.[currentLang] || matchDetails?.matchStatus?.en || ''}
         countryName={matchDetails?.country?.countryName?.en || ''}
         matchDetails={matchDetails}
         betStatus={betStatus}

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from // useState
+'react';
 import { Box, Typography, useTheme } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import CurrenciesSection from '@component/Common_Sections/CurrenciesSection';
@@ -7,18 +8,26 @@ import footerTextContent from './constant/index';
 import useFooterContent from './hooks/useFooterContent';
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 import FooterWrapper from './style';
+import useLanguageSelectorHooks from '../SideNavbar/hooks/useLanguageSelectorHooks';
+import { defaultLanguage } from '../LanguageSelector/constant';
 
 const Footer = () => {
   const theme = useTheme();
   const { FormattedCms, footerContent } = useFooterContent();
 
-  const [language, setLanguage] = useState('en');
+  // const [language, setLanguage] = useState('en');
 
-  const languageOptions = [
-    { value: 'en', label: 'English' },
-    { value: 'pt', label: 'Portuguese' },
-  ];
+  // const languageOptions = [
+  //   { value: 'en', label: 'English' },
+  //   { value: 'pt', label: 'Portuguese' },
+  // ];
 
+  const {
+    // t, handleChange,
+    languageOptions,
+    languageChangeHandler,
+    selectedLanguageIndex,
+  } = useLanguageSelectorHooks();
   return (
     <FooterWrapper theme={theme} className="footer-wrapper">
       <Box className="footer-section">
@@ -74,9 +83,21 @@ const Footer = () => {
               <Box className="language-dropdown-box">
                 <CustomTextField
                   inputType="selectField"
-                  value={language}
-                  onChange={(e) => setLanguage(e.target.value)}
-                  options={languageOptions}
+                  value={
+                    selectedLanguageIndex
+                      ? languageOptions?.[selectedLanguageIndex]?.value?.toUpperCase()
+                      : defaultLanguage.toUpperCase()
+                  }
+                  onChange={(e) => {
+                    const index = languageOptions.findIndex((lang) => lang.value === e.target.value);
+                    if (index >= 0) {
+                      languageChangeHandler(index);
+                    }
+                  }}
+                  options={languageOptions.map((lang) => ({
+                    value: lang.value.toUpperCase(),
+                    label: lang.text,
+                  }))}
                 />
               </Box>
             </Box>

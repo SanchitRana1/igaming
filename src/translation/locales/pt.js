@@ -26,7 +26,7 @@ const pt = {
   selectYourPreferredLanguage: 'Selecione sua linguagem preferida',
   stakeAvailableSeveralLanguages: 'A estaca está disponível é vários idiomas. ',
   confirm: 'Confirmar',
-  alreadyHaveAccount: 'Já tem uma conta',
+  alreadyHaveAccount: 'Já tem uma conta ?',
   userNameAllowed: 'Deve começar com o alfabeto. ',
   invalidPass: '"A senha deve ter pelo menos 8 caracteres, 1 minúscula, 1 maiúsculas, 1 número, 1 personagem especial"',
   youMustSelectCheckbox: 'Você deve selecionar a caixa de seleção',

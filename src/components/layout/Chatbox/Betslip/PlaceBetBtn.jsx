@@ -7,6 +7,7 @@ import { placeBetStart } from '../../../../redux-saga/sportsbook/betslip/betslip
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import useAuthHooks from '../../Header/hooks/useAuthHooks';
 import { setModalContent, setOpenAuthPopup } from '../../../../redux-saga/auth/auth.redux';
+import { fetchVipUserStart } from '../../../../redux-saga/vip/vip.redux';
 
 const PlaceBetBtn = () => {
   const dispatch = useDispatch();
@@ -22,6 +23,7 @@ const PlaceBetBtn = () => {
       return;
     }
     dispatch(placeBetStart());
+    dispatch(fetchVipUserStart());
   };
 
   return (

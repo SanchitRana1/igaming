@@ -32,7 +32,7 @@ const en = {
   stakeAvailableSeveralLanguages:
     'Betski is available is several languages. Feel free to personalize your language across our site from the options below.',
   confirm: 'Confirm',
-  alreadyHaveAccount: 'Already have an account',
+  alreadyHaveAccount: 'Already have an account ?',
   userNameAllowed: 'Must Start with Alphabet. No Spaces and Special Characters.',
   invalidPass: '"Password should be at least 8 characters, 1 lowercase, 1 uppercase, 1 number, 1 special character"',
   youMustSelectCheckbox: 'You must select the checkbox',
@@ -126,6 +126,7 @@ const en = {
   invalidPhoneNumber: 'Invalid Phone Number',
   loginFirstPlay: 'Please login to play the game',
   loginFirst: 'Please login first',
+  noNotifications: 'No notifications',
   loginFirstFavourite: 'Please login to add favourite',
   onlyLettersAllowed: 'Only letters are allowed ',
   completeProfile: 'Please complete your profile',
@@ -176,6 +177,7 @@ const en = {
 
   emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
   betPlacedByUser: 'This bet was placed by {{userName}} on {{date}} at {{time}}.',
+  noFavorites: 'You have no favorite games yet.',
 };
 
 export default en;

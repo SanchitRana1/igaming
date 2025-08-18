@@ -25,7 +25,7 @@ import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import PromotionsDropdown from './components/PromotionsDropdown';
 
 const slideVariants = {
-  hidden: { opacity: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.2 } },
   visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
 };
 
@@ -326,13 +326,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 {/* remove my profile link if not logged in */}
                 {isLoggedIn && (
                   <Box component="li" className="list-item">
-                    <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                    <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} handleRouteClick={handleRouteClick} />
                   </Box>
                 )}
 
                 {/* Promotions dropdown */}
                 <Box component="li" className="list-item">
-                  <PromotionsDropdown isSideNavbarOpen={isSideNavbarOpen} />
+                  <PromotionsDropdown isSideNavbarOpen={isSideNavbarOpen} handleRouteClick={handleRouteClick} />
                 </Box>
 
                 {sideNavBarContent?.secondaryLinkContent.map((link, index) => (

@@ -46,7 +46,7 @@ const disableMarketAndOutcomes = (market) => {
   if (!market) return null;
   const tempMarket = { ...market };
   tempMarket.status = 'inactive';
-  tempMarket.outcome = market?.outcome.map((odd) => ({ ...odd, active: false }));
+  tempMarket.outcome = market?.outcome?.map((odd) => ({ ...odd, active: false }));
   return tempMarket;
 };
 

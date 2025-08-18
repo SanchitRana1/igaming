@@ -1,41 +1,47 @@
 import React from 'react';
-import { Box } from '@mui/material';
-import { useTranslation } from 'react-i18next';
+import { Box, Typography } from '@mui/material';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
-import ReferralStepsDemoSection from '@component/Common_Sections/ReferralStepsDemoSection';
-import { openSuccessToaster, openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
-import ReferralLinkSection from '@component/Common_Sections/ReferralLinkSection';
-import FAQSection from '@component/Common_Sections/FAQSection';
+import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import AffiliateIcon from '@assets/icons/Affiliate';
-import { copyToClipboard } from '@helpers/helper';
-import { useSelector } from 'react-redux';
-import affiliatePageTextContent from './constant';
+import OverviewTabContent from './components/AffiliateTabContent/OverviewTabContent';
+import ReferredUsersTabContent from './components/AffiliateTabContent/ReferredUsersTabContent';
+import CampaignsTabContent from './components/AffiliateTabContent/CampaignsTabContent';
+import EarningsTabContent from './components/AffiliateTabContent/EarningsTabContent';
 import AffiliateWrapper from './style';
-import { registerAffiliateService } from '../../network/services/affiliate.service';
+
+const tabs = [
+  {
+    label: 'Overview',
+    href: '#overview',
+    value: 0,
+  },
+  {
+    label: 'Referred Users',
+    href: '#referredUsers',
+    value: 1,
+  },
+  {
+    label: 'Campaigns',
+    href: '#campaigns',
+    value: 2,
+  },
+  {
+    label: 'Earnings',
+    href: '#earnings',
+    value: 3,
+  },
+];
+
+const panels = [
+  { value: 0, content: <OverviewTabContent /> },
+  { value: 1, content: <ReferredUsersTabContent /> },
+  { value: 2, content: <CampaignsTabContent /> },
+  { value: 3, content: <EarningsTabContent /> },
+];
 
 const Affiliate = () => {
-  const profile = useSelector((state) => state.profile);
-  const { statisticsData, bgImgSrc } = affiliatePageTextContent.affiliateBannerContent;
-  const { headingText, faqAccordionData } = affiliatePageTextContent.faqTextContent;
-  const { t } = useTranslation();
+  console.log();
 
-  const handleCopyCode = (e) => {
-    const isCopySuccessfull = copyToClipboard(e);
-    if (isCopySuccessfull) {
-      openSuccessToaster({ message: t('addressCopied') });
-    }
-    return null;
-  };
-
-  const handleBecomAffiliateClick = async () => {
-    try {
-      await registerAffiliateService();
-      openSuccessToaster({ message: 'Affiliation Request sent successfully' });
-    } catch (error) {
-      openErrorToaster({ message: error.message });
-    }
-  };
   return (
     <AffiliateWrapper className="affiliate-wrapper">
       <Box className="affiliate-page-wrap">
@@ -43,33 +49,16 @@ const Affiliate = () => {
           <Box className="affiliate-wrap">
             <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText="Affiliate" />
 
-            <LandingSimpleBannerSection
-              titleText={t('affiliateTitleText')}
-              paraText={t('affiliateParaText')}
-              bgImgSrc={bgImgSrc}
-              statisticsData={statisticsData}
-              isButtonVisible={false}
-            />
-            {profile &&
-            profile?.userData?.btag &&
-            profile?.userData?.userAffiliate?.isActive &&
-            profile?.userData?.userAffiliate?.status === 'approved' ? (
-              <ReferralLinkSection
-                titleText={t('referralLineTitleText')}
-                referralLinkText={`${window.location.origin}/?btag=${profile?.userData?.btag}`}
-                btnText={t('affiliateLinkBtnText')}
-                onClick={handleCopyCode}
-              />
-            ) : (
-              <ReferralLinkSection
-                titleText={t('becomeAnAffiliateText')}
-                btnText={profile && !profile?.userData?.btag ? t('becomeAnAffiliateBtnText') : ''}
-                onClick={handleBecomAffiliateClick}
-              />
-            )}
-            <ReferralStepsDemoSection />
+            <Box className="heading-text-box">
+              <Box className="logo-box">
+                <img src="/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
+              </Box>
+              <Typography variant="h2" className="heading-text">
+                Affiliate program
+              </Typography>
+            </Box>
 
-            <FAQSection headingText={headingText} faqAccordionData={faqAccordionData} />
+            <CustomTabs tabs={tabs} tabPanels={panels} useButtonTabs={false} defaultValue={0} />
           </Box>
         </Box>
       </Box>

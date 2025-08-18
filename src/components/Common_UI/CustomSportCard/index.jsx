@@ -26,7 +26,7 @@ const CustomSportCard = ({
   // teamNameA,
   // teamNameB,
   // scoreText,
-  scoreSubtext,
+  // scoreSubtext,
   // oddsList = [],
   // oddsMarketsCount = 0,
   //  matchDate,
@@ -49,10 +49,25 @@ const CustomSportCard = ({
   // const market = matchDetails?.matchMarkets?.[0] || matchDetails?.matchMarkets
   // const outcomes = getFormattedOutcomes(market?.outcome, false, false);
   // const { i18n } = useTranslation();
+  const navigate = useNavigate();
   const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
   const betStatus = isConnectionActive === false ? false : `${matchDetails?.betStatus}` === '1';
   const isLive = `${matchDetails?.status}` === '1' && matchDetails?.isLive;
-  const navigate = useNavigate();
+  const parsedScore = typeof matchDetails?.score === 'string' ? JSON.parse(matchDetails?.score) : matchDetails?.score;
+  const periods = parsedScore?.periods || [];
+  const getCurrentPeriod = (latestScore) => {
+    if (!Array.isArray(latestScore) || latestScore?.length === 0) return null;
+
+    const current = latestScore?.[latestScore.length - 1];
+
+    return {
+      setOrHalf: current?.matchStatusCode?.en || `Set ${current?.number}`,
+      homeScore: current?.homeScore,
+      awayScore: current?.awayScore,
+    };
+  };
+
+  const currentPeriod = getCurrentPeriod(periods);
 
   return (
     <SportCardWrapper
@@ -94,10 +109,13 @@ const CustomSportCard = ({
           <Box className="score-content-box">
             <Typography variant="h5" className="score-text">
               {/* {scoreText} */}
-              vs
+
+              {/* {`${currentPeriod?.homeScore} : ${currentPeriod?.awayScore}`} */}
+              {parsedScore ? `${parsedScore?.ft?.split(':')[0]} : ${parsedScore?.ft?.split(':')[1]}` : 'vs'}
             </Typography>
             <Typography variant="h6" className="score-subtext">
-              {scoreSubtext}
+              {currentPeriod ? currentPeriod?.setOrHalf : ''}
+              {/* {periods.length > 1 && periods?.[periods.length - 1]} */}
             </Typography>
           </Box>
 

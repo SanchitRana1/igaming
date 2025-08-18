@@ -15,20 +15,24 @@ dayjs.extend(timezone);
 
 const useTransactions = () => {
   const linkTabs = [
-    { label: 'Open', value: BET_FILTER.IN_GAME },
-    { label: 'Won', value: BET_FILTER.WON },
-    { label: 'Lost', value: BET_FILTER.LOST },
-    { label: 'Cashed Out', value: BET_FILTER.CASHOUT },
-    { label: 'Refunded', value: BET_FILTER.REFUNDED },
-    { label: 'Others', value: BET_FILTER.OTHERS },
+    { label: 'Casino', value: 1 },
+    { label: 'Sports', value: 2 },
   ];
-
+  const filterOption = [
+    { title: 'Active', value: BET_FILTER.IN_GAME },
+    { title: 'Won', value: BET_FILTER.WON },
+    { title: 'Lost', value: BET_FILTER.LOST },
+    { title: 'Cashed Out', value: BET_FILTER.CASHOUT },
+    { title: 'Refunded', value: BET_FILTER.REFUNDED },
+    { title: 'Others', value: BET_FILTER.OTHERS },
+  ];
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
   const initialEndDate = useMemo(() => dayjs().endOf('day').toDate(), []);
   const [transactionType, setTransactionType] = useState('all');
 
   const dispatch = useDispatch();
   const { loading, transactions, totalPage } = useSelector((state) => state.sportsbook.myBets);
+  const [activeFilter, setActiveFilter] = useState(filterOption[0]);
 
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);
   const [numberOfRecords, setNumberOfRecords] = useState(10);
@@ -94,14 +98,17 @@ const useTransactions = () => {
       ...formattedDates,
       limit: numberOfRecords,
       page,
-      settlementStatus: activeTab,
+      settlementStatus: activeFilter?.value,
       dateFilter: transactionType,
     };
     dispatch(getMyBetsStart(params));
-  }, [date, page, numberOfRecords, activeTab, transactionType, dispatch]);
+  }, [date, page, numberOfRecords, activeTab, activeFilter?.value, transactionType, dispatch]);
 
   return {
     activeTab,
+    activeFilter,
+    setActiveFilter,
+    filterOption,
     transactions,
     totalPage,
     page,

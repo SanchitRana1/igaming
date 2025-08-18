@@ -51,7 +51,6 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
   };
 
   return (
-    // <Card className={`betslip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
     <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
       <Box className="card-header">
         {outcome?.isLive ? (
@@ -111,44 +110,6 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
         </Box>
       </Box>
 
-      {/* 
-      <Box className="text-box">
-        <Typography variant="subtitle1" className="text-1">
-          {`${outcome.outcomeType}` === '1'
-            ? outcome.homeTeam || ''
-            : `${outcome.outcomeType}` === '2'
-              ? outcome.awayTeam || ''
-              : outcome?.outcomeType || ''}
-        </Typography>
-        <Typography variant="subtitle1" className="text-1">
-          {outcome?.marketName || ''}
-        </Typography>
-        <Typography variant="subtitle2" className="text-2">
-          {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
-        </Typography>
-        <Typography variant="subtitle1" className="text-3">
-          {`${outcome?.betStatus}` === '1' && outcome?.status && outcome?.marketStatus === 'active' ? (
-            <>
-              @<OutcomeValue oddValue={outcome?.odds} />
-            </>
-          ) : (
-            <LockIcon />
-          )}
-        </Typography>
-        {oddChanged ? (
-          <Typography variant="subtitle2" className="odd-changed-msg">
-            Odd Changed
-          </Typography>
-        ) : null}
-      </Box> */}
-
-      {/* <IconButton onClick={() => removeOdd(outcomeIndex, outcome)} className="close-btn">
-        Close{' '}
-      </IconButton> */}
-
-      {/* {bet.error ? ( */}
-
-      {/* ) : null} */}
       <Collapse orientation="vertical" in={tabValue === 0} unmountOnExit>
         <BetField addStake={addStake} index={outcomeIndex} bet={outcome} />
       </Collapse>

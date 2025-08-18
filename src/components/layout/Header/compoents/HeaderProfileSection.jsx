@@ -42,30 +42,29 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const { notificationData } = useSelector((state) => state.notifications) || {};
   const notiArray = notificationData?.data || [];
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
-  const prevProgressRef = useRef(vipUser?.progress);
+  const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
 
   useEffect(() => {
-    const prevProgress = prevProgressRef.current;
-    const currentProgress = vipUser?.progress ?? 0;
+    const prevTierLevel = prevTierLevelRef.current;
+    const currentTierLevel = vipUser?.currentVipTier?.levelRank ?? null;
     let timerId = null;
 
-    if (prevProgress >= 99 && currentProgress >= 0) {
+    if (prevTierLevel !== null && currentTierLevel !== null && currentTierLevel > prevTierLevel) {
       setShowProfileAnimation(true);
 
       timerId = setTimeout(() => {
         setShowProfileAnimation(false);
       }, 5000);
     }
-
     // update prev for next run
-    prevProgressRef.current = currentProgress;
+    prevTierLevelRef.current = currentTierLevel;
 
     return () => {
       if (timerId) {
         clearTimeout(timerId);
       }
     };
-  }, [vipUser?.progress]);
+  }, [vipUser?.currentVipTier?.levelRank]);
 
   dayjs.extend(localizedFormat);
   dayjs.extend(utc);
@@ -126,60 +125,68 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
             anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
             classCustomMenu="notification-dropdown-menu"
           >
-            {notiArray &&
-              notiArray.length &&
-              notiArray?.map((menuItem, index) => (
-                <MenuItem
-                  key={menuItem?.notification_id || index}
-                  onClick={() => {
-                    // menuItem?.onClick();
-                    // handleClose(menuItem);
-                    if (!menuItem.is_read) {
+            {notiArray?.length > 0 ? (
+              <>
+                {notiArray.map((menuItem, index) => (
+                  <MenuItem
+                    key={menuItem?.notification_id || index}
+                    onClick={() => {
+                      // menuItem?.onClick();
+                      // handleClose(menuItem);
+                      if (!menuItem.is_read) {
+                        dispatch(
+                          getUpdateNotificationStart({
+                            notificationId: menuItem?.notification_id,
+                            isRead: true,
+                          })
+                        );
+                      }
                       dispatch(
-                        getUpdateNotificationStart({
+                        setNotificationId({
                           notificationId: menuItem?.notification_id,
-                          isRead: true,
                         })
                       );
-                    }
-                    dispatch(
-                      setNotificationId({
-                        notificationId: menuItem?.notification_id,
-                      })
-                    );
-                    navigate('/notifications');
-                    handleClose();
-                  }}
-                  selected={selectedItem?.value === menuItem.value}
-                >
-                  <Box
-                    key={menuItem?.notification_id || index}
-                    className={`notification-box ${!menuItem.is_read ? 'is-read' : ''}`}
+                      navigate('/notifications');
+                      handleClose();
+                    }}
+                    selected={selectedItem?.value === menuItem.value}
                   >
-                    <Box className="icon-box">
-                      <EmailNotificationIcon />
+                    <Box
+                      key={menuItem?.notification_id || index}
+                      className={`notification-box ${!menuItem.is_read ? 'is-read' : ''}`}
+                    >
+                      <Box className="icon-box">
+                        <EmailNotificationIcon />
+                      </Box>
+                      <Box className="text-box">
+                        <Typography variant="h5" className="title-text">
+                          {menuItem.reference_type}
+                        </Typography>
+                        <Typography variant="h6" className="subtitle-text">
+                          {menuItem.notification_message}
+                        </Typography>
+                        <Typography component="span" className="time-text">
+                          {menuItem.created_at
+                            ? dayjs.utc(menuItem.created_at).local().format('YYYY-MM-DD hh:mm A')
+                            : 'Invalid Date'}
+                        </Typography>
+                      </Box>
                     </Box>
-                    <Box className="text-box">
-                      <Typography variant="h5" className="title-text">
-                        {menuItem.reference_type}
-                      </Typography>
-                      <Typography variant="h6" className="subtitle-text">
-                        {menuItem.notification_message}
-                      </Typography>
-                      <Typography component="span" className="time-text">
-                        {menuItem.created_at
-                          ? dayjs.utc(menuItem.created_at).local().format('YYYY-MM-DD hh:mm A')
-                          : 'Invalid Date'}
-                      </Typography>
-                    </Box>
-                  </Box>
-                </MenuItem>
-              ))}
-            <Box className="bottom-btn-box">
-              <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate}>
-                View All
-              </CustomButton>
-            </Box>
+                  </MenuItem>
+                ))}
+                <Box className="bottom-btn-box">
+                  <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate}>
+                    View All
+                  </CustomButton>
+                </Box>
+              </>
+            ) : (
+              <MenuItem disabled>
+                <Typography sx={{ textAlign: 'center', width: '100%', minHeight: '50px', paddingTop: '10px' }}>
+                  {t('noNotifications')}
+                </Typography>
+              </MenuItem>
+            )}
           </CustomMenu>
         </Box>
       ) : null}

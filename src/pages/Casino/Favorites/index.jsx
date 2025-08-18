@@ -63,42 +63,47 @@ const Favorites = () => {
 
             <Box className="games-grid-wrap">
               <Box className="games-grid-box">
-                {loading
-                  ? null
-                  : // gamesLoader
-                    favGames?.length
-                    ? favGames?.map((game, index) => (
-                        <motion.div
-                          key={game.casinoGameId || `game-${index}`}
-                          initial="initial"
-                          animate="animate"
-                          variants={cardAnimation}
-                          transition={{
-                            duration: 0.5,
-                            ease: 'easeOut',
-                            delay: index * 0.1,
-                          }}
-                        >
-                          <CustomGameCard
-                            gameImgSrc={game?.CasinoGame?.thumbnailUrl?.s1 || game?.CasinoGame?.thumbnailUrl}
-                            game={game}
-                            handleFavouriteGame={handleFavouriteGame}
-                            onGamePlayRedirect={onGamePlayRedirect}
-                            isLoggedIn={isLoggedIn}
-                          />
-                        </motion.div>
-                      ))
-                    : null}
+                {loading ? null : favGames?.length > 0 ? ( // gamesLoader
+                  favGames?.map((game, index) => (
+                    <motion.div
+                      key={game.casinoGameId || `game-${index}`}
+                      initial="initial"
+                      animate="animate"
+                      variants={cardAnimation}
+                      transition={{
+                        duration: 0.5,
+                        ease: 'easeOut',
+                        delay: index * 0.1,
+                      }}
+                    >
+                      <CustomGameCard
+                        gameImgSrc={game?.CasinoGame?.thumbnailUrl?.s1 || game?.CasinoGame?.thumbnailUrl}
+                        game={game}
+                        handleFavouriteGame={handleFavouriteGame}
+                        onGamePlayRedirect={onGamePlayRedirect}
+                        isLoggedIn={isLoggedIn}
+                      />
+                    </motion.div>
+                  ))
+                ) : (
+                  <Typography sx={{ textAlign: 'center', width: '100%', py: 5, gridColumn: '1 / -1' }}>
+                    {t('noFavorites')}
+                  </Typography>
+                )}
               </Box>
 
-              <Box className="load-more-btn-box">
-                <Typography component="span" className="display-text">
-                  {`Displaying ${count} of ${totalCount} games`}
-                </Typography>
-                <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>
-                  Load More
-                </CustomButton>
-              </Box>
+              {favGames?.length > 0 && (
+                <Box className="load-more-btn-box">
+                  <Typography component="span" className="display-text">
+                    {`Displaying ${count} of ${totalCount} games`}
+                  </Typography>
+                  {count < totalCount && (
+                    <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>
+                      Load More
+                    </CustomButton>
+                  )}
+                </Box>
+              )}
             </Box>
 
             <ProvidersSliderSection />

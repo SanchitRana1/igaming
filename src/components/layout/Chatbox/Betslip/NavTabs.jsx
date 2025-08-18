@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import CustomButtonTabs from '../../../Common_UI/CustomButtonTabs/CustomButtonTabs';
 
-const NavTabs = ({ value, handleTabChange, isLoggedIn }) => {
+const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
   const bets = useSelector(
     (state) => state.sportsbook.betslip.bets,
     (oldBets, newBets) => oldBets?.length === newBets.length
@@ -15,13 +15,24 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn }) => {
     }
   }, [bets.length, handleTabChange, isSingleBet]);
 
+  const tabs =
+    selectedTab === 'betSlip'
+      ? [
+          { label: 'Single', value: 0 },
+          { label: 'Multi', value: 1, disabled: isSingleBet },
+        ]
+      : selectedTab === 'myBets'
+        ? [...(isLoggedIn ? [{ label: 'Open', value: 2, disabled: !isSingleBet }] : [])]
+        : [];
+
   return (
     <CustomButtonTabs
-      tabs={[
-        { label: 'Single', value: 0 },
-        { label: 'Multi', value: 1, disabled: isSingleBet },
-        ...(isLoggedIn ? [{ label: 'Open', value: 2, disabled: !isSingleBet }] : []),
-      ]}
+      // tabs={[
+      //   { label: 'Single', value: 0 },
+      //   { label: 'Multi', value: 1, disabled: isSingleBet },
+      //   ...(isLoggedIn ? [{ label: 'Open', value: 2, disabled: !isSingleBet }] : []),
+      // ]}
+      tabs={tabs}
       defaultValue={value}
       onChange={handleTabChange}
       useButtonTabs
