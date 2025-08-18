@@ -20,7 +20,7 @@ const useTransactions = () => {
     { label: 'Lost', value: BET_FILTER.LOST },
     { label: 'Cashed Out', value: BET_FILTER.CASHOUT },
     { label: 'Refunded', value: BET_FILTER.REFUNDED },
-    { label: 'Others', value: BET_FILTER.OTHERS },
+    // { label: 'Others', value: BET_FILTER.OTHERS },
   ];
 
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
