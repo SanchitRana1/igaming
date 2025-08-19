@@ -44,14 +44,16 @@ const Landing = () => {
   const dispatch = useDispatch();
   const { vipUser } = useSelector((state) => state.vip);
   const [btag] = useState(getQueryParam('btag'));
+  const [cxd] = useState(getQueryParam('cxd'));
+
   const { loginData: userInfo } = useSelector((state) => state.auth);
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   useEffect(() => {
-    if (btag && !isLoggedIn) openSignUpPopup();
+    if ((btag || cxd) && !isLoggedIn) openSignUpPopup();
     if (isLoggedIn) {
       dispatch(fetchVipUserStart());
     }
-  }, [btag, isLoggedIn, vipUser?.progress]);
+  }, [btag, cxd, isLoggedIn, vipUser?.progress]);
 
   useEffect(() => {
     if (!casinoGames) {
