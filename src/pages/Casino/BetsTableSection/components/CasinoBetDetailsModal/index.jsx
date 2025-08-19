@@ -16,6 +16,7 @@ import CustomButton from '../../../../../components/Common_UI/CustomButton/Custo
 import CasinoBetDetailsModalWrapper from './style';
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 // import { formatCurrencyWithComma } from '../../../../../helpers/helper';
+import CopyToClipboard from '../../../../../components/UI-kit/CustomCopy';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
@@ -68,6 +69,19 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
             </Box>
           </Box>
         </Box>
+
+        {bet?.roundId && (
+          <Box sx={{ textAlign: 'center', my: 1 }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}
+            >
+              Bet ID: {bet?.roundId}
+              <CopyToClipboard data={bet?.roundId} message="Bet ID Copied" />
+            </Typography>
+          </Box>
+        )}
 
         <Box className="bet-details-statistics-box">
           <Box className="text-box">
