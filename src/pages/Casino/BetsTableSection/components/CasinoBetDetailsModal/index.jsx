@@ -19,6 +19,7 @@ import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/C
 import CopyIcon from '../../../../../assets/icons/Copy';
 // import { formatCurrencyWithComma } from '../../../../../helpers/helper';
 import CopyToClipboard from '../../../../../components/UI-kit/CustomCopy';
+import CasinoBetDetailsModalWrapper from './style';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
