@@ -8,6 +8,7 @@ import Decimal from 'decimal.js-light';
 import dayjs from 'dayjs';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { startCase } from 'lodash';
 // import { t } from 'i18next';
 import { t } from 'i18next';
 import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
@@ -61,16 +62,16 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
         <Box className="bet-details-wrap">
           <Box className="bet-details-box">
             <Box className="game-card-box">
-              <CustomGameCard noPlayBtn />
+              <CustomGameCard gameImgSrc={bet?.thumbnailUrl} noPlayBtn />
             </Box>
 
             <Box className="text-box">
               <Box className="inner-text-box">
                 <Typography variant="h5" className="game-name-text">
-                  Game Name
+                  {startCase(bet?.gameName?.en)}
                 </Typography>
                 <Typography variant="h6" className="game-provider-text">
-                  Game Provider
+                  {startCase(bet?.subCategoryName?.en)}
                 </Typography>
               </Box>
 
