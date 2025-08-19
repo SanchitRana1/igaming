@@ -114,7 +114,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
     '.MuiDialog-container': {
       '.MuiDialog-paper': {
         height: '100%',
-        maxHeight: theme.spacing(48),
+        maxHeight: theme.spacing(46),
 
         '.MuiDialogTitle-root': {
           backgroundColor: 'transparent !important',
