@@ -12,6 +12,7 @@ const CustomAccordion = ({
   accordionContent,
   count,
   expandIcon = <ChevronDownIcon />,
+  className,
 }) => {
   console.log();
 
@@ -27,7 +28,13 @@ const CustomAccordion = ({
   // };
 
   return (
-    <AccordionWrapper expanded={expanded} onChange={onChange} disabled={disabled} elevation={0} className="accordion">
+    <AccordionWrapper
+      expanded={expanded}
+      onChange={onChange}
+      disabled={disabled}
+      elevation={0}
+      className={`accordion ${className}`}
+    >
       <AccordionSummary
         expandIcon={expandIcon}
         aria-controls={`${panelId}-content`}

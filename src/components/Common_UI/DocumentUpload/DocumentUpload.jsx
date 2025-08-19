@@ -1,8 +1,8 @@
 import React from 'react';
-import './DocumentUploadStyle.scss';
 import { Box, InputLabel, styled, Typography } from '@mui/material';
 import CustomButton from '../CustomButton/CustomButton';
 import CloudUploadIcon from '../../../assets/icons/Cloud-Upload';
+import DocumentUploadWrapper from './style';
 
 const VisuallyHiddenInput = styled('input')({
   clip: 'rect(0 0 0 0)',
@@ -16,7 +16,18 @@ const VisuallyHiddenInput = styled('input')({
   width: 1,
 });
 
-const DocumentUpload = ({ onFilesSelected, id, inputLabel, btnText, required, helperText, errorText, helperTextClass, errorTextClass, classInputLabelText }) => {
+const DocumentUpload = ({
+  onFilesSelected,
+  id,
+  inputLabel,
+  btnText,
+  required,
+  helperText,
+  errorText,
+  helperTextClass,
+  errorTextClass,
+  classInputLabelText,
+}) => {
   const [previews, setPreviews] = React.useState([]);
   const [isUploaded, setIsUploaded] = React.useState(false);
 
@@ -40,45 +51,53 @@ const DocumentUpload = ({ onFilesSelected, id, inputLabel, btnText, required, he
   const requireString = '*';
 
   return (
-    <Box className="document-upload-wrap">
-      {inputLabel && (
-        <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
-          {inputLabel}
-          {required && (
-            <Typography component="span" className="required-text">
-              {requireString}
+    <DocumentUploadWrapper className="document-upload-wrapper">
+      <Box className="document-upload-wrap">
+        {inputLabel && (
+          <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
+            {inputLabel}
+            {required && (
+              <Typography component="span" className="required-text">
+                {requireString}
+              </Typography>
+            )}
+          </InputLabel>
+        )}
+
+        <Box className="document-upload-box">
+          <CustomButton
+            buttonType="primary"
+            component="label"
+            className={`document-upload-btn ${isUploaded ? 'hidden-opacity' : ''}`}
+          >
+            <Box className="icon-box">
+              <CloudUploadIcon />
+            </Box>
+            <Typography component="span" className="text">
+              {btnText}
             </Typography>
-          )}
-        </InputLabel>
-      )}
+            <VisuallyHiddenInput type="file" onChange={handleFileChange} multiple accept="image/*" />
+          </CustomButton>
 
-      <Box className="document-upload-box">
-        <CustomButton
-          buttonType="primary"
-          component="label"
-          className={`document-upload-btn ${isUploaded ? 'hidden-opacity' : ''}`}
-        >
-          <Box className="icon-box">
-            <CloudUploadIcon />
+          <Box className="document-preview-box">
+            {previews.map((src, index) => (
+              <img key={src} src={src} alt={`preview-${index}`} />
+            ))}
           </Box>
-          <Typography component="span" className="text">{btnText}</Typography>
-          <VisuallyHiddenInput type="file" onChange={handleFileChange} multiple accept="image/*" />
-        </CustomButton>
-
-        <Box className="document-preview-box">
-          {previews.map((src, index) => (
-            <img
-              key={src}
-              src={src}
-              alt={`preview-${index}`}
-            />
-          ))}
         </Box>
-      </Box>
 
-      {helperText && <Typography component="span" className={`helper-text ${helperTextClass}`}>{helperText}</Typography>}
-      {errorText && <Typography component="span" className={`error-text ${errorTextClass}`}>{errorText}</Typography>}
-    </Box>
+        {helperText && (
+          <Typography component="span" className={`helper-text ${helperTextClass}`}>
+            {helperText}
+          </Typography>
+        )}
+        {errorText && (
+          <Typography component="span" className={`error-text ${errorTextClass}`}>
+            {errorText}
+          </Typography>
+        )}
+      </Box>
+    </DocumentUploadWrapper>
   );
 };
 

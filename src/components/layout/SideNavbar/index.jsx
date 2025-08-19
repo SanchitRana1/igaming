@@ -25,8 +25,8 @@ import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import PromotionsDropdown from './components/PromotionsDropdown';
 
 const slideVariants = {
-  hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.2 } },
-  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
+  hidden: { opacity: 0, transition: { duration: 0.5, delay: 0 } },
+  visible: { opacity: 1, transition: { duration: 0.5, delay: 0 } },
 };
 
 const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' }) => {
@@ -337,7 +337,6 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                 {sideNavBarContent?.secondaryLinkContent.map((link, index) => (
                   <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
-                    {/* <NavLink to={link.route} className="nav-link"> */}
                     <Box
                       className="nav-link"
                       onClick={(e) => {
@@ -368,7 +367,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       ) : null}
                     </Box>
 
-                    {/* </NavLink> */}
+                    {/* <NavLink to={link.route} className="nav-link">
+                    </NavLink> */}
                   </Box>
                 ))}
               </Box>
