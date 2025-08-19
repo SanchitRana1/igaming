@@ -32,6 +32,7 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
         fontFamily: "'Lexend', serif",
         color: theme.palette.white.main,
         fontSize: theme.spacing(0.875),
+        fontWeight: 500,
         lineHeight: 1.4,
         display: 'flex',
         justifyContent: 'flex-start',
@@ -69,6 +70,7 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
           fontFamily: "'Lexend', serif",
           color: 'var(--item-color)',
           fontSize: theme.spacing(0.875),
+          fontWeight: 500,
           lineHeight: 1.4,
         },
 

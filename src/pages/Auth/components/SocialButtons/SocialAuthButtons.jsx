@@ -48,7 +48,7 @@ const SocialAuthButtons = ({ login = false }) => {
   return (
     <AuthFormWrapper>
       <Box className="social-auth-buttons-box">
-        <Grid container spacing={1}>
+        <Grid container spacing={0.5}>
           {buttonsList?.map((buttons) => (
             <Grid item xs={6} us={6} key={uuidv4()}>
               <CustomButton

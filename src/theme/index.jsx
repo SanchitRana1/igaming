@@ -212,7 +212,7 @@ const theme = createTheme({
       xxl: 1536,
 
       customModal_sm: 546,
-      customModal_md: 780,
+      customModal_md: 800,
     },
   },
   layoutComponent: {

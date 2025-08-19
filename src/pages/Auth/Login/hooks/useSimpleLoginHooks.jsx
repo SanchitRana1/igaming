@@ -3,7 +3,8 @@ import { loginStart, setLoginData, setModalContent } from '@reduxSaga/auth/auth.
 
 const useSimpleLoginHooks = () => {
   const dispatch = useDispatch();
-  const { loading, loginData, metamaskAddress } = useSelector((state) => state.auth);
+  const { loading, loginData, metamaskAddress, modalContent } = useSelector((state) => state.auth); // get modalContent from redux
+
   const handleLoginSubmit = (values) => {
     const encodePassword = (password) => {
       if (typeof window !== 'undefined') {
@@ -17,6 +18,7 @@ const useSimpleLoginHooks = () => {
     };
     dispatch(loginStart(payload));
   };
+
   const changeModal = (content) => {
     dispatch(setModalContent(content));
   };
@@ -28,6 +30,7 @@ const useSimpleLoginHooks = () => {
     metamaskAddress,
     changeModal,
     setLoginData,
+    activeModal: modalContent, // expose active modal
   };
 };
 

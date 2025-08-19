@@ -1,6 +1,8 @@
 import React from 'react';
-import { Box } from '@mui/material';
+import { Box, Button } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import useStepHook from './hooks/useStepHook';
+import useSignupHook from './hooks/useSignupHook';
 import AuthStep from './components/AuthStep';
 import AuthFormWrapper from '../style';
 // import { useTranslation } from 'react-i18next';
@@ -12,6 +14,9 @@ import AuthFormWrapper from '../style';
 const stepComponents = [AuthStep];
 
 const Signup = () => {
+  const { t } = useTranslation();
+  const { changeModal, activeModal } = useSignupHook();
+
   const { step, handleNext, handleBack } = useStepHook();
   const CurrentStep = stepComponents[step - 1];
   // const { t } = useTranslation();
@@ -19,6 +24,15 @@ const Signup = () => {
   return (
     <AuthFormWrapper>
       <Box className="auth-form-box auth-register-form-box">
+        <Box className="form-switch-box">
+          <Button onClick={() => changeModal('Login')} className={activeModal === 'Login' ? 'active' : ''}>
+            {t('login')}
+          </Button>
+          <Button onClick={() => changeModal('Register')} className={activeModal === 'Register' ? 'active' : ''}>
+            {t('registerAccount')}
+          </Button>
+        </Box>
+
         <>
           {/* <Box className="form-stepper-progress-bar-box">
             {totalSteps.map((_, index) => (

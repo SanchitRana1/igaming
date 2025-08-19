@@ -2,6 +2,10 @@ import { Box, styled } from '@mui/material';
 
 const AuthFormWrapper = styled(Box)(({ theme }) => ({
   '.auth-form-box': {
+    '.custom-input-field-box': {
+      marginBottom: theme.spacing(1),
+    },
+
     '.text-box': {
       margin: theme.spacing(0.75, 0),
     },
@@ -30,7 +34,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
     },
 
     '.btn-box': {
-      margin: `${theme.spacing(1.5)} auto`,
+      margin: `${theme.spacing(0)} auto ${theme.spacing(1)} `,
     },
 
     '.or-text-box': {
@@ -39,7 +43,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       alignItems: 'center',
       gap: theme.spacing(0.75),
       overflow: 'hidden',
-      margin: `${theme.spacing(1.5)} auto`,
+      margin: `${theme.spacing(1)} auto`,
 
       '.text': {
         color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
@@ -56,25 +60,49 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
+    // '.form-switch-box': {
+    //   display: 'flex',
+    //   justifyContent: 'center',
+    //   alignItems: 'center',
+    //   flexDirection: 'row',
+    //   flexWrap: 'wrap',
+    //   marginTop: theme.spacing(0.5),
+
+    //   '.label-text': {
+    //     color: theme.palette.white.main,
+    //     fontSize: theme.spacing(0.875),
+    //     fontWeight: 400,
+    //     lineHeight: 1.4,
+    //     textAlign: 'center',
+    //     padding: `${theme.spacing(1.125, 0)} auto !important`,
+    //   },
+
+    //   '.base-btn': {
+    //     textTransform: 'none !important',
+    //   },
+    // },
+
     '.form-switch-box': {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      marginTop: theme.spacing(0.5),
+      marginBottom: theme.spacing(1),
 
-      '.label-text': {
-        color: theme.palette.white.main,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 400,
-        lineHeight: 1.4,
-        textAlign: 'center',
-        padding: `${theme.spacing(1.125, 0)} auto !important`,
-      },
+      button: {
+        width: '100%',
+        borderBottom: `2px solid rgba(${theme.palette.white.mainOpacity}, 0.2)`,
+        borderRadius: theme.spacing(0),
+        color: `rgba(${theme.palette.white.mainOpacity}, 0.5)`,
+        fontSize: theme.spacing(1),
+        fontWeight: '700',
+        lineHeight: 1.5,
+        textTransform: 'capitalize',
+        padding: theme.spacing(0.5),
 
-      '.base-btn': {
-        textTransform: 'none !important',
+        '&.active': {
+          borderColor: theme.palette.primary.main,
+          color: theme.palette.white.main,
+        },
       },
     },
 
@@ -121,6 +149,38 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       },
       '.MuiCheckbox-root.Mui-checked': {
         color: `theme.palette.secondary.main !important`,
+      },
+    },
+
+    '.MuiAccordion-root.referral-code-accordion': {
+      borderTop: `1px solid ${theme.palette.tertiary.main}`,
+      borderBottom: `1px solid ${theme.palette.tertiary.main}`,
+      borderRadius: `${theme.spacing(0)} !important`,
+      margin: theme.spacing(0, 0, 1),
+
+      '.accordion-header': {
+        minHeight: theme.spacing(2.5),
+        backgroundColor: 'transparent',
+        padding: theme.spacing(0.5, 0),
+
+        '.MuiAccordionSummary-content': {
+          '.title-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 700,
+            lineHeight: 1.4,
+            marginBottom: theme.spacing(0),
+          },
+        },
+      },
+
+      '.accordion-body': {
+        borderTop: theme.spacing(0),
+        padding: theme.spacing(0, 0, 0.5, 0),
+
+        '.custom-input-field-box': {
+          marginBottom: theme.spacing(0),
+        },
       },
     },
   },
@@ -214,7 +274,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
   },
 
   '.social-auth-buttons-box': {
-    margin: `${theme.spacing(1.5)} auto`,
+    margin: `${theme.spacing(1)} auto`,
 
     '.base-btn': {
       minHeight: `${theme.spacing(3.5)} !important`,

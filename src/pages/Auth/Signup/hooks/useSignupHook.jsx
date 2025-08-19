@@ -5,7 +5,7 @@ import { getQueryParam } from '../../../../helpers/helper';
 
 const useSignupHook = () => {
   const dispatch = useDispatch();
-  const { signupLoading, basicFormData, signupData, isLoggedIn } = useSelector((state) => state.auth);
+  const { signupLoading, basicFormData, signupData, isLoggedIn, modalContent } = useSelector((state) => state.auth); // get modalContent
   const [captcha, setCaptcha] = useState(null);
   const [resetCaptchaTrigger, setResetCaptchaTrigger] = useState(false);
   const [btag] = useState(getQueryParam('btag'));
@@ -117,6 +117,7 @@ const useSignupHook = () => {
     error,
     setError,
     success,
+    activeModal: modalContent, // expose active modal
   };
 };
 
