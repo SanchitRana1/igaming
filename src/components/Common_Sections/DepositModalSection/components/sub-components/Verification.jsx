@@ -18,7 +18,7 @@ const Tip = ({ userData }) => {
     email: userData?.email || '',
     firstName: userData?.firstName || '',
     lastName: userData?.lastName || '',
-    gender: userData?.gender || '',
+    // gender: userData?.gender || '',
     // dateOfBirth: userData?.dateOfBirth ? dayjs(userData?.dateOfBirth) : null,
     dateOfBirth: userData?.dateOfBirth || '',
     address: userData?.address || '',
@@ -41,7 +41,7 @@ const Tip = ({ userData }) => {
 
   const {
     renderCountryData,
-    renderGenderList,
+    // renderGenderList,
     handleEmailVerify,
     sendVerifyEmailLoader,
     t,
@@ -154,7 +154,7 @@ const Tip = ({ userData }) => {
                   // onBlur={onBlur}
                 />
               </Grid>
-              <Grid item md={6} us={12}>
+              {/* <Grid item md={6} us={12}>
                 <CustomTextField
                   inputType="selectField"
                   inputLabel={t('gender')}
@@ -166,7 +166,7 @@ const Tip = ({ userData }) => {
                   placeholder="Select Gender"
                   required
                 />
-              </Grid>
+              </Grid> */}
 
               <Grid item md={6} us={12}>
                 <CustomTextField
@@ -176,7 +176,7 @@ const Tip = ({ userData }) => {
                   // value={formData?.dateOfBirth}
                   value={formData?.dateOfBirth ? dayjs(formData.dateOfBirth) : null}
                   onChange={(date) => {
-                    console.log(date);
+                    // console.log(date);
                     handleChangeDetails('dateOfBirth', date ? date?.toISOString() : '');
                   }}
                   placeholder={t('enterText', { name: t('dateOfBirth') })}
