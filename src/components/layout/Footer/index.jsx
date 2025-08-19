@@ -1,5 +1,6 @@
-import React from // useState
-'react';
+import React, {
+  useState, // useState
+} from 'react';
 import { Box, Typography, useTheme } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import CurrenciesSection from '@component/Common_Sections/CurrenciesSection';
@@ -7,9 +8,10 @@ import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon
 import footerTextContent from './constant/index';
 import useFooterContent from './hooks/useFooterContent';
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
-import FooterWrapper from './style';
 import useLanguageSelectorHooks from '../SideNavbar/hooks/useLanguageSelectorHooks';
 import { defaultLanguage } from '../LanguageSelector/constant';
+import CasinoBetDetailsModal from '../../../pages/Casino/BetsTableSection/components/CasinoBetDetailsModal';
+import FooterWrapper from './style';
 
 const Footer = () => {
   const theme = useTheme();
@@ -28,6 +30,32 @@ const Footer = () => {
     languageChangeHandler,
     selectedLanguageIndex,
   } = useLanguageSelectorHooks();
+
+  const [open, setOpen] = useState(false);
+
+  // Example bet object (mock data for testing)
+  const mockBet = {
+    username: 'JohnDoe',
+    vipImageUrl: '/vip.png',
+    gameName: { en: 'Crazy Time' },
+    betInfo: [
+      {
+        actionType: 'BET',
+        amount: 100,
+        currencySymbol: '/inr.png',
+        createdAt: new Date(),
+      },
+      {
+        actionType: 'WIN',
+        amount: 250,
+        currencySymbol: '/inr.png',
+        createdAt: new Date(),
+      },
+    ],
+    gamesubcategoryid: 101,
+    casinogameid: 505,
+  };
+
   return (
     <FooterWrapper theme={theme} className="footer-wrapper">
       <Box className="footer-section">
@@ -134,6 +162,12 @@ const Footer = () => {
           </Box>
         </Box>
       </Box>
+
+      <button type="button" onClick={() => setOpen(true)}>
+        Show Casino Bet Details
+      </button>
+
+      {open && <CasinoBetDetailsModal open={open} onClose={() => setOpen(false)} bet={mockBet} />}
     </FooterWrapper>
   );
 };

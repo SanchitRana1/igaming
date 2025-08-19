@@ -16,7 +16,7 @@ const pt = {
   password: 'Senha',
   orContinueWith: 'Ou continue com',
   dontHaveAccount: 'Não tem uma conta?',
-  registerAccount: 'Registrar uma conta',
+  registerAccount: 'Registrar',
   recoverPassword: 'Recuperar senha',
   maxCharactersAllow: 'Máx {{number}} Os caracteres permitem',
   minCharactersAllow: 'Min {{number}} Os caracteres permitem',
@@ -43,7 +43,7 @@ const pt = {
   logoutSuccessfully: 'Logout com sucesso',
   captch: 'Captcha',
   termsAndConditionsText:
-    'Concordo com a coleta de informações em cookies, concordo com a política de privacidade e com os termos de uso, o jogo não é proibido pelas minhas autoridades locais e tenho pelo menos 18 anos.',
+    'Aceito cookies, política de privacidade, termos de uso, legalidade de jogos de azar e confirmo que tenho mais de 18 anos.',
   unAuthorized: 'Você não é autorizado, faça o login novamente.',
   alreadyExist: '{{name}} já existe',
   resolveAboveErrorFirst: 'Resolva o erro acima primeiro antes de continuar.',
