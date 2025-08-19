@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Divider, Stack, Typography } from '@mui/material';
+import { Box, Button, Divider, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Form, Formik } from 'formik';
 import CustomErrorComponent from '@component/Common_UI/ErrorComponent/CustomErrorComponent';
@@ -12,12 +12,21 @@ import SocialAuthButtons from '../components/SocialButtons/SocialAuthButtons';
 import AuthFormWrapper from '../style';
 
 const Login = () => {
-  const { handleLoginSubmit, changeModal, loading, error } = useSimpleLoginHooks();
   const { t } = useTranslation();
+  const { handleLoginSubmit, changeModal, activeModal, loading, error } = useSimpleLoginHooks();
 
   return (
     <AuthFormWrapper>
       <Box className="auth-form-box auth-login-form-box">
+        <Box className="form-switch-box">
+          <Button onClick={() => changeModal('Login')} className={activeModal === 'Login' ? 'active' : ''}>
+            {t('login')}
+          </Button>
+          <Button onClick={() => changeModal('Register')} className={activeModal === 'Register' ? 'active' : ''}>
+            {t('registerAccount')}
+          </Button>
+        </Box>
+
         <Formik
           enableReinitialize
           initialValues={initialValues}
@@ -83,14 +92,14 @@ const Login = () => {
             </CustomButton>
           </Stack>
 
-          <Stack className="form-switch-box">
+          {/* <Stack className="form-switch-box">
             <Typography component="p" className="label-text">
               {t('dontHaveAccount')}
             </Typography>
             <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('Register')}>
               {t('registerAccount')}
             </CustomButton>
-          </Stack>
+          </Stack> */}
         </Box>
       </Box>
     </AuthFormWrapper>

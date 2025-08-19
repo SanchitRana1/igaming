@@ -64,6 +64,13 @@ const CustomTextField = ({
   switchLabel,
   switchChecked,
   labelPlacement,
+  onKeyDown,
+  // dateField
+  disablePast,
+  disableFuture,
+  views,
+  maxDate,
+  minDate,
   classCustomInputFieldBox,
   classCustomTextField,
   classCustomDateField,
@@ -73,13 +80,6 @@ const CustomTextField = ({
   classInputLabelText,
   classCustomSwitchField,
   classCustomSwitchInput,
-  onKeyDown,
-  // dateField
-  disablePast,
-  disableFuture,
-  views,
-  maxDate,
-  minDate,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 

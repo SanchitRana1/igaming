@@ -110,9 +110,12 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
     },
   },
 
-  '&.login-modal-dialog': {
+  '&.login-modal-dialog, &.register-modal-dialog': {
     '.MuiDialog-container': {
       '.MuiDialog-paper': {
+        height: '100%',
+        maxHeight: theme.spacing(46),
+
         '.MuiDialogTitle-root': {
           backgroundColor: 'transparent !important',
         },
@@ -195,9 +198,12 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
       },
     },
 
-    '&.login-modal-dialog': {
+    '&.login-modal-dialog, &.register-modal-dialog': {
       '.MuiDialog-container': {
         '.MuiDialog-paper': {
+          height: 'unset',
+          maxHeight: 'unset',
+
           '.dialog-auth-bg-img': {
             maxWidth: theme.spacing(15),
             gap: theme.spacing(1.5),
@@ -217,7 +223,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('sm')]: {
-    '&.login-modal-dialog': {
+    '&.login-modal-dialog, &.register-modal-dialog': {
       '.MuiDialog-container': {
         '.MuiDialog-paper': {
           '.dialog-auth-bg-img': {

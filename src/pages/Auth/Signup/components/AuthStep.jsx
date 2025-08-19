@@ -6,6 +6,7 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
 import CustomErrorComponent from '@component/Common_UI/ErrorComponent/CustomErrorComponent';
+import CustomAccordion from '@component/Common_UI/CustomAccordion/CustomAccordion';
 import SocialAuthButtons from '../../components/SocialButtons/SocialAuthButtons';
 import { initialValues, userSignupSchema } from '../schema';
 import useSignupHook from '../hooks/useSignupHook';
@@ -14,8 +15,7 @@ import AuthFormWrapper from '../../style';
 
 const AuthStep = () => {
   const { t } = useTranslation();
-  const { handleSignupSubmit, signupLoading, changeModal, setCaptcha, resetCaptchaTrigger, error, setError } =
-    useSignupHook();
+  const { handleSignupSubmit, signupLoading, setCaptcha, resetCaptchaTrigger, error, setError } = useSignupHook();
   return (
     <AuthFormWrapper>
       <Formik initialValues={initialValues} validationSchema={userSignupSchema} onSubmit={handleSignupSubmit}>
@@ -36,6 +36,7 @@ const AuthStep = () => {
               tabIndex={-1}
               aria-hidden="true"
             />
+
             <Box>
               <CustomTextField
                 inputType="textField"
@@ -52,6 +53,7 @@ const AuthStep = () => {
                 helperText={error?.userNameExist && t('alreadyExist', { name: t('username') })}
                 required
               />
+
               <CustomTextField
                 inputType="textField"
                 placeholder={t('enterText', { name: t('email') })}
@@ -72,6 +74,7 @@ const AuthStep = () => {
                 helperText={error?.emailExist && t('alreadyExist', { name: t('email') })}
                 required
               />
+
               <CustomTextField
                 inputType="passwordField"
                 placeholder={t('enterText', { name: t('password') })}
@@ -84,21 +87,28 @@ const AuthStep = () => {
               />
 
               <CustomTextField
-                inputType="textField"
-                placeholder={t('enterText', { name: t('referralCode') })}
-                inputLabel={`${t('referralCode')} (Optional)`}
-                name="referralCode"
-                value={values?.referralCode}
-                onChange={handleChange}
-                onBlur={handleBlur}
-              />
-              <CustomTextField
                 inputType="checkboxField"
                 name="termsAndCondition"
                 value={values?.termsAndCondition}
                 onChange={handleChange}
                 checkboxLabel={t('termsAndConditionsText')}
                 onBlur={handleBlur}
+              />
+
+              <CustomAccordion
+                className="referral-code-accordion"
+                titleText={`${t('referralCode')} (Optional)`}
+                accordionContent={
+                  <CustomTextField
+                    inputType="textField"
+                    placeholder={t('enterText', { name: t('referralCode') })}
+                    // inputLabel={`${t('referralCode')} (Optional)`}
+                    name="referralCode"
+                    value={values?.referralCode}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                  />
+                }
               />
 
               <Stack sx={{ justifyContent: 'center', alignItems: 'center' }}>
@@ -122,7 +132,7 @@ const AuthStep = () => {
             </Box>
             <SocialAuthButtons />
 
-            <Box className="auth-form-box">
+            {/* <Box className="auth-form-box">
               <Stack className="form-switch-box">
                 <Typography component="p" className="label-text">
                   {t('alreadyHaveAccount')}
@@ -131,7 +141,7 @@ const AuthStep = () => {
                   {t('login')}
                 </CustomButton>
               </Stack>
-            </Box>
+            </Box> */}
           </Form>
         )}
       </Formik>

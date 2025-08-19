@@ -5,6 +5,7 @@ import HomeIcon from '@assets/icons/Home';
 import HeartStrokeIcon from '@assets/icons/Heart-Stroke';
 import RecentlyPlayedIcon from '@/assets/icons/Recently-Played';
 import AffiliateIcon from '@assets/icons/Affiliate';
+import RankingIcon from '@assets/icons/Ranking';
 // import RocketIcon from '@assets/icons/Rocket';
 // import ChallengeIcon from '@assets/icons/Challenge';
 import DiamondIcon from '@assets/icons/Diamond';
@@ -17,14 +18,14 @@ import BaccaratIcon from '@assets/icons/Baccarat';
 import RouletteIcon from '@assets/icons/Roulette';
 import ProviderIcon from '@assets/icons/Provider';
 import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
-import GiftBoxIcon from '../../../assets/icons/Gift-Box';
-import CrownVIPIcon from '../../../assets/icons/Crown-VIP';
-import TrophyIcon from '../../../assets/icons/Trophy';
-import RaceIcon from '../../../assets/icons/Race';
-import ShareIcon from '../../../assets/icons/Share';
-// import BetIcon from '../../../assets/icons/Bet';
-import SettingIcon from '../../../assets/icons/Setting';
-import TransactionIcon from '../../../assets/icons/Transaction';
+import GiftBoxIcon from '@assets/icons/Gift-Box';
+import CrownVIPIcon from '@assets/icons/Crown-VIP';
+import TrophyIcon from '@assets/icons/Trophy';
+import RaceIcon from '@assets/icons/Race';
+import ShareIcon from '@assets/icons/Share';
+// import BetIcon from '@assets/icons/Bet';
+import SettingIcon from '@assets/icons/Setting';
+import TransactionIcon from '@assets/icons/Transaction';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-coin.webp',
@@ -46,6 +47,7 @@ const sideNavBarContent = {
     // { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
     { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
     { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
+    { linkIcon: <RankingIcon />, linkText: 'Leaderboard', route: '/leaderboard' },
   ],
 
   gamesLinkContent: [

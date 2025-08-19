@@ -21,7 +21,7 @@ const en = {
   orContinueWith: 'Or continue with',
   dontHaveAccount: 'Don’t have an account?',
   SignUpWith: 'Sign up with',
-  registerAccount: 'Register an Account',
+  registerAccount: 'Register',
   recoverPassword: 'Recover Password',
   maxCharactersAllow: 'Max {{number}} characters Allow',
   minCharactersAllow: 'Min {{number}} characters Allow',
@@ -59,8 +59,7 @@ const en = {
   logout: 'Logout',
   logoutSuccessfully: 'Logged out successfully',
   captch: 'Captcha',
-  termsAndConditionsText:
-    "I agree to the collection of information in cookies, I agree with Privacy Policy and with Terms of Use, Gambling isn't forbidden by my local authorities and I'm at least 18 years old.",
+  termsAndConditionsText: 'I accept cookies, privacy policy, terms of use, gambling legality, and confirm I’m 18+.',
   unAuthorized: 'You are unauthorized, please log in again.',
   alreadyExist: '{{name}} is already exist',
   resolveAboveErrorFirst: 'Resolve the above error first before continue.',

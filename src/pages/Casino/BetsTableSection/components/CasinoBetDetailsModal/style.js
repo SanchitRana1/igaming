@@ -9,64 +9,142 @@ const CasinoBetDetailsModalWrapper = styled(Box)(({ theme }) => ({
     gap: theme.spacing(1),
 
     '.bet-details-box': {
+      '--game-card-width': theme.spacing(6),
+      '--content-gap': theme.spacing(1),
       flexGrow: '1',
       display: 'flex',
       justifyContent: 'flex-start',
-      alignItems: 'center',
-      gap: theme.spacing(0.75),
+      gap: 'var(--content-gap)',
+      overflow: 'hidden',
+
+      '.game-card-box': {
+        width: 'var(--game-card-width)',
+        maxWidth: 'var(--game-card-width)',
+      },
 
       '.text-box': {
-        '.title-text': {
-          color: theme.palette.white.main,
-          fontSize: theme.spacing(1),
-          fontWeight: 500,
-          lineHeight: 1.4,
+        width: 'calc(100% - var(--game-card-width) - var(--content-gap))',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.75),
+
+        '.inner-text-box': {
+          width: '100%',
           display: 'flex',
-          justifyContent: 'flex-start',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: theme.spacing(0.5),
-        },
+          flexDirection: 'column',
+          gap: theme.spacing(0.25),
 
-        '.level-chip': {
-          backgroundColor: theme.palette.indigoRainbow.main,
-          borderRadius: theme.spacing(0.25),
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: theme.spacing(0.375),
-          padding: theme.spacing(0.125, 0.375),
-
-          img: {
-            width: theme.spacing(1.25),
-            height: theme.spacing(1.25),
-            objectFit: 'contain',
-            objectPosition: 'center',
-          },
-        },
-
-        '.level-text': {
-          color: theme.palette.white.main,
-          fontSize: theme.spacing(0.75),
-          fontWeight: 500,
-          lineHeight: 1.1,
-          display: 'flex',
-          justifyContent: 'flex-start',
-          alignItems: 'center',
-          gap: theme.spacing(0.5),
-
-          'svg, img': {
-            width: theme.spacing(0.875),
-            height: theme.spacing(0.875),
+          '&:last-child': {
+            marginTop: 'auto',
           },
 
-          svg: {
-            fill: theme.palette.white.main,
+          '.game-name-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(1),
+            fontWeight: 500,
+            lineHeight: 1.4,
           },
 
-          img: {
-            objectFit: 'contain',
-            objectPosition: 'center',
+          '.game-provider-text': {
+            color: theme.palette.coolGrey.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 500,
+            lineHeight: 1.4,
+          },
+
+          '.bet-text, .bet-id-text': {
+            color: theme.palette.coolGrey.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 500,
+            lineHeight: 1.4,
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: theme.spacing(0.25),
+            marginTop: theme.spacing(0.25),
+
+            '.date-time-text, .id-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 500,
+              lineHeight: 1.4,
+            },
+
+            '.id-text': {
+              display: 'flex',
+              alignItems: 'center',
+              gap: theme.spacing(0.25),
+              overflow: 'hidden',
+
+              'span.MuiTypography-root': {
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.875),
+                fontWeight: 500,
+                lineHeight: 1.4,
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+                overflow: 'hidden',
+              },
+
+              '.icon-base-btn': {
+                width: `${theme.spacing(1.5)} !important`,
+                minWidth: `${theme.spacing(1.5)} !important`,
+                height: `${theme.spacing(1.5)} !important`,
+                padding: `${theme.spacing(0.25)} !important`,
+
+                svg: {
+                  width: `${theme.spacing(0.75)} !important`,
+                  height: `${theme.spacing(0.75)} !important`,
+                },
+              },
+            },
+          },
+
+          '.level-chip': {
+            backgroundColor: theme.palette.indigoRainbow.main,
+            borderRadius: theme.spacing(0.25),
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 500,
+            lineHeight: 1.4,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: theme.spacing(0.375),
+            padding: theme.spacing(0.125, 0.375),
+
+            img: {
+              width: theme.spacing(1.125),
+              height: theme.spacing(1.125),
+              objectFit: 'contain',
+              objectPosition: 'center',
+            },
+          },
+
+          '.level-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.75),
+            fontWeight: 500,
+            lineHeight: 1.1,
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+
+            'svg, img': {
+              width: theme.spacing(0.875),
+              height: theme.spacing(0.875),
+            },
+
+            svg: {
+              fill: theme.palette.white.main,
+            },
+
+            img: {
+              objectFit: 'contain',
+              objectPosition: 'center',
+            },
           },
         },
       },

@@ -64,6 +64,7 @@ export const ROUTE_PATHS = Object.freeze({
   TWITCH: '/twitch-auth',
   VIEW_ALL_PAGE: '/casino/view-all/:categoryId',
   RESPONSIBLE_GAMBLING: '/responsible-gambling',
+  LEADERBOARD: '/leaderboard',
 });
 
 export const SPORT_ROUTES = Object.freeze({

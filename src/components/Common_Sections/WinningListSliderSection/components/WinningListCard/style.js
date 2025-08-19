@@ -1,69 +1,69 @@
 import { Box, styled } from '@mui/material';
 
 const WinningListCardWrapper = styled(Box)(({ theme }) => ({
-  "&.winning-list-card": {
+  '&.winning-list-card': {
     backgroundColor: theme.palette.oxfordBlue.main,
     borderRadius: theme.spacing(0.625),
-    overflow: "hidden",
+    overflow: 'hidden',
     margin: theme.spacing(0),
-    position: "relative",
-    transition: "200ms all ease-in-out",
+    position: 'relative',
+    transition: '200ms all ease-in-out',
 
-    ".img-box": {
-      width: "100%",
+    '.img-box': {
+      width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
       borderRadius: 'inherit',
-      aspectRatio: "1/1",
+      aspectRatio: '1/1',
       lineHeight: 0,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
 
-      "img": {
-        width: "100%",
-        height: "100%",
+      img: {
+        width: '100%',
+        height: '100%',
         borderRadius: 'inherit',
-        objectFit: "cover",
-        objectPosition: "center",
-      }
+        objectFit: 'cover',
+        objectPosition: 'center',
+      },
     },
 
-    ".text-box": {
+    '.text-box': {
       marginTop: theme.spacing(0.5),
 
       '.user-name-text': {
         color: theme.palette.white.main,
         fontSize: theme.spacing(0.75),
-        fontWeight: 400,
-        textAlign: "center",
-        whiteSpace: "nowrap",
-        textOverflow: "ellipsis",
-        overflow: "hidden",
-      },
-      
-      '.amount-text': {
-        color: theme.palette.success.main,
-        fontSize: theme.spacing(0.75),
         fontWeight: 500,
-        textAlign: "center",
-        whiteSpace: "nowrap",
-        textOverflow: "ellipsis",
-        overflow: "hidden",
-      }
-    }
+        textAlign: 'center',
+        whiteSpace: 'nowrap',
+        textOverflow: 'ellipsis',
+        overflow: 'hidden',
+      },
+
+      '.amount-text': {
+        color: theme.palette.success.light,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 700,
+        textAlign: 'center',
+        whiteSpace: 'nowrap',
+        textOverflow: 'ellipsis',
+        overflow: 'hidden',
+      },
+    },
   },
 
   [theme.breakpoints.down('md')]: {
-    "&.winning-list-card": {
+    '&.winning-list-card': {
       borderRadius: theme.spacing(0.5),
-    }
+    },
   },
-  
+
   [theme.breakpoints.down('xs')]: {
-    "&.winning-list-card": {
+    '&.winning-list-card': {
       borderRadius: theme.spacing(0.25),
-    }
-  }
+    },
+  },
 }));
 
 export default WinningListCardWrapper;
