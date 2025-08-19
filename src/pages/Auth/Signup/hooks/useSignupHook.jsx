@@ -9,6 +9,8 @@ const useSignupHook = () => {
   const [captcha, setCaptcha] = useState(null);
   const [resetCaptchaTrigger, setResetCaptchaTrigger] = useState(false);
   const [btag] = useState(getQueryParam('btag'));
+  const [cxd] = useState(getQueryParam('cxd'));
+
   const [error, setError] = useState({
     captchaError: false,
     isCaptchaNotValidated: false,
@@ -45,6 +47,7 @@ const useSignupHook = () => {
     const payload = {
       ...values,
       ...(btag ? { btag } : {}),
+      ...(cxd ? { cxd } : {}),
       password: encodePassword(values?.password),
       captcha,
       ...basicFormData,
