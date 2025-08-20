@@ -1,6 +1,6 @@
 /* eslint-disable template-curly-spacing */
-import React, { useState } from 'react';
-import { Badge, Box, useTheme } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { Badge, Box, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import Betslip from './Betslip';
 import BetIcon from '../../../assets/icons/Bet';
@@ -16,12 +16,26 @@ const menuItems = [
 
 const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { bets } = useSelector((state) => state.sportsbook.betslip);
   const [selectedItem, setSelectedItem] = useState(menuItems[0]);
 
   const handleMenuClick = (item) => {
     console.log('Selected menu item:', item);
   };
+
+  // Apply/remove overflow hidden on body when mobile + chatbox open
+  useEffect(() => {
+    if (isMobile && isChatBoxOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobile, isChatBoxOpen]);
 
   return (
     <BetSlipWrapper theme={theme} className={`bet-slip-section ${isChatBoxOpen ? 'bet-slip-open' : ''}`}>

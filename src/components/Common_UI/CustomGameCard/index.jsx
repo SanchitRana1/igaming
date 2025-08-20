@@ -38,9 +38,6 @@ const CustomGameCard = ({
     <GameCardWrapper
       className="game-card"
       onClick={() => onGamePlayRedirect(game)}
-      sx={{
-        pointerEvents: noPlayBtn ? 'none' : 'auto',
-      }}
     >
       <Box className="game-img-box">
         <img src={gameImgSrc || '../../../../public/assets/images/stock-images/default-game-img.webp'} alt="Game" />

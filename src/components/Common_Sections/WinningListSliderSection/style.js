@@ -34,10 +34,27 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
                   minWidth: '0',
                   flex: '0 0 var(--embla-slide-number)',
                   padding: '0 var(--embla-slide-gap)',
+                  transition: '500ms all ease-in-out',
                 },
               },
             },
           },
+
+          '.fade-in-animation': {
+            animation: 'fadeInAnimation 500ms ease-in-out',
+
+            '@keyframes fadeInAnimation': {
+              '0%': {
+                opacity: 0,
+                transform: 'translateX(-100%)',
+              },
+
+              '50%': {
+                opacity: 1,
+                transform: 'translateY(0)',
+              },
+            },
+          }
         },
       },
     },

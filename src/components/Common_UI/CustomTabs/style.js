@@ -89,8 +89,9 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
       '.MuiTabs-flexContainer': {
         gap: theme.spacing(0.5),
       },
-
+      
       '.MuiTabs-scroller': {
+        borderRadius: theme.spacing(1.25),
         zIndex: 0,
 
         '.MuiTabs-indicator': {
@@ -157,6 +158,8 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.MuiTabs-scroller': {
+          borderRadius: theme.spacing(0),
+
           '.MuiTabs-indicator': {
             borderRadius: theme.spacing(0),
             // background: 'none',
@@ -222,11 +225,10 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
     '.tabs-box': {
       '.MuiTabs-root': {
         minHeight: theme.spacing(2.5),
-        borderRadius: theme.spacing(1.25),
+        borderRadius: theme.spacing(1.5),
 
         '.MuiButtonBase-root.MuiTab-root': {
-          minHeight: theme.spacing(2.8),
-          borderRadius: theme.spacing(1),
+          minHeight: theme.spacing(2.5),
           padding: theme.spacing(0.25, 0.875),
         },
       },

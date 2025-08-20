@@ -54,7 +54,7 @@ const CustomTabPanel = ({ children, value, index, ...other }) => (
     {...other}
   >
     {value === index && (
-      <motion.div
+      <motion.Box
         initial={{
           scale: 0.9,
           opacity: 0,
@@ -80,7 +80,7 @@ const CustomTabPanel = ({ children, value, index, ...other }) => (
         }}
       >
         {children}
-      </motion.div>
+      </motion.Box>
     )}
   </Box>
 );
@@ -100,7 +100,8 @@ const CustomTabs = ({
   onChange,
   useButtonTabs,
   tabPanels,
-  allowScrollButtonsMobile,
+  scrollButtons = false,
+  allowScrollButtonsMobile = false,
   defaultValue,
   disabled,
   iconPosition = 'start',
@@ -128,7 +129,7 @@ const CustomTabs = ({
           value={value}
           onChange={handleChange}
           variant={variant}
-          scrollButtons
+          scrollButtons={scrollButtons}
           allowScrollButtonsMobile={allowScrollButtonsMobile}
           aria-label="scrollable tabs"
           orientation={orientation}

@@ -245,15 +245,6 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    '.MuiFormControl-root.custom-text-field.search-field': {
-      '.MuiInputBase-input': {
-        fontWeight: 800,
-        '&::placeholder': {
-          fontWeight: 800,
-        },
-      },
-    },
-
     // DATE PICKER STYLE
     '.MuiStack-root': {
       overflow: 'unset',

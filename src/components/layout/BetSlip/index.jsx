@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Badge, Box, Divider, Typography, useTheme } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { Badge, Box, Divider, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -17,7 +17,7 @@ const menuItems = [
 
 const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
   const theme = useTheme();
-
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [selectedItem, setSelectedItem] = useState(menuItems[0]);
   const { bets } = useSelector((state) => state.sportsbook.betslip);
 
@@ -36,6 +36,19 @@ const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
   const handleClickBetSlipSidebarOpen = () => {
     setIsBetSlipSidebarOpen(!isBetSlipSidebarOpen);
   };
+
+  // Apply/remove overflow hidden on body when mobile + chatbox open
+  useEffect(() => {
+    if (isMobile && isChatBoxOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobile, isChatBoxOpen]);
 
   return (
     <BetSlipWrapper theme={theme} className={`bet-slip-section ${isBetSlipSidebarOpen ? 'bet-slip-open' : ''}`}>

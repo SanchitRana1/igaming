@@ -5,6 +5,10 @@ const LeaderboardWrapper = styled(Box)(({ theme }) => ({
 
   '.leaderboard-page-wrap': {
     '.leaderboard-section': {
+      width: '100%',
+      maxWidth: theme.layoutComponent.containerWidth,
+      margin: `${theme.spacing(0)} auto`,
+      
       '.leaderboard-wrap': {
         '.leaderboard-box': {},
       },

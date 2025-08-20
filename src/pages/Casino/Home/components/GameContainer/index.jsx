@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import './GamePlay.scss';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import CloseXIcon from '@assets/icons/Close-X';
 import categoryIcons from '@page/ViewAll/constant';
@@ -20,6 +19,7 @@ import useLandingHooks from '../../../../Home/hooks/useLandingHooks';
 import GamesSliderSection from '../../../../../components/Common_Sections/GamesSliderSection';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../../../utils/constants';
 import BetsTableSection from '../../../BetsTableSection';
+import GameContainerWrapper from './style';
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -199,7 +199,7 @@ const GameContainer = () => {
   //     )
   //   }
   return (
-    <>
+    <GameContainerWrapper className="game-container-wrapper">
       <Box className="game-container" id="game-container">
         {loading ||
           (!iframeLoaded && (
@@ -282,7 +282,7 @@ const GameContainer = () => {
       />
 
       <BetsTableSection />
-    </>
+    </GameContainerWrapper>
   );
 };
 

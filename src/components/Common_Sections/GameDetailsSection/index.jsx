@@ -9,8 +9,8 @@ import ChevronUpIcon from '../../../assets/icons/Chevron-Up';
 import GameDetailsWrapper from './style';
 
 const GameDetailsSection = ({ nowPlayingGame }) => {
-  const [isClose, setIsClose] = useState(true);
   const theme = useTheme();
+  const [isClose, setIsClose] = useState(true);
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const handleClick = () => {
     setIsClose((prev) => !prev);

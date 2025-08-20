@@ -11,7 +11,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
   position: 'fixed',
   top: theme.spacing(0),
   left: theme.spacing(0),
-  transition: '200ms all ease-in-out',
+  transition: '500ms all ease-in-out',
 
   '.sidenavbar-wrap': {
     height: 'inherit',
@@ -108,7 +108,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             alignItems: 'center',
             cursor: 'pointer',
             padding: theme.spacing(0),
-            transition: '200ms all ease-in-out',
+            transition: '500ms all ease-in-out',
 
             '.icon-box': {
               width: theme.spacing(2.75),
@@ -119,13 +119,13 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               alignItems: 'center',
               zIndex: 1,
               padding: theme.spacing(0.75),
-              transition: '200ms all ease-in-out',
+              transition: '500ms all ease-in-out',
 
               svg: {
                 width: theme.spacing(1),
                 height: theme.spacing(1),
                 fill: 'var(--nav-link-color)',
-                transition: '200ms all ease-in-out',
+                transition: '500ms all ease-in-out',
               },
 
               img: {
@@ -145,7 +145,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               display: 'block',
               overflow: 'hidden',
               paddingRight: theme.spacing(0.75),
-              transition: '200ms all ease-in-out',
+              transition: '500ms all ease-in-out',
             },
 
             '&:hover': {
@@ -413,11 +413,52 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         cursor: 'pointer',
         gap: theme.spacing(0.125),
       },
+
+      '.search-field-wrapper': {
+        width: '100%',
+
+        '.custom-input-field-box': {
+          '.MuiFormControl-root': {
+            '.MuiInputBase-root': {
+              backgroundColor: `${theme.palette.indigoRainbow.main} !important`,
+              borderRadius: `${theme.spacing(0.5)} !important`,
+
+              '.MuiInputBase-input': {
+                minHeight: `${theme.spacing(2.75)} !important`,
+
+                '&::placeholder': {
+                  color: `${theme.palette.white.main} !important`,
+                },
+
+                '&::-ms-input-placeholder': {
+                  color: `${theme.palette.white.main} !important`,
+                },
+              },
+
+              '.MuiInputAdornment-root': {
+                '.icon-box': {
+                  width: `${theme.spacing(2.75)} !important`,
+                  minWidth: `${theme.spacing(2.75)} !important`,
+                  
+                  svg: {
+                    fill: `${theme.palette.white.main} !important`,
+                  }
+                }
+              },
+
+              '.MuiOutlinedInput-notchedOutline': {
+                borderColor: `${theme.palette.indigoRainbow.main} !important`,
+              },
+            },
+          },
+        },
+      }
     },
   },
 
   '&.sidenavbar-open': {
     maxWidth: theme.layoutComponent.sideNavBarWidthExpand,
+    transition: '500ms all ease-in-out',
 
     '.sidenavbar-wrap': {
       '.sidenavbar-body': {
@@ -509,7 +550,7 @@ const ResponsiveMenuButtonWrapper = styled(Box)(({ theme }) => ({
   position: 'fixed',
   top: theme.spacing(0),
   left: theme.spacing(0),
-  transition: '200ms all ease-in-out',
+  transition: '500ms all ease-in-out',
 
   [theme.breakpoints.down('xl')]: {
     display: 'flex',

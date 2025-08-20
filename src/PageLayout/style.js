@@ -10,7 +10,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
     flexDirection: 'column',
     paddingTop: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
     paddingLeft: theme.layoutComponent.sideNavBarWidth,
-    transition: '200ms all ease-in-out',
+    transition: '500ms all ease-in-out',
 
     '.page-wrapper-inner': {
       width: '100%',
@@ -41,6 +41,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
 
     '&.sidenavbar-open': {
       paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
+      transition: '500ms all ease-in-out',
 
       '.page-heading-wrapper': {
         '.page-heading-section': {

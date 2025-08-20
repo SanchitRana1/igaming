@@ -76,7 +76,7 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
                     <Box className="embla__container">
                       {/* {sports?.sportsGames?.map((sportCard, index) => ( */}
                       {/* {topSportMatches?.[0]?.matches?.map((matchDetails, index) => (
-                        <motion.div
+                        <motion.Box
                           key={matchDetails?.matchId || index}
                           className="embla__slide"
                           initial={cardAnimation.initial}
@@ -108,7 +108,7 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
                             // betStatus={betStatus}
                             matchScore={matchDetails?.score}
                           />
-                        </motion.div>
+                        </motion.Box>
                       ))} */}
                       {topLiveMatches?.map((tournament) => {
                         const matchTitle = tournament?.tournamentName?.[i18n.language];
