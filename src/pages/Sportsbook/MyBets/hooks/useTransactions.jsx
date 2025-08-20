@@ -88,14 +88,14 @@ const useTransactions = () => {
   // }, [activeTab]);
 
   useEffect(() => {
-    if (!validateDate(date.fromDate) || !validateDate(date.toDate)) return;
+    // if (!validateDate(date.fromDate) || !validateDate(date.toDate)) return;
 
-    const formattedDates = {
-      fromDate: dayjs(date.fromDate).local().format('YYYY-MM-DD HH:mm:ss'),
-      toDate: dayjs(date.toDate).local().format('YYYY-MM-DD HH:mm:ss'),
-    };
+    // const formattedDates = {
+    //   fromDate: dayjs(date.fromDate).local().format('YYYY-MM-DD HH:mm:ss'),
+    //   toDate: dayjs(date.toDate).local().format('YYYY-MM-DD HH:mm:ss'),
+    // };
     const params = {
-      ...formattedDates,
+      // ...formattedDates,
       limit: numberOfRecords,
       page,
       settlementStatus: activeFilter?.value,

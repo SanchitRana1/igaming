@@ -92,9 +92,12 @@ const BetsCard = ({
           transaction?.Bets?.map((bet) => (
             <Box className="bet-wrap">
               <Divider className="heading-text">{bet?.Market?.marketName?.[i18n.language]}</Divider>
-              <Typography variant="h5" className="heading-text">
-                {bet?.Sport?.sportName[i18n.language]}
-              </Typography>
+              <Box className="icon">
+                <img src={transaction?.Bets[0]?.Sport?.iconUrl} alt="Currency" />{' '}
+                <Typography variant="h5" className="heading-text">
+                  {bet?.Sport?.sportName[i18n.language]}
+                </Typography>
+              </Box>
               <Typography variant="h5" className="heading-text">
                 {/* {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(transaction.createdAt).format('h:mm A')}`} */}
                 {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(bet?.Match?.matchDate).format('h:mm A')}`}
