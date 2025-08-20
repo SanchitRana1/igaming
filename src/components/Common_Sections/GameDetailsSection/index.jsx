@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import i18next from 'i18next';
+import { startCase } from 'lodash';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -28,7 +29,7 @@ const GameDetailsSection = ({ nowPlayingGame }) => {
             <Box className="text-content-wrap">
               <Box className="btn-wrap">
                 <Typography variant="h6" className="game-name">
-                  {nowPlayingGame?.name[i18next?.language]}
+                  {startCase(nowPlayingGame?.name[i18next?.language])}
                 </Typography>
                 <Box className="btn-box">
                   {(!isMobile || !isClose) && (
