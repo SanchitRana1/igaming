@@ -5,6 +5,7 @@ import Parser from 'html-react-parser';
 import i18next from 'i18next';
 import Decimal from 'decimal.js-light';
 import { PREVENT_SYMBOLS } from '@utils/constants';
+import dayjs from 'dayjs';
 import notify from './notify.helpers';
 import { playAudio } from '../utils/audioUtils';
 // import { playAudio } from '../utils/audioUtils';
@@ -229,4 +230,11 @@ export const formatCurrencyWithComma = (value) => {
 
   const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return decimalPart ? `$ ${formattedInteger}.${decimalPart} USD` : `$ ${formattedInteger} USD`;
+};
+
+export const formattedDate = (matchDate) => {
+  const now = dayjs();
+  const match = dayjs(matchDate);
+  const base = match.format('MMM DD, hh:mm A');
+  return match.isAfter(now) ? `${base} (${match.fromNow()})` : base;
 };
