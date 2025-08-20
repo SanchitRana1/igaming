@@ -62,7 +62,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   const [activeTab, setActiveTab] = useState(0);
   const [showCurrencyModal, setShowCurrencyModal] = useState(true);
   const [depositCurrency, setDepositCurrency] = useState('SOL');
-  const [withdrawCurrency, setWithdrawCurrency] = useState('USDT');
+  const [withdrawCurrency, setWithdrawCurrency] = useState('SOL');
   const [withdrawNetworkCurrency, setNetworkWithdrawCurrency] = useState('');
 
   const [networkOptions, setNetworkOptions] = useState([]);
@@ -183,52 +183,55 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     }
   };
 
-  const debouncedGetActualAmount = useCallback(
-    debounce((amount, currentValues) => {
-      getActualAmount('', { ...currentValues, withdrawalAmount: amount });
-    }, 500),
-    [getActualAmount]
+  const debouncedGetActualAmount = debounce((amount, currentValues) => {
+    getActualAmount('', { ...currentValues, withdrawalAmount: amount });
+  }, 500);
+
+  const getNetworkOptionsByCurrencyCode = useCallback(
+    (currencyCode) => {
+      const selected = allCurrencyTypes?.find((c) => c.code === currencyCode);
+      return (
+        selected?.CurrencyNetworks?.map(({ name, code, symbol }) => ({
+          label: name,
+          value: code,
+          icon: symbol,
+        })) || []
+      );
+    },
+    [allCurrencyTypes]
   );
 
-  const getNetworkOptionsByCurrencyCode = (currencyCode) => {
-    const selected = allCurrencyTypes?.find((c) => c.code === currencyCode);
-    return (
-      selected?.CurrencyNetworks?.map(({ name, code, symbol }) => ({
-        label: name,
-        value: code,
-        icon: symbol,
-      })) || []
-    );
-  };
-
   // fetching initial values for Deposit and withdraw
-  const handleTransactionInit = ({ currency, type, setOptions, onceFlag }) => {
-    if (currency !== 'USDT' || !allCurrencyTypes?.length || currentRef !== type || onceFlags.current[onceFlag]) return;
+  const handleTransactionInit = useCallback(
+    ({ currency, type, setOptions, onceFlag }) => {
+      if (currency !== 'SOL' || !allCurrencyTypes?.length || currentRef !== type || onceFlags.current[onceFlag]) return;
 
-    const networks = getNetworkOptionsByCurrencyCode(currency);
-    const ethNetwork = networks.find((item) => item.label.toLowerCase().includes('ethereum'));
+      const networks = getNetworkOptionsByCurrencyCode(currency);
+      const ethNetwork = networks.find((item) => item.label.toLowerCase().includes('ethereum'));
 
-    if (!networks || !ethNetwork?.value) return;
+      if (!networks || !ethNetwork?.value) return;
 
-    setOptions(networks);
+      setOptions(networks);
 
-    dispatch(getTransactionLimitStart({ currencyCode: ethNetwork.value, type }));
-    if (type === 'deposit') {
-      dispatch(depositStart({ currencyCode: ethNetwork.value }));
-    }
+      dispatch(getTransactionLimitStart({ currencyCode: ethNetwork.value, type }));
+      if (type === 'deposit') {
+        dispatch(depositStart({ currencyCode: ethNetwork.value }));
+      }
 
-    const withdrawAmount = Number(ethNetwork?.[0]?.totalAmount || 0);
-    if (type === 'withdraw' && withdrawAmount > 0) {
-      dispatch(
-        getAvailableAmountConvetedStart({
-          from_currency: ethNetwork?.[0]?.value || currency,
-          amount: Number(ethNetwork?.[0]?.totalAmount || 0),
-          to_currency: 'USD',
-        })
-      );
-    }
-    onceFlags.current[onceFlag] = true;
-  };
+      const withdrawAmount = Number(ethNetwork?.[0]?.totalAmount || 0);
+      if (type === 'withdraw' && withdrawAmount > 0) {
+        dispatch(
+          getAvailableAmountConvetedStart({
+            from_currency: ethNetwork?.[0]?.value || currency,
+            amount: withdrawAmount,
+            to_currency: 'USD',
+          })
+        );
+      }
+      onceFlags.current[onceFlag] = true;
+    },
+    [allCurrencyTypes, currentRef, dispatch, getNetworkOptionsByCurrencyCode]
+  );
 
   useEffect(() => {
     if (currentRef === 'withdraw') {
@@ -247,7 +250,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
         onceFlag: 'deposit',
       });
     }
-  }, [depositCurrency, withdrawCurrency, allCurrencyTypes, currentRef]);
+  }, [depositCurrency, withdrawCurrency, allCurrencyTypes, currentRef, handleTransactionInit]);
 
   useEffect(() => {
     const otherFlag = currentRef === 'deposit' ? 'withdraw' : 'deposit';
@@ -256,6 +259,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
 
   const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
     if (currencyCode === selectedCurrency) return;
+    dispatch(resetDeposit());
     const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currencyCode);
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
@@ -266,13 +270,16 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
-    dispatch(
-      getAvailableAmountConvetedStart({
-        from_currency: filteredNetworks?.[0]?.value || currencyCode,
-        amount: Number(filteredWallets?.[0]?.totalAmount || 0),
-        to_currency: 'USD',
-      })
-    );
+    const walletAmount = Number(filteredWallets?.[0]?.totalAmount || 0);
+    if (walletAmount > 0) {
+      dispatch(
+        getAvailableAmountConvetedStart({
+          from_currency: filteredNetworks?.[0]?.value || currencyCode,
+          amount: walletAmount,
+          to_currency: 'USD',
+        })
+      );
+    }
     if (values?.withdrawalAmount > 0 && currencyCode) {
       dispatch(
         getEstimationFeesStart({

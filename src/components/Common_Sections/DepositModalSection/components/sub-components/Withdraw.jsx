@@ -47,14 +47,28 @@ const Withdraw = ({ handleClose }) => {
     withdrawRequestLoading,
     validateAddressLoading,
   } = usePaymentTransactionsHooks({ handleClose, getCoutry, currentRef: 'withdraw' });
+  useEffect(() => {
+    if (currencyOptions?.length > 0) {
+      const solOption = currencyOptions.find((option) => option.value === 'SOL');
+      if (solOption) {
+        if (!withdrawCurrency || withdrawCurrency === 'SOL') {
+          if (!withdrawCurrency) {
+            setWithdrawCurrency('SOL');
+          }
+          const mockSetFieldValue = () => {};
+          handleWithdrawCurrency('SOL', mockSetFieldValue, { cryptoCurrencyCode: 'SOL', networkCode: '' });
+        }
+      }
+    }
+  }, [currencyOptions, withdrawCurrency, setWithdrawCurrency, handleWithdrawCurrency]);
 
   const initialValues = {
-    cryptoCurrencyCode: withdrawCurrency || '',
+    cryptoCurrencyCode: withdrawCurrency || 'SOL',
     // cryptoCurrencyCode: '',
     networkCode:
-      withdrawCurrency === 'USDT'
-        ? withdrawNetworkOptions.find((item) => item.label.toLowerCase().includes('ethereum'))?.value
-        : '',
+      withdrawNetworkOptions?.find((item) => item.label.toLowerCase().includes('ethereum'))?.value ||
+      withdrawNetworkOptions?.[0]?.value ||
+      '',
     // networkCode: '',
     withdrawalAddress: '',
     withdrawalAmount: '',

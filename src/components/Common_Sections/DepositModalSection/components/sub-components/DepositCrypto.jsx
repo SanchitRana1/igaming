@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { QRCodeSVG } from 'qrcode.react';
@@ -39,11 +39,11 @@ const DepositCrypto = ({ handleClose }) => {
   const depositInitialValues = {
     // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',
-    currencyCode: depositCurrency || '',
+    currencyCode: depositCurrency || 'SOL',
     networkCode:
-      depositCurrency === 'USDT'
-        ? networkOptions?.find((item) => item.label.toLowerCase().includes('ethereum'))?.value
-        : '',
+      networkOptions?.find((item) => item.value && item.label.toLowerCase().includes('sol'))?.value ||
+      networkOptions?.[0]?.value ||
+      '',
     // networkCode: '',
   };
 
@@ -52,6 +52,15 @@ const DepositCrypto = ({ handleClose }) => {
   const handleChipClick = (e) => {
     currencyDropdownRef.current?.openMenu(e);
   };
+  useEffect(() => {
+    if (currencyOptions?.length > 0 && depositCurrency === 'SOL' && !payAddress) {
+      const solOption = currencyOptions.find((option) => option.value === 'SOL');
+      if (solOption) {
+        const mockSetFieldValue = () => {};
+        handleCurrency('SOL', { currencyCode: 'SOL', networkCode: '' }, mockSetFieldValue);
+      }
+    }
+  }, [currencyOptions, depositCurrency, payAddress, handleCurrency]);
 
   const handleCopyToClipboard = (text) => {
     if (copyToClipboard(text)) {
