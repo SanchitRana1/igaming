@@ -125,6 +125,16 @@ const BetsCardWrapper = styled(Card)(({ theme }) => ({
         },
       },
       '.bet-wrap': {
+        '.icon': {
+          display: 'flex',
+          alignItems: 'center',
+          gap: theme.spacing(0.5), // space between img and text
+          img: {
+            width: theme.spacing(0.875), // set image size
+            height: theme.spacing(0.875),
+            objectFit: 'contain',
+          },
+        },
         '.heading-text': {
           color: theme.palette.white.main,
           fontSize: theme.spacing(0.875),

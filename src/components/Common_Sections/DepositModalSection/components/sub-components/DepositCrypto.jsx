@@ -277,9 +277,8 @@ const DepositCrypto = ({ handleClose }) => {
                           style={{ color: 'inherit', cursor: 'pointer' }}
                           className="text bold"
                         >
-                          {transactionLimit?.currency_from === 'usdterc20'
-                            ? 'USDT ERC 20'
-                            : transactionLimit?.currency_from.toUpperCase()}
+                          {values?.currencyCode?.toUpperCase()}{' '}
+                          {values?.networkCode.replace(values?.currencyCode, '').trim()?.toUpperCase()}
                         </Typography>{' '}
                         to this deposit address. Transfers below
                         <Typography
@@ -296,10 +295,8 @@ const DepositCrypto = ({ handleClose }) => {
                             return formatCurrency(transactionLimit?.min_amount, isUsdCurrency ? 2 : undefined);
                           })()}
                         </Typography>{' '}
-                        {transactionLimit?.currency_from === 'usdterc20'
-                          ? 'USDT ERC 20'
-                          : transactionLimit?.currency_from.toUpperCase()}{' '}
-                        ( $
+                        {values?.currencyCode?.toUpperCase()}{' '}
+                        {values?.networkCode.replace(values?.currencyCode, '').trim()?.toUpperCase()} ( $
                         <Typography
                           variant="body1"
                           component="span"
