@@ -1,8 +1,9 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Box } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import { useDispatch } from 'react-redux';
 import BetIcon from '../../../assets/icons/Bet';
 import useTransactions from './hooks/useTransactions';
 import TransactionRow from './TransactionRow';
@@ -10,6 +11,7 @@ import TransactionRow from './TransactionRow';
 import CustomPagination from '../../../components/Common_UI/CustomPagination/CustomPagination';
 import MyBetsWrapper from './style';
 import MyBets from '../../Casino/BetsTableSection/components/MyBets';
+import { getAllCasinoBetsStart } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
 
 const MyBetsSection = () => {
   const {
@@ -27,6 +29,8 @@ const MyBetsSection = () => {
     date,
     setDate,
   } = useTransactions();
+
+  const dispatch = useDispatch();
 
   const linkTabPanels = useMemo(
     () =>
@@ -48,6 +52,13 @@ const MyBetsSection = () => {
       })),
     [linkTabs, date, setDate]
   );
+
+  useEffect(() => {
+    if (activeTab === 1) {
+      // Fetch MyBets data
+      dispatch(getAllCasinoBetsStart({ page, limit: 10, isPage: 'mybet' }));
+    }
+  }, [activeTab]);
 
   return (
     <MyBetsWrapper className="my-bets-wrapper">

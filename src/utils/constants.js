@@ -120,6 +120,7 @@ export const BET_FILTER = {
   CANCELLED: 'cancelled',
   REFUNDED: 'refund',
   OTHERS: 'others',
+  SETTLED: 'settled',
 };
 
 export const BET_STATUS = {
