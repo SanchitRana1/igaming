@@ -20,11 +20,12 @@ const useTransactions = () => {
   ];
   const filterOption = [
     { title: 'Active', value: BET_FILTER.IN_GAME },
-    { title: 'Won', value: BET_FILTER.WON },
-    { title: 'Lost', value: BET_FILTER.LOST },
-    { title: 'Cashed Out', value: BET_FILTER.CASHOUT },
-    { title: 'Refunded', value: BET_FILTER.REFUNDED },
-    { title: 'Others', value: BET_FILTER.OTHERS },
+    { title: 'Settled', value: BET_FILTER.SETTLED },
+    // { title: 'Won', value: BET_FILTER.WON },
+    // { title: 'Lost', value: BET_FILTER.LOST },
+    // { title: 'Cashed Out', value: BET_FILTER.CASHOUT },
+    // { title: 'Refunded', value: BET_FILTER.REFUNDED },
+    // { title: 'Others', value: BET_FILTER.OTHERS },
   ];
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
   const initialEndDate = useMemo(() => dayjs().endOf('day').toDate(), []);

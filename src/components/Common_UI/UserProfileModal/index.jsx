@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Avatar, Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import ProfileImg from '@stock-images/profile-img.webp';
@@ -13,10 +13,12 @@ import DollarCircleIcon from '../../../assets/icons/Dollar-Circle';
 import UserProfileModalWrapper from './style';
 import { fetchBetPlayerInfoStart } from '../../../redux-saga/user/user.redux';
 import { formatCurrencyWithComma } from '../../../helpers/helper';
+import TipTabContent from '../../Common_Sections/DepositModalSection/components/TipTabContent';
 
 const UserProfileModal = ({ open, onClose, userId }) => {
   const dispatch = useDispatch();
   const { betPlayerInfoLoading, betPlayerInfo } = useSelector((state) => state?.user);
+  const [showTipTab, setShowTipTab] = useState(false);
 
   useEffect(() => {
     if (userId) {
@@ -58,43 +60,54 @@ const UserProfileModal = ({ open, onClose, userId }) => {
               </Box>
 
               <Box className="btn-box">
-                <CustomButton buttonType="primary" startIcon={<DollarCircleIcon />}>
+                <CustomButton
+                  buttonType="primary"
+                  startIcon={<DollarCircleIcon />}
+                  onClick={() => setShowTipTab((prev) => !prev)}
+                >
                   Tip
                 </CustomButton>
-                <CustomButton buttonType="tertiary" startIcon={<EyeHideIcon />}>
+                <CustomButton buttonType="tertiary" startIcon={<EyeHideIcon />} onClick={onClose}>
                   Ignore
                 </CustomButton>
               </Box>
             </Box>
 
-            <Box className="user-profile-statistics-box">
-              <Box className="text-box">
-                <Typography component="span" className="label-text">
-                  Join date
-                </Typography>
-                <Typography variant="h6" className="text">
-                  {dayjs(betPlayerInfo?.createdAt).format('YYYY-MM-DD HH:mm')}
-                </Typography>
-              </Box>
+            {showTipTab ? (
+              <>
+                <br />
+                <TipTabContent />
+              </>
+            ) : (
+              <Box className="user-profile-statistics-box">
+                <Box className="text-box">
+                  <Typography component="span" className="label-text">
+                    Join date
+                  </Typography>
+                  <Typography variant="h6" className="text">
+                    {dayjs(betPlayerInfo?.createdAt).format('YYYY-MM-DD HH:mm')}
+                  </Typography>
+                </Box>
 
-              <Box className="text-box">
-                <Typography component="span" className="label-text">
-                  Total bets
-                </Typography>
-                <Typography variant="h6" className="text">
-                  {betPlayerInfo?.totalBets}
-                </Typography>
-              </Box>
+                <Box className="text-box">
+                  <Typography component="span" className="label-text">
+                    Total bets
+                  </Typography>
+                  <Typography variant="h6" className="text">
+                    {betPlayerInfo?.totalBets}
+                  </Typography>
+                </Box>
 
-              <Box className="text-box">
-                <Typography component="span" className="label-text">
-                  Total wagered
-                </Typography>
-                <Typography variant="h6" className="text">
-                  {formatCurrencyWithComma(Number(betPlayerInfo?.totalWager).toFixed(2))}
-                </Typography>
+                <Box className="text-box">
+                  <Typography component="span" className="label-text">
+                    Total wagered
+                  </Typography>
+                  <Typography variant="h6" className="text">
+                    {formatCurrencyWithComma(Number(betPlayerInfo?.totalWager).toFixed(2))}
+                  </Typography>
+                </Box>
               </Box>
-            </Box>
+            )}
           </>
         )}
       </UserProfileModalWrapper>
