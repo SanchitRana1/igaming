@@ -67,7 +67,7 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
     onClick: logoutFunc,
   },
 ];
-export const customGameId = ['179', '182', '186', '185', '181', '191', '180', '189', '190'];
+export const customGameId = ['179', '182', '186', '185', '181', '191', '180', '189', '190', '192'];
 
 export const walletMenuList = (changePath) => [
   {
