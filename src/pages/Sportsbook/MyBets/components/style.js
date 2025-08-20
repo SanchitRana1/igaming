@@ -353,7 +353,9 @@ const BetsModalDialogWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
-
+    '.icon': {
+      gap: theme.spacing(0.5),
+    },
     '.btn-box': {
       display: 'flex',
       justifyContent: 'space-between',

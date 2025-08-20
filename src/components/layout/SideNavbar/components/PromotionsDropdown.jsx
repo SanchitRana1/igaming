@@ -35,7 +35,7 @@ const PromotionsDropdown = (props) => {
       }
       titleText={
         <Box className="nav-link">
-          <CustomTooltip placement="right" title={t(`${'profile'}`)}>
+          <CustomTooltip placement="right" title={t(`${'Promotions'}`)}>
             <Box component="span" className="icon-box">
               <GiftBoxIcon />
             </Box>
