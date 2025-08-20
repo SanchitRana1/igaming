@@ -37,13 +37,13 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
 
           '.btn-wrap': {
             width: '100%',
-            minHeight: theme.spacing(2.5),
+            minHeight: theme.spacing(1.625),
             display: 'flex',
             justifyContent: 'flex-start',
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: theme.spacing(0.75),
-            paddingRight: theme.spacing(3),
+            paddingRight: theme.spacing(2.125),
             position: 'relative',
 
             '.btn-box': {
@@ -66,9 +66,14 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
               right: theme.spacing(0),
 
               button: {
+                width: `${theme.spacing(1.625)} !important`,
+                minWidth: `${theme.spacing(1.625)} !important`,
+                height: `${theme.spacing(1.625)} !important`,
+                padding: `${theme.spacing(0.25)} !important`,
+
                 svg: {
-                  width: `${theme.spacing(0.75)} !important`,
-                  height: `${theme.spacing(0.75)} !important`,
+                  width: `${theme.spacing(0.625)} !important`,
+                  height: `${theme.spacing(0.625)} !important`,
                 },
               },
             },
@@ -103,16 +108,21 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
           fontSize: theme.spacing(1.125),
           fontWeight: 500,
           lineHeight: 1.4,
+          textTransform: 'capitalize',
         },
 
         '&.game-details-box-close': {
-          '.game-card-box, .text-box': {
+          '.game-card-box, .text-content-wrap .text-box': {
             display: 'none',
           },
 
-          '.btn-wrap': {
-            gridColumn: 'span 12 / span 12',
-            gridRow: 'span 2 / span 2',
+          '.text-content-wrap': {
+            width: '100%',
+            
+            '.btn-wrap': {
+              gridColumn: 'span 12 / span 12',
+              gridRow: 'span 2 / span 2',
+            },
           },
         },
       },
@@ -141,8 +151,21 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
     '.game-details-section': {
       '.game-details-wrap': {
         '.game-details-box': {
-          '.btn-wrap': {
-            paddingRight: theme.spacing(2.5),
+          flexDirection: 'column',
+          position: 'relative',
+
+          '.text-content-wrap': {
+            width: '100%',
+
+            '.btn-wrap': {
+              paddingRight: theme.spacing(2.125),
+              position: 'static !important',
+
+              '.collapse-btn-box': {
+                top: theme.spacing(1),
+                right: theme.spacing(1),
+              }
+            },
           },
 
           '.game-name': {

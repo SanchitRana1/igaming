@@ -73,7 +73,7 @@ const ViewAll = () => {
                   : // gamesLoader
                     categoriesGames?.CasinoGames?.length
                     ? categoriesGames?.CasinoGames?.map((game, index) => (
-                        <motion.div
+                        <motion.Box
                           key={game.casinoGameId || `game-${index}`}
                           initial="initial"
                           animate="animate"
@@ -98,7 +98,7 @@ const ViewAll = () => {
                             onGamePlayRedirect={onGamePlayRedirect}
                             isLoggedIn={isLoggedIn}
                           />
-                        </motion.div>
+                        </motion.Box>
                       ))
                     : null}
               </Box>

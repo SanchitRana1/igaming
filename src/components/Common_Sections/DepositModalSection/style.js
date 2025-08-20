@@ -22,6 +22,8 @@ const DepositModalWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.MuiTabs-scroller': {
+          borderRadius: theme.spacing(0.25),
+          
           '.MuiTabs-indicator': {
             height: '100%',
             background: 'none',

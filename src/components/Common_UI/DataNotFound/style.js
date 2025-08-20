@@ -2,7 +2,9 @@ import { Box, styled } from '@mui/material';
 
 const DataNotFoundWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
-  backgroundColor: theme.palette.cetaceanBlue.main,
+  backgroundColor: theme.palette.oxfordBlue.main,
+  border: `1px solid ${theme.palette.indigoRainbow.main}`,
+  borderRadius: 'inherit',
   padding: theme.spacing(1),
   margin: `${theme.spacing(0)} auto`,
 

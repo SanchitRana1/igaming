@@ -127,7 +127,7 @@ const Tip = ({ userData }) => {
           }
           accordionContent={
             <Grid container spacing={1}>
-              <Grid item sm={6} us={12}>
+              <Grid item us={12}>
                 <CustomTextField
                   name="firstName"
                   inputType="textField"
@@ -141,7 +141,7 @@ const Tip = ({ userData }) => {
                 />
               </Grid>
 
-              <Grid item sm={6} us={12}>
+              <Grid item us={12}>
                 <CustomTextField
                   name="lastName"
                   inputType="textField"
@@ -154,7 +154,8 @@ const Tip = ({ userData }) => {
                   // onBlur={onBlur}
                 />
               </Grid>
-              {/* <Grid item md={6} us={12}>
+
+              {/* <Grid item us={12}>
                 <CustomTextField
                   inputType="selectField"
                   inputLabel={t('gender')}
@@ -168,7 +169,7 @@ const Tip = ({ userData }) => {
                 />
               </Grid> */}
 
-              <Grid item md={6} us={12}>
+              <Grid item us={12}>
                 <CustomTextField
                   name="dateOfBirth"
                   inputType="dateField"

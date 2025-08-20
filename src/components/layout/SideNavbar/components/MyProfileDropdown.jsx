@@ -1,5 +1,4 @@
 import React from 'react';
-// import '../SideNavbarStyle.scss';
 import { motion } from 'framer-motion';
 import { Box } from '@mui/material';
 // import { NavLink } from 'react-router-dom';
@@ -11,8 +10,8 @@ import sideNavBarContent from '../constant';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 
 const slideVariants = {
-  hidden: { opacity: 0, transition: { duration: 0.5 } },
-  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
+  hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.4 } },
+  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.4 } },
 };
 
 const MyProfileDropdown = (props) => {
