@@ -35,6 +35,7 @@ const SportsEvent = lazy(() => import('../pages/Sportsbook/SportsEvent'));
 const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
 const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
+const Leaderboard = lazy(() => import('@page/Leaderboard'));
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
@@ -294,10 +295,16 @@ const routesList = [
     showHeader: true,
     showFooter: true,
   },
-
   {
     path: ROUTE_PATHS.RESPONSIBLE_GAMBLING,
     component: ResponsibleGambling,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true,
+  },
+  {
+    path: ROUTE_PATHS.LEADERBOARD,
+    component: Leaderboard,
     isPrivate: true,
     showHeader: true,
     showFooter: true,

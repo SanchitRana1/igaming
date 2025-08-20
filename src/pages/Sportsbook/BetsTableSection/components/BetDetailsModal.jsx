@@ -18,6 +18,7 @@ import {
 import BetIcon from '../../../../assets/icons/Bet';
 import BetDetailModalWrapper from './style';
 import { getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import { formattedDate } from '../../../../helpers/helper';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
@@ -125,7 +126,8 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                     <CopyIcon onClick={handleClick} />
                   </Typography>
                   <Typography component="span" className="date-time-text">
-                    {dayjs(createdAt).format('YYYY-MM-DD HH:mm')}
+                    {/* {dayjs(createdAt).format('YYYY-MM-DD HH:mm')} */}
+                    {formattedDate(createdAt)}
                   </Typography>
                 </Box>
               </Box>
@@ -168,7 +170,6 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                   {dayjs(createdAt).format('YYYY-MM-DD HH:mm')}
                 </Typography>
               </Box>
-
               <Box className="card-body">
                 {Bets.length > 0 && (
                   <>
@@ -189,7 +190,8 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                         </Box>
 
                         <Typography component="span" className="date-time-text">
-                          {dayjs(createdAt).format('YYYY-MM-DD HH:mm')}
+                          {/* {dayjs(subBet?.matchDetails?.matchTime).format('YYYY-MM-DD HH:mm')} */}
+                          {formattedDate(subBet?.Match?.matchDate)}
                         </Typography>
 
                         <Box className="winner-team-box">

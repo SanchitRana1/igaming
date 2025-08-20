@@ -24,7 +24,8 @@ const CustomGameCard = ({
   const { addToFavGamesLoading } = useSelector((state) => state.casino.allGames);
   const { t } = useTranslation();
 
-  const toggleFavourite = () => {
+  const toggleFavourite = (e) => {
+    e.stopPropagation();
     if (!isLoggedIn) {
       return openErrorToaster({ message: t('loginFirstFavourite') });
     }
@@ -34,7 +35,13 @@ const CustomGameCard = ({
   };
 
   return (
-    <GameCardWrapper className="game-card" onClick={() => onGamePlayRedirect(game)}>
+    <GameCardWrapper
+      className="game-card"
+      onClick={() => onGamePlayRedirect(game)}
+      // sx={{
+      //   pointerEvents: noPlayBtn ? 'none' : 'auto',
+      // }}
+    >
       <Box className="game-img-box">
         <img src={gameImgSrc || '../../../../public/assets/images/stock-images/default-game-img.webp'} alt="Game" />
 
@@ -51,14 +58,20 @@ const CustomGameCard = ({
         {!addToFavGamesLoading && handleFavouriteGame && (
           <CustomButtonIcon
             className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`}
-            onClick={!addToFavGamesLoading && toggleFavourite}
+            onClick={(e) => !addToFavGamesLoading && toggleFavourite(e)}
           >
             {isFavourite ? <HeartFillIcon /> : <HeartStrokeIcon />}
           </CustomButtonIcon>
         )}
 
         {!noPlayBtn && (
-          <CustomButtonIcon className="play-btn" onClick={() => onGamePlayRedirect(game)}>
+          <CustomButtonIcon
+            className="play-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              onGamePlayRedirect(game);
+            }}
+          >
             <PlayIcon />
           </CustomButtonIcon>
         )}

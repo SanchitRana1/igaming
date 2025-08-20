@@ -14,10 +14,11 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   position: 'fixed',
   top: theme.spacing(0),
   left: theme.spacing(0),
-  transition: '200ms all ease-in-out',
+  transition: '500ms all ease-in-out',
 
   '&.sidenavbar-open': {
     paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
+    transition: '500ms all ease-in-out',
   },
 
   '&.bet-slip-open': {
@@ -283,7 +284,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
 
             '.wallet-amount': {
               '&.text-ellipsis': {
-                width: theme.spacing(3.5),
+                width: theme.spacing(5),
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
                 overflow: 'hidden',

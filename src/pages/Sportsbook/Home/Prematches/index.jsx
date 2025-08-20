@@ -55,7 +55,7 @@ const Prematches = ({ matchesRef, searchText }) => {
   // const uniqueMarkets = [{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())];
 
   useEffect(() => {
-    if (!topSportMatches || uniqueMarkets.length > 1) return;
+    if (!topSportMatches) return;
 
     const uniqueMarketMap = new Map();
 

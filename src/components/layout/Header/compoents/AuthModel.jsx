@@ -19,18 +19,12 @@ const AuthModel = () => {
       onClose={handleClose}
       open={openAuthPopUp}
       fullWidth
-      maxWidth={modalContent === 'Login' ? 'md' : modalContent === 'Welcome' ? 'xs' : 'sm'}
-      customModalDialog={modalContent === 'Login' ? 'login-modal-dialog' : ''}
+      maxWidth={modalContent === 'Login' ? 'customModal_md' : modalContent === 'Register' ? 'customModal_md' : 'xs'}
+      customModalDialog={
+        modalContent === 'Login' ? 'login-modal-dialog' : modalContent === 'Register' ? 'register-modal-dialog' : ''
+      }
       dialogTitleContent={
-        modalContent === 'Login' ? (
-          <Typography variant="h1" className="dialog-title-text">
-            {t('login')}
-          </Typography>
-        ) : modalContent === 'Register' ? (
-          <Box className="brand-logo-box">
-            <img src={BrandLogo} alt="Brand Logo" />
-          </Box>
-        ) : modalContent === 'ForgotPassword' ? (
+        modalContent === 'Login' ? null : modalContent === 'Register' ? null : modalContent === 'ForgotPassword' ? (
           <Typography variant="h1" className="dialog-title-text">
             {t('forgotPassword')}
           </Typography>
@@ -50,7 +44,16 @@ const AuthModel = () => {
               <br /> Match upto $25,000
             </Typography>
           </>
-        ) : modalContent === 'Register' ? null : null
+        ) : modalContent === 'Register' ? (
+          <>
+            <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
+            <img src={BILogo} className="bi-logo" alt="BI Logo" />
+            <Typography className="auth-img-text">
+              Enjoy a 200% deposit bonus,
+              <br /> Match upto $25,000
+            </Typography>
+          </>
+        ) : null
       }
     >
       {modalContent === 'Login' && <Login />}

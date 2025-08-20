@@ -38,9 +38,12 @@ const BetsModalDialog = ({ transaction }) => {
     <BetsModalDialogWrapper className="bets-modal-dialog">
       <Box className="text-wrap">
         <Box className="text-box">
-          <Typography variant="h6" className="bet-type-text">
-            {transaction?.Bets[0]?.Sport?.sportName?.[i18next.language]}
-          </Typography>
+          <Box className="text-wrap icon">
+            <img src={transaction?.Bets[0]?.Sport?.iconUrl} alt="Currency" />{' '}
+            <Typography variant="h6" className="bet-type-text">
+              {transaction?.Bets[0]?.Sport?.sportName?.[i18next.language]}
+            </Typography>
+          </Box>
           <Typography variant="h6" className="date-time-text">
             {t('betPlacedByUser', {
               userName: transaction.userName,

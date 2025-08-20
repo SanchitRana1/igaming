@@ -18,7 +18,7 @@ const Tip = ({ userData }) => {
     email: userData?.email || '',
     firstName: userData?.firstName || '',
     lastName: userData?.lastName || '',
-    gender: userData?.gender || '',
+    // gender: userData?.gender || '',
     // dateOfBirth: userData?.dateOfBirth ? dayjs(userData?.dateOfBirth) : null,
     dateOfBirth: userData?.dateOfBirth || '',
     address: userData?.address || '',
@@ -41,7 +41,7 @@ const Tip = ({ userData }) => {
 
   const {
     renderCountryData,
-    renderGenderList,
+    // renderGenderList,
     handleEmailVerify,
     sendVerifyEmailLoader,
     t,
@@ -58,7 +58,7 @@ const Tip = ({ userData }) => {
               Verification Steps
             </Typography>
             <Typography variant="body1" className="para-text">
-              Before you deposit, please complete the verification steps below.
+              Please complete the verification steps below.
             </Typography>
           </Box>
         </Box>
@@ -115,7 +115,7 @@ const Tip = ({ userData }) => {
           onChange={!userData?.isProfileComplete ? handleAccordionChange('panel2') : () => {}}
           titleText={
             <>
-              Verify Level 1
+              Profile
               <Typography
                 component="span"
                 className={`chip-label ${userData?.isProfileComplete ? 'text-success' : 'text-warning'}`}
@@ -127,7 +127,7 @@ const Tip = ({ userData }) => {
           }
           accordionContent={
             <Grid container spacing={1}>
-              <Grid item sm={6} us={12}>
+              <Grid item us={12}>
                 <CustomTextField
                   name="firstName"
                   inputType="textField"
@@ -141,7 +141,7 @@ const Tip = ({ userData }) => {
                 />
               </Grid>
 
-              <Grid item sm={6} us={12}>
+              <Grid item us={12}>
                 <CustomTextField
                   name="lastName"
                   inputType="textField"
@@ -154,7 +154,8 @@ const Tip = ({ userData }) => {
                   // onBlur={onBlur}
                 />
               </Grid>
-              <Grid item md={6} us={12}>
+
+              {/* <Grid item us={12}>
                 <CustomTextField
                   inputType="selectField"
                   inputLabel={t('gender')}
@@ -166,17 +167,15 @@ const Tip = ({ userData }) => {
                   placeholder="Select Gender"
                   required
                 />
-              </Grid>
+              </Grid> */}
 
-              <Grid item md={6} us={12}>
+              <Grid item us={12}>
                 <CustomTextField
                   name="dateOfBirth"
                   inputType="dateField"
                   inputLabel="Date of Birth"
-                  // value={formData?.dateOfBirth}
                   value={formData?.dateOfBirth ? dayjs(formData.dateOfBirth) : null}
                   onChange={(date) => {
-                    console.log(date);
                     handleChangeDetails('dateOfBirth', date ? date?.toISOString() : '');
                   }}
                   placeholder={t('enterText', { name: t('dateOfBirth') })}
@@ -207,7 +206,7 @@ const Tip = ({ userData }) => {
                   inputType="textField"
                   inputLabel="Postal Code"
                   // value={userData?.zipCode}
-                  value={formData?.zipCode}
+                  value={formData?.postalCode}
                   onChange={(e) => handleChangeDetails('postalCode', e.target.value)}
                   placeholder="Enter postal code"
                   required

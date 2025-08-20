@@ -48,13 +48,14 @@ const MyBetsCard = ({
   // showAllBets = false,
   cashoutLoading,
   slipId,
-  confirmCashout,
+  // confirmCashout,
+  confirmCashoutSlipId,
 }) => {
   const totalOdd = useMemo(() => {
-    let totalOdds = 1;
+    let totalOdds = 0;
     transaction?.Bets?.forEach((bet) => {
-      const odd = new Decimal(bet?.outcome?.odd || 1);
-      totalOdds = new Decimal(totalOdds).times(odd);
+      const odd = new Decimal(bet?.outcome?.odd || 0);
+      totalOdds = new Decimal(totalOdds).add(odd);
     });
     return totalOdds.toFixed(3);
   }, [transaction]);
@@ -138,7 +139,7 @@ const MyBetsCard = ({
 
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              Betski
+              Stake
             </Typography>
             <Typography component="span" className="text-right">
               {transaction?.stake}
@@ -174,9 +175,7 @@ const MyBetsCard = ({
                   transaction?.betslipId,
                   Number(
                     transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-                  ).toFixed(9),
-                  slipId,
-                  confirmCashout
+                  ).toFixed(9)
                 );
               }}
             >
@@ -185,7 +184,7 @@ const MyBetsCard = ({
                 transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
               ).toFixed(9)}{' '}
               {transaction.currency} */}
-              {transaction?.betslipId === slipId && confirmCashout ? (
+              {transaction?.betslipId === confirmCashoutSlipId ? (
                 `Confirm cashout: ${Number(
                   transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
                 ).toFixed(9)} ${transaction.currency}`

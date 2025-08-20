@@ -20,11 +20,12 @@ const useTransactions = () => {
   ];
   const filterOption = [
     { title: 'Active', value: BET_FILTER.IN_GAME },
-    { title: 'Won', value: BET_FILTER.WON },
-    { title: 'Lost', value: BET_FILTER.LOST },
-    { title: 'Cashed Out', value: BET_FILTER.CASHOUT },
-    { title: 'Refunded', value: BET_FILTER.REFUNDED },
-    { title: 'Others', value: BET_FILTER.OTHERS },
+    { title: 'Settled', value: BET_FILTER.SETTLED },
+    // { title: 'Won', value: BET_FILTER.WON },
+    // { title: 'Lost', value: BET_FILTER.LOST },
+    // { title: 'Cashed Out', value: BET_FILTER.CASHOUT },
+    // { title: 'Refunded', value: BET_FILTER.REFUNDED },
+    // { title: 'Others', value: BET_FILTER.OTHERS },
   ];
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
   const initialEndDate = useMemo(() => dayjs().endOf('day').toDate(), []);
@@ -88,14 +89,14 @@ const useTransactions = () => {
   // }, [activeTab]);
 
   useEffect(() => {
-    if (!validateDate(date.fromDate) || !validateDate(date.toDate)) return;
+    // if (!validateDate(date.fromDate) || !validateDate(date.toDate)) return;
 
-    const formattedDates = {
-      fromDate: dayjs(date.fromDate).local().format('YYYY-MM-DD HH:mm:ss'),
-      toDate: dayjs(date.toDate).local().format('YYYY-MM-DD HH:mm:ss'),
-    };
+    // const formattedDates = {
+    //   fromDate: dayjs(date.fromDate).local().format('YYYY-MM-DD HH:mm:ss'),
+    //   toDate: dayjs(date.toDate).local().format('YYYY-MM-DD HH:mm:ss'),
+    // };
     const params = {
-      ...formattedDates,
+      // ...formattedDates,
       limit: numberOfRecords,
       page,
       settlementStatus: activeFilter?.value,

@@ -2,15 +2,15 @@ import React from 'react';
 import CustomProviderCard from '../../../Common_UI/CustomProviderCard';
 import ProviderIcon from '../../../../assets/icons/Provider';
 
-const imgPath = '/assets/images/stock-images/';
-const logoCount = [1, 2, 3, 4, 5, 6, 7];
+const imgPath = '/assets/images/svg-images/';
+const logoCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-const providersSliderCards = Array.from({ length: 14 }, (_, i) => {
+const providersSliderCards = Array.from({ length: 16 }, (_, i) => {
   const logoNum = logoCount[i % logoCount.length];
   return {
     id: i + 1,
     providerCardContent: (
-      <CustomProviderCard providerImgSrc={`${imgPath}providers-logo-0${logoNum}.webp`} betskiLogo={logoNum === 4} />
+      <CustomProviderCard providerImgSrc={`${imgPath}new-providers-logo-0${logoNum}.svg`} betskiLogo={logoNum === 10} />
     ),
   };
 });

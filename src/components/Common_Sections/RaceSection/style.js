@@ -36,16 +36,18 @@ const RaceWrapper = styled(Box)(({ theme }) => ({
         fontSize: theme.spacing(0.875),
         fontWeight: 600,
         lineHeight: 1.4,
+        whiteSpace: 'nowrap',
         display: 'block',
         margin: theme.spacing(0),
       },
-
+      
       '.subtitle-text': {
         color: theme.palette.coolGrey.main,
         fontSize: theme.spacing(0.75),
         fontWeight: 600,
         lineHeight: 1.4,
         fontStyle: 'italic',
+        whiteSpace: 'nowrap',
         display: 'block',
         margin: theme.spacing(0),
       },

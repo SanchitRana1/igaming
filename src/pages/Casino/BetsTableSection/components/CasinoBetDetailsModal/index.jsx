@@ -8,14 +8,19 @@ import Decimal from 'decimal.js-light';
 import dayjs from 'dayjs';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { startCase } from 'lodash';
 // import { t } from 'i18next';
 import { t } from 'i18next';
 import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
 // import CustomTextField from '../../../../../components/Common_UI/CustomTextField/CustomTextField';
-import CasinoBetDetailsModalWrapper from './style';
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
+import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
+import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import CopyIcon from '../../../../../assets/icons/Copy';
 // import { formatCurrencyWithComma } from '../../../../../helpers/helper';
+import CopyToClipboard from '../../../../../components/UI-kit/CustomCopy';
+import CasinoBetDetailsModalWrapper from './style';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
@@ -56,18 +61,59 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
       <CasinoBetDetailsModalWrapper>
         <Box className="bet-details-wrap">
           <Box className="bet-details-box">
+            <Box className="game-card-box">
+              <CustomGameCard gameImgSrc={bet?.thumbnailUrl} noPlayBtn />
+            </Box>
+
             <Box className="text-box">
-              <Typography variant="h6" className="title-text">
-                Placed by:
-                <Typography className="level-chip">
-                  <img src={bet?.vipImageUrl} alt="Level" />
-                  {bet?.username || 'Rank999'}
+              <Box className="inner-text-box">
+                <Typography variant="h5" className="game-name-text">
+                  {startCase(bet?.gameName?.en)}
                 </Typography>
-                on {dayjs(betObj?.createdAt).format('YYYY-MM-DD HH:mm')}
-              </Typography>
+                <Typography variant="h6" className="game-provider-text">
+                  {startCase(bet?.subCategoryName?.en)}
+                </Typography>
+              </Box>
+
+              <Box className="inner-text-box">
+                <Typography variant="h6" className="bet-id-text">
+                  Bet ID:
+                  <Typography className="id-text">
+                    <Typography component="span">a12f3c45-9b7e-4e2d-8c1f-9d6a8e7f4b23</Typography>
+                    <CustomButtonIcon>
+                      <CopyIcon />
+                    </CustomButtonIcon>
+                  </Typography>
+                </Typography>
+
+                <Typography variant="h6" className="bet-text">
+                  Placed by:
+                  <Typography className="level-chip">
+                    <img src={bet?.vipImageUrl} alt="Level" />
+                    {bet?.username || 'Rank999'}
+                  </Typography>
+                  on
+                  <Typography className="date-time-text">
+                    {dayjs(betObj?.createdAt).format('YYYY-MM-DD HH:mm')}
+                  </Typography>
+                </Typography>
+              </Box>
             </Box>
           </Box>
         </Box>
+
+        {bet?.roundId && (
+          <Box sx={{ textAlign: 'center', my: 1 }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}
+            >
+              Bet ID: {bet?.roundId}
+              <CopyToClipboard data={bet?.roundId} message="Bet ID Copied" />
+            </Typography>
+          </Box>
+        )}
 
         <Box className="bet-details-statistics-box">
           <Box className="text-box">

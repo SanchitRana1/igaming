@@ -21,12 +21,13 @@ import { formatName } from '../../../helpers/helper';
 import SportsBookSidebar from '../SideNavbarSportsBook';
 import RaceSection from '../../Common_Sections/RaceSection';
 import useAuthHooks from '../Header/hooks/useAuthHooks';
-import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import PromotionsDropdown from './components/PromotionsDropdown';
+import CustomSearchField from '../../Common_UI/CustomSearchField';
+import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 
 const slideVariants = {
-  hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.2 } },
-  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.2 } },
+  hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.4 } },
+  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.4 } },
 };
 
 const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' }) => {
@@ -120,11 +121,12 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
           <Box className="sidenavbar-body">
             <Box className="sidenavbar-body-inner">
               {isSideNavbarOpen ? null : (
-                <motion.ul
+                <motion.Box
                   initial="hidden"
                   animate="visible"
                   exit="hidden"
                   variants={slideVariants}
+                  component="ul"
                   className="list-item-box"
                 >
                   <Box component="li" className="list-item">
@@ -168,8 +170,10 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       ) : null}
                     </NavLink>
                   </Box>
-                </motion.ul>
+                </motion.Box>
               )}
+              
+              <CustomSearchField />
 
               <Box className="coin-status-wrap">
                 <Box className="coin-status-box">
@@ -235,17 +239,26 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
               {isSideNavbarOpen ? (
                 <>
-                  <Box className="race-wrap" onClick={() => handleRouteClick('/weekly-races')}>
+                  <motion.Box
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={slideVariants} 
+                    onClick={() => handleRouteClick('/weekly-races')}
+                    className="race-wrap" 
+                  >
                     <RaceSection title="Weekly Race" amount="10000" />
-                  </Box>
-                  <Box className="race-wrap" onClick={() => handleRouteClick('/monthly-races')}>
+                  </motion.Box>
+                  <motion.Box
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={slideVariants} 
+                    onClick={() => handleRouteClick('/monthly-races')}
+                    className="race-wrap" 
+                  >
                     <RaceSection title="Monthly Race" amount="150000" />
-                  </Box>
-
-                  {/* <Box className="race-wrap">
-                    <RaceSection />
-                    <RaceSection />
-                  </Box> */}
+                  </motion.Box>
                 </>
               ) : null}
 
@@ -337,7 +350,6 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                 {sideNavBarContent?.secondaryLinkContent.map((link, index) => (
                   <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
-                    {/* <NavLink to={link.route} className="nav-link"> */}
                     <Box
                       className="nav-link"
                       onClick={(e) => {
@@ -368,7 +380,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       ) : null}
                     </Box>
 
-                    {/* </NavLink> */}
+                    {/* <NavLink to={link.route} className="nav-link">
+                    </NavLink> */}
                   </Box>
                 ))}
               </Box>

@@ -1,5 +1,4 @@
-import React from // useState
-'react';
+import React from 'react'; // useState
 import { Box, Typography, useTheme } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import CurrenciesSection from '@component/Common_Sections/CurrenciesSection';
@@ -7,9 +6,9 @@ import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon
 import footerTextContent from './constant/index';
 import useFooterContent from './hooks/useFooterContent';
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
-import FooterWrapper from './style';
 import useLanguageSelectorHooks from '../SideNavbar/hooks/useLanguageSelectorHooks';
 import { defaultLanguage } from '../LanguageSelector/constant';
+import FooterWrapper from './style';
 
 const Footer = () => {
   const theme = useTheme();

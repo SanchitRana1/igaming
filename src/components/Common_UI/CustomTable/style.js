@@ -89,6 +89,7 @@ const TableWrapper = styled(Box)(({ theme }) => ({
           },
 
           '&.no-data-cell': {
+            borderRadius: 'var(--table-border-radius)',
             padding: theme.spacing(0),
           },
         },

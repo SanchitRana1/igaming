@@ -6,8 +6,9 @@ const getAllCasinoBetsService = (data) =>
   // eslint-disable-next-line template-curly-spacing
   axiosInstanceService(METHOD_TYPES.get, `/casino/v2/all-casino-sb-bets?isPage=${data?.isPage || ''}`, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     // cacheConfigs: {
-    //   cache: true,
+    //   cache: false,
     // },
   });
 

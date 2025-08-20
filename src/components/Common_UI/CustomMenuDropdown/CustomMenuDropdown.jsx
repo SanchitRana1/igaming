@@ -99,7 +99,10 @@ const CustomMenuDropdown = ({
               </Box>
             )}
             {menuItem?.icon && <Box className="icon-box">{menuItem.icon || ''}</Box>}
-            <Typography component="span">{menuItem?.title || `Item ${index + 1}`}</Typography> {/* Fallback title */}
+            <Typography component="span">
+              {menuItem?.title || `Item ${index + 1}`}
+            </Typography>{' '}
+            {/* Fallback title */}
           </MenuItem>
         ))}
       </MenuDropdownWrapper>

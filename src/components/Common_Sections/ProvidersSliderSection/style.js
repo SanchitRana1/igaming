@@ -105,6 +105,7 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
 
           '.embla__viewport': {
             overflow: 'hidden',
+            paddingTop: theme.spacing(1),
             margin: `${theme.spacing(0)} calc(var(--embla-slide-gap) - var(--embla-slide-gap) - var(--embla-slide-gap))`,
 
             '.embla__container': {
@@ -234,7 +235,7 @@ const ProvidersSliderWrapper = styled(Box)(({ theme }) => ({
       '.providers-slider-wrap': {
         '.providers-slider-box': {
           '.embla': {
-            '--embla-slide-number': 'calc(100% / 2.9)',
+            '--embla-slide-number': 'calc(100% / 3)',
             '--embla-slide-gap': theme.spacing(0.188),
           },
         },
