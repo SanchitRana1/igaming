@@ -114,7 +114,10 @@ const HeaderWalletSection = ({ onDepositClick }) => {
                     key={wallet?.Currency?.code}
                     onKeyDown={(e) => e.stopPropagation()}
                     divider
-                    onClick={() => handleCurrencyItem(wallet)}
+                    onClick={() => {
+                      handleCurrencyItem(wallet);
+                      handleClose();
+                    }}
                     value={wallet?.Currency?.code}
                     className="currency-item"
                   >

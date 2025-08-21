@@ -62,7 +62,10 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
         <Box className="bet-details-wrap">
           <Box className="bet-details-box">
             <Box className="game-card-box">
-              <CustomGameCard gameImgSrc={bet?.thumbnailUrl} noPlayBtn />
+              <CustomGameCard
+                gameImgSrc={bet?.thumbnailUrl}
+                // noPlayBtn
+              />
             </Box>
 
             <Box className="text-box">

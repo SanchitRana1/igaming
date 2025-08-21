@@ -23,7 +23,10 @@ const GameDetailsSection = ({ nowPlayingGame }) => {
         <Box className="game-details-wrap">
           <Box className={`game-details-box ${isClose ? 'game-details-box-close' : ''}`}>
             <Box className="game-card-box">
-              <CustomGameCard gameImgSrc={nowPlayingGame?.thumbnailUrl} noPlayBtn />
+              <CustomGameCard
+                gameImgSrc={nowPlayingGame?.thumbnailUrl}
+                // noPlayBtn
+              />
             </Box>
 
             <Box className="text-content-wrap">

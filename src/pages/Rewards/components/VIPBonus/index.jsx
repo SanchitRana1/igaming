@@ -15,9 +15,10 @@ const VIPBonus = ({
 }) => {
   // const bgImgSrc = '/assets/images/stock-images/promotion-bg-icon.webp';
   const imgPath = '/assets/images/stock-images';
-  const vipUserWagerProgress = vipUser
-    ? Number(vipUser.nextVipTier.minWagerAmount - vipUser.totalWagerAmount).toFixed(2)
-    : 0;
+  const vipUserWagerProgress =
+    vipUser && vipUser?.nextVipTier?.minWagerAmount != null && vipUser?.totalWagerAmount != null
+      ? Number(vipUser.nextVipTier.minWagerAmount - vipUser.totalWagerAmount).toFixed(2)
+      : 0;
   const currentMinWager = vipUser ? vipUser?.currentVipTier?.minWagerAmount : 500000000.0;
   const nextMinWager = vipUser ? vipUser?.nextVipTier?.minWagerAmount : 1000000000.0;
 
@@ -84,7 +85,7 @@ const VIPBonus = ({
                         <Typography component="span">{`${formatCurrencyWithComma(nextMinWager)}`}</Typography>
                       </Typography>
 
-                      <CustomLinearProgress value={vipUser?.progress || 98} />
+                      <CustomLinearProgress value={vipUser ? vipUser?.progress : 98} />
 
                       <Typography variant="label" className="vip-progress-text">
                         <Typography component="span">

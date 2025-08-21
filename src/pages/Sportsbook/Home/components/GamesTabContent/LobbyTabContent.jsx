@@ -37,7 +37,7 @@ const LobbyTabContent = ({ searchText }) => {
           gameRankNumber={index + 1}
           game={sport}
           onGamePlayRedirect={onSelectedSports}
-          noPlayBtn
+          // noPlayBtn
         />
       ),
     })) || [];

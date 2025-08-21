@@ -122,7 +122,7 @@ const GeneralDetails = () => {
                     name="gender"
                     options={renderGenderList}
                     inputLabel={t('gender')}
-                    required
+                    // required
                   />
                 </Grid>
               </Grid>

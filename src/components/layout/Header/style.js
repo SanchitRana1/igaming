@@ -266,7 +266,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     '.header-wrap': {
       '.brand-logo-box': {
-        maxWidth: theme.spacing(5),
+        maxWidth: theme.spacing(6),
       },
     },
   },

@@ -76,7 +76,8 @@ export const personalDetailsSchema = (t) =>
         ),
         t('minAge', { age: 18 })
       ),
-    gender: yup.string().required(t('isRequired', { name: t('gender') })),
+    gender: yup.string(),
+    // required(t('isRequired', { name: t('gender') })),
   });
 
 export const addressSchema = (t) =>
