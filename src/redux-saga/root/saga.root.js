@@ -30,6 +30,8 @@ import liveSportsBetsSocketWatcher from '../sportsbook/sportsBets/ws';
 import openBetsSocketWatcher from '../sportsbook/myBets/myBetsSocket.saga';
 import vipWatcher from '../vip/vip.saga';
 
+import leaderboardWatcher from '../leaderboard/leaderboard.saga';
+
 export default function* rootSaga() {
   yield all([
     ...casinoWatchers.map((watcherFunc) => watcherFunc),
@@ -62,5 +64,6 @@ export default function* rootSaga() {
     liveSportsBetsSocketWatcher(),
     openBetsSocketWatcher(),
     vipWatcher(),
+    leaderboardWatcher(),
   ]);
 }

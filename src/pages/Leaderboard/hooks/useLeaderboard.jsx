@@ -1,0 +1,157 @@
+/* eslint-disable array-bracket-spacing */
+/* eslint-disable computed-property-spacing */
+/* eslint-disable template-curly-spacing */
+import {
+  Box,
+  Typography,
+  //  useMediaQuery, useTheme
+} from '@mui/material';
+// import Decimal from 'decimal.js-light';
+// import i18next from 'i18next';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+// import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
+// import TimeDisplay from '../components/TimeDisplay';
+// import { toTitleCase } from '../../../helpers/helper';
+import UserIcon from '../../../assets/icons/User';
+
+const useLeaderboard = ({ leaderboardData }) => {
+  // console.log("leaderboardData",leaderboardData)
+  const { t } = useTranslation();
+  // const theme = useTheme();
+  // const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
+
+  // cloumns and their mappings (common for all)
+  const col = useMemo(() => [
+    { mapTo: 'rank', col: 'Rank', alignment: 'left' },
+    { mapTo: 'user', col: 'User', alignment: 'left' },
+    { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
+    { mapTo: 'totalXp', col: 'Betski', alignment: 'right' },
+  ]);
+
+  const columns = useMemo(
+    () =>
+      col.map((el) => ({
+        id: el?.col?.toLowerCase(),
+        label: <Typography textAlign={el?.alignment}>{t(el?.col)}</Typography>,
+      })),
+    [col, t]
+  );
+  const data =
+    leaderboardData?.length &&
+    leaderboardData?.map((player) => {
+      // win amount find from the array bet?.betInfo
+      // const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
+      // const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
+      // bet data find from the array bet?.betInfo
+      // const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
+      // const winObj = winIndex !== -1 ? bet?.betInfo?.[winIndex] || null : null;
+      // console.log("player",player)
+      // const multiplierVal = winObj
+      //   ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
+      //   : 0;
+      // const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
+
+      const obj = {};
+      col.forEach((el) => {
+        let val = '';
+        const textColor = '';
+        switch (el?.mapTo) {
+          case 'rank':
+            val = player?.rank || '';
+            break;
+          case 'user':
+            val = player?.userName || '';
+            break;
+          case 'wagered': {
+            // const formatedAmount = betObj?.[el.mapTo] ?? 0;
+            // val = (
+            //   <Box display="flex" alignItems="center" gap={0.5}>
+            //     <img src={betObj?.currencySymbol} alt="currebetObj?.[el?.mapTo], betObj?.[el?.mapTo] ncy" />
+            //     {/* <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography> */}
+            //     <Typography component="span">{formatedAmount}</Typography>
+            //   </Box>
+            // );
+            val = player?.totalXp || '';
+            break;
+          }
+          case 'totalXp': {
+            // const multiplierValue = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
+            // val = (
+            //   <Box display="flex" alignItems="center" gap={0.5}>
+            //     <img src={multiplierVal >= 1 ? UpIcon : DownIcon} alt="currency" />
+            //     <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
+            //       {multiplierValue}
+            //     </Typography>
+            //   </Box>
+            // );
+            // textColor = multiplierVal && Number(multiplierVal) >= 1 ? '#72F238' : '';
+            val = player?.totalXp || '';
+            break;
+          }
+          // case 'winAmount': {
+          //   const amount = winObj?.amount ?? 0;
+          //   const wager = betObj?.amount ?? 0;
+          //   // const newAmount = multiplierVal === 0 ? wager : (multiplierVal > 0 && multiplierVal < 1) ? (wager - amount ): amount
+          //   const newAmount = amount === 0 ? 0 - wager : amount < wager ? amount - wager : amount;
+          //   const formattedAmount = formatCurrency(newAmount, newAmount > 0 ? 5 : 2);
+          //   val = (
+          //     <Box display="flex" alignItems="center" gap={0.5}>
+          //       <img src={betObj?.currencySymbol} alt="currency" />
+          //       <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
+          //         {formattedAmount}
+          //       </Typography>
+          //     </Box>
+          //   );
+          //   textColor = multiplierVal >= 1 ? '#72F238' : '';
+          //   break;
+          // }
+          default:
+            val = '123';
+        }
+        // console.log("val",val)
+        obj[el?.col?.toLowerCase()] =
+          el?.mapTo === 'user' ? (
+            // || el?.mapTo === 'user'
+            <Box className="game-cell" display="flex" gap={1}>
+              <Box className="img-box">
+                {el?.mapTo === 'user' && !player?.vipImageUrl ? (
+                  player?.vipImageUrl ? (
+                    <img
+                      src={el?.mapTo === 'user' && player?.vipImageUrl}
+                      alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                    />
+                  ) : (
+                    <UserIcon />
+                  )
+                ) : (
+                  <img
+                    src={
+                      el?.mapTo === 'user'
+                        ? player?.vipImageUrl
+                        : '/assets/images/stock-images/table-game-thumbanil.png'
+                    }
+                    alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                    // style={{ width: '85%', height: '85%' }} // to be edited
+                  />
+                )}
+              </Box>
+              <Typography textAlign={el?.alignment}>{val}</Typography>
+            </Box>
+          ) : (
+            <Typography style={{ color: textColor }} textAlign={el?.alignment}>
+              {val || '-'}
+            </Typography>
+          );
+      });
+      return obj;
+    });
+
+  // console.log("data"  ,data)
+  return {
+    columns,
+    data,
+  };
+};
+
+export default useLeaderboard;

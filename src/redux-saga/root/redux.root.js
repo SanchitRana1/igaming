@@ -25,6 +25,7 @@ import twoFactorAuthSetting from '../twoFactorSetting/setting.redux';
 import notifications from '../notifications/notifications.redux';
 import transaction from '../transactions/transactions.redux';
 import vip from '../vip/vip.redux';
+import leaderboard from '../leaderboard/leaderboard.redux';
 
 const rootReducer = combineReducers({
   casino: casinoReducer,
@@ -53,6 +54,7 @@ const rootReducer = combineReducers({
   notifications,
   transaction,
   vip,
+  leaderboard,
 });
 
 export default rootReducer;
