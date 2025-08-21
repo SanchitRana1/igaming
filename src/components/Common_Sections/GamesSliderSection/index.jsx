@@ -105,7 +105,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                             handleFavouriteGame={handleFavouriteGame}
                             onGamePlayRedirect={onGamePlayRedirect}
                             isLoggedIn={isLoggedIn}
-                            noPlayBtn
+                            // noPlayBtn
                           />
                         </motion.Box>
                       ))}

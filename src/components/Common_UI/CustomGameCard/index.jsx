@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import GameCardWrapper from './style';
 import CustomButtonIcon from '../CustomButton/CustomButtonIcon';
-import PlayIcon from '../../../assets/icons/Play';
+// import PlayIcon from '../../../assets/icons/Play';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -16,7 +16,7 @@ const CustomGameCard = ({
   game,
   onGamePlayRedirect,
   isLoggedIn,
-  noPlayBtn,
+  // noPlayBtn,
 }) => {
   const [isFavourite, setIsFavourite] = useState(
     game?.isFavorite || game?.favoriteGameId || game?.favouriteGame || false
@@ -64,7 +64,7 @@ const CustomGameCard = ({
           </CustomButtonIcon>
         )}
 
-        {!noPlayBtn && (
+        {/* {!noPlayBtn && (
           <CustomButtonIcon
             className="play-btn"
             onClick={(e) => {
@@ -74,7 +74,7 @@ const CustomGameCard = ({
           >
             <PlayIcon />
           </CustomButtonIcon>
-        )}
+        )} */}
       </Box>
     </GameCardWrapper>
   );
