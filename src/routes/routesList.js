@@ -151,7 +151,7 @@ const routesList = [
   {
     path: ROUTE_PATHS.AFFILIATE,
     component: Affiliate,
-    isPrivate: true,
+    isPrivate: false,
     showHeader: false,
     showFooter: false,
   },

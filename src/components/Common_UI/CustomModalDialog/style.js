@@ -29,6 +29,8 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
         top: theme.spacing(0.375),
         right: theme.spacing(0.375),
         transition: '200ms all ease-in-out !important',
+        pointeEvents: 'auto !important',
+        zIndex: '2000 !important',
 
         svg: {
           width: `${theme.spacing(0.625)} !important`,

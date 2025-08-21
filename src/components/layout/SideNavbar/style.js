@@ -148,15 +148,15 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               transition: '500ms all ease-in-out',
             },
 
-            '&:hover': {
-              '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
-              '--nav-link-color': 'var(--list-text-color-hover)',
-            },
+            // '&:hover': {
+            //   '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
+            //   '--nav-link-color': 'var(--list-text-color-hover)',
+            // },
 
-            '&.active': {
-              '--list-item-box-bg-color': 'var(--list-bg-color-active)',
-              '--nav-link-color': 'var(--list-text-color-active)',
-            },
+            // '&.active': {
+            //   '--list-item-box-bg-color': 'var(--list-bg-color-active)',
+            //   '--nav-link-color': 'var(--list-text-color-active)',
+            // },
           },
 
           '.MuiAccordion-root.accordion': {
@@ -439,11 +439,11 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
                 '.icon-box': {
                   width: `${theme.spacing(2.75)} !important`,
                   minWidth: `${theme.spacing(2.75)} !important`,
-                  
+
                   svg: {
                     fill: `${theme.palette.white.main} !important`,
-                  }
-                }
+                  },
+                },
               },
 
               '.MuiOutlinedInput-notchedOutline': {
@@ -452,7 +452,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             },
           },
         },
-      }
+      },
     },
   },
 
@@ -512,6 +512,23 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
     '.sidenavbar-wrap': {
       '.sidenavbar-header': {
         height: theme.layoutComponent.headerHeightSmall,
+      },
+    },
+  },
+
+  [theme.breakpoints.up('sm')]: {
+    '.sidenavbar-wrap': {
+      '.sidenavbar-body': {
+        '.list-item-box': {
+          '.list-item': {
+            '.nav-link': {
+              '&:hover': {
+                '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
+                '--nav-link-color': 'var(--list-text-color-hover)',
+              },
+            },
+          },
+        },
       },
     },
   },

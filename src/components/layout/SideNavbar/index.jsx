@@ -172,7 +172,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   </Box>
                 </motion.Box>
               )}
-              
+
               <CustomSearchField />
 
               <Box className="coin-status-wrap">
@@ -243,9 +243,9 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     initial="hidden"
                     animate="visible"
                     exit="hidden"
-                    variants={slideVariants} 
+                    variants={slideVariants}
                     onClick={() => handleRouteClick('/weekly-races')}
-                    className="race-wrap" 
+                    className="race-wrap"
                   >
                     <RaceSection title="Weekly Race" amount="10000" />
                   </motion.Box>
@@ -253,9 +253,9 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     initial="hidden"
                     animate="visible"
                     exit="hidden"
-                    variants={slideVariants} 
+                    variants={slideVariants}
                     onClick={() => handleRouteClick('/monthly-races')}
-                    className="race-wrap" 
+                    className="race-wrap"
                   >
                     <RaceSection title="Monthly Race" amount="150000" />
                   </motion.Box>
@@ -352,13 +352,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>
                     <Box
                       className="nav-link"
-                      onClick={(e) => {
-                        if (link?.linkText === 'Affiliate' && !isLoggedIn) {
-                          e.preventDefault();
-                          handleOpen('Login');
-                        } else {
-                          handleRouteClick(link.route);
-                        }
+                      onClick={() => {
+                        // if (link?.linkText === 'Affiliate' && !isLoggedIn) {
+                        //   e.preventDefault();
+                        //   handleOpen('Login');
+                        // } else {
+                        handleRouteClick(link.route);
+                        // }
                       }}
                       sx={{ cursor: 'pointer' }}
                     >
