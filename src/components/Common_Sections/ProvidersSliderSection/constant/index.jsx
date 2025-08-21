@@ -5,12 +5,12 @@ import ProviderIcon from '../../../../assets/icons/Provider';
 const imgPath = '/assets/images/svg-images/';
 const logoCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-const providersSliderCards = Array.from({ length: 16 }, (_, i) => {
+const providersSliderCards = Array.from({ length: 20 }, (_, i) => {
   const logoNum = logoCount[i % logoCount.length];
   return {
     id: i + 1,
     providerCardContent: (
-      <CustomProviderCard providerImgSrc={`${imgPath}new-providers-logo-0${logoNum}.svg`} betskiLogo={logoNum === 10} />
+      <CustomProviderCard providerImgSrc={`${imgPath}new-providers-logo-${logoNum}.svg`} betskiLogo={logoNum === 6} />
     ),
   };
 });
