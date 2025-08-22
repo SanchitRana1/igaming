@@ -7,7 +7,7 @@ const usePromotionsList = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { contentLoading, promotionsContent, allpromotions, count, loading } = useSelector((state) => state.promotions);
-  const itemsPerPage = 3;
+  const itemsPerPage = 20;
   const [currentPage, setCurrentPage] = useState(1);
   const [categoryId, setcategoryId] = useState('');
 
@@ -30,6 +30,7 @@ const usePromotionsList = () => {
   };
 
   const handlePromotionEvent = (slugUrl) => {
+    // console.log(slugUrl);
     navigate(slugUrl);
   };
 
