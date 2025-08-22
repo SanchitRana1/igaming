@@ -2,7 +2,7 @@ import React from 'react';
 import MarketAccordian from './MarketAccordian';
 import { checkIs2Column, formatMarket, formatMarketName } from '../../../../helpers/sportsBookHelper';
 
-const Market = ({ market, isLive, betStatus }) => {
+const Market = ({ market, isLive, betStatus, providerMatchId }) => {
   const formattedMarkets = formatMarket(market);
 
   return formattedMarkets.map((mrkt, index) => {
@@ -22,6 +22,7 @@ const Market = ({ market, isLive, betStatus }) => {
         marketName={marketName}
         specifier={specifier}
         index={index}
+        providerMatchId={providerMatchId}
       />
     );
   });

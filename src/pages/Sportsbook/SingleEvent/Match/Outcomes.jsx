@@ -6,7 +6,7 @@ import { OddsButtonWrapper } from '../../../../style';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive }) => {
+const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, isMarketActive, providerMatchId }) => {
   // Flatten the nested array to simplify layout
   const flatOutcomes = outcomes?.flat() || [];
   return (
@@ -25,6 +25,7 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
                   isLive={isLive}
                   isMarketActive={isMarketActive}
                   outcomeslength={flatOutcomes.length}
+                  providerMatchId={providerMatchId}
                 />
               ))
             : Array.from({ length: 2 }).map((_, i) => (
@@ -45,6 +46,7 @@ const Outcomes = ({ outcomes, is2Column, market, marketName, betStatus, isLive, 
                 isLive={isLive}
                 isMarketActive={isMarketActive}
                 outcomeslength={flatOutcomes.length}
+                providerMatchId={providerMatchId}
               />
             ))}
       </Box>
