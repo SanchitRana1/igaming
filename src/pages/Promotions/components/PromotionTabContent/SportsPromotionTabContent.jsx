@@ -1,11 +1,11 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import PromotionCard from '../PromotionCard/PromotionCard';
-import promotionsPageTextContent from '../../constant';
+// import promotionsPageTextContent from '../../constant';
 import PromotionTabContentWrapper from './style';
 
 const SportsPromotionTabContent = ({ allpromotions, handlePromotionEvent, loading }) => {
-  console.log();
+  console.log(allpromotions);
 
   if (loading) {
     return <div>Loading...</div>;
@@ -14,7 +14,19 @@ const SportsPromotionTabContent = ({ allpromotions, handlePromotionEvent, loadin
   return (
     <PromotionTabContentWrapper className="promotion-tab-content-wrapper">
       <Box className="promotion-main-card-box">
-        <PromotionCard {...promotionsPageTextContent.mainPromotionCardContent} />
+        <PromotionCard
+          cardBgImg={allpromotions[0]?.imageUrl}
+          paraTextBod={allpromotions[0]?.content}
+          // titleTextBody='$100,000'
+          // subtitleTextBody='Time check'
+          btnTextFooter={allpromotions[0]?.btnText}
+          titleTextFooter={allpromotions[0]?.name}
+          paraTextFooter={allpromotions[0]?.description}
+          dateTimeTextFooter={allpromotions[0]?.updatedAt}
+          // imgGlow='none'
+          handleClick={handlePromotionEvent}
+          slugUrl={allpromotions[0]?.slug}
+        />
       </Box>
 
       {/* <Box className="promotions-grid-wrap">
@@ -30,13 +42,13 @@ const SportsPromotionTabContent = ({ allpromotions, handlePromotionEvent, loadin
                   <PromotionCard key={index} {...promo} />
                 ))} */}
           {allpromotions &&
-            allpromotions?.map((promo) => (
+            allpromotions?.slice(1)?.map((promo) => (
               <PromotionCard
                 cardBgImg={promo?.imageUrl}
                 paraTextBod={promo?.content}
                 // titleTextBody='$100,000'
                 // subtitleTextBody='Time check'
-                btnTextFooter="Race"
+                btnTextFooter={promo?.btnText}
                 titleTextFooter={promo?.name}
                 paraTextFooter={promo?.description}
                 dateTimeTextFooter={promo?.updatedAt}
