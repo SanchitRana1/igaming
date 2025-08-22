@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Box, CircularProgress, Divider, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import Decimal from 'decimal.js-light';
+import DiamondIcon from '@assets/icons/Diamond';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -93,7 +94,11 @@ const BetsCard = ({
             <Box className="bet-wrap">
               <Divider className="heading-text">{bet?.Market?.marketName?.[i18n.language]}</Divider>
               <Box className="icon">
-                <img src={transaction?.Bets[0]?.Sport?.iconUrl} alt="Currency" />{' '}
+                {transaction?.Bets[0]?.Sport?.iconUrl ? (
+                  <img src={transaction.Bets[0].Sport.iconUrl} alt="Currency" />
+                ) : (
+                  <DiamondIcon />
+                )}{' '}
                 <Typography variant="h5" className="heading-text">
                   {bet?.Sport?.sportName[i18n.language]}
                 </Typography>
