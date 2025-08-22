@@ -186,8 +186,8 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
-    minHeight: `${theme.spacing(2)} !important`,
-    padding: `${theme.spacing(0.25, 0.875)} !important`,
+    minHeight: `${theme.spacing(2.5)} !important`,
+    padding: `${theme.spacing(0.5, 1.5)} !important`,
   },
 
   '&.odds-btn': {
@@ -412,10 +412,10 @@ const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
-    width: `${theme.spacing(2)} !important`,
-    minWidth: `${theme.spacing(2)} !important`,
-    height: `${theme.spacing(2)} !important`,
-    padding: `${theme.spacing(0.5)} !important`,
+    width: `${theme.spacing(2.5)} !important`,
+    minWidth: `${theme.spacing(2.5)} !important`,
+    height: `${theme.spacing(2.5)} !important`,
+    padding: `${theme.spacing(0.625)} !important`,
   },
 }));
 

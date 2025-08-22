@@ -1,34 +1,72 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import usePromotionsContent from '../../hooks/usePromotionsContent';
-import CMSWrapper from '../../../Cms/style';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import ArrowLeftIcon from '../../../../assets/icons/Arrow-Left';
+import CustomBreadcrumbs from '../../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
+import FAQSection from '../../../../components/Common_Sections/FAQSection';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import PromotionDetailsTextContent from './constant';
+import { BackButtonWrapper } from '../../../../style';
+import PromotionContentWrapper from './style';
 
-const Cms = () => {
+const PromotionContent = () => {
   const { contentLoading, promotionsContent } = usePromotionsContent();
   const navigate = useNavigate();
 
   return (
-    <CMSWrapper className="cms-wrapper">
-      <Box className="cms-section">
-        <Box className="cms-wrap">
-          {contentLoading ? (
-            <Box> Loading......</Box>
-          ) : (
-            <Box className="cms-box" onClick={() => navigate(promotionsContent?.redirectUrl)}>
-              <Box className="heading-text-box" sx={{ backgroundImage: `url(${promotionsContent?.imageUrl})` }}>
-                <Typography variant="h1" className="heading-text">
-                  {promotionsContent?.name}
-                </Typography>
+    <PromotionContentWrapper className="promotion-content-wrapper">
+      <Box className="promotions-content-page-wrap">
+        <Box className="promotion-content-section">
+          <Box className="promotion-content-wrap">
+            {contentLoading ? (
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  margin: 'auto',
+                  minHeight: '100px',
+                }}
+              >
+                <CircularProgress />
               </Box>
+            ) : (
+              <Box className="promotion-content-box" onClick={() => navigate(promotionsContent?.redirectUrl)}>
+                <BackButtonWrapper className="back-btn-wrapper">
+                  <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+                    <ArrowLeftIcon />
+                  </CustomButtonIcon>
 
-              <Box className="text-box" dangerouslySetInnerHTML={{ __html: promotionsContent?.content }} />
-            </Box>
-          )}
+                  <CustomBreadcrumbs
+                    maxItems={3}
+                    items={[
+                      { label: 'Promotions', href: '/promotions' },
+                      { label: 'Promotions Name', href: '/promotions name' },
+                    ]}
+                  />
+                </BackButtonWrapper>
+
+                <Box className="promotion-details-box">
+                  <Box className="img-box">
+                    <img
+                      src="../../../../../public/assets/images/stock-images/promotion-card-img.webp"
+                      alt="Promotion"
+                    />
+                  </Box>
+                </Box>
+
+                <FAQSection faqAccordionData={PromotionDetailsTextContent.faqAccordionData} />
+
+                <CustomButton buttonType="primary">Casino</CustomButton>
+              </Box>
+            )}
+          </Box>
         </Box>
       </Box>
-    </CMSWrapper>
+    </PromotionContentWrapper>
   );
 };
 
-export default Cms;
+export default PromotionContent;

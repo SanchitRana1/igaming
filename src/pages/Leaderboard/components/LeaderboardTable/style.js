@@ -1,7 +1,80 @@
 import { Box, styled } from '@mui/material';
 
 const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
-  margin: theme.spacing(0),
+  margin: theme.spacing(3.75, 0),
+
+  '.currency-rank-box': {
+    backgroundColor: theme.palette.tertiary.main,
+    borderRadius: theme.spacing(0.5),
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: theme.spacing(1.25),
+    padding: theme.spacing(1.5, 2),
+
+    '.label-text': {
+      color: theme.palette.coolGrey.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 500,
+      lineHeight: 1.4,
+    },
+
+    '.rant-text-box': {
+      display: 'flex',
+      alignItems: 'center',
+      gap: theme.spacing(1),
+
+      '.rant-text-box-inner': {
+        display: 'flex',
+        alignItems: 'center',
+        gap: theme.spacing(0.5),
+
+        '.sub-label-text': {
+          color: theme.palette.coolGrey.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.2,
+        },
+
+        '.amount-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.2,
+          display: 'flex',
+          alignItems: 'center',
+          gap: theme.spacing(0.5),
+        },
+
+        img: {
+          width: theme.spacing(1),
+          minWidth: theme.spacing(1),
+          height: theme.spacing(1),
+          objectFit: 'contain',
+          objectPosition: 'center',
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    margin: theme.spacing(2.5, 0),
+
+    '.currency-rank-box': {
+      gap: theme.spacing(1.25),
+      padding: theme.spacing(1.25, 1.5),
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    margin: theme.spacing(2, 0),
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.currency-rank-box': {
+      padding: theme.spacing(1),
+    },
+  },
 }));
 
 export default LeaderboardTableWrapper;

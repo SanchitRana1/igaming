@@ -28,7 +28,7 @@ const SecurityDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={1.5}>
+              <Grid container spacing={1.5} mb={1.5}>
                 <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"
@@ -44,9 +44,9 @@ const SecurityDetails = () => {
                     helperText={changePasswordError?.isOldPasswordWrong && t('oldPassworedIsWrong')}
                   />
                 </Grid>
+              </Grid>
 
-                <Grid item md={6} us={12} />
-
+              <Grid container spacing={1.5}>
                 <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"

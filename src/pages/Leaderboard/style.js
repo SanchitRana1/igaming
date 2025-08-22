@@ -8,9 +8,16 @@ const LeaderboardWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       maxWidth: theme.layoutComponent.containerWidth,
       margin: `${theme.spacing(0)} auto`,
-      
+
       '.leaderboard-wrap': {
-        '.leaderboard-box': {},
+        '.leaderboard-box': {
+          '.xp-box': {
+            background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+            borderRadius: theme.spacing(0.25),
+            textAlign: 'center',
+            padding: theme.spacing(0.5, 0.75),
+          },
+        },
       },
     },
   },

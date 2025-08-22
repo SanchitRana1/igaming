@@ -35,8 +35,8 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
 
         '.page-heading-wrap': {
           padding: 'var(--page-wrapper-inner-padding)',
-        }
-      }
+        },
+      },
     },
 
     '&.sidenavbar-open': {
@@ -46,12 +46,18 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
       '.page-heading-wrapper': {
         '.page-heading-section': {
           paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
-        }
+        },
       },
     },
 
     '&.bet-slip-open': {
       paddingRight: theme.layoutComponent.betSlipWidth,
+    },
+  },
+
+  '.popular-filter-box': {
+    '.base-btn': {
+      padding: `${theme.spacing(0.5, 0.75)} !important`,
     },
   },
 
@@ -62,7 +68,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
       '.page-heading-wrapper': {
         '.page-heading-section': {
           paddingLeft: theme.spacing(0),
-        }
+        },
       },
 
       '&.sidenavbar-open': {
@@ -71,7 +77,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
         '.page-heading-wrapper': {
           '.page-heading-section': {
             paddingLeft: theme.spacing(0),
-          }
+          },
         },
       },
 
@@ -96,8 +102,8 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
         '.page-heading-section': {
           '.page-heading-wrap': {
             padding: theme.spacing(0, 1.5),
-          }
-        }
+          },
+        },
       },
     },
   },
@@ -111,14 +117,14 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
         margin: `${theme.spacing(0)} auto ${theme.spacing(1.5)}`,
       },
       '.page-without-padding': {
-        padding: 0
+        padding: 0,
       },
       '.page-heading-wrapper': {
         '.page-heading-section': {
           '.page-heading-wrap': {
             padding: theme.spacing(0, 1),
-          }
-        }
+          },
+        },
       },
     },
   },
@@ -130,15 +136,15 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
         margin: `${theme.spacing(0)} auto ${theme.spacing(1)}`,
       },
       '.page-without-padding': {
-        padding: 0
+        padding: 0,
       },
 
       '.page-heading-wrapper': {
         '.page-heading-section': {
           '.page-heading-wrap': {
             padding: theme.spacing(0, 1),
-          }
-        }
+          },
+        },
       },
     },
   },
