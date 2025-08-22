@@ -308,6 +308,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           betStatus={betStatus}
           onLoadMore={handleLoadMoreMarkets}
           showLoadMore={currentPage < totalPage}
+          providerMatchId={singleEvent?.providerMatchId}
         />
       ),
       value: 'All',
@@ -321,6 +322,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           betStatus={betStatus}
           onLoadMore={handleLoadMoreMarkets}
           showLoadMore={currentPage < totalPage}
+          providerMatchId={singleEvent?.providerMatchId}
         />
       ),
       value: cat.marketCategoryId,
