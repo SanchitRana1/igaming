@@ -98,9 +98,9 @@ const TransactionRow = ({
         <Box className="loading-box" sx={{ display: 'flex', justifyContent: 'center' }}>
           <CircularProgress />
         </Box>
-      ) : transactions.length > 0 ? (
+      ) : transactions?.length > 0 ? (
         <Box className="my-bets-grid-box">
-          {transactions.map((transaction) => (
+          {transactions?.map((transaction) => (
             <Grid item md={6} xs={12} us={12}>
               <MyBetsCard
                 openCashoutModal={handleOpen}
