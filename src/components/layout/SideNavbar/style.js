@@ -413,6 +413,10 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         cursor: 'pointer',
         gap: theme.spacing(0.125),
       },
+      '.disabled': {
+        opacity: 0.6,
+        cursor: 'not-allowed',
+      },
 
       '.search-field-wrapper': {
         width: '100%',

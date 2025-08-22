@@ -244,21 +244,24 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     animate="visible"
                     exit="hidden"
                     variants={slideVariants}
-                    onClick={() => handleRouteClick('/weekly-races')}
+                    onClick={() => handleRouteClick('/leaderboard')}
                     className="race-wrap"
                   >
-                    <RaceSection title="Weekly Race" amount="10000" />
+                    {/* <RaceSection title="Weekly Race" amount="10000" /> */}
+                    <RaceSection title="XP Leaderboard" amount="10000" buttonText="Live" />
                   </motion.Box>
-                  <motion.Box
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                    variants={slideVariants}
-                    onClick={() => handleRouteClick('/monthly-races')}
-                    className="race-wrap"
-                  >
-                    <RaceSection title="Monthly Race" amount="150000" />
-                  </motion.Box>
+                  <CustomTooltip title="Coming Soon" placement="top">
+                    <motion.Box
+                      initial="hidden"
+                      animate="visible"
+                      exit="hidden"
+                      variants={slideVariants}
+                      // onClick={() => handleRouteClick('/monthly-races')}
+                      className="disabled race-wrap"
+                    >
+                      <RaceSection title="Monthly Race" amount="150000" />
+                    </motion.Box>
+                  </CustomTooltip>
                 </>
               ) : null}
 
