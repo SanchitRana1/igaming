@@ -28,6 +28,9 @@ const initialState = {
   sendVerifyEmailSuccess: false,
   resetForgetPasswordData: null,
   resetForgetPasswordLoader: false,
+  codeVerificationLoading: false,
+  codeVerificationSuccess: false,
+  verificationDetails: null,
 };
 
 const authenticationSlice = createSlice({
@@ -42,6 +45,7 @@ const authenticationSlice = createSlice({
       success: true,
       isLoggedIn: true,
       openAuthPopUp: false,
+      codeVerificationLoading: false,
       loginData: action?.payload,
     }),
     loginFailure: (state, action) => ({
@@ -171,6 +175,40 @@ const authenticationSlice = createSlice({
       resetForgetPasswordLoader: false,
       resetForgetPasswordData: action.payload,
     }),
+    codeVerificationStart: (state) => {
+      state.codeVerificationLoading = true;
+      state.success = initialState.success;
+      state.error = initialState.error;
+    },
+    codeVerificationSuccess: (state) => {
+      state.codeVerificationLoading = false;
+      state.success = 'VERIFICATION_SUCCESS';
+    },
+    codeVerificationFailure: (state) => {
+      state.codeVerificationLoading = false;
+    },
+    resendOTPStart: (state) => {
+      state.loginLoading = false;
+      state.signupLoading = false;
+      state.codeVerificationLoading = false;
+      state.resendOTPLoading = true;
+      state.resendOTPSuccess = false;
+      state.success = initialState.success;
+      state.error = initialState.error;
+    },
+    resendOTPSuccess: (state) => {
+      state.resendOTPLoading = false;
+      state.resendOTPSuccess = true;
+      state.success = 'RESEND_OTP_SUCCESS';
+    },
+    resendOTPFailure: (state) => {
+      state.resendOTPLoading = false;
+      state.resendOTPSuccess = false;
+    },
+    setVerificationDetails: (state, action) => {
+      state.verificationMessage = action?.payload?.message;
+      state.verificationDetails = action?.payload?.verificationDetails;
+    },
   },
 });
 
@@ -221,6 +259,14 @@ export const {
   resetForgetPasswordStart,
   resetForgetPasswordSuccess,
   resetForgetPasswordFailure,
+
+  codeVerificationStart,
+  codeVerificationSuccess,
+  codeVerificationFailure,
+  setVerificationDetails,
+  resendOTPStart,
+  resendOTPFailure,
+  resendOTPSuccess,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;
