@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 // import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import dayjs from 'dayjs';
 import PromotionCardWrapper from './style';
 
 const PromotionCard = ({
@@ -15,11 +16,12 @@ const PromotionCard = ({
   dateTimeTextFooter,
   imgGlow,
   imgScale,
+  handleClick,
+  slugUrl,
 }) => {
   console.log();
-
   return (
-    <PromotionCardWrapper className="promotion-card">
+    <PromotionCardWrapper className="promotion-card" onClick={() => handleClick(slugUrl)}>
       <Box className="promotion-card-body" sx={{ backgroundImage: `url(${cardBgImg})` }}>
         <Box className="img-wrap" sx={{ filter: `${imgGlow} !important` }}>
           <Box className="img-box">
@@ -70,7 +72,7 @@ const PromotionCard = ({
 
           {dateTimeTextFooter && (
             <Typography variant="body1" className="date-time-text">
-              {dateTimeTextFooter}
+              {dayjs(dateTimeTextFooter).format('YYYY-MM-DD')}
             </Typography>
           )}
         </Box>
