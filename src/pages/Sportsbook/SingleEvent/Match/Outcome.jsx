@@ -13,7 +13,7 @@ import LockIcon from '../../../../assets/icons/Lock';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
+const Outcome = ({ outcome, is2Column, market, marketName, isLive, providerMatchId }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
 
@@ -22,8 +22,10 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
     outcome,
     is2Column,
     singleEvent,
-    isLive
+    isLive,
+    providerMatchId
   );
+  console.log('singleEvent', isActive);
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();
@@ -104,8 +106,28 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive }) => {
       onClick={() =>
         LockStatus
           ? outcome?.active &&
-            addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isMobileScreen, isActive, isLive)
-          : addOrRemoveToBetslip(outcome, singleEvent, market, oddName, marketName, isMobileScreen, isActive, isLive)
+            addOrRemoveToBetslip(
+              outcome,
+              singleEvent,
+              market,
+              oddName,
+              marketName,
+              isMobileScreen,
+              providerMatchId,
+              isActive,
+              isLive
+            )
+          : addOrRemoveToBetslip(
+              outcome,
+              singleEvent,
+              market,
+              oddName,
+              marketName,
+              isMobileScreen,
+              providerMatchId,
+              isActive,
+              isLive
+            )
       }
       key={outcome?.outcomeId}
       className={`odds-btn ${isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}`}

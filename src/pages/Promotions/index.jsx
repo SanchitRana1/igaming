@@ -7,23 +7,61 @@ import CasinoPromotionTabContent from './components/PromotionTabContent/CasinoPr
 import SportsPromotionTabContent from './components/PromotionTabContent/SportsPromotionTabContent';
 import GiftBoxIcon from '../../assets/icons/Gift-Box';
 import PromotionsWrapper from './style';
-
-const tabs = [
-  { label: 'All', value: 0 },
-  { label: 'Casino', value: 1 },
-  { label: 'Sports', value: 2 },
-];
-
-const tabPanels = [
-  { content: <AllPromotionTabContent />, value: 0 },
-  { content: <CasinoPromotionTabContent />, value: 1 },
-  { content: <SportsPromotionTabContent />, value: 2 },
-];
+import usePromotionsList from './hooks/usePromotionsList';
 
 const PromotionsSection = () => {
+  const {
+    allpromotions,
+    currentPage,
+    handlePromotionEvent,
+    // handlePreviousPage,
+    // handleNextPage,
+    totalPages,
+    loading,
+    handleCategory,
+  } = usePromotionsList();
+
   const handleChange = (event, newValue) => {
-    console.log('Selected Tab:', newValue);
+    // console.log('Selected Tab:', newValue);
+    handleCategory(newValue);
   };
+
+  console.log('Promotions Section:', {
+    // allpromotions,
+    currentPage,
+    totalPages,
+    // loading,
+  });
+
+  const tabs = [
+    { label: 'All', value: 0 },
+    { label: 'Casino', value: 1 },
+    { label: 'Sports', value: 2 },
+  ];
+
+  const tabPanels = [
+    { content: <AllPromotionTabContent />, value: 0 },
+    {
+      content: (
+        <CasinoPromotionTabContent
+          allpromotions={allpromotions}
+          handlePromotionEvent={handlePromotionEvent}
+          loading={loading}
+        />
+      ),
+      value: 1,
+    },
+    {
+      content: (
+        <SportsPromotionTabContent
+          allpromotions={allpromotions}
+          handlePromotionEvent={handlePromotionEvent}
+          loading={loading}
+        />
+      ),
+      value: 2,
+    },
+  ];
 
   return (
     <PromotionsWrapper className="promotions-wrapper">

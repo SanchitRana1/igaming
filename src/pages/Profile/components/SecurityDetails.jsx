@@ -7,6 +7,7 @@ import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextFiel
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { changePasswordInitialValues, changePasswordSchema } from '../schema';
 import useChangePasswordHooks from '../hooks/useChangePasswordHooks';
+import MultiFactorAuth from './MultiFactorAuth';
 
 const SecurityDetails = () => {
   const { handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader } = useChangePasswordHooks();
@@ -28,7 +29,7 @@ const SecurityDetails = () => {
                 </CustomButton>
               }
             >
-              <Grid container spacing={1.5}>
+              <Grid container spacing={1.5} mb={1.5}>
                 <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"
@@ -44,9 +45,9 @@ const SecurityDetails = () => {
                     helperText={changePasswordError?.isOldPasswordWrong && t('oldPassworedIsWrong')}
                   />
                 </Grid>
+              </Grid>
 
-                <Grid item md={6} us={12} />
-
+              <Grid container spacing={1.5}>
                 <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="passwordField"
@@ -75,6 +76,9 @@ const SecurityDetails = () => {
           </Form>
         )}
       </Formik>
+      <AccountContentCard title={t('2 Factor Authentication')}>
+        <MultiFactorAuth />
+      </AccountContentCard>
     </Stack>
   );
 };

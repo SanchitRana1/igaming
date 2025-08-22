@@ -211,6 +211,19 @@ function* sendVerifyEmailWorker(action) {
   }
 }
 
+// function* codeVerificationWorker(action) {
+//   try {
+//     const result = yield sendVerifyEmailService(action.payload);
+//     if (result) {
+//       yield put(sendVerifyEmailSuccess(result));
+//       openSuccessToaster({ message: translateLanguage('verficationMailSuccessFully') });
+//     }
+//   } catch (error) {
+//     yield put(sendVerifyEmailFailure(error));
+//     openErrorToaster({ message: error?.message || error?.data || '' });
+//   }
+// }
+
 function* resetForgetPasswordWorker(action) {
   try {
     const result = yield resetForgetPasswordService(action.payload);

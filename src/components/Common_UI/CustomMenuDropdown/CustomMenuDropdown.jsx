@@ -17,6 +17,7 @@ const CustomMenuDropdown = ({
   setSelectedItem,
   transformOrigin,
   anchorOrigin,
+  classCustomMenuDropdownBox = '',
   classCustomMenuDropdown = '',
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -73,7 +74,7 @@ const CustomMenuDropdown = ({
   };
 
   return (
-    <DropdownWrapper className="custom-menu-dropdown-box">
+    <DropdownWrapper className={`custom-menu-dropdown-box ${classCustomMenuDropdownBox}`}>
       {renderButton()}
       <MenuDropdownWrapper
         id="common-menu"
@@ -99,10 +100,7 @@ const CustomMenuDropdown = ({
               </Box>
             )}
             {menuItem?.icon && <Box className="icon-box">{menuItem.icon || ''}</Box>}
-            <Typography component="span">
-              {menuItem?.title || `Item ${index + 1}`}
-            </Typography>{' '}
-            {/* Fallback title */}
+            <Typography component="span">{menuItem?.title || `Item ${index + 1}`}</Typography> {/* Fallback title */}
           </MenuItem>
         ))}
       </MenuDropdownWrapper>

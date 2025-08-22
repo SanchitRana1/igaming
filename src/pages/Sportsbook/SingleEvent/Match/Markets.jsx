@@ -10,7 +10,7 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, showLoadMore }) => {
+const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, showLoadMore, providerMatchId }) => {
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
   const getMarkets = () => {
@@ -35,6 +35,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
               isMarketActive={isMarketActive}
               isLive={isLive}
               betStatus={betStatus}
+              providerMatchId={providerMatchId}
             />
           );
         }
@@ -46,6 +47,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
             isMarketActive={isMarketActive}
             isLive={isLive}
             betStatus={betStatus}
+            providerMatchId={providerMatchId}
           />
         );
       }
