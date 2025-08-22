@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, CircularProgress } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import usePromotionsContent from '../../hooks/usePromotionsContent';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
@@ -50,16 +50,23 @@ const PromotionContent = () => {
 
                 <Box className="promotion-details-box">
                   <Box className="img-box">
-                    <img
-                      src="../../../../../public/assets/images/stock-images/promotion-card-img.webp"
-                      alt="Promotion"
-                    />
+                    <img src={promotionsContent?.imageUrl} alt="Promotion" />
                   </Box>
                 </Box>
 
+                <CustomButton
+                  buttonType="primary"
+                  sx={{
+                    marginTop: '10px',
+                    marginBottom: '10px',
+                  }}
+                >
+                  {promotionsContent?.btnText || 'New Feature'}
+                </CustomButton>
+                <Typography variant="h5" className="title">
+                  {promotionsContent?.name}
+                </Typography>
                 <FAQSection faqAccordionData={PromotionDetailsTextContent.faqAccordionData} />
-
-                <CustomButton buttonType="primary">Casino</CustomButton>
               </Box>
             )}
           </Box>

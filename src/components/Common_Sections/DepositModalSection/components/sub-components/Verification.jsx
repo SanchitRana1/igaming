@@ -10,10 +10,21 @@ import { CommonStyleWrapper, VerificationWrapper } from './style';
 import useProfileHooks from '../../../../../pages/Profile/hooks/useProfileHooks';
 import formsTypes from '../../../../../pages/Profile/constant';
 
-const Tip = ({ userData }) => {
+const Tip = () => {
   // const [selectedDate, setSelectedDate] = useState(dayjs(userData?.dateOfBirth));
   // const [selectedCountry, setSelectedCountry] = useState(userData?.countryCode);
   // const [selectedGender, setSelectedGender] = useState(userData?.gender);
+  const {
+    renderCountryData,
+    // renderGenderList,
+    NumberFieldValidation,
+    handleEmailVerify,
+    sendVerifyEmailLoader,
+    t,
+    userData,
+    handleProfileSubmit,
+    updateProfileLoader,
+  } = useProfileHooks();
   const [formData, setFormData] = useState({
     email: userData?.email || '',
     firstName: userData?.firstName || '',
@@ -22,9 +33,10 @@ const Tip = ({ userData }) => {
     // dateOfBirth: userData?.dateOfBirth ? dayjs(userData?.dateOfBirth) : null,
     dateOfBirth: userData?.dateOfBirth || '',
     address: userData?.address || '',
-    postalCode: userData?.zipCode || '',
+    zipCode: userData?.zipCode || '',
     city: userData?.city || '',
-    country: userData?.countryCode || '',
+    countryCode: userData?.countryCode || '',
+    phone: userData?.phone || '',
   });
   const handleChangeDetails = (field, value) => {
     setFormData((prev) => ({
@@ -38,16 +50,6 @@ const Tip = ({ userData }) => {
   const handleAccordionChange = (panelId) => (event, isExpanded) => {
     setExpandedPanel(isExpanded ? panelId : false);
   };
-
-  const {
-    renderCountryData,
-    // renderGenderList,
-    handleEmailVerify,
-    sendVerifyEmailLoader,
-    t,
-    handleProfileSubmit,
-    updateProfileLoader,
-  } = useProfileHooks();
 
   return (
     <CommonStyleWrapper className="common-style-wrapper">
@@ -112,7 +114,7 @@ const Tip = ({ userData }) => {
         <CustomAccordion
           panelId="panel2"
           expanded={expandedPanel === 'panel2'}
-          onChange={!userData?.isProfileComplete ? handleAccordionChange('panel2') : () => {}}
+          onChange={handleAccordionChange('panel2')}
           titleText={
             <>
               Profile
@@ -202,13 +204,14 @@ const Tip = ({ userData }) => {
 
               <Grid item us={12}>
                 <CustomTextField
-                  name="postalCode"
+                  name="zipCode"
                   inputType="textField"
                   inputLabel="Postal Code"
                   // value={userData?.zipCode}
-                  value={formData?.postalCode}
-                  onChange={(e) => handleChangeDetails('postalCode', e.target.value)}
+                  value={formData?.zipCode}
+                  onChange={(e) => handleChangeDetails('zipCode', e.target.value)}
                   placeholder="Enter postal code"
+                  onKeyDown={NumberFieldValidation}
                   required
                   // onChange={onChange}
                   // onBlur={onBlur}
@@ -232,13 +235,13 @@ const Tip = ({ userData }) => {
 
               <Grid item us={12}>
                 <CustomTextField
-                  name="country"
+                  name="countryCode"
                   inputType="selectField"
                   inputLabel="Country"
                   // value={selectedCountry}
                   // onChange={(e) => setSelectedCountry(e.target.value)}
-                  value={formData?.country}
-                  onChange={(e) => handleChangeDetails('country', e.target.value)}
+                  value={formData?.countryCode}
+                  onChange={(e) => handleChangeDetails('countryCode', e.target.value)}
                   placeholder="Choose a country"
                   required
                   options={renderCountryData}
@@ -252,6 +255,19 @@ const Tip = ({ userData }) => {
                   inputLabel="Country"
                   required
                 /> */}
+              </Grid>
+              <Grid item us={12}>
+                <CustomTextField
+                  inputType="textField"
+                  placeholder={t('enterText', { name: t('phoneNumber') })}
+                  inputLabel={t('phoneNumber')}
+                  name="phone"
+                  value={formData?.phone}
+                  onChange={(e) => handleChangeDetails('phone', e.target.value)}
+                  onKeyDown={NumberFieldValidation}
+                  // onBlur={handleBlur}
+                  required
+                />
               </Grid>
 
               {/* <Grid item us={12}>
