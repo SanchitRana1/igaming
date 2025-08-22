@@ -62,16 +62,13 @@ const DepositCrypto = ({ handleClose }) => {
   };
 
   useEffect(() => {
-    // Only auto-select SOL on initial load, not on subsequent changes
-    if (currencyOptions?.length > 0 && depositCurrency === 'SOL' && !payAddress && !hasInitialized.current) {
-      const solOption = currencyOptions.find((option) => option.value === 'SOL');
-      if (solOption) {
-        hasInitialized.current = true;
-        const mockSetFieldValue = () => {};
-        handleCurrencyRef.current('SOL', { currencyCode: 'SOL', networkCode: '' }, mockSetFieldValue);
-      }
+    if (currencyOptions?.length > 0 && !hasInitialized.current && depositCurrency === 'SOL') {
+      hasInitialized.current = true;
+      const mockSetFieldValue = async () => {};
+      const mockValues = { currencyCode: 'SOL', networkCode: '' };
+      handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue);
     }
-  }, [currencyOptions, depositCurrency, payAddress]);
+  }, [currencyOptions, depositCurrency]);
 
   const handleCopyToClipboard = (text) => {
     if (copyToClipboard(text)) {

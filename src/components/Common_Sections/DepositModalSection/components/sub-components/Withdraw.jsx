@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Box, CircularProgress, Grid, Typography } from '@mui/material';
 import { useFormikContext, Formik, Form } from 'formik';
 import { useTranslation } from 'react-i18next';
@@ -47,20 +47,28 @@ const Withdraw = ({ handleClose }) => {
     withdrawRequestLoading,
     validateAddressLoading,
   } = usePaymentTransactionsHooks({ handleClose, getCoutry, currentRef: 'withdraw' });
+
+  const hasInitialized = useRef(false);
+  const handleWithdrawCurrencyRef = useRef(handleWithdrawCurrency);
+
   useEffect(() => {
-    if (currencyOptions?.length > 0) {
+    handleWithdrawCurrencyRef.current = handleWithdrawCurrency;
+  }, [handleWithdrawCurrency]);
+
+  useEffect(() => {
+    if (currencyOptions?.length > 0 && !hasInitialized.current) {
       const solOption = currencyOptions.find((option) => option.value === 'SOL');
-      if (solOption) {
-        if (!withdrawCurrency || withdrawCurrency === 'SOL') {
-          if (!withdrawCurrency) {
-            setWithdrawCurrency('SOL');
-          }
-          const mockSetFieldValue = () => {};
-          handleWithdrawCurrency('SOL', mockSetFieldValue, { cryptoCurrencyCode: 'SOL', networkCode: '' });
+      if (solOption && (!withdrawCurrency || withdrawCurrency === 'SOL')) {
+        hasInitialized.current = true;
+        if (!withdrawCurrency) {
+          setWithdrawCurrency('SOL');
         }
+        const mockSetFieldValue = async () => {};
+        const mockValues = { cryptoCurrencyCode: 'SOL', networkCode: '', withdrawalAmount: '' };
+        handleWithdrawCurrencyRef.current('SOL', mockSetFieldValue, mockValues);
       }
     }
-  }, [currencyOptions, withdrawCurrency, setWithdrawCurrency, handleWithdrawCurrency]);
+  }, [currencyOptions, withdrawCurrency, setWithdrawCurrency]);
 
   const initialValues = {
     cryptoCurrencyCode: withdrawCurrency || 'SOL',
@@ -143,8 +151,8 @@ const Withdraw = ({ handleClose }) => {
                           setFieldValue('networkCode', option.value, true);
                           setFieldTouched('networkCode', true, true);
                           if (!option.value || option.value === values?.networkCode) return;
-                          getActualAmount(option, values);
 
+                          getActualAmount(option, values);
                           dispatch(getTransactionLimitStart({ currencyCode: option.value, type: 'withdraw' }));
                         }}
                       />
