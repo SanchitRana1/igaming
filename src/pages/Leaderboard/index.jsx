@@ -13,7 +13,7 @@ const Leaderboard = () => {
   const { userData } = useSelector((state) => state.profile);
   const dispatch = useDispatch();
   const { leaderboardDataLoading, leaderboardData } = useSelector((state) => state.leaderboard);
-  const { columns, data } = useLeaderboard({ leaderboardData: leaderboardData?.leaderBoard });
+  const { columns, data, formatCurrencyWithComma } = useLeaderboard({ leaderboardData: leaderboardData?.leaderBoard });
   useEffect(() => {
     dispatch(fetchLeaderboardDataStart({ userId: userData?.id }));
   }, [userData]);
@@ -33,6 +33,7 @@ const Leaderboard = () => {
                 data={data}
                 loading={leaderboardDataLoading}
                 leaderboardData={leaderboardData}
+                formatCurrencyWithComma={formatCurrencyWithComma}
               />
             </Box>
           </Box>

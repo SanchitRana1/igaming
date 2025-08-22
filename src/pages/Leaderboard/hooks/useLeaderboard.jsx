@@ -28,6 +28,18 @@ const useLeaderboard = ({ leaderboardData }) => {
     { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
     { mapTo: 'totalXp', col: 'Betski', alignment: 'right' },
   ]);
+  const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
+  const coinIcon = '/assets/images/stock-images/b-coin.webp';
+
+  const formatCurrencyWithComma = (value) => {
+    if (!value) return '';
+    // Remove all characters except numbers and decimal
+    const cleaned = value.toString().replace(/[^\d.]/g, '');
+    const [integerPart, decimalPart] = cleaned.split('.');
+
+    const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return decimalPart ? `${formattedInteger}.${decimalPart}` : `${formattedInteger}`;
+  };
 
   const columns = useMemo(
     () =>
@@ -61,32 +73,31 @@ const useLeaderboard = ({ leaderboardData }) => {
             val = player?.rank || '';
             break;
           case 'user':
-            val = player?.userName || '';
+            val = player?.user_name || '';
             break;
           case 'wagered': {
             // const formatedAmount = betObj?.[el.mapTo] ?? 0;
-            // val = (
-            //   <Box display="flex" alignItems="center" gap={0.5}>
-            //     <img src={betObj?.currencySymbol} alt="currebetObj?.[el?.mapTo], betObj?.[el?.mapTo] ncy" />
-            //     {/* <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography> */}
-            //     <Typography component="span">{formatedAmount}</Typography>
-            //   </Box>
-            // );
-            val = player?.totalXp || '';
+
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={currencyIcon} alt="currency" />
+                <Typography component="span">
+                  {formatCurrencyWithComma(Number(player?.total_wager || '0.0').toFixed(player?.total_wager ? 5 : 2))}
+                </Typography>
+              </Box>
+            );
+            // val = player?.totalXp || '';
             break;
           }
           case 'totalXp': {
-            // const multiplierValue = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
-            // val = (
-            //   <Box display="flex" alignItems="center" gap={0.5}>
-            //     <img src={multiplierVal >= 1 ? UpIcon : DownIcon} alt="currency" />
-            //     <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
-            //       {multiplierValue}
-            //     </Typography>
-            //   </Box>
-            // );
+            val = (
+              <Box display="flex" className="xp-box" alignItems="center" gap={0.5}>
+                <img src={coinIcon} alt="coin" />
+                <Typography component="span">{player?.total_xp}</Typography>
+              </Box>
+            );
             // textColor = multiplierVal && Number(multiplierVal) >= 1 ? '#72F238' : '';
-            val = <Box className="xp-box">{player?.totalXp || ''}</Box>;
+            // val = <Box className="xp-box">{player?.totalXp || ''}</Box>;
             break;
           }
           // case 'winAmount': {
@@ -115,10 +126,10 @@ const useLeaderboard = ({ leaderboardData }) => {
             // || el?.mapTo === 'user'
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
-                {el?.mapTo === 'user' && !player?.vipImageUrl ? (
-                  player?.vipImageUrl ? (
+                {el?.mapTo === 'user' && !player?.profile_image ? (
+                  player?.profile_image ? (
                     <img
-                      src={el?.mapTo === 'user' && player?.vipImageUrl}
+                      src={el?.mapTo === 'user' && player?.profile_image}
                       alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                     />
                   ) : (
@@ -128,7 +139,7 @@ const useLeaderboard = ({ leaderboardData }) => {
                   <img
                     src={
                       el?.mapTo === 'user'
-                        ? player?.vipImageUrl
+                        ? player?.profile_image
                         : '/assets/images/stock-images/table-game-thumbanil.png'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
@@ -151,6 +162,7 @@ const useLeaderboard = ({ leaderboardData }) => {
   return {
     columns,
     data,
+    formatCurrencyWithComma,
   };
 };
 
