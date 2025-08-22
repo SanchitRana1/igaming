@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -71,6 +71,10 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   const onceFlags = useRef({
     deposit: false,
     withdraw: false,
+  });
+  const lastProcessedCurrency = useRef({
+    deposit: null,
+    withdraw: null,
   });
 
   const currencyOptions =
@@ -178,14 +182,36 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
               amount: values?.withdrawalAmount,
             })
           ),
-        1000
+        300
       );
     }
   };
 
-  const debouncedGetActualAmount = debounce((amount, currentValues) => {
-    getActualAmount('', { ...currentValues, withdrawalAmount: amount });
-  }, 500);
+  const debouncedGetActualAmount = useMemo(
+    () =>
+      debounce((amount, currentValues) => {
+        if (currentValues?.cryptoCurrencyCode && amount) {
+          dispatch(
+            getWithdrawalAmountConvetedStart({
+              from_currency: currentValues?.networkCode || currentValues?.cryptoCurrencyCode,
+              amount,
+              to_currency: 'USD',
+            })
+          );
+          setTimeout(
+            () =>
+              dispatch(
+                getEstimationFeesStart({
+                  currency: currentValues?.networkCode || currentValues?.cryptoCurrencyCode,
+                  amount,
+                })
+              ),
+            300
+          );
+        }
+      }, 500),
+    [dispatch]
+  );
 
   const getNetworkOptionsByCurrencyCode = useCallback(
     (currencyCode) => {
@@ -212,25 +238,29 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
       if (!networks || !ethNetwork?.value) return;
 
       setOptions(networks);
+      dispatch(setSelectedCurrencyStart(currency));
 
       dispatch(getTransactionLimitStart({ currencyCode: ethNetwork.value, type }));
       if (type === 'deposit') {
         dispatch(depositStart({ currencyCode: ethNetwork.value }));
       }
 
-      const withdrawAmount = Number(ethNetwork?.[0]?.totalAmount || 0);
-      if (type === 'withdraw' && withdrawAmount > 0) {
-        dispatch(
-          getAvailableAmountConvetedStart({
-            from_currency: ethNetwork?.[0]?.value || currency,
-            amount: withdrawAmount,
-            to_currency: 'USD',
-          })
-        );
+      if (type === 'withdraw') {
+        const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currency);
+        const walletAmount = Number(filteredWallets?.[0]?.totalAmount || 0);
+        if (walletAmount > 0) {
+          dispatch(
+            getAvailableAmountConvetedStart({
+              from_currency: ethNetwork?.value || currency,
+              amount: walletAmount,
+              to_currency: 'USD',
+            })
+          );
+        }
       }
       onceFlags.current[onceFlag] = true;
     },
-    [allCurrencyTypes, currentRef, dispatch, getNetworkOptionsByCurrencyCode]
+    [allCurrencyTypes, currentRef, dispatch, getNetworkOptionsByCurrencyCode, userWallets]
   );
 
   useEffect(() => {
@@ -255,21 +285,39 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   useEffect(() => {
     const otherFlag = currentRef === 'deposit' ? 'withdraw' : 'deposit';
     onceFlags.current[otherFlag] = false;
+
+    if (currentRef) {
+      onceFlags.current[currentRef] = false;
+    }
+    lastProcessedCurrency.current = {
+      deposit: null,
+      withdraw: null,
+    };
   }, [currentRef]);
 
   const handleWithdrawCurrency = async (currencyCode, setFieldValue, values) => {
-    if (currencyCode === selectedCurrency) return;
+    const cacheKey = `${currencyCode}-withdraw`;
+    if (
+      currencyCode === selectedCurrency &&
+      availableAmountConveted &&
+      transactionLimit &&
+      lastProcessedCurrency.current.withdraw === cacheKey
+    )
+      return;
+
     dispatch(resetDeposit());
     const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currencyCode);
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setWithdrawNetworkOptions(filteredNetworks);
-    dispatch(
-      getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'withdraw' })
-    );
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '');
     await setFieldValue('currencyCode', currencyCode, false);
     dispatch(setSelectedCurrencyStart(currencyCode));
+
+    dispatch(
+      getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'withdraw' })
+    );
+
     const walletAmount = Number(filteredWallets?.[0]?.totalAmount || 0);
     if (walletAmount > 0) {
       dispatch(
@@ -288,20 +336,31 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
         })
       );
     }
+    lastProcessedCurrency.current.withdraw = cacheKey;
   };
 
   const handleCurrency = async (currencyCode, values, setFieldValue) => {
-    if (currencyCode === selectedCurrency) return;
+    const cacheKey = `${currencyCode}-deposit`;
+    if (
+      currencyCode === selectedCurrency &&
+      payAddress &&
+      transactionLimit &&
+      lastProcessedCurrency.current.deposit === cacheKey
+    )
+      return;
 
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
-    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'deposit' }));
 
     await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
     await setFieldValue('currencyCode', currencyCode, false);
 
     dispatch(setSelectedCurrencyStart(currencyCode));
+
+    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'deposit' }));
     dispatch(depositStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+
+    lastProcessedCurrency.current.deposit = cacheKey;
   };
 
   const handleNetworkCurrency = (currentCode, values, setFieldValue) => {
