@@ -25,22 +25,19 @@ const CasinoPromotionTabContent = ({ allpromotions, handlePromotionEvent, loadin
     <PromotionTabContentWrapper className="promotion-tab-content-wrapper">
       <Box className="promotion-main-card-box">
         {/* <PromotionCard {...promotionsPageTextContent.mainPromotionCardContent} /> */}
-        {allpromotions
-          .filter((promo) => promo?.slug === 'weekly-race')
-          .map((promo) => (
-            <PromotionCard
-              cardBgImg={promo?.imageUrl}
-              paraTextBod={promo?.content}
-              btnTextFooter="Race"
-              // titleTextFooter='Time check'
-              dateTimeTextFooter={promo?.updatedAt}
-              imgGlow="none"
-              handleClick={handlePromotionEvent}
-              slugUrl={promo?.slug}
-              titleTextFooter={promo?.name}
-              paraTextFooter={promo?.description}
-            />
-          ))}
+
+        <PromotionCard
+          cardBgImg={allpromotions[0]?.imageUrl}
+          paraTextBod={allpromotions[0]?.content}
+          // subtitleTextBody='Time check'
+          btnTextFooter={allpromotions[0]?.btnText}
+          titleTextFooter={allpromotions[0]?.name}
+          paraTextFooter={allpromotions[0]?.description}
+          dateTimeTextFooter={allpromotions[0]?.updatedAt}
+          // imgGlow='none'
+          handleClick={handlePromotionEvent}
+          slugUrl={allpromotions[0]?.slug}
+        />
 
         {/* {allpromotions && allpromotions?.map(promo => (
           <PromotionCard
@@ -83,22 +80,20 @@ const CasinoPromotionTabContent = ({ allpromotions, handlePromotionEvent, loadin
           ))} */}
 
           {allpromotions &&
-            allpromotions
-              .filter((promo) => promo?.slug !== 'weekly-race')
-              ?.map((promo) => (
-                <PromotionCard
-                  cardBgImg={promo?.imageUrl}
-                  paraTextBod={promo?.content}
-                  // subtitleTextBody='Time check'
-                  btnTextFooter="Race"
-                  titleTextFooter={promo?.name}
-                  paraTextFooter={promo?.description}
-                  dateTimeTextFooter={promo?.updatedAt}
-                  // imgGlow='none'
-                  handleClick={handlePromotionEvent}
-                  slugUrl={promo?.slug}
-                />
-              ))}
+            allpromotions.slice(1)?.map((promo) => (
+              <PromotionCard
+                cardBgImg={promo?.imageUrl}
+                paraTextBod={promo?.content}
+                // subtitleTextBody='Time check'
+                btnTextFooter={promo?.btnText}
+                titleTextFooter={promo?.name}
+                paraTextFooter={promo?.description}
+                dateTimeTextFooter={promo?.updatedAt}
+                // imgGlow='none'
+                handleClick={handlePromotionEvent}
+                slugUrl={promo?.slug}
+              />
+            ))}
         </Box>
       </Box>
     </PromotionTabContentWrapper>

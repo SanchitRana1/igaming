@@ -14,7 +14,13 @@ const usePromotionsList = () => {
   const totalPages = Math.ceil((count || 0) / itemsPerPage);
 
   useEffect(() => {
-    dispatch(getpromotionsListStart({ page: currentPage, limit: itemsPerPage, pageType: categoryId }));
+    dispatch(
+      getpromotionsListStart({
+        page: currentPage,
+        limit: itemsPerPage,
+        ...(categoryId !== 0 && { pageType: categoryId }),
+      })
+    );
   }, [currentPage, itemsPerPage, categoryId]);
 
   const handlePreviousPage = () => {
