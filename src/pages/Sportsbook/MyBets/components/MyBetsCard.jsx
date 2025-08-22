@@ -117,9 +117,9 @@ const MyBetsCard = ({
                   </Typography>
                 </Box>
 
-                <Typography commponent="span" className="score-text">
+                {/* <Typography commponent="span" className="score-text">
                   {bet?.Match?.score ? bet?.Match?.score : '0 - 0'}
-                </Typography>
+                </Typography> */}
               </Box>
             </Box>
           ))}
