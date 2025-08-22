@@ -86,7 +86,7 @@ const useLeaderboard = ({ leaderboardData }) => {
             //   </Box>
             // );
             // textColor = multiplierVal && Number(multiplierVal) >= 1 ? '#72F238' : '';
-            val = player?.totalXp || '';
+            val = <Box className="xp-box">{player?.totalXp || ''}</Box>;
             break;
           }
           // case 'winAmount': {
