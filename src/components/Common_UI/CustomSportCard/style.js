@@ -97,6 +97,7 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.team-name': {
+          width: '100%',
           color: theme.palette.white.main,
           fontSize: theme.spacing(0.875),
           fontWeight: 600,
@@ -143,12 +144,13 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
       marginTop: 'auto',
 
       '.odds-btn-wrap': {
+        '--odds-markets-count': theme.spacing(3.125),
         display: 'flex',
         justifyContent: 'space-between',
         gap: theme.spacing(0.25),
 
         '.odds-btn-box': {
-          width: '100%',
+          width: `calc(100% - var(--odds-markets-count) - ${theme.spacing(0.25)})`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -193,7 +195,10 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
         },
 
         '.odds-markets-count-box': {
+          width: 'var(--odds-markets-count)',
+
           '.base-btn': {
+            width: '100% !important',
             height: '100% !important',
             justifyContent: 'center !important',
             alignItems: 'center !important',

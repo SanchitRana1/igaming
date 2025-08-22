@@ -49,14 +49,18 @@ const BreadcrumbsWrapper = styled(Box)(({ theme }) => ({
           },
 
           '.MuiTypography-root:not(.MuiLink-root)': {
+            minHeight: 'unset',
+            color: theme.palette.coolGrey.main,
             fontSize: theme.spacing(0.875),
-            padding: theme.spacing(0.125, 0.5, 0.125, 0),
+            fontWeight: 600,
+            lineHeight: 1.4,
+            padding: theme.spacing(0),
           },
         },
 
         '&.MuiBreadcrumbs-separator': {
           minHeight: 'unset',
-          padding: theme.spacing(0.25),
+          padding: theme.spacing(0.25, 0),
           margin: 'auto',
         },
 
