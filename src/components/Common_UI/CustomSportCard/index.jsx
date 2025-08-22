@@ -132,15 +132,15 @@ const CustomSportCard = ({
 
       <Box className="sport-card-footer">
         <Box className="odds-btn-wrap">
-          <Box className="odds-btn-box">
-            {/* {oddsList.map((odds, index) => (
+          {/* <Box className="odds-btn-box">
+            {oddsList.map((odds, index) => (
               <BetPlaceButton
                 key={index}
                 text={odds.text}
                 value={odds.value}
               />
-            ))} */}
-            {/* <Outcome
+            ))}
+            <Outcome
               key={`${odd.outcomeId}-${odd.providerOutcomeId}-${odd.matchMarketId}-${key}-${index}`}
               outcome={odd}
               is2Column={false}
@@ -152,40 +152,40 @@ const CustomSportCard = ({
               // outcomeSpecifier={outcomeSpecifier}
               betStatus={betStatus}
               isLive={isLive}
-            /> */}
-            {/* {console.log('market',market)} */}
-            {/* {market && market.status === 'active' && outcomes?.length ? (
-            outcomes.map((odd, index) => (
-              <Outcome
-                key={`${odd.outcomeId}-${odd.providerOutcomeId}-${odd.matchMarketId}-${key}-${index}`}
-                outcome={odd}
-                is2Column={false}
-                index={index}
-                i18n={i18n}
-                match={matchDetails}
-                market={market}
-                teamName={teams}
-                // outcomeSpecifier={outcomeSpecifier}
-                betStatus={betStatus}
-                isLive={isLive}
-              />
-            ))
-          ) : (
-            <CustomButton fullWidth buttonType="quaternary" className="locked-market-btn odds-btn" disabled>
-              <LockIcon />
-            </CustomButton>
-          )} */}
-
-            <Markets
-              match={matchDetails}
-              market={matchDetails?.matchMarkets?.[0] || matchDetails?.matchMarkets}
-              betStatus={betStatus}
-              isLive={isLive}
-              teamName={teams}
-              providerMatchId={providerMatchId}
-              isHome
             />
-          </Box>
+            {console.log('market', market)}
+            {market && market.status === 'active' && outcomes?.length ? (
+              outcomes.map((odd, index) => (
+                <Outcome
+                  key={`${odd.outcomeId}-${odd.providerOutcomeId}-${odd.matchMarketId}-${key}-${index}`}
+                  outcome={odd}
+                  is2Column={false}
+                  index={index}
+                  i18n={i18n}
+                  match={matchDetails}
+                  market={market}
+                  teamName={teams}
+                  // outcomeSpecifier={outcomeSpecifier}
+                  betStatus={betStatus}
+                  isLive={isLive}
+                />
+              ))
+            ) : (
+              <CustomButton fullWidth buttonType="quaternary" className="locked-market-btn odds-btn" disabled>
+                <LockIcon />
+              </CustomButton>
+            )}
+          </Box> */}
+
+          <Markets
+            match={matchDetails}
+            market={matchDetails?.matchMarkets?.[0] || matchDetails?.matchMarkets}
+            betStatus={betStatus}
+            isLive={isLive}
+            teamName={teams}
+            providerMatchId={providerMatchId}
+            isHome
+          />
 
           <Box className="odds-markets-count-box">
             {/* <CustomButton buttonType="secondary">

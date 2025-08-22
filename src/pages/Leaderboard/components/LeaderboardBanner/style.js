@@ -1,104 +1,73 @@
 import { Box, styled } from '@mui/material';
 
-const RaceBanner = styled(Box)(({ theme }) => ({
+const LeaderboardBannerWrapper = styled(Box)(({ theme }) => ({
   margin: `${theme.spacing(0)} auto ${theme.spacing(3.75)}`,
 
-  '.races-banner-section': {
-    width: '100%',
-    maxWidth: theme.layoutComponent.containerWidth,
-    margin: `${theme.spacing(0)} auto`,
+  '.leaderboard-banner-section': {
+    '.leaderboard-banner-wrap': {
+      width: '100%',
+      maxWidth: theme.layoutComponent.containerWidth,
+      margin: `${theme.spacing(0)} auto`,
 
-    '.races-banner-wrap': {
-      '.landing-simple-banner-wrapper': {
-        margin: theme.spacing(0),
-
-        '.landing-simple-banner-section': {
-          '.landing-simple-banner-wrap': {
-            '.landing-simple-banner-box': {
-              padding: theme.spacing(0, 2.875),
-
-              '.bg-img-box': {
-                height: '100%',
-                backgroundPosition: 'right center',
-              },
-
-              '.race-banner-data-wrap': {
-                maxWidth: theme.spacing(35.75),
-                padding: theme.spacing(3, 0),
-              },
-
-              '.img-box': {
-                maxWidth: theme.spacing(20),
-                margin: `${theme.spacing(0)} ${theme.spacing(9.375)} ${theme.spacing(0)} auto}`,
-              },
-            },
-          },
-        },
-      },
-
-      '.race-banner-data-wrap': {
+      '.leaderboard-banner-box': {
         width: '100%',
-        '.race-banner-data-box': {
-          '.title-text-box': {
-            fontStyle: 'italic',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: theme.spacing(1),
-            width: '100%',
-            filter: `drop-shadow(0.25rem 0.25rem 0.125rem ${theme.palette.black.main})`,
+        aspectRatio: '1220/300',
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        gap: theme.spacing(2),
+        overflow: 'hidden',
+        padding: theme.spacing(0, 4),
+        position: 'relative',
 
-            '.title-text': {
-              background: `linear-gradient(${theme.palette.sunglow.main}, ${theme.palette.orangeRYB.main})`,
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              fontSize: theme.spacing(1.75),
-              fontWeight: 800,
-              lineHeight: 1.3,
-              textTransform: 'uppercase',
-              paddingRight: theme.spacing(0.5),
-              filter: `drop-shadow(0 0 0.375rem ${theme.palette.orangeRYB.main})`,
-            },
-
-            '.amount-text': {
-              color: theme.palette.white.main,
-              fontSize: theme.spacing(2.25),
-              fontWeight: 800,
-              lineHeight: 1.3,
-              filter: `drop-shadow(0 0 0.375rem ${theme.palette.white.main})`,
-            },
-          },
-
-          '.btn-wrap': {
-            display: 'flex',
-            alignItems: 'center',
-            gap: theme.spacing(0.75),
-            marginTop: theme.spacing(1),
-
-            '.btn-grp-box': {
-              width: 'fit-content',
-              backgroundColor: theme.palette.cetaceanBlue.main,
-              borderRadius: theme.spacing(0.5),
-              display: 'flex',
-              gap: theme.spacing(0.25),
-              padding: theme.spacing(0.25),
-            },
-          },
+        '.bg-img-box': {
+          width: '100%',
+          height: '100%',
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          borderRadius: theme.spacing(1),
+          zIndex: -1,
+          position: 'absolute',
+          left: theme.spacing(0),
+          bottom: theme.spacing(0),
         },
 
-        '.race-timer-box': {
+        '.text-box': {
+          width: '100%',
+          maxWidth: '100%',
           display: 'flex',
-          justifyContent: 'flex-start',
+          justifyContent: 'center',
           alignItems: 'center',
-          gap: theme.spacing(1.25),
-          marginTop: theme.spacing(1.5),
+          flexDirection: 'column',
+          gap: theme.spacing(1),
+          padding: theme.spacing(2, 0),
 
-          '.label-text': {
+          '.title-text': {
             color: theme.palette.white.main,
+            fontSize: theme.spacing(5),
+            fontWeight: 900,
+            lineHeight: 1.1,
+            textAlign: 'center',
+          },
+
+          '.subtitle-text': {
+            border: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.5)`,
+            borderRadius: theme.spacing(62.5),
+            color: theme.palette.secondary.main,
             fontSize: theme.spacing(1.25),
             fontWeight: 600,
-            lineHeight: 1.4,
+            lineHeight: 1.12,
+            textAlign: 'center',
+            padding: theme.spacing(0.875, 1.25),
+          },
+
+          '.brand-logo-img': {
+            width: '100%',
+            maxWidth: theme.spacing(7.125),
+            height: 'auto',
             display: 'block',
+            margin: `${theme.spacing(0)} auto`,
           },
         },
       },
@@ -108,18 +77,22 @@ const RaceBanner = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {
     margin: `${theme.spacing(0)} auto ${theme.spacing(2.5)}`,
 
-    '.races-banner-section': {
-      '.races-banner-wrap': {
-        '.landing-simple-banner-wrapper': {
-          '.landing-simple-banner-section': {
-            '.landing-simple-banner-wrap': {
-              '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 2),
+    '.leaderboard-banner-section': {
+      '.leaderboard-banner-wrap': {
+        '.leaderboard-banner-box': {
+          gap: theme.spacing(1),
+          padding: theme.spacing(0, 3),
 
-                '.img-box': {
-                  maxWidth: theme.spacing(14),
-                },
-              },
+          '.text-box': {
+            padding: theme.spacing(1.5, 0),
+
+            '.title-text': {
+              fontSize: theme.spacing(4),
+            },
+
+            '.subtitle-text': {
+              fontSize: theme.spacing(1.125),
+              padding: theme.spacing(0.75, 1.125),
             },
           },
         },
@@ -130,36 +103,27 @@ const RaceBanner = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     margin: `${theme.spacing(0)} auto ${theme.spacing(2)}`,
 
-    '.races-banner-section': {
-      '.races-banner-wrap': {
-        '.landing-simple-banner-wrapper': {
-          '.landing-simple-banner-section': {
-            '.landing-simple-banner-wrap': {
-              '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1.5),
+    '.leaderboard-banner-section': {
+      '.leaderboard-banner-wrap': {
+        '.leaderboard-banner-box': {
+          gap: theme.spacing(1),
+          padding: theme.spacing(0, 1.5),
 
-                '.race-banner-data-wrap': {
-                  padding: theme.spacing(2.5, 0),
-                },
-
-                '.img-box': {
-                  maxWidth: theme.spacing(10),
-                },
-              },
-            },
+          '.bg-img-box': {
+            borderRadius: theme.spacing(0.625),
           },
-        },
 
-        '.race-banner-data-wrap': {
-          '.race-banner-data-box': {
-            '.title-text-box': {
-              '.title-text': {
-                fontSize: theme.spacing(1.25),
-              },
+          '.text-box': {
+            gap: theme.spacing(1),
+            padding: theme.spacing(1.5, 0),
 
-              '.amount-text': {
-                fontSize: theme.spacing(1.75),
-              },
+            '.title-text': {
+              fontSize: theme.spacing(3),
+            },
+
+            '.subtitle-text': {
+              fontSize: theme.spacing(1),
+              padding: theme.spacing(0.625, 1),
             },
           },
         },
@@ -168,36 +132,20 @@ const RaceBanner = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('sm')]: {
-    '.races-banner-section': {
-      '.races-banner-wrap': {
-        '.landing-simple-banner-wrapper': {
-          '.landing-simple-banner-section': {
-            '.landing-simple-banner-wrap': {
-              '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1),
+    '.leaderboard-banner-section': {
+      '.leaderboard-banner-wrap': {
+        '.leaderboard-banner-box': {
+          gap: theme.spacing(0.5),
+          padding: theme.spacing(0, 1),
 
-                '.race-banner-data-wrap': {
-                  padding: theme.spacing(1, 0),
-                },
-
-                '.img-box': {
-                  maxWidth: theme.spacing(9),
-                },
-              },
+          '.text-box': {
+            '.title-text': {
+              fontSize: theme.spacing(2),
             },
-          },
-        },
 
-        '.race-banner-data-wrap': {
-          '.race-banner-data-box': {
-            '.title-text-box': {
-              '.title-text': {
-                fontSize: theme.spacing(0.875),
-              },
-
-              '.amount-text': {
-                fontSize: theme.spacing(1.125),
-              },
+            '.subtitle-text': {
+              fontSize: theme.spacing(0.875),
+              padding: theme.spacing(0.5, 0.875),
             },
           },
         },
@@ -206,4 +154,4 @@ const RaceBanner = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default RaceBanner;
+export default LeaderboardBannerWrapper;

@@ -39,6 +39,7 @@ const PopularFilter = ({
         onMenuItemClick={handleItemClick}
         transformOrigin={{ horizontal: 'center', vertical: 'top' }}
         anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
+        classCustomMenuDropdownBox="popular-filter-box"
       />
     </Box>
   );
