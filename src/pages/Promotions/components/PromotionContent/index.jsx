@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import usePromotionsContent from '../../hooks/usePromotionsContent';
@@ -11,10 +11,34 @@ import ShieldIcon from '../../../../assets/icons/Shield';
 import SettingIcon from '../../../../assets/icons/Setting';
 import { BackButtonWrapper } from '../../../../style';
 import PromotionContentWrapper from './style';
+import { parsePromotionContent, groupContentByHeadings } from '../../../../helpers/helper';
 
 const PromotionContent = () => {
   const { contentLoading, promotionsContent } = usePromotionsContent();
   const navigate = useNavigate();
+  const parsedContent = useMemo(() => {
+    if (!promotionsContent?.content) return [];
+    const contentBlocks = parsePromotionContent(promotionsContent.content);
+    return groupContentByHeadings(contentBlocks);
+  }, [promotionsContent?.content]);
+
+  const renderDynamicContent = () => {
+    if (parsedContent.length === 0) return null;
+
+    return parsedContent.map((section, index) => (
+      <Box key={index} className="inner-text-box">
+        <Typography variant="v6" className="inner-title-text">
+          <Box className="icon-box">{index === 0 ? <ShieldIcon /> : <SettingIcon />}</Box>
+          <Typography>{section.heading}</Typography>
+        </Typography>
+        {section.paragraphs.map((paragraph, pIndex) => (
+          <Typography key={pIndex} variant="body1" className="inner-para-text">
+            {paragraph}
+          </Typography>
+        ))}
+      </Box>
+    ));
+  };
 
   return (
     <PromotionContentWrapper className="promotion-content-wrapper">
@@ -66,44 +90,7 @@ const PromotionContent = () => {
                       Ends Aug 26, 2025, 12:30 PM
                     </Typography>
 
-                    <Box className="inner-text-box">
-                      <Typography variant="v6" className="inner-title-text">
-                        <Box className="icon-box">
-                          <ShieldIcon />
-                        </Box>
-                        <Typography>Premier League Protection!</Typography>
-                      </Typography>
-                      <Typography variant="body1" className="inner-para-text">
-                        Did you back a team that scored first but then lost the game? We&#39;ve got you covered with our
-                        Premier League Score Protection promotion!
-                      </Typography>
-                    </Box>
-
-                    <Box className="inner-text-box">
-                      <Typography variant="v6" className="inner-title-text">
-                        <Box className="icon-box">
-                          <SettingIcon />
-                        </Box>
-                        <Typography>How it works:</Typography>
-                      </Typography>
-                      <Typography variant="body1" className="inner-para-text">
-                        Place a pre-match bet on a team to win in the &#39;1x2&#39; market.
-                      </Typography>
-                      <Typography variant="body1" className="inner-para-text">
-                        If your selected team scores first but ends up losing the match after 90 minutes, we&#39;ll
-                        refund your stake up to $100 USD!
-                      </Typography>
-                      <Typography variant="body1" className="inner-para-text">
-                        Note: Draws do not qualify for this promotion — your team must lose the match for the refund to
-                        apply.
-                      </Typography>
-                    </Box>
-
-                    <Box className="inner-text-box">
-                      <Typography variant="body1" className="inner-para-text">
-                        Simple as that. Enjoy the Premier League action with extra protection.
-                      </Typography>
-                    </Box>
+                    {renderDynamicContent()}
                   </Box>
                 </Box>
 
