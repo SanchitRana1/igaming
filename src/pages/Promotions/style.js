@@ -29,7 +29,6 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
 
             '.promotion-card-body': {
               '--img-width': theme.spacing(15.75),
-              minHeight: theme.spacing(17.75),
 
               '.img-wrap': {
                 '.img-box': {
@@ -51,7 +50,7 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
             '.promotion-card-footer': {
               '.footer-text-box': {
                 '.title-text': {
-                  fontSize: theme.spacing(1.5),
+                  fontSize: theme.spacing(1.75),
                 },
               },
             },

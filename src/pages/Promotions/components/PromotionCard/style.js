@@ -13,11 +13,11 @@ const PromotionCardWrapper = styled(Box)(({ theme }) => ({
     '.promotion-card-body': {
       '--img-width': theme.spacing(10),
       width: '100%',
-      minHeight: theme.spacing(14.125),
       backgroundRepeat: 'no-repeat',
       backgroundSize: 'cover',
-      backgroundPosition: 'right bottom',
+      backgroundPosition: 'center',
       borderRadius: theme.spacing(0.75),
+      aspectRatio: '1920/1080',
       display: 'flex',
       alignItems: 'center',
       gap: theme.spacing(0.5),
@@ -98,7 +98,7 @@ const PromotionCardWrapper = styled(Box)(({ theme }) => ({
 
         '.title-text': {
           color: theme.palette.white.main,
-          fontSize: theme.spacing(1.125),
+          fontSize: theme.spacing(1.25),
           fontWeight: 600,
           lineHeight: 1.4,
         },
@@ -116,6 +116,7 @@ const PromotionCardWrapper = styled(Box)(({ theme }) => ({
           fontWeight: 600,
           lineHeight: 1.4,
         },
+
         '.level-chip': {
           backgroundColor: theme.palette.primary.main,
           borderRadius: theme.spacing(0.25),
@@ -124,7 +125,7 @@ const PromotionCardWrapper = styled(Box)(({ theme }) => ({
           alignItems: 'center',
           justifyContent: 'center',
           gap: theme.spacing(0.375),
-          padding: theme.spacing(0.375, 0.7),
+          padding: theme.spacing(0.375, 0.75),
         },
       },
     },

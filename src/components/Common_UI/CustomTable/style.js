@@ -15,6 +15,26 @@ const TableWrapper = styled(Box)(({ theme }) => ({
         // borderSpacing: theme.spacing(0, 0.125),
 
         '.MuiTableRow-root': {
+          '&:nth-child(2n)': {
+            animation: '0.25s ease-out 0s 1 normal none running smooth-slide1',
+
+            '@keyframes smooth-slide1': {
+              '0%': {
+                transform: 'translateY(-100%)',
+              },
+            },
+          },
+
+          '&:nth-child(2n + 1)': {
+            animation: '0.25s ease-out 0s 1 normal none running smooth-slide2',
+
+            '@keyframes smooth-slide2': {
+              '0%': {
+                transform: 'translate(0, -100%)',
+              },
+            },
+          },
+
           '&:nth-child(odd)': {
             '.MuiTableCell-root': {
               backgroundColor: theme.palette.oxfordBlue.main,
