@@ -1,6 +1,5 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-// import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import dayjs from 'dayjs';
 import PromotionCardWrapper from './style';
 
@@ -54,9 +53,11 @@ const PromotionCard = ({
 
       <Box className="promotion-card-footer">
         <Box className="footer-text-box">
-          {/* {btnTextFooter && <CustomButton buttonType="primary" 
-    >{btnTextFooter}</CustomButton>} */}
-          {btnTextFooter && <Typography className="level-chip">{btnTextFooter}</Typography>}
+          {btnTextFooter && (
+            <Typography component="span" className="level-chip">
+              {btnTextFooter}
+            </Typography>
+          )}
 
           {titleTextFooter && (
             <Typography variant="h6" className="title-text">
