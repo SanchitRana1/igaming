@@ -20,7 +20,7 @@ const LeaderboardTable = ({ columns, data, loading, leaderboardData, formatCurre
             <Typography className="amount-text">
               <img src={currencyIcon} alt="icon" />
               {leaderboardData?.myRankResult
-                ? formatCurrencyWithComma(Number(leaderboardData?.myRankResult?.total_wager).toFixed(5))
+                ? formatCurrencyWithComma(Number(leaderboardData?.myRankResult?.total_wager).toFixed(2))
                 : '0.00'}
             </Typography>
           </Box>

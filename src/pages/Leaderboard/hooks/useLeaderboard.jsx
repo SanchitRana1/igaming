@@ -14,6 +14,13 @@ import { useTranslation } from 'react-i18next';
 // import TimeDisplay from '../components/TimeDisplay';
 // import { toTitleCase } from '../../../helpers/helper';
 import UserIcon from '../../../assets/icons/User';
+import LevelFourIcon from '../../../assets/icons/Level-Four';
+import LevelFiveIcon from '../../../assets/icons/Level-Five';
+import LevelSixIcon from '../../../assets/icons/Level-Six';
+import LevelSevenIcon from '../../../assets/icons/Level-Seven';
+import LevelEightIcon from '../../../assets/icons/Level-Eight';
+import LevelNineIcon from '../../../assets/icons/Level-Nine';
+import LevelTenIcon from '../../../assets/icons/Level-Ten';
 
 const useLeaderboard = ({ leaderboardData }) => {
   // console.log("leaderboardData",leaderboardData)
@@ -21,12 +28,25 @@ const useLeaderboard = ({ leaderboardData }) => {
   // const theme = useTheme();
   // const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
 
+  const rankIcons = {
+    1: <img src="/assets/images/stock-images/ranking-img-01.webp" alt="icon" />,
+    2: <img src="/assets/images/stock-images/ranking-img-02.webp" alt="icon" />,
+    3: <img src="/assets/images/stock-images/ranking-img-03.webp" alt="icon" />,
+    4: <LevelFourIcon />,
+    5: <LevelFiveIcon />,
+    6: <LevelSixIcon />,
+    7: <LevelSevenIcon />,
+    8: <LevelEightIcon />,
+    9: <LevelNineIcon />,
+    10: <LevelTenIcon />,
+  };
+
   // cloumns and their mappings (common for all)
   const col = useMemo(() => [
     { mapTo: 'rank', col: 'Rank', alignment: 'left' },
     { mapTo: 'user', col: 'User', alignment: 'left' },
     { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
-    { mapTo: 'totalXp', col: 'Betski', alignment: 'right' },
+    { mapTo: 'totalXp', col: 'Betski', alignment: 'center' },
   ]);
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
   const coinIcon = '/assets/images/stock-images/b-coin.webp';
@@ -70,7 +90,12 @@ const useLeaderboard = ({ leaderboardData }) => {
         const textColor = '';
         switch (el?.mapTo) {
           case 'rank':
-            val = player?.rank || '';
+            // val = (
+            //   <Box display="flex" alignItems="center" justifyContent="center">
+            //     {rankIcons[player?.rank] || player?.rank || ''}
+            //   </Box>
+            // );
+            val = rankIcons[player?.rank] || player?.rank || '';
             break;
           case 'user':
             val = player?.user_name || '';
@@ -82,7 +107,7 @@ const useLeaderboard = ({ leaderboardData }) => {
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={currencyIcon} alt="currency" />
                 <Typography component="span">
-                  {formatCurrencyWithComma(Number(player?.total_wager || '0.0').toFixed(player?.total_wager ? 5 : 2))}
+                  {formatCurrencyWithComma(Number(player?.total_wager || '0.0').toFixed(2))}
                 </Typography>
               </Box>
             );
