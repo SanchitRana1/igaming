@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 import { setSelectedCurrency } from '../../../../redux-saga/profile/profile.redux';
 import {
+  fetchFiatCurrencyDataStart,
   // getUserWalletsStart,
   setDefaultCurrencyStart,
   setDisplayInFiat,
@@ -19,15 +20,36 @@ const useWalletHooks = () => {
   const { t } = useTranslation();
   const { modalContent, openAuthPopUp } = useSelector((state) => state.auth);
   const { userData } = useSelector((state) => state.profile);
-  const { userWallets, activeWallet, walletAmount, displayInFiat, activeFiatWallet, getWalletsLoading } = useSelector(
-    (state) => state.user
-  );
+  const {
+    userWallets,
+    activeWallet,
+    walletAmount,
+    displayInFiat,
+    activeFiatWallet,
+    getWalletsLoading,
+    fiatCurrencyData,
+    fiatCurrencyDataLoading,
+  } = useSelector((state) => state.user);
+
+  const symbolMap = {
+    bitcoin: 'BTC',
+    ethereum: 'ETH',
+    tether: 'USDT',
+    'usd-coin': 'USDC',
+    binancecoin: 'BNB',
+    ripple: 'XRP',
+    cardano: 'ADA',
+    dogecoin: 'DOGE',
+    solana: 'SOL',
+    tron: 'TRX',
+    litecoin: 'LTC',
+    'the-open-network': 'TON',
+  };
   const [filteredWallets, setFilteredWallets] = useState(userWallets || []);
   const [nonZeroDisplay, setNonZeroDisplay] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-
   useEffect(() => {
     setFilteredWallets(userWallets);
   }, [userWallets, activeWallet]);
@@ -78,6 +100,12 @@ const useWalletHooks = () => {
     // }
   };
 
+  useEffect(() => {
+    if (displayInFiat) {
+      dispatch(fetchFiatCurrencyDataStart());
+    }
+  }, [displayInFiat]);
+
   const handleNonZeroDisplay = (e) => {
     const wallets = userWallets
       ?.filter((wallet) => !e?.target?.checked || wallet?.totalAmount > 0)
@@ -118,6 +146,14 @@ const useWalletHooks = () => {
     setAnchorEl(event.currentTarget);
   };
 
+  const formattedFiatCurrencyData = Object.entries(fiatCurrencyData || {}).reduce((acc, [key, value]) => {
+    const code = symbolMap[key];
+    if (code && value?.usd) {
+      acc[code] = value.usd;
+    }
+    return acc;
+  }, {});
+
   return {
     t,
     currencyOptions,
@@ -140,6 +176,8 @@ const useWalletHooks = () => {
     handleClick,
     open,
     setAnchorEl,
+    fiatCurrencyDataLoading,
+    formattedFiatCurrencyData,
   };
 };
 
