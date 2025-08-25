@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
@@ -8,6 +8,7 @@ import ReferredUsersTabContent from './components/AffiliateTabContent/ReferredUs
 import CampaignsTabContent from './components/AffiliateTabContent/CampaignsTabContent';
 import EarningsTabContent from './components/AffiliateTabContent/EarningsTabContent';
 import AffiliateWrapper from './style';
+import useAffiliate from './hooks/useAffiliate';
 
 const tabs = [
   {
@@ -32,15 +33,20 @@ const tabs = [
   },
 ];
 
-const panels = [
-  { value: 0, content: <OverviewTabContent /> },
-  { value: 1, content: <ReferredUsersTabContent /> },
-  { value: 2, content: <CampaignsTabContent /> },
-  { value: 3, content: <EarningsTabContent /> },
-];
-
 const Affiliate = () => {
-  console.log();
+  const [activeTab, setActiveTab] = useState(null);
+  const handleTabChange = (event, newValue) => {
+    setActiveTab(newValue);
+  };
+
+  const { columns } = useAffiliate([], activeTab);
+
+  const panels = [
+    { value: 0, content: <OverviewTabContent /> },
+    { value: 1, content: <ReferredUsersTabContent columns={columns} /> },
+    { value: 2, content: <CampaignsTabContent /> },
+    { value: 3, content: <EarningsTabContent columns={columns} /> },
+  ];
 
   return (
     <AffiliateWrapper className="affiliate-wrapper">
@@ -58,7 +64,13 @@ const Affiliate = () => {
               </Typography>
             </Box>
 
-            <CustomTabs tabs={tabs} tabPanels={panels} useButtonTabs={false} defaultValue={0} />
+            <CustomTabs
+              tabs={tabs}
+              tabPanels={panels}
+              useButtonTabs={false}
+              defaultValue={0}
+              onChange={handleTabChange}
+            />
           </Box>
         </Box>
       </Box>

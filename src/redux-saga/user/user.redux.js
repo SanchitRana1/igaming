@@ -39,6 +39,8 @@ const initialState = {
     languageOptions?.findIndex((data) => data.name === defaultLanguage),
   betPlayerInfoLoading: false,
   betPlayerInfo: null,
+  fiatCurrencyData: null,
+  fiatCurrencyDataLoading: false,
 };
 
 const userSlice = createSlice({
@@ -288,6 +290,20 @@ const userSlice = createSlice({
     fetchBetPlayerInfoFail: (state) => {
       state.betPlayerInfoLoading = false;
     },
+
+    // Fetch Fiat Currencies
+    fetchFiatCurrencyDataStart: (state) => {
+      state.fiatCurrencyData = null;
+      state.fiatCurrencyDataLoading = true;
+    },
+    fetchFiatCurrencyDataSuccess: (state, action) => {
+      state.fiatCurrencyData = action.payload;
+      state.fiatCurrencyDataLoading = false;
+    },
+    fetchFiatCurrencyDataFail: (state) => {
+      state.fiatCurrencyData = null;
+      state.fiatCurrencyDataLoading = false;
+    },
   },
 });
 
@@ -334,6 +350,10 @@ export const {
   fetchBetPlayerInfoStart,
   fetchBetPlayerInfoSuccess,
   fetchBetPlayerInfoFail,
+
+  fetchFiatCurrencyDataStart,
+  fetchFiatCurrencyDataSuccess,
+  fetchFiatCurrencyDataFail,
 } = userSlice.actions;
 
 export default userSlice.reducer;

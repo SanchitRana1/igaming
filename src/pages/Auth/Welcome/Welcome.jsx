@@ -30,7 +30,7 @@ const Welcome = () => {
 
         <Box className="brand-logo-wrap">
           <Box className="brand-logo-box">
-            <img src="../../../../public/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
+            <img src="/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
           </Box>
         </Box>
 

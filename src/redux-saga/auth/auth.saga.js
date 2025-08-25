@@ -35,12 +35,21 @@ import {
   sendVerifyEmailStart,
   sendVerifyEmailSuccess,
   sendVerifyEmailFailure,
+  codeVerificationFailure,
+  resendOTPSuccess,
+  resendOTPFailure,
+  resendOTPStart,
+  codeVerificationStart,
+  setModalContent,
+  setVerificationDetails,
 } from './auth.redux';
 import {
+  codeVerificationService,
   forgetPasswordService,
   googleService,
   loginService,
   logoutService,
+  resendOTPService,
   resetForgetPasswordService,
   sendVerifyEmailService,
   signupService,
@@ -60,10 +69,19 @@ function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
     const { accessToken, user } = result;
-    if (accessToken) {
+    if (!user?.isTwoFactor && accessToken) {
       signIn(accessToken);
       yield put(loginSuccess(user));
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+    } else {
+      yield put(
+        setVerificationDetails({
+          message: 'OTP Sent Successfully',
+          verificationDetails: user,
+        })
+      );
+      yield put(setModalContent('PinForm'));
+      yield put(setOpenAuthPopup(true));
     }
   } catch (error) {
     yield put(loginFailure(error));
@@ -166,7 +184,21 @@ function* googleLoginWorker(action) {
     yield put(googleLoginFailure(error));
   }
 }
-
+function* resendOTPWorker(action) {
+  try {
+    const data = yield resendOTPService(action?.payload);
+    if (data) {
+      // notify('SUCCESS', data?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_SUCCESSFULL'));
+      yield put(resendOTPSuccess(data));
+    }
+    if (data?.errors) {
+      yield put(resendOTPFailure());
+    }
+  } catch (error) {
+    // notify('ERROR', error?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_FAILURE'));
+    yield put(resendOTPFailure());
+  }
+}
 function* twitchAuthWorker(action) {
   try {
     const result = yield twitchService(action.payload);
@@ -195,6 +227,21 @@ function* verifyEmailWorker(action) {
     }
   } catch (error) {
     yield put(verifyEmailFailure(error));
+  }
+}
+
+function* codeVerificationWorker(action) {
+  try {
+    const result = yield codeVerificationService(action.payload);
+    console.log('codeVerificationWorker result', result);
+    if (result) {
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      yield put(loginSuccess(result?.user));
+      yield put(setModalContent(''));
+      yield put(setOpenAuthPopup(false));
+    }
+  } catch (error) {
+    yield put(codeVerificationFailure(error));
   }
 }
 
@@ -247,6 +294,8 @@ function* authenticationWatcher() {
   yield takeLatest(verifyEmailStart.type, verifyEmailWorker);
   yield takeLatest(sendVerifyEmailStart.type, sendVerifyEmailWorker);
   yield takeLatest(resetForgetPasswordStart.type, resetForgetPasswordWorker);
+  yield takeLatest(resendOTPStart.type, resendOTPWorker);
+  yield takeLatest(codeVerificationStart.type, codeVerificationWorker);
 }
 
 export default authenticationWatcher;

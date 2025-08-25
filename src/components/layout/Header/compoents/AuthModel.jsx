@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 import Login from '@page/Auth/Login/Login';
 import Signup from '@page/Auth/Signup/Signup';
 import ForgetPassword from '@page/Auth/ForgetPassword/ForgetPassword';
+import PinForm from '@page/Auth/PinModal/PinForm';
 import Welcome from '@page/Auth/Welcome/Welcome';
 import DepositWithdraw from '@page/DepositWithdrawModal';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
@@ -27,6 +28,10 @@ const AuthModel = () => {
         modalContent === 'Login' ? null : modalContent === 'Register' ? null : modalContent === 'ForgotPassword' ? (
           <Typography variant="h1" className="dialog-title-text">
             {t('forgotPassword')}
+          </Typography>
+        ) : modalContent === 'PinForm' ? (
+          <Typography variant="h1" className="dialog-title-text">
+            {t('Verify Account')}
           </Typography>
         ) : (
           <Box className="brand-logo-box">
@@ -59,6 +64,7 @@ const AuthModel = () => {
       {modalContent === 'Login' && <Login />}
       {modalContent === 'Register' && <Signup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
+      {modalContent === 'PinForm' && <PinForm />}
       {modalContent === 'Welcome' && <Welcome />}
       {modalContent === 'Deposit' && <DepositWithdraw handleClose={handleClose} />}
       {modalContent === 'DisplayInFiat' && <FiatCurrencyModal handleClose={handleClose} />}

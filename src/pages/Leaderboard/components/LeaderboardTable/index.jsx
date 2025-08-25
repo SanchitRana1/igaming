@@ -3,20 +3,25 @@ import { Box, Typography } from '@mui/material';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import LeaderboardTableWrapper from './style';
 
-const LeaderboardTable = ({ columns, data, loading }) => {
-  const currencyIcon = '/assets/images/stock-images/currency-bitcoin-img.webp';
+const LeaderboardTable = ({ columns, data, loading, leaderboardData, formatCurrencyWithComma }) => {
+  const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
+  // '/assets/images/stock-images/b-coin.webp',
 
   return (
     <LeaderboardTableWrapper className="leaderboard-table-wrapper">
       <Box className="currency-rank-box">
-        <Typography className="label-text">Current rank: #</Typography>
+        <Typography className="label-text">
+          Current rank: # {leaderboardData?.myRankResult ? leaderboardData?.myRankResult?.rank : ''}
+        </Typography>
 
         <Box className="rant-text-box">
           <Box className="rant-text-box-inner">
             <Typography className="sub-label-text">Total Wagered:</Typography>
             <Typography className="amount-text">
               <img src={currencyIcon} alt="icon" />
-              0.00
+              {leaderboardData?.myRankResult
+                ? formatCurrencyWithComma(Number(leaderboardData?.myRankResult?.total_wager).toFixed(2))
+                : '0.00'}
             </Typography>
           </Box>
 
@@ -24,7 +29,7 @@ const LeaderboardTable = ({ columns, data, loading }) => {
             <Typography className="sub-label-text">XP:</Typography>
             <Typography className="amount-text">
               <img src={currencyIcon} alt="icon" />
-              0.00
+              {leaderboardData?.myRankResult ? leaderboardData?.myRankResult?.total_xp : '0.00'}
             </Typography>
           </Box>
         </Box>

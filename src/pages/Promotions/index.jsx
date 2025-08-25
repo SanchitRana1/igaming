@@ -40,7 +40,16 @@ const PromotionsSection = () => {
   ];
 
   const tabPanels = [
-    { content: <AllPromotionTabContent />, value: 0 },
+    {
+      content: (
+        <AllPromotionTabContent
+          allpromotions={allpromotions}
+          handlePromotionEvent={handlePromotionEvent}
+          loading={loading}
+        />
+      ),
+      value: 0,
+    },
     {
       content: (
         <CasinoPromotionTabContent

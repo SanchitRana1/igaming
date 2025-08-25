@@ -60,28 +60,6 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    // '.form-switch-box': {
-    //   display: 'flex',
-    //   justifyContent: 'center',
-    //   alignItems: 'center',
-    //   flexDirection: 'row',
-    //   flexWrap: 'wrap',
-    //   marginTop: theme.spacing(0.5),
-
-    //   '.label-text': {
-    //     color: theme.palette.white.main,
-    //     fontSize: theme.spacing(0.875),
-    //     fontWeight: 400,
-    //     lineHeight: 1.4,
-    //     textAlign: 'center',
-    //     padding: `${theme.spacing(1.125, 0)} auto !important`,
-    //   },
-
-    //   '.base-btn': {
-    //     textTransform: 'none !important',
-    //   },
-    // },
-
     '.form-switch-box': {
       display: 'flex',
       justifyContent: 'center',
@@ -180,6 +158,70 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
 
         '.custom-input-field-box': {
           marginBottom: theme.spacing(0),
+        },
+      },
+    },
+
+    '.otp-input-box': {
+      marginBottom: theme.spacing(1),
+
+      '.pincode-input-container': {
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: theme.spacing(0.5),
+
+        '.pincode-input-text': {
+          width: '100% !important',
+          height: 'unset !important',
+          minHeight: `${theme.spacing(2.5)} !important`,
+          backgroundColor: `${theme.palette.tertiary.main} !important`,
+          border: `1px solid ${theme.palette.tertiary.main} !important`,
+          borderRadius: `${theme.spacing(0.25)} !important`,
+          boxSizing: 'border-box !important',
+          color: `${theme.palette.white.main} !important`,
+          fontSize: `${theme.spacing(0.875)} !important`,
+          fontWeight: '400 !important',
+          lineHeight: '1.4 !important',
+          overflow: 'hidden !important',
+          padding: `${theme.spacing(0.5, 0.75)} !important`,
+          transition: '200ms all ease-in-out !important',
+
+          '&:hover': {
+            backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.25) !important`,
+            borderColor: `${theme.palette.primary.main} !important`,
+          },
+
+          '&:focus': {
+            backgroundColor: `rgba(${theme.palette.secondary.mainOpacity}, 0.25) !important`,
+            borderColor: `${theme.palette.secondary.main} !important`,
+          },
+        },
+      },
+    },
+
+    '&.auth-otp-form-box': {
+      '.form-switch-box': {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        marginTop: theme.spacing(0.5),
+
+        '.label-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 400,
+          lineHeight: 1.4,
+          textAlign: 'center',
+          padding: `${theme.spacing(1.125, 0)} auto !important`,
+        },
+
+        button: {
+          width: 'fit-content !important',
+          textTransform: 'none !important',
         },
       },
     },

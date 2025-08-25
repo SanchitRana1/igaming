@@ -90,3 +90,12 @@ export const fetchBetPlayerInfoService = (id) =>
       cache: true,
     },
   });
+
+export const fetchFiatCurrencyDataService = (list) =>
+  axiosInstanceService(METHOD_TYPES.get, `payment/fetch-price?currencyList=${list}`, {
+    server: microServices.SERVICE_URL_1,
+    params: list,
+    cacheConfigs: {
+      cache: true,
+    },
+  });

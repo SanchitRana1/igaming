@@ -24,6 +24,7 @@ const CustomButtonIcon = forwardRef(
       disableRipple = false,
       sx,
       className = '',
+      ...rest
     },
     ref
   ) => {
@@ -40,6 +41,7 @@ const CustomButtonIcon = forwardRef(
         sx={sx}
         ref={ref}
         className={`${className} icon-base-btn icon-out-btn ${iconButtonClass}`}
+        {...rest}
       >
         {children}
       </IconButtonWrapper>

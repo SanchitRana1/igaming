@@ -80,7 +80,7 @@ const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
 
             <Box className="extra-content-box">
               <Box className="img-box">
-                <img src={`${imgPath}/vip-real-life-rewards-img.webp`} alt="Img" />
+                <img src={`${imgPath}vip-real-life-rewards-img.webp`} alt="Img" />
               </Box>
 
               <Box className="text-box">

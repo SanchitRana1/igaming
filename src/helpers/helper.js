@@ -238,3 +238,63 @@ export const formattedDate = (matchDate) => {
   const base = match.format('MMM DD, hh:mm A');
   return match.isAfter(now) ? `${base} (${match.fromNow()})` : base;
 };
+
+/**
+ * @param {string} htmlContent
+ * @returns {Array}
+ */
+export const parsePromotionContent = (htmlContent) => {
+  if (!htmlContent) return [];
+
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = htmlContent;
+
+  const contentBlocks = [];
+  const elements = tempDiv.children;
+
+  for (let i = 0; i < elements.length; i += 1) {
+    const element = elements[i];
+    const tagName = element.tagName.toLowerCase();
+    const text = element.textContent.trim();
+
+    if (text) {
+      if (tagName.startsWith('h')) {
+        contentBlocks.push({
+          type: 'heading',
+          text,
+          level: parseInt(tagName.charAt(1), 10),
+        });
+      } else if (tagName === 'p') {
+        contentBlocks.push({
+          type: 'paragraph',
+          text,
+        });
+      }
+    }
+  }
+
+  return contentBlocks;
+};
+
+/**
+ * @param {Array} contentBlocks
+ * @returns {Array}
+ */
+export const groupContentByHeadings = (contentBlocks) => {
+  const groupedContent = [];
+  let currentSection = null;
+
+  contentBlocks.forEach((block) => {
+    if (block.type === 'heading') {
+      currentSection = {
+        heading: block.text,
+        paragraphs: [],
+      };
+      groupedContent.push(currentSection);
+    } else if (block.type === 'paragraph' && currentSection) {
+      currentSection.paragraphs.push(block.text);
+    }
+  });
+
+  return groupedContent;
+};

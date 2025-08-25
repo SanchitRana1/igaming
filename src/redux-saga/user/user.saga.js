@@ -29,6 +29,9 @@ import {
   fetchBetPlayerInfoStart,
   fetchBetPlayerInfoSuccess,
   fetchBetPlayerInfoFail,
+  fetchFiatCurrencyDataStart,
+  fetchFiatCurrencyDataSuccess,
+  fetchFiatCurrencyDataFail,
 } from './user.redux';
 import { getUserData, getUserUpdatedInfo, isUserIsAllowedToChat } from '../../network/services/auth.service';
 import { getDefaultWallet, notifyError } from '../../helpers/helper';
@@ -40,6 +43,7 @@ import {
   getUserWallets,
   setDefaultCurrencyService,
   fetchBetPlayerInfoService,
+  fetchFiatCurrencyDataService,
 } from '../../network/services/user.service';
 import notify from '../../helpers/notify.helpers';
 import { removeAuthToken } from '../../utils/tokenOps';
@@ -59,6 +63,8 @@ function* userWatcher() {
   yield takeEvery(setDefaultCurrencyStart, defaultCurrencyWorker);
 
   yield takeLatest(fetchBetPlayerInfoStart.type, fetchBetPlayerInfoWorker);
+
+  yield takeLatest(fetchFiatCurrencyDataStart.type, fetchFiatCurrencyDataWorker);
 }
 
 function* userWorker(action) {
@@ -285,6 +291,38 @@ function* fetchBetPlayerInfoWorker(action) {
     }
   } catch (error) {
     yield put(fetchBetPlayerInfoFail());
+    notifyError(error);
+  }
+}
+
+// to be updated
+function* fetchFiatCurrencyDataWorker() {
+  try {
+    const list = JSON.stringify([
+      'usd-coin',
+      'solana',
+      'dogecoin',
+      'ethereum',
+      'litecoin',
+      'bitcoin',
+      'ripple',
+      'tether',
+      'binancecoin',
+      'cardano',
+      'the-open-network',
+      'tron',
+    ]);
+    console.log('list', list);
+    const data = yield fetchFiatCurrencyDataService(list);
+    // console.log("Data", data)
+    if (data) {
+      yield put(fetchFiatCurrencyDataSuccess(data));
+    }
+    if (data?.errors) {
+      yield put(fetchFiatCurrencyDataFail());
+    }
+  } catch (error) {
+    yield put(fetchFiatCurrencyDataFail());
     notifyError(error);
   }
 }

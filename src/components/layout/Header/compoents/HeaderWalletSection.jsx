@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
-import { Box, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, CircularProgress, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import useWalletHooks from '../hooks/useHeaderWallet';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 import { formatCurrency } from '../../../../helpers/helper';
@@ -21,8 +21,9 @@ const HeaderWalletSection = ({ onDepositClick }) => {
     handleSearchChange,
     handleFiatChange,
     searchTerm,
+    fiatCurrencyDataLoading,
+    formattedFiatCurrencyData,
   } = useWalletHooks();
-
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
@@ -51,7 +52,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               activeWallet?.Currency?.symbol ? (
                 <img alt="" src={activeWallet?.Currency?.symbol} />
               ) : (
-                <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+                <img alt="" src="/assets/images/stock-images/dollar-yellow.webp" />
               )
             }
           >
@@ -61,9 +62,24 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               ref={walletAmountRef}
               onClick={handleClick}
             >
-              {displayInFiat
+              {/* {displayInFiat
                 ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-                : formatCurrency(activeWallet?.totalAmount)}
+                : formatCurrency(activeWallet?.totalAmount)} */}
+              {displayInFiat ? (
+                fiatCurrencyDataLoading ? (
+                  <CircularProgress size={16} sx={{ color: '#fff' }} />
+                ) : (
+                  (() => {
+                    const code = activeWallet?.Currency?.code;
+                    const rate = formattedFiatCurrencyData?.[code] || 0;
+                    const amount = parseFloat(activeWallet?.totalAmount || '0');
+                    const converted = amount * rate;
+                    return `$ ${converted.toFixed(2)}`;
+                  })()
+                )
+              ) : (
+                formatCurrency(activeWallet?.totalAmount)
+              )}
             </Typography>
             <ChevronDownIcon className="dropdown-icon" />
           </CustomButton>
@@ -105,10 +121,32 @@ const HeaderWalletSection = ({ onDepositClick }) => {
             <Box className="list-box">
               {filteredWallets?.map((filteredWallet) => {
                 const wallet = filteredWallet?.id === activeWallet?.id ? activeWallet : filteredWallet;
-                const amount = displayInFiat
-                  ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-                  : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
-
+                // const amount = displayInFiat
+                //   ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
+                //   : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
+                let amount;
+                // if (displayInFiat) {
+                //   const code = wallet?.Currency?.code;
+                //   const rate = formattedFiatCurrencyData?.[code] || 0;
+                //   const rawAmount = parseFloat(wallet?.totalAmount || "0");
+                //   const converted = rate ? rawAmount * rate : 0;
+                //   amount = `$ ${converted.toFixed(2)}`;
+                // } else {
+                //   amount = Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
+                // }
+                if (displayInFiat) {
+                  if (fiatCurrencyDataLoading) {
+                    amount = <CircularProgress size={14} thickness={4} sx={{ ml: 1 }} />;
+                  } else {
+                    const code = wallet?.Currency?.code;
+                    const rate = formattedFiatCurrencyData?.[code] || 0;
+                    const rawAmount = parseFloat(wallet?.totalAmount || '0');
+                    const converted = rate ? rawAmount * rate : 0;
+                    amount = `$ ${converted.toFixed(2)}`;
+                  }
+                } else {
+                  amount = Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
+                }
                 return (
                   <MenuItem
                     key={wallet?.Currency?.code}
@@ -126,7 +164,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
                         {wallet?.Currency?.symbol ? (
                           <img src={wallet?.Currency?.symbol} alt="currency-icon" />
                         ) : (
-                          <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+                          <img alt="" src="/assets/images/stock-images/dollar-yellow.webp" />
                         )}
                       </Box>
                       <Typography className="currency-name">{wallet?.Currency?.code}</Typography>

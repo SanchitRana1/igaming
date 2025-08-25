@@ -76,9 +76,8 @@ const SecurityDetails = () => {
           </Form>
         )}
       </Formik>
-      <AccountContentCard title={t('2 Factor Authentication')}>
-        <MultiFactorAuth />
-      </AccountContentCard>
+
+      <MultiFactorAuth />
     </Stack>
   );
 };

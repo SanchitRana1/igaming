@@ -68,7 +68,6 @@ const Login = () => {
             </Form>
           )}
         </Formik>
-        {/* <SocialAuthButtons/> */}
 
         <Box className="auth-form-box">
           <Box className="or-text-box">

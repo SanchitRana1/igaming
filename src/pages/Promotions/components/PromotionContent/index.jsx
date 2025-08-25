@@ -1,19 +1,44 @@
-import React from 'react';
-import { Box, CircularProgress } from '@mui/material';
+import React, { useMemo } from 'react';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import usePromotionsContent from '../../hooks/usePromotionsContent';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
 import FAQSection from '../../../../components/Common_Sections/FAQSection';
-import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import PromotionDetailsTextContent from './constant';
+import ShieldIcon from '../../../../assets/icons/Shield';
+import SettingIcon from '../../../../assets/icons/Setting';
 import { BackButtonWrapper } from '../../../../style';
 import PromotionContentWrapper from './style';
+import { parsePromotionContent, groupContentByHeadings } from '../../../../helpers/helper';
 
 const PromotionContent = () => {
   const { contentLoading, promotionsContent } = usePromotionsContent();
   const navigate = useNavigate();
+  const parsedContent = useMemo(() => {
+    if (!promotionsContent?.content) return [];
+    const contentBlocks = parsePromotionContent(promotionsContent.content);
+    return groupContentByHeadings(contentBlocks);
+  }, [promotionsContent?.content]);
+
+  const renderDynamicContent = () => {
+    if (parsedContent.length === 0) return null;
+
+    return parsedContent.map((section, index) => (
+      <Box key={index} className="inner-text-box">
+        <Typography variant="v6" className="inner-title-text">
+          <Box className="icon-box">{index === 0 ? <ShieldIcon /> : <SettingIcon />}</Box>
+          <Typography>{section.heading}</Typography>
+        </Typography>
+        {section.paragraphs.map((paragraph, pIndex) => (
+          <Typography key={pIndex} variant="body1" className="inner-para-text">
+            {paragraph}
+          </Typography>
+        ))}
+      </Box>
+    ));
+  };
 
   return (
     <PromotionContentWrapper className="promotion-content-wrapper">
@@ -50,16 +75,26 @@ const PromotionContent = () => {
 
                 <Box className="promotion-details-box">
                   <Box className="img-box">
-                    <img
-                      src="../../../../../public/assets/images/stock-images/promotion-card-img.webp"
-                      alt="Promotion"
-                    />
+                    <img src={promotionsContent?.imageUrl} alt="Promotion" />
+                  </Box>
+
+                  <Box className="text-box">
+                    <Typography variant="h5" className="title-text">
+                      {promotionsContent?.name}
+                    </Typography>
+
+                    <Typography variant="body1" className="date-time-text">
+                      <Typography component="span" className="live-label">
+                        Live
+                      </Typography>
+                      Ends Aug 26, 2025, 12:30 PM
+                    </Typography>
+
+                    {renderDynamicContent()}
                   </Box>
                 </Box>
 
                 <FAQSection faqAccordionData={PromotionDetailsTextContent.faqAccordionData} />
-
-                <CustomButton buttonType="primary">Casino</CustomButton>
               </Box>
             )}
           </Box>

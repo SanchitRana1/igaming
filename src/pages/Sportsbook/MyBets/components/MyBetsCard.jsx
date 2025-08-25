@@ -91,8 +91,7 @@ const MyBetsCard = ({
                     <DotCircleIcon />
                   </Box>
                   <Typography variant="h5" className="team-name">
-                    {transaction?.Bets[0]?.homeTeam?.teamName?.[i18n?.language] || ''}-{' '}
-                    {transaction?.Bets[0]?.awayTeam?.teamName?.[i18n?.language] || ''}
+                    {bet?.homeTeam?.teamName?.[i18n?.language] || ''}- {bet?.awayTeam?.teamName?.[i18n?.language] || ''}
                   </Typography>
                 </Box>
 
