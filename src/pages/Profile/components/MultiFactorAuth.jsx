@@ -1,36 +1,47 @@
-import React from 'react';
-import { Box, Typography } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { MultiFactorAuthWrapper } from './style';
 import { toggleTwoFactorSettingStart } from '../../../redux-saga/twoFactorSetting/setting.redux';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
+import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
+import MultiFactorAuthWrapper from './style';
 
 const MultiFactorAuth = () => {
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.user);
 
-  const toggleTwoFactor = () => {
+  // ✅ Local state for instant UI update
+  const [isTwoFactor, setIsTwoFactor] = useState(userData?.isTwoFactor || false);
+
+  // ✅ Sync local state when Redux userData changes
+  useEffect(() => {
+    setIsTwoFactor(userData?.isTwoFactor || false);
+  }, [userData]);
+
+  const toggleTwoFactor = (e) => {
+    const newValue = e.target.checked;
+    setIsTwoFactor(newValue); // Instant UI change
     dispatch(
       toggleTwoFactorSettingStart({
-        isTwoFactor: !userData?.isTwoFactor,
+        isTwoFactor: newValue,
       })
     );
   };
 
   return (
-    <MultiFactorAuthWrapper>
-      <Box className="heading-box">
-        <Typography variant="h5" className="heading-text">
-          Two-Factor Authentication
-        </Typography>
+    <AccountContentCard
+      title="Two-Factor Authentication"
+      subheader="Add an extra layer of security to protect your account"
+    >
+      <MultiFactorAuthWrapper>
         <CustomTextField
           inputType="switchField"
-          // switchLabel='Hide 0 balance'
+          switchLabel={`Two-Factor Authentication: ${isTwoFactor ? 'ON' : 'OFF'}`}
           onChange={toggleTwoFactor}
-          switchChecked={userData?.isTwoFactor}
+          switchChecked={isTwoFactor}
+          labelPlacement="bottom"
         />
-      </Box>
-    </MultiFactorAuthWrapper>
+      </MultiFactorAuthWrapper>
+    </AccountContentCard>
   );
 };
 
