@@ -35,12 +35,19 @@ import {
   sendVerifyEmailStart,
   sendVerifyEmailSuccess,
   sendVerifyEmailFailure,
+  codeVerificationFailure,
+  resendOTPSuccess,
+  resendOTPFailure,
+  resendOTPStart,
+  codeVerificationStart,
 } from './auth.redux';
 import {
+  codeVerificationService,
   forgetPasswordService,
   googleService,
   loginService,
   logoutService,
+  resendOTPService,
   resetForgetPasswordService,
   sendVerifyEmailService,
   signupService,
@@ -166,7 +173,21 @@ function* googleLoginWorker(action) {
     yield put(googleLoginFailure(error));
   }
 }
-
+function* resendOTPWorker(action) {
+  try {
+    const data = yield resendOTPService(action?.payload);
+    if (data) {
+      // notify('SUCCESS', data?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_SUCCESSFULL'));
+      yield put(resendOTPSuccess(data));
+    }
+    if (data?.errors) {
+      yield put(resendOTPFailure());
+    }
+  } catch (error) {
+    // notify('ERROR', error?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_FAILURE'));
+    yield put(resendOTPFailure());
+  }
+}
 function* twitchAuthWorker(action) {
   try {
     const result = yield twitchService(action.payload);
@@ -195,6 +216,15 @@ function* verifyEmailWorker(action) {
     }
   } catch (error) {
     yield put(verifyEmailFailure(error));
+  }
+}
+
+function* codeVerificationWorker(action) {
+  try {
+    const result = yield codeVerificationService(action.payload);
+    console.log('codeVerificationWorker result', result);
+  } catch (error) {
+    yield put(codeVerificationFailure(error));
   }
 }
 
@@ -247,6 +277,8 @@ function* authenticationWatcher() {
   yield takeLatest(verifyEmailStart.type, verifyEmailWorker);
   yield takeLatest(sendVerifyEmailStart.type, sendVerifyEmailWorker);
   yield takeLatest(resetForgetPasswordStart.type, resetForgetPasswordWorker);
+  yield takeLatest(resendOTPStart.type, resendOTPWorker);
+  yield takeLatest(codeVerificationStart.type, codeVerificationWorker);
 }
 
 export default authenticationWatcher;

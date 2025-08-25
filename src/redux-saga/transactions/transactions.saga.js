@@ -218,7 +218,7 @@ function* depositFiatWorker(action) {
   } catch (error) {
     // removeAuthToken();
     yield put(depositFiatFailure());
-    notifyError(error);
+    openErrorToaster({ message: error?.message || 'Something went wrong' });
   }
 }
 function* depositSolutionListFiatWorker(action) {
