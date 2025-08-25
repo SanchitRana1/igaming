@@ -40,6 +40,8 @@ import {
   resendOTPFailure,
   resendOTPStart,
   codeVerificationStart,
+  setModalContent,
+  setVerificationDetails,
 } from './auth.redux';
 import {
   codeVerificationService,
@@ -67,10 +69,19 @@ function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
     const { accessToken, user } = result;
-    if (accessToken) {
+    if (!user?.isTwoFactor && accessToken) {
       signIn(accessToken);
       yield put(loginSuccess(user));
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+    } else {
+      yield put(
+        setVerificationDetails({
+          message: 'OTP Sent Successfully',
+          verificationDetails: user,
+        })
+      );
+      yield put(setModalContent('PinForm'));
+      yield put(setOpenAuthPopup(true));
     }
   } catch (error) {
     yield put(loginFailure(error));
@@ -223,6 +234,12 @@ function* codeVerificationWorker(action) {
   try {
     const result = yield codeVerificationService(action.payload);
     console.log('codeVerificationWorker result', result);
+    if (result) {
+      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      yield put(loginSuccess(result?.user));
+      yield put(setModalContent(''));
+      yield put(setOpenAuthPopup(false));
+    }
   } catch (error) {
     yield put(codeVerificationFailure(error));
   }

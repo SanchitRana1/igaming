@@ -41,10 +41,10 @@ const faqTextContent = {
   ],
 
   welcomeSocialContent: [
-    { socialIcon: <FacebookIcon />, href: '#', external: true },
-    { socialIcon: <LinkedinIcon />, href: '#', external: true },
-    { socialIcon: <InstagramIcon />, href: '#', external: true },
-    { socialIcon: <TwitterXIcon />, href: '#', external: true },
+    { socialIcon: <FacebookIcon />, href: 'https://www.facebook.com/', external: true },
+    { socialIcon: <LinkedinIcon />, href: 'https://in.linkedin.com/', external: true },
+    { socialIcon: <InstagramIcon />, href: 'https://www.instagram.com/', external: true },
+    { socialIcon: <TwitterXIcon />, href: 'https://x.com/', external: true },
   ],
 };
 

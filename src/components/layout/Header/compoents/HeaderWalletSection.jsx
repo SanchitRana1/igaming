@@ -51,7 +51,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               activeWallet?.Currency?.symbol ? (
                 <img alt="" src={activeWallet?.Currency?.symbol} />
               ) : (
-                <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+                <img alt="" src="/assets/images/stock-images/dollar-yellow.webp" />
               )
             }
           >
@@ -126,7 +126,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
                         {wallet?.Currency?.symbol ? (
                           <img src={wallet?.Currency?.symbol} alt="currency-icon" />
                         ) : (
-                          <img alt="" src="/assets/images/stock-images/currency-bitcoin-img.webp" />
+                          <img alt="" src="/assets/images/stock-images/dollar-yellow.webp" />
                         )}
                       </Box>
                       <Typography className="currency-name">{wallet?.Currency?.code}</Typography>

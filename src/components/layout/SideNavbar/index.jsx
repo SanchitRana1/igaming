@@ -22,7 +22,7 @@ import SportsBookSidebar from '../SideNavbarSportsBook';
 import RaceSection from '../../Common_Sections/RaceSection';
 import useAuthHooks from '../Header/hooks/useAuthHooks';
 import PromotionsDropdown from './components/PromotionsDropdown';
-import CustomSearchField from '../../Common_UI/CustomSearchField';
+// import CustomSearchField from '../../Common_UI/CustomSearchField';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 
 const slideVariants = {
@@ -173,7 +173,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 </motion.Box>
               )}
 
-              <CustomSearchField />
+              {/* <CustomSearchField /> */}
 
               <Box className="coin-status-wrap">
                 <Box className="coin-status-box">
