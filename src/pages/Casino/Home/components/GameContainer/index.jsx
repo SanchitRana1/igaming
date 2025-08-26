@@ -12,7 +12,7 @@ import { openErrorToaster } from '../../../../../network/interceptors/handlers/t
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 import { getCasinoGamesStart, resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
-import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
+// import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
 import { RESTRICTED_PROVIDERS } from '../GamesTabContent/constant';
 import GameDetailsSection from '../../../../../components/Common_Sections/GameDetailsSection';
 import useLandingHooks from '../../../../Home/hooks/useLandingHooks';
@@ -231,7 +231,7 @@ const GameContainer = () => {
             <CustomButtonIcon
               className="close-btn"
               onClick={() => {
-                dispatch(getUserWalletsStart());
+                // dispatch(getUserWalletsStart());
                 navigate('/casino', { replace: true });
               }}
             >

@@ -188,7 +188,7 @@ const BetsCard = ({
               Est. Payout
             </Typography>
             <Typography component="span" className="text-right">
-              {transaction?.possibleWinAmount}
+              {transaction?.possibleWinAmount.toFixed(6)}
               <Box className="currency-name-box">
                 <CurrencyName sx={{ height: 'unset', padding: '0' }} currencyCode={transaction?.currency} />
                 {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}

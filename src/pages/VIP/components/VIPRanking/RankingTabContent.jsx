@@ -84,10 +84,8 @@ const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
               </Box>
 
               <Box className="text-box">
-                <Typography className="title-text">Prize Title Text</Typography>
-                <Typography className="subtitle-text">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                </Typography>
+                <Typography className="title-text">Real Life prizes</Typography>
+                <Typography className="subtitle-text">Bet Big. Win Real. Unlock luxury prizes with Betski.</Typography>
               </Box>
             </Box>
           </Box>

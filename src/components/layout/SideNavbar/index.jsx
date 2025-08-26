@@ -248,9 +248,9 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     className="race-wrap"
                   >
                     {/* <RaceSection title="Weekly Race" amount="10000" /> */}
-                    <RaceSection title="XP Leaderboard" amount="10000" buttonText="Live" />
+                    <RaceSection title="XP Leaderboard" buttonText="Live" customText="Betski" />
                   </motion.Box>
-                  <CustomTooltip title="Coming Soon" placement="top">
+                  <CustomTooltip title="Coming Soon" placement="top" bold>
                     <motion.Box
                       initial="hidden"
                       animate="visible"
@@ -259,7 +259,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       // onClick={() => handleRouteClick('/monthly-races')}
                       className="disabled race-wrap"
                     >
-                      <RaceSection title="Monthly Race" amount="150000" />
+                      <RaceSection title="Monthly Race" amount="20000" />
                     </motion.Box>
                   </CustomTooltip>
                 </>

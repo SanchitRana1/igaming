@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material';
 import RaceWrapper from './style';
 import { formatCurrency } from '../../../helpers/helper';
 
-const RaceSection = ({ title, amount = 20000, buttonText = '3 Days' }) => {
+const RaceSection = ({ title, amount = 20000, buttonText = '3 Days', customText }) => {
   console.log();
 
   return (
@@ -14,7 +14,8 @@ const RaceSection = ({ title, amount = 20000, buttonText = '3 Days' }) => {
         </Box>
         <Box className="text-box">
           <Typography variant="h5" className="title-text">
-            {/* ${amount} */}$ {formatCurrency(amount, 2)}
+            {/* ${amount}$ {formatCurrency(amount, 2)} */}
+            {customText || `$${formatCurrency(amount, 2)}`}
           </Typography>
           <Typography variant="h6" className="subtitle-text">
             {title}

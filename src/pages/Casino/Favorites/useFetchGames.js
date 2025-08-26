@@ -27,11 +27,14 @@ const useFetchGames = (t) => {
   const Providers = [
     { value: 'all', title: 'All' },
     ...Object.values(
-      favGames.reduce((acc, item) => {
-        acc[item?.CasinoGame?.casicasinoProviderId] = {
-          value: item?.CasinoGame?.casinoProviderId,
-          title: item?.CasinoGame?.CasinoProvider?.name.en,
-        };
+      favGames?.reduce((acc, item) => {
+        const id = item?.CasinoGame?.casinoProviderId;
+        if (!acc[id]) {
+          acc[id] = {
+            value: id,
+            title: item?.CasinoGame?.CasinoProvider?.name?.en,
+          };
+        }
         return acc;
       }, {})
     ),
