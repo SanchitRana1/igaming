@@ -63,7 +63,10 @@ const MyBetsCard = ({
   return (
     <MyBetsCardWrapper className="my-bets-card">
       <Box className="card-header">
-        <Typography component="span" className="header-label">
+        <Typography
+          component="span"
+          className={`header-label ${transaction?.settlementStatus === 'lost' ? 'lost-status' : ''}`}
+        >
           {BET_STATUS?.[transaction?.settlementStatus] || ''}
         </Typography>
         <Typography variant="h5" className="heading-text">

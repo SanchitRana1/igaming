@@ -419,6 +419,11 @@ const MyBetsCardWrapper = styled(Card)(({ theme }) => ({
         textAlign: 'center',
         whiteSpace: 'nowrap',
         padding: theme.spacing(0.25, 0.375),
+
+        '&.lost-status': {
+          backgroundColor: theme.palette.grey?.[500] || '#9e9e9e',
+          color: theme.palette.oxfordBlue.main,
+        },
       },
 
       '.view-more-btn': {

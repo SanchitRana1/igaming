@@ -21,7 +21,7 @@ import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
 import GiftBoxIcon from '@assets/icons/Gift-Box';
 import CrownVIPIcon from '@assets/icons/Crown-VIP';
 import TrophyIcon from '@assets/icons/Trophy';
-import RaceIcon from '@assets/icons/Race';
+// import RaceIcon from '@assets/icons/Race';
 import ShareIcon from '@assets/icons/Share';
 // import BetIcon from '@assets/icons/Bet';
 import SettingIcon from '@assets/icons/Setting';
@@ -69,8 +69,8 @@ const sideNavBarContent = {
   ],
 
   racesLinkContent: [
-    { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
-    { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
     { linkIcon: <GiftBoxIcon />, linkText: 'All Promotions', route: '/promotions' },
   ],
 
