@@ -14,7 +14,7 @@ import PlaceBetBtn from './PlaceBetBtn';
 import ClearBtn from './ClearBtn';
 import QuickBet from './QuickBet';
 import Settings from './Settings';
-import OpenBets from './OpenBets';
+import OpenMyBets from './OpenBets';
 import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 import EmptyBetSlip from './EmptyBetSlip';
@@ -40,7 +40,7 @@ const Betslip = ({ selectedTab }) => {
       if (selectedTab === 'betSlip') {
         dispatch(setTabValue(newValue));
       } else {
-        dispatch(setTabValue(2));
+        dispatch(setTabValue(newValue || 2));
       }
     },
     [dispatch, isLoggedIn, selectedTab]
@@ -66,9 +66,7 @@ const Betslip = ({ selectedTab }) => {
 
             <Divider />
 
-            <Box className="clear-btn-box">
-              <ClearBtn tabValue={tabValue} />
-            </Box>
+            <Box className="clear-btn-box">{tabValue < 2 && <ClearBtn tabValue={tabValue} />}</Box>
           </Box>
 
           <Box className="bet-slip-body">
@@ -79,7 +77,7 @@ const Betslip = ({ selectedTab }) => {
                 //  ${isCombo ? 'multiple-bets' : ''}
               >
                 {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
-                {tabValue === 2 ? <OpenBets /> : null}
+                {tabValue === 2 || tabValue === 3 ? <OpenMyBets tabValue={tabValue} /> : null}
                 {tabValue !== 2 && !betPlaced && bets.length === 0 && <EmptyBetSlip />}
               </BetSlipCardWrapper>
             </Box>

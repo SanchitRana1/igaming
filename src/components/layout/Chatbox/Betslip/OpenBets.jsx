@@ -14,7 +14,7 @@ import MyBetsCard from '../../../../pages/Sportsbook/MyBets/components/MyBetsCar
 import BetsModalDialog from '../../../../pages/Sportsbook/MyBets/components/BetsModalDialog';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
 
-const OpenBets = () => {
+const OpenMyBets = ({ tabValue }) => {
   const dispatch = useDispatch();
   const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading, clearedOpenBets, cashoutLoading } =
     useSelector((state) => state.sportsbook.myBets);
@@ -59,11 +59,22 @@ const OpenBets = () => {
   //       });
   //   }
   // };
+  useEffect(() => {
+    if (page.current !== 0) {
+      if (tabValue === 3) {
+        dispatch(
+          getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true, settlementStatus: 'settled' })
+        );
+        // return null;
+      } else {
+        dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
+      }
+    }
+  }, [tabValue]);
 
   useEffect(() => {
     let obsTarget = null;
     let observer = null;
-
     if (betPlacedSuccess) {
       page.current = 1;
       dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
@@ -133,10 +144,10 @@ const OpenBets = () => {
       <OpenBetsCardWrapper className="open-bets-card-wrapper">
         {openBetsLoading ? (
           <OpenBetsLoader />
-        ) : openBets.length === 0 ? (
+        ) : openBets?.length === 0 ? (
           t('emptyBetSlipText')
         ) : (
-          openBets.map((transaction) => (
+          openBets?.map((transaction) => (
             <MyBetsCard
               openCashoutModal={handleOpen}
               transaction={transaction}
@@ -167,4 +178,4 @@ const OpenBets = () => {
   );
 };
 
-export default OpenBets;
+export default OpenMyBets;

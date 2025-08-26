@@ -23,7 +23,14 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
           ...(!isSingleBet ? [{ label: 'Multi', value: 1, disabled: isSingleBet }] : []),
         ]
       : selectedTab === 'myBets'
-        ? [...(isLoggedIn ? [{ label: 'Open', value: 2, disabled: !isSingleBet }] : [])]
+        ? [
+            ...(isLoggedIn
+              ? [
+                  { label: 'Active', value: 2 },
+                  { label: 'Settled', value: 3 },
+                ]
+              : []),
+          ]
         : [];
 
   return (
