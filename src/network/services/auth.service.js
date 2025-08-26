@@ -113,14 +113,9 @@ export const isUserIsAllowedToChat = () =>
   });
 
 export const codeVerificationService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/user/verify-email',
-    {
-      server: microServices.SERVICE_URL_1,
-    },
-    data
-  );
+  axiosInstanceService(METHOD_TYPES.post, '/user/verify-email', data, {
+    server: microServices.SERVICE_URL_1,
+  });
 
 export const resendOTPService = (data) =>
   axiosInstanceService(

@@ -38,7 +38,7 @@ const Betslip = ({ selectedTab }) => {
         return;
       }
       if (selectedTab === 'betSlip') {
-        dispatch(setTabValue(0));
+        dispatch(setTabValue(newValue));
       } else {
         dispatch(setTabValue(2));
       }

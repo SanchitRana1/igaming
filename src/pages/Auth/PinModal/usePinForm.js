@@ -31,8 +31,8 @@ const usePinForm = (pinEle) => {
     if (pin?.length === pinLength) {
       dispatch(
         codeVerificationStart({
-          userId: verificationDetails?.userId,
-          code: pin,
+          // userId: verificationDetails?.userId,
+          otpCode: pin,
         })
       );
     } else {
