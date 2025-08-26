@@ -116,10 +116,10 @@ const useLeaderboard = ({ leaderboardData }) => {
           }
           case 'totalXp': {
             val = (
-              <Box display="flex" alignItems="center" gap={0.5}>
-                <span>XP :</span>
+              <Box className="xp-box" alignItems="center" gap={0.5}>
+                {/* <span>XP :</span> */}
                 <Typography component="span">
-                  {formatCurrencyWithComma(Number(player?.total_xp || '0.0').toFixed(2))}
+                  XP : {formatCurrencyWithComma(Number(player?.total_xp || '0.0').toFixed(2))}
                 </Typography>
               </Box>
               // <Box display="flex" className="xp-box" alignItems="center" gap={0.5}>

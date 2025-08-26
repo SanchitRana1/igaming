@@ -62,9 +62,10 @@ function* myBetsWorker(action) {
       case getMyBetsStart.type: {
         const { betFilter } = yield select((state) => state.sportsbook.myBets);
         // const dates = formatDateFilter(dateFilter);
+        const { settlementStatus } = action.payload;
         const payload = {
           ...action.payload,
-          settlementStatus: !action.payload?.openBets ? betFilter : BET_FILTER.IN_GAME,
+          settlementStatus: settlementStatus ?? (!action.payload?.openBets ? betFilter : BET_FILTER.IN_GAME),
           // ...dates,
         };
         delete payload.openBets;
