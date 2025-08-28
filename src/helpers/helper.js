@@ -268,7 +268,54 @@ export const parsePromotionContent = (htmlContent) => {
         contentBlocks.push({
           type: 'paragraph',
           text,
+          html: element.innerHTML.trim(),
         });
+      } else if (tagName === 'ol' || tagName === 'ul') {
+        const listItems = element.children;
+        for (let j = 0; j < listItems.length; j += 1) {
+          const li = listItems[j];
+          if (li.tagName.toLowerCase() === 'li') {
+            const clonedLi = li.cloneNode(true);
+            const nestedListsToRemove = clonedLi.querySelectorAll('ul, ol');
+            nestedListsToRemove.forEach((nested) => nested.remove());
+
+            const directText = clonedLi.textContent.trim();
+            const directHtml = clonedLi.innerHTML.trim();
+
+            if (directText) {
+              const formattedText = tagName === 'ol' ? `${j + 1}. ${directText}` : `• ${directText}`;
+              const formattedHtml = tagName === 'ol' ? `${j + 1}. ${directHtml}` : `• ${directHtml}`;
+              contentBlocks.push({
+                type: 'list-item',
+                text: formattedText,
+                html: formattedHtml,
+                listType: tagName,
+                isMainItem: true,
+              });
+            }
+
+            const nestedLists = li.querySelectorAll('ul, ol');
+            nestedLists.forEach((nestedList) => {
+              const nestedItems = nestedList.children;
+              for (let l = 0; l < nestedItems.length; l += 1) {
+                const nestedLi = nestedItems[l];
+                if (nestedLi.tagName.toLowerCase() === 'li') {
+                  const nestedText = nestedLi.textContent.trim();
+                  const nestedHtml = nestedLi.innerHTML.trim();
+                  if (nestedText) {
+                    contentBlocks.push({
+                      type: 'list-item',
+                      text: `    • ${nestedText}`,
+                      html: `    • ${nestedHtml}`,
+                      listType: nestedList.tagName.toLowerCase(),
+                      isMainItem: false,
+                    });
+                  }
+                }
+              }
+            });
+          }
+        }
       }
     }
   }
@@ -291,8 +338,11 @@ export const groupContentByHeadings = (contentBlocks) => {
         paragraphs: [],
       };
       groupedContent.push(currentSection);
-    } else if (block.type === 'paragraph' && currentSection) {
-      currentSection.paragraphs.push(block.text);
+    } else if ((block.type === 'paragraph' || block.type === 'list-item') && currentSection) {
+      currentSection.paragraphs.push({
+        text: block.text,
+        html: block.html || block.text,
+      });
     }
   });
 
