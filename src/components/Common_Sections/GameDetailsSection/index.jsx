@@ -18,7 +18,7 @@ const GameDetailsSection = ({ nowPlayingGame }) => {
   const handleClick = () => {
     setIsClose((prev) => !prev);
   };
-
+  const gameEdge = nowPlayingGame && nowPlayingGame?.returnToPlayer !== null ? 100 - nowPlayingGame.returnToPlayer : 0;
   return (
     <GameDetailsWrapper className="game-details-wrapper">
       <Box className="game-details-section">
@@ -60,37 +60,22 @@ const GameDetailsSection = ({ nowPlayingGame }) => {
                 </Box>
               </Box>
 
-              {/* Animate Text Content */}
-              <AnimatePresence>
-                {!isClose && (
-                  <motion.div
-                    className="text-box"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2, ease: 'easeInOut' }}
-                  >
-                    <Typography variant="body1" className="para-text">
-                      The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share
-                      up to your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus
-                      additional no-cost services to help bring your game to market. For games built on Unreal Engine,
-                      engine royalty fees are waived for in-store purchases using Epics payment system. In-app purchases
-                      and products using their own payment processor are not exempt from engine royalties.
-                    </Typography>
-                    <Typography variant="body1" className="para-text">
-                      The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share
-                      up to your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus
-                      additional no-cost services to help bring your game to market. For games built on Unreal Engine,
-                      engine royalty fees are waived for in-store purchases using Epics payment system. In-app purchases
-                      and products using their own payment processor are not exempt from engine royalties.
-                    </Typography>
+              <Box className="text-box">
+                <Typography variant="body1" className="para-text">
+                  {nowPlayingGame?.description || 'No description available.'}
+                </Typography>
+                {/* <Typography variant="body1" className="para-text">
+                  The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
+                  your first $1M in net revenue, per product, per year, and 88% / 12% after that, plus additional
+                  no-cost services to help bring your game to market. For games built on Unreal Engine, engine royalty
+                  fees are waived for in-store purchases using Epics payment system. In-app purchases and products using
+                  their own payment processor are not exempt from engine royalties.
+                </Typography> */}
 
-                    <Typography variant="body1" className="edge-text">
-                      Edge: 1.00%
-                    </Typography>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <Typography variant="body1" className="edge-text">
+                  Edge: {gameEdge}%
+                </Typography>
+              </Box>
             </Box>
           </Box>
         </Box>
