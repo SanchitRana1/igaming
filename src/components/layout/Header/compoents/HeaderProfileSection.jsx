@@ -192,7 +192,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
       ) : null}
 
       {isMobileScreen ? null : (
-        <CustomTooltip placement="bottom" title={t('Bell')}>
+        <CustomTooltip placement="bottom" title={t('Betslip')}>
           <CustomButtonIcon onClick={onBetSlipToggle}>
             <BetIcon />
           </CustomButtonIcon>

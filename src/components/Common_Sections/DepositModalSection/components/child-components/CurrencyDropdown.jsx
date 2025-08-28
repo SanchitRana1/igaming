@@ -7,6 +7,7 @@ import CaretUpIcon from '../../../../../assets/icons/Caret-Up';
 // import CustomSearchField from '../../../../Common_UI/CustomSearchField';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import SearchIcon from '../../../../../assets/icons/Search';
+import CurrencyDropdownWrapper from './style';
 
 const CurrencyDropdown = forwardRef(
   (
@@ -75,7 +76,7 @@ const CurrencyDropdown = forwardRef(
     };
 
     return (
-      <>
+      <CurrencyDropdownWrapper className="currency-dropdown-wrapper">
         <CustomButton
           buttonType={buttonType}
           onClick={handleOpen}
@@ -100,8 +101,8 @@ const CurrencyDropdown = forwardRef(
             'aria-labelledby': 'common-menu-button',
             onMouseDown: (e) => e.stopPropagation(),
           }}
-          transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-          anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+          transformOrigin={{ horizontal: 'center', vertical: 'top' }}
+          anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
           classCustomMenu="currency-dropdown-menu"
         >
           {/* <Box className="search-box">
@@ -140,7 +141,7 @@ const CurrencyDropdown = forwardRef(
             </MenuItem>
           ))}
         </CustomMenu>
-      </>
+      </CurrencyDropdownWrapper>
     );
   }
 );

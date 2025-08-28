@@ -48,15 +48,19 @@ const OverviewTabContent = () => {
         {affiliatePageTextContent.affiliateStatisticsContent.map((step, index) => (
           <Box key={index} className="affiliate-step-card">
             <Box className="text-box">
-              <Typography variant="body1" className="affiliate-step-label-text">
-                {step.labelText}
-              </Typography>
-              <Typography variant="h5" className="affiliate-step-text">
-                {step.text}
-              </Typography>
+              {step.labelText && (
+                <Typography variant="body1" className="affiliate-step-label-text">
+                  {step.labelText}
+                </Typography>
+              )}
+              {step.text && (
+                <Typography variant="h5" className="affiliate-step-text">
+                  {step.text}
+                </Typography>
+              )}
             </Box>
 
-            <Box className="icon-box">{step.icon}</Box>
+            {step.icon && <Box className="icon-box">{step.icon}</Box>}
           </Box>
         ))}
       </Box>

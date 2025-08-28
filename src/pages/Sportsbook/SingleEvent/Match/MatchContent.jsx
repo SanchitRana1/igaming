@@ -130,7 +130,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
         dispatch(getSingleEventStart({ matchId: singleEvent?.matchId, isLive: true }));
         window.history.replaceState(
           null,
-          'Yeet',
+          'Betski',
           `${window.location.pathname}?matchId=${singleEvent?.matchId}&isLive=true&providerMatchId=${singleEvent?.providerMatchId}`
         );
         matchTransition.current = 1;

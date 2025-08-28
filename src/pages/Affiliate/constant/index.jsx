@@ -132,6 +132,21 @@ const affiliatePageTextContent = {
       },
     ],
   },
+
+  affiliateEarningsClaimedContent: [
+    {
+      labelText: 'Total Claimed',
+      text: '0.00 USD',
+      icon: `${imgPath}earnings-claimed-wallet-img.webp`,
+      btnText: '',
+    },
+    {
+      labelText: 'Total Claimed',
+      text: '0.00 USD',
+      icon: `${imgPath}earnings-claimed-money-img.webp`,
+      btnText: 'Claim',
+    },
+  ],
 };
 
 export default affiliatePageTextContent;

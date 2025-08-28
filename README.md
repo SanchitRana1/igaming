@@ -1,4 +1,4 @@
-# Yeet - User Frontend
+# Betski - User Frontend
 
 Welcome to our User Frontend, where gaming meets convenience and security. Explore a vast array of casino games with ease, thanks to intuitive filters. Our KYC integration ensures swift and secure identity verification. Stay informed with real-time updates on bet transactions and manage your profile effortlessly. Plus, experience the excitement of real-time wallet updates.
 
@@ -69,7 +69,7 @@ Example environment variables for local development are stored in this repositor
 
 **Expiration?**: N/A
 
-**Point of Contact**: Yeet development team
+**Point of Contact**: Betski development team
 
 **Rotation Plan**: N/A
 
@@ -89,7 +89,7 @@ Example environment variables for local development are stored in this repositor
 
 **Expiration?**: N/A
 
-**Point of Contact**: Yeet development team
+**Point of Contact**: Betski development team
 
 **Rotation Plan**: N/A
 
@@ -109,7 +109,7 @@ Example environment variables for local development are stored in this repositor
 
 **Expiration?**: N/A
 
-**Point of Contact**: Yeet Backend and DevOps team
+**Point of Contact**: Betski Backend and DevOps team
 
 **Rotation Plan**: N/A, this would only happen if the environment changes.
 
@@ -129,7 +129,7 @@ Example environment variables for local development are stored in this repositor
 
 **Expiration?**: N/A
 
-**Point of Contact**: Yeet and Check In development team
+**Point of Contact**: Betski and Check In development team
 
 **Rotation Plan**: N/A
 

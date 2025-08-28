@@ -93,7 +93,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
             )}
 
             {isSideNavbarOpen ? (
-              <motion.Box
+              <motion.div
                 initial="hidden"
                 animate="visible"
                 exit="hidden"
@@ -114,14 +114,14 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 >
                   Sports
                 </CustomButton>
-              </motion.Box>
+              </motion.div>
             ) : null}
           </Box>
 
           <Box className="sidenavbar-body">
             <Box className="sidenavbar-body-inner">
               {isSideNavbarOpen ? null : (
-                <motion.Box
+                <motion.div
                   initial="hidden"
                   animate="visible"
                   exit="hidden"
@@ -170,7 +170,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       ) : null}
                     </NavLink>
                   </Box>
-                </motion.Box>
+                </motion.div>
               )}
 
               {/* <CustomSearchField /> */}
@@ -203,7 +203,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 </Box>
 
                 {isSideNavbarOpen ? (
-                  <motion.Box
+                  <motion.div
                     initial="hidden"
                     animate="visible"
                     exit="hidden"
@@ -212,11 +212,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   >
                     <CustomButton>Buy/Sell</CustomButton>
                     <CustomButton>Dashboard</CustomButton>
-                  </motion.Box>
+                  </motion.div>
                 ) : null}
 
                 {isSideNavbarOpen ? null : (
-                  <motion.Box
+                  <motion.div
                     initial="hidden"
                     animate="visible"
                     exit="hidden"
@@ -233,13 +233,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                         <img src={sideNavBarContent.dashboardImg} alt="Icon" />
                       </CustomButtonIcon>
                     </CustomTooltip>
-                  </motion.Box>
+                  </motion.div>
                 )}
               </Box>
 
               {isSideNavbarOpen ? (
                 <>
-                  <motion.Box
+                  <motion.div
                     initial="hidden"
                     animate="visible"
                     exit="hidden"
@@ -249,9 +249,9 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   >
                     {/* <RaceSection title="Weekly Race" amount="10000" /> */}
                     <RaceSection title="XP Leaderboard" buttonText="Live" customText="Betski" />
-                  </motion.Box>
+                  </motion.div>
                   <CustomTooltip title="Coming Soon" placement="top" bold>
-                    <motion.Box
+                    <motion.div
                       initial="hidden"
                       animate="visible"
                       exit="hidden"
@@ -260,7 +260,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       className="disabled race-wrap"
                     >
                       <RaceSection title="Monthly Race" amount="20000" />
-                    </motion.Box>
+                    </motion.div>
                   </CustomTooltip>
                 </>
               ) : null}

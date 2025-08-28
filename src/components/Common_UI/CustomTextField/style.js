@@ -153,6 +153,8 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
           },
 
           '.MuiButtonBase-root': {
+            margin: `${theme.spacing(0)} !important`,
+
             svg: {
               fill: 'var(--icon-btn-color) !important',
             },
@@ -285,9 +287,9 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
                 backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2)`,
               },
 
-              '&:hover:not(:disabled)': {
-                transform: 'scale(0.95) !important',
-              },
+              // '&:hover:not(:disabled)': {
+              //   transform: 'scale(0.95) !important',
+              // },
 
               '&:active:not(:disabled)': {
                 transform: 'scale(0.9) !important',

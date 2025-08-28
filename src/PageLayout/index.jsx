@@ -36,7 +36,7 @@ const PageLayout = ({ className }) => {
       <Box
         className={`page-wrapper ${isSideNavbarOpen ? 'sidenavbar-open' : ''} ${isChatBoxOpen ? 'bet-slip-open' : ''} ${className}`}
       >
-        <Box className={`page-wrapper-inner ${isMobileScreen && gameId === '179' ? 'page-without-padding' : ''}`}>
+        <Box className={`page-wrapper-inner ${isMobileScreen && gameId === '179' ? '' : ''}`}>
           <Box className="page-container">
             <Outlet />
           </Box>

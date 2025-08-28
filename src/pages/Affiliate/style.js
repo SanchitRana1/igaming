@@ -47,6 +47,10 @@ const AffiliateWrapper = styled(Box)(({ theme }) => ({
             '.MuiTabs-root': {
               width: 'fit-content',
             },
+
+            '.tabs-nav-box': {
+              justifyContent: 'space-between',
+            },
           },
         },
       },

@@ -3,6 +3,7 @@ import { Box, styled } from '@mui/material';
 const TabsWrapper = styled(Box)(({ theme }) => ({
   '.tabs-box': {
     '.MuiTabs-root': {
+      width: '100%',
       maxWidth: '100%',
       minHeight: theme.spacing(3),
       backgroundColor: theme.palette.oxfordBlue.main,
@@ -60,6 +61,14 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
     '.custom-tab-panel': {
       width: '100%',
     },
+
+    '.tabs-nav-box': {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      gap: theme.spacing(1),
+    },
   },
 
   '&.account-tabs-wrapper, &.responsible-gambling-tabs-wrapper': {
@@ -72,15 +81,12 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
 
       '.MuiTabs-root': {
         width: '100%',
-        maxWidth: `${theme.spacing(13.125)}`,
         minHeight: 'unset',
         maxHeight: 'unset',
         backgroundColor: theme.palette.oxfordBlue.main,
         borderRadius: theme.spacing(0.75),
         padding: theme.spacing(0),
         marginBottom: theme.spacing(0),
-        position: 'sticky',
-        top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
 
         '.MuiButtonBase-root.MuiTab-root': {
           borderRadius: theme.spacing(0),
@@ -140,6 +146,13 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           },
         },
       },
+
+      '.tabs-nav-box': {
+        maxWidth: `${theme.spacing(13.125)}`,
+        marginBottom: theme.spacing(0),
+        position: 'sticky',
+        top: `calc(${theme.layoutComponent.headerHeight} + ${theme.spacing(1.25)})`,
+      },
     },
   },
 
@@ -182,7 +195,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
       '.tabs-box': {
         flexDirection: 'column',
 
-        '.MuiTabs-root': {
+        '.tabs-nav-box': {
           maxWidth: 'unset',
           position: 'static',
           top: 'unset',

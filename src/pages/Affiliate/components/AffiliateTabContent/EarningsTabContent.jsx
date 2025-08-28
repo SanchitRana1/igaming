@@ -1,11 +1,9 @@
 import React from 'react';
-import {
-  Box,
-  // Typography
-} from '@mui/material';
-// import affiliatePageTextContent from '../../constant';
-import AffiliateTabContentWrapper from './style';
+import { Box, Typography } from '@mui/material';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import affiliatePageTextContent from '../../constant';
+import AffiliateTabContentWrapper from './style';
 
 const EarningsTabContent = ({ columns }) => {
   console.log();
@@ -44,7 +42,34 @@ const EarningsTabContent = ({ columns }) => {
 
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
-      <Box>{/* <Typography variant="h4">Earnings Tab Content</Typography> */}</Box>
+      <Box className="affiliate-earnings-claimed-grid-box">
+        {affiliatePageTextContent.affiliateEarningsClaimedContent.map((items, index) => (
+          <Box key={index} className="affiliate-earnings-claimed-card">
+            <Box className="text-box">
+              {items.icon && (
+                <Box className="icon-box">
+                  <img src={items.icon} alt="Icon" />
+                </Box>
+              )}
+              <Box className="inner-text-box">
+                {items.labelText && (
+                  <Typography variant="body1" className="label-text">
+                    {items.labelText}
+                  </Typography>
+                )}
+                {items.text && (
+                  <Typography variant="h5" className="text">
+                    {items.text}
+                  </Typography>
+                )}
+              </Box>
+            </Box>
+
+            {items.btnText && <CustomButton buttonType="primary">{items.btnText}</CustomButton>}
+          </Box>
+        ))}
+      </Box>
+
       <CustomTable stickyHeader columns={columns} data={mockAffiliateData} />
     </AffiliateTabContentWrapper>
   );

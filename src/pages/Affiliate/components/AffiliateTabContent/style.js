@@ -272,6 +272,194 @@ const AffiliateTabContentWrapper = styled(Box)(({ theme }) => ({
     margin: theme.spacing(3.75, 0),
   },
 
+  '.affiliate-campaigns-box': {
+    '.MuiAccordion-root': {
+      '.accordion-header': {
+        minHeight: theme.spacing(4),
+        backgroundColor: theme.palette.oxfordBlue.main,
+
+        '.text-box': {
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: theme.spacing(1),
+
+          '.user-text-box': {
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+
+            '.username-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 600,
+              lineHeight: 1.2,
+            },
+
+            '.link-text': {
+              color: theme.palette.coolGrey.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 500,
+              lineHeight: 1.2,
+            },
+          },
+
+          '.commission-text-box': {
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+
+            '.sub-label-text': {
+              color: theme.palette.coolGrey.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 500,
+              lineHeight: 1.2,
+            },
+
+            '.amount-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 500,
+              lineHeight: 1.2,
+              display: 'flex',
+              alignItems: 'center',
+              gap: theme.spacing(0.5),
+            },
+
+            img: {
+              width: theme.spacing(1),
+              minWidth: theme.spacing(1),
+              height: theme.spacing(1),
+              objectFit: 'contain',
+              objectPosition: 'center',
+            },
+          },
+        },
+      },
+
+      '.accordion-body': {
+        '.campaigns-content-wrap': {
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'flex-start',
+          flexWrap: 'wrap',
+          gap: theme.spacing(1.25),
+          padding: theme.spacing(0.625, 0.75),
+
+          '.campaigns-content-box': {
+            minWidth: `calc(100% / 3 - ${theme.spacing(1.25)})`,
+            flexGrow: 1,
+
+            '.text-box': {
+              width: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: theme.spacing(0.25),
+
+              '.label-text': {
+                color: theme.palette.coolGrey.main,
+                fontSize: theme.spacing(0.875),
+                fontWeight: 500,
+                lineHeight: 1.4,
+              },
+
+              '.text': {
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(1.125),
+                fontWeight: 600,
+                lineHeight: 1.4,
+              },
+            },
+
+            '.custom-input-field-box': {
+              marginBottom: theme.spacing(0),
+
+              '.MuiFormControl-root.custom-text-field': {
+                '.MuiInputBase-root.MuiInputBase-adornedEnd': {
+                  '.MuiInputBase-input': {
+                    paddingRight: theme.spacing(0.75),
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  '.affiliate-earnings-claimed-grid-box': {
+    '--affiliate-earnings-claimed-grid-number': 2,
+    '--affiliate-earnings-claimed-grid-gap': theme.spacing(1),
+    display: 'grid',
+    gridTemplateColumns: 'repeat(var(--affiliate-earnings-claimed-grid-number), 1fr)',
+    gap: 'var(--affiliate-earnings-claimed-grid-gap)',
+    marginBottom: theme.spacing(1.25),
+  },
+
+  '.affiliate-earnings-claimed-card': {
+    width: '100%',
+    backgroundColor: theme.palette.oxfordBlue.main,
+    borderRadius: theme.spacing(0.5),
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: theme.spacing(1),
+    padding: theme.spacing(1.25, 1.5),
+
+    '.text-box': {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      gap: theme.spacing(1),
+
+      '.icon-box': {
+        width: theme.spacing(3.125),
+        minWidth: theme.spacing(3.125),
+        height: theme.spacing(3.125),
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+
+        svg: {
+          width: '100%',
+          height: '100%',
+          fill: theme.palette.tertiary.main,
+        },
+
+        img: {
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          objectPosition: 'center',
+        },
+      },
+
+      '.inner-text-box': {
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.25),
+
+        '.label-text': {
+          color: theme.palette.coolGrey.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.4,
+        },
+
+        '.text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1.125),
+          fontWeight: 600,
+          lineHeight: 1.4,
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('lg')]: {
     '.affiliate-details-box, .faq-wrapper': {
       margin: theme.spacing(2.5, 0),

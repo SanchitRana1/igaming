@@ -82,7 +82,7 @@ const PinForm = () => {
               </Typography>
 
               <CustomButton buttonType="textButton" onClick={handleResendClick}>
-                {!resendOTPLoading ? t('RESEND OTP') : <CircularProgress />}
+                {!resendOTPLoading ? t('Resend OTP') : <CircularProgress />}
               </CustomButton>
             </>
           ) : (

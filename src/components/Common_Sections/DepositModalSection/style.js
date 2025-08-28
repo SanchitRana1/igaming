@@ -5,31 +5,34 @@ const DepositModalWrapper = styled(Box)(({ theme }) => ({
     width: '100%',
 
     '.tabs-box': {
-      '.MuiTabs-root': {
-        backgroundColor: theme.palette.cetaceanBlue.main,
-        borderRadius: theme.spacing(0),
+      '.tabs-nav-box': {
         marginBottom: theme.spacing(0),
 
-        '.MuiButtonBase-root.MuiTab-root': {
-          borderRadius: theme.spacing(0.25),
-          flexGrow: 1,
+        '.MuiTabs-root': {
+          backgroundColor: theme.palette.cetaceanBlue.main,
+          borderRadius: theme.spacing(0),
 
-          '&.Mui-selected': {
-            '.label-text': {
-              color: theme.palette.oxfordBlue.main,
+          '.MuiButtonBase-root.MuiTab-root': {
+            borderRadius: theme.spacing(0.25),
+            flexGrow: 1,
+
+            '&.Mui-selected': {
+              '.label-text': {
+                color: theme.palette.oxfordBlue.main,
+              },
             },
           },
-        },
 
-        '.MuiTabs-scroller': {
-          borderRadius: theme.spacing(0.25),
-          
-          '.MuiTabs-indicator': {
-            height: '100%',
-            background: 'none',
-            backgroundColor: theme.palette.secondary.main,
-            borderBottom: `3px solid ${theme.palette.secondary.main}`,
+          '.MuiTabs-scroller': {
             borderRadius: theme.spacing(0.25),
+
+            '.MuiTabs-indicator': {
+              height: '100%',
+              background: 'none',
+              backgroundColor: theme.palette.secondary.main,
+              borderBottom: `3px solid ${theme.palette.secondary.main}`,
+              borderRadius: theme.spacing(0.25),
+            },
           },
         },
       },
@@ -42,30 +45,33 @@ const DepositModalWrapper = styled(Box)(({ theme }) => ({
 
     '&.child-tabs': {
       '.tabs-box': {
-        '.MuiTabs-root': {
-          backgroundColor: theme.palette.oxfordBlue.main,
-          borderRadius: theme.spacing(1.5),
-          padding: theme.spacing(0.25),
-          marginBottom: theme.spacing(1.5),
+        '.tabs-nav-box': {
+          marginBottom: theme.spacing(1.25),
 
-          '.MuiButtonBase-root.MuiTab-root': {
-            borderRadius: theme.spacing(1.25),
-            flexGrow: 1,
+          '.MuiTabs-root': {
+            backgroundColor: theme.palette.oxfordBlue.main,
+            borderRadius: theme.spacing(1.5),
+            padding: theme.spacing(0.25),
 
-            '&.Mui-selected': {
-              '.label-text': {
-                color: 'var(--tab-btn-color)',
+            '.MuiButtonBase-root.MuiTab-root': {
+              borderRadius: theme.spacing(1.25),
+              flexGrow: 1,
+
+              '&.Mui-selected': {
+                '.label-text': {
+                  color: 'var(--tab-btn-color)',
+                },
               },
             },
-          },
 
-          '.MuiTabs-scroller': {
-            '.MuiTabs-indicator': {
-              height: '100%',
-              background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
-              backgroundColor: 'none',
-              borderBottom: 'none',
-              borderRadius: theme.spacing(1.25),
+            '.MuiTabs-scroller': {
+              '.MuiTabs-indicator': {
+                height: '100%',
+                background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+                backgroundColor: 'none',
+                borderBottom: 'none',
+                borderRadius: theme.spacing(1.25),
+              },
             },
           },
         },

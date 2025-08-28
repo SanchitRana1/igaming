@@ -7,8 +7,9 @@ import OverviewTabContent from './components/AffiliateTabContent/OverviewTabCont
 import ReferredUsersTabContent from './components/AffiliateTabContent/ReferredUsersTabContent';
 import CampaignsTabContent from './components/AffiliateTabContent/CampaignsTabContent';
 import EarningsTabContent from './components/AffiliateTabContent/EarningsTabContent';
-import AffiliateWrapper from './style';
+import CreateCampaignModal from './components/CreateCampaignModal/CreateCampaignModal';
 import useAffiliate from './hooks/useAffiliate';
+import AffiliateWrapper from './style';
 
 const tabs = [
   {
@@ -70,6 +71,7 @@ const Affiliate = () => {
               useButtonTabs={false}
               defaultValue={0}
               onChange={handleTabChange}
+              tabsSubContent={activeTab === 2 ? <CreateCampaignModal /> : null}
             />
           </Box>
         </Box>

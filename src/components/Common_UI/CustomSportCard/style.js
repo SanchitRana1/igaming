@@ -164,7 +164,7 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
           alignItems: 'center !important',
           flexDirection: 'column !important',
           gap: theme.spacing(0.25),
-          padding: `${theme.spacing(0.5, 0.75)} !important`,
+          padding: `${theme.spacing(0.75)} !important`,
 
           span: {
             width: '100%',

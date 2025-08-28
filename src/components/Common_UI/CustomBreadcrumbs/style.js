@@ -88,7 +88,7 @@ const BreadcrumbsWrapper = styled(Box)(({ theme }) => ({
 
           '&:hover:not(:disabled)': {
             backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2)`,
-            transform: 'scale(0.95)',
+            // transform: 'scale(0.95)',
           },
 
           '&:active:not(:disabled)': {

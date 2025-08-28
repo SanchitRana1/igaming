@@ -55,7 +55,7 @@ const RewardDropdown = () => {
 
   return (
     <Box className="rewards-dropdown-box">
-      <CustomTooltip placement="bottom" title={t('Bell')}>
+      <CustomTooltip placement="bottom" title={t('Rewards')}>
         <CustomButtonIcon onClick={handleClick}>
           <GiftBoxIcon />
         </CustomButtonIcon>
