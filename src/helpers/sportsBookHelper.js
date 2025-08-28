@@ -599,23 +599,31 @@ export const updateDashboardMatches = (match, socketData) => {
 
     if (`${tempMatch.matchId}` === `${matchId}`) {
       if (market) {
-        // console.log(matchMarkets, matchId, 'isMarketUpdated')
-        // console.log(tempMatch.matchMarkets,matchId, 'isMarketUpdated')
         // eslint-disable-next-line no-debugger
-        const { markets, isMarketUpdated } = updateMatchMarket(
-          tempMatch?.matchMarkets.length > 0 ? tempMatch?.matchMarkets[0] : tempMatch?.matchMarkets,
-          market,
-          type,
-          group,
-          messageNumber
-        );
+        let targetMarket = null;
+        let marketIndex = -1;
+        // find correct index in matchMarkets
+        if (tempMatch?.matchMarkets?.length > 0) {
+          marketIndex = tempMatch?.matchMarkets?.findIndex((m) => `${m.marketId}` === `${market.marketId}`);
+
+          targetMarket = marketIndex !== -1 ? tempMatch.matchMarkets[marketIndex] : tempMatch.matchMarkets[0]; // fallback to first if not found
+        } else {
+          targetMarket = tempMatch.matchMarkets;
+        }
+        const { markets, isMarketUpdated } = updateMatchMarket(targetMarket, market, type, group, messageNumber);
         if (isMarketUpdated) {
-          tempMatch.matchMarkets = markets;
+          const updatedMarkets = tempMatch.matchMarkets.map((markt) =>
+            markt.marketId === markets.marketId ? { ...markt, ...markets } : markt
+          );
+          const marketExists = tempMatch.matchMarkets.some((mrkt) => mrkt.marketId === markets.marketId);
+          if (marketExists) tempMatch.matchMarkets = updatedMarkets;
+
           if (type) {
             return tempMatch;
           }
         }
       }
+
       if (betStatus || betStatus === 0) {
         tempMatch.betStatus = betStatus;
       }
@@ -629,7 +637,6 @@ export const updateDashboardMatches = (match, socketData) => {
         tempMatch.matchTime = matchTime;
       }
       if (score) {
-        console.log(score, 'score');
         tempMatch.score = score;
       }
       if (totalMarket) {
@@ -639,6 +646,7 @@ export const updateDashboardMatches = (match, socketData) => {
         tempMatch.matchScoreResult = matchScoreResult;
       }
     }
+
     return tempMatch;
   } catch (error) {
     return match;
