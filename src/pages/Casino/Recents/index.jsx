@@ -65,7 +65,7 @@ const Recents = () => {
               <Box className="games-grid-box">
                 {loading ? null : games?.length > 0 ? (
                   games?.map((game, index) => (
-                    <motion.Box
+                    <motion.div
                       key={game.casinoGameId || `game-${index}`}
                       initial="initial"
                       animate="animate"
@@ -83,7 +83,7 @@ const Recents = () => {
                         onGamePlayRedirect={onGamePlayRedirect}
                         isLoggedIn={isLoggedIn}
                       />
-                    </motion.Box>
+                    </motion.div>
                   ))
                 ) : (
                   <Typography sx={{ textAlign: 'center', width: '100%', py: 5, gridColumn: '1 / -1' }}>

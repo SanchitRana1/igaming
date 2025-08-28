@@ -83,6 +83,7 @@ const GamesSliderWrapper = styled(Box)(({ theme }) => ({
 
             '.text-btn': {
               color: `${theme.palette.secondary.main} !important`,
+              whiteSpace: 'nowrap',
             },
 
             '.slider-btn-box': {

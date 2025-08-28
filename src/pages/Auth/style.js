@@ -12,8 +12,8 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
 
     '.title-text': {
       color: theme.palette.white.main,
-      fontSize: theme.spacing(1.25),
-      fontWeight: 700,
+      fontSize: theme.spacing(1.125),
+      fontWeight: 600,
       lineHeight: 1.4,
       marginBottom: theme.spacing(0.25),
     },
@@ -202,6 +202,10 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
     },
 
     '&.auth-otp-form-box': {
+      '.text-box': {
+        marginTop: theme.spacing(0),
+      },
+
       '.form-switch-box': {
         display: 'flex',
         justifyContent: 'center',
@@ -221,7 +225,6 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
 
         button: {
           width: 'fit-content !important',
-          textTransform: 'none !important',
         },
       },
     },
@@ -230,6 +233,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
   '.auth-welcome-box': {
     '.text-box': {
       textAlign: 'center',
+      marginTop: theme.spacing(0),
     },
 
     '.brand-logo-wrap': {

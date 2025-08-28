@@ -41,6 +41,17 @@ const CardWrapper = styled(Card)(({ theme }) => ({
 
     '.account-content-card-body': {
       padding: theme.spacing(1.5, 1),
+
+      '.inner-tabs-wrapper': {
+        '.tabs-wrapper': {
+          '.tabs-box': {
+            '.tabs-nav-box': {
+              position: 'relative',
+              top: 'unset',
+            },
+          },
+        },
+      },
     },
 
     '.account-content-card-actions': {

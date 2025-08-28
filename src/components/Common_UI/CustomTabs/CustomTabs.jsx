@@ -54,7 +54,7 @@ const CustomTabPanel = ({ children, value, index, ...other }) => (
     {...other}
   >
     {value === index && (
-      <motion.Box
+      <motion.div
         initial={{
           scale: 0.9,
           opacity: 0,
@@ -80,7 +80,7 @@ const CustomTabPanel = ({ children, value, index, ...other }) => (
         }}
       >
         {children}
-      </motion.Box>
+      </motion.div>
     )}
   </Box>
 );
@@ -108,6 +108,7 @@ const CustomTabs = ({
   orientation = 'horizontal',
   className,
   variant = 'scrollable',
+  tabsSubContent,
 }) => {
   const [value, setValue] = React.useState(defaultValue);
 
@@ -125,75 +126,80 @@ const CustomTabs = ({
   return (
     <TabsWrapper className={`tabs-wrapper ${className}`}>
       <Box className="tabs-box">
-        <Tabs
-          value={value}
-          onChange={handleChange}
-          variant={variant}
-          scrollButtons={scrollButtons}
-          allowScrollButtonsMobile={allowScrollButtonsMobile}
-          aria-label="scrollable tabs"
-          orientation={orientation}
-        >
-          {tabs?.map((tab, index) =>
-            useButtonTabs ? (
-              <Tab
-                key={`${tab.label}-${index}`}
-                label={
-                  <Typography component="span" className="label-text">
-                    {tab.label}
-                  </Typography>
-                }
-                icon={
-                  tab.icon && (
-                    <Box component="span" className="icon-box">
-                      {tab.icon}{' '}
-                      {tab?.count ? (
-                        <Typography component="span" className="count-chip">
-                          {tab?.count}
-                        </Typography>
-                      ) : (
-                        ''
-                      )}
-                    </Box>
-                  )
-                }
-                value={tab.value || index}
-                disabled={disabled}
-                iconPosition={iconPosition}
-                {...tab.props}
-              />
-            ) : (
-              <LinkTab
-                key={`${tab.label}-${index}`}
-                label={
-                  <Typography component="span" className="label-text">
-                    {tab.label}
-                  </Typography>
-                }
-                icon={
-                  tab.icon && (
-                    <Box component="span" className="icon-box">
-                      {tab.icon}{' '}
-                      {tab?.count ? (
-                        <Typography component="span" className="count-chip">
-                          {tab?.count}
-                        </Typography>
-                      ) : (
-                        ''
-                      )}
-                    </Box>
-                  )
-                }
-                value={tab.value || index}
-                href={tab.href}
-                selected={value === tab?.value || index}
-                disabled={disabled}
-                iconPosition={iconPosition}
-                {...tab.props}
-              />
-            )
-          )}
-        </Tabs>
+        <Box className="tabs-nav-box">
+          <Tabs
+            value={value}
+            onChange={handleChange}
+            variant={variant}
+            scrollButtons={scrollButtons}
+            allowScrollButtonsMobile={allowScrollButtonsMobile}
+            aria-label="scrollable tabs"
+            orientation={orientation}
+          >
+            {tabs?.map((tab, index) =>
+              useButtonTabs ? (
+                <Tab
+                  key={`${tab.label}-${index}`}
+                  label={
+                    <Typography component="span" className="label-text">
+                      {tab.label}
+                    </Typography>
+                  }
+                  icon={
+                    tab.icon && (
+                      <Box component="span" className="icon-box">
+                        {tab.icon}{' '}
+                        {tab?.count ? (
+                          <Typography component="span" className="count-chip">
+                            {tab?.count}
+                          </Typography>
+                        ) : (
+                          ''
+                        )}
+                      </Box>
+                    )
+                  }
+                  value={tab.value || index}
+                  disabled={disabled}
+                  iconPosition={iconPosition}
+                  {...tab.props}
+                />
+              ) : (
+                <LinkTab
+                  key={`${tab.label}-${index}`}
+                  label={
+                    <Typography component="span" className="label-text">
+                      {tab.label}
+                    </Typography>
+                  }
+                  icon={
+                    tab.icon && (
+                      <Box component="span" className="icon-box">
+                        {tab.icon}{' '}
+                        {tab?.count ? (
+                          <Typography component="span" className="count-chip">
+                            {tab?.count}
+                          </Typography>
+                        ) : (
+                          ''
+                        )}
+                      </Box>
+                    )
+                  }
+                  value={tab.value || index}
+                  href={tab.href}
+                  selected={value === tab?.value || index}
+                  disabled={disabled}
+                  iconPosition={iconPosition}
+                  {...tab.props}
+                />
+              )
+            )}
+          </Tabs>
+
+          {tabsSubContent && <Box className="tabs-sub-content-box">{tabsSubContent}</Box>}
+        </Box>
+
         {tabPanels &&
           tabPanels?.map((panel, index) => (
             <CustomTabPanel key={`custom-panel-${panel.content}-${index}`} value={value} index={panel?.value || index}>

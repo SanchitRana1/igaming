@@ -74,7 +74,7 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
                       {gamesSlider.map((gameCard, index) => (
-                        <motion.Box
+                        <motion.div
                           key={gameCard.id || index}
                           className="embla__slide"
                           initial={cardAnimation.initial}
@@ -82,7 +82,7 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
                           transition={cardAnimation.transition(index)}
                         >
                           {gameCard.gameCardContent}
-                        </motion.Box>
+                        </motion.div>
                       ))}
                     </Box>
                   </Box>

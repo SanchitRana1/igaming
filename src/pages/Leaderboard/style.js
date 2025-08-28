@@ -13,8 +13,9 @@ const LeaderboardWrapper = styled(Box)(({ theme }) => ({
         '.leaderboard-box': {
           '.xp-box': {
             display: 'flex',
-            justifyContent: 'center',
-            background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+            alignItems: 'center',
+            // justifyContent: 'center',
+            // background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
             borderRadius: theme.spacing(0.25),
             textAlign: 'center',
             padding: theme.spacing(0.7, 0.75),

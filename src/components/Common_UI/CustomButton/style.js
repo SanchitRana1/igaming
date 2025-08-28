@@ -171,9 +171,9 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     transition: '200ms all ease-in-out !important',
   },
 
-  '&:hover:not(:disabled)': {
-    transform: 'scale(0.95) !important',
-  },
+  // '&:hover:not(:disabled)': {
+  //   transform: 'scale(0.95) !important',
+  // },
 
   '&:active:not(:disabled)': {
     transform: 'scale(0.9) !important',
@@ -397,9 +397,9 @@ const IconButtonWrapper = styled(IconButton)(({ theme }) => ({
     },
   },
 
-  '&:hover:not(:disabled)': {
-    transform: 'scale(0.95) !important',
-  },
+  // '&:hover:not(:disabled)': {
+  //   transform: 'scale(0.95) !important',
+  // },
 
   '&:active:not(:disabled)': {
     transform: 'scale(0.9) !important',

@@ -86,7 +86,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
                       {games?.CasinoGames?.map((gameCard, index) => (
-                        <motion.Box
+                        <motion.div
                           key={gameCard.id || index}
                           className="embla__slide"
                           initial={cardAnimation.initial}
@@ -107,7 +107,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                             isLoggedIn={isLoggedIn}
                             // noPlayBtn
                           />
-                        </motion.Box>
+                        </motion.div>
                       ))}
                     </Box>
                   </Box>

@@ -55,7 +55,7 @@ const RewardDropdown = () => {
 
   return (
     <Box className="rewards-dropdown-box">
-      <CustomTooltip placement="bottom" title={t('Bell')}>
+      <CustomTooltip placement="bottom" title={t('Rewards')}>
         <CustomButtonIcon onClick={handleClick}>
           <GiftBoxIcon />
         </CustomButtonIcon>
@@ -74,7 +74,8 @@ const RewardDropdown = () => {
         classCustomMenu="rewards-dropdown-menu"
       >
         <MenuItem onClick={handleClose}>
-          <RaceSection />
+          {/* <RaceSection /> */}
+          <RaceSection customText="XP Leaderboard" />
         </MenuItem>
 
         {bonusesType.map(({ titleText, paraText, image, icon }) => (

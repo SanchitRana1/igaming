@@ -99,7 +99,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
             {outcome?.status && outcome?.marketStatus === 'active' ? (
               <OutcomeValue oddValue={outcome?.odds} />
             ) : (
-              <LockIcon />
+              <LockIcon fill="inherit" />
             )}{' '}
           </Typography>
           {oddChanged ? (

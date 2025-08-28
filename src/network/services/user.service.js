@@ -71,17 +71,12 @@ export const setDefaultCurrencyService = (data) =>
   );
 
 export const twoFactorAuthToggleService = (data) =>
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/user/is-two-factor',
-    {
-      server: microServices.SERVICE_URL_1,
-      cacheConfigs: {
-        cache: false,
-      },
+  axiosInstanceService(METHOD_TYPES.post, '/user/is-two-factor', data, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
     },
-    data
-  );
+  });
 
 export const fetchBetPlayerInfoService = (id) =>
   axiosInstanceService(METHOD_TYPES.get, `user/player-details?userId=${id}`, {

@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Button, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import FullscreenIcon from '@assets/icons/Fullscreen';
 import CloseXIcon from '@assets/icons/Close-X';
 import categoryIcons from '@page/ViewAll/constant';
 import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
@@ -12,14 +12,24 @@ import { openErrorToaster } from '../../../../../network/interceptors/handlers/t
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 import { getCasinoGamesStart, resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
-import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
+// import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
 import { RESTRICTED_PROVIDERS } from '../GamesTabContent/constant';
 import GameDetailsSection from '../../../../../components/Common_Sections/GameDetailsSection';
 import useLandingHooks from '../../../../Home/hooks/useLandingHooks';
 import GamesSliderSection from '../../../../../components/Common_Sections/GamesSliderSection';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../../../utils/constants';
 import BetsTableSection from '../../../BetsTableSection';
-import GameContainerWrapper from './style';
+import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
+import CurrencyDropdown from '../../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
+import { GameContainerWrapper, GamePlayModalWrapper } from './style';
+
+const currencyOptions = [
+  {
+    value: 'usd',
+    label: 'USD',
+    icon: '/assets/images/stock-images/dollar-yellow.webp',
+  },
+];
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -231,7 +241,7 @@ const GameContainer = () => {
             <CustomButtonIcon
               className="close-btn"
               onClick={() => {
-                dispatch(getUserWalletsStart());
+                // dispatch(getUserWalletsStart());
                 navigate('/casino', { replace: true });
               }}
             >
@@ -239,33 +249,50 @@ const GameContainer = () => {
             </CustomButtonIcon>
           </Box>
         )}
+
         <CustomModalDialog
           open={showConfirm}
           onClose={() => {
             navigate(-1, { replace: true });
           }}
-          dialogTitleContent="Please select a game play mode!"
+          fullWidth
+          maxWidth="xs"
+          dialogTitleContent="Game Play"
         >
-          <Grid sx={{ display: 'flex', justifyContent: 'space-around' }}>
-            <Grid sx={4} md={4} lg={4}>
-              <Button
-                type="button"
-                className="btn btn-secondary text-uppercase w-100"
-                onClick={() => handleGamePlay(true)}
-              >
-                Demo
-              </Button>
+          <GamePlayModalWrapper className="game-play-modal-wrapper">
+            <Box className="text-box">
+              <Typography variant="h6" className="title-text">
+                Please select a game play mode!
+              </Typography>
+            </Box>
+
+            <Grid container spacing={1}>
+              <Grid item us={12}>
+                <Box className="currency-dropdown-box">
+                  <Typography component="label" className="label-text">
+                    {t('Balance In')}
+                  </Typography>
+                  <CurrencyDropdown
+                    buttonType="tertiary"
+                    menuItems={currencyOptions}
+                    defaultSelected={currencyOptions[0]}
+                  />
+                </Box>
+              </Grid>
+
+              <Grid item us={6}>
+                <CustomButton buttonType="primary" fullWidth onClick={() => handleGamePlay(true)}>
+                  Demo
+                </CustomButton>
+              </Grid>
+
+              <Grid item us={6}>
+                <CustomButton buttonType="secondary" fullWidth onClick={() => handleGamePlay(false)}>
+                  Real
+                </CustomButton>
+              </Grid>
             </Grid>
-            <Grid sx={4} md={4} lg={4}>
-              <Button
-                type="button"
-                className="btn btn-secondary text-uppercase w-100"
-                onClick={() => handleGamePlay(false)}
-              >
-                Real
-              </Button>
-            </Grid>
-          </Grid>
+          </GamePlayModalWrapper>
         </CustomModalDialog>
       </Box>
 

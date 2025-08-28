@@ -65,7 +65,7 @@ const Favorites = () => {
               <Box className="games-grid-box">
                 {loading ? null : favGames?.length > 0 ? ( // gamesLoader
                   favGames?.map((game, index) => (
-                    <motion.Box
+                    <motion.div
                       key={game.casinoGameId || `game-${index}`}
                       initial="initial"
                       animate="animate"
@@ -83,7 +83,7 @@ const Favorites = () => {
                         onGamePlayRedirect={onGamePlayRedirect}
                         isLoggedIn={isLoggedIn}
                       />
-                    </motion.Box>
+                    </motion.div>
                   ))
                 ) : (
                   <Typography sx={{ textAlign: 'center', width: '100%', py: 5, gridColumn: '1 / -1' }}>

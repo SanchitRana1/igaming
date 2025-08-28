@@ -74,30 +74,32 @@ const myBetsSlice = createSlice({
 
       for (let betIndex = 0; betIndex < state.openBets.length; betIndex += 1) {
         const bet = { ...state.openBets[betIndex] };
+        for (let betInd = 0; betInd < bet?.Bets?.length; betInd += 1) {
+          if (
+            newOutcome &&
+            newOutcome.matchId === bet?.Bets?.[betInd]?.matchId &&
+            newOutcome.matchMarketId === bet?.Bets?.[betInd]?.matchMarketId &&
+            // eslint-disable-next-line eqeqeq
+            newOutcome.marketId == bet?.Bets?.[betInd]?.marketId &&
+            newOutcome.outcomeId === bet?.Bets?.[betInd]?.outcomeId &&
+            newOutcome.providerOutcomeId === bet?.Bets?.[betInd]?.providerOutcomeId &&
+            newOutcome.specialBetValue === bet?.Bets?.[betInd]?.specialBetValue
+          ) {
+            bet.Bets[betInd].outcome.odd = newOutcome?.odd;
+            bet.Bets[betInd].outcome.active = newOutcome?.active;
+            bet.Bets[betInd].betStatus = newOutcome?.betStatus;
+            bet.Bets[betInd].outcome.isSettled = newOutcome?.isSettled;
+            bet.Bets[betInd].matchMarket.status = newOutcome?.marketStatus;
+            state.openBets[betIndex] = bet;
+            break;
+          }
 
-        if (
-          newOutcome &&
-          newOutcome.matchId === bet.matchId &&
-          newOutcome.matchMarketId === bet.matchMarketId &&
-          // eslint-disable-next-line eqeqeq
-          newOutcome.marketId == bet.marketId &&
-          newOutcome.outcomeId === bet.outcomeId &&
-          newOutcome.providerOutcomeId === bet.providerOutcomeId &&
-          newOutcome.specialBetValue === bet.specialBetValue
-        ) {
-          bet.odds = newOutcome?.odd;
-          bet.status = newOutcome?.active;
-          bet.betStatus = newOutcome?.betStatus;
-          bet.marketStatus = newOutcome?.marketStatus;
-          state.openBets[betIndex] = bet;
-          break;
-        }
-
-        if (matchId && matchId === bet?.matchId) {
-          bet.betStatus = action.payload?.betStatus;
-          bet.marketStatus = action.payload?.marketStatus;
-          state.openBets[betIndex] = bet;
-          break;
+          if (matchId && matchId === bet?.Bets?.[betInd]?.matchId) {
+            bet.betStatus = action.payload?.betStatus;
+            bet.marketStatus = action.payload?.marketStatus;
+            state.openBets[betIndex] = bet;
+            break;
+          }
         }
       }
     },

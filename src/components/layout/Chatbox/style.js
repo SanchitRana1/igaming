@@ -12,7 +12,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
   top: theme.spacing(0),
   right: '-100%',
   // right: theme.spacing(0),
-  transition: '200ms all ease-in-out',
+  transition: '500ms all ease-in-out',
 
   '.bet-slip-wrap': {
     height: 'inherit',
@@ -134,7 +134,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
 
       '.bet-slip-body-inner': {
         width: '100%',
-        // height: '100%',
+        height: '100%',
         borderRadius: theme.spacing(0.5),
         display: 'flex',
         justifyContent: 'flex-start',
@@ -197,6 +197,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
 
   '&.bet-slip-open': {
     right: theme.spacing(0),
+    transition: '500ms all ease-in-out',
 
     '.bet-slip-wrap': {
       '.bet-slip-body': {},

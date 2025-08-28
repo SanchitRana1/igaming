@@ -96,7 +96,7 @@ const TableWrapper = styled(Box)(({ theme }) => ({
           img: {
             width: 'var(--icon-img-width)',
             height: 'var(--icon-img-width)',
-            objectFit: 'cover',
+            objectFit: 'contain',
             objectPosition: 'center',
           },
 

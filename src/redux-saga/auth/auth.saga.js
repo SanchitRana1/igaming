@@ -74,6 +74,7 @@ function* loginWorker(action) {
       yield put(loginSuccess(user));
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
     } else {
+      signIn(accessToken);
       yield put(
         setVerificationDetails({
           message: 'OTP Sent Successfully',
@@ -241,6 +242,7 @@ function* codeVerificationWorker(action) {
       yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
+    openErrorToaster({ message: error?.message });
     yield put(codeVerificationFailure(error));
   }
 }

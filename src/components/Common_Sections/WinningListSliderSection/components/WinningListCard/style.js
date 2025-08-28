@@ -13,7 +13,7 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
       borderRadius: 'inherit',
-      aspectRatio: '1/1',
+      // aspectRatio: '1/1',
       lineHeight: 0,
       display: 'flex',
       justifyContent: 'center',
@@ -42,6 +42,10 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.amount-text': {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: theme.spacing(0.4),
         color: theme.palette.success.light,
         fontSize: theme.spacing(0.75),
         fontWeight: 700,
@@ -49,6 +53,13 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
         whiteSpace: 'nowrap',
         textOverflow: 'ellipsis',
         overflow: 'hidden',
+      },
+      img: {
+        width: theme.spacing(0.7),
+        // height: '100%',
+        borderRadius: 'inherit',
+        objectFit: 'cover',
+        objectPosition: 'center',
       },
     },
   },

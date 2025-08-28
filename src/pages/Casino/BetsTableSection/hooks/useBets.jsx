@@ -47,144 +47,146 @@ const useBets = ({ betData }) => {
   );
   const data =
     betData.length &&
-    betData?.map((bet) => {
-      // win amount find from the array bet?.betInfo
-      const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
-      const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
-      // bet data find from the array bet?.betInfo
-      const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
-      const winObj = winIndex !== -1 ? bet?.betInfo?.[winIndex] || null : null;
+    betData
+      ?.slice(0, 10) // getting latest 10 bets
+      ?.map((bet) => {
+        // win amount find from the array bet?.betInfo
+        const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
+        const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
+        // bet data find from the array bet?.betInfo
+        const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
+        const winObj = winIndex !== -1 ? bet?.betInfo?.[winIndex] || null : null;
 
-      const multiplierVal = winObj
-        ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
-        : 0;
-      // const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
+        const multiplierVal = winObj
+          ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
+          : 0;
+        // const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
 
-      const obj = {};
-      col.forEach((el) => {
-        let val = '';
-        let textColor = '';
-        switch (el?.mapTo) {
-          case 'gameName':
-            val = (bet?.gameName && toTitleCase(bet?.gameName?.[i18next?.language])) || '';
-            break;
-          case 'user':
-            val = bet?.username || '';
-            break;
-          case 'amount': {
-            const formatedAmount = betObj?.[el.mapTo] ?? 0;
-            // val = betObj?.[el?.mapTo] ? (
-            //   <Box display="flex" alignItems="center" gap={0.5}>
-            //     <img src={betObj?.currencySymbol} alt="currency" />
-            //     <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 5)}</Typography>
-            //   </Box>
-            // ) : (
-            //   <Box display="flex" alignItems="center" gap={0.5}>
-            //     <img src={betObj?.currencySymbol} alt="currency" />
-            //     <Typography component="span">{formatCurrency(0, 2)}</Typography>
-            //   </Box>
-            // );
-            val = (
-              <Box display="flex" alignItems="center" gap={0.5}>
-                <img src={betObj?.currencySymbol} alt="currebetObj?.[el?.mapTo], betObj?.[el?.mapTo] ncy" />
-                <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography>
-              </Box>
-            );
-            break;
-          }
-          case 'multiplier': {
-            const multiplierValue = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
-            val = (
-              <Box display="flex" alignItems="center" gap={0.5}>
-                <img src={multiplierVal >= 1 ? UpIcon : DownIcon} alt="currency" />
-                <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
-                  {multiplierValue}
-                </Typography>
-              </Box>
-            );
-            textColor = multiplierVal && Number(multiplierVal) >= 1 ? '#72F238' : '';
-            break;
-          }
-          // case 'winAmount': {
-          //   val = winObj?.amount ? (
-          //     <Box display="flex" alignItems="center" gap={0.5}>
-          //       <img src={betObj?.currencySymbol} alt="currency" />
-          //       <Typography component="span">{formatCurrency(winObj?.amount, 5)}</Typography>
-          //     </Box>
-          //   ) : (
-          //     <Box display="flex" alignItems="center" gap={0.5}>
-          //       <img src={betObj?.currencySymbol} alt="currency" />
-          //       <Typography component="span">{formatCurrency(0, 2)}</Typography>
-          //     </Box>
-          //   );
-          //   textColor = winObj?.amount && winObj?.amount > 0 ? '#72F238' : '';
-          //   break;
-          // }
-          case 'winAmount': {
-            const amount = winObj?.amount ?? 0;
-            const wager = betObj?.amount ?? 0;
-            // const newAmount = multiplierVal === 0 ? wager : (multiplierVal > 0 && multiplierVal < 1) ? (wager - amount ): amount
-            const newAmount = amount === 0 ? 0 - wager : amount < wager ? amount - wager : amount;
-            const formattedAmount = formatCurrency(newAmount, newAmount > 0 ? 5 : 2);
-            val = (
-              <Box display="flex" alignItems="center" gap={0.5}>
-                <img src={betObj?.currencySymbol} alt="currency" />
-                <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
-                  {formattedAmount}
-                </Typography>
-              </Box>
-            );
-            textColor = multiplierVal >= 1 ? '#72F238' : '';
-            break;
-          }
-          // case 'createdAt': {
-          //   val = <TimeDisplay utcTime={createdAt} />;
-          //   break;
-          // }
+        const obj = {};
+        col.forEach((el) => {
+          let val = '';
+          let textColor = '';
+          switch (el?.mapTo) {
+            case 'gameName':
+              val = (bet?.gameName && toTitleCase(bet?.gameName?.[i18next?.language])) || '';
+              break;
+            case 'user':
+              val = bet?.username || '';
+              break;
+            case 'amount': {
+              const formatedAmount = betObj?.[el.mapTo] ?? 0;
+              // val = betObj?.[el?.mapTo] ? (
+              //   <Box display="flex" alignItems="center" gap={0.5}>
+              //     <img src={betObj?.currencySymbol} alt="currency" />
+              //     <Typography component="span">{formatCurrency(betObj?.[el?.mapTo], 5)}</Typography>
+              //   </Box>
+              // ) : (
+              //   <Box display="flex" alignItems="center" gap={0.5}>
+              //     <img src={betObj?.currencySymbol} alt="currency" />
+              //     <Typography component="span">{formatCurrency(0, 2)}</Typography>
+              //   </Box>
+              // );
+              val = (
+                <Box display="flex" alignItems="center" gap={0.5}>
+                  <img src={bet?.currencySymbol} alt="currebetObj?.[el?.mapTo], betObj?.[el?.mapTo]ncy" />
+                  <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography>
+                </Box>
+              );
+              break;
+            }
+            case 'multiplier': {
+              const multiplierValue = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
+              val = (
+                <Box display="flex" alignItems="center" gap={0.5}>
+                  <img src={multiplierVal >= 1 ? UpIcon : DownIcon} alt="currency" />
+                  <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
+                    {multiplierValue}
+                  </Typography>
+                </Box>
+              );
+              textColor = multiplierVal && Number(multiplierVal) >= 1 ? '#72F238' : '';
+              break;
+            }
+            // case 'winAmount': {
+            //   val = winObj?.amount ? (
+            //     <Box display="flex" alignItems="center" gap={0.5}>
+            //       <img src={betObj?.currencySymbol} alt="currency" />
+            //       <Typography component="span">{formatCurrency(winObj?.amount, 5)}</Typography>
+            //     </Box>
+            //   ) : (
+            //     <Box display="flex" alignItems="center" gap={0.5}>
+            //       <img src={betObj?.currencySymbol} alt="currency" />
+            //       <Typography component="span">{formatCurrency(0, 2)}</Typography>
+            //     </Box>
+            //   );
+            //   textColor = winObj?.amount && winObj?.amount > 0 ? '#72F238' : '';
+            //   break;
+            // }
+            case 'winAmount': {
+              const amount = winObj?.amount ?? 0;
+              const wager = betObj?.amount ?? 0;
+              // const newAmount = multiplierVal === 0 ? wager : (multiplierVal > 0 && multiplierVal < 1) ? (wager - amount ): amount
+              const newAmount = amount === 0 ? 0 - wager : amount < wager ? amount - wager : amount;
+              const formattedAmount = formatCurrency(newAmount, newAmount > 0 ? 5 : 2);
+              val = (
+                <Box display="flex" alignItems="center" gap={0.5}>
+                  <img src={bet?.currencySymbol} alt="currency" />
+                  <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
+                    {formattedAmount}
+                  </Typography>
+                </Box>
+              );
+              textColor = multiplierVal >= 1 ? '#72F238' : '';
+              break;
+            }
+            // case 'createdAt': {
+            //   val = <TimeDisplay utcTime={createdAt} />;
+            //   break;
+            // }
 
-          default:
-            val = bet[el?.mapTo];
-        }
-        obj[el?.col?.toLowerCase()] =
-          el?.mapTo === 'gameName' || el?.mapTo === 'user' ? (
-            // || el?.mapTo === 'user'
-            <Box className="game-cell" display="flex" gap={1}>
-              <Box className="img-box">
-                {el?.mapTo === 'user' && !bet?.profileImage ? (
-                  bet?.vipImageUrl ? (
-                    <img
-                      src={el?.mapTo === 'user' && bet?.vipImageUrl}
-                      alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                    />
+            default:
+              val = bet[el?.mapTo];
+          }
+          obj[el?.col?.toLowerCase()] =
+            el?.mapTo === 'gameName' || el?.mapTo === 'user' ? (
+              // || el?.mapTo === 'user'
+              <Box className="game-cell" display="flex" gap={1}>
+                <Box className="img-box">
+                  {el?.mapTo === 'user' && !bet?.profileImage ? (
+                    bet?.vipImageUrl ? (
+                      <img
+                        src={el?.mapTo === 'user' && bet?.vipImageUrl}
+                        alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                      />
+                    ) : (
+                      <UserIcon />
+                    )
                   ) : (
-                    <UserIcon />
-                  )
-                ) : (
-                  <img
-                    src={
-                      el?.mapTo === 'user'
-                        ? bet?.profileImage
-                        : bet?.uptProviderImage
-                          ? bet?.uptProviderImage
-                          : bet?.subCategoryImageUrl ||
-                            bet?.thumbnailUrl ||
-                            '/assets/images/stock-images/table-game-thumbanil.png'
-                    }
-                    alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                    // style={{ width: '85%', height: '85%' }} // to be edited
-                  />
-                )}
+                    <img
+                      src={
+                        el?.mapTo === 'user'
+                          ? bet?.profileImage
+                          : bet?.uptProviderImage
+                            ? bet?.uptProviderImage
+                            : bet?.subCategoryImageUrl ||
+                              bet?.thumbnailUrl ||
+                              '/assets/images/stock-images/table-game-thumbanil.png'
+                      }
+                      alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                      // style={{ width: '85%', height: '85%' }} // to be edited
+                    />
+                  )}
+                </Box>
+                <Typography textAlign={el?.alignment}>{val}</Typography>
               </Box>
-              <Typography textAlign={el?.alignment}>{val}</Typography>
-            </Box>
-          ) : (
-            <Typography style={{ color: textColor }} textAlign={el?.alignment}>
-              {val || '-'}
-            </Typography>
-          );
+            ) : (
+              <Typography style={{ color: textColor }} textAlign={el?.alignment}>
+                {val || '-'}
+              </Typography>
+            );
+        });
+        return obj;
       });
-      return obj;
-    });
 
   return {
     columns,

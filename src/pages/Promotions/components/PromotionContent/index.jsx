@@ -32,9 +32,14 @@ const PromotionContent = () => {
           <Typography>{section.heading}</Typography>
         </Typography>
         {section.paragraphs.map((paragraph, pIndex) => (
-          <Typography key={pIndex} variant="body1" className="inner-para-text">
-            {paragraph}
-          </Typography>
+          <Typography
+            key={pIndex}
+            variant="body1"
+            className="inner-para-text"
+            dangerouslySetInnerHTML={{
+              __html: typeof paragraph === 'string' ? paragraph : paragraph.html,
+            }}
+          />
         ))}
       </Box>
     ));

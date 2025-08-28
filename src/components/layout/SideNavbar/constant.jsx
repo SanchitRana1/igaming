@@ -29,8 +29,10 @@ import TransactionIcon from '@assets/icons/Transaction';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-coin.webp',
-  buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
-  dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
+  // buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
+  // dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
+  leaderboardIcon: <RankingIcon />,
+  racesIcon: <RaceIcon />,
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
@@ -69,8 +71,8 @@ const sideNavBarContent = {
   ],
 
   racesLinkContent: [
-    { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
-    { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
+    // { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
     { linkIcon: <GiftBoxIcon />, linkText: 'All Promotions', route: '/promotions' },
   ],
 

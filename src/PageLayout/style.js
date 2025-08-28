@@ -52,6 +52,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
 
     '&.bet-slip-open': {
       paddingRight: theme.layoutComponent.betSlipWidth,
+      transition: '500ms all ease-in-out',
     },
   },
 

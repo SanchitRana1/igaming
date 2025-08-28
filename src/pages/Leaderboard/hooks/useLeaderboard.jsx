@@ -49,7 +49,7 @@ const useLeaderboard = ({ leaderboardData }) => {
     { mapTo: 'totalXp', col: 'Betski', alignment: 'center' },
   ]);
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
-  const coinIcon = '/assets/images/stock-images/b-coin.webp';
+  // const coinIcon = '/assets/images/stock-images/b-coin.webp';
 
   const formatCurrencyWithComma = (value) => {
     if (!value) return '';
@@ -90,12 +90,12 @@ const useLeaderboard = ({ leaderboardData }) => {
         const textColor = '';
         switch (el?.mapTo) {
           case 'rank':
-            // val = (
-            //   <Box display="flex" alignItems="center" justifyContent="center">
-            //     {rankIcons[player?.rank] || player?.rank || ''}
-            //   </Box>
-            // );
-            val = rankIcons[player?.rank] || player?.rank || '';
+            val = (
+              <Box display="flex" alignItems="center" justifyContent="center" sx={{ width: 'fit-content' }}>
+                {rankIcons[player?.rank] || player?.rank || ''}
+              </Box>
+            );
+            // val = rankIcons[player?.rank] || player?.rank || '';
             break;
           case 'user':
             val = player?.user_name || '';
@@ -116,10 +116,16 @@ const useLeaderboard = ({ leaderboardData }) => {
           }
           case 'totalXp': {
             val = (
-              <Box display="flex" className="xp-box" alignItems="center" gap={0.5}>
-                <img src={coinIcon} alt="coin" />
-                <Typography component="span">{player?.total_xp}</Typography>
+              <Box className="xp-box" alignItems="center" gap={0.5}>
+                {/* <span>XP :</span> */}
+                <Typography component="span">
+                  XP : {formatCurrencyWithComma(Number(player?.total_xp || '0.0').toFixed(2))}
+                </Typography>
               </Box>
+              // <Box display="flex" className="xp-box" alignItems="center" gap={0.5}>
+              //   <img src={coinIcon} alt="coin" />
+              //   <Typography component="span">{player?.total_xp}</Typography>
+              // </Box>
             );
             // textColor = multiplierVal && Number(multiplierVal) >= 1 ? '#72F238' : '';
             // val = <Box className="xp-box">{player?.totalXp || ''}</Box>;

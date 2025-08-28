@@ -49,18 +49,26 @@ const DepositCrypto = ({ handleClose }) => {
 
   // This allows us to open the dropdown when the chip is clicked
   const currencyDropdownRef = useRef();
+  const hasInitialized = useRef(false);
+  const handleCurrencyRef = useRef(handleCurrency);
+
+  // Update the ref whenever handleCurrency changes
+  useEffect(() => {
+    handleCurrencyRef.current = handleCurrency;
+  }, [handleCurrency]);
+
   const handleChipClick = (e) => {
     currencyDropdownRef.current?.openMenu(e);
   };
+
   useEffect(() => {
-    if (currencyOptions?.length > 0 && depositCurrency === 'SOL' && !payAddress) {
-      const solOption = currencyOptions.find((option) => option.value === 'SOL');
-      if (solOption) {
-        const mockSetFieldValue = () => {};
-        handleCurrency('SOL', { currencyCode: 'SOL', networkCode: '' }, mockSetFieldValue);
-      }
+    if (currencyOptions?.length > 0 && !hasInitialized.current && depositCurrency === 'SOL') {
+      hasInitialized.current = true;
+      const mockSetFieldValue = async () => {};
+      const mockValues = { currencyCode: 'SOL', networkCode: '' };
+      handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue);
     }
-  }, [currencyOptions, depositCurrency, payAddress, handleCurrency]);
+  }, [currencyOptions, depositCurrency]);
 
   const handleCopyToClipboard = (text) => {
     if (copyToClipboard(text)) {
@@ -88,10 +96,15 @@ const DepositCrypto = ({ handleClose }) => {
                     chipType={currency.value === values.currencyCode ? 'secondary' : 'primary'}
                     avatar={<img src={currency.icon} alt={currency.label} />}
                     label={currency.label}
-                    onClick={async () => {
-                      setFieldTouched('currencyCode', true, false);
-                      await handleCurrency(currency.value, values, setFieldValue);
-                      await validateForm();
+                    onClick={async (e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      // Only call handleCurrency if it's a different currency
+                      if (currency.value !== values.currencyCode) {
+                        setFieldTouched('currencyCode', true, false);
+                        await handleCurrency(currency.value, values, setFieldValue);
+                        await validateForm();
+                      }
                     }}
                   />
                 ))}
@@ -152,9 +165,12 @@ const DepositCrypto = ({ handleClose }) => {
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
                       onSelect={async (option) => {
-                        setFieldTouched('currencyCode', true, false);
-                        await handleCurrency(option.value, values, setFieldValue);
-                        await validateForm();
+                        // Only call handleCurrency if it's a different currency
+                        if (option.value !== values.currencyCode) {
+                          setFieldTouched('currencyCode', true, false);
+                          await handleCurrency(option.value, values, setFieldValue);
+                          await validateForm();
+                        }
                       }}
                     />
 
@@ -196,10 +212,10 @@ const DepositCrypto = ({ handleClose }) => {
                       btnText={t('Select Bonus')}
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
-                      onSelect={async (option) => {
-                        setFieldTouched('currencyCode', true, false);
-                        await handleCurrency(option.value, values, setFieldValue);
-                        await validateForm();
+                      onSelect={() => {
+                        // Handle bonus selection - this should not call handleCurrency
+                        // TODO: Implement proper bonus handling logic here
+                        // For now, we'll just prevent the duplicate currency API call
                       }}
                     />
                   </Box>

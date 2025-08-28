@@ -53,6 +53,7 @@ const CustomButtonTabs = ({
   orientation = 'horizontal',
   className,
   variant = 'scrollable',
+  tabsSubContent,
 }) => {
   const [value, setValue] = React.useState(defaultValue);
 
@@ -70,41 +71,45 @@ const CustomButtonTabs = ({
   return (
     <TabsWrapper className={`tabs-wrapper ${className}`}>
       <Box className="tabs-box">
-        <Tabs
-          value={value}
-          onChange={handleChange}
-          variant={variant}
-          scrollButtons
-          allowScrollButtonsMobile={allowScrollButtonsMobile}
-          aria-label="scrollable tabs"
-          orientation={orientation}
-        >
-          {tabs.map((tab, index) =>
-            useButtonTabs ? (
-              <Tab
-                key={`${tab.label}-${index}`}
-                label={tab.label}
-                value={tab.value || index}
-                icon={tab.icon}
-                disabled={disabled}
-                iconPosition={iconPosition}
-                {...tab.props}
-              />
-            ) : (
-              <LinkTab
-                key={tab.label}
-                label={tab.label}
-                value={tab.value || index}
-                icon={tab.icon}
-                href={tab.href}
-                selected={value === tab?.value || index}
-                disabled={disabled}
-                iconPosition={iconPosition}
-                {...tab.props}
-              />
-            )
-          )}
-        </Tabs>
+        <Box className="tabs-nav-box">
+          <Tabs
+            value={value}
+            onChange={handleChange}
+            variant={variant}
+            scrollButtons
+            allowScrollButtonsMobile={allowScrollButtonsMobile}
+            aria-label="scrollable tabs"
+            orientation={orientation}
+          >
+            {tabs.map((tab, index) =>
+              useButtonTabs ? (
+                <Tab
+                  key={`${tab.label}-${index}`}
+                  label={tab.label}
+                  value={tab.value || index}
+                  icon={tab.icon}
+                  disabled={disabled}
+                  iconPosition={iconPosition}
+                  {...tab.props}
+                />
+              ) : (
+                <LinkTab
+                  key={tab.label}
+                  label={tab.label}
+                  value={tab.value || index}
+                  icon={tab.icon}
+                  href={tab.href}
+                  selected={value === tab?.value || index}
+                  disabled={disabled}
+                  iconPosition={iconPosition}
+                  {...tab.props}
+                />
+              )
+            )}
+          </Tabs>
+
+          {tabsSubContent && <Box className="tabs-sub-content-box">{tabsSubContent}</Box>}
+        </Box>
       </Box>
     </TabsWrapper>
   );

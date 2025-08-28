@@ -79,7 +79,7 @@ const LiveMatchContent = ({ match, index, matchTitle, sportInfo }) => {
         betStatus={betStatus}
         matchScore={matchDetails?.score}
       /> */}
-      <motion.Box
+      <motion.div
         key={matchDetails?.matchId || index}
         className="embla__slide"
         initial={cardAnimation.initial}
@@ -105,7 +105,7 @@ const LiveMatchContent = ({ match, index, matchTitle, sportInfo }) => {
           matchDetails={matchDetails}
           matchScore={matchDetails?.score}
         />
-      </motion.Box>
+      </motion.div>
     </>
   );
 };

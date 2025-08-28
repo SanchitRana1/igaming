@@ -19,6 +19,7 @@ import CasinoHomeWrapper from './style';
 import promoBannerTextContent from '../../../components/Common_Sections/PromoBannerSection/constant';
 import BetsTableSection from '../BetsTableSection';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
+import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const Home = () => {
   const location = useLocation();
@@ -26,7 +27,7 @@ const Home = () => {
   const dispatch = useDispatch();
   const [searchVal, setSearchVal] = useState('');
   const { loginData: userInfo, isLoggedIn } = useSelector((state) => state.auth);
-  const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const { casinoGames, casinoGamesLoading } = useSelector((state) => state.casino.allGames);
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get('aff');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -99,27 +100,50 @@ const Home = () => {
     [casinoGames?.rows, categoryIcons]
   );
 
-  const allGamesTabContent = useMemo(
-    () =>
-      formattedGames.length > 0 ? (
-        formattedGames.map((games, index) => (
-          <>
-            <GameShowsTabContent
-              key={index}
-              games={games}
-              categoryId={Number(games?.gameCategoryId)}
-              handleFavouriteGame={handleFavouriteGame}
-              onGamePlayRedirect={onGamePlayRedirect}
-              isLoggedIn={isLoggedIn}
-            />
-            {games?.gameSubCategoryId === 56 && <ProvidersSliderSection />}
-          </>
-        ))
-      ) : (
-        <DataNotFound label={t('No Games Available')} />
-      ),
-    [formattedGames, handleFavouriteGame, onGamePlayRedirect]
-  );
+  // const allGamesTabContent = useMemo(
+  //   () =>
+  //     formattedGames.length > 0 ? (
+  //       formattedGames.map((games, index) => (
+  //         <>
+  //           <GameShowsTabContent
+  //             key={index}
+  //             games={games}
+  //             categoryId={Number(games?.gameCategoryId)}
+  //             handleFavouriteGame={handleFavouriteGame}
+  //             onGamePlayRedirect={onGamePlayRedirect}
+  //             isLoggedIn={isLoggedIn}
+  //           />
+  //           {games?.gameSubCategoryId === 56 && <ProvidersSliderSection />}
+  //         </>
+  //       ))
+  //     ) : (
+  //       <DataNotFound label={t('No Games Available')} />
+  //     ),
+  //   [formattedGames, handleFavouriteGame, onGamePlayRedirect]
+  // );
+
+  const allGamesTabContent = useMemo(() => {
+    if (casinoGamesLoading) {
+      return <ThreeDotLoader />;
+    }
+
+    if (!casinoGames?.rows?.length) {
+      return <DataNotFound label={t('No Games Available')} />;
+    }
+
+    return formattedGames.map((games, index) => (
+      <React.Fragment key={index}>
+        <GameShowsTabContent
+          games={games}
+          categoryId={Number(games?.gameCategoryId)}
+          handleFavouriteGame={handleFavouriteGame}
+          onGamePlayRedirect={onGamePlayRedirect}
+          isLoggedIn={isLoggedIn}
+        />
+        {games?.gameSubCategoryId === 56 && <ProvidersSliderSection />}
+      </React.Fragment>
+    ));
+  }, [casinoGamesLoading, casinoGames?.rows, formattedGames, handleFavouriteGame, onGamePlayRedirect, isLoggedIn, t]);
 
   const linkGamesTab = useMemo(
     () => [
