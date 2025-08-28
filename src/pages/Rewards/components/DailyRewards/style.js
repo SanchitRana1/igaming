@@ -119,6 +119,7 @@ const DailyRewardsWrapper = styled(Box)(({ theme }) => ({
           marginBottom: theme.spacing(1),
 
           '.custom-section-heading-wrapper': {
+            width: 'auto',
             marginBottom: theme.spacing(0),
           },
 
@@ -147,7 +148,7 @@ const DailyRewardsWrapper = styled(Box)(({ theme }) => ({
               display: 'flex',
 
               '.embla__slide': {
-                minWidth: '0',
+                minWidth: theme.spacing(10),
                 flex: '0 0 var(--embla-slide-number)',
                 padding: '0 var(--embla-slide-gap)',
               },

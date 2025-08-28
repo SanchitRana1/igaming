@@ -65,6 +65,7 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
           marginBottom: theme.spacing(1),
 
           '.custom-section-heading-wrapper': {
+            width: 'auto',
             marginBottom: theme.spacing(0),
           },
 
