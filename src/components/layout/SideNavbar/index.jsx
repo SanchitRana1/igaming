@@ -223,14 +223,16 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     variants={slideVariants}
                     className="icon-btn-box"
                   >
-                    <CustomTooltip placement="right" title={t('BuySell')}>
+                    <CustomTooltip placement="right" title={t('Leaderboard')}>
                       <CustomButtonIcon>
-                        <img src={sideNavBarContent.buySellImg} alt="Icon" />
+                        {/* <img src={sideNavBarContent.buySellImg} alt="Icon" /> */}
+                        {sideNavBarContent?.leaderboardIcon}
                       </CustomButtonIcon>
                     </CustomTooltip>
-                    <CustomTooltip placement="right" title={t('dashboard')}>
+                    <CustomTooltip placement="right" title={t('Races')}>
                       <CustomButtonIcon>
-                        <img src={sideNavBarContent.dashboardImg} alt="Icon" />
+                        {/* <img src={sideNavBarContent.dashboardImg} alt="Icon" /> */}
+                        {sideNavBarContent?.racesIcon}
                       </CustomButtonIcon>
                     </CustomTooltip>
                   </motion.div>

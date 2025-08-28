@@ -115,7 +115,7 @@ const useFetchGames = (t) => {
     } else if (debouncedSearch !== null) {
       loadMoreGames(true);
     } else if (selectedProvider?.value) {
-      loadMoreGames(false);
+      loadMoreGames(true);
     }
   }, [dispatch, debouncedSearch, selectedProvider]);
 

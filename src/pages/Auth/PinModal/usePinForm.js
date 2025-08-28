@@ -33,7 +33,7 @@ const usePinForm = (pinEle) => {
         codeVerificationStart({
           // userId: verificationDetails?.userId,
           // code: pin,
-          otpCode: pin,
+          otpCode: Number(pin),
         })
       );
     } else {

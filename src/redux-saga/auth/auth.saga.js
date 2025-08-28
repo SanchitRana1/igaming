@@ -242,6 +242,7 @@ function* codeVerificationWorker(action) {
       yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
+    openErrorToaster({ message: error?.message });
     yield put(codeVerificationFailure(error));
   }
 }

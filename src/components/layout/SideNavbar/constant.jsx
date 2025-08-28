@@ -21,7 +21,7 @@ import HeadphoneSupportIcon from '@assets/icons/Headphone-Support';
 import GiftBoxIcon from '@assets/icons/Gift-Box';
 import CrownVIPIcon from '@assets/icons/Crown-VIP';
 import TrophyIcon from '@assets/icons/Trophy';
-// import RaceIcon from '@assets/icons/Race';
+import RaceIcon from '@assets/icons/Race';
 import ShareIcon from '@assets/icons/Share';
 // import BetIcon from '@assets/icons/Bet';
 import SettingIcon from '@assets/icons/Setting';
@@ -29,8 +29,10 @@ import TransactionIcon from '@assets/icons/Transaction';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-coin.webp',
-  buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
-  dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
+  // buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
+  // dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
+  leaderboardIcon: <RankingIcon />,
+  racesIcon: <RaceIcon />,
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },

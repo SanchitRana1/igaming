@@ -74,7 +74,8 @@ const RewardDropdown = () => {
         classCustomMenu="rewards-dropdown-menu"
       >
         <MenuItem onClick={handleClose}>
-          <RaceSection />
+          {/* <RaceSection /> */}
+          <RaceSection customText="XP Leaderboard" />
         </MenuItem>
 
         {bonusesType.map(({ titleText, paraText, image, icon }) => (

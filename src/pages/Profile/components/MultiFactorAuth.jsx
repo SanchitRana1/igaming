@@ -4,13 +4,15 @@ import { toggleTwoFactorSettingStart } from '../../../redux-saga/twoFactorSettin
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import MultiFactorAuthWrapper from './style';
+// import { setModalContent, setOpenAuthPopup } from '../../../redux-saga/auth/auth.redux';
 
 const MultiFactorAuth = () => {
   const dispatch = useDispatch();
-  const { userData } = useSelector((state) => state.user);
+  const { userData } = useSelector((state) => state.profile);
 
   // ✅ Local state for instant UI update
   const [isTwoFactor, setIsTwoFactor] = useState(userData?.isTwoFactor || false);
+  // const [isPinModalOpen, setIsPinModalOpen] = useState(false)
 
   // ✅ Sync local state when Redux userData changes
   useEffect(() => {
@@ -19,12 +21,13 @@ const MultiFactorAuth = () => {
 
   const toggleTwoFactor = (e) => {
     const newValue = e.target.checked;
-    setIsTwoFactor(newValue); // Instant UI change
-    dispatch(
-      toggleTwoFactorSettingStart({
-        isTwoFactor: newValue,
-      })
-    );
+    setIsTwoFactor(newValue);
+    // if (!newValue) {
+    //   dispatch(setModalContent('PinForm'))
+    //   dispatch(setOpenAuthPopup(true))
+    // } else {
+    dispatch(toggleTwoFactorSettingStart({ isTwoFactor: true }));
+    // }
   };
 
   return (
