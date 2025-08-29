@@ -22,14 +22,14 @@ import BetsTableSection from '../../../BetsTableSection';
 import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
 import CurrencyDropdown from '../../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
 import { GameContainerWrapper, GamePlayModalWrapper } from './style';
+import useWalletHooks from '../../../../../components/layout/Header/hooks/useHeaderWallet';
 
-const currencyOptions = [
-  {
-    value: 'usd',
-    label: 'USD',
-    icon: '/assets/images/stock-images/dollar-yellow.webp',
-  },
-];
+// const currencyOptions = [
+//   {
+//     value: 'usd',
+//     label: 'USD',
+//     icon: '/assets/images/stock-images/dollar-yellow.webp',
+//   },
 
 const GameContainer = () => {
   const dispatch = useDispatch();
@@ -52,6 +52,8 @@ const GameContainer = () => {
 
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const [nowPlayingGame, setNowPlayingGame] = useState(null);
+  const { filteredWallets, handleCurrencyItem } = useWalletHooks();
+  const [currencyOptions, setCurrencyOptions] = useState();
 
   useEffect(() => {
     const element = document.getElementById('game-container');
@@ -61,6 +63,19 @@ const GameContainer = () => {
       dispatch(resetGames());
     };
   }, []);
+
+  useEffect(() => {
+    if (filteredWallets?.length) {
+      const currencies = filteredWallets.map((item) => ({
+        ...item,
+        value: item?.Currency?.code,
+        label: item?.Currency?.code,
+        icon: item?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.webp',
+        amount: item?.amount,
+      }));
+      setCurrencyOptions(currencies);
+    }
+  }, [filteredWallets]);
 
   useEffect(() => {
     if (!casinoGames) {
@@ -275,7 +290,11 @@ const GameContainer = () => {
                   <CurrencyDropdown
                     buttonType="tertiary"
                     menuItems={currencyOptions}
-                    defaultSelected={currencyOptions[0]}
+                    defaultSelected={currencyOptions?.find((item) => item.value === activeWallet?.Currency?.code)}
+                    onSelect={(option) => {
+                      handleCurrencyItem(option);
+                    }}
+                    showAmount
                   />
                 </Box>
               </Grid>

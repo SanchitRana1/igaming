@@ -177,6 +177,8 @@ const en = {
   emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
   betPlacedByUser: 'This bet was placed by {{userName}} on {{date}} at {{time}}.',
   noFavorites: 'You have no favorite games yet.',
+
+  updatedSuccessfully: 'Updated Successfully',
 };
 
 export default en;

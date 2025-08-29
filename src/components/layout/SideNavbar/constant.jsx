@@ -22,7 +22,7 @@ import GiftBoxIcon from '@assets/icons/Gift-Box';
 import CrownVIPIcon from '@assets/icons/Crown-VIP';
 import TrophyIcon from '@assets/icons/Trophy';
 import RaceIcon from '@assets/icons/Race';
-import ShareIcon from '@assets/icons/Share';
+// import ShareIcon from '@assets/icons/Share';
 // import BetIcon from '@assets/icons/Bet';
 import SettingIcon from '@assets/icons/Setting';
 import TransactionIcon from '@assets/icons/Transaction';
@@ -31,8 +31,8 @@ const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-coin.webp',
   // buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
   // dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
-  leaderboardIcon: <RankingIcon />,
-  racesIcon: <RaceIcon />,
+  leaderboardIcon: { linkIcon: <RankingIcon />, linkText: 'Leaderboard', route: '/leaderboard' },
+  racesIcon: { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
   primaryLinkContent: [
     { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
     { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
@@ -47,7 +47,7 @@ const sideNavBarContent = {
   secondaryLinkContent: [
     // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },
     // { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
-    { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
+    // { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
     { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
     { linkIcon: <RankingIcon />, linkText: 'Leaderboard', route: '/leaderboard' },
   ],

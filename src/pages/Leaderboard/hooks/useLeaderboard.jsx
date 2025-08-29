@@ -46,7 +46,7 @@ const useLeaderboard = ({ leaderboardData }) => {
     { mapTo: 'rank', col: 'Rank', alignment: 'left' },
     { mapTo: 'user', col: 'User', alignment: 'left' },
     { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
-    { mapTo: 'totalXp', col: 'Betski', alignment: 'center' },
+    { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
   ]);
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
   // const coinIcon = '/assets/images/stock-images/b-coin.webp';
@@ -112,10 +112,10 @@ const useLeaderboard = ({ leaderboardData }) => {
           }
           case 'totalXp': {
             val = (
-              <Box className="xp-box" alignItems="center" gap={0.5}>
+              <Box alignItems="center" gap={0.5}>
                 {/* <span>XP :</span> */}
                 <Typography component="span">
-                  XP : {formatCurrencyWithComma(Number(player?.total_xp || '0.0').toFixed(2))}
+                  {formatCurrencyWithComma(Number(player?.total_xp || '0.0').toFixed(2))}
                 </Typography>
               </Box>
               // <Box display="flex" className="xp-box" alignItems="center" gap={0.5}>
