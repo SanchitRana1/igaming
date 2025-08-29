@@ -71,7 +71,7 @@ const useLeaderboard = ({ leaderboardData }) => {
   );
   const data =
     leaderboardData?.length &&
-    leaderboardData?.map((player) => {
+    leaderboardData?.slice(0, 10)?.map((player) => {
       // win amount find from the array bet?.betInfo
       // const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
       // const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
