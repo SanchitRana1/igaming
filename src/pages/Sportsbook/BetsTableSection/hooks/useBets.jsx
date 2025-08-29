@@ -12,6 +12,7 @@ import { formatCurrency } from '../../../../helpers/helper';
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const dollarIcon = '/assets/images/stock-images/dollar-yellow.webp';
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
 
   const col = useMemo(
@@ -39,7 +40,7 @@ const useBets = ({ betData }) => {
       })),
     [col, t]
   );
-
+  console.log('betData', betData);
   const data =
     betData?.length &&
     betData.map((bet) => {
@@ -57,7 +58,8 @@ const useBets = ({ betData }) => {
             const formattedStake = formatCurrency(bet?.stake, bet?.stake > 0 ? 5 : 2);
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                <img src={bet?.Currency?.symbol} alt="currency" />
+                {/* <img src={bet?.Currency?.symbol} alt="currency" /> */}
+                <img src={bet?.Currency?.symbol ? bet?.Currency?.symbol : dollarIcon} alt="Currency" />
                 {/* <Typography component="span">{formatCurrency(bet?.stake?.toFixed(2) || '0.00', 5)}</Typography> */}
                 <Typography component="span">{formattedStake}</Typography>
               </Box>
@@ -67,7 +69,8 @@ const useBets = ({ betData }) => {
           case 'payout':
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                <img src={bet?.Currency?.symbol} alt="currency" />
+                {/* <img src={bet?.Currency?.symbol} alt="currency" /> */}
+                <img src={bet?.Currency?.symbol ? bet?.Currency?.symbol : dollarIcon} alt="Currency" />
                 <Typography component="span">
                   {formatCurrency(bet?.possibleWinAmount?.toFixed(2) || '0.00', 5)}
                 </Typography>

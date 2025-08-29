@@ -4,6 +4,7 @@ import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CustomMenu from '../../../../Common_UI/CustomMenu/CustomMenu';
 import CaretDownIcon from '../../../../../assets/icons/Caret-Down';
 import CaretUpIcon from '../../../../../assets/icons/Caret-Up';
+import CurrencyDropdownWrapper from './style';
 
 const BonusDropdown = ({
   buttonType = 'default',
@@ -40,7 +41,7 @@ const BonusDropdown = ({
   // };
 
   return (
-    <>
+    <CurrencyDropdownWrapper className="currency-dropdown-wrapper">
       <CustomButton
         buttonType={buttonType}
         onClick={handleOpen}
@@ -48,7 +49,7 @@ const BonusDropdown = ({
         startIcon={startIcon}
         endIcon={open ? <CaretUpIcon className="dropdown-icon" /> : <CaretDownIcon className="dropdown-icon" />}
         disableRipple
-        className={`dropdown-btn ${open ? 'active' : ''}`}
+        className={`dropdown-btn ${open ? 'active' : ''} `}
       >
         <Box className="btn-inner-box">
           {selectedItem?.icon && <img src={selectedItem?.icon} alt={selectedItem?.label || ''} />}
@@ -84,7 +85,7 @@ const BonusDropdown = ({
         <MenuItem> 150% Bonus without any spins in Casino </MenuItem>
         <MenuItem> No Bonus </MenuItem>
       </CustomMenu>
-    </>
+    </CurrencyDropdownWrapper>
   );
 };
 

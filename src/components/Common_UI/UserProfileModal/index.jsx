@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Avatar, Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
-import ProfileImg from '@stock-images/profile-img.webp';
+// import ProfileImg from '@stock-images/profile-img.webp';
+// import ProfilePic from '@stock-images/profilePic.png';
 // import LevelImg from '@stock-images/star.webp';
 import { useDispatch, useSelector } from 'react-redux';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import dayjs from 'dayjs';
+import profileImg from '@stock-images/profilePic.png';
 import CustomModalDialog from '../CustomModalDialog/CustomModalDialog';
 import CustomButton from '../CustomButton/CustomButton';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
@@ -46,7 +48,7 @@ const UserProfileModal = ({ open, onClose, userId }) => {
           <>
             <Box className="user-profile-wrap">
               <Box className="user-profile-box">
-                <Avatar src={betPlayerInfo?.profileImage || ProfileImg} />
+                <Avatar src={betPlayerInfo?.profileImage || profileImg} />
 
                 <Box className="text-box">
                   <Typography variant="h6" className="username-text">
