@@ -208,3 +208,16 @@ export const depositOptionList = [
     label: 'Success',
   },
 ];
+
+export const BET_STANDARD_SETTLEMENT_CODES = {
+  '-1': 'CANCELED',
+  1: 'LOSER',
+  2: 'WINNER',
+  3: 'REFUND',
+  4: 'HALF_LOST',
+  5: 'HALF_WON',
+  6: 'PLACED',
+  7: 'CASH_OUT',
+  8: 'ROLLBACK',
+  9: 'AGENT_COMMISSION',
+};

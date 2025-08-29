@@ -120,7 +120,7 @@ export const codeVerificationService = (data) =>
 export const resendOTPService = (data) =>
   axiosInstanceService(
     METHOD_TYPES.post,
-    '/common/resend-opt-email',
+    '/user/resend-opt-email',
     {
       server: microServices.SERVICE_URL_1,
     },

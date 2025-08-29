@@ -70,6 +70,10 @@ export const getCasinoTransaction = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/casino/v2/transactions', data, {
     server: microServices.SERVICE_URL_1,
   });
+export const getSportsbookTransaction = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-sportBook-transactions', data, {
+    server: microServices.SERVICE_URL_1,
+  });
 
 export const getCasinoProviderService = () =>
   axiosInstanceService(METHOD_TYPES.get, '/casino/provider', {

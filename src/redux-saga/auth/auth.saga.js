@@ -234,7 +234,6 @@ function* verifyEmailWorker(action) {
 function* codeVerificationWorker(action) {
   try {
     const result = yield codeVerificationService(action.payload);
-    console.log('codeVerificationWorker result', result);
     if (result) {
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       yield put(loginSuccess(result?.user));

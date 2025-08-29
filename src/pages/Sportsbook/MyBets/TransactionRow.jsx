@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
   cashoutStart,
+  startPoll,
   // getCashoutStart
 } from '../../../redux-saga/sportsbook/myBets/myBets.redux';
 import CustomModalDialog from '../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
@@ -20,7 +21,7 @@ const TransactionRow = ({
   setActiveFilter,
   filterOption,
 }) => {
-  const { loading, transactions, cashoutLoading } = useSelector((state) => state.sportsbook.myBets);
+  const { loading, openBets: transactions, cashoutLoading } = useSelector((state) => state.sportsbook.myBets);
   // const { date, setDate } = useTransactions();
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -38,6 +39,28 @@ const TransactionRow = ({
       }
     }
   };
+  useEffect(() => {
+    if (!transactions?.length) return;
+
+    transactions.forEach((transaction) => {
+      transaction?.Bets?.forEach((bet) => {
+        const betDetails = {
+          matchId: bet?.matchId,
+          sportId: bet?.sportId,
+          tournamentId: bet?.tournamentId,
+          marketId: bet?.marketId,
+          outcomeId: bet?.outcomeId,
+          providerOutcomeId: bet?.providerOutcomeId,
+          specialBetValue: bet?.specialBetValue,
+          matchMarketId: bet?.matchMarketId,
+        };
+
+        if (betDetails.matchId && betDetails.marketId && betDetails.outcomeId) {
+          dispatch(startPoll({ betDetails }));
+        }
+      });
+    });
+  }, [transactions]);
 
   useEffect(() => {}, [transactions, loading]);
   const [open, setOpen] = useState(false);

@@ -4,7 +4,11 @@ import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
-import { getCasinoTransactionStart, getUserTransactionStart } from '@reduxSaga/transactions/transactions.redux';
+import {
+  getCasinoTransactionStart,
+  getUserTransactionStart,
+  getSportsbookTransactionStart,
+} from '@reduxSaga/transactions/transactions.redux';
 import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
 
 dayjs.extend(localizedFormat);
@@ -112,6 +116,15 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
     if (activeTab === 'casino') {
       dispatch(
         getCasinoTransactionStart({
+          ...formattedDates,
+          limit: numberOfRecords,
+          page,
+          status: transactionType !== 'all' ? transactionType : '',
+        })
+      );
+    } else if (activeTab === 2) {
+      dispatch(
+        getSportsbookTransactionStart({
           ...formattedDates,
           limit: numberOfRecords,
           page,
