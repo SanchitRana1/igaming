@@ -65,7 +65,8 @@ const casinoBets = createSlice({
       state.luckyBetsValuesChanged = false;
       state.myBetsValuesChanged = false;
       state.newMsgByWS = action.payload;
-      state.bets = [action.payload, ...state.bets.slice(0, 9)];
+      // state.bets = [action.payload, ...state.bets.slice(0, 9)];
+      state.bets = [action.payload, ...state.bets];
       switch (action?.payload?.betInfo[0]?.actionType) {
         case 'bet': {
           // if (

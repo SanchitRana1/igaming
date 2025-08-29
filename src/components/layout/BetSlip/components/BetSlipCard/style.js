@@ -130,6 +130,9 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
             lineHeight: 1.4,
             textAlign: 'right',
           },
+          '.suspended-text': {
+            color: theme.palette.danger.light,
+          },
         },
 
         '.bet-input-box': {
