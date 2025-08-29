@@ -19,8 +19,8 @@ function* fetchLeaderboardWorker(action) {
   try {
     // console.log("InsidefetchAllVipRanksWorker" )
     // console.log("payload in fetchLeaderboardWorker", action.payload);
-    const { userId } = action.payload || {};
-    const data = yield fetchLeaderboardService(userId);
+    // const { userId } = action.payload || {};
+    const data = yield fetchLeaderboardService(action.payload);
     if (data) {
       yield put(fetchLeaderboardDataSuccess(data));
     }

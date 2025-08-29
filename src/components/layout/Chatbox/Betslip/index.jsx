@@ -50,6 +50,15 @@ const Betslip = ({ selectedTab }) => {
       dispatch(setTabValue(0));
     }
   }, [isLoggedIn]);
+
+  useEffect(() => {
+    if (selectedTab === 'betSlip') {
+      dispatch(setTabValue(0));
+    } else if (selectedTab === 'myBets') {
+      dispatch(setTabValue(2));
+    }
+  }, [selectedTab, dispatch]);
+
   return (
     <>
       {!quickBet ? (
@@ -76,21 +85,22 @@ const Betslip = ({ selectedTab }) => {
                   ${bets.length === 0 ? 'empty-bet-slip-bets' : ''}`}
                 //  ${isCombo ? 'multiple-bets' : ''}
               >
-                {tabValue !== 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
+                {tabValue < 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 || tabValue === 3 ? <OpenMyBets tabValue={tabValue} /> : null}
                 {tabValue !== 2 && !betPlaced && bets.length === 0 && <EmptyBetSlip />}
               </BetSlipCardWrapper>
             </Box>
           </Box>
+          {tabValue < 2 ? (
+            <Box className="bet-slip-footer">
+              {tabValue === 1 && bets.length > 0 ? <StackField /> : null}
+              <Box className="bet-place-list-text-wrap">
+                <BetslipAmount />
+              </Box>
 
-          <Box className="bet-slip-footer">
-            {tabValue === 1 && bets.length > 0 ? <StackField /> : null}
-            <Box className="bet-place-list-text-wrap">
-              <BetslipAmount />
+              <PlaceBetBtn />
             </Box>
-
-            <PlaceBetBtn />
-          </Box>
+          ) : null}
         </>
       ) : (
         <QuickBet />

@@ -249,13 +249,15 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
         const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currency);
         const walletAmount = Number(filteredWallets?.[0]?.totalAmount || 0);
         if (walletAmount > 0) {
-          dispatch(
-            getAvailableAmountConvetedStart({
-              from_currency: ethNetwork?.value || currency,
-              amount: walletAmount,
-              to_currency: 'USD',
-            })
-          );
+          setTimeout(() => {
+            dispatch(
+              getAvailableAmountConvetedStart({
+                from_currency: ethNetwork?.value || currency,
+                amount: walletAmount,
+                to_currency: 'USD',
+              })
+            );
+          }, 1000);
         }
       }
       onceFlags.current[onceFlag] = true;
@@ -320,13 +322,15 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
 
     const walletAmount = Number(filteredWallets?.[0]?.totalAmount || 0);
     if (walletAmount > 0) {
-      dispatch(
-        getAvailableAmountConvetedStart({
-          from_currency: filteredNetworks?.[0]?.value || currencyCode,
-          amount: walletAmount,
-          to_currency: 'USD',
-        })
-      );
+      setTimeout(() => {
+        dispatch(
+          getAvailableAmountConvetedStart({
+            from_currency: filteredNetworks?.[0]?.value || currencyCode,
+            amount: walletAmount,
+            to_currency: 'USD',
+          })
+        );
+      }, 1000);
     }
     if (values?.withdrawalAmount > 0 && currencyCode) {
       dispatch(

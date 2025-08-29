@@ -28,11 +28,13 @@ const useAuthHooks = () => {
   };
 
   const handleClose = () => {
+    if (modalContent === 'PinForm') {
+      dispatch(logoutStart());
+    }
     dispatch(setOpenAuthPopup(false));
     dispatch(resetSignUp());
     dispatch(setForgotPasswordData(null));
   };
-
   const changePath = (pathname) => {
     navigate(pathname);
   };

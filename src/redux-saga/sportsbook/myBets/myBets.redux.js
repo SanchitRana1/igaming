@@ -51,20 +51,20 @@ const myBetsSlice = createSlice({
     getMyBetsSuccess: (state, action) => {
       state.loading = false;
       state.success = true;
-      if (!action.payload?.openBets) {
-        state.transactions = action.payload?.transactions;
-        state.page = action.payload?.page;
-        state.totalPage = action.payload?.totalPage;
-        state.count = action.payload?.count;
-        if (action.payload?.page === 1 && !state.transactions?.length) {
-          state.notFound = true;
-        }
-      } else {
-        state.openBets = [...state.openBets, ...action.payload.transactions];
-        state.openBetsCount = action.payload?.count;
-        state.openBetsLoading = false;
-        state.loadMoreLoading = false;
-      }
+      // if (!action.payload?.openBets) {
+      //   state.transactions = action.payload?.transactions;
+      //   state.page = action.payload?.page;
+      //   state.totalPage = action.payload?.totalPage;
+      //   state.count = action.payload?.count;
+      //   if (action.payload?.page === 1 && !state.transactions?.length) {
+      //     state.notFound = true;
+      //   }
+      // } else {
+      state.openBets = [...state.openBets, ...action.payload.transactions];
+      state.openBetsCount = action.payload?.count;
+      state.openBetsLoading = false;
+      state.loadMoreLoading = false;
+      // }
     },
     // eslint-disable-next-line no-unused-vars
     startPoll: (state, action) => {},

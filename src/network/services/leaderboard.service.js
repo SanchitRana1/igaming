@@ -8,9 +8,10 @@ import { microServices } from '../apis/microservice';
  */
 
 // eslint-disable-next-line import/prefer-default-export
-export const fetchLeaderboardService = (id) =>
-  axiosInstanceService(METHOD_TYPES.get, `user/leader-board?userId=${id || ''}`, {
+export const fetchLeaderboardService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, `user/leader-board`, data, {
     server: microServices.SERVICE_URL_1,
+    params: data,
     cacheConfigs: {
       cache: true,
     },

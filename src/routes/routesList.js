@@ -305,7 +305,7 @@ const routesList = [
   {
     path: ROUTE_PATHS.LEADERBOARD,
     component: Leaderboard,
-    isPrivate: true,
+    // isPrivate: true,
     showHeader: true,
     showFooter: true,
   },

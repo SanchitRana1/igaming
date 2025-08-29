@@ -224,15 +224,15 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     className="icon-btn-box"
                   >
                     <CustomTooltip placement="right" title={t('Leaderboard')}>
-                      <CustomButtonIcon>
+                      <CustomButtonIcon onClick={() => handleRouteClick(sideNavBarContent?.leaderboardIcon?.route)}>
                         {/* <img src={sideNavBarContent.buySellImg} alt="Icon" /> */}
-                        {sideNavBarContent?.leaderboardIcon}
+                        {sideNavBarContent?.leaderboardIcon?.linkIcon}
                       </CustomButtonIcon>
                     </CustomTooltip>
-                    <CustomTooltip placement="right" title={t('Races')}>
-                      <CustomButtonIcon>
+                    <CustomTooltip title="Coming Soon" placement="right">
+                      <CustomButtonIcon disabled>
                         {/* <img src={sideNavBarContent.dashboardImg} alt="Icon" /> */}
-                        {sideNavBarContent?.racesIcon}
+                        {sideNavBarContent?.racesIcon?.linkIcon}
                       </CustomButtonIcon>
                     </CustomTooltip>
                   </motion.div>
@@ -261,7 +261,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       // onClick={() => handleRouteClick('/monthly-races')}
                       className="disabled race-wrap"
                     >
-                      <RaceSection title="Monthly Race" amount="20000" />
+                      <RaceSection title="Monthly Race" customText="$20,000" />
                     </motion.div>
                   </CustomTooltip>
                 </>

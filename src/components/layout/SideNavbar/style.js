@@ -414,7 +414,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         gap: theme.spacing(0.125),
       },
       '.disabled': {
-        opacity: 0.6,
+        opacity: '0.6 !important',
         cursor: 'not-allowed',
       },
 

@@ -55,7 +55,9 @@ const useWalletHooks = () => {
   }, [userWallets, activeWallet]);
 
   const handleCurrencyItem = (selectedOption) => {
-    const walletData = filteredWallets?.filter((info) => info?.Currency?.code === selectedOption?.Currency?.code);
+    const walletData = filteredWallets?.filter(
+      (info) => info?.Currency?.code === selectedOption?.Currency?.code || selectedOption?.code
+    );
     if (walletData?.length > 0) {
       setLocalStorage('currency', walletData[0]);
       if (walletData?.length > 0) {

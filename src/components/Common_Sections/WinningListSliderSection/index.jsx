@@ -13,7 +13,8 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
     bets,
     // loading
   } = useSelector((state) => state.casino.casinoBets);
-  // console.log('bets', { bets, loading });
+
+  // console.log('bets',{bets}, bets?.filter((bet) => bet?.betInfo?.some((obj) => obj?.actionType?.toLowerCase() === 'win')));
   // mockBets.js
   // const mockBets = [
   //   {
@@ -104,7 +105,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                               >
                                 {/* <WinningListCard winningListImgSrc={`${imgPath}winning-list-slider-img-${logoNum}.webp`} userNameText={`User ${logoNum}`} amountText={`$1${logoNum}.10`} /> */}
                                 <WinningListCard
-                                  winningListImgSrc={wins?.thumbnailUrl}
+                                  winningListImgSrc={wins?.thumbnailUrl || wins?.thumbnailUrl?.s1}
                                   userNameText={wins?.username}
                                   amountText={winObj?.amount}
                                   currency={winObj?.currencySymbol}

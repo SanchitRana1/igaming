@@ -159,7 +159,7 @@ const DepositDetails = ({
                           </Typography>
                         ) : (
                           <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
-                            {Number(transaction?.amount)?.toFixed(5)}
+                            {transaction?.amount && Number(transaction?.amount)?.toFixed(5)}
                           </Typography>
                         )}
                         <img

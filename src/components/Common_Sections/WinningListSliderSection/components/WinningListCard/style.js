@@ -13,7 +13,7 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
       borderRadius: 'inherit',
-      // aspectRatio: '1/1',
+      aspectRatio: '1/1',
       lineHeight: 0,
       display: 'flex',
       justifyContent: 'center',
@@ -21,7 +21,8 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
 
       img: {
         width: '100%',
-        height: '100%',
+        height: theme.spacing(7),
+        // height: '100%',
         borderRadius: 'inherit',
         objectFit: 'cover',
         objectPosition: 'center',

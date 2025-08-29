@@ -15,7 +15,7 @@ const Leaderboard = () => {
   const { leaderboardDataLoading, leaderboardData } = useSelector((state) => state.leaderboard);
   const { columns, data, formatCurrencyWithComma } = useLeaderboard({ leaderboardData: leaderboardData?.leaderBoard });
   useEffect(() => {
-    dispatch(fetchLeaderboardDataStart({ userId: userData?.id }));
+    dispatch(fetchLeaderboardDataStart({ userId: userData?.id, limit: 10 }));
   }, [userData]);
 
   return (

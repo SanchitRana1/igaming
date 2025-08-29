@@ -1,5 +1,5 @@
 import React, { useState, useEffect, forwardRef, useImperativeHandle } from 'react';
-import { Box, InputAdornment, MenuItem } from '@mui/material';
+import { Box, InputAdornment, MenuItem, Typography } from '@mui/material';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CustomMenu from '../../../../Common_UI/CustomMenu/CustomMenu';
 import CaretDownIcon from '../../../../../assets/icons/Caret-Down';
@@ -19,6 +19,7 @@ const CurrencyDropdown = forwardRef(
       onSelect = () => {},
       showSelectedText = true,
       defaultSelected = null,
+      showAmount = false,
       // onBlur = () => { },
     },
     ref
@@ -137,6 +138,7 @@ const CurrencyDropdown = forwardRef(
               <>
                 {item?.icon && <img src={item?.icon} alt={item?.label || ''} />}
                 {item.label}
+                {showAmount && <Typography ml="auto">{item?.amount}</Typography>}
               </>
             </MenuItem>
           ))}

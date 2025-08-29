@@ -41,7 +41,7 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
           },
 
           '.fade-in-animation': {
-            animation: 'fadeInAnimation 500ms ease-in-out',
+            animation: 'fadeInAnimation 700ms ease-in-out',
 
             '@keyframes fadeInAnimation': {
               '0%': {
@@ -54,7 +54,7 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
                 transform: 'translateY(0)',
               },
             },
-          }
+          },
         },
       },
     },

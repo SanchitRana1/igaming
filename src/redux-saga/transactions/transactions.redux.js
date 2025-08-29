@@ -172,6 +172,16 @@ const transactionSlice = createSlice({
     getCasinoTransactionFailure: (state) => {
       state.userTransactionLoading = false;
     },
+    getSportsbookTransactionStart: (state) => {
+      state.userTransactionLoading = true;
+    },
+    getSportsbookTransactionSuccess: (state, action) => {
+      state.userTransactionLoading = false;
+      state.userTransactionData = action.payload;
+    },
+    getSportsbookTransactionFailure: (state) => {
+      state.userTransactionLoading = false;
+    },
     getTransactionLimitStart: (state) => {
       state.isTransactionLimitLoading = true;
     },
@@ -262,6 +272,9 @@ export const {
   getCasinoTransactionFailure,
   getCasinoTransactionSuccess,
   getCasinoTransactionStart,
+  getSportsbookTransactionFailure,
+  getSportsbookTransactionSuccess,
+  getSportsbookTransactionStart,
   setSelectedCurrencyStart,
   resetDeposit,
   resetFiat,
