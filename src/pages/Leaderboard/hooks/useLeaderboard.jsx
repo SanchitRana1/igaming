@@ -90,11 +90,7 @@ const useLeaderboard = ({ leaderboardData }) => {
         const textColor = '';
         switch (el?.mapTo) {
           case 'rank':
-            val = (
-              <Box display="flex" alignItems="center" justifyContent="center" sx={{ width: 'fit-content' }}>
-                {rankIcons[player?.rank] || player?.rank || ''}
-              </Box>
-            );
+            val = <Box className="rant-icon-box">{rankIcons[player?.rank] || player?.rank || ''}</Box>;
             // val = rankIcons[player?.rank] || player?.rank || '';
             break;
           case 'user':

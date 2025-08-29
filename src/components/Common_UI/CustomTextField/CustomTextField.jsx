@@ -196,8 +196,8 @@ const CustomTextField = ({
             onBlur={onBlur}
             className={`custom-text-field ${classCustomTextField}`}
             InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
+              endAdornment: (
+                <InputAdornment position="end">
                   <CustomButtonIcon
                     aria-label={showPassword ? 'hide the password' : 'display the password'}
                     onClick={handleClickShowPassword}

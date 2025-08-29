@@ -16,9 +16,10 @@ import {
   openSuccessToaster,
 } from '../../../../network/interceptors/handlers/toaster.helpers';
 import BetIcon from '../../../../assets/icons/Bet';
-import BetDetailModalWrapper from './style';
 import { getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { formattedDate } from '../../../../helpers/helper';
+import DividerLogo from '../../../../components/Common_UI/DividerLogo';
+import BetDetailModalWrapper from './style';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
@@ -163,6 +164,8 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 </Box>
               </Box>
             </Box>
+
+            <DividerLogo />
 
             <Card className="bet-slip-card">
               <Box className="card-header">

@@ -12,17 +12,15 @@ const LeaderboardWrapper = styled(Box)(({ theme }) => ({
       '.leaderboard-wrap': {
         '.leaderboard-box': {
           '.xp-box': {
-            display: 'flex',
-            alignItems: 'center',
-            // justifyContent: 'center',
             // background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
             borderRadius: theme.spacing(0.25),
             textAlign: 'center',
-            padding: theme.spacing(0.7, 0.75),
-            width: '50%',
-            margin: '0 auto',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+
             span: {
-              fontSize: '1rem', // ~20px
+              fontSize: theme.spacing(1),
             },
           },
         },

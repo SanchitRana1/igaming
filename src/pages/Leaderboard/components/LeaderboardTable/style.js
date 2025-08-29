@@ -57,6 +57,44 @@ const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  '.table-wrapper': {
+    '--rank-icon-width': theme.spacing(2),
+
+    '.MuiTableContainer-root': {
+      '.MuiTable-root': {
+        '.MuiTableCell-root': {
+          '&.MuiTableCell-head': {
+            '&:first-child': {
+              width: 'var(--rank-icon-width)',
+            },
+          },
+
+          '&.MuiTableCell-body': {
+            '&:first-child': {
+              '.MuiTypography-root': {
+                width: 'var(--rank-icon-width)',
+                height: 'var(--rank-icon-width)',
+
+                '.rant-icon-box': {
+                  width: 'inherit',
+                  height: 'inherit',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+
+                  'svg, img': {
+                    width: 'inherit',
+                    height: 'inherit',
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('lg')]: {
     margin: theme.spacing(2.5, 0),
 
