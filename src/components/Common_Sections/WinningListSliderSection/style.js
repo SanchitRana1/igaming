@@ -50,8 +50,12 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
               },
 
               '50%': {
+                opacity: 0.5,
+                transform: 'translateY(50)',
+              },
+              '100%': {
                 opacity: 1,
-                transform: 'translateY(0)',
+                transform: 'translateX(0)',
               },
             },
           },
