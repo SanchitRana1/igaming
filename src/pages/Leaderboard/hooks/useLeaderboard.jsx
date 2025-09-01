@@ -114,9 +114,7 @@ const useLeaderboard = ({ leaderboardData }) => {
             val = (
               <Box alignItems="center" gap={0.5}>
                 {/* <span>XP :</span> */}
-                <Typography component="span">
-                  {formatCurrencyWithComma(Number(player?.total_xp || '0.0').toFixed(2))}
-                </Typography>
+                <Typography component="span">{formatCurrencyWithComma(Number(player?.total_xp || '0'))}</Typography>
               </Box>
               // <Box display="flex" className="xp-box" alignItems="center" gap={0.5}>
               //   <img src={coinIcon} alt="coin" />
