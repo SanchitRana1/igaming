@@ -18,7 +18,9 @@ const useAuthHooks = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { modalContent, openAuthPopUp, isLoggedIn, isLoggedOut } = useSelector((state) => state.auth);
+  const { modalContent, openAuthPopUp, isLoggedIn, isLoggedOut, codeVerificationLoading } = useSelector(
+    (state) => state.auth
+  );
   const { userData } = useSelector((state) => state.profile);
   const { selectedLanguageIndex } = useSelector((state) => state.user);
 
@@ -55,10 +57,10 @@ const useAuthHooks = () => {
 
   useEffect(() => {
     const hasPendingPin = sessionStorage.getItem('pin_form_active') === '1';
-    if (isLoggedIn && modalContent !== 'PinForm' && hasPendingPin) {
+    if (isLoggedIn && modalContent !== 'PinForm' && hasPendingPin && !codeVerificationLoading) {
       dispatch(logoutStart());
     }
-  }, [isLoggedIn, modalContent]);
+  }, [isLoggedIn, modalContent, codeVerificationLoading]);
   useEffect(() => {
     if (isLoggedOut) {
       sessionStorage.setItem('pin_form_active', '2');
