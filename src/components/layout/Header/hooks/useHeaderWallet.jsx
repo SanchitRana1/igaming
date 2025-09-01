@@ -106,7 +106,7 @@ const useWalletHooks = () => {
     if (displayInFiat) {
       dispatch(fetchFiatCurrencyDataStart());
     }
-  }, [displayInFiat]);
+  }, [displayInFiat, dispatch]);
 
   const handleNonZeroDisplay = (e) => {
     const wallets = userWallets
@@ -155,6 +155,8 @@ const useWalletHooks = () => {
     }
     return acc;
   }, {});
+  formattedFiatCurrencyData.USD = 1;
+  formattedFiatCurrencyData.USDTERC20 = 1;
 
   return {
     t,
