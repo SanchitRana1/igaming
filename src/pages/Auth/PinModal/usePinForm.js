@@ -36,6 +36,7 @@ const usePinForm = (pinEle) => {
           otpCode: Number(pin),
         })
       );
+      sessionStorage.setItem('pin_form_active', '2');
     } else {
       // notify('ERROR', 'Please enter a valid pin!');
     }

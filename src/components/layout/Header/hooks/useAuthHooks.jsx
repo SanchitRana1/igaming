@@ -48,13 +48,35 @@ const useAuthHooks = () => {
   }, [profileMenuList, t]);
 
   useEffect(() => {
+    if (modalContent === 'PinForm') {
+      sessionStorage.setItem('pin_form_active', '1');
+    }
+  }, [modalContent]);
+
+  useEffect(() => {
+    const hasPendingPin = sessionStorage.getItem('pin_form_active') === '1';
+    if (isLoggedIn && modalContent !== 'PinForm' && hasPendingPin) {
+      dispatch(logoutStart());
+    }
+  }, [isLoggedIn, modalContent]);
+  useEffect(() => {
     if (isLoggedOut) {
+      sessionStorage.setItem('pin_form_active', '2');
       changePath(ROUTE_PATHS.HOME);
       setLocalLanguage(i18n.language);
       setItem('selectedLanguageIndex', selectedLanguageIndex);
       dispatch(setLogout(false));
     }
   }, [isLoggedOut]);
+
+  //  useEffect(() => {
+  //   if (isLoggedOut) {
+  //     changePath(ROUTE_PATHS.HOME);
+  //     setLocalLanguage(i18n.language);
+  //     setItem('selectedLanguageIndex', selectedLanguageIndex);
+  //     dispatch(setLogout(false));
+  //   }
+  // }, [isLoggedOut]);
 
   return {
     t,
