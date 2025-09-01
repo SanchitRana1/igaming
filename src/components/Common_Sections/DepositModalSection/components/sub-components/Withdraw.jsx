@@ -249,7 +249,7 @@ const Withdraw = ({ handleClose }) => {
                       <Box className="withdraw-amount-text-box-inner">
                         <Typography className="label-text">Withdrawal Fee:</Typography>
                         <Typography className="text">
-                          $ {estimationFees?.fee ? Number(estimationFees?.fee).toFixed(2) : 0}
+                          $ {estimationFees?.faitEquivalent ? Number(estimationFees?.faitEquivalent).toFixed(2) : 0}
                         </Typography>
                       </Box>
                     </Box>
