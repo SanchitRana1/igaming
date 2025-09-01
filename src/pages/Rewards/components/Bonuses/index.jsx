@@ -3,7 +3,6 @@ import { Box, Typography } from '@mui/material';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
-import ArrowRightIcon from '../../../../assets/icons/Arrow-Right';
 import RewardInstantIcon from '../../../../assets/icons/Reward-Instant';
 import RewardDailyIcon from '../../../../assets/icons/Reward-Daily';
 import RewardWeeklyIcon from '../../../../assets/icons/Reward-Weekly';
@@ -66,9 +65,7 @@ const Bonuses = () => {
                   </Box>
                   <Box className="img-box">{image ? <img src={image} alt={titleText} /> : icon}</Box>
                   <Box className="btn-box">
-                    <CustomButton buttonType="primary" endIcon={<ArrowRightIcon />}>
-                      Claim Bonus
-                    </CustomButton>
+                    <CustomButton buttonType="primary">Claim Bonus</CustomButton>
                   </Box>
                 </Box>
               ))}

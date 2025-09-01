@@ -113,6 +113,32 @@ const PayOptionsWrapper = styled(Box)(({ theme }) => ({
         '.pay-options-box': {
           gap: theme.spacing(1.25),
           padding: theme.spacing(1.25, 1.5),
+
+          '.text-box': {
+            '.title-text': {
+              fontSize: theme.spacing(1.125),
+            },
+          },
+
+          '.pay-logo-img-wrap': {
+            gap: theme.spacing(0.5),
+
+            '.pay-logo-img-box': {
+              img: {
+                maxWidth: theme.spacing(3.5),
+                maxHeight: theme.spacing(1.5),
+              },
+            },
+          },
+
+          '.currency-logo-img-wrap': {
+            '.currency-logo-img-box': {
+              '.MuiAvatar-root': {
+                width: theme.spacing(1.75),
+                height: theme.spacing(1.75),
+              },
+            },
+          },
         },
       },
     },
@@ -120,17 +146,13 @@ const PayOptionsWrapper = styled(Box)(({ theme }) => ({
 
   [theme.breakpoints.down('md')]: {
     margin: theme.spacing(2, 0),
-  },
 
-  [theme.breakpoints.down('sm')]: {
     '.pay-options-section': {
       '.pay-options-wrap': {
         '.pay-options-box': {
-          padding: theme.spacing(1),
-
           '.text-box': {
             '.title-text': {
-              fontSize: theme.spacing(1.125),
+              fontSize: theme.spacing(1),
             },
 
             '.subtitle-text': {
@@ -143,8 +165,8 @@ const PayOptionsWrapper = styled(Box)(({ theme }) => ({
 
             '.pay-logo-img-box': {
               img: {
-                maxWidth: theme.spacing(3.75),
-                maxHeight: theme.spacing(1.625),
+                maxWidth: theme.spacing(2.625),
+                maxHeight: theme.spacing(1.125),
               },
             },
           },
@@ -152,12 +174,21 @@ const PayOptionsWrapper = styled(Box)(({ theme }) => ({
           '.currency-logo-img-wrap': {
             '.currency-logo-img-box': {
               '.MuiAvatar-root': {
-                width: theme.spacing(1.75),
-                height: theme.spacing(1.75),
-                fontSize: theme.spacing(0.75),
+                width: theme.spacing(1.25),
+                height: theme.spacing(1.25),
               },
             },
           },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.pay-options-section': {
+      '.pay-options-wrap': {
+        '.pay-options-box': {
+          padding: theme.spacing(1),
         },
       },
     },

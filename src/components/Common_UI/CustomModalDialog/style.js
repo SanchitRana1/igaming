@@ -203,7 +203,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
     '&.login-modal-dialog, &.register-modal-dialog': {
       '.MuiDialog-container': {
         '.MuiDialog-paper': {
-          height: 'unset',
+          // height: 'unset',
           maxHeight: 'unset',
 
           '.dialog-auth-bg-img': {

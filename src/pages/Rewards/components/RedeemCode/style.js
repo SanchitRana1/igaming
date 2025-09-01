@@ -25,7 +25,7 @@ const RedeemCodeWrapper = styled(Box)(({ theme }) => ({
             color: theme.palette.white.main,
             fontSize: theme.spacing(1.25),
             fontWeight: 600,
-            lineHeight: 1.3,
+            lineHeight: 1.4,
           },
         },
 
@@ -73,7 +73,13 @@ const RedeemCodeWrapper = styled(Box)(({ theme }) => ({
 
     '.redeem-code-section': {
       '.redeem-code-wrap': {
-        '.redeem-code-box': {},
+        '.redeem-code-box': {
+          '.text-box': {
+            '.title-text': {
+              fontSize: theme.spacing(1),
+            },
+          },
+        },
       },
     },
   },
