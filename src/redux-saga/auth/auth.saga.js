@@ -91,12 +91,15 @@ function* loginWorker(action) {
   }
 }
 
-function* logoutWorker() {
+function* logoutWorker(action) {
   try {
+    const { noMsg } = action?.payload || {};
     const result = yield logoutService();
     if (result) {
       Phantom.disconnectWallet();
-      openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
+      if (!noMsg) {
+        openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
+      }
       yield put(setIsChatBoxOpen(false));
       yield put(setOpenBetSlip(false));
       yield put(clearOdds());
