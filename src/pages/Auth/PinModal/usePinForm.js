@@ -9,12 +9,14 @@ const usePinForm = (pinEle) => {
   const dispatch = useDispatch();
   const pinLength = 6;
   const countdownLength = 60;
+  const otpExpirationTime = 900;
   const { verificationMessage, verificationDetails, codeVerificationLoading, resendOTPLoading, resendOTPSuccess } =
     useSelector((state) => state.auth);
   const [pin, setPin] = useState('');
   const [index, setIndex] = useState(0);
   const [resendDisabled, setResendDisabled] = useState(false);
   const [countdown, setCountdown] = useState(countdownLength);
+  const [isOtpExpired, setIsOtpExpired] = useState(false);
 
   useEffect(() => {
     let timer = null;
@@ -26,8 +28,20 @@ const usePinForm = (pinEle) => {
     }
     return () => clearTimeout(timer);
   }, [resendOTPSuccess, countdown, pinEle]);
+  useEffect(() => {
+    setIsOtpExpired(false);
+
+    const expirationTimer = setTimeout(() => {
+      setIsOtpExpired(true);
+    }, otpExpirationTime * 1000);
+
+    return () => clearTimeout(expirationTimer);
+  }, [resendOTPSuccess]);
 
   const handleVerification = () => {
+    if (isOtpExpired) {
+      return;
+    }
     if (pin?.length === pinLength) {
       dispatch(
         codeVerificationStart({
@@ -81,6 +95,7 @@ const usePinForm = (pinEle) => {
     resendOTPLoading,
     resendDisabled,
     countdown,
+    isOtpExpired,
   };
 };
 
