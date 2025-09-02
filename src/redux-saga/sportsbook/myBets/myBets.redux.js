@@ -60,7 +60,7 @@ const myBetsSlice = createSlice({
       //     state.notFound = true;
       //   }
       // } else {
-      state.openBets = [...state.openBets, ...action.payload.transactions];
+      state.openBets = action.payload.transactions;
       state.openBetsCount = action.payload?.count;
       state.openBetsLoading = false;
       state.loadMoreLoading = false;

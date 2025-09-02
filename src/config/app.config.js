@@ -16,6 +16,8 @@ const {
   VITE_APP_LICENSE_URL,
   VITE_APP_LICENSE_KEY,
   VITE_SPORT_RADAR_CLIENT_ID,
+  VITE_SOCCER_MARKET_VALUE,
+  VITE_OTHER_MARKETS,
 } = import.meta.env;
 
 const config = {
@@ -44,6 +46,10 @@ const config = {
   twitchClientId: VITE_TWITCH_CLIENT_ID,
   licenseUrl: VITE_APP_LICENSE_URL,
   licenseKey: VITE_APP_LICENSE_KEY,
+  MARKETS: {
+    soccerMarkets: VITE_SOCCER_MARKET_VALUE,
+    otherMarkets: VITE_OTHER_MARKETS,
+  },
 };
 
 export default config;

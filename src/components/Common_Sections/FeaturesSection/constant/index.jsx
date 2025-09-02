@@ -12,7 +12,7 @@ const featuresContent = [
   {
     titleText: 'VIP Club',
     paraText: 'Be the First to Experience Our LatestGames!',
-    btnText: 'Claim Now',
+    btnText: 'Join Now',
     cardImg: `${imgPath}feature-vip-club.webp`,
     className: 'feature-card-large',
     link: '/vip',
@@ -20,7 +20,7 @@ const featuresContent = [
   {
     titleText: 'Promotions',
     // paraText: 'Be the First to Experience Our LatestGames!',
-    btnText: 'Join Now',
+    btnText: 'Play Now',
     cardImg: `${imgPath}feature-promotions.webp`,
     link: '/promotions',
   },
@@ -32,16 +32,16 @@ const featuresContent = [
     link: '/rewards',
   },
   {
-    titleText: 'Races',
+    titleText: 'Betski Leaderboard',
     // paraText: 'Be the First to Experience Our LatestGames!',
-    btnText: 'Grab Now',
+    btnText: 'Earn XP',
     cardImg: `${imgPath}feature-races.webp`,
     link: '/weekly-races',
   },
   {
     titleText: 'Token',
     // paraText: 'Be the First to Experience Our LatestGames!',
-    btnText: 'Check Now',
+    btnText: 'Buy Now',
     cardImg: `${imgPath}feature-tokens.webp`,
     link: 'https://invest.betski.com',
   },

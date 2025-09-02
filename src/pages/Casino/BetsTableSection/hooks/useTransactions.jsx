@@ -43,15 +43,15 @@ const useTransactions = () => {
         break;
       }
       case 1: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'highroller' }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'highroller', limit: 50 }));
         break;
       }
       case 2: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'luckybet' }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'luckybet', limit: 50 }));
         break;
       }
       case 3: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'mybet' }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'mybet', limit: 50 }));
         break;
       }
       default: {
