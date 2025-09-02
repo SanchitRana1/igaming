@@ -10,7 +10,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
   overflow: 'hidden',
   position: 'fixed',
   top: theme.spacing(0),
-  right: '-100%',
+  right: `-${theme.layoutComponent.betSlipWidth}`,
   // right: theme.spacing(0),
   transition: '500ms all ease-in-out',
 

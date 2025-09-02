@@ -1,7 +1,7 @@
 import { Box, styled } from '@mui/material';
 
 const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
-  margin: `${theme.spacing(0)} auto ${theme.spacing(0.75)}`,
+  margin: `${theme.spacing(0)} auto`,
 
   '.welcome-banner-section': {
     width: '100%',
@@ -10,26 +10,30 @@ const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
 
     '.welcome-banner-wrap': {
       '.landing-simple-banner-wrapper': {
-        margin: theme.spacing(0, 0, 0.75),
+        margin: `${theme.spacing(0, 0, 0.5)} !important`,
 
         '.landing-simple-banner-section': {
           '.landing-simple-banner-wrap': {
             '.landing-simple-banner-box': {
-              padding: theme.spacing(0, 2.875),
+              padding: `${theme.spacing(0, 2.875)} !important`,
 
               '.bg-img-box': {
-                height: '100%',
-                backgroundPosition: 'right center',
+                height: '100% !important',
+                backgroundPosition: 'right center !important',
               },
 
               '.text-box': {
-                maxWidth: theme.spacing(35.75),
-                padding: theme.spacing(4.375, 0),
+                maxWidth: `${theme.spacing(35.75)} !important`,
+                padding: `${theme.spacing(4.375, 0)} !important`,
               },
 
               '.img-box': {
-                maxWidth: theme.spacing(20),
-                margin: `${theme.spacing(1.875)} ${theme.spacing(4.375)} ${theme.spacing(1.25)} auto}`,
+                maxWidth: `${theme.spacing(20)} !important`,
+                margin: `${theme.spacing(1.875)} auto ${theme.spacing(1.25)}`,
+              },
+
+              '.user-ranking-card-wrapper': {
+                maxWidth: '100% !important',
               },
             },
           },
@@ -39,7 +43,7 @@ const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('lg')]: {
-    margin: `${theme.spacing(0)} auto ${theme.spacing(0.75)}`,
+    margin: `${theme.spacing(0)} auto`,
 
     '.welcome-banner-section': {
       '.welcome-banner-wrap': {
@@ -47,10 +51,10 @@ const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 2),
+                padding: `${theme.spacing(0, 2)} !important`,
 
                 '.img-box': {
-                  maxWidth: theme.spacing(14),
+                  maxWidth: `${theme.spacing(15)} !important`,
                 },
               },
             },
@@ -61,7 +65,7 @@ const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
-    margin: `${theme.spacing(0)} auto ${theme.spacing(0.75)}`,
+    margin: `${theme.spacing(0)} auto`,
 
     '.welcome-banner-section': {
       '.welcome-banner-wrap': {
@@ -69,14 +73,14 @@ const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1.5),
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(2.5, 0, 1.5),
+                  padding: `${theme.spacing(2.5, 0, 1.5)} !important`,
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(10),
+                  maxWidth: `${theme.spacing(10)} !important`,
                 },
               },
             },
@@ -90,17 +94,19 @@ const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
     '.welcome-banner-section': {
       '.welcome-banner-wrap': {
         '.landing-simple-banner-wrapper': {
+          margin: `${theme.spacing(0, 0, 0.25)} !important`,
+
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1),
+                padding: `${theme.spacing(0, 1)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(1, 0),
+                  padding: `${theme.spacing(1, 0)} !important`,
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(9),
+                  maxWidth: `${theme.spacing(9)} !important`,
                 },
               },
             },

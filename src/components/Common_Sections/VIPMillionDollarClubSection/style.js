@@ -10,59 +10,67 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
 
     '.vip-million-dollar-club-wrap': {
       '.landing-simple-banner-wrapper': {
-        margin: theme.spacing(0),
+        margin: `${theme.spacing(0)} !important`,
 
         '.landing-simple-banner-section': {
           '.landing-simple-banner-wrap': {
             '.landing-simple-banner-box': {
-              gap: theme.spacing(0),
-              padding: theme.spacing(0, 2.875),
+              maxHeight: 'unset !important',
+              gap: `${theme.spacing(0)} !important`,
+              padding: `${theme.spacing(0, 2.875)} !important`,
 
               '.bg-img-box': {
-                height: '100%',
-                backgroundPosition: 'right center',
+                height: '100% !important',
+                backgroundPosition: 'right center !important',
               },
 
               '.text-box': {
-                maxWidth: theme.spacing(31),
-                padding: theme.spacing(2, 0),
+                maxWidth: `${theme.spacing(31)} !important`,
+                padding: `${theme.spacing(2, 0)} !important`,
 
                 '.title-text': {
-                  background: `linear-gradient(${theme.palette.sunglow.main}, ${theme.palette.orangeRYB.main})`,
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
+                  width: '100% !important',
+                  background: `linear-gradient(${theme.palette.sunglow.main}, ${theme.palette.orangeRYB.main}) !important`,
+                  WebkitBackgroundClip: 'text !important',
+                  WebkitTextFillColor: 'transparent !important',
+                },
+
+                '.para-text': {
+                  width: '100% !important',
                 },
 
                 '.list-text-box': {
-                  display: 'flex',
-                  justifyContent: 'flex-start',
-                  alignItems: 'flex-start',
-                  flexDirection: 'column',
-                  gap: theme.spacing(0.75),
+                  width: '100% !important',
+                  display: 'flex !important',
+                  justifyContent: 'flex-start !important',
+                  alignItems: 'flex-start !important',
+                  flexDirection: 'column !important',
+                  gap: `${theme.spacing(0.75)} !important`,
 
                   '.list-item': {
-                    color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
-                    fontSize: theme.spacing(0.875),
-                    fontWeight: 400,
-                    lineHeight: 1.4,
-                    display: 'flex',
-                    justifyContent: 'flex-start',
-                    alignItems: 'flex-start',
-                    gap: theme.spacing(0.75),
+                    width: '100% !important',
+                    color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75) !important`,
+                    fontSize: `${theme.spacing(0.875)} !important`,
+                    fontWeight: '400 !important',
+                    lineHeight: '1.4 !important',
+                    display: 'flex !important',
+                    justifyContent: 'flex-start !important',
+                    alignItems: 'flex-start !important',
+                    gap: `${theme.spacing(0.75)} !important`,
 
                     svg: {
-                      width: theme.spacing(1),
-                      minWidth: theme.spacing(1),
-                      height: theme.spacing(1),
-                      fill: theme.palette.sunglow.main,
+                      width: `${theme.spacing(1)} !important`,
+                      minWidth: `${theme.spacing(1)} !important`,
+                      height: `${theme.spacing(1)} !important`,
+                      fill: `${theme.palette.sunglow.main} !important`,
                     },
                   },
                 },
               },
 
               '.img-box': {
-                maxWidth: theme.spacing(40),
-                margin: `${theme.spacing(1.5)} auto}`,
+                maxWidth: `${theme.spacing(40)} !important`,
+                margin: `${theme.spacing(1.5)} auto`,
               },
             },
           },
@@ -80,10 +88,10 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 2),
+                padding: `${theme.spacing(0, 2)} !important`,
 
                 '.img-box': {
-                  maxWidth: theme.spacing(14),
+                  maxWidth: `${theme.spacing(30)} !important`,
                 },
               },
             },
@@ -102,14 +110,20 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1.5),
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(2, 0),
+                  maxWidth: `100% !important`,
+                  padding: `${theme.spacing(2, 0)} !important`,
+
+                  '.list-text-box': {
+                    display: 'grid !important',
+                    gridTemplateColumns: 'repeat(2, 1fr) !important',
+                  },
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(10),
+                  maxWidth: `${theme.spacing(17)} !important`,
                 },
               },
             },
@@ -126,14 +140,34 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1),
+                padding: `${theme.spacing(0, 1)} !important`,
 
                 '.text-box': {
-                  padding: theme.spacing(1, 0),
+                  padding: `${theme.spacing(1, 0)} !important`,
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(9),
+                  maxWidth: `${theme.spacing(10)} !important`,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.vip-million-dollar-club-section': {
+      '.vip-million-dollar-club-wrap': {
+        '.landing-simple-banner-wrapper': {
+          '.landing-simple-banner-section': {
+            '.landing-simple-banner-wrap': {
+              '.landing-simple-banner-box': {
+                '.text-box': {
+                  '.list-text-box': {
+                    display: 'flex !important',
+                  },
                 },
               },
             },

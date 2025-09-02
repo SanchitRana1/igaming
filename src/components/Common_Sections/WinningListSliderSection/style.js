@@ -70,7 +70,7 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
         '.winning-list-slider-box': {
           '.winning-list-slider-container': {
             '.embla': {
-              '--embla-slide-number': 'calc(100% / 12)',
+              '--embla-slide-number': 'calc(100% / 13)',
               '--embla-slide-gap': theme.spacing(0.25),
             },
           },
@@ -85,7 +85,7 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
         '.winning-list-slider-box': {
           '.winning-list-slider-container': {
             '.embla': {
-              '--embla-slide-number': 'calc(100% / 10)',
+              '--embla-slide-number': 'calc(100% / 11)',
               '--embla-slide-gap': theme.spacing(0.25),
             },
           },
@@ -100,7 +100,7 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
         '.winning-list-slider-box': {
           '.winning-list-slider-container': {
             '.embla': {
-              '--embla-slide-number': 'calc(100% / 8)',
+              '--embla-slide-number': 'calc(100% / 9)',
               '--embla-slide-gap': theme.spacing(0.25),
             },
           },
@@ -117,6 +117,7 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
             '.embla': {
               '--embla-slide-number': 'calc(100% / 7)',
               '--embla-slide-gap': theme.spacing(0.25),
+              borderRadius: theme.spacing(0.5),
             },
           },
         },
@@ -147,6 +148,7 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
             '.embla': {
               '--embla-slide-number': 'calc(100% / 4)',
               '--embla-slide-gap': theme.spacing(0.25),
+              borderRadius: theme.spacing(0.25),
             },
           },
         },

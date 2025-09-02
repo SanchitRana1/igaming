@@ -222,7 +222,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             padding: theme.spacing(2, 0, 1),
 
             '.title-text': {
-              fontSize: theme.spacing(1.125),
+              fontSize: theme.spacing(1.25),
             },
           },
 

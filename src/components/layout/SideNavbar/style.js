@@ -505,7 +505,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('xl')]: {
-    left: '-100%',
+    left: `-${theme.layoutComponent.sideNavBarWidthExpand}`,
 
     '&.sidenavbar-open': {
       left: theme.spacing(0),
