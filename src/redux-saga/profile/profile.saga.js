@@ -68,6 +68,7 @@ export function* updateProfileWorker(action) {
     if (result) {
       openSuccessToaster({ message: translateLanguage('profileUpdatedSuccessfully') });
       yield put(updateProfileSuccess({ result, type }));
+      yield put(fetchUserStart());
     }
   } catch (error) {
     const firstErrorMessage = Object.values(error?.message || {})[0];

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
@@ -10,7 +10,7 @@ import { CommonStyleWrapper, VerificationWrapper } from './style';
 import useProfileHooks from '../../../../../pages/Profile/hooks/useProfileHooks';
 import formsTypes from '../../../../../pages/Profile/constant';
 
-const Tip = () => {
+const Verification = () => {
   // const [selectedDate, setSelectedDate] = useState(dayjs(userData?.dateOfBirth));
   // const [selectedCountry, setSelectedCountry] = useState(userData?.countryCode);
   // const [selectedGender, setSelectedGender] = useState(userData?.gender);
@@ -25,6 +25,7 @@ const Tip = () => {
     handleProfileSubmit,
     updateProfileLoader,
   } = useProfileHooks();
+
   const [formData, setFormData] = useState({
     email: userData?.email || '',
     firstName: userData?.firstName || '',
@@ -38,14 +39,30 @@ const Tip = () => {
     countryCode: userData?.countryCode || '',
     phone: userData?.phone || '',
   });
+  const [expandedPanel, setExpandedPanel] = useState(false);
+
+  useEffect(() => {
+    if (userData) {
+      setFormData({
+        email: userData?.email || '',
+        firstName: userData?.firstName || '',
+        lastName: userData?.lastName || '',
+        dateOfBirth: userData?.dateOfBirth || '',
+        address: userData?.address || '',
+        zipCode: userData?.zipCode || '',
+        city: userData?.city || '',
+        countryCode: userData?.countryCode || '',
+        phone: userData?.phone || '',
+      });
+    }
+  }, [userData]);
+
   const handleChangeDetails = (field, value) => {
     setFormData((prev) => ({
       ...prev,
       [field]: value,
     }));
   };
-
-  const [expandedPanel, setExpandedPanel] = useState(false);
 
   const handleAccordionChange = (panelId) => (event, isExpanded) => {
     setExpandedPanel(isExpanded ? panelId : false);
@@ -303,4 +320,4 @@ const Tip = () => {
   );
 };
 
-export default Tip;
+export default Verification;
