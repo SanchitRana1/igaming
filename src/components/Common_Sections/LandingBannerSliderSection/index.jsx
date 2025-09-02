@@ -7,7 +7,12 @@ import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimple
 import LandingBannerSliderWrapper from './style';
 
 const LandingBannerSliderSection = (props) => {
-  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
+  const {
+    bannerSlider = [],
+    handleRedirectUrl,
+    // isLoggedIn,
+    sx,
+  } = props;
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -44,12 +49,13 @@ const LandingBannerSliderSection = (props) => {
                           titleText={
                             bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
                           }
-                          btnText="Sign Up"
+                          homepage
+                          btnText={bannerCard?.btn_text || 'Sign Up'}
                           characterImgSrc={bannerCard?.mobile_image_url}
                           bgCircle="var(--secondaryMain-1000)"
                           bgImgSrc={bannerCard?.image_url}
                           onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
-                          isButtonVisible={!isLoggedIn}
+                          isButtonVisible="true"
                           buttonType="secondary"
                         />
                         {/* {bannerCard?.image_url} */}
