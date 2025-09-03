@@ -11,6 +11,7 @@ import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
 import UserIcon from '../../../../assets/icons/User';
 import UpIcon from '../../../../../public/assets/images/stock-images/Up.webp';
 import DownIcon from '../../../../../public/assets/images/stock-images/Down.webp';
+import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
@@ -92,7 +93,9 @@ const useBets = ({ betData }) => {
                     src={bet?.currencySymbol || winObj?.currencySymbol}
                     alt="currebetObj?.[el?.mapTo], betObj?.[el?.mapTo]ncy"
                   />
-                  <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography>
+                  <CustomTooltip title={Number(betObj?.usdAmount || 0).toFixed(2)} placement="top" bold>
+                    <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography>
+                  </CustomTooltip>
                 </Box>
               );
               break;
@@ -134,9 +137,11 @@ const useBets = ({ betData }) => {
               val = (
                 <Box display="flex" alignItems="center" gap={0.5}>
                   <img src={bet?.currencySymbol || winObj?.currencySymbol} alt="currency" />
-                  <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
-                    {formattedAmount}
-                  </Typography>
+                  <CustomTooltip title={Number(winObj?.usdAmount || 0).toFixed(2)} placement="top" bold>
+                    <Typography component="span" style={{ color: multiplierVal >= 1 ? '#72F238' : 'inherit' }}>
+                      {formattedAmount}
+                    </Typography>
+                  </CustomTooltip>
                 </Box>
               );
               textColor = multiplierVal >= 1 ? '#72F238' : '';
