@@ -27,7 +27,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
       // const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
       const isMarketActive = market?.status === 'active';
       if (LockStatus) {
-        if (market?.outcome?.length > 0 && isMarketActive) {
+        if (market?.outcome?.length > 0) {
           marketsArr.push(
             <Market
               key={market.matchMarketId}
