@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Box, MenuItem, Typography } from '@mui/material';
+import { Box, MenuItem, Typography, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 import RewardInstantIcon from '../../../../assets/icons/Reward-Instant';
@@ -11,46 +12,48 @@ import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import RaceSection from '../../../Common_Sections/RaceSection';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
-
-const bonusesType = [
-  {
-    titleText: 'Daily Reload',
-    paraText: 'Pending: $0.00',
-    icon: <RewardDailyIcon />,
-  },
-  {
-    titleText: 'Instant Rakeback',
-    paraText: 'Pending: $0.00',
-    icon: <RewardInstantIcon />,
-  },
-  {
-    titleText: 'Daily Bonus',
-    paraText: 'Pending: $0.00',
-    icon: <RewardDailyIcon />,
-  },
-  {
-    titleText: 'Weekly Bonus',
-    paraText: 'Pending: $0.00',
-    icon: <RewardWeeklyIcon />,
-  },
-  {
-    titleText: 'Monthly Bonus',
-    paraText: 'Pending: $0.00',
-    icon: <RewardMonthlyIcon />,
-  },
-];
+import useRewardDropdown from './hooks/useRewardDropdown';
 
 const RewardDropdown = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
+  const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, fetchBonuses, handleClaimBonus } =
+    useRewardDropdown();
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
+    // Fetch bonuses every time dropdown opens
+    fetchBonuses();
   };
 
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const getIconComponent = (iconType) => {
+    switch (iconType) {
+      case 'instant':
+        return <RewardInstantIcon />;
+      case 'daily':
+        return <RewardDailyIcon />;
+      case 'weekly':
+        return <RewardWeeklyIcon />;
+      case 'monthly':
+        return <RewardMonthlyIcon />;
+      default:
+        return <RewardDailyIcon />;
+    }
+  };
+
+  const isBonusClaimable = (bonus) => bonus.status === 'active' && bonus.amount > 0;
+  const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
+
+  const handleViewAllRewards = () => {
+    handleClose();
+    navigate('/rewards');
   };
 
   return (
@@ -78,31 +81,63 @@ const RewardDropdown = () => {
           <RaceSection customText="XP Leaderboard" />
         </MenuItem>
 
-        {bonusesType.map(({ titleText, paraText, image, icon }) => (
-          <MenuItem onClick={handleClose} key={titleText}>
-            <Box className="rewards-box">
-              <Box className="icon-box">{image ? <img src={image} alt={titleText} /> : icon}</Box>
-              <Box className="text-box">
-                {titleText && (
-                  <Typography variant="h5" className="title-text" style={{ fontWeight: 700 }}>
-                    {titleText}
-                  </Typography>
-                )}
-                {paraText && (
-                  <Typography variant="h6" className="subtitle-text" style={{ fontWeight: 600 }}>
-                    {paraText}
-                  </Typography>
-                )}
-              </Box>
-              <Box className="btn-box">
-                <CustomButton buttonType="primary">Claim</CustomButton>
-              </Box>
+        {userBonusLoading ? (
+          <MenuItem>
+            <Box display="flex" justifyContent="center" alignItems="center" minHeight="100px" width="100%">
+              <CircularProgress size={24} />
             </Box>
           </MenuItem>
-        ))}
+        ) : userBonusError ? (
+          <MenuItem>
+            <Box display="flex" justifyContent="center" alignItems="center" minHeight="100px" width="100%">
+              <Typography variant="body2" color="error">
+                Failed to load bonuses
+              </Typography>
+            </Box>
+          </MenuItem>
+        ) : userBonuses.length === 0 ? (
+          <MenuItem>
+            <Box display="flex" justifyContent="center" alignItems="center" minHeight="100px" width="100%">
+              <Typography variant="body2">No bonuses available</Typography>
+            </Box>
+          </MenuItem>
+        ) : (
+          userBonuses.map((bonus) => (
+            <MenuItem onClick={handleClose} key={bonus.id}>
+              <Box className="rewards-box">
+                <Box className="icon-box">{getIconComponent(bonus.iconType)}</Box>
+                <Box className="text-box">
+                  {bonus.titleText && (
+                    <Typography variant="h5" className="title-text" style={{ fontWeight: 700 }}>
+                      {bonus.titleText}
+                    </Typography>
+                  )}
+                  {bonus.paraText && (
+                    <Typography variant="h6" className="subtitle-text" style={{ fontWeight: 600 }}>
+                      {bonus.paraText}
+                    </Typography>
+                  )}
+                </Box>
+                <Box className="btn-box">
+                  <CustomButton
+                    buttonType="primary"
+                    disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleClaimBonus(bonus.id, bonus.amount);
+                    }}
+                    endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={16} /> : null}
+                  >
+                    {isCurrentlyClaimingBonus(bonus.id) ? 'Claiming...' : 'Claim'}
+                  </CustomButton>
+                </Box>
+              </Box>
+            </MenuItem>
+          ))
+        )}
 
         <Box className="bottom-btn-box">
-          <CustomButton buttonType="tertiary" fullWidth>
+          <CustomButton buttonType="tertiary" fullWidth onClick={handleViewAllRewards}>
             View All Rewards
           </CustomButton>
         </Box>
