@@ -49,6 +49,12 @@ const useBets = ({ betData }) => {
   const data =
     betData.length &&
     betData
+      // ?.filter((bet) => {
+      //   const betIndex = bet?.betInfo?.findIndex((obj) =>
+      //     obj.actionType?.toLowerCase().includes('bet')
+      //   );
+      //   return betIndex !== -1; // only keep if betObj exists
+      // })
       ?.slice(0, 10) // getting latest 10 bets
       ?.map((bet) => {
         // win amount find from the array bet?.betInfo

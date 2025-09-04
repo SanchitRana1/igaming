@@ -36,7 +36,7 @@ const featuresContent = [
     // paraText: 'Be the First to Experience Our LatestGames!',
     btnText: 'Earn XP',
     cardImg: `${imgPath}feature-races.webp`,
-    link: '/weekly-races',
+    link: '/leaderboard',
   },
   {
     titleText: 'Token',
