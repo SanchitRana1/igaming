@@ -1,5 +1,5 @@
 /* eslint-disable computed-property-spacing */
-import { put, takeEvery } from 'redux-saga/effects';
+import { put, takeEvery, delay } from 'redux-saga/effects';
 import i18next from 'i18next';
 import {
   getBonusesStart,
@@ -23,8 +23,8 @@ function* getListWorker(action) {
     if (data) {
       yield put(
         getBonusesSuccess({
-          bonuses: data?.userBonusAfterUpdate?.rows,
-          count: data?.userBonusAfterUpdate?.count,
+          bonuses: data,
+          count: data?.length || 0,
         })
       );
     }
@@ -43,6 +43,8 @@ function* claimWorker(action) {
     const data = yield claimBonusService(action.payload);
     if (data) {
       yield put(claimBonusSuccess());
+      yield delay(1000);
+      yield put(getBonusesStart());
     }
   } catch (error) {
     if (error && error[0]?.description) {

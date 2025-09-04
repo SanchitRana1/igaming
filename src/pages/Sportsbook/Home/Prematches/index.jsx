@@ -18,6 +18,7 @@ import GridThreeIcon from '../../../../assets/icons/Grid-Three';
 import GridSingleIcon from '../../../../assets/icons/Grid-Single';
 import { setGridView, setSelectMarketView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
+import config from '../../../../config/app.config';
 // import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
 const Prematches = ({ matchesRef, searchText }) => {
@@ -162,14 +163,57 @@ const Prematches = ({ matchesRef, searchText }) => {
       })),
     [filterAllSports, i18n.language]
   );
-  const linkGamesTabPanel = useMemo(
-    () =>
-      filterAllSports.map((cat) => ({
-        content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} isLive={false} />,
+  // const linkGamesTabPanel = useMemo(
+  //   () =>
+  //     filterAllSports.map((cat) => ({
+  //       content: <Matches matches={topSportMatches} loading={topSportMatchesLoading} isLive={false} />,
+  //       value: cat.sportId,
+  //     })),
+  //   [filterAllSports, topSportMatches, topSportMatchesLoading]
+  // );
+  const linkGamesTabPanel = useMemo(() => {
+    const normalizeMarkets = (markets) => (Array.isArray(markets) ? markets : [markets]);
+
+    return filterAllSports.map((cat) => {
+      const filteredMatches = topSportMatches
+        ?.map((sport) => {
+          const isSoccer = sport?.Sport?.sportName?.en === 'Soccer';
+
+          const rawMarkets = isSoccer ? config?.MARKETS?.soccerMarkets : config?.MARKETS?.otherMarkets;
+
+          const relevantMarkets = normalizeMarkets(rawMarkets).map((m) => String(m).trim().toLowerCase());
+
+          const matches = sport?.matches
+            ?.map((match) => {
+              if (gridView) {
+                return { ...match, matchMarkets: match?.matchMarkets };
+              }
+
+              if (selectedMarketView) {
+                return { ...match, matchMarkets: match?.matchMarkets };
+              }
+              const filteredMarkets = match?.matchMarkets?.filter((m) => {
+                const marketName = String(m?.matchMarket?.marketName?.en || '')
+                  .trim()
+                  .toLowerCase();
+
+                return relevantMarkets.some((market) => marketName.includes(market));
+              });
+
+              return filteredMarkets?.length ? { ...match, matchMarkets: filteredMarkets } : null;
+            })
+            .filter(Boolean);
+
+          return matches?.length ? { ...sport, matches } : null;
+        })
+        .filter(Boolean);
+
+      return {
+        content: <Matches matches={filteredMatches} loading={topSportMatchesLoading} isLive={false} />,
         value: cat.sportId,
-      })),
-    [filterAllSports, topSportMatches, topSportMatchesLoading]
-  );
+      };
+    });
+  }, [filterAllSports, topSportMatches, topSportMatchesLoading, gridView, selectedMarketView]);
 
   return (
     filterAllSports.length > 0 && (

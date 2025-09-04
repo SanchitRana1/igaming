@@ -26,7 +26,7 @@ const MultiFactorAuth = () => {
     //   dispatch(setModalContent('PinForm'))
     //   dispatch(setOpenAuthPopup(true))
     // } else {
-    dispatch(toggleTwoFactorSettingStart({ isTwoFactor: true }));
+    dispatch(toggleTwoFactorSettingStart({ isTwoFactor: newValue }));
     // }
   };
 

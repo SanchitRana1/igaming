@@ -16,10 +16,8 @@ import CustomButton from '../../../../../components/Common_UI/CustomButton/Custo
 // import CustomTextField from '../../../../../components/Common_UI/CustomTextField/CustomTextField';
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
-import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
-import CopyIcon from '../../../../../assets/icons/Copy';
 // import { formatCurrencyWithComma } from '../../../../../helpers/helper';
-import CopyToClipboard from '../../../../../components/UI-kit/CustomCopy';
+import CustomCopyButton from '../../../../../components/UI-kit/CustomCopyButton';
 import CasinoBetDetailsModalWrapper from './style';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
@@ -79,15 +77,15 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
               </Box>
 
               <Box className="inner-text-box">
-                <Typography variant="h6" className="bet-id-text">
-                  Bet ID:
-                  <Typography className="id-text">
-                    <Typography component="span">a12f3c45-9b7e-4e2d-8c1f-9d6a8e7f4b23</Typography>
-                    <CustomButtonIcon>
-                      <CopyIcon />
-                    </CustomButtonIcon>
+                {bet?.roundId && (
+                  <Typography variant="h6" className="bet-text">
+                    Bet ID:
+                    <Typography className="id-text">
+                      <Typography component="span">{bet?.roundId}</Typography>
+                      <CustomCopyButton data={bet?.roundId} message="Bet ID Copied" />
+                    </Typography>
                   </Typography>
-                </Typography>
+                )}
 
                 <Typography variant="h6" className="bet-text">
                   Placed by:
@@ -104,19 +102,6 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
             </Box>
           </Box>
         </Box>
-
-        {bet?.roundId && (
-          <Box sx={{ textAlign: 'center', my: 1 }}>
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}
-            >
-              Bet ID: {bet?.roundId}
-              <CopyToClipboard data={bet?.roundId} message="Bet ID Copied" />
-            </Typography>
-          </Box>
-        )}
 
         <Box className="bet-details-statistics-box">
           <Box className="text-box">

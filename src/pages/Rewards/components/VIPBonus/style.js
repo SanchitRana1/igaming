@@ -34,6 +34,7 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
             display: 'flex',
             justifyContent: 'flex-start',
             alignItems: 'flex-start',
+            flexWrap: 'wrap',
             gap: theme.spacing(1),
 
             '.img-box': {
@@ -43,6 +44,7 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
+              margin: 'auto',
 
               img: {
                 width: '100%',
@@ -53,7 +55,7 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
             },
 
             '.vip-progress-wrap': {
-              width: '100%',
+              flexGrow: 1,
               display: 'flex',
               justifyContent: 'flex-start',
               alignItems: 'flex-start',
@@ -138,10 +140,11 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-start',
+            flexWrap: 'wrap',
             gap: theme.spacing(1),
 
             '.text-box': {
-              width: '100%',
+              width: 'fit-content',
 
               '.heading-text': {
                 color: theme.palette.white.main,
@@ -215,16 +218,17 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
             },
 
             '.img-box': {
-              '--img-box-width': theme.spacing(18),
-              width: 'var(--img-box-width)',
-              minWidth: 'var(--img-box-width)',
-              margin: `auto ${theme.spacing(0)}`,
+              width: '100%',
+              maxWidth: theme.spacing(16),
+              minWidth: theme.spacing(15),
+              margin: 'auto',
 
               img: {
                 width: '100%',
                 height: '100%',
                 objectFit: 'contain',
                 objectPosition: 'center',
+                paddingTop: theme.spacing(0.75),
               },
             },
           },
@@ -238,7 +242,12 @@ const VIPBonusWrapper = styled(Box)(({ theme }) => ({
 
     '.vip-bonus-section': {
       '.vip-bonus-wrap': {
-        '.vip-bonus-box': {},
+        '.vip-bonus-box': {
+          '.vip-bonus-grid': {
+            '--vip-bonus-grid-number': '1',
+            '--vip-bonus-grid-gap': theme.spacing(1),
+          },
+        },
       },
     },
   },

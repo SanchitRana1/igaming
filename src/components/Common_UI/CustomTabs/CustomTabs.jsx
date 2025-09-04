@@ -103,6 +103,7 @@ const CustomTabs = ({
   scrollButtons = false,
   allowScrollButtonsMobile = false,
   defaultValue,
+  value: controlledValue,
   disabled,
   iconPosition = 'start',
   orientation = 'horizontal',
@@ -111,13 +112,18 @@ const CustomTabs = ({
   tabsSubContent,
 }) => {
   const [value, setValue] = React.useState(defaultValue);
+  const currentValue = controlledValue !== undefined ? controlledValue : value;
 
   useEffect(() => {
-    setValue(defaultValue);
-  }, [defaultValue]);
+    if (controlledValue === undefined) {
+      setValue(defaultValue);
+    }
+  }, [defaultValue, controlledValue]);
 
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    if (controlledValue === undefined) {
+      setValue(newValue);
+    }
     if (onChange) {
       onChange(event, newValue);
     }
@@ -128,7 +134,7 @@ const CustomTabs = ({
       <Box className="tabs-box">
         <Box className="tabs-nav-box">
           <Tabs
-            value={value}
+            value={currentValue}
             onChange={handleChange}
             variant={variant}
             scrollButtons={scrollButtons}
@@ -188,7 +194,7 @@ const CustomTabs = ({
                   }
                   value={tab.value || index}
                   href={tab.href}
-                  selected={value === tab?.value || index}
+                  selected={currentValue === tab?.value || index}
                   disabled={disabled}
                   iconPosition={iconPosition}
                   {...tab.props}
@@ -202,7 +208,11 @@ const CustomTabs = ({
 
         {tabPanels &&
           tabPanels?.map((panel, index) => (
-            <CustomTabPanel key={`custom-panel-${panel.content}-${index}`} value={value} index={panel?.value || index}>
+            <CustomTabPanel
+              key={`custom-panel-${panel.content}-${index}`}
+              value={currentValue}
+              index={panel?.value || index}
+            >
               {panel.content}
             </CustomTabPanel>
           ))}
@@ -228,6 +238,7 @@ CustomTabs.propTypes = {
   ),
   allowScrollButtonsMobile: PropTypes.bool,
   defaultValue: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 };
 
 CustomTabs.defaultProps = {
@@ -236,6 +247,7 @@ CustomTabs.defaultProps = {
   tabPanels: null,
   allowScrollButtonsMobile: true,
   defaultValue: 0,
+  value: undefined,
 };
 
 export default CustomTabs;

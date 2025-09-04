@@ -29,11 +29,12 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
           flexDirection: 'column',
           gap: theme.spacing(2),
           padding: theme.spacing(1),
+          transition: '200ms all ease-in-out',
 
           '.img-box': {
-            width: theme.spacing(6.625),
-            minWidth: theme.spacing(6.625),
-            height: theme.spacing(6.625),
+            width: '42.4%',
+            maxWidth: theme.spacing(6.625),
+            aspectRatio: '1/1',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
@@ -86,6 +87,7 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
 
             button: {
               width: '100%',
+              padding: `${theme.spacing(0.5, 1)} !important`,
             },
           },
 
@@ -113,6 +115,23 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
                 'brightness(0) saturate(100%) invert(100%) sepia(2%) saturate(66%) hue-rotate(125deg) brightness(117%) contrast(87%)',
             },
           },
+
+          '&:hover': {
+            transform: `translateY(${theme.spacing(-0.75)})`,
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xl')]: {
+    '.bonuses-section': {
+      '.bonuses-wrap': {
+        '.bonuses-box': {
+          '.bonuses-grid': {
+            '--bonuses-grid-number': '3',
+            '--bonuses-grid-gap': theme.spacing(1.5),
+          },
         },
       },
     },
@@ -125,7 +144,8 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
       '.bonuses-wrap': {
         '.bonuses-box': {
           '.bonuses-grid': {
-            '--bonuses-grid-gap': theme.spacing(1),
+            '--bonuses-grid-number': '3',
+            '--bonuses-grid-gap': theme.spacing(1.25),
           },
         },
       },
@@ -139,7 +159,8 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
       '.bonuses-wrap': {
         '.bonuses-box': {
           '.bonuses-grid': {
-            '--bonuses-grid-gap': theme.spacing(0.75),
+            '--bonuses-grid-number': '2',
+            '--bonuses-grid-gap': theme.spacing(1),
           },
         },
       },
@@ -151,7 +172,25 @@ const BonusesWrapper = styled(Box)(({ theme }) => ({
       '.bonuses-wrap': {
         '.bonuses-box': {
           '.bonuses-grid': {
-            '--bonuses-grid-number': '1',
+            '--bonuses-grid-number': '3',
+            '--bonuses-grid-gap': theme.spacing(0.75),
+          },
+
+          '.bonus-card': {
+            gap: theme.spacing(1.25),
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.bonuses-section': {
+      '.bonuses-wrap': {
+        '.bonuses-box': {
+          '.bonuses-grid': {
+            '--bonuses-grid-number': '2',
+            '--bonuses-grid-gap': theme.spacing(0.5),
           },
         },
       },

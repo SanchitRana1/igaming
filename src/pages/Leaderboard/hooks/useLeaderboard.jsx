@@ -103,7 +103,7 @@ const useLeaderboard = ({ leaderboardData }) => {
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={currencyIcon} alt="currency" />
                 <Typography component="span">
-                  {formatCurrencyWithComma(Number(player?.total_wager || '0.0').toFixed(2))}
+                  {formatCurrencyWithComma(Number(player?.total_wager).toFixed(2)) || '0.00'}
                 </Typography>
               </Box>
             );
@@ -114,9 +114,7 @@ const useLeaderboard = ({ leaderboardData }) => {
             val = (
               <Box alignItems="center" gap={0.5}>
                 {/* <span>XP :</span> */}
-                <Typography component="span">
-                  {formatCurrencyWithComma(Number(player?.total_xp || '0.0').toFixed(2))}
-                </Typography>
+                <Typography component="span">{formatCurrencyWithComma(Number(player?.total_xp)) || '0'}</Typography>
               </Box>
               // <Box display="flex" className="xp-box" alignItems="center" gap={0.5}>
               //   <img src={coinIcon} alt="coin" />
@@ -156,7 +154,7 @@ const useLeaderboard = ({ leaderboardData }) => {
                 {el?.mapTo === 'user' && !player?.profile_image ? (
                   player?.profile_image ? (
                     <img
-                      src={el?.mapTo === 'user' && player?.profile_image}
+                      src={el?.mapTo === 'user' && player?.vip_image_url}
                       alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                     />
                   ) : (
@@ -166,7 +164,7 @@ const useLeaderboard = ({ leaderboardData }) => {
                   <img
                     src={
                       el?.mapTo === 'user'
-                        ? player?.profile_image
+                        ? player?.vip_image_url
                         : '/assets/images/stock-images/table-game-thumbanil.png'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}

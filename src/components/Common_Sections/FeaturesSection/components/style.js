@@ -52,6 +52,7 @@ const FeatureCardWrapper = styled(Card)(({ theme }) => ({
       },
 
       button: {
+        padding: `${theme.spacing(0.5, 0.75)} !important`,
         margin: `auto ${theme.spacing(0)}`,
       },
     },

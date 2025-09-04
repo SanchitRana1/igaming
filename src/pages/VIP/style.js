@@ -86,7 +86,31 @@ const VIPWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     '.vip-page-wrap': {
       '.vip-section': {
-        '.vip-wrap': {},
+        '.vip-wrap': {
+          '.vip-steps-grid-box': {
+            '--vip-steps-grid-gap': theme.spacing(0.25),
+          },
+
+          '.vip-step-card': {
+            padding: theme.spacing(0.5, 0.625),
+
+            '.text-box': {
+              '.vip-step-label-text': {
+                fontSize: theme.spacing(0.625),
+              },
+
+              '.vip-step-text': {
+                fontSize: theme.spacing(0.75),
+              },
+            },
+
+            '.icon-box': {
+              width: theme.spacing(1.5),
+              minWidth: theme.spacing(1.5),
+              height: theme.spacing(1.5),
+            },
+          },
+        },
       },
     },
   },

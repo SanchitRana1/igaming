@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
 import WinningListSliderWrapper from './style';
@@ -13,53 +13,61 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
     bets,
     // loading
   } = useSelector((state) => state.casino.casinoBets);
+  // const [latestBetId, setLatestBetId] = useState(null);
+  const [displayedBets, setDisplayedBets] = useState(bets);
 
-  // console.log('bets',{bets}, bets?.filter((bet) => bet?.betInfo?.some((obj) => obj?.actionType?.toLowerCase() === 'win')));
-  // mockBets.js
-  // const mockBets = [
-  //   {
-  //     id: 1,
-  //     user: 'Alice',
-  //     game: 'Book of Dead',
-  //     amount: 12.5,
-  //     winAmount: 125.0,
-  //     currency: 'USD',
-  //   },
-  //   {
-  //     id: 2,
-  //     user: 'Bob',
-  //     game: 'Starburst',
-  //     amount: 5.0,
-  //     winAmount: 42.0,
-  //     currency: 'USD',
-  //   },
-  //   {
-  //     id: 3,
-  //     user: 'Charlie',
-  //     game: 'Gates of Olympus',
-  //     amount: 20.0,
-  //     winAmount: 210.0,
-  //     currency: 'USD',
-  //   },
-  //   {
-  //     id: 4,
-  //     user: 'Dana',
-  //     game: 'Sweet Bonanza',
-  //     amount: 15.0,
-  //     winAmount: 90.0,
-  //     currency: 'USD',
-  //   },
-  //   {
-  //     id: 5,
-  //     user: 'Eli',
-  //     game: 'Big Bass Bonanza',
-  //     amount: 8.0,
-  //     winAmount: 65.0,
-  //     currency: 'USD',
-  //   },
-  // ];
+  // useEffect(() => {
+  //   if (bets && bets.length > 0) {
+  //     const latest = bets[0];
+  //     const winObj = latest?.betInfo?.find(
+  //       (obj) => obj.actionType?.toLowerCase() === "win"
+  //     );
 
-  // const imgPath = '/assets/images/stock-images/';
+  //     if (!winObj) return;
+
+  //     const latestKey = `${latest.roundId}-${winObj?.createdAt}`;
+
+  //     // if the latest bet is not already in the displayed list, prepend it
+  //     if (!displayedBets.some(b => `${b.roundId}-${b.winObj?.createdAt}` === latestKey)) {
+  //       setDisplayedBets(prev => [
+  //         { ...latest, winObj, isNew: true }, // mark as new
+  //         ...prev,
+  //       ]);
+  //     }
+  //   }
+  // }, [bets]);
+  useEffect(() => {
+    if (bets && bets.length > 0) {
+      // Initialize with all bets if displayedBets is empty
+      if (displayedBets.length === 0) {
+        const initial = bets
+          ?.map((b) => {
+            const winObj = b?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win');
+            return winObj ? { ...b, winObj, isNew: false } : null;
+          })
+          .filter(Boolean);
+
+        setDisplayedBets(initial);
+        return;
+      }
+
+      // Otherwise only add the newest one
+      const latest = bets[0];
+      const winObj = latest?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win');
+      if (!winObj) return;
+
+      const latestKey = `${latest.roundId}-${winObj?.createdAt}`;
+      const existingKeys = displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`);
+
+      if (!existingKeys.includes(latestKey)) {
+        setDisplayedBets((prev) => [
+          { ...latest, winObj, isNew: true }, // only this one animates
+          ...prev,
+        ]);
+      }
+    }
+  }, [bets]);
+
   return (
     <WinningListSliderWrapper className="winning-list-slider-wrapper">
       <Box className="winning-list-slider-section">
@@ -87,21 +95,22 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                           ))}
                       </Box> */}
                       <Box className="embla__container">
-                        {bets
+                        {displayedBets
                           ?.filter((bet) => bet?.betInfo?.some((obj) => obj?.actionType?.toLowerCase() === 'win'))
                           .map((wins, index) => {
                             const winIndex = wins?.betInfo?.findIndex((obj) =>
                               obj.actionType?.toLowerCase().includes('win')
                             );
                             const winObj = winIndex !== -1 ? wins?.betInfo?.[winIndex] || null : null;
+                            const betKey = `${wins.roundId}-${winObj?.createdAt || index}`;
                             return (
                               <Box
-                                key={wins.id || index}
+                                key={betKey}
                                 initial={{ opacity: 0, x: -50 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: 50 }}
                                 transition={{ duration: 0.5 }}
-                                className={`embla__slide ${index === 0 && 'fade-in-animation'}`}
+                                className={`embla__slide ${wins.isNew ? 'fade-in-animation' : ''}`}
                               >
                                 {/* <WinningListCard winningListImgSrc={`${imgPath}winning-list-slider-img-${logoNum}.webp`} userNameText={`User ${logoNum}`} amountText={`$1${logoNum}.10`} /> */}
                                 <WinningListCard

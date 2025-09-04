@@ -1,12 +1,13 @@
 import React, { useMemo } from 'react';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+// import dayjs from 'dayjs';
 import usePromotionsContent from '../../hooks/usePromotionsContent';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
 import FAQSection from '../../../../components/Common_Sections/FAQSection';
-import PromotionDetailsTextContent from './constant';
+// import PromotionDetailsTextContent from './constant';
 import ShieldIcon from '../../../../assets/icons/Shield';
 import SettingIcon from '../../../../assets/icons/Setting';
 import { BackButtonWrapper } from '../../../../style';
@@ -14,13 +15,21 @@ import PromotionContentWrapper from './style';
 import { parsePromotionContent, groupContentByHeadings } from '../../../../helpers/helper';
 
 const PromotionContent = () => {
-  const { contentLoading, promotionsContent } = usePromotionsContent();
+  const { contentLoading, promotionsContent, formattedDate } = usePromotionsContent();
   const navigate = useNavigate();
   const parsedContent = useMemo(() => {
     if (!promotionsContent?.content) return [];
     const contentBlocks = parsePromotionContent(promotionsContent.content);
     return groupContentByHeadings(contentBlocks);
   }, [promotionsContent?.content]);
+
+  const terms = [
+    {
+      id: promotionsContent?.id,
+      title: 'Terms and Conditions',
+      content: promotionsContent?.termsAndConditions || '',
+    },
+  ];
 
   const renderDynamicContent = () => {
     if (parsedContent.length === 0) return null;
@@ -89,17 +98,19 @@ const PromotionContent = () => {
                     </Typography>
 
                     <Typography variant="body1" className="date-time-text">
-                      <Typography component="span" className="live-label">
-                        Live
-                      </Typography>
-                      Ends Aug 26, 2025, 12:30 PM
+                      {promotionsContent?.isLive && (
+                        <Typography component="span" className="live-label">
+                          Live
+                        </Typography>
+                      )}
+                      {promotionsContent?.isLive ? 'Ends' : 'Ended'} {formattedDate(promotionsContent?.endDate)}
                     </Typography>
 
                     {renderDynamicContent()}
                   </Box>
                 </Box>
 
-                <FAQSection faqAccordionData={PromotionDetailsTextContent.faqAccordionData} />
+                <FAQSection faqAccordionData={terms} />
               </Box>
             )}
           </Box>

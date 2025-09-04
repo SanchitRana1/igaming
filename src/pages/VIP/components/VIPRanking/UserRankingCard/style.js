@@ -6,13 +6,14 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
   display: 'flex',
   justifyContent: 'flex-start',
   alignItems: 'flex-start',
-  gap: theme.spacing(1.25),
+  flexWrap: 'wrap',
+  gap: theme.spacing(1),
   padding: theme.spacing(2.5, 0),
 
   '.card-img-box': {
-    width: theme.spacing(7),
-    minWidth: theme.spacing(7),
-    height: theme.spacing(7),
+    width: theme.spacing(6),
+    minWidth: theme.spacing(6),
+    height: theme.spacing(6),
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
@@ -26,7 +27,8 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
   },
 
   '.card-text-box': {
-    width: '100%',
+    width: 'fit-content',
+    flexGrow: 1,
     display: 'flex',
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
@@ -51,7 +53,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
     },
 
     '.wagered-wrap': {
-      width: 'fit-content',
+      width: '100%',
       backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.3)`,
       borderRadius: theme.spacing(0.5),
       display: 'flex',
@@ -149,6 +151,54 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
 
   [theme.breakpoints.down('sm')]: {
     padding: theme.spacing(1, 0),
+
+    '.card-img-box': {
+      width: theme.spacing(5),
+      minWidth: theme.spacing(5),
+      height: theme.spacing(5),
+    },
+
+    '.card-text-box': {
+      width: '100%',
+
+      '.welcome-text': {
+        fontSize: theme.spacing(0.875),
+      },
+
+      '.user-name-text': {
+        fontSize: theme.spacing(1.25),
+      },
+
+      '.wagered-wrap': {
+        '.wagered-label-text': {
+          fontSize: theme.spacing(0.75),
+        },
+
+        '.wagered-text': {
+          fontSize: theme.spacing(0.875),
+
+          img: {
+            width: theme.spacing(1),
+            minWidth: theme.spacing(1),
+            height: theme.spacing(1),
+          },
+        },
+      },
+
+      '.progress-text, .rank-text': {
+        fontSize: theme.spacing(0.75),
+
+        '.text': {
+          fontSize: theme.spacing(0.75),
+        },
+
+        img: {
+          width: theme.spacing(1),
+          minWidth: theme.spacing(1),
+          height: theme.spacing(1),
+        },
+      },
+    },
 
     '.title-text': {
       fontSize: theme.spacing(1.125),

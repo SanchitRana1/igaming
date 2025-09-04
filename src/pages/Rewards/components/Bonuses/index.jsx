@@ -1,9 +1,9 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, CircularProgress } from '@mui/material';
+import { ArrowRightIcon } from '@mui/x-date-pickers';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
-import ArrowRightIcon from '../../../../assets/icons/Arrow-Right';
 import RewardInstantIcon from '../../../../assets/icons/Reward-Instant';
 import RewardDailyIcon from '../../../../assets/icons/Reward-Daily';
 import RewardWeeklyIcon from '../../../../assets/icons/Reward-Weekly';
@@ -11,35 +11,77 @@ import RewardMonthlyIcon from '../../../../assets/icons/Reward-Monthly';
 import InfoIcon from '../../../../assets/icons/Info';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 import BonusesWrapper from './style';
+import useBonuses from './hooks/useBonuses';
 
 const Bonuses = () => {
-  const bonusesType = [
-    {
-      titleText: 'Daily Reload',
-      paraText: 'Claim exciting rewards every day just by logging in and playing!',
-      icon: <RewardDailyIcon />,
-    },
-    {
-      titleText: 'Instant Rakeback',
-      paraText: 'Get a portion of your wagers back instantly—no waiting, no hassle!',
-      icon: <RewardInstantIcon />,
-    },
-    {
-      titleText: 'Daily Bonus',
-      paraText: 'Earn back a share of your daily bets and boost your balance every day.',
-      icon: <RewardDailyIcon />,
-    },
-    {
-      titleText: 'Weekly Bonus',
-      paraText: 'Enjoy consistent returns on your gameplay with weekly cashback rewards.',
-      icon: <RewardWeeklyIcon />,
-    },
-    {
-      titleText: 'Monthly Bonus',
-      paraText: 'Play more, earn more—get a lump-sum cashback every month based on your activity.',
-      icon: <RewardMonthlyIcon />,
-    },
-  ];
+  const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, handleClaimBonus } = useBonuses();
+
+  const getIconComponent = (iconType) => {
+    switch (iconType) {
+      case 'instant':
+        return <RewardInstantIcon />;
+      case 'daily':
+        return <RewardDailyIcon />;
+      case 'weekly':
+        return <RewardWeeklyIcon />;
+      case 'monthly':
+        return <RewardMonthlyIcon />;
+      default:
+        return <RewardDailyIcon />;
+    }
+  };
+
+  const formatAmount = (amount) => {
+    if (!amount || amount === 0) return '0.00';
+    return Number(amount).toFixed(2);
+  };
+
+  const getButtonText = (bonus) => {
+    if (bonus.amount > 0) {
+      return `Claim ${formatAmount(bonus.amount)}`;
+    }
+    return 'Claim Bonus';
+  };
+
+  const isBonusClaimable = (bonus) => bonus.status === 'active' && bonus.amount > 0;
+
+  const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
+
+  if (userBonusLoading) {
+    return (
+      <BonusesWrapper className="bonuses-wrapper">
+        <Box className="bonuses-section">
+          <Box className="bonuses-wrap">
+            <Box className="bonuses-box">
+              <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="Bonuses" />
+              <Box display="flex" justifyContent="center" alignItems="center" minHeight="200px">
+                <CircularProgress />
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      </BonusesWrapper>
+    );
+  }
+
+  if (userBonusError) {
+    return (
+      <BonusesWrapper className="bonuses-wrapper">
+        <Box className="bonuses-section">
+          <Box className="bonuses-wrap">
+            <Box className="bonuses-box">
+              <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="Bonuses" />
+              <Box display="flex" justifyContent="center" alignItems="center" minHeight="200px">
+                <Typography variant="body1" color="error">
+                  Failed to load bonuses. Please try again.
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      </BonusesWrapper>
+    );
+  }
 
   return (
     <BonusesWrapper className="bonuses-wrapper">
@@ -49,12 +91,12 @@ const Bonuses = () => {
             <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="Bonuses" />
 
             <Box className="bonuses-grid">
-              {bonusesType.map(({ titleText, paraText, image, icon }) => (
-                <Box key={titleText} className="bonus-card">
+              {userBonuses.map((bonus) => (
+                <Box key={bonus.id} className="bonus-card">
                   <Box className="text-box">
                     <Typography variant="h6" className="title-text">
-                      {titleText}
-                      <CustomTooltip title={paraText}>
+                      {bonus.titleText}
+                      <CustomTooltip title={bonus.paraText}>
                         <Box className="info-icon-box">
                           <InfoIcon className="info-icon" />
                         </Box>
@@ -64,15 +106,26 @@ const Bonuses = () => {
                       {paraText}
                     </Typography> */}
                   </Box>
-                  <Box className="img-box">{image ? <img src={image} alt={titleText} /> : icon}</Box>
+                  <Box className="img-box">{getIconComponent(bonus.iconType)}</Box>
                   <Box className="btn-box">
-                    <CustomButton buttonType="primary" endIcon={<ArrowRightIcon />}>
-                      Claim Bonus
+                    <CustomButton
+                      buttonType="primary"
+                      endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={16} /> : <ArrowRightIcon />}
+                      disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
+                      onClick={() => handleClaimBonus(bonus.id, bonus.amount)}
+                    >
+                      {isCurrentlyClaimingBonus(bonus.id) ? 'Claiming...' : getButtonText(bonus)}
                     </CustomButton>
                   </Box>
                 </Box>
               ))}
             </Box>
+
+            {userBonuses.length === 0 && !userBonusLoading && (
+              <Box display="flex" justifyContent="center" alignItems="center" minHeight="200px">
+                <Typography variant="body1">No bonuses available at the moment.</Typography>
+              </Box>
+            )}
           </Box>
         </Box>
       </Box>

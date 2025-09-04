@@ -1,11 +1,13 @@
-import { Box } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomHeading from '../../Common_UI/CustomHeading/CustomHeading';
 import LandingSimpleBannerSection from '../LandingSimpleBannerSection';
 import vipMillionDollarClubBannerContent from './constant';
 import VIPMillionDollarClubWrapper from './style';
 
 const VIPMillionDollarClubSection = () => {
+  const theme = useTheme();
   const { headingText, titleText, paraText, characterImgSrc, bgImgSrc } = vipMillionDollarClubBannerContent;
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   return (
     <VIPMillionDollarClubWrapper className="vip-million-dollar-club-wrapper">
@@ -16,7 +18,7 @@ const VIPMillionDollarClubSection = () => {
           <LandingSimpleBannerSection
             titleText={titleText}
             paraText={paraText}
-            characterImgSrc={characterImgSrc}
+            characterImgSrc={isMobileScreen ? null : characterImgSrc}
             bgImgSrc={bgImgSrc}
             isButtonVisible={false}
           />

@@ -120,7 +120,7 @@ const SportCardWrapper = styled(Box)(({ theme }) => ({
           whiteSpace: 'nowrap',
           textOverflow: 'ellipsis',
           overflow: 'hidden',
-          filter: `drop-shadow(0 0 15px ${theme.palette.sunglow.main})`,
+          // filter: `drop-shadow(0 0 15px ${theme.palette.sunglow.main})`,
           marginTop: 'auto',
           marginBottom: 'auto',
         },

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Markets from './Markets';
@@ -330,23 +330,18 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   ];
 
   return matchDetails?.currentState !== 'ended' ? (
-    marketLoading ? (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
-        <CircularProgress />
-      </Box>
-    ) : (
-      <>
-        <ScoreCard matchDetails={matchDetails} />
-        <CustomTabs
-          tabs={linkGamesTab}
-          tabPanels={linkGamesTabPanel}
-          defaultValue="All"
-          onChange={handleCategoryChange}
-          useButtonTabs
-          loading={marketLoading}
-        />
-      </>
-    )
+    <>
+      <ScoreCard matchDetails={matchDetails} />
+      <CustomTabs
+        tabs={linkGamesTab}
+        tabPanels={linkGamesTabPanel}
+        defaultValue="All"
+        value={selectedMarketCategory || 'All'}
+        onChange={handleCategoryChange}
+        useButtonTabs
+        loading={marketLoading}
+      />
+    </>
   ) : (
     <Typography textAlign="center" variant="h6">
       {t('MATCH_ENDED')}

@@ -21,7 +21,8 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
 
         '.bg-img-box': {
           width: '100%',
-          height: `calc(100% - ${theme.spacing(2.5)})`,
+          height: '100%',
+          // height: `calc(100% - ${theme.spacing(2.5)})`,
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -146,7 +147,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           padding: theme.spacing(0, 2),
 
           '.bg-img-box': {
-            height: `calc(100% - ${theme.spacing(2)})`,
+            // height: `calc(100% - ${theme.spacing(2)})`,
           },
 
           '.img-box': {
@@ -171,7 +172,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           padding: theme.spacing(0, 1.5),
 
           '.bg-img-box': {
-            height: `calc(100% - ${theme.spacing(1.5)})`,
+            // height: `calc(100% - ${theme.spacing(1.5)})`,
             borderRadius: theme.spacing(0.625),
           },
 
@@ -213,7 +214,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           padding: theme.spacing(0, 1, 0, 1.5),
 
           '.bg-img-box': {
-            height: `calc(100% - ${theme.spacing(1.25)})`,
+            // height: `calc(100% - ${theme.spacing(1.25)})`,
           },
 
           '.text-box': {
@@ -221,7 +222,7 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
             padding: theme.spacing(2, 0, 1),
 
             '.title-text': {
-              fontSize: theme.spacing(1.125),
+              fontSize: theme.spacing(1.25),
             },
           },
 

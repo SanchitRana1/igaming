@@ -19,7 +19,7 @@ import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
 import UploadIcon from '@assets/icons/Upload';
-import CopyToClipboard from '../../../components/UI-kit/CustomCopy';
+import CustomCopyButton from '../../../components/UI-kit/CustomCopyButton';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
@@ -173,7 +173,7 @@ const DepositDetails = ({
                     secondary={
                       <>
                         <Typography>{transaction?.transactionId}</Typography>
-                        {transaction?.transactionId ? <CopyToClipboard data={transaction?.transactionId} /> : null}
+                        {transaction?.transactionId ? <CustomCopyButton data={transaction?.transactionId} /> : null}
                       </>
                     }
                   />

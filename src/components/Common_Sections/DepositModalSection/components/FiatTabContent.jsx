@@ -31,12 +31,12 @@ const tabPanels = [
 const FiatTabContent = () => {
   console.log();
   const { userData } = useSelector((state) => state.profile);
-  const { isProfileComplete, emailVerified } = userData;
+  const { isProfileComplete, emailVerified } = userData || {};
 
   return (
     <FiatTabContentWrapper className="fiat-tab-content-wrapper">
       {(userData && !isProfileComplete) || !emailVerified ? (
-        <Verification userData={userData} isProfileComplete={isProfileComplete} emailVerified={emailVerified} />
+        <Verification />
       ) : (
         <CustomTabs tabs={tabs} tabPanels={tabPanels} defaultValue={0} useButtonTabs className="child-tabs" />
       )}

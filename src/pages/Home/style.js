@@ -6,13 +6,34 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
   '.landing-page-wrap': {
     '.landing-section': {
       '.landing-wrap': {
+        '.landing-banner-slider-wrapper': {
+          '.landing-banner-slider-section': {
+            '.landing-banner-slider-wrap': {
+              '.landing-banner-slider-box': {
+                '.text-box': {
+                  button: {
+                    backgroundColor: 'transparent !important',
+                    border: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.5) !important`,
+                    borderRadius: '999px !important',
+                    color: `${theme.palette.secondary.main} !important`,
+
+                    '&:hover': {
+                      backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.15) !important`,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+
         '.tabs-wrapper': {
           width: '100%',
           maxWidth: theme.layoutComponent.containerWidth,
           margin: `${theme.spacing(1.75)} auto`,
         },
-      }
-    }
+      },
+    },
   },
 
   [theme.breakpoints.down('lg')]: {
@@ -26,7 +47,7 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
-  
+
   [theme.breakpoints.down('md')]: {
     '.landing-page-wrap': {
       '.landing-section': {

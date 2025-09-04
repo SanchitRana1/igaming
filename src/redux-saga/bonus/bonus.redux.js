@@ -18,6 +18,7 @@ const bonuses = createSlice({
   reducers: {
     getBonusesStart: (state) => {
       state.loading = true;
+      state.error = false;
     },
     getBonusesSuccess: (state, action) => {
       state.loading = false;
@@ -32,7 +33,7 @@ const bonuses = createSlice({
     claimBonusStart: (state, action) => {
       state.claimLoading = true;
       state.claimSuccess = false;
-      state.claimingBonus = action?.payload?.userBonusId;
+      state.claimingBonus = action?.payload?.bonusId;
     },
     claimBonusSuccess: (state) => {
       state.claimLoading = false;
@@ -45,6 +46,12 @@ const bonuses = createSlice({
       state.claimingBonus = null;
       state.claimSuccess = false;
     },
+    resetClaimState: (state) => {
+      state.claimLoading = false;
+      state.claimSuccess = false;
+      state.claimError = false;
+      state.claimingBonus = null;
+    },
   },
 });
 
@@ -55,6 +62,7 @@ export const {
   claimBonusStart,
   claimBonusSuccess,
   claimBonusFailure,
+  resetClaimState,
 } = bonuses.actions;
 
 export default bonuses.reducer;

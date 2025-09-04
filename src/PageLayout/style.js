@@ -41,7 +41,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
 
     '&.sidenavbar-open': {
       paddingLeft: theme.layoutComponent.sideNavBarWidthExpand,
-      transition: '500ms all ease-in-out',
+      // transition: '500ms all ease-in-out',
 
       '.page-heading-wrapper': {
         '.page-heading-section': {

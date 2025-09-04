@@ -9,12 +9,15 @@ const usePinForm = (pinEle) => {
   const dispatch = useDispatch();
   const pinLength = 6;
   const countdownLength = 60;
+  const otpExpirationTime = 900;
   const { verificationMessage, verificationDetails, codeVerificationLoading, resendOTPLoading, resendOTPSuccess } =
     useSelector((state) => state.auth);
   const [pin, setPin] = useState('');
   const [index, setIndex] = useState(0);
   const [resendDisabled, setResendDisabled] = useState(false);
   const [countdown, setCountdown] = useState(countdownLength);
+  const [isOtpExpired, setIsOtpExpired] = useState(false);
+  const [otpExpiration, setOtpExpiration] = useState(otpExpirationTime);
 
   useEffect(() => {
     let timer = null;
@@ -26,8 +29,28 @@ const usePinForm = (pinEle) => {
     }
     return () => clearTimeout(timer);
   }, [resendOTPSuccess, countdown, pinEle]);
+  useEffect(() => {
+    setIsOtpExpired(false);
+    setOtpExpiration(otpExpirationTime);
+
+    const expirationTimer = setInterval(() => {
+      setOtpExpiration((prev) => {
+        if (prev <= 1) {
+          setIsOtpExpired(true);
+          clearInterval(expirationTimer);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(expirationTimer);
+  }, [resendOTPSuccess]);
 
   const handleVerification = () => {
+    if (isOtpExpired) {
+      return;
+    }
     if (pin?.length === pinLength) {
       dispatch(
         codeVerificationStart({
@@ -68,6 +91,12 @@ const usePinForm = (pinEle) => {
     }
   };
 
+  const formatExpirationTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
   return {
     codeVerificationLoading,
     handleVerification,
@@ -81,6 +110,9 @@ const usePinForm = (pinEle) => {
     resendOTPLoading,
     resendDisabled,
     countdown,
+    isOtpExpired,
+    otpExpiration,
+    formatExpirationTime,
   };
 };
 

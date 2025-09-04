@@ -1,8 +1,12 @@
 import React, { useEffect } from 'react';
 import config from '@config/app.config';
 import './liveMatchTracker.css';
+import { useMediaQuery, useTheme } from '@mui/material';
 
 const SportradarWidget = ({ matchId }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
   useEffect(() => {
     const scriptId = 'sportradar-widget-loader';
     const clientId = config.SPORTSBOOK.CLIENT_ID;
@@ -17,17 +21,36 @@ const SportradarWidget = ({ matchId }) => {
 
       script.onload = () => {
         if (window.SIR) {
-          window.SIR('addWidget', '.sr-widget-1', 'match.lmtPlus', {
-            disablePitchOverlay: true,
-            disablePitchSpotlights: true,
-            layout: 'topdown',
-            scoreboard: 'extended',
-            momentum: 'extended',
-            goalBannerCustomBgColor: '#021B44',
-            matchId: matchId.substring(9),
-            // detailedScoreboard: 'enable',
-            // tabsPosition: 'enable',
-          });
+          window.SIR(
+            'addWidget',
+            '.sr-widget-1',
+            'match.lmtPlus',
+            isMobile
+              ? {
+                  disablePitchOverlay: true,
+                  disablePitchSpotlights: true,
+                  layout: 'single',
+                  scoreboard: 'extended',
+                  momentum: 'extended',
+                  goalBannerCustomBgColor: '#021B44',
+                  scoreboardLargeJerseys: true,
+                  collapseTo: 'scoreboard',
+                  matchId: matchId.substring(9),
+                  // detailedScoreboard: 'enable',
+                  // tabsPosition: 'enable',
+                }
+              : {
+                  disablePitchOverlay: true,
+                  disablePitchSpotlights: true,
+                  layout: 'topdown',
+                  scoreboard: 'extended',
+                  momentum: 'extended',
+                  goalBannerCustomBgColor: '#021B44',
+                  matchId: matchId.substring(9),
+                  // detailedScoreboard: 'enable',
+                  // tabsPosition: 'enable',
+                }
+          );
         }
       };
 
@@ -49,10 +72,12 @@ const SportradarWidget = ({ matchId }) => {
       window.SIR('addWidget', '.sr-widget', 'match.lmtPlus', {
         disablePitchOverlay: true,
         disablePitchSpotlights: true,
-        layout: 'topdown',
+        layout: isMobile ? 'single' : 'topdown',
         scoreboard: 'extended',
         momentum: 'extended',
         goalBannerCustomBgColor: '#021B44',
+        scoreboardLargeJerseys: true,
+        // collapseTo: isMobile ? "scoreboard" : 'disabled',
         matchId: matchId.substring(9),
         // collapseTo: 'momentum',
       });

@@ -61,7 +61,8 @@ import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
 import Phantom from './phantom.utils';
 import { translateLanguage } from '../../translation';
-import { navigateTo } from '../UI/UI.redux';
+import { navigateTo, setIsChatBoxOpen } from '../UI/UI.redux';
+import { clearOdds, setOpenBetSlip } from '../sportsbook/betslip/betslip.redux';
 // import authenticationService from '../../services/authentication/index';
 // import Phantom from '../../services/phantom/index';
 
@@ -90,12 +91,18 @@ function* loginWorker(action) {
   }
 }
 
-function* logoutWorker() {
+function* logoutWorker(action) {
   try {
+    const { noMsg } = action?.payload || {};
     const result = yield logoutService();
     if (result) {
       Phantom.disconnectWallet();
-      openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
+      if (!noMsg) {
+        openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
+      }
+      yield put(setIsChatBoxOpen(false));
+      yield put(setOpenBetSlip(false));
+      yield put(clearOdds());
       yield put(logoutSuccess());
     }
   } catch (error) {

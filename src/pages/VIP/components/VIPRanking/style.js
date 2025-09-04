@@ -36,7 +36,7 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
         '.list-text-box': {
           gridColumnStart: '1',
-          gridColumnEnd: '6',
+          gridColumnEnd: '7',
 
           '.label-wrap': {
             width: 'fit-content',
@@ -119,18 +119,19 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
           display: 'grid',
           gridTemplateColumns: 'repeat(2, 1fr)',
           gap: theme.spacing(1),
-          gridColumnStart: '6',
+          gridColumnStart: '7',
           gridColumnEnd: '13',
 
           '.img-box': {
             '--img-box-width': '100%',
-            width: 'var(--img-box-width)',
-            minWidth: 'var(--img-box-width)',
+            width: '100%',
+            maxWidth: 'var(--img-box-width)',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
             gridColumnStart: '1',
             gridColumnEnd: '2',
+            margin: 'auto',
 
             img: {
               width: '100%',
@@ -579,13 +580,51 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  [theme.breakpoints.down('xl')]: {
+    '.vip-ranking-section': {
+      '.vip-ranking-wrap': {
+        '.single-vip-card': {
+          '.list-text-box': {
+            gridColumnStart: '1',
+            gridColumnEnd: '8',
+          },
+
+          '.extra-content-box': {
+            gridTemplateColumns: 'repeat(1, 1fr)',
+            gridColumnStart: '8',
+
+            '.img-box': {
+              '--img-box-width': theme.spacing(17.5),
+              gridColumnStart: '1',
+              gridColumnEnd: '2',
+              gridRowStart: '2',
+              gridRowEnd: '3',
+            },
+
+            '.text-box': {
+              gridColumnStart: '1',
+              gridColumnEnd: '2',
+              gridRowStart: '1',
+              gridRowEnd: '2',
+            },
+          },
+        },
+
+        '.embla': {
+          '--embla-slide-number': 'calc(100% / 3.5)',
+          '--embla-slide-gap': theme.spacing(0.5),
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('lg')]: {
     margin: `${theme.spacing(2.5, 0)}`,
 
     '.vip-ranking-section': {
       '.vip-ranking-wrap': {
         '.embla': {
-          '--embla-slide-number': 'calc(100% / 3)',
+          '--embla-slide-number': 'calc(100% / 2.5)',
           '--embla-slide-gap': theme.spacing(0.5),
         },
       },
@@ -597,6 +636,34 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
 
     '.vip-ranking-section': {
       '.vip-ranking-wrap': {
+        '.single-vip-card': {
+          '.list-text-box': {
+            gridColumnStart: '1',
+            gridColumnEnd: '13',
+          },
+
+          '.extra-content-box': {
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gridColumnStart: '1',
+            gridColumnEnd: '13',
+
+            '.img-box': {
+              '--img-box-width': theme.spacing(17.5),
+              gridColumnStart: '2',
+              gridColumnEnd: '3',
+              gridRowStart: '1',
+              gridRowEnd: '2',
+            },
+
+            '.text-box': {
+              gridColumnStart: '1',
+              gridColumnEnd: '2',
+              gridRowStart: '1',
+              gridRowEnd: '2',
+            },
+          },
+        },
+
         '.embla': {
           '--embla-slide-number': 'calc(100% / 2)',
           '--embla-slide-gap': theme.spacing(0.5),
@@ -606,6 +673,111 @@ const VIPRankingWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('sm')]: {
+    '.vip-ranking-section': {
+      '.vip-ranking-wrap': {
+        '.single-vip-card': {
+          padding: theme.spacing(1),
+
+          '.list-text-box': {
+            '.icon-box': {
+              width: theme.spacing(1.5),
+              height: theme.spacing(1.5),
+            },
+
+            '.label-text': {
+              borderRadius: theme.spacing(0.25),
+              fontSize: theme.spacing(0.625),
+              padding: theme.spacing(0.125, 0.25),
+            },
+
+            '.amount-text': {
+              fontSize: theme.spacing(1.25),
+            },
+
+            '.para-text': {
+              fontSize: theme.spacing(0.75),
+            },
+
+            '.list-items': {
+              '.list-text': {
+                fontSize: theme.spacing(0.75),
+
+                svg: {
+                  width: theme.spacing(1),
+                  minWidth: theme.spacing(1),
+                  height: theme.spacing(1),
+                },
+              },
+            },
+          },
+
+          '.extra-content-box': {
+            gridTemplateColumns: 'repeat(12, 1fr)',
+
+            '.img-box': {
+              gridColumnStart: '8',
+              gridColumnEnd: '13',
+            },
+
+            '.text-box': {
+              gridColumnStart: '1',
+              gridColumnEnd: '8',
+
+              '.title-text': {
+                fontSize: theme.spacing(1.25),
+              },
+
+              '.subtitle-text': {
+                fontSize: theme.spacing(0.75),
+              },
+            },
+          },
+        },
+
+        '.vip-card': {
+          padding: theme.spacing(1),
+
+          '.icon-box': {
+            width: theme.spacing(1.5),
+            height: theme.spacing(1.5),
+          },
+
+          '.label-text': {
+            borderRadius: theme.spacing(0.25),
+            fontSize: theme.spacing(0.625),
+            padding: theme.spacing(0.125, 0.25),
+          },
+
+          '.amount-text': {
+            fontSize: theme.spacing(1.25),
+          },
+
+          '.para-text': {
+            fontSize: theme.spacing(0.75),
+          },
+
+          '.list-items': {
+            '.list-text': {
+              fontSize: theme.spacing(0.75),
+
+              svg: {
+                width: theme.spacing(1),
+                minWidth: theme.spacing(1),
+                height: theme.spacing(1),
+              },
+            },
+          },
+        },
+
+        '.embla': {
+          '--embla-slide-number': 'calc(100% / 2)',
+          '--embla-slide-gap': theme.spacing(0.25),
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
     '.vip-ranking-section': {
       '.vip-ranking-wrap': {
         '.embla': {

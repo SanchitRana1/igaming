@@ -181,6 +181,7 @@ const authenticationSlice = createSlice({
       state.error = initialState.error;
     },
     codeVerificationSuccess: (state) => {
+      sessionStorage.setItem('pin_form_active', '2');
       state.codeVerificationLoading = false;
       state.success = 'VERIFICATION_SUCCESS';
     },

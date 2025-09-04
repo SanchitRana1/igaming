@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Box } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import LandingSimpleBannerSection from '../../../../components/Common_Sections/LandingSimpleBannerSection';
 import useAuthHooks from '../../../../components/layout/Header/hooks/useAuthHooks';
@@ -10,6 +10,7 @@ import WelcomeBannerWrapper from './style';
 import UserRankingCard from '../VIPRanking/UserRankingCard';
 
 const WelcomeBanner = () => {
+  const theme = useTheme();
   const {
     characterImgSrc,
     bgImgSrc,
@@ -26,13 +27,14 @@ const WelcomeBanner = () => {
     : { titleText, paraText, btnText };
   const navigate = useNavigate();
   const { handleOpen } = useAuthHooks();
+  const isMobileScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
     <WelcomeBannerWrapper className="welcome-banner-wrapper">
       <Box className="welcome-banner-section">
         <Box className="welcome-banner-wrap">
           <LandingSimpleBannerSection
-            characterImgSrc={characterImgSrc}
+            characterImgSrc={isMobileScreen ? null : characterImgSrc}
             bgImgSrc={bgImgSrc}
             buttonType="secondary"
             onClick={(e) => {

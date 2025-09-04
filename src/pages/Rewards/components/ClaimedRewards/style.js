@@ -164,7 +164,12 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
 
     '.claimed-rewards-section': {
       '.claimed-rewards-wrap': {
-        '.claimed-rewards-box': {},
+        '.claimed-rewards-box': {
+          '.claimed-rewards-cards-grid-box': {
+            '--cards-grid-number': '3',
+            '--cards-grid-gap': theme.spacing(1.25),
+          },
+        },
       },
     },
   },
@@ -175,6 +180,11 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
     '.claimed-rewards-section': {
       '.claimed-rewards-wrap': {
         '.claimed-rewards-box': {
+          '.claimed-rewards-cards-grid-box': {
+            '--cards-grid-number': '3',
+            '--cards-grid-gap': theme.spacing(1),
+          },
+
           '.heading-box': {
             '.slider-btn-box': {
               '.MuiButtonBase-root': {
@@ -192,7 +202,25 @@ const ClaimedRewardsWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     '.claimed-rewards-section': {
       '.claimed-rewards-wrap': {
-        '.claimed-rewards-box': {},
+        '.claimed-rewards-box': {
+          '.claimed-rewards-cards-grid-box': {
+            '--cards-grid-number': '2',
+            '--cards-grid-gap': theme.spacing(0.75),
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.claimed-rewards-section': {
+      '.claimed-rewards-wrap': {
+        '.claimed-rewards-box': {
+          '.claimed-rewards-cards-grid-box': {
+            '--cards-grid-number': '2',
+            '--cards-grid-gap': theme.spacing(0.5),
+          },
+        },
       },
     },
   },

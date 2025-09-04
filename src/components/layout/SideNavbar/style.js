@@ -462,7 +462,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
 
   '&.sidenavbar-open': {
     maxWidth: theme.layoutComponent.sideNavBarWidthExpand,
-    transition: '500ms all ease-in-out',
+    // transition: '500ms all ease-in-out',
 
     '.sidenavbar-wrap': {
       '.sidenavbar-body': {
@@ -505,7 +505,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('xl')]: {
-    left: '-100%',
+    left: `-${theme.layoutComponent.sideNavBarWidthExpand}`,
 
     '&.sidenavbar-open': {
       left: theme.spacing(0),

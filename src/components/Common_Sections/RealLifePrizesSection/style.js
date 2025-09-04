@@ -35,7 +35,8 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
 
               '.img-box': {
                 maxWidth: '59.71% !important',
-                aspectRatio: '824/350',
+                maxHeight: `${theme.spacing(17.5)} !important`,
+                aspectRatio: '824/320',
                 margin: `${theme.spacing(0)} ${theme.spacing(0)} ${theme.spacing(0)} auto`,
 
                 img: {

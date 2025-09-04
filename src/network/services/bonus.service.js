@@ -2,23 +2,29 @@ import { METHOD_TYPES } from '@utils/constants';
 import axiosInstanceService from '../apis';
 import { microServices } from '../apis/microservice';
 
-export const getAllBonuses = (data) =>
+export const getAllBonuses = (data = {}) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    '/bonus/get-user-bonus',
+    '/bonus/getUserBonus',
+    {},
     {
       server: microServices.SERVICE_URL_1,
-    },
-    data
+      ...data,
+    }
+  );
+
+export const getUserBonusService = async (configs = {}) =>
+  axiosInstanceService(
+    METHOD_TYPES.get,
+    '/bonus/getUserBonus',
+    {},
+    {
+      server: microServices.SERVICE_URL_1,
+      ...configs,
+    }
   );
 
 export const claimBonusService = (data) =>
-  // eslint-disable-next-line template-curly-spacing
-  axiosInstanceService(
-    METHOD_TYPES.post,
-    '/bonus/claim',
-    {
-      server: microServices.SERVICE_URL_1,
-    },
-    data
-  );
+  axiosInstanceService(METHOD_TYPES.post, '/bonus/claimBonus', data, {
+    server: microServices.SERVICE_URL_1,
+  });
