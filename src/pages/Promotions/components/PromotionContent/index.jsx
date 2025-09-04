@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 // import dayjs from 'dayjs';
+import dayjs from 'dayjs';
 import usePromotionsContent from '../../hooks/usePromotionsContent';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../../assets/icons/Arrow-Left';
@@ -30,6 +31,25 @@ const PromotionContent = () => {
       content: promotionsContent?.termsAndConditions || '',
     },
   ];
+
+  const getEventStatus = () => {
+    const start = dayjs.utc(promotionsContent?.startDate);
+    const end = dayjs.utc(promotionsContent?.endDate);
+    const now = dayjs.utc();
+
+    if (now.isBefore(start)) {
+      // Event not started yet
+      return `Starts on ${formattedDate(promotionsContent?.startDate)}`;
+    }
+
+    if (now.isAfter(end)) {
+      // Event already ended
+      return `Ended on ${formattedDate(promotionsContent?.endDate)}`;
+    }
+
+    // Event ongoing
+    return `Ends ${formattedDate(promotionsContent?.endDate)}`;
+  };
 
   const renderDynamicContent = () => {
     if (parsedContent.length === 0) return null;
@@ -74,7 +94,13 @@ const PromotionContent = () => {
             ) : (
               <Box className="promotion-content-box" onClick={() => navigate(promotionsContent?.redirectUrl)}>
                 <BackButtonWrapper className="back-btn-wrapper">
-                  <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+                  <CustomButtonIcon
+                    buttonType="tertiary"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate('/promotions');
+                    }}
+                  >
                     <ArrowLeftIcon />
                   </CustomButtonIcon>
 
@@ -103,7 +129,7 @@ const PromotionContent = () => {
                           Live
                         </Typography>
                       )}
-                      {promotionsContent?.isLive ? 'Ends' : 'Ended'} {formattedDate(promotionsContent?.endDate)}
+                      {getEventStatus()}
                     </Typography>
 
                     {renderDynamicContent()}

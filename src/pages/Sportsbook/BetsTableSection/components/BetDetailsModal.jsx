@@ -20,6 +20,7 @@ import { getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betsl
 import { formattedDate } from '../../../../helpers/helper';
 import DividerLogo from '../../../../components/Common_UI/DividerLogo';
 import BetDetailModalWrapper from './style';
+import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
@@ -96,7 +97,6 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     }
   }, [betSlipId]);
 
-  console.log('bet', bet);
   return (
     <CustomModalDialog
       open
@@ -231,12 +231,14 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                   <Typography component="span" className="text-left">
                     Stake
                   </Typography>
-                  <Typography component="span" className="text-right">
-                    {stake?.toFixed(2)}
-                    <Box className="currency-name-box">
-                      <img src={Currency?.symbol ? Currency.symbol : dollarIcon} alt="Currency" />
-                    </Box>
-                  </Typography>
+                  <CustomTooltip title={Number(stake || 0)?.toFixed(2)} placement="top" bold>
+                    <Typography component="span" className="text-right">
+                      {stake?.toFixed(2)}
+                      <Box className="currency-name-box">
+                        <img src={Currency?.symbol ? Currency.symbol : dollarIcon} alt="Currency" />
+                      </Box>
+                    </Typography>
+                  </CustomTooltip>
                 </Box>
 
                 <Box className="text-box">
