@@ -37,9 +37,11 @@ const useProfileHooks = () => {
   };
 
   const handleProfileSubmit = (values, type) => {
+    const { dateOfBirth, ...rest } = values;
     const payload = {
       type,
-      ...values,
+      ...(dateOfBirth ? { dateOfBirth } : {}),
+      ...rest,
     };
     dispatch(updateProfileStart(payload));
   };
@@ -68,10 +70,37 @@ const useProfileHooks = () => {
   const renderEmailSchema = useMemo(() => emailSchema(t), [t]);
   const renderAddressSchema = useMemo(() => addressSchema(t), [t]);
   const renderCountryData = useMemo(() => {
-    const result = countryData?.map((country) => ({
-      value: country?.code,
-      label: `${country?.name} (${country?.code})`,
-    }));
+    const excludedCountryCodes = [
+      'IQ',
+      'KP',
+      'MM',
+      'DZ',
+      'AO',
+      'BF',
+      'CM',
+      'CG',
+      'HT',
+      'KE',
+      'LA',
+      'LB',
+      'ML',
+      'MZ',
+      'NA',
+      'NP',
+      'NI',
+      'NG',
+      'SD',
+      'SY',
+      'TZ',
+      'VE',
+      'VN',
+    ];
+    const result = countryData
+      ?.filter((country) => !excludedCountryCodes.includes(country?.code))
+      ?.map((country) => ({
+        value: country?.code,
+        label: `${country?.name} (${country?.code})`,
+      }));
     return result || [];
   }, [countryData]);
 

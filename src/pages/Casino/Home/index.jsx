@@ -140,7 +140,7 @@ const Home = () => {
           onGamePlayRedirect={onGamePlayRedirect}
           isLoggedIn={isLoggedIn}
         />
-        {games?.gameSubCategoryId === 56 && <ProvidersSliderSection />}
+        {(games?.gameSubCategoryId === 56 || games?.name?.en === 'Live Casino') && <ProvidersSliderSection />}
       </React.Fragment>
     ));
   }, [casinoGamesLoading, casinoGames?.rows, formattedGames, handleFavouriteGame, onGamePlayRedirect, isLoggedIn, t]);

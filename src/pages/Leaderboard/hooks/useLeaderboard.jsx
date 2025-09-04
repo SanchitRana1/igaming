@@ -145,14 +145,13 @@ const useLeaderboard = ({ leaderboardData }) => {
           default:
             val = '123';
         }
-        // console.log("val",val)
         obj[el?.col?.toLowerCase()] =
           el?.mapTo === 'user' ? (
             // || el?.mapTo === 'user'
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
                 {el?.mapTo === 'user' && !player?.profile_image ? (
-                  player?.profile_image ? (
+                  player?.profile_image || player?.vip_image_url ? (
                     <img
                       src={el?.mapTo === 'user' && player?.vip_image_url}
                       alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}

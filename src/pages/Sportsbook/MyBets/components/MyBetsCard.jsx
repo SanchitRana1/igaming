@@ -158,7 +158,9 @@ const MyBetsCard = ({
             </Typography>
             <Typography component="span" className="text-right text-highlight">
               {/* {transaction.possibleWinAmount} */}
-              {Number(totalOdd * transaction.stake).toFixed(9) || 0}
+              {transaction?.settlementStatus !== 'in_game'
+                ? Number(transaction?.creditAmount).toFixed(5) || 0
+                : Number(totalOdd * transaction.stake).toFixed(5) || 0}
               <Box className="currency-name-box">
                 <CurrencyName sx={{ height: 'unset', padding: '0' }} currencyCode={transaction?.currency} />
                 {/* <img src="https://nowpayments.io/images/coins/btc.svg" alt="Currency" /> */}

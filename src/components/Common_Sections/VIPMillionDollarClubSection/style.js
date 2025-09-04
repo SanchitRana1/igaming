@@ -114,7 +114,7 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
 
                 '.text-box': {
                   maxWidth: `100% !important`,
-                  padding: `${theme.spacing(2, 0)} !important`,
+                  padding: `${theme.spacing(2.5, 0)} !important`,
 
                   '.list-text-box': {
                     display: 'grid !important',
@@ -140,10 +140,10 @@ const VIPMillionDollarClubWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: `${theme.spacing(0, 1)} !important`,
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: `${theme.spacing(1, 0)} !important`,
+                  padding: `${theme.spacing(2, 0)} !important`,
                 },
 
                 '.img-box': {

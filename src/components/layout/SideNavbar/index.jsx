@@ -101,16 +101,26 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 className="btn-grp-box"
               >
                 <CustomButton
-                  buttonType={location.pathname.includes('/casino') ? 'secondary' : 'tertiary'}
+                  buttonType={location.pathname.includes('/casino') ? 'primary' : 'tertiary'}
                   // onClick={handleCasinoRedirection}
                   onClick={() => handleRouteClick('/casino')}
+                  sx={{
+                    backgroundImage: location.pathname.includes('/casino')
+                      ? 'url("../../../../public/assets/images/svg-images/btn-bg-img.svg") !important'
+                      : 'none',
+                  }}
                 >
                   Casino
                 </CustomButton>
                 <CustomButton
-                  buttonType={location.pathname.includes('/sportsbook') ? 'secondary' : 'tertiary'}
+                  buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
                   // onClick={handleSportRedirection}
                   onClick={() => handleRouteClick('/sportsbook')}
+                  sx={{
+                    backgroundImage: location.pathname.includes('/sportsbook')
+                      ? 'url("../../../../public/assets/images/svg-images/btn-bg-img.svg") !important'
+                      : 'none',
+                  }}
                 >
                   Sports
                 </CustomButton>
@@ -130,7 +140,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   className="list-item-box"
                 >
                   <Box component="li" className="list-item">
-                    <NavLink to="/casino" className="nav-link">
+                    <NavLink to="/casino" className="nav-link casino-sports-btn">
                       <CustomTooltip placement="right" title={t('casino')}>
                         <Box component="span" className="icon-box">
                           <CasinoIcon />
@@ -151,7 +161,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   </Box>
 
                   <Box component="li" className="list-item">
-                    <NavLink to="/sportsbook" className="nav-link">
+                    <NavLink to="/sportsbook" className="nav-link casino-sports-btn">
                       <CustomTooltip placement="right" title={t('sports')}>
                         <Box component="span" className="icon-box">
                           <SportsIcon />

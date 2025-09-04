@@ -142,7 +142,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {},
 
   [theme.breakpoints.down('md')]: {
-    padding: theme.spacing(2.5, 0, 1.5),
+    padding: theme.spacing(2.5, 0),
 
     '.title-text': {
       fontSize: theme.spacing(1.75),
@@ -150,7 +150,7 @@ const UserRankingCardWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('sm')]: {
-    padding: theme.spacing(1, 0),
+    padding: theme.spacing(2, 0),
 
     '.card-img-box': {
       width: theme.spacing(5),

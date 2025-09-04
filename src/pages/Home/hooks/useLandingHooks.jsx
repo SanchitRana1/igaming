@@ -22,7 +22,10 @@ const useLandingHooks = (t) => {
   const formattedGames = useMemo(
     () =>
       casinoGames?.rows
-        ?.filter((item) => [53, 56].includes(item.gameSubCategoryId))
+        ?.filter(
+          (item) =>
+            [53, 56].includes(item.gameSubCategoryId) || ['Betski Originals', 'Live Casino'].includes(item?.name?.en)
+        )
         ?.map((game) => ({
           ...game,
           subCategory: game?.name,

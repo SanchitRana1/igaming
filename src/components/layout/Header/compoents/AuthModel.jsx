@@ -29,7 +29,7 @@ const AuthModel = () => {
           <Typography variant="h1" className="dialog-title-text">
             {t('forgotPassword')}
           </Typography>
-        ) : modalContent === 'PinForm' ? (
+        ) : modalContent === 'PinForm' || modalContent === 'confirmPinForm' ? (
           <Typography variant="h1" className="dialog-title-text">
             {t('Verify Account')}
           </Typography>
@@ -64,7 +64,7 @@ const AuthModel = () => {
       {modalContent === 'Login' && <Login />}
       {modalContent === 'Register' && <Signup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
-      {modalContent === 'PinForm' && <PinForm />}
+      {modalContent === 'PinForm' || (modalContent === 'confirmPinForm' && <PinForm />)}
       {modalContent === 'Welcome' && <Welcome />}
       {modalContent === 'Deposit' && <DepositWithdraw handleClose={handleClose} />}
       {modalContent === 'DisplayInFiat' && <FiatCurrencyModal handleClose={handleClose} />}

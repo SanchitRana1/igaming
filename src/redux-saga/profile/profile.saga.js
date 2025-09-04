@@ -71,8 +71,15 @@ export function* updateProfileWorker(action) {
       yield put(fetchUserStart());
     }
   } catch (error) {
-    const firstErrorMessage = Object.values(error?.message || {})[0];
-    openWarningToaster({ message: firstErrorMessage || error.message });
+    let errorMessage;
+    if (typeof error?.message === 'string') {
+      errorMessage = error?.message;
+    } else if (error?.message && typeof error?.message === 'object') {
+      errorMessage = Object.values(error?.message)[0];
+    } else {
+      errorMessage = 'Something went wrong. Please try again.';
+    }
+    openWarningToaster({ message: errorMessage });
     yield put(updateProfileFailure({ error, type }));
   }
 }

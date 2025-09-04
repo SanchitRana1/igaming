@@ -9,7 +9,7 @@ const DividerLogo = () => {
     <DividerLogoWrapper className="divider-logo-wrapper">
       <Divider />
       <Box className="logo-img-box">
-        <img src="../../../../public/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
+        <img src="/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
       </Box>
       <Divider />
     </DividerLogoWrapper>

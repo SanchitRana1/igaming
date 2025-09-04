@@ -27,7 +27,7 @@ const TransferVIPStatusWrapper = styled(Box)(({ theme }) => ({
 
               '.text-box': {
                 maxWidth: `${theme.spacing(39.625)} !important`,
-                padding: `${theme.spacing(4, 0)} !important`,
+                padding: `${theme.spacing(2, 0)} !important`,
                 position: 'absolute !important',
                 top: '50% !important',
                 left: `${theme.spacing(2.875)} !important`,
@@ -132,7 +132,7 @@ const TransferVIPStatusWrapper = styled(Box)(({ theme }) => ({
 
                 '.text-box': {
                   maxWidth: '100% !important',
-                  padding: `${theme.spacing(2, 0)} !important`,
+                  padding: `${theme.spacing(2.5, 0)} !important`,
                   position: 'static !important',
                   left: 'unset !important',
                   transform: 'none !important',
@@ -159,10 +159,10 @@ const TransferVIPStatusWrapper = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: `${theme.spacing(0, 1)} !important`,
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.text-box': {
-                  padding: `${theme.spacing(1, 0)} !important`,
+                  padding: `${theme.spacing(2, 0)} !important`,
                 },
 
                 '.img-box': {
