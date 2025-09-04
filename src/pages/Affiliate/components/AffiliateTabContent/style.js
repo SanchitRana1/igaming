@@ -8,6 +8,8 @@ const AffiliateTabContentWrapper = styled(Box)(({ theme }) => ({
     '.link-share-box': {
       width: '100%',
       maxWidth: theme.spacing(33),
+      zIndex: 1,
+      position: 'relative',
 
       '.text-box': {
         width: '100%',
@@ -61,6 +63,7 @@ const AffiliateTabContentWrapper = styled(Box)(({ theme }) => ({
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
+      pointerEvents: 'none',
       filter: `drop-shadow(0px 4px 80px rgba(${theme.palette.secondary.mainOpacity}, 0.4))`,
       position: 'absolute',
       right: theme.spacing(3.75),
@@ -145,51 +148,51 @@ const AffiliateTabContentWrapper = styled(Box)(({ theme }) => ({
     '.landing-simple-banner-section': {
       '.landing-simple-banner-wrap': {
         '.landing-simple-banner-box': {
-          maxHeight: theme.spacing(32.875),
-          padding: theme.spacing(0, 2.5),
+          maxHeight: 'unset !important',
+          padding: `${theme.spacing(0, 2.5)} !important`,
 
           '.bg-img-box': {
-            height: '100%',
+            height: '100% !important',
           },
 
           '.text-box': {
-            padding: theme.spacing(3.75, 0, 3),
+            padding: `${theme.spacing(3.75, 0, 3)} !important`,
 
             '.list-text-wrap': {
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: theme.spacing(1.25),
+              width: '100% !important',
+              display: 'flex !important',
+              flexDirection: 'column !important',
+              gap: `${theme.spacing(1.25)} !important`,
 
               '.list-text-box': {
-                width: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: theme.spacing(0.5),
+                width: '100% !important',
+                display: 'flex !important',
+                flexDirection: 'column !important',
+                gap: `${theme.spacing(0.5)} !important`,
 
                 '.step-text': {
-                  color: theme.palette.secondary.main,
-                  fontSize: theme.spacing(1.25),
-                  fontWeight: 600,
-                  lineHeight: 1.4,
+                  color: `${theme.palette.secondary.main} !important`,
+                  fontSize: `${theme.spacing(1.25)} !important`,
+                  fontWeight: '600 !important',
+                  lineHeight: '1.4 !important',
                 },
 
                 '.para-text': {
-                  color: theme.palette.coolGrey.main,
-                  fontSize: theme.spacing(0.875),
-                  fontWeight: 500,
-                  lineHeight: 1.4,
+                  color: `${theme.palette.coolGrey.main} !important`,
+                  fontSize: `${theme.spacing(0.875)} !important`,
+                  fontWeight: '500 !important',
+                  lineHeight: '1.4 !important',
                 },
               },
             },
           },
 
           '.img-box': {
-            maxWidth: theme.spacing(21.75),
-            margin: 'auto',
+            maxWidth: `${theme.spacing(21.75)} !important`,
+            margin: 'auto !important',
 
             '.bg-circle': {
-              width: '100%',
+              width: '100% !important',
             },
           },
         },
@@ -235,6 +238,7 @@ const AffiliateTabContentWrapper = styled(Box)(({ theme }) => ({
 
       '.text-box': {
         width: '100%',
+        height: '100%',
         display: 'flex',
         alignItems: 'flex-start',
         flexDirection: 'column',
@@ -263,6 +267,11 @@ const AffiliateTabContentWrapper = styled(Box)(({ theme }) => ({
           fontWeight: 500,
           lineHeight: 1.4,
           padding: theme.spacing(0.75),
+          marginTop: 'auto',
+        },
+
+        button: {
+          marginTop: 'auto',
         },
       },
     },
@@ -460,19 +469,292 @@ const AffiliateTabContentWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  [theme.breakpoints.down('xl')]: {
+    '.link-share-wrap': {
+      '.img-box': {
+        right: theme.spacing(0),
+      },
+    },
+
+    '.affiliate-steps-grid-box': {
+      '--affiliate-steps-grid-gap': theme.spacing(1),
+    },
+  },
+
   [theme.breakpoints.down('lg')]: {
+    '.link-share-wrap': {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: theme.spacing(1),
+      margin: theme.spacing(1, 0),
+
+      '.link-share-box': {
+        maxWidth: theme.spacing(28),
+      },
+
+      '.img-box': {
+        maxWidth: theme.spacing(18),
+        aspectRatio: 'unset',
+        position: 'static',
+        right: 'unset',
+        bottom: 'unset',
+      },
+    },
+
+    '.affiliate-steps-grid-box': {
+      '--affiliate-steps-grid-gap': theme.spacing(0.75),
+    },
+
+    '.affiliate-step-card': {
+      padding: theme.spacing(0.75, 1),
+
+      '.text-box': {
+        '.affiliate-step-label-text': {
+          fontSize: theme.spacing(0.75),
+        },
+
+        '.affiliate-step-text': {
+          fontSize: theme.spacing(1),
+        },
+      },
+    },
+
+    '.landing-simple-banner-wrapper': {
+      '.landing-simple-banner-section': {
+        '.landing-simple-banner-wrap': {
+          '.landing-simple-banner-box': {
+            padding: `${theme.spacing(0, 2)} !important`,
+
+            '.text-box': {
+              padding: `${theme.spacing(2, 0)} !important`,
+            },
+          },
+        },
+      },
+    },
+
+    '.affiliate-details-grid-box': {
+      '--affiliate-details-grid-gap': theme.spacing(1),
+    },
+
+    '.affiliate-details-box': {
+      '.affiliate-details-card': {
+        alignItems: 'center',
+        flexDirection: 'column',
+        gap: theme.spacing(1),
+        padding: theme.spacing(1.25),
+
+        '.img-box': {
+          width: theme.spacing(4),
+          minWidth: theme.spacing(4),
+          height: theme.spacing(4),
+        },
+
+        '.text-box': {
+          alignItems: 'center',
+          flexDirection: 'column',
+
+          '.title-text': {
+            fontSize: theme.spacing(1.25),
+            textAlign: 'center',
+          },
+
+          '.para-text': {
+            textAlign: 'center',
+          },
+        },
+      },
+    },
+
     '.affiliate-details-box, .faq-wrapper': {
       margin: theme.spacing(2.5, 0),
     },
   },
 
   [theme.breakpoints.down('md')]: {
+    '.link-share-wrap': {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: theme.spacing(1),
+      margin: theme.spacing(1, 0),
+
+      '.link-share-box': {
+        maxWidth: '100%',
+
+        '.text-box': {
+          gap: theme.spacing(0.5),
+
+          '.title-text': {
+            fontSize: theme.spacing(2),
+          },
+        },
+      },
+
+      '.img-box': {
+        maxWidth: theme.spacing(12),
+      },
+    },
+
+    '.affiliate-steps-grid-box': {
+      '--affiliate-steps-grid-gap': theme.spacing(0.5),
+    },
+
+    '.landing-simple-banner-wrapper': {
+      '.landing-simple-banner-section': {
+        '.landing-simple-banner-wrap': {
+          '.landing-simple-banner-box': {
+            flexDirection: 'column-reverse !important',
+            padding: `${theme.spacing(0, 1.5)} !important`,
+
+            '.text-box': {
+              maxWidth: '100% !important',
+              padding: `${theme.spacing(2.5, 0)} !important`,
+
+              '.title-text': {
+                fontSize: `${theme.spacing(1.25)} !important`,
+              },
+
+              '.list-text-wrap': {
+                gap: `${theme.spacing(0.75)} !important`,
+
+                '.list-text-box': {
+                  gap: `${theme.spacing(0.25)} !important`,
+
+                  '.step-text': {
+                    fontSize: `${theme.spacing(1)} !important`,
+                  },
+                },
+              },
+            },
+
+            '.img-box': {
+              maxWidth: '50% !important',
+              paddingTop: `${theme.spacing(2.5)} !important`,
+            },
+          },
+        },
+      },
+    },
+
     '.affiliate-details-box, .faq-wrapper': {
       margin: theme.spacing(2, 0),
     },
+
+    '.affiliate-earnings-claimed-card': {
+      flexDirection: 'column',
+
+      button: {
+        width: '100%',
+      },
+    },
   },
 
-  [theme.breakpoints.down('sm')]: {},
+  [theme.breakpoints.down('sm')]: {
+    '.link-share-wrap': {
+      flexDirection: 'column-reverse',
+      gap: theme.spacing(0),
+      margin: theme.spacing(1, 0, 2),
+
+      '.link-share-box': {
+        '.text-box': {
+          '.title-text': {
+            fontSize: theme.spacing(1.25),
+          },
+        },
+      },
+    },
+
+    '.affiliate-steps-grid-box': {
+      '--affiliate-steps-grid-gap': theme.spacing(0.25),
+    },
+
+    '.affiliate-step-card': {
+      '.text-box': {
+        paddingLeft: theme.spacing(0.5),
+      },
+
+      '.icon-box': {
+        width: theme.spacing(1.5),
+        minWidth: theme.spacing(1.5),
+        height: theme.spacing(1.5),
+      },
+    },
+
+    '.landing-simple-banner-wrapper': {
+      '.landing-simple-banner-section': {
+        '.landing-simple-banner-wrap': {
+          '.landing-simple-banner-box': {
+            flexDirection: 'column-reverse !important',
+            padding: `${theme.spacing(0, 1.5)} !important`,
+
+            '.text-box': {
+              padding: `${theme.spacing(2, 0)} !important`,
+
+              '.title-text': {
+                fontSize: `${theme.spacing(1.25)} !important`,
+              },
+            },
+
+            '.img-box': {
+              paddingTop: `${theme.spacing(2)} !important`,
+            },
+          },
+        },
+      },
+    },
+
+    '.affiliate-details-grid-box': {
+      '--affiliate-details-grid-number': 1,
+    },
+
+    '.affiliate-campaigns-box': {
+      '.MuiAccordion-root': {
+        '.accordion-body': {
+          '.campaigns-content-wrap': {
+            gap: theme.spacing(1),
+            padding: theme.spacing(0, 0.25),
+
+            '.campaigns-content-box': {
+              '.text-box': {
+                '.text': {
+                  fontSize: theme.spacing(1),
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+
+    '.affiliate-earnings-claimed-grid-box': {
+      '--affiliate-earnings-claimed-grid-number': 1,
+    },
+
+    '.affiliate-earnings-claimed-card': {
+      flexDirection: 'row',
+      padding: theme.spacing(1, 1.25),
+
+      button: {
+        width: 'fit-content',
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.affiliate-steps-grid-box': {
+      '--affiliate-steps-grid-number': 1,
+    },
+
+    '.affiliate-earnings-claimed-card': {
+      flexDirection: 'column',
+
+      button: {
+        width: '100%',
+      },
+    },
+  },
 }));
 
 export default AffiliateTabContentWrapper;

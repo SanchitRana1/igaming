@@ -13,9 +13,11 @@ const CreateCampaignModal = () => {
 
   return (
     <CreateCampaignModalWrapper className="create-campaign-modal-wrapper">
-      <CustomButton buttonType="primary" onClick={handleOpen}>
-        Create Campaign
-      </CustomButton>
+      <Box className="modal-btn-box">
+        <CustomButton buttonType="primary" onClick={handleOpen}>
+          Create Campaign
+        </CustomButton>
+      </Box>
 
       <CustomModalDialog open={open} onClose={handleClose} fullWidth maxWidth="xs" dialogTitleContent="Create Campaign">
         <CreateCampaignModalWrapper>
