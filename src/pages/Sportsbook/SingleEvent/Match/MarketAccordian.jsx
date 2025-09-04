@@ -32,7 +32,7 @@ const MarketAccordian = ({
     return null;
   }
   if (LockStatus) {
-    return isMarketActive ? (
+    return (
       <CustomAccordion
         key={panelId}
         panelId={panelId}
@@ -52,7 +52,7 @@ const MarketAccordian = ({
           />
         }
       />
-    ) : null;
+    );
   }
   return (
     <CustomAccordion
