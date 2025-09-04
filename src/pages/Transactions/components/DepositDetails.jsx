@@ -24,6 +24,7 @@ import CustomTextField from '../../../components/Common_UI/CustomTextField/Custo
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import { TransactionWrapper } from '../../style';
+import { BET_STANDARD_SETTLEMENT_CODES } from '../constant/index';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -114,7 +115,9 @@ const DepositDetails = ({
                   </ListItemIcon>
                   <ListItemText
                     primary={capitalizeFirstLetter(
-                      type.value === 'casino' ? transaction?.gameName?.en : transaction?.status
+                      type.value === 'casino'
+                        ? transaction?.gameName?.en
+                        : BET_STANDARD_SETTLEMENT_CODES[transaction?.status] || transaction?.status
                     )}
                     secondary={
                       <>

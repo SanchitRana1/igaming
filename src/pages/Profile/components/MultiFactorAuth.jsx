@@ -4,30 +4,58 @@ import { toggleTwoFactorSettingStart } from '../../../redux-saga/twoFactorSettin
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import MultiFactorAuthWrapper from './style';
-// import { setModalContent, setOpenAuthPopup } from '../../../redux-saga/auth/auth.redux';
+import {
+  setModalContent,
+  setOpenAuthPopup,
+  setVerificationDetails,
+  resendOTPStart,
+} from '../../../redux-saga/auth/auth.redux';
 
 const MultiFactorAuth = () => {
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
+  const { success: authSuccess } = useSelector((state) => state.auth);
+  const { success: twoFactorSuccess } = useSelector((state) => state.twoFactorAuthSetting);
 
   // ✅ Local state for instant UI update
   const [isTwoFactor, setIsTwoFactor] = useState(userData?.isTwoFactor || false);
-  // const [isPinModalOpen, setIsPinModalOpen] = useState(false)
+  const [pendingToggleValue, setPendingToggleValue] = useState(null);
 
   // ✅ Sync local state when Redux userData changes
   useEffect(() => {
     setIsTwoFactor(userData?.isTwoFactor || false);
   }, [userData]);
+  useEffect(() => {
+    if (authSuccess === 'VERIFICATION_SUCCESS' && pendingToggleValue !== null) {
+      dispatch(toggleTwoFactorSettingStart({ isTwoFactor: pendingToggleValue }));
+    }
+  }, [authSuccess, pendingToggleValue, dispatch]);
+
+  useEffect(() => {
+    if (twoFactorSuccess && pendingToggleValue !== null) {
+      setIsTwoFactor(pendingToggleValue);
+      setPendingToggleValue(null);
+    }
+  }, [twoFactorSuccess, pendingToggleValue]);
+
+  const sendOtpFor2FA = (newValue) => {
+    setPendingToggleValue(newValue);
+
+    dispatch(
+      setVerificationDetails({
+        message: 'Please enter the OTP sent to your email',
+        verificationDetails: { userId: userData?.id },
+      })
+    );
+    dispatch(setModalContent('confirmPinForm'));
+    dispatch(setOpenAuthPopup(true));
+    dispatch(resendOTPStart({ userId: userData?.id }));
+  };
 
   const toggleTwoFactor = (e) => {
-    const newValue = e.target.checked;
-    setIsTwoFactor(newValue);
-    // if (!newValue) {
-    //   dispatch(setModalContent('PinForm'))
-    //   dispatch(setOpenAuthPopup(true))
-    // } else {
-    dispatch(toggleTwoFactorSettingStart({ isTwoFactor: newValue }));
-    // }
+    e.preventDefault();
+    const newValue = !isTwoFactor;
+    sendOtpFor2FA(newValue);
   };
 
   return (
