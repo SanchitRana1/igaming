@@ -68,7 +68,38 @@ const AffiliateWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     '.affiliate-page-wrap': {
       '.affiliate-section': {
-        '.affiliate-wrap': {},
+        '.affiliate-wrap': {
+          '.heading-text-box': {
+            '.logo-box': {
+              maxWidth: theme.spacing(4.188),
+            },
+
+            '.heading-text': {
+              fontSize: theme.spacing(1.25),
+            },
+          },
+
+          '.tabs-wrapper': {
+            '.tabs-box': {
+              '.MuiTabs-root': {
+                width: '100%',
+
+                '.MuiButtonBase-root.MuiTab-root': {
+                  flexGrow: 1,
+                },
+              },
+
+              '.tabs-nav-box': {
+                alignItems: 'flex-start',
+                flexDirection: 'column',
+
+                '.tabs-sub-content-box': {
+                  width: '100%',
+                },
+              },
+            },
+          },
+        },
       },
     },
   },

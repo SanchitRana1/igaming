@@ -49,6 +49,10 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(0.25),
 
         button: {
+          backgroundRepeat: 'no-repeat !important',
+          backgroundSize: 'cover !important',
+          backgroundPosition: 'center !important',
+          border: '0 !important',
           padding: `${theme.spacing(0.5, 0.75)} !important`,
 
           '&.active': {
@@ -148,15 +152,33 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               transition: '500ms all ease-in-out',
             },
 
+            '&.casino-sports-btn': {
+              backgroundColor: 'transparent !important',
+              backgroundImage: 'none !important',
+              backgroundRepeat: 'no-repeat !important',
+              backgroundSize: 'cover !important',
+              backgroundPosition: 'center !important',
+            },
+
             // '&:hover': {
             //   '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
             //   '--nav-link-color': 'var(--list-text-color-hover)',
             // },
 
-            // '&.active': {
-            //   '--list-item-box-bg-color': 'var(--list-bg-color-active)',
-            //   '--nav-link-color': 'var(--list-text-color-active)',
-            // },
+            '&.active': {
+              '--list-item-box-bg-color': 'var(--list-bg-color-active)',
+              '--nav-link-color': 'var(--list-text-color-active)',
+
+              '&.casino-sports-btn': {
+                backgroundImage: 'url("../../../../public/assets/images/svg-images/btn-bg-img.svg") !important',
+
+                '.icon-box': {
+                  svg: {
+                    fill: theme.palette.white.main,
+                  },
+                },
+              },
+            },
           },
 
           '.MuiAccordion-root.accordion': {
