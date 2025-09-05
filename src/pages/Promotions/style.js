@@ -24,25 +24,25 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
           margin: `${theme.spacing(2)} auto`,
 
           '.promotion-card': {
-            flexDirection: 'row',
-            gap: theme.spacing(2),
+            flexDirection: 'row !important',
+            gap: `${theme.spacing(2)} !important`,
 
             '.promotion-card-body': {
-              '--img-width': theme.spacing(15.75),
+              '--img-width': `${theme.spacing(15.75)} !important`,
 
               '.img-wrap': {
                 '.img-box': {
-                  width: '100%',
+                  width: '100% !important',
                 },
               },
 
               '.body-text-box': {
                 '.title-text': {
-                  fontSize: theme.spacing(2.5),
+                  fontSize: `${theme.spacing(2.5)} !important`,
                 },
 
                 '.subtitle-text': {
-                  fontSize: theme.spacing(1.5),
+                  fontSize: `${theme.spacing(1.5)} !important`,
                 },
               },
             },
@@ -50,7 +50,11 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
             '.promotion-card-footer': {
               '.footer-text-box': {
                 '.title-text': {
-                  fontSize: theme.spacing(1.75),
+                  fontSize: `${theme.spacing(1.75)} !important`,
+                },
+
+                '.para-text, .date-time-text, .level-chip': {
+                  fontSize: `${theme.spacing(1)} !important`,
                 },
               },
             },
@@ -62,10 +66,12 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
 
           '.promotions-grid-box': {
             '--promotions-grid-number': 3,
-            '--promotions-grid-gap': theme.spacing(2),
+            '--promotions-grid-gap-column': theme.spacing(2),
+            '--promotions-grid-gap-row': theme.spacing(2),
             display: 'grid',
             gridTemplateColumns: 'repeat(var(--promotions-grid-number), 1fr)',
-            gap: 'var(--promotions-grid-gap)',
+            columnGap: 'var(--promotions-grid-gap-column)',
+            rowGap: 'var(--promotions-grid-gap-row)',
           },
         },
       },
@@ -86,7 +92,8 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
           '.promotions-grid-wrap': {
             '.promotions-grid-box': {
               '--promotions-grid-number': 3,
-              '--promotions-grid-gap': theme.spacing(1),
+              '--promotions-grid-gap-column': theme.spacing(1),
+              '--promotions-grid-gap-row': theme.spacing(1),
             },
           },
         },
@@ -101,7 +108,8 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
           '.promotions-grid-wrap': {
             '.promotions-grid-box': {
               '--promotions-grid-number': 3,
-              '--promotions-grid-gap': theme.spacing(1),
+              '--promotions-grid-gap-column': theme.spacing(0.75),
+              '--promotions-grid-gap-row': theme.spacing(1.5),
             },
           },
         },
@@ -113,10 +121,23 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
     '.promotions-page-wrap': {
       '.promotions-section': {
         '.promotions-wrap': {
+          '.tabs-wrapper': {
+            '.tabs-box': {
+              '.MuiTabs-root': {
+                width: '100%',
+
+                '.MuiButtonBase-root.MuiTab-root': {
+                  flexGrow: 1,
+                },
+              },
+            },
+          },
+
           '.promotions-grid-wrap': {
             '.promotions-grid-box': {
               '--promotions-grid-number': 3,
-              '--promotions-grid-gap': theme.spacing(1),
+              '--promotions-grid-gap-column': theme.spacing(0.75),
+              '--promotions-grid-gap-row': theme.spacing(1.5),
             },
           },
         },
@@ -128,10 +149,34 @@ const PromotionsWrapper = styled(Box)(({ theme }) => ({
     '.promotions-page-wrap': {
       '.promotions-section': {
         '.promotions-wrap': {
+          '.promotion-main-card-box': {
+            '.promotion-card': {
+              flexDirection: 'column !important',
+              gap: `${theme.spacing(1)} !important`,
+
+              '.promotion-card-body': {
+                '--img-width': '100% !important',
+              },
+
+              '.promotion-card-footer': {
+                '.footer-text-box': {
+                  '.title-text': {
+                    fontSize: `${theme.spacing(1.25)} !important`,
+                  },
+
+                  '.para-text, .date-time-text, .level-chip': {
+                    fontSize: `${theme.spacing(0.875)} !important`,
+                  },
+                },
+              },
+            },
+          },
+
           '.promotions-grid-wrap': {
             '.promotions-grid-box': {
-              '--promotions-grid-number': 1,
-              '--promotions-grid-gap': theme.spacing(1),
+              '--promotions-grid-number': 2,
+              '--promotions-grid-gap-column': theme.spacing(0.75),
+              '--promotions-grid-gap-row': theme.spacing(1.5),
             },
           },
         },

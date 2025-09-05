@@ -9,6 +9,7 @@ const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexWrap: 'wrap',
     gap: theme.spacing(1.25),
     padding: theme.spacing(1.5, 2),
 
@@ -87,6 +88,17 @@ const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
                     height: 'inherit',
                   },
                 },
+              },
+            },
+          },
+
+          '.game-cell': {
+            alignItems: 'center',
+
+            '.img-box': {
+              img: {
+                width: 'var(--rank-icon-width)',
+                height: 'var(--rank-icon-width)',
               },
             },
           },

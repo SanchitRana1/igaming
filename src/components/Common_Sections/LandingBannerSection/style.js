@@ -38,6 +38,12 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
           },
         },
 
+        '.ranking-progress-card-wrapper': {
+          '.ranking-progress-card': {
+            boxShadow: `0px 0px 86.9px 0px rgba(${theme.palette.primary.mainOpacity}, 0.5)`,
+          },
+        },
+
         '.card-wrap': {
           width: '100%',
           maxWidth: theme.spacing(40),
