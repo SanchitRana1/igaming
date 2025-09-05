@@ -22,13 +22,13 @@ const PromotionCard = ({
   return (
     <PromotionCardWrapper className="promotion-card" onClick={() => handleClick(slugUrl)}>
       <Box className="promotion-card-body" sx={{ backgroundImage: `url(${cardBgImg})` }}>
-        <Box className="img-wrap" sx={{ filter: `${imgGlow} !important` }}>
-          <Box className="img-box">
-            {promotionImgSrc && (
+        {promotionImgSrc && (
+          <Box className="img-wrap" sx={{ filter: `${imgGlow} !important` }}>
+            <Box className="img-box">
               <img src={promotionImgSrc} alt="Thumbnail" style={{ transform: `scale(${imgScale})` }} />
-            )}
+            </Box>
           </Box>
-        </Box>
+        )}
 
         <Box className="body-text-box">
           {titleTextBody && (

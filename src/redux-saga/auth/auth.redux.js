@@ -31,6 +31,7 @@ const initialState = {
   codeVerificationLoading: false,
   codeVerificationSuccess: false,
   verificationDetails: null,
+  verificationContext: 'login',
 };
 
 const authenticationSlice = createSlice({
@@ -175,15 +176,21 @@ const authenticationSlice = createSlice({
       resetForgetPasswordLoader: false,
       resetForgetPasswordData: action.payload,
     }),
-    codeVerificationStart: (state) => {
+    codeVerificationStart: (state, action) => {
       state.codeVerificationLoading = true;
       state.success = initialState.success;
       state.error = initialState.error;
+      state.verificationContext = action.payload?.context || 'login';
     },
-    codeVerificationSuccess: (state) => {
+    codeVerificationSuccess: (state, action) => {
       sessionStorage.setItem('pin_form_active', '2');
       state.codeVerificationLoading = false;
       state.success = 'VERIFICATION_SUCCESS';
+      state.isLoggedIn = true;
+      state.openAuthPopUp = false;
+      if (action?.payload) {
+        state.loginData = action.payload;
+      }
     },
     codeVerificationFailure: (state) => {
       state.codeVerificationLoading = false;
@@ -209,6 +216,9 @@ const authenticationSlice = createSlice({
     setVerificationDetails: (state, action) => {
       state.verificationMessage = action?.payload?.message;
       state.verificationDetails = action?.payload?.verificationDetails;
+    },
+    resetAuthSuccess: (state) => {
+      state.success = initialState.success;
     },
   },
 });
@@ -268,6 +278,7 @@ export const {
   resendOTPStart,
   resendOTPFailure,
   resendOTPSuccess,
+  resetAuthSuccess,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;
