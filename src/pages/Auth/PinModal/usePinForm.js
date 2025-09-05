@@ -10,8 +10,14 @@ const usePinForm = (pinEle) => {
   const pinLength = 6;
   const countdownLength = 60;
   const otpExpirationTime = 900;
-  const { verificationMessage, verificationDetails, codeVerificationLoading, resendOTPLoading, resendOTPSuccess } =
-    useSelector((state) => state.auth);
+  const {
+    verificationMessage,
+    verificationDetails,
+    codeVerificationLoading,
+    resendOTPLoading,
+    resendOTPSuccess,
+    modalContent,
+  } = useSelector((state) => state.auth);
   const [pin, setPin] = useState('');
   const [index, setIndex] = useState(0);
   const [resendDisabled, setResendDisabled] = useState(false);
@@ -52,11 +58,13 @@ const usePinForm = (pinEle) => {
       return;
     }
     if (pin?.length === pinLength) {
+      const context = modalContent === 'confirmPinForm' ? 'twoFactor' : 'login';
       dispatch(
         codeVerificationStart({
           // userId: verificationDetails?.userId,
           // code: pin,
           otpCode: Number(pin),
+          context,
         })
       );
     } else {

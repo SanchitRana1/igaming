@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { toggleTwoFactorSettingStart } from '../../../redux-saga/twoFactorSetting/setting.redux';
+import { toggleTwoFactorSettingStart, resetTwoFactorState } from '../../../redux-saga/twoFactorSetting/setting.redux';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
 import MultiFactorAuthWrapper from './style';
@@ -9,6 +9,7 @@ import {
   setOpenAuthPopup,
   setVerificationDetails,
   resendOTPStart,
+  resetAuthSuccess,
 } from '../../../redux-saga/auth/auth.redux';
 
 const MultiFactorAuth = () => {
@@ -28,6 +29,7 @@ const MultiFactorAuth = () => {
   useEffect(() => {
     if (authSuccess === 'VERIFICATION_SUCCESS' && pendingToggleValue !== null) {
       dispatch(toggleTwoFactorSettingStart({ isTwoFactor: pendingToggleValue }));
+      dispatch(resetAuthSuccess());
     }
   }, [authSuccess, pendingToggleValue, dispatch]);
 
@@ -35,10 +37,21 @@ const MultiFactorAuth = () => {
     if (twoFactorSuccess && pendingToggleValue !== null) {
       setIsTwoFactor(pendingToggleValue);
       setPendingToggleValue(null);
+      dispatch(resetTwoFactorState());
     }
-  }, [twoFactorSuccess, pendingToggleValue]);
+  }, [twoFactorSuccess, pendingToggleValue, dispatch]);
+  useEffect(
+    () => () => {
+      dispatch(resetAuthSuccess());
+      dispatch(resetTwoFactorState());
+    },
+    [dispatch]
+  );
 
   const sendOtpFor2FA = (newValue) => {
+    dispatch(resetAuthSuccess());
+    dispatch(resetTwoFactorState());
+
     setPendingToggleValue(newValue);
 
     dispatch(
@@ -54,6 +67,10 @@ const MultiFactorAuth = () => {
 
   const toggleTwoFactor = (e) => {
     e.preventDefault();
+    if (pendingToggleValue !== null) {
+      return;
+    }
+
     const newValue = !isTwoFactor;
     sendOtpFor2FA(newValue);
   };
@@ -66,10 +83,11 @@ const MultiFactorAuth = () => {
       <MultiFactorAuthWrapper>
         <CustomTextField
           inputType="switchField"
-          switchLabel={`Two-Factor Authentication: ${isTwoFactor ? 'ON' : 'OFF'}`}
+          switchLabel={`Two-Factor Authentication: ${isTwoFactor ? 'ON' : 'OFF'}${pendingToggleValue !== null ? ' (Pending verification...)' : ''}`}
           onChange={toggleTwoFactor}
           switchChecked={isTwoFactor}
           labelPlacement="bottom"
+          disabled={pendingToggleValue !== null}
         />
       </MultiFactorAuthWrapper>
     </AccountContentCard>

@@ -36,6 +36,7 @@ import {
   sendVerifyEmailSuccess,
   sendVerifyEmailFailure,
   codeVerificationFailure,
+  codeVerificationSuccess,
   resendOTPSuccess,
   resendOTPFailure,
   resendOTPStart,
@@ -242,8 +243,12 @@ function* codeVerificationWorker(action) {
   try {
     const result = yield codeVerificationService(action.payload);
     if (result) {
-      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
-      yield put(loginSuccess(result?.user));
+      const context = action.payload?.context || 'login';
+      if (context === 'login') {
+        openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      }
+
+      yield put(codeVerificationSuccess(result?.user));
       yield put(setModalContent(''));
       yield put(setOpenAuthPopup(false));
     }
