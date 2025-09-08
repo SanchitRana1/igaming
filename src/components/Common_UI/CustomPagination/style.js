@@ -8,6 +8,8 @@ const PaginationWrapper = styled(Box)(({ theme }) => ({
 
   '.MuiPagination-root': {
     '.MuiPagination-ul': {
+      gap: theme.spacing(0.25),
+
       li: {
         '.MuiPaginationItem-root': {
           minWidth: theme.spacing(2),
@@ -23,7 +25,7 @@ const PaginationWrapper = styled(Box)(({ theme }) => ({
           justifyContent: 'center',
           alignItems: 'center',
           padding: theme.spacing(0, 0.375),
-          margin: theme.spacing(0, 0.125),
+          margin: theme.spacing(0),
           transition: '200ms all ease-in-out',
 
           '&:hover': {

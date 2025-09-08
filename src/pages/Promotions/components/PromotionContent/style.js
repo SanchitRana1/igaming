@@ -71,56 +71,60 @@ const PromotionContentWrapper = styled(Box)(({ theme }) => ({
               },
             },
 
-            '.inner-text-box': {
+            '.inner-text-wrap': {
               width: '100%',
-              display: 'flex',
-              alignItems: 'flex-start',
-              flexDirection: 'column',
-              gap: theme.spacing(0.5),
-              padding: theme.spacing(1, 0),
 
-              '&:not(:last-child)': {
-                borderBottom: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.2)`,
-              },
-
-              '.inner-title-text': {
-                color: theme.palette.secondary.main,
-                fontSize: theme.spacing(1.25),
-                fontWeight: 600,
-                lineHeight: 1.4,
+              '.inner-text-box': {
+                width: '100%',
                 display: 'flex',
-                justifyContent: 'flex-start',
                 alignItems: 'flex-start',
-                gap: theme.spacing(0.75),
+                flexDirection: 'column',
+                gap: theme.spacing(0.5),
+                padding: theme.spacing(1, 0),
 
-                '.icon-box': {
-                  width: theme.spacing(1.5),
-                  minWidth: theme.spacing(1.5),
-                  height: theme.spacing(1.5),
+                '&:not(:last-child)': {
+                  borderBottom: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.2)`,
+                },
+
+                '.inner-title-text': {
+                  color: theme.palette.secondary.main,
+                  fontSize: theme.spacing(1.25),
+                  fontWeight: 600,
+                  lineHeight: 1.4,
                   display: 'flex',
-                  justifyContent: 'center',
+                  justifyContent: 'flex-start',
                   alignItems: 'center',
+                  gap: theme.spacing(0.75),
 
-                  svg: {
-                    width: 'inherit',
-                    height: 'inherit',
-                    fill: theme.palette.secondary.main,
+                  '.icon-box': {
+                    width: theme.spacing(1.5),
+                    minWidth: theme.spacing(1.5),
+                    height: theme.spacing(1.5),
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+
+                    svg: {
+                      width: 'inherit',
+                      height: 'inherit',
+                      fill: theme.palette.secondary.main,
+                    },
+                  },
+
+                  '.MuiTypography-root': {
+                    color: 'inherit',
+                    fontSize: 'inherit',
+                    fontWeight: 'inherit',
+                    lineHeight: 'inherit',
                   },
                 },
 
-                '.MuiTypography-root': {
-                  color: 'inherit',
-                  fontSize: 'inherit',
-                  fontWeight: 'inherit',
-                  lineHeight: 'inherit',
+                '.inner-para-text': {
+                  color: theme.palette.coolGrey.main,
+                  fontSize: theme.spacing(0.875),
+                  fontWeight: 500,
+                  lineHeight: 1.4,
                 },
-              },
-
-              '.inner-para-text': {
-                color: theme.palette.coolGrey.main,
-                fontSize: theme.spacing(0.875),
-                fontWeight: 500,
-                lineHeight: 1.4,
               },
             },
           },
@@ -157,7 +161,44 @@ const PromotionContentWrapper = styled(Box)(({ theme }) => ({
     '.promotions-content-page-wrap': {
       '.promotion-content-section': {
         '.promotion-content-wrap': {
-          '.promotion-content-box': {},
+          '.promotion-content-box': {
+            '.promotion-details-box': {
+              '.text-box': {
+                margin: theme.spacing(1, 0),
+
+                '.title-text': {
+                  fontSize: theme.spacing(1.25),
+                },
+
+                '.date-time-text': {
+                  fontSize: theme.spacing(0.75),
+                },
+
+                '.live-label': {
+                  minHeight: theme.spacing(1.25),
+                  fontSize: theme.spacing(0.625),
+                  padding: theme.spacing(0.25, 0.375),
+                },
+
+                '.inner-text-wrap': {
+                  '.inner-text-box': {
+                    padding: theme.spacing(0.75, 0),
+
+                    '.inner-title-text': {
+                      fontSize: theme.spacing(1),
+                      gap: theme.spacing(0.5),
+
+                      '.icon-box': {
+                        width: theme.spacing(1.125),
+                        minWidth: theme.spacing(1.125),
+                        height: theme.spacing(1.125),
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       },
     },

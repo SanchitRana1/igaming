@@ -18,7 +18,7 @@ const FAQSection = ({ headingText, faqAccordionData = [] }) => {
     <FAQWrapper className="faq-wrapper">
       <Box className="faq-section">
         <Box className="faq-wrap">
-          <CustomHeading headingText={headingText} />
+          {headingText && <CustomHeading headingText={headingText} />}
 
           <Box className="faq-box">
             {faqAccordionData.map(({ id, title, content }) => (

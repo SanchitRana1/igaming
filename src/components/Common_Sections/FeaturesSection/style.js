@@ -11,11 +11,11 @@ const FeaturesWrapper = styled(Box)(({ theme }) => ({
     '.features-wrap': {
       '.features-cards-grid': {
         '--features-cards-grid-columns': '12',
-        '--features-cards-grid-rows': '2',
+        '--features-cards-grid-rows': 'auto',
         '--features-cards-grid-gap': theme.spacing(0.5),
         display: 'grid',
         gridTemplateColumns: 'repeat(var(--features-cards-grid-columns), 1fr)',
-        gridTemplateRows: 'repeat(var(--features-cards-grid-rows), 1fr)',
+        gridTemplateRows: 'var(--features-cards-grid-rows)',
         gap: 'var(--features-cards-grid-gap)',
 
         '.feature-card:nth-child(1)': {
@@ -106,42 +106,7 @@ const FeaturesWrapper = styled(Box)(({ theme }) => ({
     margin: `${theme.spacing(2.5, 0)}`,
 
     '.features-section': {
-      '.features-wrap': {
-        '.features-cards-grid': {
-          '--features-cards-grid-rows': '3',
-
-          '.feature-card:nth-child(1)': {
-            gridColumn: 'span 6 / span 6',
-            gridRow: 'span 1 / span 1',
-          },
-
-          '.feature-card:nth-child(2)': {
-            gridColumn: 'span 6 / span 6',
-            gridRow: 'span 1 / span 1',
-            gridColumnStart: '7',
-          },
-
-          '.feature-card:nth-child(3)': {
-            gridColumn: 'span 6 / span 6',
-            gridRowStart: '2',
-          },
-
-          '.feature-card:nth-child(4)': {
-            gridColumn: 'span 6 / span 6',
-            gridRowStart: '2',
-          },
-
-          '.feature-card:nth-child(5)': {
-            gridColumn: 'span 6 / span 6',
-            gridRowStart: '3',
-          },
-
-          '.feature-card:nth-child(6)': {
-            gridColumn: 'span 6 / span 6',
-            gridRowStart: '3',
-          },
-        },
-      },
+      '.features-wrap': {},
     },
   },
 
@@ -157,11 +122,24 @@ const FeaturesWrapper = styled(Box)(({ theme }) => ({
     '.features-section': {
       '.features-wrap': {
         '.features-cards-grid': {
-          '--features-cards-grid-rows': '6',
-
           '.feature-card': {
             '&:nth-child(1), &:nth-child(2), &:nth-child(3), &:nth-child(4), &:nth-child(5), &:nth-child(6)': {
-              gridColumn: 'span 12 / span 12',
+              gridColumn: 'span 6 / span 6',
+              gridRow: 'span 1 / span 1',
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.features-section': {
+      '.features-wrap': {
+        '.features-cards-grid': {
+          '.feature-card': {
+            '&:nth-child(1), &:nth-child(2), &:nth-child(3), &:nth-child(4), &:nth-child(5), &:nth-child(6)': {
+              gridColumn: 'span 6 / span 6',
               gridRow: 'span 1 / span 1',
             },
           },

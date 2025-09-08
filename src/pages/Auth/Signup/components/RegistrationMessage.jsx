@@ -1,5 +1,5 @@
 import React from 'react';
-import { Stack, Typography, Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
@@ -15,15 +15,19 @@ const RegistrationMessage = () => {
   };
   return (
     <AuthFormWrapper>
-      <Stack sx={{ textAlign: 'center' }}>
-        <Typography sx={{ color: '#4CAF50', fontSize: '1.5rem' }}>{t('youHaveRegisteredSuccessfully')}</Typography>
-        <Typography sx={{ color: '#fff' }}>{t('verifyEmailBeforeLogin')}</Typography>
-        <Box mt={3}>
+      <Box className="text-box">
+        <Typography variant="h5" className="title-text">
+          {t('youHaveRegisteredSuccessfully')}
+        </Typography>
+        <Typography component="p" className="para-text">
+          {t('verifyEmailBeforeLogin')}
+        </Typography>
+        <Box className="btn-box">
           <CustomButton buttonType="primary" fullWidth onClick={handleModel}>
             {t('ok')}
           </CustomButton>
         </Box>
-      </Stack>
+      </Box>
     </AuthFormWrapper>
   );
 };
