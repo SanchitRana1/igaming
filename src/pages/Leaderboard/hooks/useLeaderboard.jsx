@@ -1,11 +1,7 @@
 /* eslint-disable array-bracket-spacing */
 /* eslint-disable computed-property-spacing */
 /* eslint-disable template-curly-spacing */
-import {
-  Box,
-  Typography,
-  //  useMediaQuery, useTheme
-} from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 // import Decimal from 'decimal.js-light';
 // import i18next from 'i18next';
 import { useMemo } from 'react';
@@ -25,8 +21,8 @@ import LevelTenIcon from '../../../assets/icons/Level-Ten';
 const useLeaderboard = ({ leaderboardData }) => {
   // console.log("leaderboardData",leaderboardData)
   const { t } = useTranslation();
-  // const theme = useTheme();
-  // const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
 
   const rankIcons = {
     1: <img src="/assets/images/stock-images/ranking-img-01.webp" alt="icon" />,
@@ -41,13 +37,30 @@ const useLeaderboard = ({ leaderboardData }) => {
     10: <LevelTenIcon />,
   };
 
+  const col = useMemo(
+    () =>
+      isMobile
+        ? [
+            { mapTo: 'rank', col: 'Rank', alignment: 'left' },
+            { mapTo: 'user', col: 'User', alignment: 'left' },
+            // { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
+            { mapTo: 'totalXp', col: 'Points', alignment: 'left' },
+          ]
+        : [
+            { mapTo: 'rank', col: 'Rank', alignment: 'left' },
+            { mapTo: 'user', col: 'User', alignment: 'left' },
+            { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
+            { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
+          ],
+    [isMobile]
+  );
   // cloumns and their mappings (common for all)
-  const col = useMemo(() => [
-    { mapTo: 'rank', col: 'Rank', alignment: 'left' },
-    { mapTo: 'user', col: 'User', alignment: 'left' },
-    { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
-    { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
-  ]);
+  // const col = useMemo(() => [
+  //   { mapTo: 'rank', col: 'Rank', alignment: 'left' },
+  //   { mapTo: 'user', col: 'User', alignment: 'left' },
+  //   { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
+  //   { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
+  // ]);
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
   // const coinIcon = '/assets/images/stock-images/b-coin.webp';
 

@@ -9,7 +9,7 @@ import {
   getUserTransactionStart,
   getSportsbookTransactionStart,
 } from '@reduxSaga/transactions/transactions.redux';
-import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
+import { bonusOptionList, casinoOptionList, depositOptionList, sportsbookOptionList } from '../constant';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -93,6 +93,8 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
   const renderTransactionTypeList = useMemo(() => {
     setTransactionType('all');
     let transactionTypeOption = [];
+    console.log('activeTab', activeTab);
+    if (activeTab === 2) transactionTypeOption = [...sportsbookOptionList];
     if (activeTab === 3 || activeTab === 4) transactionTypeOption = [...depositOptionList];
     if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
     if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
