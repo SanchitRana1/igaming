@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { Badge, Box, Divider, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
@@ -10,20 +10,29 @@ import CustomButtonTabs from '../../Common_UI/CustomButtonTabs/CustomButtonTabs'
 import CustomMenuDropdown from '../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import BetSlipWrapper from './style';
 
-const menuItems = [
-  { value: 'betSlip', title: 'Bet Slip' },
-  { value: 'myBets', title: 'My Bets' },
-];
-
 const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const [selectedItem, setSelectedItem] = useState(menuItems[0]);
   const { bets } = useSelector((state) => state.sportsbook.betslip);
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const menuItems = useMemo(() => {
+    const items = [{ value: 'betSlip', title: 'Bet Slip' }];
+    if (isLoggedIn) {
+      items.push({ value: 'myBets', title: 'My Bets' });
+    }
+    return items;
+  }, [isLoggedIn]);
+
+  const [selectedItem, setSelectedItem] = useState(menuItems[0]);
 
   const handleMenuClick = (item) => {
-    console.log('Selected menu item:', item);
+    setSelectedItem(item);
   };
+  useEffect(() => {
+    if (!menuItems.find((item) => item.value === selectedItem?.value)) {
+      setSelectedItem(menuItems[0]);
+    }
+  }, [menuItems, selectedItem]);
 
   const [buttonTabIndex, setButtonTabIndex] = useState(0);
 
@@ -39,7 +48,7 @@ const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
 
   // Apply/remove overflow hidden on body when mobile + chatbox open
   useEffect(() => {
-    if (isMobile && isChatBoxOpen) {
+    if (isMobile && isBetSlipSidebarOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -48,7 +57,7 @@ const BetSlip = ({ isBetSlipSidebarOpen, setIsBetSlipSidebarOpen }) => {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isMobile, isChatBoxOpen]);
+  }, [isMobile, isBetSlipSidebarOpen]);
 
   return (
     <BetSlipWrapper theme={theme} className={`bet-slip-section ${isBetSlipSidebarOpen ? 'bet-slip-open' : ''}`}>

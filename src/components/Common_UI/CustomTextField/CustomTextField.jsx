@@ -346,7 +346,7 @@ const CustomTextField = ({
             select
             fullWidth
             variant="outlined"
-            value={value}
+            value={value || ''}
             defaultValue={defaultValue}
             onChange={onChange}
             // required={required}
@@ -359,6 +359,7 @@ const CustomTextField = ({
             InputProps={InputProps}
             className={`custom-text-field custom-select-field ${classCustomTextField} ${classCustomSelectField}`}
             SelectProps={{
+              displayEmpty: true,
               MenuProps: {
                 PaperProps: {
                   style: {
@@ -378,6 +379,11 @@ const CustomTextField = ({
               },
             }}
           >
+            {placeholder && (
+              <MenuItem value="" disabled>
+                {placeholder}
+              </MenuItem>
+            )}
             {options.length > 0 ? (
               options.map((option) => (
                 <MenuItem key={option.value} value={option.value}>
