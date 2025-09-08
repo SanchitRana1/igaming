@@ -12,6 +12,7 @@ const CustomAccordion = ({
   accordionContent,
   count,
   expandIcon = <ChevronDownIcon />,
+  tableContent,
   className,
 }) => {
   console.log();
@@ -49,6 +50,7 @@ const CustomAccordion = ({
             {count}
           </Box>
         )}
+        {tableContent && tableContent}
       </AccordionSummary>
       <AccordionDetails className="accordion-body">{accordionContent}</AccordionDetails>
       {/* <AccordionDetails className="accordion-body">

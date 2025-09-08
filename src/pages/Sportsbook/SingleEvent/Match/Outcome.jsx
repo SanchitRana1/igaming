@@ -13,19 +13,18 @@ import LockIcon from '../../../../assets/icons/Lock';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, market, marketName, isLive, providerMatchId }) => {
+const Outcome = ({ outcome, is2Column, market, marketName, isLive, providerMatchId, gridView }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
-
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teams,
     outcome,
     is2Column,
     singleEvent,
     isLive,
-    providerMatchId
+    providerMatchId,
+    gridView
   );
-  console.log('singleEvent', isActive);
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();
