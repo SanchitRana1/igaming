@@ -7,6 +7,7 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
     (state) => state.sportsbook.betslip.bets,
     (oldBets, newBets) => oldBets?.length === newBets.length
   );
+  const { openBetsLoading } = useSelector((state) => state.sportsbook.myBets);
   const isSingleBet = bets.length < 2;
 
   useEffect(() => {
@@ -40,6 +41,7 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
       //   { label: 'Multi', value: 1, disabled: isSingleBet },
       //   ...(isLoggedIn ? [{ label: 'Open', value: 2, disabled: !isSingleBet }] : []),
       // ]}
+      disabled={openBetsLoading}
       tabs={tabs}
       defaultValue={value}
       onChange={handleTabChange}
