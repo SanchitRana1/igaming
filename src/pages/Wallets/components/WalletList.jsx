@@ -37,7 +37,7 @@ const WalletList = ({ handleChange }) => {
           {wallets.map((wallet) => {
             const code = wallet?.Currency?.code;
             const amount = Number(wallet?.totalAmount || 0);
-            const iconSrc = isFiat ? `/assets/flags/${code?.toLowerCase()}.svg` : wallet?.Currency?.symbol;
+            const iconSrc = wallet?.Currency?.symbol;
 
             return (
               <ListItem key={wallet.id}>

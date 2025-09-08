@@ -132,7 +132,7 @@ const PromotionContent = () => {
                       {getEventStatus()}
                     </Typography>
 
-                    {renderDynamicContent()}
+                    <Box className="inner-text-wrap">{renderDynamicContent()}</Box>
                   </Box>
                 </Box>
 

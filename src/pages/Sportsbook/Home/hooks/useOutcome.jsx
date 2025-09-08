@@ -5,12 +5,11 @@ import { getOddName, isOddActive } from '../../../../helpers/sportsBookHelper';
 import { removeQuickBetLoadingState } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 // import { removeQuickBetLoadingState } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 
-const useOutcome = (teamName, outcome, is2Column, match, isLive) => {
+const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId, gridView) => {
   const [quickBetError, setQuickBetError] = useState(false);
   const { i18n } = useTranslation();
   const dispatch = useDispatch();
   const objId = `${match?.sportId}^${match?.matchId}^${outcome?.matchMarketId}^${outcome?.outcomeId}`;
-
   const bets = useSelector(
     (state) => state.sportsbook.betslip.bets,
     (oldValue, newValue) => isOddActive(oldValue, outcome, isLive) === isOddActive(newValue, outcome, isLive)
@@ -31,9 +30,10 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive) => {
         teamName,
         outcome?.marketOutcome?.outcomeName?.[i18n.language] || '',
         outcome?.specialBetValue,
-        is2Column
+        is2Column,
+        gridView
       ),
-    [i18n.language, is2Column, outcome?.specialBetValue, outcome?.marketOutcome?.outcomeName, teamName]
+    [i18n.language, is2Column, outcome?.specialBetValue, outcome?.marketOutcome?.outcomeName, teamName, gridView]
   );
 
   useEffect(() => {

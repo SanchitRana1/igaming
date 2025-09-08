@@ -12,6 +12,7 @@ const FeatureCardWrapper = styled(Card)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'flex-end',
+    gap: theme.spacing(0.5),
     overflow: 'hidden',
     cursor: 'pointer',
     padding: theme.spacing(1),
@@ -41,6 +42,11 @@ const FeatureCardWrapper = styled(Card)(({ theme }) => ({
           fontSize: theme.spacing(1.25),
           fontWeight: 700,
           lineHeight: 1.4,
+          WebkitLineClamp: '2',
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          display: '-webkit-box',
         },
 
         '.para-text': {
@@ -48,6 +54,11 @@ const FeatureCardWrapper = styled(Card)(({ theme }) => ({
           fontSize: theme.spacing(0.875),
           fontWeight: 400,
           lineHeight: 1.4,
+          WebkitLineClamp: '2',
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          display: '-webkit-box',
         },
       },
 
@@ -59,7 +70,7 @@ const FeatureCardWrapper = styled(Card)(({ theme }) => ({
 
     '.img-box': {
       width: 'var(--img-box-width)',
-      height: 'var(--img-box-width)',
+      aspectRatio: '1/1',
 
       img: {
         width: '100%',
@@ -75,7 +86,7 @@ const FeatureCardWrapper = styled(Card)(({ theme }) => ({
 
       '.img-box': {
         width: 'var(--img-box-width)',
-        height: theme.spacing(7.5),
+        aspectRatio: '104/120',
       },
     },
 
@@ -83,6 +94,120 @@ const FeatureCardWrapper = styled(Card)(({ theme }) => ({
       '.img-box': {
         img: {
           transform: 'scale(1.1)',
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('lg')]: {
+    '&.feature-card': {
+      '--img-box-width': theme.spacing(4),
+
+      '.text-wrap': {
+        width: 'calc(100% - var(--img-box-width))',
+        gap: theme.spacing(0.5),
+
+        '.text-box': {
+          '.title-text': {
+            fontSize: theme.spacing(1.125),
+          },
+        },
+      },
+
+      '&.feature-card-large': {
+        '--img-box-width': theme.spacing(5),
+      },
+
+      '&:not(.feature-card-large)': {
+        alignItems: 'center',
+        flexDirection: 'column-reverse',
+
+        '.text-wrap': {
+          width: '100%',
+
+          '.text-box': {
+            margin: `auto auto ${theme.spacing(0)}`,
+
+            '.title-text, .para-text': {
+              width: '100%',
+              textAlign: 'center',
+            },
+          },
+
+          button: {
+            width: '100%',
+            margin: `${theme.spacing(0)} auto`,
+          },
+        },
+
+        '.img-box': {
+          margin: `${theme.spacing(0)} auto`,
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('md')]: {
+    '&.feature-card': {
+      padding: theme.spacing(0.75),
+
+      '.text-wrap': {
+        '.text-box': {
+          '.title-text': {
+            fontSize: theme.spacing(1),
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '&.feature-card': {
+      '&.feature-card-large': {
+        '--img-box-width': theme.spacing(4),
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '&.feature-card': {
+      '.text-wrap': {
+        '.text-box': {
+          '.title-text': {
+            fontSize: theme.spacing(0.875),
+          },
+
+          '.para-text': {
+            fontSize: theme.spacing(0.75),
+          },
+        },
+      },
+
+      '&.feature-card-large': {
+        alignItems: 'center',
+        flexDirection: 'column-reverse',
+
+        '.text-wrap': {
+          width: '100%',
+
+          '.text-box': {
+            margin: `auto auto ${theme.spacing(0)}`,
+
+            '.title-text, .para-text': {
+              width: '100%',
+              textAlign: 'center',
+            },
+          },
+
+          button: {
+            width: '100%',
+            margin: `${theme.spacing(0)} auto`,
+          },
+        },
+
+        '.img-box': {
+          aspectRatio: '1/1',
+          margin: `${theme.spacing(0)} auto`,
         },
       },
     },

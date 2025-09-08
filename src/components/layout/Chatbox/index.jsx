@@ -1,5 +1,5 @@
 /* eslint-disable template-curly-spacing */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { Badge, Box, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import Betslip from './Betslip';
@@ -9,20 +9,28 @@ import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import CustomMenuDropdown from '../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import BetSlipWrapper from '../BetSlip/style';
 
-const menuItems = [
-  { value: 'betSlip', title: 'Bet Slip' },
-  { value: 'myBets', title: 'My Bets' },
-];
-
 const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { bets } = useSelector((state) => state.sportsbook.betslip);
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const menuItems = useMemo(() => {
+    const items = [{ value: 'betSlip', title: 'Bet Slip' }];
+    if (isLoggedIn) {
+      items.push({ value: 'myBets', title: 'My Bets' });
+    }
+    return items;
+  }, [isLoggedIn]);
   const [selectedItem, setSelectedItem] = useState(menuItems[0]);
 
   const handleMenuClick = (item) => {
-    console.log('Selected menu item:', item);
+    setSelectedItem(item);
   };
+  useEffect(() => {
+    if (!menuItems.find((item) => item.value === selectedItem?.value)) {
+      setSelectedItem(menuItems[0]);
+    }
+  }, [menuItems, selectedItem]);
 
   // Apply/remove overflow hidden on body when mobile + chatbox open
   useEffect(() => {

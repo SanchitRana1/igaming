@@ -117,6 +117,7 @@ const GeneralDetails = () => {
                 <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="selectField"
+                    placeholder="Select Gender"
                     value={values?.gender}
                     onChange={handleChange}
                     name="gender"
@@ -179,6 +180,7 @@ const GeneralDetails = () => {
                 <Grid item md={6} us={12}>
                   <CustomTextField
                     inputType="selectField"
+                    placeholder="Select Country"
                     value={values?.countryCode}
                     onChange={handleChange}
                     name="countryCode"

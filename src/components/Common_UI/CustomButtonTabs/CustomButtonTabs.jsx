@@ -80,6 +80,7 @@ const CustomButtonTabs = ({
             allowScrollButtonsMobile={allowScrollButtonsMobile}
             aria-label="scrollable tabs"
             orientation={orientation}
+            // className='disabled'
           >
             {tabs.map((tab, index) =>
               useButtonTabs ? (
@@ -88,6 +89,7 @@ const CustomButtonTabs = ({
                   label={tab.label}
                   value={tab.value || index}
                   icon={tab.icon}
+                  className="disabled"
                   disabled={disabled}
                   iconPosition={iconPosition}
                   {...tab.props}
@@ -99,6 +101,7 @@ const CustomButtonTabs = ({
                   value={tab.value || index}
                   icon={tab.icon}
                   href={tab.href}
+                  className="disabled"
                   selected={value === tab?.value || index}
                   disabled={disabled}
                   iconPosition={iconPosition}

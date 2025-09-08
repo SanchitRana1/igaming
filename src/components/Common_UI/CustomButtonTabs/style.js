@@ -23,6 +23,11 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
         gap: theme.spacing(0.625),
         padding: theme.spacing(0.5, 0.875),
         transition: '200ms all ease-in-out',
+        '&.Mui-disabled': {
+          cursor: 'not-allowed',
+          pointerEvents: 'auto', // keeps cursor visible instead of blocking it completely
+          opacity: 0.6, // optional: visual indication
+        },
 
         '.MuiTab-iconWrapper': {
           width: theme.spacing(1.125),

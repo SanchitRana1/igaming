@@ -38,7 +38,8 @@ export const getSpecialBetValue = (specialBetValue = '') => {
   return specialArr;
 };
 
-export const getOddName = (teamName, name = '', specialBetValue = '', is2Column = false) => {
+// eslint-disable-next-line default-param-last
+export const getOddName = (teamName, name = '', specialBetValue = '', is2Column = false, gridView) => {
   let oddName = name;
   const specialArr = getSpecialBetValue(specialBetValue);
   if (is2Column && specialArr.length === 0) {
@@ -53,7 +54,6 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
     for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
       // eslint-disable-next-line prefer-const
       let { name: specialName, value } = specialArr[specialCount];
-
       if (specialName === 'hcp') {
         if (Number(value) < 0) {
           value = Number(value) * -1;
@@ -68,14 +68,21 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
             oddName = oddName.replace(`{hcp}`, `${value}`);
           }
         }
+      }
+      if (oddName.includes(`over {${specialName}}`) && gridView) {
+        oddName = oddName.replace(`over {${specialName}}`, value);
+      } else if (oddName.includes(`under {${specialName}}`) && gridView) {
+        oddName = oddName.replace(`under {${specialName}}`, value);
       } else {
-        oddName = oddName.replace(`{${specialName}}`, value);
         oddName = oddName.replace(`{${specialName}}`, value);
       }
     }
   } else if (oddName.includes('hcp')) {
     const splitValue = specialBetValue?.split('=')?.[1];
     oddName = oddName.replace(`{hcp}`, `${splitValue}`);
+    if (oddName.toLowerCase().includes('draw')) {
+      oddName = oddName.replace(/\bdraw\b\s*/gi, '').trim();
+    }
   } else {
     for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
       const { name: specialName, value } = specialArr[specialCount];
@@ -83,8 +90,14 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
     }
   }
 
-  oddName = oddName.replaceAll('{$competitor1}', teamName?.[0]?.team?.teamName?.[i18next.language] || '1');
-  oddName = oddName.replaceAll('{$competitor2}', teamName?.[1]?.team?.teamName?.[i18next.language] || '2');
+  oddName = gridView
+    ? oddName.replaceAll('{$competitor1}', '')
+    : oddName.replaceAll('{$competitor1}', teamName?.[0]?.team?.teamName?.[i18next.language] || '1');
+  oddName = gridView
+    ? oddName.replaceAll('{$competitor2}', '')
+    : oddName.replaceAll('{$competitor2}', teamName?.[1]?.team?.teamName?.[i18next.language] || '2');
+  // oddName = gridView ? oddName.replaceAll('{draw}', '') : oddName
+
   oddName = oddName.replaceAll('{', '');
   oddName = oddName.replaceAll('}', '');
   return oddName;
@@ -276,12 +289,15 @@ export const checkIs2Column = (marketSpecifier = '', outcomeLength = 0) => {
       if (specifierName === 'hcp' && specifierType === 'decimal') {
         is2Column = true;
       }
+      if (specifierName === 'hcp' && specifierType === 'decimal' && outcomeLength === 3) {
+        is2Column = false;
+      }
       if (specifierName === 'total') {
         is2Column = true;
       }
-      // if (specifierName === 'total' && specifierType ==='decimal') {
-      //   is2Column = false;
-      // }
+      if (specifierName === 'total' && specifierType === 'decimal' && outcomeLength === 3) {
+        is2Column = false;
+      }
     }
   }
   if (outcomeLength === 2) {
@@ -417,7 +433,7 @@ const groupMarketOutcomes = (market) => {
   tempMarkets = tempMarkets.sort((ele1, ele2) => {
     const outcome1Specifier = ele1?.outcome[0]?.specialBetValue?.split('=')?.[1] || 1;
     const outcome2Specifier = ele2?.outcome[0].specialBetValue?.split('=')?.[1] || 0;
-    if (outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
+    if (outcome1Specifier && outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
       const [aFirst, aSecond] = outcome1Specifier.split(':').map(Number);
       const [bFirst, bSecond] = outcome2Specifier.split(':').map(Number);
       return aFirst - bFirst || aSecond - bSecond;

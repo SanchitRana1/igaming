@@ -182,7 +182,6 @@ const Prematches = ({ matchesRef, searchText }) => {
           const rawMarkets = isSoccer ? config?.MARKETS?.soccerMarkets : config?.MARKETS?.otherMarkets;
 
           const relevantMarkets = normalizeMarkets(rawMarkets).map((m) => String(m).trim().toLowerCase());
-
           const matches = sport?.matches
             ?.map((match) => {
               if (gridView) {
@@ -200,7 +199,9 @@ const Prematches = ({ matchesRef, searchText }) => {
                 return relevantMarkets.some((market) => marketName.includes(market));
               });
 
-              return filteredMarkets?.length ? { ...match, matchMarkets: filteredMarkets } : null;
+              return filteredMarkets?.length
+                ? { ...match, matchMarkets: filteredMarkets }
+                : { ...match, matchMarkets: match?.matchMarkets };
             })
             .filter(Boolean);
 

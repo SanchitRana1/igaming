@@ -7,6 +7,8 @@ import {
 // import { CaretDownIcon } from '../../../../assets/icons';
 import Outcomes from './Outcomes';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
+import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
+import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const MarketAccordian = ({
   market,
@@ -24,7 +26,8 @@ const MarketAccordian = ({
   const panelId = `panel_SportsbookMarkets_${index}`;
   const [expandedPanels, setExpandedPanels] = useState([panelId]);
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
-
+  const [gridView, setGridView] = React.useState(false);
+  const hasTotal = specifier?.some((item) => item.name === 'total' || item.name === 'hcp') || false;
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
   };
@@ -39,6 +42,21 @@ const MarketAccordian = ({
         expanded={expandedPanels.includes(panelId)}
         onChange={() => handleToggle(panelId)}
         titleText={marketName}
+        tableContent={
+          hasTotal ? (
+            <>
+              <CustomButton
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setGridView(!gridView);
+                }}
+              >
+                {gridView ? 'Table' : 'All'}
+              </CustomButton>
+              <ChevronDownIcon />
+            </>
+          ) : null
+        }
         accordionContent={
           <Outcomes
             isMarketActive={isMarketActive}
@@ -49,6 +67,7 @@ const MarketAccordian = ({
             isLive={isLive}
             betStatus={betStatus}
             providerMatchId={providerMatchId}
+            gridView={gridView}
           />
         }
       />
@@ -70,6 +89,7 @@ const MarketAccordian = ({
           marketName={marketName}
           isLive={isLive}
           betStatus={betStatus}
+          gridView={gridView}
         />
       }
     />

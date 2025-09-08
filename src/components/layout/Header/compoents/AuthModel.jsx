@@ -64,7 +64,7 @@ const AuthModel = () => {
       {modalContent === 'Login' && <Login />}
       {modalContent === 'Register' && <Signup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
-      {modalContent === 'PinForm' || (modalContent === 'confirmPinForm' && <PinForm />)}
+      {(modalContent === 'PinForm' || modalContent === 'confirmPinForm') && <PinForm />}
       {modalContent === 'Welcome' && <Welcome />}
       {modalContent === 'Deposit' && <DepositWithdraw handleClose={handleClose} />}
       {modalContent === 'DisplayInFiat' && <FiatCurrencyModal handleClose={handleClose} />}

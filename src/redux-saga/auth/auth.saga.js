@@ -253,7 +253,14 @@ function* codeVerificationWorker(action) {
       yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
-    openErrorToaster({ message: error?.message });
+    let errorMessage = error?.message;
+    if (error?.message === 'ENTER_OTP_EXPIRED') {
+      errorMessage = 'Your OTP has expired. Please request a new one.';
+    } else if (error?.message === 'ENTER_OTP_IS_INCORRECT') {
+      errorMessage = 'The OTP you entered is incorrect. Please try again.';
+    }
+
+    openErrorToaster({ message: errorMessage });
     yield put(codeVerificationFailure(error));
   }
 }

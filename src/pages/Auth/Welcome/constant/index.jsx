@@ -12,6 +12,7 @@ const faqTextContent = {
         <>
           We offer instant crypto deposits with no KYC. FIAT options are also available (methods may vary by country).
           <br />
+          <br />
           Choose a deposit method in your Wallet, enter the amount, and confirm. Quick and easy!
         </>
       ),
@@ -35,8 +36,16 @@ const faqTextContent = {
     {
       id: 'panel5',
       title: 'What is the $Betski Token, and how does it work?',
-      content:
-        '$Betski is our platform token — buy it now here, stake it to collect rewards and VIP perks, and remember: every wager you place boosts your slice of the next $Betski airdrop.',
+      content: (
+        <>
+          $Betski is our platform token —{' '}
+          <a href="https://invest.betski.com" target="_blank" rel="noopener noreferrer">
+            buy it now here
+          </a>
+          , stake it to collect rewards and VIP perks, and remember: every wager you place boosts your slice of the next
+          $Betski airdrop.,
+        </>
+      ),
     },
   ],
 

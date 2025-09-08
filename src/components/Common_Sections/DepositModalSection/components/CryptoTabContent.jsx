@@ -9,6 +9,7 @@ const CryptoTabContent = ({ handleClose }) => {
     handleClose,
     getCoutry,
   });
+
   return (
     <CryptoTabContentWrapper className="crypto-tab-content-wrapper">
       <CustomTabs

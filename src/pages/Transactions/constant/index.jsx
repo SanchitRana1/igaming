@@ -209,6 +209,53 @@ export const depositOptionList = [
   },
 ];
 
+export const sportsbookOptionList = [
+  {
+    value: 'all',
+    label: 'All',
+  },
+  {
+    value: '-1',
+    label: 'Cancelled',
+  },
+  {
+    value: '1',
+    label: 'Loser',
+  },
+  {
+    value: '2',
+    label: 'Winner',
+  },
+  {
+    value: '3',
+    label: 'Refund',
+  },
+  {
+    value: '4',
+    label: 'Half Lost',
+  },
+  {
+    value: '5',
+    label: 'Half Won',
+  },
+  {
+    value: '6',
+    label: 'Placed',
+  },
+  {
+    value: '7',
+    label: 'Cashout',
+  },
+  {
+    value: '8',
+    label: 'Rollback',
+  },
+  {
+    value: '9',
+    label: 'Agent Commission',
+  },
+];
+
 export const BET_STANDARD_SETTLEMENT_CODES = {
   '-1': 'CANCELED',
   1: 'LOSER',

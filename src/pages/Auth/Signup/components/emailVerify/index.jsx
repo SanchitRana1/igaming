@@ -4,6 +4,7 @@ import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModa
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import useEmailVerifyHook from '../../hooks/useEmailVerifyHook';
+import AuthFormWrapper from '../../../style';
 
 const Index = () => {
   const {
@@ -28,45 +29,77 @@ const Index = () => {
         </Typography>
       }
     >
-      {!verifyEmailData ? (
-        <>
-          <Typography>{t('verifyEmailClickingButtonBelow')}</Typography>
-          <Typography>{t('linkWillExpire', { time: 10 })}</Typography>
-          <Box className="btn-box">
-            <CustomButton buttonType="primary" fullWidth onClick={handleverifyEmail} disabled={verifyEmailLoader}>
-              {verifyEmailLoader ? <ThreeDotLoader /> : t('verifyEamil')}
-            </CustomButton>
-          </Box>
-        </>
-      ) : (
-        <>
-          {responseMessage?.isEmailVerified && !isLoggedIn && (
+      <AuthFormWrapper>
+        <Box className="auth-form-box">
+          {!verifyEmailData ? (
             <>
-              <Typography>{t('emailVerifiedSuccessfully')}</Typography>
-              <Typography>{t('wantLogin')}</Typography>
+              <Box className="text-box">
+                <Typography variant="body1" className="para-text">
+                  {t('verifyEmailClickingButtonBelow')}
+                </Typography>
+                <Typography variant="body1" className="para-text para-text-grey">
+                  {t('linkWillExpire', { time: 10 })}
+                </Typography>
+              </Box>
               <Box className="btn-box">
-                <CustomButton buttonType="primary" fullWidth onClick={handleLoginPopup}>
-                  {t('login')}
+                <CustomButton buttonType="primary" fullWidth onClick={handleverifyEmail} disabled={verifyEmailLoader}>
+                  {verifyEmailLoader ? <ThreeDotLoader /> : t('verifyEamil')}
                 </CustomButton>
               </Box>
             </>
-          )}
-          {responseMessage?.isTokenExpired && (
+          ) : (
             <>
-              <Typography>{t('linkExpired')}</Typography>
-              <Box className="btn-box">
-                <CustomButton buttonType="primary" fullWidth onClick={handleClose}>
-                  {t('ok')}
-                </CustomButton>
-              </Box>
+              {responseMessage?.isEmailVerified && !isLoggedIn && (
+                <>
+                  <Box className="text-box">
+                    <Typography variant="body1" className="para-text">
+                      {t('emailVerifiedSuccessfully')}
+                    </Typography>
+                    <Typography variant="body1" className="para-text para-text-grey">
+                      {t('wantLogin')}
+                    </Typography>
+                  </Box>
+                  <Box className="btn-box">
+                    <CustomButton buttonType="primary" fullWidth onClick={handleLoginPopup}>
+                      {t('login')}
+                    </CustomButton>
+                  </Box>
+                </>
+              )}
+              {responseMessage?.isTokenExpired && (
+                <>
+                  <Box className="text-box">
+                    <Typography variant="body1" className="para-text">
+                      {t('linkExpired')}
+                    </Typography>
+                  </Box>
+                  <Box className="btn-box">
+                    <CustomButton buttonType="primary" fullWidth onClick={handleClose}>
+                      {t('ok')}
+                    </CustomButton>
+                  </Box>
+                </>
+              )}
+
+              {responseMessage?.isUserAlreadyVerified && (
+                <Box className="text-box">
+                  <Typography variant="body1" className="para-text">
+                    {t('emailAlreadyVerified')}
+                  </Typography>
+                </Box>
+              )}
+
+              {responseMessage?.isUserNotFound && (
+                <Box className="text-box">
+                  <Typography variant="body1" className="para-text">
+                    {t('linkIsNotExistTryWithNew')}
+                  </Typography>
+                </Box>
+              )}
             </>
           )}
-
-          {responseMessage?.isUserAlreadyVerified && <Typography>{t('emailAlreadyVerified')}</Typography>}
-
-          {responseMessage?.isUserNotFound && <Typography>{t('linkIsNotExistTryWithNew')}</Typography>}
-        </>
-      )}
+        </Box>
+      </AuthFormWrapper>
     </CustomModalDialog>
   );
 };
