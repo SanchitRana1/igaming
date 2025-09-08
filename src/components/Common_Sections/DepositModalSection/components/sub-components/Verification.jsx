@@ -10,7 +10,7 @@ import { CommonStyleWrapper, VerificationWrapper } from './style';
 import useProfileHooks from '../../../../../pages/Profile/hooks/useProfileHooks';
 import formsTypes from '../../../../../pages/Profile/constant';
 
-const Verification = ({ onlyProfile }) => {
+const Verification = () => {
   // const [selectedDate, setSelectedDate] = useState(dayjs(userData?.dateOfBirth));
   // const [selectedCountry, setSelectedCountry] = useState(userData?.countryCode);
   // const [selectedGender, setSelectedGender] = useState(userData?.gender);
@@ -81,54 +81,52 @@ const Verification = ({ onlyProfile }) => {
             </Typography>
           </Box>
         </Box>
-        {!onlyProfile && (
-          <CustomAccordion
-            panelId="panel1"
-            expanded={expandedPanel === 'panel1'}
-            onChange={handleAccordionChange('panel1')}
-            titleText={
-              <>
-                Email
-                <Typography
-                  component="span"
-                  className={`chip-label ${userData?.emailVerified ? 'text-success' : 'text-warning'}`}
-                >
-                  {userData?.emailVerified ? 'Verification Completed !' : 'Required'}
-                </Typography>
-              </>
-            }
-            accordionContent={
-              <Grid container spacing={1}>
-                <Grid item us={12}>
-                  <CustomTextField
-                    name="email"
-                    inputType="textField"
-                    inputLabel="Email"
-                    value={formData?.email}
-                    placeholder="Enter email"
-                    required
-                    onChange={(e) => handleChangeDetails('email', e.target.value)}
-                    // onChange={onChange}
-                    // onBlur={onBlur}
-                    disabled={userData?.emailVerified}
-                  />
-                </Grid>
-
-                <Grid item us={12}>
-                  <CustomButton
-                    buttonType={userData?.emailVerified ? 'secondary' : 'primary'}
-                    fullWidth
-                    type="submit"
-                    onClick={() => handleEmailVerify(formData?.email)}
-                    disabled={userData?.emailVerified || sendVerifyEmailLoader}
-                  >
-                    {sendVerifyEmailLoader ? <ThreeDotLoader /> : 'Send Verification Email'}
-                  </CustomButton>
-                </Grid>
+        <CustomAccordion
+          panelId="panel1"
+          expanded={expandedPanel === 'panel1'}
+          onChange={handleAccordionChange('panel1')}
+          titleText={
+            <>
+              Email
+              <Typography
+                component="span"
+                className={`chip-label ${userData?.emailVerified ? 'text-success' : 'text-warning'}`}
+              >
+                {userData?.emailVerified ? 'Verification Completed !' : 'Required'}
+              </Typography>
+            </>
+          }
+          accordionContent={
+            <Grid container spacing={1}>
+              <Grid item us={12}>
+                <CustomTextField
+                  name="email"
+                  inputType="textField"
+                  inputLabel="Email"
+                  value={formData?.email}
+                  placeholder="Enter email"
+                  required
+                  onChange={(e) => handleChangeDetails('email', e.target.value)}
+                  // onChange={onChange}
+                  // onBlur={onBlur}
+                  disabled={userData?.emailVerified}
+                />
               </Grid>
-            }
-          />
-        )}
+
+              <Grid item us={12}>
+                <CustomButton
+                  buttonType={userData?.emailVerified ? 'secondary' : 'primary'}
+                  fullWidth
+                  type="submit"
+                  onClick={() => handleEmailVerify(formData?.email)}
+                  disabled={userData?.emailVerified || sendVerifyEmailLoader}
+                >
+                  {sendVerifyEmailLoader ? <ThreeDotLoader /> : 'Send Verification Email'}
+                </CustomButton>
+              </Grid>
+            </Grid>
+          }
+        />
 
         <CustomAccordion
           panelId="panel2"
