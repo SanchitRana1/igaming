@@ -9,7 +9,8 @@ import {
   getUserTransactionStart,
   getSportsbookTransactionStart,
 } from '@reduxSaga/transactions/transactions.redux';
-import { bonusOptionList, casinoOptionList, depositOptionList, sportsbookOptionList } from '../constant';
+// eslint-disable-next-line no-unused-vars
+import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -55,6 +56,17 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
       setDate({ startDate: initialStartDate, endDate: initialEndDate });
     }
   };
+  const isClearDisabled = useMemo(() => {
+    const dateUnchanged =
+      dayjs(date.startDate).isSame(initialStartDate, 'minute') && dayjs(date.endDate).isSame(initialEndDate, 'minute');
+    if (activeTab === 3 || activeTab === 4) {
+      return dateUnchanged;
+    }
+    return dateUnchanged && transactionType === 'all';
+  }, [date, transactionType, initialStartDate, initialEndDate, activeTab]);
+
+  /* 
+  Original isClearDisabled logic (before conditional handling):
   const isClearDisabled = useMemo(
     () =>
       dayjs(date.startDate).isSame(initialStartDate, 'minute') &&
@@ -62,12 +74,24 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
       transactionType === 'all',
     [date, transactionType, initialStartDate, initialEndDate]
   );
+  */
 
+  const handleFilterClear = () => {
+    setPage(1);
+    setDate({ startDate: initialStartDate, endDate: initialEndDate });
+    if (activeTab !== 3 && activeTab !== 4) {
+      setTransactionType('all');
+    }
+  };
+
+  /* 
+  Original handleFilterClear function (before conditional handling):
   const handleFilterClear = () => {
     setPage(1);
     setDate({ startDate: initialStartDate, endDate: initialEndDate });
     setTransactionType('all');
   };
+  */
 
   // on filter change, set page to 1
   useEffect(() => {
@@ -84,12 +108,45 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
         setPage(1);
       }
     }
-  }, [transactionType, date.startDate, date.endDate]);
+  }, [transactionType, date.startDate, date.endDate, date, page, setPage]);
 
   const handlePageChange = (_, newPage) => {
     setPage(newPage);
     window.scrollTo({ top: 0 }); // Scroll to top on page change
   };
+  const renderTransactionTypeList = useMemo(() => {
+    setTransactionType('all');
+    let transactionTypeOption = [];
+    if (activeTab === 3 || activeTab === 4) return [];
+    if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
+    if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
+    return transactionTypeOption.map((item) => ({ ...item, label: item.label }));
+  }, [activeTab]);
+
+  /* 
+  Original renderTransactionTypeList function (before removing deposit/withdraw options):
+  const renderTransactionTypeList = useMemo(() => {
+    setTransactionType('all');
+    let transactionTypeOption = [];
+    if (activeTab === 3 || activeTab === 4) return [];
+    if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
+    if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
+    return transactionTypeOption.map((item) => ({ ...item, label: item.label }));
+  }, [activeTab]);
+
+  /* 
+  Original renderTransactionTypeList function (before removing deposit/withdraw options):
+  const renderTransactionTypeList = useMemo(() => {
+    setTransactionType('all');
+    let transactionTypeOption = [];
+    if (activeTab === 3 || activeTab === 4) return [];
+    if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
+    if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
+    return transactionTypeOption.map((item) => ({ ...item, label: item.label }));
+  }, [activeTab]);
+
+  /* 
+  Original renderTransactionTypeList function (before removing deposit/withdraw options):
   const renderTransactionTypeList = useMemo(() => {
     setTransactionType('all');
     let transactionTypeOption = [];
@@ -100,6 +157,7 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
     if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
     return transactionTypeOption.map((item) => ({ ...item, label: item.label }));
   }, [activeTab]);
+  */
 
   useEffect(() => {
     if (!validateDate(date.startDate) || !validateDate(date.endDate) || !activeTab) return;

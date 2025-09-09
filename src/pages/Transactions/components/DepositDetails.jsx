@@ -75,6 +75,22 @@ const DepositDetails = ({
             />
           </Grid>
 
+          {type.value !== 3 && type.value !== 4 && (
+            <Grid item md={3} xs={4} us={6}>
+              <CustomTextField
+                inputType="selectField"
+                inputLabel={t('transactionType')}
+                name="transactionType"
+                value={transactionType}
+                onChange={(e) => {
+                  setTransactionType(e.target.value);
+                }}
+                options={renderTransactionTypeList}
+              />
+            </Grid>
+          )}
+          {/* 
+          Original code for transaction type filter (before conditional removal):
           <Grid item md={3} xs={4} us={6}>
             <CustomTextField
               inputType="selectField"
@@ -87,6 +103,7 @@ const DepositDetails = ({
               options={renderTransactionTypeList}
             />
           </Grid>
+          */}
 
           <Grid item md={3} xs={4} us={6} alignContent="end">
             <CustomButton buttonType="quaternary" fullWidth onClick={handleFilterClear} disabled={isClearDisabled}>
