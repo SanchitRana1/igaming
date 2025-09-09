@@ -213,7 +213,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
 
       '.otp-banner-wrap': {
         width: '100%',
-        backgroundImage: 'url("../../../public/assets/images/stock-images/pin-modal-bg-img.webp")',
+        backgroundImage: 'url("/assets/images/stock-images/pin-modal-bg-img.webp")',
         backgroundRepeat: 'no-repeat',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
