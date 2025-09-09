@@ -115,6 +115,7 @@ const TransactionRow = ({
           onMenuItemClick={handleMenuClick}
           transformOrigin={{ horizontal: 'right', vertical: 'top' }}
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          disabled={loading}
         />
       </Box>
       {loading ? (
