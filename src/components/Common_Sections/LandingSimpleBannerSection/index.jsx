@@ -61,7 +61,7 @@ const LandingSimpleBannerSection = (props) => {
                   </Box>
                 )}
 
-                {isButtonVisible && (
+                {isButtonVisible && btnText && (
                   <CustomButton onClick={onClick} buttonType={buttonType}>
                     {btnText}
                   </CustomButton>

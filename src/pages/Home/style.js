@@ -12,6 +12,7 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
               '.landing-banner-slider-box': {
                 '.text-box': {
                   button: {
+                    marginTop: theme.spacing(10),
                     backgroundColor: 'transparent !important',
                     border: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.5) !important`,
                     borderRadius: '999px !important',

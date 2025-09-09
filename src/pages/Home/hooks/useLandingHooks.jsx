@@ -49,7 +49,7 @@ const useLandingHooks = (t) => {
   };
 
   const handleRedirectUrl = (url) => {
-    if (url) {
+    if (url && url !== 'signup') {
       navigate(url);
     } else {
       openSignUpPopup();
