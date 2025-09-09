@@ -357,7 +357,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       maxWidth: theme.spacing(17.25),
       display: 'flex',
-      justifyContent: 'space-between',
+      justifyContent: 'center',
       alignItems: 'center',
       gap: theme.spacing(0.5),
       margin: `${theme.spacing(1.5)} auto ${theme.spacing(0)}`,

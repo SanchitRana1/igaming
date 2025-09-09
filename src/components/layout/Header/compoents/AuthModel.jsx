@@ -65,7 +65,7 @@ const AuthModel = () => {
       {modalContent === 'Register' && <Signup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
       {(modalContent === 'PinForm' || modalContent === 'confirmPinForm') && <PinForm />}
-      {modalContent === 'Welcome' && <Welcome />}
+      {modalContent === 'Welcome' && <Welcome handleClose={handleClose} />}
       {modalContent === 'Deposit' && <DepositWithdraw handleClose={handleClose} />}
       {modalContent === 'DisplayInFiat' && <FiatCurrencyModal handleClose={handleClose} />}
     </CustomModalDialog>
