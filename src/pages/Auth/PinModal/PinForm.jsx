@@ -9,6 +9,7 @@ import { Box, CircularProgress, Grid, Stack, Typography } from '@mui/material';
 import PinInput from 'react-pin-input';
 import usePinForm from './usePinForm';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import RecycleIcon from '../../../assets/icons/Recycle';
 import AuthFormWrapper from '../style';
 
 const PinForm = () => {
@@ -34,19 +35,27 @@ const PinForm = () => {
   return (
     <AuthFormWrapper>
       <Box className="auth-form-box auth-otp-form-box">
+        <Box className="otp-banner-wrap">
+          {/* <Box className="brand-logo-box">
+            <img src="/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
+          </Box> */}
+        </Box>
+
         <Box className="text-box">
-          <Typography variant="body1" className="para-text">
+          <Typography variant="h6" className="title-text">
             {t('Please enter your verification code')}
           </Typography>
           <Typography variant="body1" className="para-text para-text-grey">
-            {verificationMessage}
+            {/* {verificationMessage} */}
+            We’ve sent a verification code to your email, <br /> please enter the code below to continue.
           </Typography>
+
           {!isOtpExpired ? (
-            <Typography variant="body2" className="para-text" sx={{ color: 'warning.main', mt: 1 }}>
+            <Typography variant="body2" className="para-text">
               OTP expires in: {formatExpirationTime(otpExpiration)}
             </Typography>
           ) : (
-            <Typography variant="body2" className="para-text" sx={{ color: 'error.main', mt: 1 }}>
+            <Typography variant="body2" className="para-text">
               OTP has expired. Please request a new one.
             </Typography>
           )}
@@ -86,27 +95,33 @@ const PinForm = () => {
           </CustomButton>
         </Box>
 
-        <Stack className="form-switch-box">
-          {isOtpExpired ? (
-            <>
-              <Typography component="p" className="label-text" sx={{ color: 'error.main' }}>
-                Your OTP has expired.
-              </Typography>
-              <CustomButton buttonType="textButton" onClick={handleResendClick}>
-                {!resendOTPLoading ? t('Request New OTP') : <CircularProgress />}
-              </CustomButton>
-            </>
-          ) : !resendDisabled ? (
-            <>
-              <Typography component="p" className="label-text">
-                Didn&rsquo;t receive email?
-              </Typography>
+        {isOtpExpired ? (
+          <Stack className="form-switch-box">
+            <Typography component="p" className="label-text" sx={{ color: 'error.main' }}>
+              Your OTP has expired.
+            </Typography>
+            <CustomButton buttonType="textButton" onClick={handleResendClick}>
+              {!resendOTPLoading ? t('Request New OTP') : <CircularProgress />}
+            </CustomButton>
+          </Stack>
+        ) : !resendDisabled ? (
+          <Stack className="form-switch-box">
+            <RecycleIcon />
 
-              <CustomButton buttonType="textButton" onClick={handleResendClick}>
-                {!resendOTPLoading ? t('Resend OTP') : <CircularProgress />}
-              </CustomButton>
-            </>
-          ) : (
+            <Typography component="p" className="label-text">
+              It you didn’t receive the email,
+            </Typography>
+
+            <CustomButton buttonType="textButton" onClick={handleResendClick}>
+              {!resendOTPLoading ? t('Resend OTP') : <CircularProgress />}
+            </CustomButton>
+
+            <Typography component="p" className="label-text">
+              to resend it
+            </Typography>
+          </Stack>
+        ) : (
+          <Stack className="form-switch-box">
             <Typography component="p" className="label-text">
               Resend OTP in:{' '}
               <Typography
@@ -116,8 +131,8 @@ const PinForm = () => {
                 {countdown}
               </Typography>
             </Typography>
-          )}
-        </Stack>
+          </Stack>
+        )}
       </Box>
     </AuthFormWrapper>
   );

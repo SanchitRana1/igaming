@@ -125,6 +125,22 @@ const TableWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('md')]: {
+    '&.table-wrapper': {
+      '.MuiTableContainer-root': {
+        '.MuiTable-root': {
+          '.MuiTableCell-root': {
+            padding: theme.spacing(0.625),
+
+            '&.MuiTableCell-head': {
+              padding: theme.spacing(0.5, 0.625),
+            },
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default TableWrapper;

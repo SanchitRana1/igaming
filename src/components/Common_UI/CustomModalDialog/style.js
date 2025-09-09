@@ -174,7 +174,7 @@ const ModalDialog = styled(Dialog)(({ theme }) => ({
     },
   },
 
-  '&.races-modal-dialog': {
+  '&.how-it-works-modal-dialog': {
     '.MuiDialog-container': {
       '.MuiDialog-paper': {
         '.MuiDialogContent-root': {
