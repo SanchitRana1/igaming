@@ -122,7 +122,7 @@ const BackButtonWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
-  '--tracker-width': theme.spacing(18.75),
+  '--tracker-width': theme.spacing(23.75),
   '--tracker-gap': theme.spacing(2),
   width: '100%',
   maxWidth: theme.layoutComponent.containerWidth,
