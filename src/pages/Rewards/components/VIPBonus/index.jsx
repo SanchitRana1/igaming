@@ -44,7 +44,7 @@ const VIPBonus = ({
       // image: `${imgPath}/level-chairman.svg`,
     },
     {
-      titleText: 'Taco Tuesday',
+      titleText: 'Exclusive Rewards',
       // paraText: 'Spice up your Tuesdays with tasty bonuses and special offers!',
       // image: `${imgPath}/level-chairman.svg`,
     },

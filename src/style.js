@@ -86,6 +86,7 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
           '&.odds-value-text': {
             color: theme.palette.secondary.main,
             fontWeight: 600,
+            textAlign: 'right',
 
             svg: {
               width: theme.spacing(1),
@@ -121,10 +122,10 @@ const BackButtonWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const TrackerHolderWrapper = styled(Box)(({ theme }) => ({
-  '--tracker-width': theme.spacing(18.75),
+  '--tracker-width': theme.spacing(23.75),
   '--tracker-gap': theme.spacing(2),
   width: '100%',
-  maxWidth: '100%',
+  maxWidth: theme.layoutComponent.containerWidth,
   display: 'flex',
   justifyContent: 'flex-start',
   alignItems: 'flex-start',

@@ -7,12 +7,7 @@ import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimple
 import LandingBannerSliderWrapper from './style';
 
 const LandingBannerSliderSection = (props) => {
-  const {
-    bannerSlider = [],
-    handleRedirectUrl,
-    // isLoggedIn,
-    sx,
-  } = props;
+  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -43,24 +38,26 @@ const LandingBannerSliderSection = (props) => {
               <Box className="embla">
                 <Box className="embla__viewport" ref={emblaRef}>
                   <Box className="embla__container">
-                    {bannerSlider.map((bannerCard, index) => (
-                      <Box className="embla__slide" key={bannerCard?.order || index}>
-                        <LandingSimpleBannerSection
-                          titleText={
-                            bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
-                          }
-                          homepage
-                          btnText={bannerCard?.btn_text || 'Sign Up'}
-                          characterImgSrc={bannerCard?.mobile_image_url}
-                          bgCircle="var(--secondaryMain-1000)"
-                          bgImgSrc={bannerCard?.image_url}
-                          onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
-                          isButtonVisible="true"
-                          buttonType="secondary"
-                        />
-                        {/* {bannerCard?.image_url} */}
-                      </Box>
-                    ))}
+                    {bannerSlider
+                      ?.filter((banner) => (isLoggedIn ? banner?.redirect_url !== 'signup' : banner))
+                      ?.map((bannerCard, index) => (
+                        <Box className="embla__slide" key={bannerCard?.order || index}>
+                          <LandingSimpleBannerSection
+                            // titleText={
+                            //   bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
+                            // }
+                            homepage
+                            btnText={bannerCard?.btn_text}
+                            characterImgSrc={bannerCard?.mobile_image_url}
+                            bgCircle="var(--secondaryMain-1000)"
+                            bgImgSrc={bannerCard?.image_url}
+                            onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
+                            // isButtonVisible={true}
+                            buttonType="secondary"
+                          />
+                          {/* {bannerCard?.image_url} */}
+                        </Box>
+                      ))}
                   </Box>
                 </Box>
               </Box>

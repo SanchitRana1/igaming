@@ -170,7 +170,7 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               '--nav-link-color': 'var(--list-text-color-active)',
 
               '&.casino-sports-btn': {
-                backgroundImage: 'url("../../../../public/assets/images/svg-images/btn-bg-img.svg") !important',
+                backgroundImage: 'url("/assets/images/svg-images/btn-bg-img.svg") !important',
 
                 '.icon-box': {
                   svg: {

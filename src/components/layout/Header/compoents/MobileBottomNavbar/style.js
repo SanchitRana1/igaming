@@ -16,7 +16,7 @@ const MobileBottomNavbarWrapper = styled(Box)(({ theme }) => ({
 
   '.mobile-bottom-navbar-section': {
     width: '100%',
-    padding: theme.spacing(0, 1),
+    padding: theme.spacing(0, 0.25),
 
     '.mobile-bottom-navbar-wrap': {
       width: '100%',

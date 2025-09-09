@@ -106,7 +106,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   onClick={() => handleRouteClick('/casino')}
                   sx={{
                     backgroundImage: location.pathname.includes('/casino')
-                      ? 'url("../../../../public/assets/images/svg-images/btn-bg-img.svg") !important'
+                      ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
                       : 'none',
                   }}
                 >
@@ -118,7 +118,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   onClick={() => handleRouteClick('/sportsbook')}
                   sx={{
                     backgroundImage: location.pathname.includes('/sportsbook')
-                      ? 'url("../../../../public/assets/images/svg-images/btn-bg-img.svg") !important'
+                      ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
                       : 'none',
                   }}
                 >

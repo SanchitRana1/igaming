@@ -71,7 +71,7 @@ const RaceBannerData = ({ amountText, titleText }) => {
         maxWidth="xs"
         fullWidth
         dialogTitleContent={location.pathname === '/weekly-races' ? 'Weekly Races' : 'Monthly Races'}
-        customModalDialog="races-modal-dialog"
+        customModalDialog="how-it-works-modal-dialog"
       >
         {location.pathname === '/weekly-races' ? (
           <>

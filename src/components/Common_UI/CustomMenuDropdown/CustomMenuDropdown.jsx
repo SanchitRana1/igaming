@@ -19,6 +19,7 @@ const CustomMenuDropdown = ({
   anchorOrigin,
   classCustomMenuDropdownBox = '',
   classCustomMenuDropdown = '',
+  disabled,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -67,7 +68,7 @@ const CustomMenuDropdown = ({
     return buttonMode === 'customButtonIcon' ? (
       <CustomButtonIcon {...commonProps}>{buttonContent}</CustomButtonIcon>
     ) : (
-      <CustomButton {...commonProps}>
+      <CustomButton {...commonProps} disabled={disabled}>
         {buttonContent} <ChevronDownIcon className="dropdown-icon" />
       </CustomButton>
     );
