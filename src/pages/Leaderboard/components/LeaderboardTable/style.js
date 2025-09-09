@@ -94,6 +94,7 @@ const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
 
           '.game-cell': {
             alignItems: 'center',
+            gap: theme.spacing(0.5),
 
             '.img-box': {
               img: {
@@ -123,6 +124,64 @@ const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     '.currency-rank-box': {
       padding: theme.spacing(1),
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.table-wrapper': {
+      '--rank-icon-width': theme.spacing(1.25),
+
+      '.MuiTableContainer-root': {
+        '.MuiTable-root': {
+          '.MuiTableCell-root': {
+            '&.MuiTableCell-head': {
+              '&:first-child': {
+                width: 'var(--rank-icon-width)',
+              },
+            },
+
+            '&.MuiTableCell-body': {
+              '&:first-child': {
+                '.MuiTypography-root': {
+                  width: 'var(--rank-icon-width)',
+                  height: 'var(--rank-icon-width)',
+
+                  '.rant-icon-box': {
+                    width: 'inherit',
+                    height: 'inherit',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+
+                    'svg, img': {
+                      width: 'inherit',
+                      height: 'inherit',
+                    },
+                  },
+                },
+              },
+            },
+
+            '.game-cell': {
+              alignItems: 'center',
+
+              '.img-box': {
+                img: {
+                  width: 'var(--rank-icon-width)',
+                  height: 'var(--rank-icon-width)',
+                },
+              },
+
+              '.MuiTypography-root': {
+                width: theme.spacing(6.25),
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+                overflow: 'hidden',
+              },
+            },
+          },
+        },
+      },
     },
   },
 }));

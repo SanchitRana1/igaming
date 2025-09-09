@@ -70,6 +70,12 @@ const LeaderboardBannerWrapper = styled(Box)(({ theme }) => ({
             margin: `${theme.spacing(0)} auto`,
           },
         },
+
+        '.how-it-works-btn-box': {
+          position: 'absolute',
+          top: theme.spacing(1),
+          right: theme.spacing(1),
+        },
       },
     },
   },

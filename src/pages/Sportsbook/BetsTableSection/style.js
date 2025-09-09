@@ -2,6 +2,7 @@ import { Box, styled } from '@mui/material';
 
 const BetsTableWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
+  maxWidth: theme.layoutComponent.containerWidth,
   margin: `${theme.spacing(0)} auto`,
 
   '.bets-table-section': {

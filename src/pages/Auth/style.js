@@ -12,10 +12,10 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
 
     '.title-text': {
       color: theme.palette.white.main,
-      fontSize: theme.spacing(1.125),
+      fontSize: theme.spacing(1.25),
       fontWeight: 600,
       lineHeight: 1.4,
-      marginBottom: theme.spacing(0.25),
+      marginBottom: theme.spacing(0.5),
     },
 
     '.para-text': {
@@ -25,7 +25,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       lineHeight: 1.4,
 
       '&.para-text-grey': {
-        color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.75)`,
+        color: theme.palette.coolGrey.main,
       },
 
       '&:not(:last-child)': {
@@ -163,17 +163,20 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
     },
 
     '.otp-input-box': {
-      marginBottom: theme.spacing(1),
+      marginBottom: theme.spacing(1.75),
 
       '.pincode-input-container': {
         width: '100%',
+        maxWidth: theme.spacing(24.375),
         display: 'flex',
-        justifyContent: 'space-between',
+        justifyContent: 'center',
         alignItems: 'center',
         gap: theme.spacing(0.5),
+        margin: `${theme.spacing(0)} auto`,
 
         '.pincode-input-text': {
           width: '100% !important',
+          maxWidth: `${theme.spacing(2.5)} !important`,
           height: 'unset !important',
           minHeight: `${theme.spacing(2.5)} !important`,
           backgroundColor: `${theme.palette.tertiary.main} !important`,
@@ -203,7 +206,38 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
 
     '&.auth-otp-form-box': {
       '.text-box': {
+        textAlign: 'center',
+        padding: theme.spacing(1, 0),
         marginTop: theme.spacing(0),
+      },
+
+      '.otp-banner-wrap': {
+        width: '100%',
+        backgroundImage: 'url("../../../public/assets/images/stock-images/pin-modal-bg-img.webp")',
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        borderRadius: theme.spacing(0.75),
+        aspectRatio: '560/185',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: theme.spacing(1.25),
+        margin: theme.spacing(0, 0, 1),
+
+        '.brand-logo-box': {
+          width: '100%',
+          maxWidth: theme.spacing(9),
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          img: {
+            width: '100%',
+            maxWidth: '100%',
+            height: 'auto',
+          },
+        },
       },
 
       '.form-switch-box': {
@@ -215,16 +249,27 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         marginTop: theme.spacing(0.5),
 
         '.label-text': {
-          color: theme.palette.white.main,
+          color: theme.palette.coolGrey.main,
           fontSize: theme.spacing(0.875),
           fontWeight: 400,
           lineHeight: 1.4,
           textAlign: 'center',
-          padding: `${theme.spacing(1.125, 0)} auto !important`,
+          padding: `${theme.spacing(1.125)} auto ${theme.spacing(0)} !important`,
         },
 
         button: {
           width: 'fit-content !important',
+        },
+
+        svg: {
+          width: theme.spacing(0.875),
+          height: theme.spacing(0.875),
+          fill: theme.palette.coolGrey.main,
+          marginRight: theme.spacing(0.375),
+        },
+
+        '&:has(svg)': {
+          display: 'flex',
         },
       },
     },
