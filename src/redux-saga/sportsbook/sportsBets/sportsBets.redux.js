@@ -80,6 +80,7 @@ const sportsBets = createSlice({
         }
         case 'highroller': {
           state.highrollerBetsValuesChanged = true;
+          state.bets = [betItem, ...state.bets.slice(0, 9)];
           state.highrollerBets = [betItem, ...state.highrollerBets.slice(0, 9)];
           break;
         }
