@@ -96,7 +96,11 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                       </Box> */}
                       <Box className="embla__container">
                         {displayedBets
-                          ?.filter((bet) => bet?.betInfo?.some((obj) => obj?.actionType?.toLowerCase() === 'win'))
+                          ?.filter((bet) =>
+                            bet?.betInfo?.some(
+                              (obj) => obj?.actionType?.toLowerCase() === 'win' && Number(obj?.amount) >= 0
+                            )
+                          )
                           .map((wins, index) => {
                             const winIndex = wins?.betInfo?.findIndex((obj) =>
                               obj.actionType?.toLowerCase().includes('win')
