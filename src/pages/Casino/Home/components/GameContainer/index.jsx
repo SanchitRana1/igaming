@@ -11,7 +11,11 @@ import { launchGameStart, resetLaunchGameData } from '../../../../../redux-saga/
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
-import { getCasinoGamesStart, resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
+import {
+  getCasinoGamesStart,
+  getMiniGamesEdgeStart,
+  resetGames,
+} from '../../../../../redux-saga/casino/allGames/allGames.redux';
 // import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
 import { RESTRICTED_PROVIDERS } from '../GamesTabContent/constant';
 import GameDetailsSection from '../../../../../components/Common_Sections/GameDetailsSection';
@@ -50,7 +54,7 @@ const GameContainer = () => {
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeHeigth, setIframeHeigth] = useState('100%');
 
-  const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const { casinoGames, casinoGameEdge } = useSelector((state) => state.casino.allGames);
   const [nowPlayingGame, setNowPlayingGame] = useState(null);
   const { filteredWallets, handleCurrencyItem } = useWalletHooks();
   const [currencyOptions, setCurrencyOptions] = useState();
@@ -87,8 +91,16 @@ const GameContainer = () => {
         })
       );
     }
+    if (nowPlayingGame) {
+      dispatch(
+        getMiniGamesEdgeStart({
+          gameProviderId: nowPlayingGame?.[0]?.providerGameId,
+        })
+      );
+    }
   }, [userInfo?.id, dispatch, casinoGames?.count]);
 
+  console.log('casinoGameEdge', casinoGameEdge);
   const BetskiOriginalGames = useMemo(
     () =>
       casinoGames?.rows

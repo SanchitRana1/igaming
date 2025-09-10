@@ -10,10 +10,14 @@ import {
   addToFavGamesSuccess,
   addToFavGamesStart,
   addToFavGamesFailure,
+  getMiniGamesEdgeStart,
+  getMiniGamesEdgeSuccess,
+  getMiniGamesEdgeFailure,
 } from './allGames.redux';
 import {
   addOrRemoveFavoriteService,
   getAllGamesGamesService,
+  getCasinoGamesEdgeService,
   getSubcategoryGamesService,
 } from '../../../network/services/casino.service';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -22,6 +26,7 @@ function* allGamesWatcher() {
   yield takeEvery(getAllGamesStart.type, allGamesWorker);
   yield takeLatest(getCasinoGamesStart.type, getCasinoGamesWorker);
   yield takeLatest(addToFavGamesStart.type, addToFavGamesWorker);
+  yield takeLatest(getMiniGamesEdgeStart.type, getCasinoGamesEdgeWorker);
 }
 
 function* allGamesWorker(action) {
@@ -88,6 +93,19 @@ function* getCasinoGamesWorker(action) {
     }
   } catch (error) {
     yield put(getCasinoGamesFailure());
+  }
+}
+
+function* getCasinoGamesEdgeWorker(action) {
+  try {
+    const { gameProviderId } = action.payload;
+    const data = yield getCasinoGamesEdgeService(gameProviderId);
+    if (data?.result?.data) {
+      const gameInfo = data?.result?.data[0];
+      yield put(getMiniGamesEdgeSuccess({ gameEdge: gameInfo }));
+    }
+  } catch (error) {
+    yield put(getMiniGamesEdgeFailure());
   }
 }
 export default allGamesWatcher;

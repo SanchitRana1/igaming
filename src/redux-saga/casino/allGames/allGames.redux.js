@@ -19,6 +19,9 @@ const initialState = {
   addToFavGamesLoading: false,
   recentGameData: null,
   casinoFavorites: null,
+  casinoGameEdge: null,
+  casinoGameEdgeSuccess: false,
+  casinoGameEdgeLoading: false,
 };
 
 const allGamesSlice = createSlice({
@@ -156,6 +159,21 @@ const allGamesSlice = createSlice({
       state.count = initialState.count;
       state.totalCount = initialState.totalCount;
     },
+    getMiniGamesEdgeStart: (state) => {
+      state.casinoGameEdge = null;
+      state.casinoGameEdgeSuccess = false;
+      state.casinoGameEdgeLoading = true;
+    },
+    getMiniGamesEdgeSuccess: (state, action) => {
+      state.casinoGameEdge = action.payload.gameEdge;
+      state.casinoGameEdgeSuccess = true;
+      state.casinoGameEdgeLoading = false;
+    },
+    getMiniGamesEdgeFailure: (state) => {
+      state.casinoGameEdge = null;
+      state.casinoGameEdgeSuccess = false;
+      state.casinoGameEdgeLoading = false;
+    },
   },
 });
 
@@ -170,6 +188,9 @@ export const {
   addToFavGamesSuccess,
   addToFavGamesFailure,
   addToFavGamesStart,
+  getMiniGamesEdgeStart,
+  getMiniGamesEdgeSuccess,
+  getMiniGamesEdgeFailure,
 } = allGamesSlice.actions;
 
 export default allGamesSlice.reducer;
