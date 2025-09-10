@@ -43,7 +43,7 @@ const LeaderboardBanner = () => {
                     <InfoIcon />
                   </CustomButtonIcon>
                 ) : (
-                  <CustomButton buttonType="quaternary" startIcon={<InfoIcon />} onClick={handleOpen}>
+                  <CustomButton buttonType="quaternary" onClick={handleOpen}>
                     How it Works
                   </CustomButton>
                 )}
