@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
+import { setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
 import CustomAccordion from '../../../components/Common_UI/CustomAccordion/CustomAccordion';
 // import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import faqTextContent from './constant';
@@ -8,6 +10,8 @@ import CustomButton from '../../../components/Common_UI/CustomButton/CustomButto
 import DepositModal from '../../../components/Common_Sections/DepositModalSection';
 
 const Welcome = () => {
+  setOpenAuthPopup(false);
+  const navigate = useNavigate();
   const {
     faqAccordionData,
     // welcomeSocialContent
@@ -37,7 +41,7 @@ const Welcome = () => {
         </Box>
 
         <Box className="brand-logo-wrap">
-          <Box className="brand-logo-box">
+          <Box className="brand-logo-box" onClick={() => navigate('/')} sx={{ cursor: 'pointer' }}>
             <img src="/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
           </Box>
         </Box>
