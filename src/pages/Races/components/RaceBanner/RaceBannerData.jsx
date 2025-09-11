@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Timer from '../../../../components/Common_UI/Timer';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import InfoIcon from '../../../../assets/icons/Info';
 
 const RaceBannerData = ({ amountText, titleText }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [open, setOpen] = useState(false);
 
   const handleOpen = () => setOpen(true);
@@ -51,9 +55,17 @@ const RaceBannerData = ({ amountText, titleText }) => {
               </CustomButton>
             </Box>
 
-            <CustomButton buttonType="tertiary" onClick={handleOpen}>
-              How it Works
-            </CustomButton>
+            <Box className="how-it-works-btn-box">
+              {isMobile ? (
+                <CustomButtonIcon buttonType="quaternary" onClick={handleOpen}>
+                  <InfoIcon />
+                </CustomButtonIcon>
+              ) : (
+                <CustomButton buttonType="tertiary" onClick={handleOpen}>
+                  How it Works
+                </CustomButton>
+              )}
+            </Box>
           </Box>
         </Box>
 

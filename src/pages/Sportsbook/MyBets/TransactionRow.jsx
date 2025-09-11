@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, CircularProgress, Grid, Typography } from '@mui/material';
+import { Box, CircularProgress, Grid, Typography, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
@@ -21,6 +21,7 @@ const TransactionRow = ({
   setActiveFilter,
   filterOption,
 }) => {
+  const theme = useTheme();
   const { loading, openBets: transactions, cashoutLoading } = useSelector((state) => state.sportsbook.myBets);
   // const { date, setDate } = useTransactions();
   const { t } = useTranslation();
@@ -138,7 +139,7 @@ const TransactionRow = ({
           ))}
         </Box>
       ) : (
-        <DataNotFound label={t('No Bets Available')} />
+        <DataNotFound label={t('No Bets Available')} sx={{ borderRadius: theme.spacing(0.5) }} />
       )}
       {/* </AccountContentCard > */}
 

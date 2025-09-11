@@ -10,16 +10,32 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
           '.landing-banner-slider-section': {
             '.landing-banner-slider-wrap': {
               '.landing-banner-slider-box': {
-                '.text-box': {
-                  button: {
-                    marginTop: theme.spacing(10),
-                    backgroundColor: 'transparent !important',
-                    border: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.5) !important`,
-                    borderRadius: '999px !important',
-                    color: `${theme.palette.secondary.main} !important`,
+                '.landing-simple-banner-wrapper': {
+                  '.landing-simple-banner-section': {
+                    '.landing-simple-banner-wrap': {
+                      '.landing-simple-banner-box': {
+                        aspectRatio: '1616/350',
+                        position: 'relative',
 
-                    '&:hover': {
-                      backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.15) !important`,
+                        '.text-box': {
+                          padding: theme.spacing(0),
+                          position: 'absolute',
+                          left: '7%',
+                          bottom: '14%',
+
+                          button: {
+                            backgroundColor: 'transparent !important',
+                            border: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.5) !important`,
+                            borderRadius: '999px !important',
+                            color: `${theme.palette.secondary.main} !important`,
+                            marginTop: theme.spacing(0),
+
+                            '&:hover': {
+                              backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.15) !important`,
+                            },
+                          },
+                        },
+                      },
                     },
                   },
                 },
@@ -41,6 +57,34 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
     '.landing-page-wrap': {
       '.landing-section': {
         '.landing-wrap': {
+          '.landing-banner-slider-wrapper': {
+            '.landing-banner-slider-section': {
+              '.landing-banner-slider-wrap': {
+                '.landing-banner-slider-box': {
+                  '.landing-simple-banner-wrapper': {
+                    '.landing-simple-banner-section': {
+                      '.landing-simple-banner-wrap': {
+                        '.landing-simple-banner-box': {
+                          aspectRatio: '1616/350',
+                          position: 'relative',
+
+                          '.text-box': {
+                            bottom: '10%',
+
+                            button: {
+                              minHeight: `${theme.spacing(2)} !important`,
+                              padding: `${theme.spacing(0.25, 1)} !important`,
+                            },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+
           '.tabs-wrapper': {
             margin: `${theme.spacing(1.25)} auto`,
           },

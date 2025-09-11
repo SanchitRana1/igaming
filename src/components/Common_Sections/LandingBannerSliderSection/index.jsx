@@ -23,7 +23,7 @@ const LandingBannerSliderSection = (props) => {
       Autoplay({
         playOnInit: true,
         stopOnInteraction: false,
-        delay: 3000,
+        delay: 3000000,
       }),
       wheelGesturePlugin,
     ]

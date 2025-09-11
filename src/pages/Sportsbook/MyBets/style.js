@@ -51,7 +51,19 @@ const MyBetsWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     '.my-bets-page-wrap': {
       '.my-bets-section': {
-        '.my-bets-wrap': {},
+        '.my-bets-wrap': {
+          '.tabs-wrapper': {
+            '.tabs-box': {
+              '.MuiTabs-root': {
+                width: '100%',
+
+                '.MuiButtonBase-root.MuiTab-root': {
+                  flexGrow: 1,
+                },
+              },
+            },
+          },
+        },
       },
     },
   },

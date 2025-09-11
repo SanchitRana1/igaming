@@ -10,26 +10,28 @@ const RaceBanner = styled(Box)(({ theme }) => ({
 
     '.races-banner-wrap': {
       '.landing-simple-banner-wrapper': {
-        margin: theme.spacing(0),
+        margin: `${theme.spacing(0)} !important`,
 
         '.landing-simple-banner-section': {
           '.landing-simple-banner-wrap': {
             '.landing-simple-banner-box': {
-              padding: theme.spacing(0, 2.875),
+              padding: `${theme.spacing(0, 2.875)} !important`,
+              position: 'relative',
 
               '.bg-img-box': {
-                height: '100%',
-                backgroundPosition: 'right center',
+                height: '100% !important',
+                backgroundPosition: 'right center !important',
               },
 
               '.race-banner-data-wrap': {
-                maxWidth: theme.spacing(35.75),
-                padding: theme.spacing(3, 0),
+                width: '100% !important',
+                maxWidth: `${theme.spacing(35.75)} !important`,
+                padding: `${theme.spacing(3, 0)} !important`,
               },
 
               '.img-box': {
-                maxWidth: theme.spacing(20),
-                margin: `${theme.spacing(0)} ${theme.spacing(9.375)} ${theme.spacing(0)} auto}`,
+                maxWidth: `${theme.spacing(20)} !important`,
+                margin: `${theme.spacing(0)} auto ${theme.spacing(0)} !important`,
               },
             },
           },
@@ -112,10 +114,10 @@ const RaceBanner = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 2),
+                padding: `${theme.spacing(0, 2)} !important`,
 
                 '.img-box': {
-                  maxWidth: theme.spacing(14),
+                  maxWidth: `${theme.spacing(15)} !important`,
                 },
               },
             },
@@ -134,14 +136,22 @@ const RaceBanner = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1.5),
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.race-banner-data-wrap': {
-                  padding: theme.spacing(2.5, 0),
+                  padding: `${theme.spacing(2.5, 0, 1.5)} !important`,
+
+                  '.race-timer-box': {
+                    gap: theme.spacing(0.75),
+
+                    '.label-text': {
+                      fontSize: theme.spacing(1.125),
+                    },
+                  },
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(10),
+                  maxWidth: `${theme.spacing(10)} !important`,
                 },
               },
             },
@@ -149,6 +159,8 @@ const RaceBanner = styled(Box)(({ theme }) => ({
         },
 
         '.race-banner-data-wrap': {
+          maxWidth: '100% !important',
+
           '.race-banner-data-box': {
             '.title-text-box': {
               '.title-text': {
@@ -157,6 +169,22 @@ const RaceBanner = styled(Box)(({ theme }) => ({
 
               '.amount-text': {
                 fontSize: theme.spacing(1.75),
+              },
+            },
+
+            '.btn-wrap': {
+              '.btn-grp-box': {
+                width: '100%',
+
+                button: {
+                  flexGrow: 1,
+                },
+              },
+
+              '.how-it-works-btn-box': {
+                position: 'absolute',
+                top: theme.spacing(1),
+                right: theme.spacing(1),
               },
             },
           },
@@ -172,14 +200,14 @@ const RaceBanner = styled(Box)(({ theme }) => ({
           '.landing-simple-banner-section': {
             '.landing-simple-banner-wrap': {
               '.landing-simple-banner-box': {
-                padding: theme.spacing(0, 1),
+                padding: `${theme.spacing(0, 1.5)} !important`,
 
                 '.race-banner-data-wrap': {
-                  padding: theme.spacing(1, 0),
+                  padding: `${theme.spacing(2, 0)} !important`,
                 },
 
                 '.img-box': {
-                  maxWidth: theme.spacing(9),
+                  maxWidth: `${theme.spacing(9)} !important`,
                 },
               },
             },
@@ -196,6 +224,16 @@ const RaceBanner = styled(Box)(({ theme }) => ({
               '.amount-text': {
                 fontSize: theme.spacing(1.125),
               },
+            },
+          },
+
+          '.race-timer-box': {
+            flexDirection: 'column',
+            gap: theme.spacing(0.75),
+            marginTop: theme.spacing(1),
+
+            '.label-text': {
+              fontSize: theme.spacing(1),
             },
           },
         },

@@ -4,11 +4,11 @@ import Lottie from 'lottie-react';
 import dataNotFoundAnimation from '../../../../public/assets/images/json-animation/data-not-found.json';
 import DataNotFoundWrapper from './style';
 
-const DataNotFound = ({ label }) => {
+const DataNotFound = ({ label, sx }) => {
   console.log();
 
   return (
-    <DataNotFoundWrapper className="data-not-found-wrapper">
+    <DataNotFoundWrapper className="data-not-found-wrapper" sx={sx}>
       <Box className="lottie-box">
         <Lottie animationData={dataNotFoundAnimation} loop />
       </Box>

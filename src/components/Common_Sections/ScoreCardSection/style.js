@@ -5,7 +5,7 @@ const ScoreCardWrapper = styled(Box)(({ theme }) => ({
   minHeight: theme.spacing(12.5),
   backgroundColor: theme.palette.oxfordBlue.main,
   borderRadius: theme.spacing(0.5),
-  margin: `${theme.spacing(-0.75)} auto`,
+  margin: `${theme.spacing(-0.75)} auto ${theme.spacing(0)}`,
 
   '.score-card-section': {
     width: '100%',
