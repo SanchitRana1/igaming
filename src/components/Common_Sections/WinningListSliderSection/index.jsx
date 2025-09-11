@@ -98,7 +98,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                         {displayedBets
                           ?.filter((bet) =>
                             bet?.betInfo?.some(
-                              (obj) => obj?.actionType?.toLowerCase() === 'win' && Number(obj?.amount) >= 0
+                              (obj) => obj?.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0
                             )
                           )
                           .map((wins, index) => {
@@ -118,7 +118,13 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                               >
                                 {/* <WinningListCard winningListImgSrc={`${imgPath}winning-list-slider-img-${logoNum}.webp`} userNameText={`User ${logoNum}`} amountText={`$1${logoNum}.10`} /> */}
                                 <WinningListCard
-                                  winningListImgSrc={wins?.thumbnailUrl || wins?.thumbnailUrl?.s1}
+                                  winningListImgSrc={
+                                    wins?.thumbnailUrl?.s1 ||
+                                    wins?.thumbnailUrl?.s2 ||
+                                    wins?.thumbnailUrl?.s3 ||
+                                    wins?.thumbnailUrl?.s4 ||
+                                    wins?.thumbnailUrl
+                                  }
                                   userNameText={wins?.username}
                                   amountText={winObj?.amount}
                                   currency={winObj?.currencySymbol}

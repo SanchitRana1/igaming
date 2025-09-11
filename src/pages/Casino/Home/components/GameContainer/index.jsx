@@ -80,7 +80,6 @@ const GameContainer = () => {
       setCurrencyOptions(currencies);
     }
   }, [filteredWallets]);
-
   useEffect(() => {
     if (!casinoGames) {
       dispatch(
@@ -91,7 +90,7 @@ const GameContainer = () => {
         })
       );
     }
-    if (nowPlayingGame) {
+    if (nowPlayingGame && nowPlayingGame?.[0]?.CasinoProvider?.name?.en === 'betskiOriginals') {
       dispatch(
         getMiniGamesEdgeStart({
           gameProviderId: nowPlayingGame?.[0]?.providerGameId,
@@ -100,7 +99,6 @@ const GameContainer = () => {
     }
   }, [userInfo?.id, dispatch, casinoGames?.count]);
 
-  console.log('casinoGameEdge', casinoGameEdge);
   const BetskiOriginalGames = useMemo(
     () =>
       casinoGames?.rows
@@ -327,7 +325,7 @@ const GameContainer = () => {
         </CustomModalDialog>
       </Box>
 
-      <GameDetailsSection nowPlayingGame={nowPlayingGame?.[0]} />
+      <GameDetailsSection nowPlayingGame={nowPlayingGame?.[0]} casinoGameEdge={casinoGameEdge} />
 
       {/* Betski Originals */}
       <GamesSliderSection

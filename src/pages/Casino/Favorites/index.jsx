@@ -77,7 +77,13 @@ const Favorites = () => {
                       }}
                     >
                       <CustomGameCard
-                        gameImgSrc={game?.CasinoGame?.thumbnailUrl?.s1 || game?.CasinoGame?.thumbnailUrl}
+                        gameImgSrc={
+                          game?.CasinoGame?.thumbnailUrl?.s1 ||
+                          game?.CasinoGame?.thumbnailUrl?.s2 ||
+                          game?.CasinoGame?.thumbnailUrl?.s3 ||
+                          game?.CasinoGame?.thumbnailUrl?.s4 ||
+                          game?.CasinoGame?.thumbnailUrl
+                        }
                         game={game}
                         handleFavouriteGame={handleFavouriteGame}
                         onGamePlayRedirect={onGamePlayRedirect}

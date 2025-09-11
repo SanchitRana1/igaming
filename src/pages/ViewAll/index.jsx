@@ -88,6 +88,9 @@ const ViewAll = () => {
                           <CustomGameCard
                             gameImgSrc={
                               game?.thumbnailUrl?.s1 ||
+                              game?.thumbnailUrl?.s2 ||
+                              game?.thumbnailUrl?.s3 ||
+                              game?.thumbnailUrl?.s4 ||
                               game?.thumbnailUrl ||
                               (game?.casinoGameId === 192
                                 ? '../../../public/assets/images/stock-images/wheelImage.png'

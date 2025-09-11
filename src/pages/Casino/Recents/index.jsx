@@ -79,7 +79,13 @@ const Recents = () => {
                       }}
                     >
                       <CustomGameCard
-                        gameImgSrc={game?.thumbnail_url?.s1 || game?.thumbnailUrl}
+                        gameImgSrc={
+                          game?.thumbnailUrl?.s1 ||
+                          game?.thumbnailUrl?.s2 ||
+                          game?.thumbnailUrl?.s3 ||
+                          game?.thumbnailUrl?.s4 ||
+                          game?.thumbnailUrl
+                        }
                         game={game}
                         handleFavouriteGame={handleFavouriteGame}
                         onGamePlayRedirect={onGamePlayRedirect}
