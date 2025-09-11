@@ -45,6 +45,7 @@ import {
   setVerificationDetails,
 } from './auth.redux';
 import {
+  codeVerificationLoginService,
   codeVerificationService,
   forgetPasswordService,
   googleService,
@@ -70,17 +71,17 @@ import { clearOdds, setOpenBetSlip } from '../sportsbook/betslip/betslip.redux';
 function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
-    const { accessToken, user } = result;
-    if (!user?.isTwoFactor && accessToken) {
+    // eslint-disable-next-line no-debugger
+    const { isTwoFactor, accessToken, user, userId } = result;
+    if (!isTwoFactor && accessToken && user) {
       signIn(accessToken);
       yield put(loginSuccess(user));
       openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
     } else {
-      signIn(accessToken);
       yield put(
         setVerificationDetails({
           message: 'OTP Sent Successfully',
-          verificationDetails: user,
+          verificationDetails: userId,
         })
       );
       yield put(setModalContent('PinForm'));
@@ -241,13 +242,18 @@ function* verifyEmailWorker(action) {
 
 function* codeVerificationWorker(action) {
   try {
-    const result = yield codeVerificationService(action.payload);
+    let result = null;
+    const context = action.payload?.context || 'login';
+    if (context === 'login') {
+      result = yield codeVerificationLoginService({ otpCode: action.payload?.otpCode, userId: action.payload?.userId });
+    } else {
+      result = yield codeVerificationService(action.payload);
+    }
     if (result) {
-      const context = action.payload?.context || 'login';
       if (context === 'login') {
+        signIn(result?.accessToken);
         openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       }
-
       yield put(codeVerificationSuccess(result?.user));
       yield put(setModalContent(''));
       yield put(setOpenAuthPopup(false));

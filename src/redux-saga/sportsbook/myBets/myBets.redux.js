@@ -85,11 +85,12 @@ const myBetsSlice = createSlice({
             newOutcome.providerOutcomeId === bet?.Bets?.[betInd]?.providerOutcomeId &&
             newOutcome.specialBetValue === bet?.Bets?.[betInd]?.specialBetValue
           ) {
-            bet.Bets[betInd].outcome.odd = newOutcome?.odd;
+            // bet.Bets[betInd].outcome.odd = newOutcome?.odd;
             bet.Bets[betInd].outcome.active = newOutcome?.active;
             bet.Bets[betInd].betStatus = newOutcome?.betStatus;
             bet.Bets[betInd].outcome.isSettled = newOutcome?.isSettled;
             bet.Bets[betInd].matchMarket.status = newOutcome?.marketStatus;
+            bet.Bets[betInd].outcome.newOdd = newOutcome?.odd || null;
             state.openBets[betIndex] = bet;
             break;
           }

@@ -116,6 +116,11 @@ export const codeVerificationService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/user/verify-email', data, {
     server: microServices.SERVICE_URL_1,
   });
+export const codeVerificationLoginService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/verify-2FA', data, {
+    params: data,
+    server: microServices.SERVICE_URL_1,
+  });
 
 export const resendOTPService = (data) =>
   axiosInstanceService(

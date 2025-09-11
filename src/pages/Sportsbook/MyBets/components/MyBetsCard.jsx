@@ -15,7 +15,7 @@ import { BET_STATUS } from '../../../../utils/constants';
 
 dayjs.extend(localizedFormat);
 const calculateCashoutAmount = (bet, stake) => {
-  const currentOdds = bet?.outcome?.odd;
+  const currentOdds = bet?.outcome?.newOdd;
   const initialOdds = bet?.price;
   const decimalPercentage = 10 / 100;
 

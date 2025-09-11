@@ -57,16 +57,22 @@ const usePinForm = (pinEle) => {
     if (isOtpExpired) {
       return;
     }
+    let params = {};
     if (pin?.length === pinLength) {
       const context = modalContent === 'confirmPinForm' ? 'twoFactor' : 'login';
-      dispatch(
-        codeVerificationStart({
-          // userId: verificationDetails?.userId,
-          // code: pin,
+      if (context === 'login') {
+        params = {
+          otpCode: Number(pin),
+          userId: verificationDetails,
+          context,
+        };
+      } else {
+        params = {
           otpCode: Number(pin),
           context,
-        })
-      );
+        };
+      }
+      dispatch(codeVerificationStart(params));
     } else {
       // notify('ERROR', 'Please enter a valid pin!');
     }
