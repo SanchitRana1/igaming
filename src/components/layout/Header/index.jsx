@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useLocation, useParams } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
@@ -39,6 +39,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
+  const location = useLocation();
 
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const handleOpenDepositModal = () => setOpenDepositModal(true);
@@ -146,15 +147,13 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
         debouncedFetchVipUser();
       }
     };
-
     window.addEventListener('message', messageHandler);
+  }, [dispatch, location.pathname]);
+
+  useEffect(() => {
     dispatch(startLiveBetsPoll());
     dispatch(startLiveSportsBetsPoll());
-
-    return () => {
-      window.removeEventListener('message', messageHandler);
-    };
-  }, [dispatch]);
+  }, []);
 
   useWebSocket(
     `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`,

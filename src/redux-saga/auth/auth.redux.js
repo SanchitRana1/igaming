@@ -183,7 +183,7 @@ const authenticationSlice = createSlice({
       state.verificationContext = action.payload?.context || 'login';
     },
     codeVerificationSuccess: (state, action) => {
-      sessionStorage.setItem('pin_form_active', '2');
+      // sessionStorage.setItem('pin_form_active', '2');
       state.codeVerificationLoading = false;
       state.success = 'VERIFICATION_SUCCESS';
       state.isLoggedIn = true;

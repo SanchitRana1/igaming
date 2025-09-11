@@ -18,9 +18,7 @@ const useAuthHooks = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { modalContent, openAuthPopUp, isLoggedIn, isLoggedOut, codeVerificationLoading, success } = useSelector(
-    (state) => state.auth
-  );
+  const { modalContent, openAuthPopUp, isLoggedIn, isLoggedOut } = useSelector((state) => state.auth);
   const { userData } = useSelector((state) => state.profile);
   const { selectedLanguageIndex } = useSelector((state) => state.user);
 
@@ -30,9 +28,6 @@ const useAuthHooks = () => {
   };
 
   const handleClose = () => {
-    if (modalContent === 'PinForm') {
-      dispatch(logoutStart({ noMsg: true }));
-    }
     dispatch(setOpenAuthPopup(false));
     dispatch(resetSignUp());
     dispatch(setForgotPasswordData(null));
@@ -49,21 +44,22 @@ const useAuthHooks = () => {
     return result;
   }, [profileMenuList, t]);
 
-  useEffect(() => {
-    if (modalContent === 'PinForm') {
-      sessionStorage.setItem('pin_form_active', '1');
-    }
-  }, [modalContent]);
+  // useEffect(() => {
+  //   if (modalContent === 'PinForm') {
+  //     sessionStorage.setItem('pin_form_active', '1');
+  //   }
+  // }, [modalContent]);
+
+  // useEffect(() => {
+  //   const hasPendingPin = sessionStorage.getItem('pin_form_active') === '1';
+  //   if (isLoggedIn && modalContent !== 'PinForm' && hasPendingPin && !codeVerificationLoading && !success) {
+  //     dispatch(logoutStart({ noMsg: true }));
+  //   }
+  // }, [isLoggedIn, modalContent, codeVerificationLoading, success]);
 
   useEffect(() => {
-    const hasPendingPin = sessionStorage.getItem('pin_form_active') === '1';
-    if (isLoggedIn && modalContent !== 'PinForm' && hasPendingPin && !codeVerificationLoading && !success) {
-      dispatch(logoutStart({ noMsg: true }));
-    }
-  }, [isLoggedIn, modalContent, codeVerificationLoading, success]);
-  useEffect(() => {
     if (isLoggedOut) {
-      sessionStorage.setItem('pin_form_active', '2');
+      // sessionStorage.setItem('pin_form_active', '2');
       changePath(ROUTE_PATHS.HOME);
       setLocalLanguage(i18n.language);
       setItem('selectedLanguageIndex', selectedLanguageIndex);
