@@ -96,6 +96,9 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                           <CustomGameCard
                             gameImgSrc={
                               gameCard?.thumbnailUrl?.s1 ||
+                              gameCard?.thumbnailUrl?.s2 ||
+                              gameCard?.thumbnailUrl?.s3 ||
+                              gameCard?.thumbnailUrl?.s4 ||
                               gameCard?.thumbnailUrl ||
                               (gameCard?.casinoGameId === 192
                                 ? '../../../public/assets/images/stock-images/wheelImage.png'

@@ -231,7 +231,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                   <Typography component="span" className="text-left">
                     Stake
                   </Typography>
-                  <CustomTooltip title={Number(stake || 0)?.toFixed(2)} placement="top" bold>
+                  <CustomTooltip title={Number(currentBetInfo?.stakeUSD || 0)?.toFixed(2)} placement="top" bold>
                     <Typography component="span" className="text-right">
                       {stake?.toFixed(2)}
                       <Box className="currency-name-box">

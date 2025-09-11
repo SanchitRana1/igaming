@@ -142,3 +142,11 @@ export const getRecentGamesService = (data) =>
       id: 'recents-casino-games',
     },
   });
+
+export const getCasinoGamesEdgeService = (id) =>
+  axiosInstanceService(METHOD_TYPES.get, `/casino/v2/game-details?gameId=${id}`, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });

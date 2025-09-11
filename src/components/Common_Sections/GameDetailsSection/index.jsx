@@ -10,7 +10,7 @@ import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 import ChevronUpIcon from '../../../assets/icons/Chevron-Up';
 import GameDetailsWrapper from './style';
 
-const GameDetailsSection = ({ nowPlayingGame }) => {
+const GameDetailsSection = ({ nowPlayingGame, casinoGameEdge }) => {
   const theme = useTheme();
   const [isClose, setIsClose] = useState(true);
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -18,10 +18,26 @@ const GameDetailsSection = ({ nowPlayingGame }) => {
   const handleClick = () => {
     setIsClose((prev) => !prev);
   };
-  const gameEdge =
-    nowPlayingGame && nowPlayingGame?.returnToPlayer !== null
-      ? Number(100 - nowPlayingGame.returnToPlayer).toFixed(2)
-      : '0.00';
+
+  // const gameEdge =
+  //   nowPlayingGame && nowPlayingGame?.returnToPlayer !== null
+  //     ? Number(100 - nowPlayingGame.returnToPlayer).toFixed(2)
+  //     : '0.00';
+  // // const gameEdge = (nowPlayingGame?.[0]?.CasinoProvider?.name?.en==='betskiOriginals') ? casinoGameEdge?.gameEdge?.houseEdge :nowPlayingGame?.returnToPlayer !== null
+  // //     ? Number(100 - nowPlayingGame.returnToPlayer).toFixed(2)
+  // //     : '0.00';
+  // Check if game is Betski Original
+  const isBetskiOriginal = nowPlayingGame?.CasinoProvider?.name?.en?.toLowerCase() === 'betskioriginals';
+
+  let gameEdge = '0.00';
+
+  if (isBetskiOriginal) {
+    const matchedEdge = casinoGameEdge?.gameEdge;
+    // console.log("matchedEdge?.houseEdge",matchedEdge?.houseEdge)
+    gameEdge = (matchedEdge?.houseEdge && Number(matchedEdge?.houseEdge)?.toFixed(2)) || '0.00';
+  } else if (nowPlayingGame?.returnToPlayer !== null && nowPlayingGame?.returnToPlayer !== undefined) {
+    gameEdge = Number(100 - nowPlayingGame.returnToPlayer).toFixed(2);
+  }
   return (
     <GameDetailsWrapper className="game-details-wrapper">
       <Box className="game-details-section">
@@ -40,6 +56,9 @@ const GameDetailsSection = ({ nowPlayingGame }) => {
                   <CustomGameCard
                     gameImgSrc={
                       nowPlayingGame?.thumbnailUrl?.s1 ||
+                      nowPlayingGame?.thumbnailUrl?.s2 ||
+                      nowPlayingGame?.thumbnailUrl?.s3 ||
+                      nowPlayingGame?.thumbnailUrl?.s4 ||
                       nowPlayingGame?.thumbnailUrl ||
                       (nowPlayingGame?.casinoGameId === 192
                         ? '../../../public/assets/images/stock-images/wheelImage.png'

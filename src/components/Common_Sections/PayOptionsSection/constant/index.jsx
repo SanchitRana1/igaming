@@ -3,7 +3,7 @@ import { Typography } from '@mui/material';
 const imgPath = '/assets/images/stock-images/';
 
 const payOptionsContent = {
-  titleText: '250% Deposit Bonus',
+  titleText: '100% Deposit Bonus',
   subtitleText: (
     <>
       Up to <Typography component="span">$25,000</Typography>

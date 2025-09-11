@@ -29,7 +29,7 @@ const WelcomeBannerWrapper = styled(Box)(({ theme }) => ({
 
               '.img-box': {
                 maxWidth: `${theme.spacing(20)} !important`,
-                margin: `${theme.spacing(1.875)} auto ${theme.spacing(1.25)}`,
+                margin: `${theme.spacing(1.875)} auto ${theme.spacing(1.25)} !important`,
               },
 
               '.user-ranking-card-wrapper': {

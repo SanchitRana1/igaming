@@ -46,7 +46,7 @@ const RaceTableWrapper = styled(Box)(({ theme }) => ({
         '.status-box': {
           '.custom-input-field-box': {
             marginBottom: theme.spacing(0.75),
-          }
+          },
         },
 
         '.para-text': {
@@ -62,8 +62,8 @@ const RaceTableWrapper = styled(Box)(({ theme }) => ({
           fontWeight: 600,
           lineHeight: 1.4,
           marginTop: theme.spacing(0.75),
-        }
-      }
+        },
+      },
     },
   },
 
@@ -79,7 +79,14 @@ const RaceTableWrapper = styled(Box)(({ theme }) => ({
     margin: `${theme.spacing(0)} auto ${theme.spacing(2)}`,
 
     '.races-table-section': {
-      '.races-table-wrap': {},
+      '.races-table-wrap': {
+        flexDirection: 'column-reverse',
+        gap: theme.spacing(1.75),
+
+        '.status-wrap': {
+          maxWidth: '100%',
+        },
+      },
     },
   },
 

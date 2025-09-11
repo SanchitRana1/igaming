@@ -52,6 +52,32 @@ const TimerWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('sm')]: {
+    '.timer-wrap': {
+      '.timer-box': {
+        gap: theme.spacing(0.375),
+
+        '.timer-digit-box': {
+          '.digit-text': {
+            width: theme.spacing(3),
+            minWidth: theme.spacing(3),
+            height: theme.spacing(3),
+            borderRadius: theme.spacing(0.5),
+            fontSize: theme.spacing(1),
+            padding: theme.spacing(0.5),
+          },
+
+          '.digit-label-text': {
+            width: theme.spacing(2.25),
+            height: theme.spacing(1),
+            fontSize: theme.spacing(0.625),
+            marginTop: theme.spacing(-0.5),
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default TimerWrapper;

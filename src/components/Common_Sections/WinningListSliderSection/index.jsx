@@ -96,7 +96,11 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                       </Box> */}
                       <Box className="embla__container">
                         {displayedBets
-                          ?.filter((bet) => bet?.betInfo?.some((obj) => obj?.actionType?.toLowerCase() === 'win'))
+                          ?.filter((bet) =>
+                            bet?.betInfo?.some(
+                              (obj) => obj?.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0
+                            )
+                          )
                           .map((wins, index) => {
                             const winIndex = wins?.betInfo?.findIndex((obj) =>
                               obj.actionType?.toLowerCase().includes('win')
@@ -114,7 +118,13 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                               >
                                 {/* <WinningListCard winningListImgSrc={`${imgPath}winning-list-slider-img-${logoNum}.webp`} userNameText={`User ${logoNum}`} amountText={`$1${logoNum}.10`} /> */}
                                 <WinningListCard
-                                  winningListImgSrc={wins?.thumbnailUrl || wins?.thumbnailUrl?.s1}
+                                  winningListImgSrc={
+                                    wins?.thumbnailUrl?.s1 ||
+                                    wins?.thumbnailUrl?.s2 ||
+                                    wins?.thumbnailUrl?.s3 ||
+                                    wins?.thumbnailUrl?.s4 ||
+                                    wins?.thumbnailUrl
+                                  }
                                   userNameText={wins?.username}
                                   amountText={winObj?.amount}
                                   currency={winObj?.currencySymbol}

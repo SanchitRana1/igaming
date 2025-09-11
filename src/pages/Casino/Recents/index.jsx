@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import PageHeadingSection from '@component/Common_Sections/PageHeadingSection';
@@ -11,6 +11,7 @@ import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import useFetchGames from './useFetchGames';
 import RecentlyPlayedIcon from '../../../assets/icons/Recently-Played';
 import BetsTableSection from '../BetsTableSection';
+import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import ViewAllWrapper from './style';
 
 const cardAnimation = {
@@ -29,6 +30,7 @@ const cardAnimation = {
 };
 
 const Recents = () => {
+  const theme = useTheme();
   const { t } = useTranslation();
   const {
     games,
@@ -62,9 +64,9 @@ const Recents = () => {
             />
 
             <Box className="games-grid-wrap">
-              <Box className="games-grid-box">
-                {loading ? null : games?.length > 0 ? (
-                  games?.map((game, index) => (
+              {loading ? null : games?.length > 0 ? (
+                <Box className="games-grid-box">
+                  {games.map((game, index) => (
                     <motion.div
                       key={game.casinoGameId || `game-${index}`}
                       initial="initial"
@@ -77,20 +79,27 @@ const Recents = () => {
                       }}
                     >
                       <CustomGameCard
-                        gameImgSrc={game?.thumbnail_url?.s1 || game?.thumbnailUrl}
+                        gameImgSrc={
+                          game?.thumbnailUrl?.s1 ||
+                          game?.thumbnailUrl?.s2 ||
+                          game?.thumbnailUrl?.s3 ||
+                          game?.thumbnailUrl?.s4 ||
+                          game?.thumbnailUrl
+                        }
                         game={game}
                         handleFavouriteGame={handleFavouriteGame}
                         onGamePlayRedirect={onGamePlayRedirect}
                         isLoggedIn={isLoggedIn}
                       />
                     </motion.div>
-                  ))
-                ) : (
-                  <Typography sx={{ textAlign: 'center', width: '100%', py: 5, gridColumn: '1 / -1' }}>
-                    {t('noRecentlyPlayed', 'No recently played games found.')}
-                  </Typography>
-                )}
-              </Box>
+                  ))}
+                </Box>
+              ) : (
+                <DataNotFound
+                  label={t('noRecentlyPlayed', 'No recently played games found.')}
+                  sx={{ borderRadius: theme.spacing(0.5) }}
+                />
+              )}
 
               {games?.length > 0 && (
                 <Box className="load-more-btn-box">

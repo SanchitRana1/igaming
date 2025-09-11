@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Avatar, Box, CircularProgress, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Avatar, Badge, Box, CircularProgress, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
@@ -106,9 +106,9 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
           {isMobileScreen ? null : (
             <CustomTooltip placement="bottom" title={t('Notifications')}>
               <CustomButtonIcon onClick={handleClick}>
-                {/* <Badge variant="dot"> */}
-                <BellIcon />
-                {/* </Badge> */}
+                <Badge variant="dot" invisible={!notiArray?.some((notification) => !notification.is_read)}>
+                  <BellIcon />
+                </Badge>
               </CustomButtonIcon>
             </CustomTooltip>
           )}

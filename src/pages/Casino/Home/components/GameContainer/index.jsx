@@ -11,7 +11,11 @@ import { launchGameStart, resetLaunchGameData } from '../../../../../redux-saga/
 import { openErrorToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 import CustomButtonIcon from '../../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
-import { getCasinoGamesStart, resetGames } from '../../../../../redux-saga/casino/allGames/allGames.redux';
+import {
+  getCasinoGamesStart,
+  getMiniGamesEdgeStart,
+  resetGames,
+} from '../../../../../redux-saga/casino/allGames/allGames.redux';
 // import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
 import { RESTRICTED_PROVIDERS } from '../GamesTabContent/constant';
 import GameDetailsSection from '../../../../../components/Common_Sections/GameDetailsSection';
@@ -50,7 +54,7 @@ const GameContainer = () => {
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeHeigth, setIframeHeigth] = useState('100%');
 
-  const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const { casinoGames, casinoGameEdge } = useSelector((state) => state.casino.allGames);
   const [nowPlayingGame, setNowPlayingGame] = useState(null);
   const { filteredWallets, handleCurrencyItem } = useWalletHooks();
   const [currencyOptions, setCurrencyOptions] = useState();
@@ -76,7 +80,6 @@ const GameContainer = () => {
       setCurrencyOptions(currencies);
     }
   }, [filteredWallets]);
-
   useEffect(() => {
     if (!casinoGames) {
       dispatch(
@@ -84,6 +87,13 @@ const GameContainer = () => {
           userId: userInfo?.id,
           pageNo: 1,
           limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
+        })
+      );
+    }
+    if (nowPlayingGame && nowPlayingGame?.[0]?.CasinoProvider?.name?.en === 'betskiOriginals') {
+      dispatch(
+        getMiniGamesEdgeStart({
+          gameProviderId: nowPlayingGame?.[0]?.providerGameId,
         })
       );
     }
@@ -315,7 +325,7 @@ const GameContainer = () => {
         </CustomModalDialog>
       </Box>
 
-      <GameDetailsSection nowPlayingGame={nowPlayingGame?.[0]} />
+      <GameDetailsSection nowPlayingGame={nowPlayingGame?.[0]} casinoGameEdge={casinoGameEdge} />
 
       {/* Betski Originals */}
       <GamesSliderSection

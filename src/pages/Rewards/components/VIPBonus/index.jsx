@@ -19,7 +19,7 @@ const VIPBonus = ({
     vipUser && vipUser?.nextVipTier?.minWagerAmount != null && vipUser?.totalWagerAmount != null
       ? Number(vipUser.nextVipTier.minWagerAmount - vipUser.totalWagerAmount).toFixed(2)
       : 0;
-  const currentMinWager = vipUser ? vipUser?.currentVipTier?.minWagerAmount : 500000000.0;
+  // const currentMinWager = vipUser ? vipUser?.currentVipTier?.minWagerAmount : 500000000.0;
   const nextMinWager = vipUser ? vipUser?.nextVipTier?.minWagerAmount : 1000000000.0;
 
   const vipBonusType = [
@@ -81,7 +81,9 @@ const VIPBonus = ({
 
                     <Box className="vip-progress-box">
                       <Typography variant="label" className="vip-progress-text">
-                        <Typography component="span">{`${formatCurrencyWithComma(currentMinWager)}`} </Typography>
+                        <Typography component="span">
+                          {`${formatCurrencyWithComma(Number(vipUser?.totalWagerAmount).toFixed(2))}`}{' '}
+                        </Typography>
                         <Typography component="span">{`${formatCurrencyWithComma(nextMinWager)}`}</Typography>
                       </Typography>
 
