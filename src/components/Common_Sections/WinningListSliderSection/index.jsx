@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
-import WinningListSliderWrapper from './style';
-import winningListSliderTextContent from './constant';
-import TrophyIcon from '../../../assets/icons/Trophy';
 import CustomSectionHeading from '../../Common_UI/CustomSectionHeading/CustomSectionHeading';
 import WinningListCard from './components/WinningListCard';
+import DotIcon from '../../../assets/icons/Dot';
+import winningListSliderTextContent from './constant';
+import WinningListSliderWrapper from './style';
 
 const WinningListSliderSection = ({ winningListSlider = winningListSliderTextContent.winningListSlider }) => {
   console.log();
@@ -75,7 +75,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
           <Box className="winning-list-slider-box">
             {winningListSlider.length > 0 && (
               <>
-                <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Recent Wins" />
+                <CustomSectionHeading headingIcon={<DotIcon />} headingText="Recent Wins" />
 
                 <Box className="winning-list-slider-container">
                   <Box className="embla">
