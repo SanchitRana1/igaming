@@ -16,7 +16,7 @@ const WinningListCard = (props) => {
         </Typography>
         <Typography variant="h6" className="amount-text">
           <img src={currency || '/assets/images/stock-images/dollar-yellow.webp'} alt="currency" />
-          {amountText}
+          <Typography component="span">{amountText}</Typography>
         </Typography>
       </Box>
     </WinningListCardWrapper>

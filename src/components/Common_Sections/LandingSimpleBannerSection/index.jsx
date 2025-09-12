@@ -2,10 +2,12 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import LandingSimpleBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+// import CustomSkeleton from '../../Common_UI/CustomSkeleton';
 
 const LandingSimpleBannerSection = (props) => {
   const {
     bgImgSrc,
+    bgMobileImgSrc,
     titleText,
     subtitleText,
     paraText,
@@ -25,7 +27,8 @@ const LandingSimpleBannerSection = (props) => {
       <Box className="landing-simple-banner-section">
         <Box className="landing-simple-banner-wrap">
           <Box className="landing-simple-banner-box">
-            <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />
+            {bgImgSrc && <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />}
+            {bgMobileImgSrc && <Box className="bg-mobile-img-box" sx={{ backgroundImage: `url(${bgMobileImgSrc})` }} />}
             {customContent || (
               <Box className="text-box">
                 {titleText && (

@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
-import WinningListSliderWrapper from './style';
-import winningListSliderTextContent from './constant';
-import TrophyIcon from '../../../assets/icons/Trophy';
 import CustomSectionHeading from '../../Common_UI/CustomSectionHeading/CustomSectionHeading';
 import WinningListCard from './components/WinningListCard';
+import DotIcon from '../../../assets/icons/Dot';
+import winningListSliderTextContent from './constant';
+import WinningListSliderWrapper from './style';
 
 const WinningListSliderSection = ({ winningListSlider = winningListSliderTextContent.winningListSlider }) => {
   console.log();
@@ -13,36 +13,76 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
     bets,
     // loading
   } = useSelector((state) => state.casino.casinoBets);
-  // const [latestBetId, setLatestBetId] = useState(null);
-  const [displayedBets, setDisplayedBets] = useState(bets);
 
-  // useEffect(() => {
+  // commented for testing
+  // const [latestBetId, setLatestBetId] = useState(null);
+  // const [displayedBets, setDisplayedBets] = useState(bets);
+
+  const [displayedBets, setDisplayedBets] = useState([]);
+  const queueRef = useRef([]);
+  const isAnimatingRef = useRef(false);
+
+  // Process queue
+  const processNext = () => {
+    if (isAnimatingRef.current || queueRef.current.length === 0) return;
+
+    const next = queueRef.current.shift();
+    if (!next) return;
+
+    setDisplayedBets((prev) => [{ ...next, isNew: true }, ...prev]);
+    isAnimatingRef.current = true;
+
+    // release after animation ends
+    setTimeout(() => {
+      isAnimatingRef.current = false;
+      processNext();
+    }, 700);
+  };
+
+  //  useEffect(() => {
   //   if (bets && bets.length > 0) {
+  //     // If first load, populate with all wins
+  //     if (displayedBets.length === 0) {
+  //       const initial = bets
+  //         .map((b) => {
+  //           const winObj = b?.betInfo?.find(
+  //             (obj) => obj.actionType?.toLowerCase() === "win" && Number(obj?.amount) > 0
+  //           );
+  //           return winObj ? { ...b, winObj, isNew: false } : null;
+  //         })
+  //         .filter(Boolean);
+
+  //       setDisplayedBets(initial);
+  //       return;
+  //     }
+
+  //     // Otherwise, process only the latest one
   //     const latest = bets[0];
   //     const winObj = latest?.betInfo?.find(
-  //       (obj) => obj.actionType?.toLowerCase() === "win"
+  //       (obj) => obj.actionType?.toLowerCase() === "win" && Number(obj?.amount) > 0
   //     );
-
   //     if (!winObj) return;
 
   //     const latestKey = `${latest.roundId}-${winObj?.createdAt}`;
+  //     const existingKeys = displayedBets.map(
+  //       (b) => `${b.roundId}-${b.winObj?.createdAt}`
+  //     );
 
-  //     // if the latest bet is not already in the displayed list, prepend it
-  //     if (!displayedBets.some(b => `${b.roundId}-${b.winObj?.createdAt}` === latestKey)) {
-  //       setDisplayedBets(prev => [
-  //         { ...latest, winObj, isNew: true }, // mark as new
-  //         ...prev,
-  //       ]);
+  //     if (!existingKeys.includes(latestKey)) {
+  //       queueRef.current.push({ ...latest, winObj });
+  //       processNext();
   //     }
   //   }
   // }, [bets]);
   useEffect(() => {
     if (bets && bets.length > 0) {
-      // Initialize with all bets if displayedBets is empty
+      // If first load, populate with all wins
       if (displayedBets.length === 0) {
         const initial = bets
-          ?.map((b) => {
-            const winObj = b?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win');
+          .map((b) => {
+            const winObj = b?.betInfo?.find(
+              (obj) => obj.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0
+            );
             return winObj ? { ...b, winObj, isNew: false } : null;
           })
           .filter(Boolean);
@@ -51,19 +91,20 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
         return;
       }
 
-      // Otherwise only add the newest one
-      const latest = bets[0];
-      const winObj = latest?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win');
-      if (!winObj) return;
+      // Otherwise, enqueue ALL new wins not yet in displayedBets
+      const existingKeys = new Set(displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`));
 
-      const latestKey = `${latest.roundId}-${winObj?.createdAt}`;
-      const existingKeys = displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`);
+      const newWins = bets
+        .map((b) => {
+          const winObj = b?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0);
+          return winObj ? { ...b, winObj } : null;
+        })
+        .filter(Boolean)
+        .filter((b) => !existingKeys.has(`${b.roundId}-${b.winObj?.createdAt}`));
 
-      if (!existingKeys.includes(latestKey)) {
-        setDisplayedBets((prev) => [
-          { ...latest, winObj, isNew: true }, // only this one animates
-          ...prev,
-        ]);
+      if (newWins.length > 0) {
+        queueRef.current.push(...newWins);
+        processNext();
       }
     }
   }, [bets]);
@@ -75,7 +116,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
           <Box className="winning-list-slider-box">
             {winningListSlider.length > 0 && (
               <>
-                <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Recent Wins" />
+                <CustomSectionHeading headingIcon={<DotIcon />} headingText="Recent Wins" />
 
                 <Box className="winning-list-slider-container">
                   <Box className="embla">
@@ -95,43 +136,39 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                           ))}
                       </Box> */}
                       <Box className="embla__container">
-                        {displayedBets
-                          ?.filter((bet) =>
-                            bet?.betInfo?.some(
-                              (obj) => obj?.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0
-                            )
-                          )
-                          .map((wins, index) => {
-                            const winIndex = wins?.betInfo?.findIndex((obj) =>
-                              obj.actionType?.toLowerCase().includes('win')
-                            );
-                            const winObj = winIndex !== -1 ? wins?.betInfo?.[winIndex] || null : null;
-                            const betKey = `${wins.roundId}-${winObj?.createdAt || index}`;
-                            return (
-                              <Box
-                                key={betKey}
-                                initial={{ opacity: 0, x: -50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: 50 }}
-                                transition={{ duration: 0.5 }}
-                                className={`embla__slide ${wins.isNew ? 'fade-in-animation' : ''}`}
-                              >
-                                {/* <WinningListCard winningListImgSrc={`${imgPath}winning-list-slider-img-${logoNum}.webp`} userNameText={`User ${logoNum}`} amountText={`$1${logoNum}.10`} /> */}
-                                <WinningListCard
-                                  winningListImgSrc={
-                                    wins?.thumbnailUrl?.s1 ||
-                                    wins?.thumbnailUrl?.s2 ||
-                                    wins?.thumbnailUrl?.s3 ||
-                                    wins?.thumbnailUrl?.s4 ||
-                                    wins?.thumbnailUrl
-                                  }
-                                  userNameText={wins?.username}
-                                  amountText={winObj?.amount}
-                                  currency={winObj?.currencySymbol}
-                                />
-                              </Box>
-                            );
-                          })}
+                        {displayedBets.map((wins, index) => {
+                          const winObj = wins?.winObj;
+                          const betKey = `${wins.roundId}-${winObj?.createdAt || index}`;
+                          return (
+                            <Box
+                              key={betKey}
+                              className={`embla__slide ${wins.isNew ? 'fade-in-animation' : ''}`}
+                              onAnimationEnd={() => {
+                                // remove isNew after animation ends
+                                setDisplayedBets((prev) =>
+                                  prev.map((b) =>
+                                    b.roundId === wins.roundId && b.winObj?.createdAt === winObj?.createdAt
+                                      ? { ...b, isNew: false }
+                                      : b
+                                  )
+                                );
+                              }}
+                            >
+                              <WinningListCard
+                                winningListImgSrc={
+                                  wins?.thumbnailUrl?.s1 ||
+                                  wins?.thumbnailUrl?.s2 ||
+                                  wins?.thumbnailUrl?.s3 ||
+                                  wins?.thumbnailUrl?.s4 ||
+                                  wins?.thumbnailUrl
+                                }
+                                userNameText={wins?.username}
+                                amountText={winObj?.amount}
+                                currency={winObj?.currencySymbol}
+                              />
+                            </Box>
+                          );
+                        })}
                       </Box>
                     </Box>
                   </Box>

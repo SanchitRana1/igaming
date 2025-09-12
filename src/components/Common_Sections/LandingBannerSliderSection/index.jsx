@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import Autoplay from 'embla-carousel-autoplay';
@@ -7,7 +7,9 @@ import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimple
 import LandingBannerSliderWrapper from './style';
 
 const LandingBannerSliderSection = (props) => {
-  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx, loading } = props;
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -28,7 +30,6 @@ const LandingBannerSliderSection = (props) => {
       wheelGesturePlugin,
     ]
   );
-
   return (
     <LandingBannerSliderWrapper className="landing-banner-slider-wrapper" sx={sx}>
       <Box className="landing-banner-slider-section">
@@ -43,17 +44,19 @@ const LandingBannerSliderSection = (props) => {
                       ?.map((bannerCard, index) => (
                         <Box className="embla__slide" key={bannerCard?.order || index}>
                           <LandingSimpleBannerSection
+                            bgImgSrc={isMobile ? null : bannerCard?.image_url}
+                            bgMobileImgSrc={isMobile ? bannerCard?.mobile_image_url : null}
                             // titleText={
                             //   bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
                             // }
                             homepage
                             btnText={bannerCard?.btn_text}
-                            characterImgSrc={bannerCard?.mobile_image_url}
                             bgCircle="var(--secondaryMain-1000)"
-                            bgImgSrc={bannerCard?.image_url}
                             onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
                             // isButtonVisible={true}
                             buttonType="secondary"
+                            loading={loading}
+                            bgImgMobileSrc={bannerCard?.mobile_image_url}
                           />
                           {/* {bannerCard?.image_url} */}
                         </Box>

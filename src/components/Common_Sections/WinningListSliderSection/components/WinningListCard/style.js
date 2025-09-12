@@ -3,7 +3,7 @@ import { Box, styled } from '@mui/material';
 const WinningListCardWrapper = styled(Box)(({ theme }) => ({
   '&.winning-list-card': {
     backgroundColor: theme.palette.oxfordBlue.main,
-    borderRadius: theme.spacing(0.625),
+    borderRadius: theme.spacing(0.5),
     overflow: 'hidden',
     margin: theme.spacing(0),
     position: 'relative',
@@ -12,7 +12,7 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
     '.img-box': {
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
-      borderRadius: 'inherit',
+      borderRadius: theme.spacing(0.5),
       aspectRatio: '154/208',
       lineHeight: 0,
       display: 'flex',
@@ -43,10 +43,6 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.amount-text': {
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: theme.spacing(0.375),
         color: theme.palette.success.light,
         fontSize: theme.spacing(0.75),
         fontWeight: 700,
@@ -54,8 +50,24 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
         textAlign: 'center',
         whiteSpace: 'nowrap',
         textOverflow: 'ellipsis',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: theme.spacing(0.375),
         overflow: 'hidden',
+
+        span: {
+          color: 'inherit',
+          fontSize: 'inherit',
+          fontWeight: 'inherit',
+          lineHeight: 'inherit',
+          whiteSpace: 'nowrap',
+          textOverflow: 'ellipsis',
+          display: 'inline-block',
+          overflow: 'hidden',
+        },
       },
+
       img: {
         width: theme.spacing(0.75),
         height: theme.spacing(0.75),

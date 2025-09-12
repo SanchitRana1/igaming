@@ -15,7 +15,6 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
       handleTabChange('_', 0);
     }
   }, [bets.length, handleTabChange, isSingleBet]);
-
   const tabs =
     selectedTab === 'betSlip'
       ? [
@@ -33,7 +32,6 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
               : []),
           ]
         : [];
-
   return (
     <CustomButtonTabs
       // tabs={[
@@ -41,7 +39,7 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
       //   { label: 'Multi', value: 1, disabled: isSingleBet },
       //   ...(isLoggedIn ? [{ label: 'Open', value: 2, disabled: !isSingleBet }] : []),
       // ]}
-      disabled={openBetsLoading}
+      disabled={selectedTab === 'myBets' && openBetsLoading}
       tabs={tabs}
       defaultValue={value}
       onChange={handleTabChange}

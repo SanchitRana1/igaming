@@ -14,6 +14,7 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
                   '.landing-simple-banner-section': {
                     '.landing-simple-banner-wrap': {
                       '.landing-simple-banner-box': {
+                        width: '100%',
                         aspectRatio: '1616/350',
                         position: 'relative',
 
@@ -65,9 +66,6 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
                     '.landing-simple-banner-section': {
                       '.landing-simple-banner-wrap': {
                         '.landing-simple-banner-box': {
-                          aspectRatio: '1616/350',
-                          position: 'relative',
-
                           '.text-box': {
                             bottom: '10%',
 
@@ -97,6 +95,24 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
     '.landing-page-wrap': {
       '.landing-section': {
         '.landing-wrap': {
+          '.landing-banner-slider-wrapper': {
+            '.landing-banner-slider-section': {
+              '.landing-banner-slider-wrap': {
+                '.landing-banner-slider-box': {
+                  '.landing-simple-banner-wrapper': {
+                    '.landing-simple-banner-section': {
+                      '.landing-simple-banner-wrap': {
+                        '.landing-simple-banner-box': {
+                          aspectRatio: '288/191',
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+
           '.tabs-wrapper': {
             margin: `${theme.spacing(1)} auto`,
           },

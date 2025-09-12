@@ -40,6 +40,7 @@ const Landing = () => {
     homeGames,
     handleFavouriteGame,
     onGamePlayRedirect,
+    loading,
   } = useLandingHooks(t);
   const dispatch = useDispatch();
   const { vipUser } = useSelector((state) => state.vip);
@@ -98,6 +99,7 @@ const Landing = () => {
               handleRedirectUrl={handleRedirectUrl}
               isLoggedIn={isLoggedIn}
               sx={{ marginTop: '0 !important' }}
+              loading={loading}
             />
 
             {/* <LandingSimpleBannerSection

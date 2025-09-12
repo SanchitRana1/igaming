@@ -22,7 +22,6 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
     return items;
   }, [isLoggedIn]);
   const [selectedItem, setSelectedItem] = useState(menuItems[0]);
-
   const handleMenuClick = (item) => {
     setSelectedItem(item);
   };
@@ -45,6 +44,11 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
     };
   }, [isMobile, isChatBoxOpen]);
 
+  useEffect(() => {
+    if (bets?.length > 0) {
+      setSelectedItem({ value: 'betSlip', title: 'Bet Slip' });
+    }
+  }, [bets?.length]);
   return (
     <BetSlipWrapper theme={theme} className={`bet-slip-section ${isChatBoxOpen ? 'bet-slip-open' : ''}`}>
       <Box className="bet-slip-wrap">
