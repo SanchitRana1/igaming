@@ -11,7 +11,7 @@ import { openErrorToaster } from '../../../network/interceptors/handlers/toaster
 
 const useLandingHooks = (t) => {
   const { isLoggedIn } = useSelector((state) => state.auth);
-  const { banners } = useSelector((state) => state.banner);
+  const { banners, loading } = useSelector((state) => state.banner);
   const homeBanner = filterByValue(banners, 'Home');
   const homeBottomBanner = filterByValue(banners, 'HomeBottom');
   const navigate = useNavigate();
@@ -102,6 +102,7 @@ const useLandingHooks = (t) => {
     homeGames: formattedGames,
     handleFavouriteGame,
     onGamePlayRedirect,
+    loading,
   };
 };
 

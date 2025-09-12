@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import LandingSimpleBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+// import CustomSkeleton from '../../Common_UI/CustomSkeleton';
 
 const LandingSimpleBannerSection = (props) => {
   const {

@@ -9,7 +9,7 @@ import LandingBannerSliderWrapper from './style';
 const LandingBannerSliderSection = (props) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
+  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx, loading } = props;
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -30,7 +30,6 @@ const LandingBannerSliderSection = (props) => {
       wheelGesturePlugin,
     ]
   );
-
   return (
     <LandingBannerSliderWrapper className="landing-banner-slider-wrapper" sx={sx}>
       <Box className="landing-banner-slider-section">
@@ -56,6 +55,8 @@ const LandingBannerSliderSection = (props) => {
                             onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
                             // isButtonVisible={true}
                             buttonType="secondary"
+                            loading={loading}
+                            bgImgMobileSrc={bannerCard?.mobile_image_url}
                           />
                           {/* {bannerCard?.image_url} */}
                         </Box>
