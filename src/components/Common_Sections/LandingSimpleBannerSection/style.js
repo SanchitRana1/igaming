@@ -33,6 +33,20 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
           bottom: theme.spacing(0),
         },
 
+        '.bg-mobile-img-box': {
+          width: '100%',
+          height: '100%',
+          // height: `calc(100% - ${theme.spacing(2.5)})`,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          borderRadius: 'var(--banner-border-radius)',
+          zIndex: -1,
+          position: 'absolute',
+          left: theme.spacing(0),
+          bottom: theme.spacing(0),
+        },
+
         '.text-box': {
           width: '100%',
           maxWidth: theme.spacing(40),
@@ -173,6 +187,10 @@ const LandingSimpleBannerWrapper = styled(Box)(({ theme }) => ({
 
           '.bg-img-box': {
             // height: `calc(100% - ${theme.spacing(1.5)})`,
+            borderRadius: theme.spacing(0.625),
+          },
+
+          '.bg-mobile-img-box': {
             borderRadius: theme.spacing(0.625),
           },
 
