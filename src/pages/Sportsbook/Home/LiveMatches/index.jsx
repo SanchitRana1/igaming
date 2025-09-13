@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
 import {
   closeEventsSocket,
@@ -17,6 +17,7 @@ import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/Cust
 import GridSingleIcon from '../../../../assets/icons/Grid-Single';
 import GridThreeIcon from '../../../../assets/icons/Grid-Three';
 import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 // import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 
 const LiveMatches = ({ matchesRef, searchText }) => {
@@ -144,7 +145,7 @@ const LiveMatches = ({ matchesRef, searchText }) => {
                 </CustomButton>
               ) : null
             ) : (
-              <CircularProgress />
+              <ThreeDotLoader />
             )}
           </Box>
         )}

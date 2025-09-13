@@ -1,9 +1,10 @@
 import React from 'react';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import MatchContent from './MatchContent';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
 const Match = ({ navigate }) => {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ const Match = ({ navigate }) => {
         )
       ) : (
         <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
-          <CircularProgress />
+          <ThreeDotLoader />
         </Box>
       )}
     </Box>

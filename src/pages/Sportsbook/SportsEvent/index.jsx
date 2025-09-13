@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
-import { Box, CircularProgress } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import Matches from './Matches';
 import { getSportsEventStart, getTournamentEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
@@ -15,6 +15,7 @@ import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/C
 import { BackButtonWrapper } from '../../../style';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import ScoreCard from '../../../components/Common_Sections/ScoreCardSection';
+import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const SportEvent = () => {
   const dispatch = useDispatch();
@@ -24,6 +25,8 @@ const SportEvent = () => {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const sportInfo = allSports.find((sport) => sport.sportId === sportId);
   const tournamentName = useMemo(
@@ -87,7 +90,7 @@ const SportEvent = () => {
           <Box className="parent-accordion-box">
             {isSportEventLoading ? (
               <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
-                <CircularProgress size={32} />
+                <ThreeDotLoader size={32} />
               </Box>
             ) : sportsEvents?.length > 0 ? (
               sportsEvents.map((event, idx) => (
@@ -141,7 +144,8 @@ const SportEvent = () => {
               />
             </BackButtonWrapper>
 
-            <ScoreCard />
+            {/* put condition for mobile */}
+            {!isMobile && <ScoreCard />}
 
             {tournamentId ? (
               <Box className="tournaments-accordion-box">

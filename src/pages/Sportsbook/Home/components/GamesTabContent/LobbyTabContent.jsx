@@ -8,12 +8,13 @@ import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
 import { setSelectedSport } from '../../../../../redux-saga/sportsbook/sport/sport.redux';
 import LiveMatches from '../../LiveMatches';
 import Prematches from '../../Prematches';
+import ThreeDotLoader from '../../../../../components/layout/Loader/ThreeDotLoader';
 // import Search from '../../../OldCode/Search';
 
 const LobbyTabContent = ({ searchText }) => {
   const matchesRef = useRef();
   const location = useLocation();
-  const { sports } = useSelector((state) => state.sportsbook.sport);
+  const { sports, loading } = useSelector((state) => state.sportsbook.sport);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const onSelectedSports = (info) => {
@@ -44,7 +45,11 @@ const LobbyTabContent = ({ searchText }) => {
 
   return (
     <>
-      <GamesSliderSection {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]} gamesSlider={topSport} />
+      {!loading ? (
+        <GamesSliderSection {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]} gamesSlider={topSport} />
+      ) : (
+        <ThreeDotLoader />
+      )}
       <LiveMatches matchesRef={matchesRef} location={location} searchText={searchText} />
       <Prematches matchesRef={matchesRef} location={location} searchText={searchText} />
     </>
