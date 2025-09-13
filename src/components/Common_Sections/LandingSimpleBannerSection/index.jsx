@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import LandingSimpleBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
-// import CustomSkeleton from '../../Common_UI/CustomSkeleton';
+import CustomSkeleton from '../../Common_UI/CustomSkeleton';
 
 const LandingSimpleBannerSection = (props) => {
   const {
@@ -20,63 +20,73 @@ const LandingSimpleBannerSection = (props) => {
     bgCircle,
     buttonType = 'primary',
     sx,
+    loading = false,
   } = props;
-
   return (
     <LandingSimpleBannerWrapper className="landing-simple-banner-wrapper" sx={sx}>
       <Box className="landing-simple-banner-section">
         <Box className="landing-simple-banner-wrap">
           <Box className="landing-simple-banner-box">
-            {bgImgSrc && <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />}
-            {bgMobileImgSrc && <Box className="bg-mobile-img-box" sx={{ backgroundImage: `url(${bgMobileImgSrc})` }} />}
-            {customContent || (
-              <Box className="text-box">
-                {titleText && (
-                  <Typography variant="h2" className="title-text">
-                    {titleText}
-                  </Typography>
+            {loading ? (
+              <Box className="bg-img-box bg-mobile-img-box">
+                <CustomSkeleton />
+              </Box>
+            ) : (
+              <>
+                {bgImgSrc && <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />}
+                {bgMobileImgSrc && (
+                  <Box className="bg-mobile-img-box" sx={{ backgroundImage: `url(${bgMobileImgSrc})` }} />
                 )}
+                {customContent || (
+                  <Box className="text-box">
+                    {titleText && (
+                      <Typography variant="h2" className="title-text">
+                        {titleText}
+                      </Typography>
+                    )}
 
-                {subtitleText && (
-                  <Typography variant="h5" className="subtitle-text">
-                    {subtitleText}
-                  </Typography>
-                )}
+                    {subtitleText && (
+                      <Typography variant="h5" className="subtitle-text">
+                        {subtitleText}
+                      </Typography>
+                    )}
 
-                {paraText && (
-                  <Typography component="p" className="para-text">
-                    {paraText}
-                  </Typography>
-                )}
+                    {paraText && (
+                      <Typography component="p" className="para-text">
+                        {paraText}
+                      </Typography>
+                    )}
 
-                {statisticsData && statisticsData.length > 0 && (
-                  <Box className="statistics-wrap">
-                    {statisticsData.map((stat, index) => (
-                      <Box key={index} className="statistics-box">
-                        <Typography variant="h3" className="statistics-text">
-                          {stat.statisticsText}
-                        </Typography>
-                        <Typography component="p" className="statistics-label-text">
-                          {stat.statisticsLabelText}
-                        </Typography>
+                    {statisticsData && statisticsData.length > 0 && (
+                      <Box className="statistics-wrap">
+                        {statisticsData.map((stat, index) => (
+                          <Box key={index} className="statistics-box">
+                            <Typography variant="h3" className="statistics-text">
+                              {stat.statisticsText}
+                            </Typography>
+                            <Typography component="p" className="statistics-label-text">
+                              {stat.statisticsLabelText}
+                            </Typography>
+                          </Box>
+                        ))}
                       </Box>
-                    ))}
+                    )}
+
+                    {isButtonVisible && btnText && (
+                      <CustomButton onClick={onClick} buttonType={buttonType}>
+                        {btnText}
+                      </CustomButton>
+                    )}
                   </Box>
                 )}
 
-                {isButtonVisible && btnText && (
-                  <CustomButton onClick={onClick} buttonType={buttonType}>
-                    {btnText}
-                  </CustomButton>
+                {characterImgSrc && (
+                  <Box className="img-box">
+                    <img src={characterImgSrc} alt="Character" />
+                    <Box component="span" className="bg-circle" sx={{ background: `${bgCircle}` }} />
+                  </Box>
                 )}
-              </Box>
-            )}
-
-            {characterImgSrc && (
-              <Box className="img-box">
-                <img src={characterImgSrc} alt="Character" />
-                <Box component="span" className="bg-circle" sx={{ background: `${bgCircle}` }} />
-              </Box>
+              </>
             )}
           </Box>
         </Box>

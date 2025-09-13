@@ -12,6 +12,7 @@ import useFetchGames from './useFetchGames';
 import ViewAllWrapper from './style';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import BetsTableSection from '../BetsTableSection';
+import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const cardAnimation = {
   initial: {
@@ -63,7 +64,11 @@ const Favorites = () => {
 
             <Box className="games-grid-wrap">
               <Box className="games-grid-box">
-                {loading ? null : favGames?.length > 0 ? ( // gamesLoader
+                {loading ? (
+                  <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                    <ThreeDotLoader size={32} />
+                  </Box>
+                ) : favGames?.length > 0 ? ( // gamesLoader
                   favGames?.map((game, index) => (
                     <motion.div
                       key={game.casinoGameId || `game-${index}`}

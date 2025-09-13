@@ -11,13 +11,13 @@ const useTransactions = () => {
     ? [
         { label: 'Bets', value: 0, key: '' },
         { label: 'High Rollers', value: 1, key: 'highrollerBets' },
-        { label: 'Weekly Race', value: 2, key: 'luckyBets' },
+        { label: 'Leaderboard', value: 2, key: 'luckyBets' },
         { label: 'My Bets', value: 3, key: 'myBets' },
       ]
     : [
         { label: 'Bets', value: 0, key: '' },
         { label: 'High Rollers', value: 1, key: 'highrollerBets' },
-        { label: 'Weekly Race', value: 2, key: 'luckyBets' },
+        { label: 'Leaderboard', value: 2, key: 'luckyBets' },
       ];
 
   const [transactionType, setTransactionType] = useState('all');
@@ -47,7 +47,7 @@ const useTransactions = () => {
         break;
       }
       case 2: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'luckybet', limit: 50 }));
+        // Leaderboard data is fetched in the LuckyBets component
         break;
       }
       case 3: {

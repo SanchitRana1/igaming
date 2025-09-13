@@ -7,6 +7,7 @@ import Market from './Market';
 // import { isAllOutcomesLocked } from '../../../../helpers/sportsBookHelper';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -60,7 +61,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
 
   return marketLoading ? (
     <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
-      <CircularProgress />
+      <ThreeDotLoader />
     </Box>
   ) : (
     <>

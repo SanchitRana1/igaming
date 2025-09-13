@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Typography } from '@mui/material';
+import { Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Markets from './Markets';
@@ -22,6 +22,8 @@ import ScoreCard from '../../../../components/Common_Sections/ScoreCardSection';
 const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
   const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
@@ -331,7 +333,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
 
   return matchDetails?.currentState !== 'ended' ? (
     <>
-      <ScoreCard matchDetails={matchDetails} />
+      {!isMobile && <ScoreCard matchDetails={matchDetails} />}
       <CustomTabs
         tabs={linkGamesTab}
         tabPanels={linkGamesTabPanel}

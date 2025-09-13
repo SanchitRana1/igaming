@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, CircularProgress, Grid, Typography, useTheme } from '@mui/material';
+import { Box, Grid, Typography, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,6 +12,7 @@ import BetsModalDialog from './components/BetsModalDialog';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import CustomMenuDropdown from '../../../components/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import MyBetsCard from './components/MyBetsCard';
+import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 // const capitalizeFirstLetter = (str) => (str ? str[0].toUpperCase() + str.slice(1) : '');
 
@@ -121,7 +122,7 @@ const TransactionRow = ({
       </Box>
       {loading ? (
         <Box className="loading-box" sx={{ display: 'flex', justifyContent: 'center' }}>
-          <CircularProgress />
+          <ThreeDotLoader />
         </Box>
       ) : transactions.length > 0 ? (
         <Box className="my-bets-grid-box">

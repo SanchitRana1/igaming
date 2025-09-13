@@ -1,18 +1,9 @@
 import React from 'react';
-import {
-  Box,
-  CircularProgress,
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-} from '@mui/material';
+import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import DataNotFound from '../DataNotFound/DataNotFound';
 import TableWrapper from './style';
+import CustomSkeleton from '../CustomSkeleton';
 
 const CustomTable = ({
   columns = [],
@@ -28,39 +19,38 @@ const CustomTable = ({
   return (
     <TableWrapper className="table-wrapper">
       <TableContainer component={Paper}>
-        {loading ? (
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: 'auto',
-              minHeight: '100px',
-            }}
-          >
-            <CircularProgress />
-          </Box>
-        ) : (
-          <Table
-            stickyHeader={stickyHeader}
-            aria-label="custom table"
-            className={`${isClickable ? 'rox-clickable' : ''}`}
-          >
-            <TableHead>
-              <TableRow>
-                {columns.length > 0 ? (
-                  columns.map((column) => (
-                    <TableCell key={column.id} align={column?.align || 'left'}>
-                      {column.label || '-'}
+        <Table
+          stickyHeader={stickyHeader}
+          aria-label="custom table"
+          className={`${isClickable ? 'rox-clickable' : ''}`}
+        >
+          <TableHead>
+            <TableRow>
+              {columns.length > 0 ? (
+                columns.map((column) => (
+                  <TableCell key={column.id} align={column?.align || 'left'}>
+                    {column.label || '-'}
+                  </TableCell>
+                ))
+              ) : (
+                <TableCell>No columns available</TableCell>
+              )}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {loading === true &&
+              // show skeletons only when loading is explicitly true
+              [...Array(10)].map((_, rowIndex) => (
+                <TableRow key={`skeleton-${rowIndex}`}>
+                  {(columns.length > 0 ? columns : [{ id: 'skeleton' }]).map((column, colIndex) => (
+                    <TableCell key={`skeleton-cell-${rowIndex}-${colIndex}`}>
+                      <CustomSkeleton height="1.23rem" />
                     </TableCell>
-                  ))
-                ) : (
-                  <TableCell>No columns available</TableCell>
-                )}
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {data.length > 0 ? (
+                  ))}
+                </TableRow>
+              ))}
+            {loading === false &&
+              (data.length > 0 ? (
                 data.map((row, index) => (
                   <TableRow key={row} onClick={() => onRowClick && onRowClick(row, index)}>
                     {/* {columns.map((column) => (
@@ -99,10 +89,9 @@ const CustomTable = ({
                     <DataNotFound label={t('No Data Available')} />
                   </TableCell>
                 </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        )}
+              ))}
+          </TableBody>
+        </Table>
       </TableContainer>
     </TableWrapper>
   );

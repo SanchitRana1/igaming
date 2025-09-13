@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, CircularProgress, Grid } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -8,6 +8,8 @@ import Match from '../../Home/Matches/Match';
 import { getTournamentEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
+// import CustomSkeleton from '../../../../components/Common_UI/CustomSkeleton';
 
 const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) => {
   const { i18n } = useTranslation();
@@ -90,7 +92,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                         accordionContent={
                           isLoading ? (
                             <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
-                              <CircularProgress size={32} />
+                              <ThreeDotLoader size={32} />
                             </Box>
                           ) : tournament?.matches?.length > 0 ? (
                             <Match

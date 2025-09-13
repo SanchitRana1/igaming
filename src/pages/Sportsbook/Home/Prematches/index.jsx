@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Typography, CircularProgress } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
 import {
   closeEventsSocket,
@@ -19,6 +19,7 @@ import GridSingleIcon from '../../../../assets/icons/Grid-Single';
 import { setGridView, setSelectMarketView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 import config from '../../../../config/app.config';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 // import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
 const Prematches = ({ matchesRef, searchText }) => {
@@ -270,7 +271,7 @@ const Prematches = ({ matchesRef, searchText }) => {
                 </CustomButton>
               ) : null
             ) : (
-              <CircularProgress />
+              <ThreeDotLoader />
             )}
           </Box>
         )}

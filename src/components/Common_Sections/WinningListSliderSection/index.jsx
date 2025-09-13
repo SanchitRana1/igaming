@@ -9,10 +9,7 @@ import WinningListSliderWrapper from './style';
 
 const WinningListSliderSection = ({ winningListSlider = winningListSliderTextContent.winningListSlider }) => {
   console.log();
-  const {
-    bets,
-    // loading
-  } = useSelector((state) => state.casino.casinoBets);
+  const { bets, loading } = useSelector((state) => state.casino.casinoBets);
 
   // commented for testing
   // const [latestBetId, setLatestBetId] = useState(null);
@@ -136,39 +133,50 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                           ))}
                       </Box> */}
                       <Box className="embla__container">
-                        {displayedBets.map((wins, index) => {
-                          const winObj = wins?.winObj;
-                          const betKey = `${wins.roundId}-${winObj?.createdAt || index}`;
-                          return (
-                            <Box
-                              key={betKey}
-                              className={`embla__slide ${wins.isNew ? 'fade-in-animation' : ''}`}
-                              onAnimationEnd={() => {
-                                // remove isNew after animation ends
-                                setDisplayedBets((prev) =>
-                                  prev.map((b) =>
-                                    b.roundId === wins.roundId && b.winObj?.createdAt === winObj?.createdAt
-                                      ? { ...b, isNew: false }
-                                      : b
-                                  )
-                                );
-                              }}
-                            >
-                              <WinningListCard
-                                winningListImgSrc={
-                                  wins?.thumbnailUrl?.s1 ||
-                                  wins?.thumbnailUrl?.s2 ||
-                                  wins?.thumbnailUrl?.s3 ||
-                                  wins?.thumbnailUrl?.s4 ||
-                                  wins?.thumbnailUrl
-                                }
-                                userNameText={wins?.username}
-                                amountText={winObj?.amount}
-                                currency={winObj?.currencySymbol}
-                              />
+                        {loading ? (
+                          [...Array(15)].map((_, idx) => (
+                            <Box key={`skeleton-${idx}`} className="embla__slide">
+                              <WinningListCard loading={loading} />
                             </Box>
-                          );
-                        })}
+                          ))
+                        ) : (
+                          <>
+                            {displayedBets.map((wins, index) => {
+                              const winObj = wins?.winObj;
+                              const betKey = `${wins.roundId}-${winObj?.createdAt || index}`;
+                              return (
+                                <Box
+                                  key={betKey}
+                                  className={`embla__slide ${wins.isNew ? 'fade-in-animation' : ''}`}
+                                  onAnimationEnd={() => {
+                                    // remove isNew after animation ends
+                                    setDisplayedBets((prev) =>
+                                      prev.map((b) =>
+                                        b.roundId === wins.roundId && b.winObj?.createdAt === winObj?.createdAt
+                                          ? { ...b, isNew: false }
+                                          : b
+                                      )
+                                    );
+                                  }}
+                                >
+                                  <WinningListCard
+                                    winningListImgSrc={
+                                      wins?.thumbnailUrl?.s1 ||
+                                      wins?.thumbnailUrl?.s2 ||
+                                      wins?.thumbnailUrl?.s3 ||
+                                      wins?.thumbnailUrl?.s4 ||
+                                      wins?.thumbnailUrl
+                                    }
+                                    loading={loading}
+                                    userNameText={wins?.username}
+                                    amountText={winObj?.amount}
+                                    currency={winObj?.currencySymbol}
+                                  />
+                                </Box>
+                              );
+                            })}
+                          </>
+                        )}
                       </Box>
                     </Box>
                   </Box>

@@ -4,13 +4,14 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import Autoplay from 'embla-carousel-autoplay';
 import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
+import { useSelector } from 'react-redux';
 import LandingBannerSliderWrapper from './style';
 
 const LandingBannerSliderSection = (props) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx, loading } = props;
-
+  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
+  const { loading } = useSelector((state) => state.banner);
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
   });
@@ -35,17 +36,21 @@ const LandingBannerSliderSection = (props) => {
       <Box className="landing-banner-slider-section">
         <Box className="landing-banner-slider-wrap">
           <Box className="landing-banner-slider-box">
-            {bannerSlider.length > 0 && (
-              <Box className="embla">
-                <Box className="embla__viewport" ref={emblaRef}>
-                  <Box className="embla__container">
-                    {bannerSlider
+            <Box className="embla">
+              <Box className="embla__viewport" ref={emblaRef}>
+                <Box className="embla__container">
+                  {loading ? (
+                    <Box className="embla__slide">
+                      <LandingSimpleBannerSection loading={loading} />
+                    </Box>
+                  ) : (
+                    bannerSlider
                       ?.filter((banner) => (isLoggedIn ? banner?.redirect_url !== 'signup' : banner))
                       ?.map((bannerCard, index) => (
                         <Box className="embla__slide" key={bannerCard?.order || index}>
                           <LandingSimpleBannerSection
                             bgImgSrc={isMobile ? null : bannerCard?.image_url}
-                            bgMobileImgSrc={isMobile ? bannerCard?.mobile_image_url : null}
+                            bgMobileImgSrc={isMobile ? bannerCard?.banner_image_mobile : null}
                             // titleText={
                             //   bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
                             // }
@@ -55,16 +60,15 @@ const LandingBannerSliderSection = (props) => {
                             onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
                             // isButtonVisible={true}
                             buttonType="secondary"
-                            loading={loading}
                             bgImgMobileSrc={bannerCard?.mobile_image_url}
                           />
                           {/* {bannerCard?.image_url} */}
                         </Box>
-                      ))}
-                  </Box>
+                      ))
+                  )}
                 </Box>
               </Box>
-            )}
+            </Box>
           </Box>
         </Box>
       </Box>

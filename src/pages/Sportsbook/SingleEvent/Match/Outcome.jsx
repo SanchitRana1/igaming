@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { CircularProgress, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import useOutcome from '../../Home/hooks/useOutcome';
@@ -10,6 +10,7 @@ import { SPORT_ID_DRAW_OUTCOME } from '../../../../utils/constants';
 import CloseXIcon from '../../../../assets/icons/Close-X';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -151,7 +152,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, providerMatch
           </>
         )
       ) : (
-        <CircularProgress />
+        <ThreeDotLoader />
       )}
     </CustomButton>
   );
