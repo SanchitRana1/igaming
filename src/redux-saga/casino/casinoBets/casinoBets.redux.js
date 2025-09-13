@@ -88,7 +88,9 @@ const casinoBets = createSlice({
           // ) {
           state.luckyBetsValuesChanged = true;
           state.bets = [action?.payload, ...state.bets.slice(0, 9)];
-          // }
+          if (Number(action?.payload?.betInfo[1]?.amount) >= 100) {
+            state.highrollerBets = [action?.payload, ...state.highrollerBets.slice(0, 9)];
+          }
           break;
         }
         default: {
