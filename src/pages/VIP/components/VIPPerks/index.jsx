@@ -61,7 +61,7 @@ const VIPPerks = () => {
         <Box className="vip-perks-wrap">
           <CustomHeading headingText={headingText} />
 
-          <CustomTable stickyHeader columns={columns} data={rows} />
+          <CustomTable stickyHeader columns={columns} data={rows} loading={false} />
         </Box>
       </Box>
     </VIPPerksWrapper>

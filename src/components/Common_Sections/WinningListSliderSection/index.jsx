@@ -100,7 +100,8 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
         .filter((b) => !existingKeys.has(`${b.roundId}-${b.winObj?.createdAt}`));
 
       if (newWins.length > 0) {
-        queueRef.current.push(...newWins);
+        // queueRef.current.push(...newWins);
+        queueRef.current.push(...newWins.map((b) => ({ ...b, isNew: true })));
         processNext();
       }
     }

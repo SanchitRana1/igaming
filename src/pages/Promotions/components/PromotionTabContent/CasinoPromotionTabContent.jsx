@@ -3,6 +3,7 @@ import { Box } from '@mui/material';
 import PromotionCard from '../PromotionCard/PromotionCard';
 // import promotionsPageTextContent from '../../constant';
 import PromotionTabContentWrapper from './style';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 // import usePromotionsList from '../../hooks/usePromotionsList';
 
 const CasinoPromotionTabContent = ({ allpromotions, handlePromotionEvent, loading }) => {
@@ -16,9 +17,12 @@ const CasinoPromotionTabContent = ({ allpromotions, handlePromotionEvent, loadin
   //   // loading,
   //   // handleCategory,
   // } = usePromotionsList();
-  // console.log("allpromotions", allpromotions);
   if (loading) {
-    return <div>Loading...</div>;
+    return (
+      <Box className="game-loader">
+        <ThreeDotLoader />
+      </Box>
+    );
   }
 
   return (

@@ -36,12 +36,7 @@ const ReferredUsersTabContent = ({ columns }) => {
       {/* <Box>
         <Typography variant="h4">Referred Users Tab Content</Typography>
       </Box> */}
-      <CustomTable
-        stickyHeader
-        columns={columns}
-        data={data || []}
-        // loading={loading}
-      />
+      <CustomTable stickyHeader columns={columns} data={data || []} loading={false} />
     </AffiliateTabContentWrapper>
   );
 };

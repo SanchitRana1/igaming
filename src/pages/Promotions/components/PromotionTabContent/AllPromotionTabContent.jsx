@@ -3,12 +3,18 @@ import { Box } from '@mui/material';
 import PromotionCard from '../PromotionCard/PromotionCard';
 // import promotionsPageTextContent from '../../constant';
 import PromotionTabContentWrapper from './style';
+import SBLoader from '../../../../components/layout/Loader-logo/SBLoader';
+// import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
 const AllPromotionTabContent = ({ allpromotions, handlePromotionEvent, loading }) => {
   console.log();
 
   if (loading) {
-    return <div>Loading...</div>;
+    return (
+      <Box className="game-loader">
+        <SBLoader />
+      </Box>
+    );
   }
 
   return (
