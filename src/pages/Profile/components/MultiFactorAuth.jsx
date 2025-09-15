@@ -15,7 +15,7 @@ import {
 const MultiFactorAuth = () => {
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
-  const { success: authSuccess } = useSelector((state) => state.auth);
+  const { success: authSuccess, openAuthPopUp } = useSelector((state) => state.auth);
   const { success: twoFactorSuccess } = useSelector((state) => state.twoFactorAuthSetting);
 
   // ✅ Local state for instant UI update
@@ -40,6 +40,13 @@ const MultiFactorAuth = () => {
       dispatch(resetTwoFactorState());
     }
   }, [twoFactorSuccess, pendingToggleValue, dispatch]);
+
+  useEffect(() => {
+    if (!openAuthPopUp && pendingToggleValue !== null) {
+      setPendingToggleValue(null);
+    }
+  }, [openAuthPopUp, pendingToggleValue]);
+
   useEffect(
     () => () => {
       dispatch(resetAuthSuccess());
