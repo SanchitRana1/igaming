@@ -4,9 +4,10 @@
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import Decimal from 'decimal.js-light';
 import i18next from 'i18next';
+import { startCase } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatCurrency, toTitleCase } from '../../../../helpers/helper';
+import { formatCurrency } from '../../../../helpers/helper';
 // import TimeDisplay from '../components/TimeDisplay';
 import UserIcon from '../../../../assets/icons/User';
 import UpIcon from '../../../../../public/assets/images/stock-images/Up.webp';
@@ -75,7 +76,7 @@ const useBets = ({ betData }) => {
           let textColor = '';
           switch (el?.mapTo) {
             case 'gameName':
-              val = (bet?.gameName && toTitleCase(bet?.gameName?.[i18next?.language])) || '';
+              val = (bet?.gameName && startCase(bet?.gameName?.[i18next?.language].toLowerCase())) || '';
               break;
             case 'user':
               val = bet?.username || '';
