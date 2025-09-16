@@ -1,9 +1,9 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useEffect, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { Box } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
-import { useDispatch } from 'react-redux';
+// import { useDispatch } from 'react-redux';
 import BetIcon from '../../../assets/icons/Bet';
 import useTransactions from './hooks/useTransactions';
 import TransactionRow from './TransactionRow';
@@ -11,7 +11,7 @@ import TransactionRow from './TransactionRow';
 import CustomPagination from '../../../components/Common_UI/CustomPagination/CustomPagination';
 import MyBetsWrapper from './style';
 import MyBets from '../../Casino/BetsTableSection/components/MyBets';
-import { getAllCasinoBetsStart } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
+// import { getAllCasinoBetsStart } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
 
 const MyBetsSection = () => {
   const {
@@ -30,14 +30,14 @@ const MyBetsSection = () => {
     setDate,
   } = useTransactions();
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   const linkTabPanels = useMemo(
     () =>
       linkTabs.map((tab) => ({
         content:
           tab.value === 1 ? (
-            <MyBets />
+            <MyBets page={page} handlePageChange={handlePageChange} />
           ) : (
             <TransactionRow
               type={tab.label}
@@ -53,12 +53,13 @@ const MyBetsSection = () => {
     [linkTabs, date, setDate]
   );
 
-  useEffect(() => {
-    if (activeTab === 1) {
-      // Fetch MyBets data
-      dispatch(getAllCasinoBetsStart({ page, limit: 10, isPage: 'mybet' }));
-    }
-  }, [activeTab]);
+  // useEffect(() => {
+  //   if (activeTab === 1) {
+  //     // Fetch MyBets data
+  //     dispatch(getAllCasinoBetsStart({ page, limit: 10, isPage: 'mybet' }));
+  //   }
+  // }, [activeTab,page]);
+  // console.log("loading",loading)
 
   return (
     <MyBetsWrapper className="my-bets-wrapper">
