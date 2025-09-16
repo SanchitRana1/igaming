@@ -213,7 +213,7 @@ const GameContainer = () => {
 
       if (eventName === 'GAME_CONTAINER_HEIGHT') {
         const isMobile = window.innerWidth <= 1024;
-        const height = (data?.gameContainerHeight ?? 700) + 2;
+        const height = (data?.gameContainerHeight < 200 ? 700 : data?.gameContainerHeight) + 2;
         if (isMobile) {
           setIframeHeigth(`${height}px`);
         }
@@ -265,7 +265,7 @@ const GameContainer = () => {
             </Typography>
           ) : (
             <iframe
-              src={gameData?.launch_url && gameData?.launch_url.replace('https://games-dev.betski.com/', 'http://localhost:3001/')}
+              src={gameData?.launch_url}
               title={t('casino')}
               width="100%"
               style={{ display: iframeLoaded ? 'block' : 'none', border: 'none', height: subCategoryId === '53' && !isFullScreen ? iframeHeigth : '100%' }}
