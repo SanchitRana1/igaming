@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import FullscreenIcon from '@assets/icons/Fullscreen';
@@ -39,12 +39,12 @@ const GameContainer = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   //   const location = useLocation();
-  const theme = useTheme();
+  // const theme = useTheme();
   const { handleFavouriteGame, onGamePlayRedirect, isLoggedIn } = useLandingHooks();
   const { gameId, subCategoryId } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
-  const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
+  // const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
@@ -52,7 +52,7 @@ const GameContainer = () => {
 
   const iframeRef = useRef();
   const [iframeLoaded, setIframeLoaded] = useState(false);
-  const [iframeHeigth, setIframeHeigth] = useState('100%');
+  const [iframeHeigth, setIframeHeigth] = useState('calc(90vh)');
 
   const { casinoGames, casinoGameEdge } = useSelector((state) => state.casino.allGames);
   const [nowPlayingGame, setNowPlayingGame] = useState(null);
@@ -196,25 +196,41 @@ const GameContainer = () => {
     };
   }, []);
 
-  useEffect(() => {
-    window.addEventListener('message', (event) => {
-      const { eventName, data } = event.data || {};
-      if (eventName === 'GAME_CONTAINER_HEIGHT') {
-        setIframeHeigth(data?.gameContainerHeight);
-      }
-    });
-  }, []);
+  // useEffect(() => {
+  //   window.addEventListener('message', (event) => {
+  //     const { eventName, data } = event.data || {};
+  //     if (eventName === 'GAME_CONTAINER_HEIGHT') {
+  //       setIframeHeigth(data?.gameContainerHeight);
+  //     }
+  //   });
+  // }, []);
 
   useEffect(() => {
     const element = document.getElementById('game-container');
-    if (subCategoryId === '53' && !isFullScreen && isMobileScreen) {
-      element.style.minHeight = 'calc(100vh - 250px)';
-      setIframeHeigth((prev) => (prev < 1 ? '100%' : prev + 2));
+
+    const handleMessage = (event) => {
+      const { eventName, data } = event.data || {};
+
+      if (eventName === 'GAME_CONTAINER_HEIGHT') {
+        const isMobile = window.innerWidth <= 1024;
+        const height = (data?.gameContainerHeight ?? 700) + 2;
+        if (isMobile) {
+          setIframeHeigth(`${height}px`);
+        }
+      }
+    };
+
+    if (subCategoryId === '53' && !isFullScreen) {
+      window.addEventListener('message', handleMessage);
     } else {
       element.style.minHeight = 'calc(100vh - 130px)';
       setIframeHeigth('100%');
     }
-  }, [subCategoryId, isFullScreen, isMobileScreen]);
+
+    return () => {
+      window.removeEventListener('message', handleMessage);
+    };
+  }, [subCategoryId, isFullScreen]);
 
   //   useEffect(() => {
   //     if (insufficientBalance) {
@@ -249,11 +265,10 @@ const GameContainer = () => {
             </Typography>
           ) : (
             <iframe
-              src={gameData?.launch_url}
+              src={gameData?.launch_url && gameData?.launch_url.replace('https://games-dev.betski.com/', 'http://localhost:3001/')}
               title={t('casino')}
               width="100%"
-              height={subCategoryId === '53' && !isFullScreen && isMobileScreen ? iframeHeigth : '100%'}
-              style={{ display: iframeLoaded ? 'block' : 'none', border: 'none' }}
+              style={{ display: iframeLoaded ? 'block' : 'none', border: 'none', height: subCategoryId === '53' && !isFullScreen ? iframeHeigth : '100%' }}
               onLoad={() => setIframeLoaded(true)}
             />
           )}
