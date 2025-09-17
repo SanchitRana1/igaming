@@ -29,7 +29,7 @@ const DepositFiat = () => {
 
   useEffect(() => {
     dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD' }));
-  }, [selectedCurrency]);
+  }, [dispatch, selectedCurrency]);
 
   const initialValues = {
     currency: selectedCurrency || '',

@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
 import { depositFiatStart, resetFiat } from '../../../../redux-saga/transactions/transactions.redux';
+import dollarYellowIcon from '../../../../../public/assets/images/stock-images/dollar-yellow.webp';
+
+const currencyIconMap = {
+  USD: dollarYellowIcon,
+};
 
 const useFiatDeposit = () => {
   const dispatch = useDispatch();
@@ -18,17 +23,48 @@ const useFiatDeposit = () => {
 
   const [selectedCurrency, setSelectedCurrency] = useState('USD');
   const [selectedSolutionId, setSelectedSolutionId] = useState(null);
-  const { fiatWallets } = useSelector((state) => state.user);
+  const [allSupportedCurrencies, setAllSupportedCurrencies] = useState(new Set());
+  useEffect(() => {
+    if (solutionList && solutionList.length > 0) {
+      setAllSupportedCurrencies((prevCurrencies) => {
+        const newCurrencies = new Set(prevCurrencies);
+        solutionList.forEach((solution) => {
+          solution.supported_currencies?.forEach((currency) => {
+            newCurrencies.add(currency);
+          });
+        });
+        return newCurrencies;
+      });
+    }
+  }, [solutionList]);
 
-  const currencyOptions =
-    fiatWallets?.map(({ Currency }) => ({ label: Currency?.code, value: Currency?.code, icon: Currency?.symbol })) ||
-    [];
+  const currencyOptions = useMemo(
+    () =>
+      Array.from(allSupportedCurrencies).map((currency) => ({
+        label: currency,
+        value: currency,
+        icon: currencyIconMap[currency] || currency?.symbol,
+      })),
+    [allSupportedCurrencies]
+  );
+
+  const filteredSolutionList = useMemo(() => {
+    if (!solutionList || !selectedCurrency) return solutionList;
+
+    return solutionList.filter((solution) => solution.supported_currencies?.includes(selectedCurrency));
+  }, [solutionList, selectedCurrency]);
+
+  useEffect(() => {
+    if (currencyOptions.length > 0 && !currencyOptions.find((option) => option.value === selectedCurrency)) {
+      setSelectedCurrency(currencyOptions[0].value);
+    }
+  }, [currencyOptions, selectedCurrency]);
 
   useEffect(
     () => () => {
       dispatch(resetFiat());
     },
-    []
+    [dispatch]
   );
   const handleCurrencyChange = (currency) => {
     setSelectedCurrency(currency);
@@ -50,7 +86,7 @@ const useFiatDeposit = () => {
     handleCurrencyChange,
     handleFiatDeposit,
     paymentURL,
-    solutionList,
+    solutionList: filteredSolutionList,
     isDepositSolutionListLoading,
     selectedSolutionId,
     setSelectedSolutionId,
