@@ -48,6 +48,7 @@ const RealLifePrizesWrapper = styled(Box)(({ theme }) => ({
 
             '.landing-simple-banner-box': {
               width: '100%',
+              maxHeight: 'unset',
               aspectRatio: '1380/350',
               position: 'relative',
 
