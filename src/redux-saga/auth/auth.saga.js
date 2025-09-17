@@ -89,7 +89,23 @@ function* loginWorker(action) {
     }
   } catch (error) {
     yield put(loginFailure(error));
-    openErrorToaster({ message: error?.message || translateLanguage('loginFail') });
+    let errorMessage = error?.message || translateLanguage('loginFail');
+
+    switch (error?.message) {
+      case 'INVALID_CREDENTIALS':
+      case 'WRONG_PASSWORD':
+      case 'USER_NOT_FOUND':
+        errorMessage = translateLanguage('invalidCredentials');
+        break;
+      default:
+        if (errorMessage && errorMessage.includes('_')) {
+          errorMessage = errorMessage.replace(/_/g, ' ').toLowerCase();
+          errorMessage = errorMessage.charAt(0).toUpperCase() + errorMessage.slice(1);
+        }
+        break;
+    }
+
+    openErrorToaster({ message: errorMessage });
   }
 }
 
@@ -126,7 +142,12 @@ function* signupWorker(action) {
       yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
-    openErrorToaster({ message: error?.message });
+    openErrorToaster({
+      message:
+        error?.message === 'EMAIL_ALREADY_EXIST'
+          ? translateLanguage('alreadyExist', { name: 'Email' })
+          : error?.message || error?.data || '',
+    });
     yield put(signupFailure(error));
   }
 }
@@ -141,7 +162,10 @@ function* forgetPasswordWorker(action) {
   } catch (error) {
     yield put(forgotPasswordFailure(error?.message));
     openErrorToaster({
-      message: error?.message === 'User Not Found' && translateLanguage('emailNotRegistered'),
+      message:
+        error?.message === 'USER_NOT_FOUND'
+          ? translateLanguage('emailNotRegistered')
+          : error?.message || error?.data || '',
     });
   }
 }

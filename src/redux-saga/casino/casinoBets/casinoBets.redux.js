@@ -18,6 +18,7 @@ const initialState = {
   highrollerBetsValuesChanged: false,
   luckyBetsValuesChanged: false,
   myBetsValuesChanged: false,
+  myBetsTotalPages: 0,
 };
 
 const casinoBets = createSlice({
@@ -47,6 +48,7 @@ const casinoBets = createSlice({
         }
         case 'mybet': {
           state.myBets = action.payload?.data || initialState.bets;
+          state.myBetsTotalPages = action?.payload?.totalPages;
           break;
         }
         default: {

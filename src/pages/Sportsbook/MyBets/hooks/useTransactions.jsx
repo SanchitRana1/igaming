@@ -8,6 +8,7 @@ import timezone from 'dayjs/plugin/timezone';
 import { BET_FILTER, DATE_FILTER } from '../../../../utils/constants';
 import { getCashoutStart, getMyBetsStart } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 import notify from '../../../../helpers/notify.helpers';
+import { getAllCasinoBetsStart } from '../../../../redux-saga/casino/casinoBets/casinoBets.redux';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -87,22 +88,24 @@ const useTransactions = () => {
   //   const result = transactionTypeOption?.map((Items) => ({ ...Items, label: Items.label }));
   //   return result || [];
   // }, [activeTab]);
-
   useEffect(() => {
-    // if (!validateDate(date.fromDate) || !validateDate(date.toDate)) return;
-
-    // const formattedDates = {
-    //   fromDate: dayjs(date.fromDate).local().format('YYYY-MM-DD HH:mm:ss'),
-    //   toDate: dayjs(date.toDate).local().format('YYYY-MM-DD HH:mm:ss'),
-    // };
-    const params = {
-      // ...formattedDates,
-      limit: numberOfRecords,
-      page,
-      settlementStatus: activeFilter?.value,
-      dateFilter: transactionType,
-    };
-    dispatch(getMyBetsStart(params));
+    if (activeTab === 2) {
+      // if (!validateDate(date.fromDate) || !validateDate(date.toDate)) return;
+      // const formattedDates = {
+      //   fromDate: dayjs(date.fromDate).local().format('YYYY-MM-DD HH:mm:ss'),
+      //   toDate: dayjs(date.toDate).local().format('YYYY-MM-DD HH:mm:ss'),
+      // };
+      const params = {
+        // ...formattedDates,
+        limit: numberOfRecords,
+        page,
+        settlementStatus: activeFilter?.value,
+        dateFilter: transactionType,
+      };
+      dispatch(getMyBetsStart(params));
+    } else if (activeTab === 1) {
+      dispatch(getAllCasinoBetsStart({ page, limit: 10, isPage: 'mybet' }));
+    }
   }, [date, page, numberOfRecords, activeTab, activeFilter?.value, transactionType, dispatch]);
 
   return {

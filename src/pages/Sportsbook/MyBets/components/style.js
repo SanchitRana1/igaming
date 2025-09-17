@@ -94,9 +94,9 @@ const BetsCardWrapper = styled(Card)(({ theme }) => ({
             textAlign: 'center',
             whiteSpace: 'nowrap',
             padding: theme.spacing(0.25, 0.375),
-            animation: 'blink 3000ms linear infinite',
+            animation: 'liveLabelBlink 3000ms linear infinite',
 
-            '@keyframes blink': {
+            '@keyframes liveLabelBlink': {
               '0%, 100%': {
                 backgroundColor: theme.palette.danger.light,
               },

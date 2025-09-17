@@ -14,6 +14,7 @@ function* getCasinoBetsWorker(action) {
         getAllCasinoBetsSuccess({
           type: action?.payload?.isPage,
           data: data?.betslips,
+          totalPages: data?.totalPages,
           amountSetting: data?.betsAmount,
         })
       );

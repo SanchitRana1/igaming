@@ -87,7 +87,7 @@ const RaceTable = () => {
     <RaceTableWrapper className="races-table-wrapper">
       <Box className="races-table-section">
         <Box className="races-table-wrap">
-          <CustomTable stickyHeader columns={columns} data={data} />
+          <CustomTable stickyHeader columns={columns} data={data} loading={false} />
 
           <Box className="status-wrap">
             <Box className="status-box">
@@ -97,17 +97,17 @@ const RaceTable = () => {
                 value="$0.00"
                 disabled
                 InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      Wager:
-                    </InputAdornment>
-                  ),
+                  startAdornment: <InputAdornment position="start">Wager:</InputAdornment>,
                 }}
               />
             </Box>
 
-            <Typography variant="body1" className="para-text">Wager Required to make the Leaderboard</Typography>
-            <Typography variant="h6" className="amount-text">$123,456.00</Typography>
+            <Typography variant="body1" className="para-text">
+              Wager Required to make the Leaderboard
+            </Typography>
+            <Typography variant="h6" className="amount-text">
+              $123,456.00
+            </Typography>
           </Box>
         </Box>
       </Box>

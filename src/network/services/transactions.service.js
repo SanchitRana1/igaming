@@ -17,12 +17,17 @@ export const fetchAllCurrencyTypesService = () =>
   });
 
 export const getDepositService = (payload) =>
-  axiosInstanceService(METHOD_TYPES.get, `payment/generateAddress?&currencyCode=${payload?.currencyCode}`, payload, {
-    server: microServices.SERVICE_URL_1,
-    cacheConfigs: {
-      cache: false,
-    },
-  });
+  axiosInstanceService(
+    METHOD_TYPES.get,
+    `payment/generateAddress?&currencyCode=${payload?.currencyCode}&mainCurrency=${payload?.mainCurrency}`,
+    payload,
+    {
+      server: microServices.SERVICE_URL_1,
+      cacheConfigs: {
+        cache: false,
+      },
+    }
+  );
 export const getTransactionLimitService = (payload) =>
   axiosInstanceService(METHOD_TYPES.get, `payment/getWithdrawMinAmount`, payload, {
     server: microServices.SERVICE_URL_1,

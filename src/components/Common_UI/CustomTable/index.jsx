@@ -22,7 +22,7 @@ const CustomTable = ({
         <Table
           stickyHeader={stickyHeader}
           aria-label="custom table"
-          className={`${isClickable ? 'rox-clickable' : ''}`}
+          className={`${isClickable && !loading ? 'rox-clickable' : ''}`}
         >
           <TableHead>
             <TableRow>

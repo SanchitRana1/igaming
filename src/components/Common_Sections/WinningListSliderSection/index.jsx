@@ -26,14 +26,19 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
     const next = queueRef.current.shift();
     if (!next) return;
 
-    setDisplayedBets((prev) => [{ ...next, isNew: true }, ...prev]);
-    isAnimatingRef.current = true;
+    // setDisplayedBets((prev) => [{ ...next, isNew: true }, ...prev]);
+    // isAnimatingRef.current = true;
+    setDisplayedBets((prev) => [next, ...prev]);
+
+    if (next.isNew) {
+      isAnimatingRef.current = true;
+    }
 
     // release after animation ends
-    setTimeout(() => {
-      isAnimatingRef.current = false;
-      processNext();
-    }, 700);
+    // setTimeout(() => {
+    //   isAnimatingRef.current = false;
+    //   processNext();
+    // }, 700);
   };
 
   //  useEffect(() => {
@@ -89,7 +94,11 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
       }
 
       // Otherwise, enqueue ALL new wins not yet in displayedBets
-      const existingKeys = new Set(displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`));
+      // const existingKeys = new Set(displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`));
+      const existingKeys = new Set([
+        ...displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`),
+        ...queueRef.current.map((b) => `${b.roundId}-${b.winObj?.createdAt}`),
+      ]);
 
       const newWins = bets
         .map((b) => {
@@ -100,9 +109,17 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
         .filter((b) => !existingKeys.has(`${b.roundId}-${b.winObj?.createdAt}`));
 
       if (newWins.length > 0) {
-        queueRef.current.push(...newWins);
-        processNext();
+        // queueRef.current.push(...newWins);
+        const latest = newWins[0];
+        queueRef.current.push({ ...latest, isNew: true });
+
+        // Push the rest without animation
+        if (newWins.length > 1) {
+          queueRef.current.push(...newWins.slice(1).map((b) => ({ ...b, isNew: false })));
+        }
+        // queueRef.current.push(...newWins.map((b) => ({ ...b, isNew: true })));
       }
+      processNext();
     }
   }, [bets]);
 
@@ -157,6 +174,8 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                                           : b
                                       )
                                     );
+                                    isAnimatingRef.current = false;
+                                    processNext();
                                   }}
                                 >
                                   <WinningListCard

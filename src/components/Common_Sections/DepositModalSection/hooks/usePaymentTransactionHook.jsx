@@ -137,7 +137,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
 
     const currencyCode = values?.networkCode || values?.currencyCode;
     if (currencyCode) {
-      dispatch(depositStart({ currencyCode }));
+      dispatch(depositStart({ mainCurrency: values?.currencyCode, currencyCode }));
     }
   };
 
@@ -242,7 +242,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
 
       dispatch(getTransactionLimitStart({ currencyCode: ethNetwork.value, type }));
       if (type === 'deposit') {
-        dispatch(depositStart({ currencyCode: ethNetwork.value }));
+        dispatch(depositStart({ mainCurrency: currency, currencyCode: ethNetwork.value }));
       }
 
       if (type === 'withdraw') {
@@ -362,7 +362,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     dispatch(setSelectedCurrencyStart(currencyCode));
 
     dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'deposit' }));
-    dispatch(depositStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    dispatch(depositStart({ mainCurrency: currencyCode, currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
 
     lastProcessedCurrency.current.deposit = cacheKey;
   };
@@ -370,7 +370,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   const handleNetworkCurrency = (currentCode, values, setFieldValue) => {
     if (!currentCode || currentCode === values?.networkCode) return;
     setFieldValue('networkCode', currentCode);
-    dispatch(depositStart({ currencyCode: currentCode }));
+    dispatch(depositStart({ mainCurrency: currentCode, currencyCode: currentCode }));
     dispatch(getTransactionLimitStart({ currencyCode: currentCode, type: 'deposit' }));
   };
 

@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { codeVerificationStart, resendOTPStart } from '../../../redux-saga/auth/auth.redux';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import { translateLanguage } from '../../../translation';
 
 const usePinForm = (pinEle) => {
   const dispatch = useDispatch();
@@ -55,27 +57,35 @@ const usePinForm = (pinEle) => {
 
   const handleVerification = () => {
     if (isOtpExpired) {
+      openErrorToaster({ message: 'Your OTP has expired. Please request a new one.' });
       return;
     }
-    let params = {};
-    if (pin?.length === pinLength) {
-      const context = modalContent === 'confirmPinForm' ? 'twoFactor' : 'login';
-      if (context === 'login') {
-        params = {
-          otpCode: Number(pin),
-          userId: verificationDetails,
-          context,
-        };
-      } else {
-        params = {
-          otpCode: Number(pin),
-          context,
-        };
-      }
-      dispatch(codeVerificationStart(params));
-    } else {
-      // notify('ERROR', 'Please enter a valid pin!');
+
+    if (!pin || pin.trim() === '') {
+      openErrorToaster({ message: 'Please enter the verification code.' });
+      return;
     }
+
+    if (pin.length !== pinLength) {
+      openErrorToaster({ message: `Please enter a valid ${pinLength}-digit verification code.` });
+      return;
+    }
+
+    let params = {};
+    const context = modalContent === 'confirmPinForm' ? 'twoFactor' : 'login';
+    if (context === 'login') {
+      params = {
+        otpCode: Number(pin),
+        userId: verificationDetails,
+        context,
+      };
+    } else {
+      params = {
+        otpCode: Number(pin),
+        context,
+      };
+    }
+    dispatch(codeVerificationStart(params));
   };
 
   const handleResendOTP = () => {

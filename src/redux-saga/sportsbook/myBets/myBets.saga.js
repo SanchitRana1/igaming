@@ -40,7 +40,7 @@ function* cashoutWorker(action) {
           getMyBetsStart({
             page: 1,
             limit: MY_BETS_TRANSACTION_LIMIT,
-            settlementStatus: BET_FILTER.CASHOUT,
+            settlementStatus: BET_FILTER.IN_GAME,
             openBets: true,
             initialLoading: true,
           })

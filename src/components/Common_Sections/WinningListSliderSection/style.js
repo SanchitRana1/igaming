@@ -17,9 +17,9 @@ const WinningListSliderWrapper = styled(Box)(({ theme }) => ({
             height: theme.spacing(1),
 
             svg: {
-              animation: 'blink 1000ms linear infinite',
+              animation: 'liveDotBlink 1000ms linear infinite',
 
-              '@keyframes blink': {
+              '@keyframes liveDotBlink': {
                 '0%, 100%': {
                   fill: theme.palette.success.light,
                 },

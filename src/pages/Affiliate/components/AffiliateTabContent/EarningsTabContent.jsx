@@ -70,7 +70,7 @@ const EarningsTabContent = ({ columns }) => {
         ))}
       </Box>
 
-      <CustomTable stickyHeader columns={columns} data={mockAffiliateData} />
+      <CustomTable stickyHeader columns={columns} data={mockAffiliateData} loading={false} />
     </AffiliateTabContentWrapper>
   );
 };

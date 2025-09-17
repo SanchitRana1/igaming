@@ -134,9 +134,10 @@ const GameContainer = () => {
       dispatch(
         launchGameStart({
           currencyId: activeWallet?.Currency?.id || '1',
-          currencyCode: activeWallet?.Currency?.code || 'USD',
+          currencyCode: 'USD',
           isDemo: mode || false,
           gameId: Number(gameId),
+          selectedWalletCode: activeWallet?.Currency?.code,
         })
       );
     }

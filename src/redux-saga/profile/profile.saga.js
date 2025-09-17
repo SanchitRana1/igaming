@@ -55,7 +55,18 @@ export function* changePasswordWorker(action) {
     }
   } catch (error) {
     yield put(changePasswordFailure(error));
-    openWarningToaster({ message: error?.message ?? translateLanguage('somethingWentWrong') });
+    let errorMessage;
+    if (error?.message === 'OLD_PASSWORD_INCORRECT') {
+      errorMessage = translateLanguage('oldPassworedIsWrong');
+    } else {
+      errorMessage = error?.message || translateLanguage('somethingWentWrong');
+      if (errorMessage && errorMessage.includes('_')) {
+        errorMessage = errorMessage.replace(/_/g, ' ').toLowerCase();
+        errorMessage = errorMessage.charAt(0).toUpperCase() + errorMessage.slice(1);
+      }
+    }
+
+    openWarningToaster({ message: errorMessage });
   }
 }
 
