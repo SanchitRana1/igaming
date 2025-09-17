@@ -24,6 +24,7 @@ import useAuthHooks from '../Header/hooks/useAuthHooks';
 import PromotionsDropdown from './components/PromotionsDropdown';
 // import CustomSearchField from '../../Common_UI/CustomSearchField';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
+import OddFormator from './components/OddFormator';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.4 } },
@@ -402,6 +403,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               </Box>
 
               <Box component="ul" className="list-item-box">
+                {location.pathname.includes('/sportsbook') && (
+                  <Box component="li" className="list-item">
+                    <OddFormator isSideNavbarOpen={isSideNavbarOpen} />
+                  </Box>
+                )}
                 {sideNavBarContent.otherLinkContent.map((link, index) => (
                   <Box component="li" className="list-item" key={`primaryLinkContent-${link.linkText}-${index}`}>
                     <Box

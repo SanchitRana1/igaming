@@ -58,6 +58,7 @@ export const CHECK_IN_FLOW_NAME = {
   LEVEL5: { id: 'LEVEL5', flow: 'getid-bank', key: 'level5_application_id' },
 };
 export const PREVENT_SYMBOLS = ['e', 'E', '+', '-'];
+export const oddsFormats = ['Decimal', 'American', 'Fractional'];
 export const GENDER_TYPES = {
   male: 'male',
   female: 'female',

@@ -1,11 +1,11 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { Typography } from '@mui/material';
-import { oddConvertor } from '../../../helpers/sportsBookHelper';
+import { oddsConverter } from '../../../helpers/helper';
 
 const OutcomeValue = ({ oddValue }) => {
-  const oddFormat = useSelector((state) => state.UI.oddFormat);
-  const oddConverted = oddConvertor(oddFormat, oddValue);
+  const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
+  const oddConverted = oddsConverter(oddValue, selectedOddFormate);
 
   // eslint-disable-next-line react/jsx-no-useless-fragment
   return (
