@@ -91,6 +91,26 @@ const PromoBannerWrapper = styled(Box)(({ theme }) => ({
               objectPosition: 'center',
             },
           },
+
+          '.banner-img-box': {
+            width: `calc(100% + ${theme.spacing(2)})`,
+            aspectRatio: '450/210',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            margin: theme.spacing(0, -1),
+
+            img: {
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+            },
+          },
+
+          '&:has(.banner-img-box)': {
+            // padding: theme.spacing(0),
+          },
         },
 
         '.embla': {

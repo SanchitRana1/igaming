@@ -104,6 +104,10 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
                       '.landing-simple-banner-wrap': {
                         '.landing-simple-banner-box': {
                           aspectRatio: '288/191',
+
+                          '.text-box': {
+                            bottom: '28%',
+                          },
                         },
                       },
                     },
