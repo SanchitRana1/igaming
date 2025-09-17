@@ -2,6 +2,7 @@ import { Box, styled } from '@mui/material';
 
 const WinningListCardWrapper = styled(Box)(({ theme }) => ({
   '&.winning-list-card': {
+    cursor: 'pointer',
     backgroundColor: theme.palette.oxfordBlue.main,
     borderRadius: theme.spacing(0.5),
     overflow: 'hidden',
