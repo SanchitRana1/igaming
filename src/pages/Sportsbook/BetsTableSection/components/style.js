@@ -37,22 +37,6 @@ const BetDetailModalWrapper = styled(Box)(({ theme }) => ({
           alignItems: 'center',
           gap: theme.spacing(0.5),
           marginBottom: theme.spacing(0.25),
-
-          'svg, img': {
-            width: theme.spacing(1.5),
-            height: theme.spacing(1.5),
-            cursor: 'pointer',
-            transition: '200ms all ease-in-out',
-          },
-
-          svg: {
-            fill: theme.palette.white.main,
-          },
-
-          img: {
-            objectFit: 'contain',
-            objectPosition: 'center',
-          },
         },
 
         '.date-time-text': {

@@ -39,30 +39,38 @@ const PromoBannerSection = ({ cardContent = [] }) => {
                     {cardContent.map((card, index) => (
                       <Box className="embla__slide" key={card.id || index}>
                         <Box className="promo-card">
-                          <Box className="text-box">
-                            {card.labelText && (
-                              <Typography component="span" className="label-text">
-                                {card.labelText}
-                              </Typography>
-                            )}
-                            {card.titleText && (
-                              <Typography variant="h6" className="title-text">
-                                {card.titleText}
-                              </Typography>
-                            )}
-                            {card.paraText && (
-                              <Typography component="h6" className="para-text">
-                                {card.paraText}
-                              </Typography>
-                            )}
-                            {card.textBtnText && (
-                              <CustomButton buttonType="textButton">{card.textBtnText}</CustomButton>
-                            )}
-                            {card.btnText && <CustomButton buttonType="outlineButton">{card.btnText}</CustomButton>}
-                          </Box>
+                          {(card.labelText || card.titleText || card.paraText || card.textBtnText || card.btnText) && (
+                            <Box className="text-box">
+                              {card.labelText && (
+                                <Typography component="span" className="label-text">
+                                  {card.labelText}
+                                </Typography>
+                              )}
+                              {card.titleText && (
+                                <Typography variant="h6" className="title-text">
+                                  {card.titleText}
+                                </Typography>
+                              )}
+                              {card.paraText && (
+                                <Typography component="h6" className="para-text">
+                                  {card.paraText}
+                                </Typography>
+                              )}
+                              {card.textBtnText && (
+                                <CustomButton buttonType="textButton">{card.textBtnText}</CustomButton>
+                              )}
+                              {card.btnText && <CustomButton buttonType="outlineButton">{card.btnText}</CustomButton>}
+                            </Box>
+                          )}
+
+                          {card.cardContentImg && (
+                            <Box className="img-box">
+                              <img src={card.cardContentImg} alt={card.titleText || 'Promo Banner'} />
+                            </Box>
+                          )}
 
                           {card.bannerImg && (
-                            <Box className="img-box">
+                            <Box className="banner-img-box">
                               <img src={card.bannerImg} alt={card.titleText || 'Promo Banner'} />
                             </Box>
                           )}

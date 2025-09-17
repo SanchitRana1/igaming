@@ -1,12 +1,14 @@
 import React from 'react';
-import { Box } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomHeading from '../../Common_UI/CustomHeading/CustomHeading';
 import LandingSimpleBannerSection from '../LandingSimpleBannerSection';
 import realLifePrizesBannerContent from './constant';
 import RealLifePrizesWrapper from './style';
 
 const RealLifePrizesSection = () => {
-  const { headingText, titleText, paraText, characterImgSrc, bgImgSrc } = realLifePrizesBannerContent;
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const { headingText, titleText, paraText, characterImgSrc, bgImgSrc, bgMobileImgSrc } = realLifePrizesBannerContent;
 
   return (
     <RealLifePrizesWrapper className="real-life-prizes-wrapper">
@@ -18,7 +20,8 @@ const RealLifePrizesSection = () => {
             titleText={titleText}
             paraText={paraText}
             characterImgSrc={characterImgSrc}
-            bgImgSrc={bgImgSrc}
+            bgImgSrc={isMobile ? null : bgImgSrc}
+            bgMobileImgSrc={isMobile ? bgMobileImgSrc : null}
             isButtonVisible={false}
           />
         </Box>

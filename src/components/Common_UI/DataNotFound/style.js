@@ -4,7 +4,7 @@ const DataNotFoundWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
   backgroundColor: theme.palette.oxfordBlue.main,
   border: `1px solid ${theme.palette.indigoRainbow.main}`,
-  borderRadius: 'inherit',
+  borderRadius: theme.spacing(0.75),
   padding: theme.spacing(1),
   margin: `${theme.spacing(0)} auto`,
 
