@@ -8,7 +8,7 @@ import usePromotionsContent from '../../hooks/usePromotionsContent';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
-import FAQSection from '../../../../components/Common_Sections/FAQSection';
+// import FAQSection from '../../../../components/Common_Sections/FAQSection';
 // import PromotionDetailsTextContent from './constant';
 import ShieldIcon from '../../../../assets/icons/Shield';
 import SettingIcon from '../../../../assets/icons/Setting';
@@ -16,6 +16,7 @@ import { BackButtonWrapper } from '../../../../style';
 import PromotionContentWrapper from './style';
 import { parsePromotionContent, groupContentByHeadings } from '../../../../helpers/helper';
 import SBLoader from '../../../../components/layout/Loader-logo/SBLoader';
+import TermsAndConditionsSection from '../TermsAndConditionsSection';
 
 dayjs.extend(utc);
 const PromotionContent = () => {
@@ -26,6 +27,14 @@ const PromotionContent = () => {
     const contentBlocks = parsePromotionContent(promotionsContent.content);
     return groupContentByHeadings(contentBlocks);
   }, [promotionsContent?.content]);
+
+  //   const formatTerms = (termsString) => {
+  //   if (!termsString) return [];
+  //   return termsString
+  //     .split(/\r?\n/)           // split on \r\n or \n
+  //     .map((line) => line.trim())
+  //     .filter((line) => line.length > 0); // remove empty lines
+  // };
 
   const terms = [
     {
@@ -135,7 +144,7 @@ const PromotionContent = () => {
                   </Box>
                 </Box>
 
-                <FAQSection faqAccordionData={terms} />
+                <TermsAndConditionsSection termsData={terms} />
               </Box>
             )}
           </Box>
