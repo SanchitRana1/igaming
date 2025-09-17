@@ -214,7 +214,8 @@ const GameContainer = () => {
 
       if (eventName === 'GAME_CONTAINER_HEIGHT') {
         const isMobile = window.innerWidth <= 1024;
-        const height = (data?.gameContainerHeight < 200 ? 700 : data?.gameContainerHeight) + 2;
+        const gameContainerHeight = Number(data?.gameContainerHeight);
+        const height = (gameContainerHeight && gameContainerHeight < 200 ? 700 : gameContainerHeight || 700) + 2;
         if (isMobile) {
           setIframeHeigth(`${height}px`);
         }
@@ -269,7 +270,11 @@ const GameContainer = () => {
               src={gameData?.launch_url}
               title={t('casino')}
               width="100%"
-              style={{ display: iframeLoaded ? 'block' : 'none', border: 'none', height: subCategoryId === '53' && !isFullScreen ? iframeHeigth : '100%' }}
+              style={{
+                display: iframeLoaded ? 'block' : 'none',
+                border: 'none',
+                height: subCategoryId === '53' && !isFullScreen ? iframeHeigth : '100%',
+              }}
               onLoad={() => setIframeLoaded(true)}
             />
           )}
