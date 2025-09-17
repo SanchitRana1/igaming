@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { getItem } from '../../../helpers/cookie.helpers';
 
 const initialState = {
   loading: false,
@@ -9,6 +10,7 @@ const initialState = {
   isConnectionActive: true,
   gridView: false,
   selectedMarketView: null,
+  selectedOddFormate: getItem('selectedOddFormate') ? getItem('selectedOddFormate') : 'decimal',
 };
 
 const settingSlice = createSlice({
@@ -36,6 +38,9 @@ const settingSlice = createSlice({
     setSelectMarketView: (state, action) => {
       state.selectedMarketView = action.payload;
     },
+    setSelectedOddFormate: (state, action) => {
+      state.selectedOddFormate = action.payload;
+    },
     setConnectionStatus: (state, action) => {
       state.isConnectionActive = action.payload;
     },
@@ -52,6 +57,7 @@ export const {
   resetSettings,
   setGridView,
   setSelectMarketView,
+  setSelectedOddFormate,
 } = settingSlice.actions;
 
 export default settingSlice.reducer;

@@ -6,7 +6,6 @@ import dayjs from 'dayjs';
 import UserIcon from '@mui/icons-material/Person';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import CopyIcon from '../../../../assets/icons/Copy';
 import DotIcon from '../../../../assets/icons/Dot';
 import { formatMarketName, getOddName, isOddActive } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
@@ -19,8 +18,9 @@ import BetIcon from '../../../../assets/icons/Bet';
 import { getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { formattedDate } from '../../../../helpers/helper';
 import DividerLogo from '../../../../components/Common_UI/DividerLogo';
-import BetDetailModalWrapper from './style';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
+import CustomCopyButton from '../../../../components/UI-kit/CustomCopyButton';
+import BetDetailModalWrapper from './style';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
@@ -126,7 +126,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 <Box className="text-box">
                   <Typography variant="h6" className="username-text">
                     {username}
-                    <CopyIcon onClick={handleClick} />
+                    <CustomCopyButton onClick={handleClick} />
                   </Typography>
                   <Typography component="span" className="date-time-text">
                     {/* {dayjs(createdAt).format('YYYY-MM-DD HH:mm')} */}

@@ -4,7 +4,7 @@
 import Parser from 'html-react-parser';
 import i18next from 'i18next';
 import Decimal from 'decimal.js-light';
-import { PREVENT_SYMBOLS } from '@utils/constants';
+import { PREVENT_SYMBOLS, oddsFormats } from '@utils/constants';
 import dayjs from 'dayjs';
 import notify from './notify.helpers';
 import { playAudio } from '../utils/audioUtils';
@@ -134,7 +134,6 @@ export const convertCurrency = ({
   if (!activeWallet) {
     return tempAmount;
   }
-  console.log('activeWallet', activeWallet, activeFiatWallet);
   if (displayInFiat) {
     tempAmount = new Decimal(1)
       .dividedBy(Number(activeWallet?.Currency?.exchangeRate))
@@ -348,3 +347,33 @@ export const groupContentByHeadings = (contentBlocks) => {
 
   return groupedContent;
 };
+export function oddsConverter(value, oddType) {
+  if (!value || value === '-') return '-';
+  if (oddType === oddsFormats[0]) return parseFloat(value).toFixed(2);
+  if (oddType === oddsFormats[2]) return `${parseFloat(value - 1).toFixed(2)}/1`;
+
+  const val = value.toString();
+  const dotIndex = val.indexOf('.');
+  let roundedValue;
+  if (dotIndex >= 0) {
+    if (dotIndex === val.length - 2) {
+      roundedValue = `${val}0`;
+    } else {
+      roundedValue = val.slice(0, dotIndex + 3);
+    }
+  } else {
+    roundedValue = `${val}.00`;
+  }
+
+  if (oddType === oddsFormats[1]) {
+    roundedValue = parseFloat(roundedValue);
+    if (roundedValue >= 2) {
+      roundedValue = (roundedValue - 1) * 100;
+    }
+    if (value < 2) {
+      roundedValue = -100 / (roundedValue - 1);
+    }
+    roundedValue = roundedValue.toFixed(0);
+  }
+  return roundedValue;
+}

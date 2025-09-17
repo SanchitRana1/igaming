@@ -6,15 +6,16 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import { useTheme } from '@mui/material/styles';
+import { useSelector } from 'react-redux';
 import UserIcon from '../../../../assets/icons/User';
-import { formatCurrency } from '../../../../helpers/helper';
+import { formatCurrency, oddsConverter } from '../../../../helpers/helper';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const dollarIcon = '/assets/images/stock-images/dollar-yellow.webp';
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
-
+  const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const col = useMemo(
     () =>
       isMobile
@@ -40,7 +41,6 @@ const useBets = ({ betData }) => {
       })),
     [col, t]
   );
-  console.log('betData', betData);
   const data =
     betData?.length &&
     betData.map((bet) => {
@@ -78,7 +78,7 @@ const useBets = ({ betData }) => {
             );
             break;
           case 'price':
-            val = bet?.price?.toFixed(2) || '0.00';
+            val = oddsConverter(bet?.price?.toFixed(2), selectedOddFormate) || '0.00';
             break;
           case 'createdAt':
             val = dayjs(bet?.createdAt).format('YYYY-MM-DD HH:mm');

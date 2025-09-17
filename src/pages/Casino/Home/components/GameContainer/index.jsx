@@ -131,15 +131,25 @@ const GameContainer = () => {
     setShowConfirm(false);
     if (activeWallet?.Currency?.code) {
       setIframeLoaded(false);
-      dispatch(
-        launchGameStart({
-          currencyId: activeWallet?.Currency?.id || '1',
-          currencyCode: 'USD',
-          isDemo: mode || false,
-          gameId: Number(gameId),
-          selectedWalletCode: activeWallet?.Currency?.code,
-        })
-      );
+      if (subCategoryId === '53') {
+        dispatch(
+          launchGameStart({
+            currencyId: activeWallet?.Currency?.id || '1',
+            currencyCode: activeWallet?.Currency?.code,
+            isDemo: mode || false,
+            gameId: Number(gameId),
+          })
+        );
+      } else
+        dispatch(
+          launchGameStart({
+            currencyId: activeWallet?.Currency?.id || '1',
+            currencyCode: 'USD',
+            isDemo: mode || false,
+            gameId: Number(gameId),
+            selectedWalletCode: activeWallet?.Currency?.code,
+          })
+        );
     }
   };
 

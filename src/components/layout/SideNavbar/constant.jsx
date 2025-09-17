@@ -95,3 +95,22 @@ export const languageList = (t) => [
     value: 'PT',
   },
 ];
+
+export const oddFormateList = (t) => [
+  {
+    icon: <img src={FlagUSA} alt="Flag" />,
+    text: t('Decimal'),
+    value: 'Decimal',
+  },
+  {
+    icon: <img src={FlagBrazil} alt="Flag" />,
+    text: t('American'),
+    value: 'American',
+  },
+  {
+    icon: <img src={FlagBrazil} alt="Flag" />,
+    text: t('Fractional'),
+    value: 'Fractional',
+  },
+];
+export const oddsFormats = ['Decimal', 'American', 'Fractional'];

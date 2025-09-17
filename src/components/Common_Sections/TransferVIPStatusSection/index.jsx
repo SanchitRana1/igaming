@@ -1,11 +1,13 @@
 import React from 'react';
-import { Box } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import LandingSimpleBannerSection from '../LandingSimpleBannerSection';
 import transferVIPStatusBannerContent from './constant';
 import TransferVIPStatusWrapper from './style';
 
 const TransferVIPStatusSection = () => {
-  const { titleText, subtitleText, paraText, btnText, characterImgSrc, bgImgSrc, bgCircle } =
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const { titleText, subtitleText, paraText, btnText, characterImgSrc, bgImgSrc, bgMobileImgSrc } =
     transferVIPStatusBannerContent;
 
   return (
@@ -18,8 +20,8 @@ const TransferVIPStatusSection = () => {
             paraText={paraText}
             btnText={btnText}
             characterImgSrc={characterImgSrc}
-            bgImgSrc={bgImgSrc}
-            bgCircle={bgCircle}
+            bgImgSrc={isMobile ? null : bgImgSrc}
+            bgMobileImgSrc={isMobile ? bgMobileImgSrc : null}
             onClick={() => window.Intercom('show')}
           />
         </Box>

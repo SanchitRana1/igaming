@@ -10,8 +10,9 @@ import RewardWeeklyIcon from '../../../../assets/icons/Reward-Weekly';
 import RewardMonthlyIcon from '../../../../assets/icons/Reward-Monthly';
 import InfoIcon from '../../../../assets/icons/Info';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
-import BonusesWrapper from './style';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import useBonuses from './hooks/useBonuses';
+import BonusesWrapper from './style';
 
 const Bonuses = () => {
   const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, handleClaimBonus } = useBonuses();
@@ -122,9 +123,7 @@ const Bonuses = () => {
             </Box>
 
             {userBonuses.length === 0 && !userBonusLoading && (
-              <Box display="flex" justifyContent="center" alignItems="center" minHeight="200px">
-                <Typography variant="body1">No bonuses available at the moment.</Typography>
-              </Box>
+              <DataNotFound label="No bonuses available at the moment." />
             )}
           </Box>
         </Box>
