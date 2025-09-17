@@ -18,7 +18,7 @@ const OpenMyBets = ({ tabValue }) => {
   const dispatch = useDispatch();
   const { openBetsLoading, openBets, openBetsCount, error, loadMoreLoading, clearedOpenBets, cashoutLoading } =
     useSelector((state) => state.sportsbook.myBets);
-  const { betPlacedSuccess } = useSelector((state) => state.sportsbook.betslip);
+  // const { betPlacedSuccess } = useSelector((state) => state.sportsbook.betslip);
   const { t } = useTranslation();
   const page = useRef(0);
   const observerTarget = useRef(null);
@@ -71,16 +71,17 @@ const OpenMyBets = ({ tabValue }) => {
       }
     }
   }, [tabValue]);
-
+  console.log('page.current', page.current);
   useEffect(() => {
     let obsTarget = null;
     let observer = null;
-    if (betPlacedSuccess) {
-      page.current = 1;
-      dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
-    }
+    // if (betPlacedSuccess) {
+    //   page.current = 0;
+    //   dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
+    // }
 
     if (clearedOpenBets) return undefined;
+
     if (page.current === 0) {
       dispatch(getMyBetsStart({ page: 1, limit: 10, openBets: true, initialLoading: true }));
       page.current += 1;
@@ -114,7 +115,7 @@ const OpenMyBets = ({ tabValue }) => {
         observer.disconnect();
       }
     };
-  }, [observerTarget, dispatch, error, betPlacedSuccess]);
+  }, [observerTarget, dispatch, error]);
 
   useEffect(() => {
     if (!openBets?.length) return;

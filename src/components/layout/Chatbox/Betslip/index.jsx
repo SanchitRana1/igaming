@@ -87,7 +87,7 @@ const Betslip = ({ selectedTab }) => {
               >
                 {tabValue < 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
                 {tabValue === 2 || tabValue === 3 ? <OpenMyBets tabValue={tabValue} /> : null}
-                {tabValue !== 2 && !betPlaced && bets.length === 0 && <EmptyBetSlip />}
+                {tabValue !== 2 && tabValue !== 3 && !betPlaced && bets.length === 0 && <EmptyBetSlip />}
               </BetSlipCardWrapper>
             </Box>
           </Box>

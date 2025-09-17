@@ -4,9 +4,10 @@ import WinningListCardWrapper from './style';
 import CustomSkeleton from '../../../../Common_UI/CustomSkeleton';
 
 const WinningListCard = (props) => {
-  const { winningListImgSrc, userNameText, amountText, currency, loading } = props;
+  const { winningListImgSrc, userNameText, amountText, currency, loading, onClick } = props;
+
   return (
-    <WinningListCardWrapper className="winning-list-card">
+    <WinningListCardWrapper className="winning-list-card" onClick={onClick}>
       {loading ? (
         <>
           <Box className="img-box">

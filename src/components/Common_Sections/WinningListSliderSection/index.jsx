@@ -6,10 +6,16 @@ import WinningListCard from './components/WinningListCard';
 import DotIcon from '../../../assets/icons/Dot';
 import winningListSliderTextContent from './constant';
 import WinningListSliderWrapper from './style';
+import CasinoBetDetailsModal from '../../../pages/Casino/BetsTableSection/components/CasinoBetDetailsModal';
+
+// const transformSimpleBets = (betslipList) => betslipList;
 
 const WinningListSliderSection = ({ winningListSlider = winningListSliderTextContent.winningListSlider }) => {
   console.log();
   const { bets, loading } = useSelector((state) => state.casino.casinoBets);
+  const [selectedBet, setSelectedBet] = useState(null);
+
+  // const transformed = useMemo(() => transformSimpleBets(bets), [bets]);
 
   // commented for testing
   // const [latestBetId, setLatestBetId] = useState(null);
@@ -190,6 +196,9 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                                     userNameText={wins?.username}
                                     amountText={winObj?.amount}
                                     currency={winObj?.currencySymbol}
+                                    onClick={() => {
+                                      setSelectedBet(wins);
+                                    }}
                                   />
                                 </Box>
                               );
@@ -205,6 +214,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
           </Box>
         </Box>
       </Box>
+      <CasinoBetDetailsModal open={selectedBet} bet={selectedBet} onClose={() => setSelectedBet(null)} />
     </WinningListSliderWrapper>
   );
 };
