@@ -9,6 +9,7 @@ import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 import useLanguageSelectorHooks from '../SideNavbar/hooks/useLanguageSelectorHooks';
 import { defaultLanguage } from '../LanguageSelector/constant';
 import FooterWrapper from './style';
+import useOddFormatorSelectorHooks from '../SideNavbar/hooks/useOddFormatorSelectorHooks ';
 
 const Footer = () => {
   const theme = useTheme();
@@ -27,6 +28,14 @@ const Footer = () => {
     languageChangeHandler,
     selectedLanguageIndex,
   } = useLanguageSelectorHooks();
+  const { oddFormatesOptions, formatorChangeHandler, selectedOddFormate } = useOddFormatorSelectorHooks();
+
+  console.log(
+    'selectedOddFormate',
+    selectedOddFormate,
+    oddFormatesOptions,
+    oddFormatesOptions?.find((info) => info.value === selectedOddFormate)
+  );
   return (
     <FooterWrapper theme={theme} className="footer-wrapper">
       <Box className="footer-section">
@@ -95,6 +104,20 @@ const Footer = () => {
                   }}
                   options={languageOptions.map((lang) => ({
                     value: lang.value.toUpperCase(),
+                    label: lang.text,
+                  }))}
+                />
+                <CustomTextField
+                  inputType="selectField"
+                  value={oddFormatesOptions?.find((info) => info.value === selectedOddFormate)?.value || 'Decimal'}
+                  onChange={(e) => {
+                    const index = oddFormatesOptions.findIndex((lang) => lang.value === e.target.value);
+                    if (index >= 0) {
+                      formatorChangeHandler(index);
+                    }
+                  }}
+                  options={oddFormatesOptions.map((lang) => ({
+                    value: lang.value,
                     label: lang.text,
                   }))}
                 />

@@ -6,9 +6,22 @@ import isToday from 'dayjs/plugin/isToday';
 import { ODDS_FORMAT } from '@utils/constants';
 import Decimal from 'decimal.js-light';
 import logging from '../utils/Logging';
+import i18n from '../translation';
 // import logging from '../utils/Logging';
 
 // setnr=2|hcp=-1.5
+export const getTypeEn = (type) => {
+  if (typeof type === 'string') {
+    try {
+      const parsed = JSON.parse(type);
+      return parsed?.[i18n.language] || '';
+    } catch (e) {
+      return '';
+    }
+  }
+  return type?.[i18n.language] || '';
+};
+
 export const getSpecialBetValue = (specialBetValue = '') => {
   const specialArr = [];
   if (!specialBetValue) {
@@ -156,8 +169,8 @@ export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMark
     });
   } else {
     formattedOutcomes = [...outcomes].sort((ele1, ele2) => {
-      const oddName1 = ele1?.marketOutcome?.outcomeName?.en;
-      const oddName2 = ele2?.marketOutcome?.outcomeName?.en;
+      const oddName1 = getTypeEn(ele1?.type);
+      const oddName2 = getTypeEn(ele2?.type);
 
       if (oddName1?.includes(':') && oddName2?.includes(':')) {
         const [aFirst, aSecond] = oddName1.split(':').map(Number);
@@ -706,9 +719,9 @@ export const updateSingleMatchMarket = (
         for (let oddCount = 0; oddCount < currentMarket?.outcome.length; oddCount += 1) {
           const outcome = currentMarket?.outcome[oddCount];
           if (
-            `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
-            `${outcome?.outcomeId}` === `${newOutcome?.outcomeId}` &&
-            `${outcome?.specialBetValue}` === `${newOutcome?.specialBetValue}`
+            // `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
+            `${outcome?.outcomeId}` === `${newOutcome?.outcomeId}`
+            // `${outcome?.specialBetValue}` === `${newOutcome?.specialBetValue}`
           ) {
             currentOutcomeIndex = oddCount;
             break;
