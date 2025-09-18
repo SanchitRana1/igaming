@@ -167,7 +167,7 @@ const DepositDetails = ({
                         )}
                         <img
                           src={
-                            transaction?.currencySymbol ? transaction?.currencySymbol : `${imgPath}dollar-yellow.webp`
+                            transaction?.currencySymbol ? transaction?.currencySymbol : `${imgPath}dollar-yellow.svg`
                           }
                           alt="Coin"
                         />

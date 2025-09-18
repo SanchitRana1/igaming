@@ -5,6 +5,7 @@ import i18next from 'i18next';
 import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { OddsButtonWrapper } from '../../../../style';
+import { getTypeEn } from '../../../../helpers/sportsBookHelper';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -26,7 +27,7 @@ const Outcomes = ({
   const uniqueNames = [
     ...new Set(
       market.outcome.map((item) => {
-        let outcomeName = item?.marketOutcome?.outcomeName?.en || '';
+        let outcomeName = getTypeEn(item?.type) || '';
 
         const firstWord = outcomeName.split(' ')[0];
         const competitor1 = teamName?.[0]?.team?.teamName?.[i18next.language] || firstWord;

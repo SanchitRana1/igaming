@@ -273,7 +273,7 @@ const Withdraw = ({ handleClose }) => {
                             ) : (
                               transactionLimit?.fiat_equivalent
                             )}
-                            <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
+                            <img src="/assets/images/stock-images/dollar-yellow.svg" alt="icon" />
                           </Typography>
                         </Box>
                       )}
@@ -296,7 +296,7 @@ const Withdraw = ({ handleClose }) => {
                             ) : (
                               availableAmountConveted?.estimated_amount
                             )}
-                            <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
+                            <img src="/assets/images/stock-images/dollar-yellow.svg" alt="icon" />
                           </Typography>
                         </Box>
                       )}
@@ -324,7 +324,7 @@ const Withdraw = ({ handleClose }) => {
                               ) : (
                                 Number(estimationFees.faitEquivalent).toFixed(2)
                               )}
-                              <img src="/assets/images/stock-images/dollar-yellow.webp" alt="icon" />
+                              <img src="/assets/images/stock-images/dollar-yellow.svg" alt="icon" />
                             </Typography>
                           </Box>
                         )}

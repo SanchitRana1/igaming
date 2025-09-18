@@ -40,7 +40,7 @@ const OddFormator = (props) => {
           </CustomTooltip>
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-              {`${t('Odds')} (${selectedOddFormate?.toUpperCase() || 'DECIMAL'})`}
+              {`${t('Odds')} : ${selectedOddFormate || 'Decimal'}`}
             </motion.span>
           ) : null}
         </Box>

@@ -49,7 +49,7 @@ const useLeaderboard = ({ leaderboardData }) => {
         : [
             { mapTo: 'rank', col: 'Rank', alignment: 'left' },
             { mapTo: 'user', col: 'User', alignment: 'left' },
-            { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
+            // { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
             { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
           ],
     [isMobile]
@@ -61,7 +61,7 @@ const useLeaderboard = ({ leaderboardData }) => {
   //   { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
   //   { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
   // ]);
-  const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
+  const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
   // const coinIcon = '/assets/images/stock-images/b-coin.webp';
 
   const formatCurrencyWithComma = (value) => {

@@ -32,7 +32,7 @@ import useWalletHooks from '../../../../../components/layout/Header/hooks/useHea
 //   {
 //     value: 'usd',
 //     label: 'USD',
-//     icon: '/assets/images/stock-images/dollar-yellow.webp',
+//     icon: '/assets/images/stock-images/dollar-yellow.svg',
 //   },
 
 const GameContainer = () => {
@@ -74,7 +74,7 @@ const GameContainer = () => {
         ...item,
         value: item?.Currency?.code,
         label: item?.Currency?.code,
-        icon: item?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.webp',
+        icon: item?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.svg',
         amount: item?.amount,
       }));
       setCurrencyOptions(currencies);

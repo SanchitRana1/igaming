@@ -13,8 +13,8 @@ const CurrencyName = ({ sx, currencyCode }) => {
     <CurrencyNameWrapper sx={sx}>
       <img
         // src={(displayInFiat ? activeFiatWallet?.Currency?.symbol : activeWallet?.Currency?.symbol) || ''}
-        // src={activeWallet?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.webp'}
-        src={walletToUse?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.webp'}
+        // src={activeWallet?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.svg'}
+        src={walletToUse?.Currency?.symbol || '/assets/images/stock-images/dollar-yellow.svg'}
         alt="Currency"
       />
     </CurrencyNameWrapper>

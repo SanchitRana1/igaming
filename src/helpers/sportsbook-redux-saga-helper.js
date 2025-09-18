@@ -467,7 +467,7 @@ export function makeConnection({
 export const marketTransformer = (matchMarkets, page) => {
   const rows = matchMarkets?.rows || [];
   const count = matchMarkets?.count || 0;
-  const pageSize = matchMarkets?.pageSize || 2;
+  const pageSize = matchMarkets?.pageSize || 4;
   const currentPage = page || 1;
   const totalPage = Math.ceil(count / pageSize);
 

@@ -7,7 +7,7 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import AffiliateTabContentWrapper from './style';
 
 const CampaignsTabContent = () => {
-  const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
+  const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
 
   const [expanded, setExpanded] = useState(null); // Track which panel is open
   const handleChange = (panelId) => (event, isExpanded) => {

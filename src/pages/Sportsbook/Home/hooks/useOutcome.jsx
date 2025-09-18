@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { getOddName, isOddActive } from '../../../../helpers/sportsBookHelper';
+import { getOddName, getTypeEn, isOddActive } from '../../../../helpers/sportsBookHelper';
 import { removeQuickBetLoadingState } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 // import { removeQuickBetLoadingState } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 
@@ -25,15 +25,8 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId
   const isActive = isOddActive(bets, outcome, isLive);
 
   const oddName = useMemo(
-    () =>
-      getOddName(
-        teamName,
-        outcome?.marketOutcome?.outcomeName?.[i18n.language] || '',
-        outcome?.specialBetValue,
-        is2Column,
-        gridView
-      ),
-    [i18n.language, is2Column, outcome?.specialBetValue, outcome?.marketOutcome?.outcomeName, teamName, gridView]
+    () => getOddName(teamName, getTypeEn(outcome?.type || ''), outcome?.specialBetValue, is2Column, gridView),
+    [i18n.language, is2Column, outcome?.specialBetValue, getTypeEn(outcome?.type), teamName, gridView]
   );
 
   useEffect(() => {

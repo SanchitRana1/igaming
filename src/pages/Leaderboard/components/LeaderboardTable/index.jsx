@@ -4,7 +4,7 @@ import CustomTable from '../../../../components/Common_UI/CustomTable';
 import LeaderboardTableWrapper from './style';
 
 const LeaderboardTable = ({ columns, data, loading, leaderboardData, formatCurrencyWithComma }) => {
-  const currencyIcon = '/assets/images/stock-images/dollar-yellow.webp';
+  const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
   // '/assets/images/stock-images/b-coin.webp',
 
   return (
