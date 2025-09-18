@@ -49,7 +49,7 @@ const useLeaderboard = ({ leaderboardData }) => {
         : [
             { mapTo: 'rank', col: 'Rank', alignment: 'left' },
             { mapTo: 'user', col: 'User', alignment: 'left' },
-            { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
+            // { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
             { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
           ],
     [isMobile]

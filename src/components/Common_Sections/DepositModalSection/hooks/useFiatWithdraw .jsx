@@ -5,10 +5,17 @@ import { useNavigate } from 'react-router-dom';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
 import { resetFiat, withDrawFiatStart } from '../../../../redux-saga/transactions/transactions.redux';
 import dollarYellowIcon from '../../../../../public/assets/images/stock-images/dollar-yellow.webp';
+import euroIcon from '../../../../../public/assets/images/svg-images/EUR.svg';
+import clpIcon from '../../../../../public/assets/images/svg-images/CLP.svg';
+import mxnIcon from '../../../../../public/assets/images/svg-images/MXN.svg';
+import penIcon from '../../../../../public/assets/images/svg-images/PEN.svg';
 
 const currencyIconMap = {
   USD: dollarYellowIcon,
-  // EUR: EURIcon
+  EUR: euroIcon,
+  CLP: clpIcon,
+  MXN: mxnIcon,
+  PEN: penIcon,
 };
 
 const useFiatWithdraw = () => {

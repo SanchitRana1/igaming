@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
@@ -10,6 +10,7 @@ import { depositFiatvalidationSchema } from '../../schema';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import useFiatWithdraw from '../../hooks/useFiatWithdraw ';
+import Verification from './Verification';
 
 const WithDrawFiat = () => {
   const {
@@ -26,6 +27,8 @@ const WithDrawFiat = () => {
   } = useFiatWithdraw();
 
   const dispatch = useDispatch();
+  const { userData } = useSelector((state) => state.profile);
+  const { isProfileComplete, emailVerified } = userData || {};
 
   useEffect(() => {
     dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD' }));
@@ -49,7 +52,9 @@ const WithDrawFiat = () => {
   return (
     <CommonStyleWrapper>
       <DepositWrapper>
-        {paymentURL ? (
+        {(userData && !isProfileComplete) || !emailVerified ? (
+          <Verification />
+        ) : paymentURL ? (
           <Box sx={{ width: '100%', height: '600px', border: 'none' }}>
             <iframe
               src={paymentURL}
