@@ -43,13 +43,13 @@ const UserRankingCard = ({ vipUserLoading }) => {
               </Typography>
               <Box className="wagered-box">
                 <Typography variant="h5" className="wagered-text">
-                  <img src={`${imgPath}dollar-yellow.webp`} alt="Icon" />
+                  <img src={`${imgPath}dollar-yellow.svg`} alt="Icon" />
                   {/* 0.00 */}
                   {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'}
                 </Typography>{' '}
                 /{' '}
                 <Typography variant="h5" className="wagered-text">
-                  <img src={`${imgPath}dollar-yellow.webp`} alt="Icon" />
+                  <img src={`${imgPath}dollar-yellow.svg`} alt="Icon" />
                   {/* 10,000.00 */}
                   {formatCurrency(vipUser?.nextVipTier?.minWagerAmount)}
                 </Typography>

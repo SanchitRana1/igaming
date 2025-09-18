@@ -24,7 +24,7 @@ import BetDetailModalWrapper from './style';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
-  const dollarIcon = '/assets/images/stock-images/dollar-yellow.webp';
+  const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
   const { i18n } = useTranslation();
   const bets = useSelector(
     (state) => state.sportsbook.betslip.bets,

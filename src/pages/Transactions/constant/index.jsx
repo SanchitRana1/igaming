@@ -12,7 +12,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -20,7 +20,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -28,7 +28,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -36,7 +36,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -44,7 +44,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -52,7 +52,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -60,7 +60,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -68,7 +68,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
     ],
@@ -79,7 +79,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -87,7 +87,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -95,7 +95,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -103,7 +103,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -111,7 +111,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -119,7 +119,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -127,7 +127,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Successful',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
       {
@@ -135,7 +135,7 @@ const transactionsPageTabsTextContent = {
         transactionStatusText: 'Failed',
         DateTimeText: '3:59 PM 1/1/2025',
         transactionAmountText: '$5,000',
-        transactionCurrencyIcon: `${imgPath}dollar-yellow.webp`,
+        transactionCurrencyIcon: `${imgPath}dollar-yellow.svg`,
         transactionIdText: '541642313464',
       },
     ],

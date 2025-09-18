@@ -13,7 +13,7 @@ import { formatCurrency, oddsConverter } from '../../../../helpers/helper';
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const dollarIcon = '/assets/images/stock-images/dollar-yellow.webp';
+  const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const col = useMemo(
