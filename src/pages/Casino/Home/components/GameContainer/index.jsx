@@ -224,10 +224,16 @@ const GameContainer = () => {
 
       if (eventName === 'GAME_CONTAINER_HEIGHT') {
         const isMobile = window.innerWidth <= 1024;
+        const deviceHeight = window.innerHeight
         const gameContainerHeight = Number(data?.gameContainerHeight);
         const height = (gameContainerHeight && gameContainerHeight < 200 ? 700 : gameContainerHeight || 700) + 2;
         if (isMobile) {
           setIframeHeigth(`${height}px`);
+        }
+        if(!isMobile && deviceHeight < 800) {
+          setIframeHeigth('100vh')
+        } else if(!isMobile && deviceHeight > 800) {
+          setIframeHeigth('calc(100vh - 150px)')
         }
       }
     };
