@@ -233,7 +233,7 @@ const GameContainer = () => {
         if(!isMobile && deviceHeight < 800) {
           setIframeHeigth('100vh')
         } else if(!isMobile && deviceHeight > 800) {
-          setIframeHeigth('calc(100vh - 150px)')
+          setIframeHeigth('calc(100vh - 90px)')
         }
       }
     };
