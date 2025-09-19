@@ -14,7 +14,7 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, market, marketName, isLive, providerMatchId, gridView }) => {
+const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActive, providerMatchId, gridView }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
@@ -140,7 +140,7 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, providerMatch
             <Typography component="span">{oddName}</Typography>
             <Typography component="span" className="odds-value-text">
               {LockStatus ? (
-                outcome?.active ? (
+                outcome?.active && isMarketActive ? (
                   <OutcomeValue oddValue={outcome?.odd} />
                 ) : (
                   <LockIcon />

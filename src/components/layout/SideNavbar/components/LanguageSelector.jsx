@@ -33,11 +33,17 @@ const LanguageSelector = (props) => {
       }
       titleText={
         <Box className="nav-link">
-          <CustomTooltip placement="right" title={t(`${'language'}`)}>
+          {!isSideNavbarOpen ? (
+            <CustomTooltip placement="right" title={t(`${'language'}`)}>
+              <Box component="span" className="icon-box">
+                {languageOptions?.[selectedLanguageIndex]?.icon || <EarthIcon />}
+              </Box>
+            </CustomTooltip>
+          ) : (
             <Box component="span" className="icon-box">
               {languageOptions?.[selectedLanguageIndex]?.icon || <EarthIcon />}
             </Box>
-          </CustomTooltip>
+          )}
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
               {`${t('language')}  (${languageOptions?.[selectedLanguageIndex]?.value?.toUpperCase() || defaultLanguage?.toUpperCase()})`}

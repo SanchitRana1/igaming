@@ -147,15 +147,21 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                           onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
                           className="nav-link"
                         >
-                          <CustomTooltip
-                            placement="right"
-                            title={sport?.sportName?.[i18n.language]}
-                            secondary={sport?.count || ''}
-                          >
+                          {!isSideNavbarOpen ? (
+                            <CustomTooltip
+                              placement="right"
+                              title={sport?.sportName?.[i18n.language]}
+                              secondary={sport?.count || ''}
+                            >
+                              <Box component="span" className="icon-box">
+                                {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
+                              </Box>
+                            </CustomTooltip>
+                          ) : (
                             <Box component="span" className="icon-box">
                               {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
                             </Box>
-                          </CustomTooltip>
+                          )}
                           {isSideNavbarOpen ? (
                             <motion.span
                               initial="hidden"
@@ -228,15 +234,21 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                           className="nav-link"
                           onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
                         >
-                          <CustomTooltip
-                            placement="right"
-                            title={sport?.sportName?.[i18n.language]}
-                            secondary={sport?.count || ''}
-                          >
+                          {!isSideNavbarOpen ? (
+                            <CustomTooltip
+                              placement="right"
+                              title={sport?.sportName?.[i18n.language]}
+                              secondary={sport?.count || ''}
+                            >
+                              <Box component="span" className="icon-box">
+                                {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
+                              </Box>
+                            </CustomTooltip>
+                          ) : (
                             <Box component="span" className="icon-box">
                               {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
                             </Box>
-                          </CustomTooltip>
+                          )}
                           {isSideNavbarOpen ? (
                             <motion.span
                               initial="hidden"

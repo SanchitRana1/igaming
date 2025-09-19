@@ -69,18 +69,36 @@ const SportradarWidget = ({ matchId }) => {
       }
     } else if (window.SIR) {
       // Script already loaded, directly add the widget
-      window.SIR('addWidget', '.sr-widget', 'match.lmtPlus', {
-        disablePitchOverlay: true,
-        disablePitchSpotlights: true,
-        layout: isMobile ? 'single' : 'topdown',
-        scoreboard: 'extended',
-        momentum: 'extended',
-        goalBannerCustomBgColor: '#021B44',
-        scoreboardLargeJerseys: true,
-        // collapseTo: isMobile ? "scoreboard" : 'disabled',
-        matchId: matchId.substring(9),
-        // collapseTo: 'momentum',
-      });
+      window.SIR(
+        'addWidget',
+        '.sr-widget',
+        'match.lmtPlus',
+        isMobile
+          ? {
+              disablePitchOverlay: true,
+              disablePitchSpotlights: true,
+              layout: 'single',
+              scoreboard: 'extended',
+              momentum: 'extended',
+              goalBannerCustomBgColor: '#021B44',
+              scoreboardLargeJerseys: true,
+              collapseTo: 'scoreboard',
+              matchId: matchId.substring(9),
+              // detailedScoreboard: 'enable',
+              // tabsPosition: 'enable',
+            }
+          : {
+              disablePitchOverlay: true,
+              disablePitchSpotlights: true,
+              layout: 'topdown',
+              scoreboard: 'extended',
+              momentum: 'extended',
+              goalBannerCustomBgColor: '#021B44',
+              matchId: matchId.substring(9),
+              // detailedScoreboard: 'enable',
+              // tabsPosition: 'enable',
+            }
+      );
     }
   }, [matchId]);
 

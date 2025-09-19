@@ -142,11 +142,17 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                 >
                   <Box component="li" className="list-item">
                     <NavLink to="/casino" className="nav-link casino-sports-btn">
-                      <CustomTooltip placement="right" title={t('casino')}>
+                      {!isSideNavbarOpen ? (
+                        <CustomTooltip placement="right" title={t('casino')}>
+                          <Box component="span" className="icon-box">
+                            <CasinoIcon />
+                          </Box>
+                        </CustomTooltip>
+                      ) : (
                         <Box component="span" className="icon-box">
                           <CasinoIcon />
                         </Box>
-                      </CustomTooltip>
+                      )}
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
@@ -163,11 +169,17 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                   <Box component="li" className="list-item">
                     <NavLink to="/sportsbook" className="nav-link casino-sports-btn">
-                      <CustomTooltip placement="right" title={t('sports')}>
+                      {!isSideNavbarOpen ? (
+                        <CustomTooltip placement="right" title={t('sports')}>
+                          <Box component="span" className="icon-box">
+                            <SportsIcon />
+                          </Box>
+                        </CustomTooltip>
+                      ) : (
                         <Box component="span" className="icon-box">
                           <SportsIcon />
                         </Box>
-                      </CustomTooltip>
+                      )}
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
@@ -294,11 +306,17 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       }}
                       sx={{ cursor: 'pointer' }}
                     >
-                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                      {!isSideNavbarOpen ? (
+                        <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                          <Box component="span" className="icon-box">
+                            {link.linkIcon}
+                          </Box>
+                        </CustomTooltip>
+                      ) : (
                         <Box component="span" className="icon-box">
                           {link.linkIcon}
                         </Box>
-                      </CustomTooltip>
+                      )}
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
@@ -329,11 +347,17 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                         onClick={() => isMobile && handleClickSideNavbarOpen()}
                       >
                         <NavLink to={`/casino/view-all/${category?.categoryId || 1}`} className="nav-link">
-                          <CustomTooltip placement="right" title={t(`${category.label}`)}>
+                          {!isSideNavbarOpen ? (
+                            <CustomTooltip placement="right" title={t(`${category.label}`)}>
+                              <Box component="span" className="icon-box">
+                                {category.icon}
+                              </Box>
+                            </CustomTooltip>
+                          ) : (
                             <Box component="span" className="icon-box">
                               {category.icon}
                             </Box>
-                          </CustomTooltip>
+                          )}
                           {isSideNavbarOpen ? (
                             <motion.span
                               initial="hidden"
@@ -378,11 +402,17 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       }}
                       sx={{ cursor: 'pointer' }}
                     >
-                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                      {!isSideNavbarOpen ? (
+                        <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                          <Box component="span" className="icon-box">
+                            {link.linkIcon}
+                          </Box>
+                        </CustomTooltip>
+                      ) : (
                         <Box component="span" className="icon-box">
                           {link.linkIcon}
                         </Box>
-                      </CustomTooltip>
+                      )}
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
@@ -416,11 +446,17 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       onClick={() => handleOtherClick(link?.linkText)}
                     >
                       {/* <NavLink className="nav-link"> */}
-                      <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                      {!isSideNavbarOpen ? (
+                        <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                          <Box component="span" className="icon-box">
+                            {link.linkIcon}
+                          </Box>
+                        </CustomTooltip>
+                      ) : (
                         <Box component="span" className="icon-box">
                           {link.linkIcon}
                         </Box>
-                      </CustomTooltip>
+                      )}
                       {isSideNavbarOpen ? (
                         <motion.span
                           initial="hidden"
