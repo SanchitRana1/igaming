@@ -56,11 +56,17 @@ const TournamentDropdown = (props) => {
                 onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
                 className="nav-link"
               >
-                <CustomTooltip placement="right" title={tournament?.tournamentName?.en}>
+                {!isSideNavbarOpen ? (
+                  <CustomTooltip placement="right" title={tournament?.tournamentName?.en}>
+                    <Box component="span" className="icon-box">
+                      {tournament?.iconUrl}
+                    </Box>
+                  </CustomTooltip>
+                ) : (
                   <Box component="span" className="icon-box">
                     {tournament?.iconUrl}
                   </Box>
-                </CustomTooltip>
+                )}
                 {isSideNavbarOpen ? (
                   <motion.span
                     initial="hidden"

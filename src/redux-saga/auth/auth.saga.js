@@ -116,7 +116,7 @@ function* logoutWorker(action) {
     if (result) {
       Phantom.disconnectWallet();
       if (!noMsg) {
-        openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
+        // openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
       }
       yield put(setIsChatBoxOpen(false));
       yield put(setOpenBetSlip(false));

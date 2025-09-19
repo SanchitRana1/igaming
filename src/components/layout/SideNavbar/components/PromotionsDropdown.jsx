@@ -34,11 +34,17 @@ const PromotionsDropdown = (props) => {
       }
       titleText={
         <Box className="nav-link">
-          <CustomTooltip placement="right" title={t(`${'Promotions'}`)}>
+          {!isSideNavbarOpen ? (
+            <CustomTooltip placement="right" title={t(`${'Promotions'}`)}>
+              <Box component="span" className="icon-box">
+                <GiftBoxIcon />
+              </Box>
+            </CustomTooltip>
+          ) : (
             <Box component="span" className="icon-box">
               <GiftBoxIcon />
             </Box>
-          </CustomTooltip>
+          )}
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
               Promotions
@@ -57,11 +63,17 @@ const PromotionsDropdown = (props) => {
                 }}
                 sx={{ cursor: 'pointer' }}
               >
-                <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                {!isSideNavbarOpen ? (
+                  <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                    <Box component="span" className="icon-box">
+                      {link.linkIcon}
+                    </Box>
+                  </CustomTooltip>
+                ) : (
                   <Box component="span" className="icon-box">
                     {link.linkIcon}
                   </Box>
-                </CustomTooltip>
+                )}
                 {isSideNavbarOpen ? (
                   <motion.span
                     initial="hidden"

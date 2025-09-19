@@ -33,11 +33,17 @@ const MyProfileDropdown = (props) => {
       }
       titleText={
         <Box className="nav-link">
-          <CustomTooltip placement="right" title={t(`${'profile'}`)}>
+          {!isSideNavbarOpen ? (
+            <CustomTooltip placement="right" title={t(`${'profile'}`)}>
+              <Box component="span" className="icon-box">
+                <UserIcon />
+              </Box>
+            </CustomTooltip>
+          ) : (
             <Box component="span" className="icon-box">
               <UserIcon />
             </Box>
-          </CustomTooltip>
+          )}
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
               My Profile
@@ -57,11 +63,17 @@ const MyProfileDropdown = (props) => {
                 }}
                 sx={{ cursor: 'pointer' }}
               >
-                <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                {!isSideNavbarOpen ? (
+                  <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                    <Box component="span" className="icon-box">
+                      {link.linkIcon}
+                    </Box>
+                  </CustomTooltip>
+                ) : (
                   <Box component="span" className="icon-box">
                     {link.linkIcon}
                   </Box>
-                </CustomTooltip>
+                )}
                 {isSideNavbarOpen ? (
                   <motion.span
                     initial="hidden"

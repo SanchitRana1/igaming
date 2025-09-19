@@ -28,7 +28,7 @@ const LeaderboardTable = ({ columns, data, loading, leaderboardData, formatCurre
           <Box className="rant-text-box-inner">
             <Typography className="sub-label-text">XP:</Typography>
             <Typography className="amount-text">
-              <img src={currencyIcon} alt="icon" />
+              {/* <img src={currencyIcon} alt="icon" /> */}
               {leaderboardData?.myRankResult ? leaderboardData?.myRankResult?.total_xp : '0.00'}
             </Typography>
           </Box>
