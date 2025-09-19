@@ -364,7 +364,6 @@ export function oddsConverter(value, oddType) {
   } else {
     roundedValue = `${val}.00`;
   }
-
   if (oddType === oddsFormats[1]) {
     roundedValue = parseFloat(roundedValue);
     if (roundedValue >= 2) {
@@ -373,7 +372,9 @@ export function oddsConverter(value, oddType) {
     if (value < 2) {
       roundedValue = -100 / (roundedValue - 1);
     }
+
     roundedValue = roundedValue.toFixed(0);
+    roundedValue = roundedValue > 0 ? `+${roundedValue}` : `${roundedValue}`;
   }
   return roundedValue;
 }
