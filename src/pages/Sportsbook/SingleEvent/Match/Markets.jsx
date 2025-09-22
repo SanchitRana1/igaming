@@ -23,7 +23,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
     //   );
     // }
     const marketsArr = [];
-    marketIds.forEach((marketId) => {
+    marketIds?.forEach((marketId) => {
       const market = singleEventMarket?.[marketId];
       // const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
       const isMarketActive = market?.status === 'active';

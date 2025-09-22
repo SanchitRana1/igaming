@@ -254,7 +254,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const handleCategoryChange = (index, value) => {
     if (!matchDetails) return;
     dispatch(marketTabChangeLoadingStart());
-    setMatchMarket((current) => ({ ...current, markets: {}, marketIds }));
+    setMatchMarket((current) => ({ ...current, markets: {}, marketIds: [] }));
 
     if (value === 'All') {
       dispatch(
