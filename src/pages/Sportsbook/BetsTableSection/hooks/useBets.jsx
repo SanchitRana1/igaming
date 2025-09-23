@@ -81,7 +81,7 @@ const useBets = ({ betData }) => {
             val = oddsConverter(bet?.price?.toFixed(2), selectedOddFormate) || '0.00';
             break;
           case 'createdAt':
-            val = dayjs(bet?.createdAt).format('YYYY-MM-DD HH:mm');
+            val = dayjs(bet?.createdAt).format('HH:mm');
             break;
           default:
             val = '-';

@@ -50,9 +50,9 @@ const Outcomes = ({
           outcomeName.length > 0 &&
           outcomeName.map((name, idx) => (
             <React.Fragment key={idx}>
-              <CustomButton buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
-                {name}
-              </CustomButton>
+              <h3 className="text-center" style={{ fontSize: '14px', fontWeight: '400', textAlign: 'center' }}>
+                {name.charAt(0).toUpperCase() + name.slice(1)}
+              </h3>
             </React.Fragment>
           ))}
         {LockStatus

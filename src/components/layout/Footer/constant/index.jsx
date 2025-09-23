@@ -1,9 +1,11 @@
 import React from 'react'; // Ensure React is imported
 import ExternalLinkIcon from '@assets/icons/External-Link';
-import FacebookIcon from '@assets/icons/Facebook';
-import LinkedinIcon from '@assets/icons/Linkedin';
+// import FacebookIcon from '@assets/icons/Facebook';
+// import LinkedinIcon from '@assets/icons/Linkedin';
 import InstagramIcon from '@assets/icons/Instagram';
 import TwitterXIcon from '@assets/icons/Twitter-X';
+import TelegramIcon from '@assets/icons/Telegram';
+import DiscordIcon from '@assets/icons/Discord';
 // import brandLogo from '@stock-images/brand-logo.webp';
 import brandLogo from '@stock-images/brand-logo-white.webp';
 
@@ -72,10 +74,12 @@ const footerTextContent = {
     },
   ],
   footerSocialContent: [
-    { socialIcon: <FacebookIcon />, href: '#', external: true },
-    { socialIcon: <LinkedinIcon />, href: '#', external: true },
-    { socialIcon: <InstagramIcon />, href: '#', external: true },
-    { socialIcon: <TwitterXIcon />, href: '#', external: true },
+    // { socialIcon: <FacebookIcon />, href: '#', external: true },
+    // { socialIcon: <LinkedinIcon />, href: '#', external: true },
+    { socialIcon: <InstagramIcon />, href: 'http://www.instagram.com/betski', external: true },
+    { socialIcon: <TwitterXIcon />, href: 'https://x.com/betskicom', external: true },
+    { socialIcon: <TelegramIcon />, href: 'https://t.me/betski', external: true },
+    { socialIcon: <DiscordIcon />, href: 'https://discord.gg/bm4xtMEzBV', external: true },
   ],
   brandLogo,
   copyrightText: '© 2025 Betski | All Rights Reserved.',

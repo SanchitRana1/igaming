@@ -3,6 +3,7 @@ import { Box, CircularProgress, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import MenuDotIcon from '../../../../assets/icons/Menu-Dot';
@@ -53,6 +54,17 @@ const MyBetsCard = ({
   confirmCashoutSlipId,
 }) => {
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
+  const navigate = useNavigate();
+
+  const handleMatchRedirect = (bet) => {
+    const matchId = bet?.Match?.matchId;
+    const providerMatchId = bet?.Match?.providerMatchId;
+    const isLive = bet?.Match?.isLive || false;
+
+    if (matchId && providerMatchId) {
+      navigate(`/sportsbook/event?matchId=${matchId}&isLive=${isLive}&providerMatchId=${providerMatchId}`);
+    }
+  };
 
   return (
     <MyBetsCardWrapper className="my-bets-card">
@@ -82,7 +94,11 @@ const MyBetsCard = ({
         <Box className="card-body-inner">
           {transaction?.Bets?.map((bet, index) => (
             <Box className="card-body-content-wrap" key={index}>
-              <Box className="card-body-content-box">
+              <Box
+                className="card-body-content-box"
+                onClick={() => handleMatchRedirect(bet)}
+                sx={{ cursor: 'pointer' }}
+              >
                 <Box className="team-name-box">
                   <Box className="icon-box">
                     <DotCircleIcon />
