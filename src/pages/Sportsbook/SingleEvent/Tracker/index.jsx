@@ -56,7 +56,7 @@ const SportradarWidget = ({ matchId }) => {
 
       // Initialize SIR global if not already defined
       if (!window.SIR) {
-        const SIR = function () {
+        const SIR = function SIR() {
           // eslint-disable-next-line prefer-rest-params
           (window.SIR.q = window.SIR.q || []).push(arguments);
         };
@@ -100,7 +100,7 @@ const SportradarWidget = ({ matchId }) => {
             }
       );
     }
-  }, [matchId]);
+  }, [matchId, isMobile]);
 
   return (
     <div className="widgets">

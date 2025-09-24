@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getAuthToken } from '@utils/tokenOps';
 import { getAllSportsBetsStart } from '../../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 
-const useTransactions = () => {
+const useTransactions = (preventAutoLoad = false) => {
   const { userData } = useSelector((state) => state.profile);
   const isLoggedIn = getAuthToken() && userData;
 
@@ -37,6 +37,7 @@ const useTransactions = () => {
   };
 
   useEffect(() => {
+    if (preventAutoLoad) return;
     switch (activeTab) {
       case 0: {
         dispatch(getAllSportsBetsStart({ isPage: 'bets' }));
@@ -59,7 +60,7 @@ const useTransactions = () => {
         break;
       }
     }
-  }, [activeTab, dispatch, userData]);
+  }, [activeTab, dispatch, userData, preventAutoLoad]);
   return {
     activeTab,
     page,
