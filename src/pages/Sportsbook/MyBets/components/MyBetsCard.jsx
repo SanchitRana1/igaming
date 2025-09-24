@@ -169,7 +169,9 @@ const MyBetsCard = ({
             <Typography component="span" className="text-right text-highlight">
               {/* {transaction.possibleWinAmount} */}
               {transaction?.settlementStatus !== 'in_game'
-                ? Number(transaction?.creditAmount).toFixed(5) || 0
+                ? transaction?.settlementStatus === 'cashout'
+                  ? Number(transaction?.cashoutAmount).toFixed(5) || 0
+                  : Number(transaction?.creditAmount).toFixed(5) || 0
                 : Number(transaction?.possibleWinAmount).toFixed(5) || 0}
               <Box className="currency-name-box">
                 <CurrencyName sx={{ height: 'unset', padding: '0' }} currencyCode={transaction?.currency} />
