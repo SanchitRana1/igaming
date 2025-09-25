@@ -223,8 +223,6 @@ function* resendOTPWorker(action) {
   try {
     const context = action.payload?.context || 'login';
     let result = null;
-    // eslint-disable-next-line no-debugger
-    debugger;
 
     if (context === 'login') {
       result = yield resendOTP2FAService({ userId: action.payload?.userId });
