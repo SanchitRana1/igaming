@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Box } from '@mui/material';
@@ -21,6 +21,7 @@ import BetsTableSection from '../BetsTableSection';
 const SingleEvent = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
   const urlParams = new URLSearchParams(window.location.search);
   const matchId = urlParams.get('matchId');
   const isLive = urlParams.get('isLive');
@@ -68,7 +69,13 @@ const SingleEvent = () => {
     }
   }, [singleEvent, marketLoading, singleEventMarket, dispatch]);
 
-  if (!isPageFullyLoaded) {
+  useEffect(() => {
+    if (isPageFullyLoaded && isInitialLoad) {
+      setIsInitialLoad(false);
+    }
+  }, [isPageFullyLoaded, isInitialLoad]);
+
+  if (!isPageFullyLoaded && isInitialLoad) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh" flexDirection="column">
         <img src="/assets/images/gif/betski-loader.gif" alt="Loading..." style={{ width: '100px', height: '100px' }} />
@@ -98,7 +105,13 @@ const SingleEvent = () => {
             <Box className="single-event-section">
               <Box className="single-event-wrap">
                 <Box className="single-event-box">
-                  <Match navigate={navigate} hideLoader preventAutoMarketLoad />
+                  <Match
+                    navigate={navigate}
+                    hideLoader={isInitialLoad}
+                    preventAutoMarketLoad
+                    loading={singleEventLoading || marketLoading}
+                    isInitialLoad={isInitialLoad}
+                  />
                 </Box>
               </Box>
             </Box>
@@ -106,7 +119,7 @@ const SingleEvent = () => {
         </SingleEventWrapper>
       </TrackerHolderWrapper>
 
-      <BetsTableSection preventAutoLoad />
+      <BetsTableSection preventAutoLoad loading={sportsBetsLoading} isInitialLoad={isInitialLoad} />
     </>
   );
 };

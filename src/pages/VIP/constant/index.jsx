@@ -22,8 +22,8 @@ const vipPageTextContent = {
 
   welcomeBannerContent: {
     titleText: 'The unrivalled VIP experience',
-    paraText:
-      'Our VIP program is crafted to cater to every kind of player, focusing on maximizing your rewards and delivering exceptional value with cumulative bonuses on every wager you place',
+    // paraText:
+    //   'Our VIP program is crafted to cater to every kind of player, focusing on maximizing your rewards and delivering exceptional value with cumulative bonuses on every wager you place',
     btnText: 'Sign Up',
     characterImgSrc: `${imgPath}vip-banner-character-img-01.webp`,
     bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,

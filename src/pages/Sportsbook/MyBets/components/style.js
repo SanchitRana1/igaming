@@ -396,6 +396,31 @@ const MyBetsCardWrapper = styled(Card)(({ theme }) => ({
       zIndex: 1,
       padding: theme.spacing(0.25, 0.25, 0.25, 1),
       position: 'relative',
+      '.live-label': {
+        width: 'fit-content',
+        minHeight: theme.spacing(1.25),
+        backgroundColor: theme.palette.danger.light,
+        borderRadius: theme.spacing(0.25),
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 500,
+        lineHeight: 1,
+        textAlign: 'center',
+        whiteSpace: 'nowrap',
+        padding: theme.spacing(0.25, 0.375),
+        animation: 'liveLabelBlink 3000ms linear infinite',
+        '@keyframes liveLabelBlink': {
+          '0%, 100%': {
+            backgroundColor: theme.palette.danger.light,
+          },
+          '33.333%': {
+            backgroundColor: theme.palette.danger.main,
+          },
+          '66.666%': {
+            backgroundColor: theme.palette.danger.dark,
+          },
+        },
+      },
 
       '.heading-text': {
         color: theme.palette.white.main,

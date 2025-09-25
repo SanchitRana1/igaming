@@ -12,7 +12,7 @@ import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import { MyBetsCardWrapper } from './style';
 import i18n from '../../../../translation';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { BET_STATUS } from '../../../../utils/constants';
+// import { BET_STATUS } from '../../../../utils/constants';
 import { oddsConverter } from '../../../../helpers/helper';
 
 dayjs.extend(localizedFormat);
@@ -69,12 +69,17 @@ const MyBetsCard = ({
   return (
     <MyBetsCardWrapper className="my-bets-card">
       <Box className="card-header">
-        <Typography
+        {/* <Typography
           component="span"
           className={`header-label ${transaction?.settlementStatus === 'lost' ? 'lost-status' : ''}`}
         >
           {BET_STATUS?.[transaction?.settlementStatus] || ''}
-        </Typography>
+        </Typography> */}
+        {transaction?.Bets?.some((bet) => bet?.outcome?.isLive) && (
+          <Typography component="span" className="live-label">
+            Live
+          </Typography>
+        )}
         <Typography variant="h5" className="heading-text">
           {`${dayjs(transaction?.createdAt).format('MMM D, YYYY')} ${dayjs(transaction?.createdAt).format('h:mm A')}`}
         </Typography>
