@@ -14,6 +14,8 @@ import i18n from '../../../../translation';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 // import { BET_STATUS } from '../../../../utils/constants';
 import { oddsConverter } from '../../../../helpers/helper';
+import { formatMarketName } from '../../../../helpers/sportsBookHelper';
+import DividerLogo from '../../../../components/Common_UI/DividerLogo';
 
 dayjs.extend(localizedFormat);
 const calculateCashoutAmount = (bet, stake) => {
@@ -55,7 +57,6 @@ const MyBetsCard = ({
 }) => {
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const navigate = useNavigate();
-
   const handleMatchRedirect = (bet) => {
     const matchId = bet?.Match?.matchId;
     const providerMatchId = bet?.Match?.providerMatchId;
@@ -65,7 +66,6 @@ const MyBetsCard = ({
       navigate(`/sportsbook/event?matchId=${matchId}&isLive=${isLive}&providerMatchId=${providerMatchId}`);
     }
   };
-
   return (
     <MyBetsCardWrapper className="my-bets-card">
       <Box className="card-header">
@@ -118,7 +118,11 @@ const MyBetsCard = ({
                 </Typography>
 
                 <Typography variant="h6" className="winner-text">
-                  {bet?.Market?.marketName?.[i18n.language]}
+                  {formatMarketName(
+                    bet?.Market?.marketName?.[i18n.language],
+                    bet?.Market?.specifier[0],
+                    bet?.outcome?.specialBetValue
+                  )}
                 </Typography>
 
                 <Box className="winner-team-box">
@@ -138,11 +142,11 @@ const MyBetsCard = ({
                   {bet?.Match?.score ? bet?.Match?.score : '0 - 0'}
                 </Typography> */}
               </Box>
+              {(transaction?.Bets ?? []).length - 1 === index && <DividerLogo />}
             </Box>
           ))}
         </Box>
       </Box>
-
       <Box className="card-footer">
         <Box className="cashout-list-text-wrap">
           <Box className="text-box">

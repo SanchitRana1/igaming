@@ -69,7 +69,6 @@ const sportsBets = createSlice({
       }
       state.myBetsValuesChanged = false;
       state.newMsgByWS = betItem;
-
       // state.bets = [betItem, ...state.bets.slice(0, 9)];
       const betActionType = betItem?.type || 'bets'; // Default to 'bet' if actionType is not defined
       switch (betActionType) {

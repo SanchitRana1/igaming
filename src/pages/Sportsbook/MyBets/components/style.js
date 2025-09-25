@@ -473,7 +473,9 @@ const MyBetsCardWrapper = styled(Card)(({ theme }) => ({
           padding: theme.spacing(1),
           position: 'relative',
 
+          // Default: no dashed line
           '&::before': {
+            display: 'none',
             content: '""',
             width: `calc(100% - ${theme.spacing(1.75)})`,
             height: '2px',
@@ -486,17 +488,16 @@ const MyBetsCardWrapper = styled(Card)(({ theme }) => ({
             transform: 'translateX(-50%)',
           },
 
+          // Show dashed line only if not the last child
+          '&:not(:last-child)::before': {
+            display: 'block',
+          },
+
           '.card-body-content-box': {
             width: '100%',
             backgroundColor: theme.palette.oxfordBlue.main,
             borderRadius: theme.spacing(0.625),
             padding: theme.spacing(0.875),
-          },
-        },
-
-        '&:not(:last-child)': {
-          '.dashed-line': {
-            display: 'none',
           },
         },
       },

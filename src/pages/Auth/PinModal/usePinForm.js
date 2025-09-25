@@ -89,14 +89,25 @@ const usePinForm = (pinEle) => {
   };
 
   const handleResendOTP = () => {
+    const context = modalContent === 'confirmPinForm' ? 'twoFactor' : 'login';
     if (pinEle.current) {
       pinEle.current.clear();
     }
-    dispatch(
-      resendOTPStart({
-        userId: verificationDetails?.userId,
-      })
-    );
+    if (context === 'login') {
+      dispatch(
+        resendOTPStart({
+          userId: verificationDetails,
+          context,
+        })
+      );
+    } else {
+      dispatch(
+        resendOTPStart({
+          userId: verificationDetails,
+          context,
+        })
+      );
+    }
   };
 
   const handleResendClick = () => {

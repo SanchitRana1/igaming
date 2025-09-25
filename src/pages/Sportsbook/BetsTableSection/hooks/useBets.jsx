@@ -32,7 +32,6 @@ const useBets = ({ betData }) => {
           ],
     [isMobile]
   );
-
   const columns = useMemo(
     () =>
       col.map((el) => ({
@@ -88,13 +87,28 @@ const useBets = ({ betData }) => {
         }
 
         obj[el.col.toLowerCase()] =
-          el.mapTo === 'username' ? (
+          el.mapTo === 'username' || el?.mapTo === 'matchName' ? (
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
-                {bet?.fullData?.User?.VipTier?.Vip?.imageUrl ? (
-                  <img src={bet?.fullData?.User?.VipTier?.Vip?.imageUrl} alt="User" />
+                {el?.mapTo === 'username' ? (
+                  bet?.fullData?.User?.VipTier?.Vip?.imageUrl ? (
+                    <img src={bet?.fullData?.User?.VipTier?.Vip?.imageUrl} alt="User" />
+                  ) : (
+                    <UserIcon />
+                  )
                 ) : (
-                  <UserIcon />
+                  <img
+                    src={
+                      el?.mapTo === 'username'
+                        ? bet?.fullData?.User?.VipTier?.Vip?.imageUrl
+                        : bet?.isMultiple
+                          ? 'assets/images/stock-images/table-game-thumbanil.png'
+                          : bet?.fullData?.Bets?.[0]?.Sport?.iconUrl ||
+                            '/assets/images/stock-images/table-game-thumbanil.png'
+                    }
+                    alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
+                    // style={{ width: '85%', height: '85%' }} // to be edited
+                  />
                 )}
               </Box>
               <Typography textAlign={el?.alignment}>{val}</Typography>

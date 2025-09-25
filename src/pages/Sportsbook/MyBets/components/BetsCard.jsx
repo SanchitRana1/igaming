@@ -7,6 +7,7 @@ import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
 import i18n from '../../../../translation';
+import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 
 dayjs.extend(localizedFormat);
 const calculateCashoutAmount = (bet, stake) => {
@@ -81,7 +82,13 @@ const BetsCard = ({
       {showAllBets ? (
         transaction?.Bets?.map((bet) => (
           <Box className="bet-wrap">
-            <Divider className="heading-text">{bet?.Market?.marketName?.[i18n.language]}</Divider>
+            <Divider className="heading-text">
+              {formatMarketName(
+                bet?.Market?.marketName?.[i18n.language],
+                bet?.Market?.specifier[0],
+                bet?.outcome?.specialBetValue
+              )}
+            </Divider>
             <Box className="icon">
               {transaction?.Bets[0]?.Sport?.iconUrl ? (
                 <img src={transaction.Bets[0].Sport.iconUrl} alt="Currency" />
