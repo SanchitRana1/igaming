@@ -51,6 +51,7 @@ import {
   googleService,
   loginService,
   logoutService,
+  resendOTP2FAService,
   resendOTPService,
   resetForgetPasswordService,
   sendVerifyEmailService,
@@ -220,12 +221,19 @@ function* googleLoginWorker(action) {
 }
 function* resendOTPWorker(action) {
   try {
-    const data = yield resendOTPService(action?.payload);
-    if (data) {
-      // notify('SUCCESS', data?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_SUCCESSFULL'));
-      yield put(resendOTPSuccess(data));
+    const context = action.payload?.context || 'login';
+    let result = null;
+
+    if (context === 'login') {
+      result = yield resendOTP2FAService({ userId: action.payload?.userId });
+    } else {
+      result = yield resendOTPService({ userId: action.payload?.userId });
     }
-    if (data?.errors) {
+    if (result) {
+      // notify('SUCCESS', data?.message || i18next.t('LOGIN_SIGNUP.RESEND_OTP_SUCCESSFULL'));
+      yield put(resendOTPSuccess(result));
+    }
+    if (result?.errors) {
       yield put(resendOTPFailure());
     }
   } catch (error) {
@@ -233,6 +241,7 @@ function* resendOTPWorker(action) {
     yield put(resendOTPFailure());
   }
 }
+
 function* twitchAuthWorker(action) {
   try {
     const result = yield twitchService(action.payload);

@@ -19,7 +19,7 @@ import { singleEventdisableMarketAndOutcomes } from '../../../../helpers/dashboa
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import ScoreCard from '../../../../components/Common_Sections/ScoreCardSection';
 
-const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
+const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMarketLoad = false }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -58,7 +58,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       });
       setMatchMarket((current) => ({ ...current, markets }));
     }
-  }, [isConnectionActive]);
+  }, [isConnectionActive, matchMarket.markets, matchMarket.marketIds]);
 
   useEffect(() => {
     if (!singleEventMarket || Object.keys(singleEventMarket).length === 0) return;
@@ -78,7 +78,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
 
   // Initial fetch for all markets
   useEffect(() => {
-    if (singleEvent?.matchId) {
+    if (singleEvent?.matchId && !preventAutoMarketLoad) {
       dispatch(
         getSingleEventMarketStart({
           matchId: singleEvent.matchId,
@@ -92,7 +92,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
       );
       dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
     }
-  }, [singleEvent?.matchId]);
+  }, [singleEvent?.matchId, preventAutoMarketLoad, dispatch, isLive, singleEvent?.sportId, singleEvent?.tournamentId]);
 
   // Load more markets on pagination
   const handleLoadMoreMarkets = useCallback(() => {

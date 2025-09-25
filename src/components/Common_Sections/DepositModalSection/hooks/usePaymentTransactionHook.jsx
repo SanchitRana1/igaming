@@ -154,6 +154,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
       cryptoCurrencyCode: values?.networkCode || withdrawCurrency,
       withdrawalAddress: values?.withdrawalAddress || '',
       withdrawalAmount: values?.withdrawalAmount || '',
+      mainCurrency: values?.currencyCode || withdrawCurrency,
     };
     dispatch(
       validateAddressStart({
@@ -172,6 +173,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
           from_currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
           amount: values?.withdrawalAmount,
           to_currency: 'USD',
+          mainCurrency: values?.cryptoCurrencyCode,
         })
       );
       setTimeout(
@@ -180,6 +182,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
             getEstimationFeesStart({
               currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
               amount: values?.withdrawalAmount,
+              mainCurrency: values?.cryptoCurrencyCode,
             })
           ),
         300
@@ -196,6 +199,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
               from_currency: currentValues?.networkCode || currentValues?.cryptoCurrencyCode,
               amount,
               to_currency: 'USD',
+              mainCurrency: currentValues?.cryptoCurrencyCode,
             })
           );
           setTimeout(
@@ -204,6 +208,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
                 getEstimationFeesStart({
                   currency: currentValues?.networkCode || currentValues?.cryptoCurrencyCode,
                   amount,
+                  mainCurrency: currentValues?.cryptoCurrencyCode,
                 })
               ),
             300
@@ -255,6 +260,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
                 from_currency: ethNetwork?.value || currency,
                 amount: walletAmount,
                 to_currency: 'USD',
+                mainCurrency: currency,
               })
             );
           }, 1000);
@@ -317,7 +323,11 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     dispatch(setSelectedCurrencyStart(currencyCode));
 
     dispatch(
-      getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'withdraw' })
+      getTransactionLimitStart({
+        currencyCode: filteredNetworks?.[0]?.value || currencyCode,
+        type: 'withdraw',
+        mainCurrency: currencyCode,
+      })
     );
 
     const walletAmount = Number(filteredWallets?.[0]?.totalAmount || 0);
@@ -328,6 +338,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
             from_currency: filteredNetworks?.[0]?.value || currencyCode,
             amount: walletAmount,
             to_currency: 'USD',
+            mainCurrency: currencyCode,
           })
         );
       }, 1000);
@@ -337,6 +348,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
         getEstimationFeesStart({
           currency: filteredNetworks?.[0]?.value || currencyCode,
           amount: values?.withdrawalAmount,
+          mainCurrency: currencyCode,
         })
       );
     }
@@ -361,7 +373,13 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
 
     dispatch(setSelectedCurrencyStart(currencyCode));
 
-    dispatch(getTransactionLimitStart({ currencyCode: filteredNetworks?.[0]?.value || currencyCode, type: 'deposit' }));
+    dispatch(
+      getTransactionLimitStart({
+        currencyCode: filteredNetworks?.[0]?.value || currencyCode,
+        type: 'deposit',
+        mainCurrency: currencyCode,
+      })
+    );
     dispatch(depositStart({ mainCurrency: currencyCode, currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
 
     lastProcessedCurrency.current.deposit = cacheKey;
@@ -370,8 +388,10 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   const handleNetworkCurrency = (currentCode, values, setFieldValue) => {
     if (!currentCode || currentCode === values?.networkCode) return;
     setFieldValue('networkCode', currentCode);
-    dispatch(depositStart({ mainCurrency: currentCode, currencyCode: currentCode }));
-    dispatch(getTransactionLimitStart({ currencyCode: currentCode, type: 'deposit' }));
+    dispatch(depositStart({ mainCurrency: values?.currencyCode, currencyCode: currentCode }));
+    dispatch(
+      getTransactionLimitStart({ currencyCode: currentCode, type: 'deposit', mainCurrency: values?.currencyCode })
+    );
   };
 
   const NumberFieldValidation = (event) => {

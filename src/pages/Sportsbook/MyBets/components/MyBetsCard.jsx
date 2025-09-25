@@ -3,6 +3,7 @@ import { Box, CircularProgress, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import MenuDotIcon from '../../../../assets/icons/Menu-Dot';
@@ -11,8 +12,10 @@ import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import { MyBetsCardWrapper } from './style';
 import i18n from '../../../../translation';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { BET_STATUS } from '../../../../utils/constants';
+// import { BET_STATUS } from '../../../../utils/constants';
 import { oddsConverter } from '../../../../helpers/helper';
+import { formatMarketName } from '../../../../helpers/sportsBookHelper';
+import DividerLogo from '../../../../components/Common_UI/DividerLogo';
 
 dayjs.extend(localizedFormat);
 const calculateCashoutAmount = (bet, stake) => {
@@ -53,16 +56,30 @@ const MyBetsCard = ({
   confirmCashoutSlipId,
 }) => {
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
+  const navigate = useNavigate();
+  const handleMatchRedirect = (bet) => {
+    const matchId = bet?.Match?.matchId;
+    const providerMatchId = bet?.Match?.providerMatchId;
+    const isLive = bet?.Match?.isLive || false;
 
+    if (matchId && providerMatchId) {
+      navigate(`/sportsbook/event?matchId=${matchId}&isLive=${isLive}&providerMatchId=${providerMatchId}`);
+    }
+  };
   return (
     <MyBetsCardWrapper className="my-bets-card">
       <Box className="card-header">
-        <Typography
+        {/* <Typography
           component="span"
           className={`header-label ${transaction?.settlementStatus === 'lost' ? 'lost-status' : ''}`}
         >
           {BET_STATUS?.[transaction?.settlementStatus] || ''}
-        </Typography>
+        </Typography> */}
+        {transaction?.Bets?.some((bet) => bet?.outcome?.isLive) && (
+          <Typography component="span" className="live-label">
+            Live
+          </Typography>
+        )}
         <Typography variant="h5" className="heading-text">
           {`${dayjs(transaction?.createdAt).format('MMM D, YYYY')} ${dayjs(transaction?.createdAt).format('h:mm A')}`}
         </Typography>
@@ -82,7 +99,11 @@ const MyBetsCard = ({
         <Box className="card-body-inner">
           {transaction?.Bets?.map((bet, index) => (
             <Box className="card-body-content-wrap" key={index}>
-              <Box className="card-body-content-box">
+              <Box
+                className="card-body-content-box"
+                onClick={() => handleMatchRedirect(bet)}
+                sx={{ cursor: 'pointer' }}
+              >
                 <Box className="team-name-box">
                   <Box className="icon-box">
                     <DotCircleIcon />
@@ -97,7 +118,11 @@ const MyBetsCard = ({
                 </Typography>
 
                 <Typography variant="h6" className="winner-text">
-                  {bet?.Market?.marketName?.[i18n.language]}
+                  {formatMarketName(
+                    bet?.Market?.marketName?.[i18n.language],
+                    bet?.Market?.specifier[0],
+                    bet?.outcome?.specialBetValue
+                  )}
                 </Typography>
 
                 <Box className="winner-team-box">
@@ -117,11 +142,11 @@ const MyBetsCard = ({
                   {bet?.Match?.score ? bet?.Match?.score : '0 - 0'}
                 </Typography> */}
               </Box>
+              {(transaction?.Bets ?? []).length - 1 === index && <DividerLogo />}
             </Box>
           ))}
         </Box>
       </Box>
-
       <Box className="card-footer">
         <Box className="cashout-list-text-wrap">
           <Box className="text-box">
@@ -153,7 +178,9 @@ const MyBetsCard = ({
             <Typography component="span" className="text-right text-highlight">
               {/* {transaction.possibleWinAmount} */}
               {transaction?.settlementStatus !== 'in_game'
-                ? Number(transaction?.creditAmount).toFixed(5) || 0
+                ? transaction?.settlementStatus === 'cashout'
+                  ? Number(transaction?.cashoutAmount).toFixed(5) || 0
+                  : Number(transaction?.creditAmount).toFixed(5) || 0
                 : Number(transaction?.possibleWinAmount).toFixed(5) || 0}
               <Box className="currency-name-box">
                 <CurrencyName sx={{ height: 'unset', padding: '0' }} currencyCode={transaction?.currency} />

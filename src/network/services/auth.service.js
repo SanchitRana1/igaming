@@ -131,3 +131,8 @@ export const resendOTPService = (data) =>
     },
     data
   );
+export const resendOTP2FAService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/resend-otp-2FA', null, {
+    params: data,
+    server: microServices.SERVICE_URL_1,
+  });

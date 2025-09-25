@@ -6,12 +6,16 @@ import MatchContent from './MatchContent';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
-const Match = ({ navigate }) => {
+const Match = ({ navigate, hideLoader = false, preventAutoMarketLoad = false }) => {
   const { t } = useTranslation();
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
   const loading = useSelector((state) => state?.sportsbook?.singleEvent?.loading);
   const marketIds = useSelector((state) => state?.sportsbook?.singleEvent?.marketIds);
+  if (hideLoader && loading) {
+    return null;
+  }
+
   return (
     <Box className="match-market-wrap">
       {!loading ? (
@@ -22,6 +26,7 @@ const Match = ({ navigate }) => {
             loading={loading}
             marketIds={marketIds}
             navigate={navigate}
+            preventAutoMarketLoad={preventAutoMarketLoad}
           />
         ) : (
           <DataNotFound label={t('MATCH_NOT_FOUND')} />

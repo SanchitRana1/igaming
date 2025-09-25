@@ -1,11 +1,14 @@
-import React, { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Box } from '@mui/material';
 import {
   closeSingleEventSocket,
   getSingleEventStart,
+  getSingleEventMarketStart,
+  selectMarketCategory,
 } from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
+import { getAllSportsBetsStart } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import Match from './Match';
 import SingleEventWrapper from './style';
 import Tracker from './Tracker/Tracker';
@@ -18,15 +21,28 @@ import BetsTableSection from '../BetsTableSection';
 const SingleEvent = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
   const urlParams = new URLSearchParams(window.location.search);
   const matchId = urlParams.get('matchId');
-  const providerMatchId = urlParams.get('providerMatchId');
   const isLive = urlParams.get('isLive');
+  const singleEventLoading = useSelector((state) => state?.sportsbook?.singleEvent?.loading);
+  const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
+  const sportsBetsLoading = useSelector((state) => state?.sportsbook?.sportsBets?.loading);
+  const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
+  const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
+  const isPageFullyLoaded =
+    !singleEventLoading &&
+    !sportsBetsLoading &&
+    !marketLoading &&
+    singleEvent &&
+    Object.keys(singleEventMarket || {}).length > 0;
+
   useEffect(() => {
     if (!matchId) {
       navigate('/sportsbook');
     } else {
       dispatch(getSingleEventStart({ matchId, isLive }));
+      dispatch(getAllSportsBetsStart({ isPage: 'bets' }));
     }
 
     return () => {
@@ -35,6 +51,37 @@ const SingleEvent = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
+  useEffect(() => {
+    if (singleEvent?.matchId && !marketLoading && Object.keys(singleEventMarket || {}).length === 0) {
+      const isLiveMatch = singleEvent.status === '1';
+      dispatch(
+        getSingleEventMarketStart({
+          matchId: singleEvent.matchId,
+          sportId: singleEvent.sportId,
+          tournamentId: singleEvent.tournamentId,
+          isLive: isLiveMatch,
+          categoryId: 'All',
+          page: 1,
+          pageSize: 4,
+        })
+      );
+      dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
+    }
+  }, [singleEvent, marketLoading, singleEventMarket, dispatch]);
+
+  useEffect(() => {
+    if (isPageFullyLoaded && isInitialLoad) {
+      setIsInitialLoad(false);
+    }
+  }, [isPageFullyLoaded, isInitialLoad]);
+
+  if (!isPageFullyLoaded && isInitialLoad) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh" flexDirection="column">
+        <img src="/assets/images/gif/betski-loader.gif" alt="Loading..." style={{ width: '100px', height: '100px' }} />
+      </Box>
+    );
+  }
 
   return (
     <>
@@ -52,13 +99,19 @@ const SingleEvent = () => {
         />
       </BackButtonWrapper>
       <TrackerHolderWrapper className="tracker-holder-wrapper">
-        <Tracker matchId={providerMatchId} />
+        <Tracker />
         <SingleEventWrapper className="single-event-wrapper">
           <Box className="single-event-page-wrap">
             <Box className="single-event-section">
               <Box className="single-event-wrap">
                 <Box className="single-event-box">
-                  <Match navigate={navigate} />
+                  <Match
+                    navigate={navigate}
+                    hideLoader={isInitialLoad}
+                    preventAutoMarketLoad
+                    loading={singleEventLoading || marketLoading}
+                    isInitialLoad={isInitialLoad}
+                  />
                 </Box>
               </Box>
             </Box>
@@ -66,7 +119,7 @@ const SingleEvent = () => {
         </SingleEventWrapper>
       </TrackerHolderWrapper>
 
-      <BetsTableSection />
+      <BetsTableSection preventAutoLoad loading={sportsBetsLoading} isInitialLoad={isInitialLoad} />
     </>
   );
 };

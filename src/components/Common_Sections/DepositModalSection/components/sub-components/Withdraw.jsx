@@ -153,7 +153,13 @@ const Withdraw = ({ handleClose }) => {
                           if (!option.value || option.value === values?.networkCode) return;
 
                           getActualAmount(option, values);
-                          dispatch(getTransactionLimitStart({ currencyCode: option.value, type: 'withdraw' }));
+                          dispatch(
+                            getTransactionLimitStart({
+                              currencyCode: option.value,
+                              type: 'withdraw',
+                              mainCurrency: values.cryptoCurrencyCode,
+                            })
+                          );
                         }}
                       />
                       {touched.networkCode && errors.networkCode && <ErrorComponent name="networkCode" />}

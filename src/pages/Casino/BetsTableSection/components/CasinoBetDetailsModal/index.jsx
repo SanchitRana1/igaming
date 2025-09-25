@@ -30,6 +30,12 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
     : 0;
   const { isLoggedIn } = useSelector((state) => state?.user);
   const navigate = useNavigate();
+
+  // Helper function to clean game name by removing underscores and hyphens
+  const cleanGameName = (gameName) => {
+    if (!gameName) return '';
+    return gameName.replace(/[_-]/g, ' ');
+  };
   // console.log("bet",bet)
   const onGamePlayRedirect = useCallback(
     (game) => {
@@ -69,7 +75,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
             <Box className="text-box">
               <Box className="inner-text-box">
                 <Typography variant="h5" className="game-name-text">
-                  {startCase(bet?.gameName?.en)}
+                  {startCase(cleanGameName(bet?.gameName?.en))}
                 </Typography>
                 <Typography variant="h6" className="game-provider-text">
                   {startCase(bet?.subCategoryName?.en)}
@@ -151,7 +157,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
               onClose();
             }}
           >
-            Play {bet?.gameName?.en}
+            Play {cleanGameName(bet?.gameName?.en)}
           </CustomButton>
 
           {/* <CustomTextField

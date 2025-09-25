@@ -4,7 +4,6 @@ import { checkIs2Column, formatMarket, formatMarketName } from '../../../../help
 
 const Market = ({ market, isLive, betStatus, providerMatchId }) => {
   const formattedMarkets = formatMarket(market);
-  console.log('Formatted Markets:', formattedMarkets);
   return formattedMarkets.map((mrkt, index) => {
     const outcomeSpecifier = mrkt?.outcome?.[mrkt.outcome.length - 1]?.specialBetValue || '';
 

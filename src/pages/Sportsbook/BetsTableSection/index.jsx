@@ -8,8 +8,8 @@ import useTransactions from './hooks/useTransactions';
 import LuckyBets from './components/LuckyBets';
 import MyBets from './components/MyBets';
 
-const BetsTableSection = () => {
-  const { activeTab, linkTabs, handleTabChange } = useTransactions();
+const BetsTableSection = ({ preventAutoLoad = false }) => {
+  const { activeTab, linkTabs, handleTabChange } = useTransactions(preventAutoLoad);
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { bets, highrollerBets } = useSelector((state) => state.sportsbook.sportsBets);

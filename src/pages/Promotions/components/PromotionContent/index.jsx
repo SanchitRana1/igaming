@@ -11,7 +11,7 @@ import CustomBreadcrumbs from '../../../../components/Common_UI/CustomBreadcrumb
 // import FAQSection from '../../../../components/Common_Sections/FAQSection';
 // import PromotionDetailsTextContent from './constant';
 import ShieldIcon from '../../../../assets/icons/Shield';
-import SettingIcon from '../../../../assets/icons/Setting';
+import PaperPlaneIcon from '../../../../assets/icons/PaperPlaneIcon';
 import { BackButtonWrapper } from '../../../../style';
 import PromotionContentWrapper from './style';
 import { parsePromotionContent, groupContentByHeadings } from '../../../../helpers/helper';
@@ -70,7 +70,7 @@ const PromotionContent = () => {
     return parsedContent?.map((section, index) => (
       <Box key={`${section?.heading || 'section'} -${index}`} className="inner-text-box">
         <Typography variant="h6" className="inner-title-text">
-          <Box className="icon-box">{index === 0 ? <ShieldIcon /> : <SettingIcon />}</Box>
+          <Box className="icon-box">{index === 0 ? <ShieldIcon /> : <PaperPlaneIcon />}</Box>
           <span>{section?.heading || ''}</span>
         </Typography>
         {section?.paragraphs.map((paragraph, pIndex) => (
