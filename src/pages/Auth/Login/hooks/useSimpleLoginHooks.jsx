@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { loginStart, setLoginData, setModalContent } from '@reduxSaga/auth/auth.redux';
+import { loginStart, setLoginData, setModalContent, registrationCountStart } from '@reduxSaga/auth/auth.redux';
 import { useState } from 'react';
 
 const useSimpleLoginHooks = () => {
@@ -23,6 +23,7 @@ const useSimpleLoginHooks = () => {
   };
 
   const changeModal = (content) => {
+    if (content === 'Register') dispatch(registrationCountStart());
     dispatch(setModalContent(content));
   };
 

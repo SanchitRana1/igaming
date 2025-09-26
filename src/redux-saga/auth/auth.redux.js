@@ -58,6 +58,7 @@ const authenticationSlice = createSlice({
     setLoginData: (state, action) => ({ ...state, loginData: action.payload }),
 
     signupStart: (state) => ({ ...state, signupLoading: true }),
+    registrationCountStart: () => {},
     resetSignUp: (state) => ({ ...state, signupData: null }),
     signupSuccess: (state, action) => ({
       ...state,
@@ -243,6 +244,7 @@ export const {
   phantomLoginFailure,
   setModalContent,
   signupStart,
+  registrationCountStart,
   signupSuccess,
   resetSignUp,
   signupFailure,

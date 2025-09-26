@@ -41,6 +41,11 @@ export const verifyEmailService = (data) =>
     server: microServices.SERVICE_URL_1,
     handlerEnabled: true,
   });
+export const registrationCountService = () =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/registration-count', null, {
+    server: microServices.SERVICE_URL_1,
+    handlerEnabled: true,
+  });
 
 export const sendVerifyEmailService = (data) =>
   axiosInstanceService(METHOD_TYPES.put, '/user/send-verification-mail', data, {

@@ -48,7 +48,6 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
     },
     [isLoggedIn, navigate]
   );
-
   return (
     <CustomModalDialog
       open={open}
@@ -67,7 +66,9 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
           <Box className="bet-details-box">
             <Box className="game-card-box">
               <CustomGameCard
-                gameImgSrc={bet?.thumbnailUrl}
+                gameImgSrc={
+                  bet?.thumbnailUrl?.s4 || bet?.thumbnailUrl?.s3 || bet?.thumbnailUrl?.s2 || bet?.thumbnailUrl?.s1
+                }
                 // noPlayBtn
               />
             </Box>

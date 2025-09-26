@@ -39,11 +39,11 @@ const useTransactions = () => {
   useEffect(() => {
     switch (activeTab) {
       case 0: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 50 }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 20 }));
         break;
       }
       case 1: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'highroller', limit: 50 }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'highroller', limit: 20 }));
         break;
       }
       case 2: {
@@ -51,7 +51,7 @@ const useTransactions = () => {
         break;
       }
       case 3: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'mybet', limit: 50 }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'mybet', limit: 20 }));
         break;
       }
       default: {
