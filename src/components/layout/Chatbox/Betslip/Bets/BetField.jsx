@@ -28,8 +28,8 @@ const BetField = ({ addStake, index, bet }) => {
     <Box className="bet-input-box">
       <CustomTextField
         inputType="textField"
-        // placeholder=""
-        value={bet?.stake}
+        placeholder="Enter Stake"
+        // value={bet?.stake}
         onChange={(e) => addStake(e, index, bet, displayInFiat)}
         InputProps={{
           endAdornment: (

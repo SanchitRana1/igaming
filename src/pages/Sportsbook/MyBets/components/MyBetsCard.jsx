@@ -12,7 +12,7 @@ import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import { MyBetsCardWrapper } from './style';
 import i18n from '../../../../translation';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-// import { BET_STATUS } from '../../../../utils/constants';
+import { BET_STATUS } from '../../../../utils/constants';
 import { oddsConverter } from '../../../../helpers/helper';
 import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 import DividerLogo from '../../../../components/Common_UI/DividerLogo';
@@ -69,12 +69,14 @@ const MyBetsCard = ({
   return (
     <MyBetsCardWrapper className="my-bets-card">
       <Box className="card-header">
-        {/* <Typography
-          component="span"
-          className={`header-label ${transaction?.settlementStatus === 'lost' ? 'lost-status' : ''}`}
-        >
-          {BET_STATUS?.[transaction?.settlementStatus] || ''}
-        </Typography> */}
+        {transaction?.settlementStatus !== 'in_game' && (
+          <Typography
+            component="span"
+            className={`header-label ${transaction?.settlementStatus === 'lost' ? 'lost-status' : ''}`}
+          >
+            {BET_STATUS?.[transaction?.settlementStatus] || ''}
+          </Typography>
+        )}
         {transaction?.Bets?.some((bet) => bet?.outcome?.isLive) && (
           <Typography component="span" className="live-label">
             Live

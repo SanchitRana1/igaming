@@ -17,6 +17,7 @@ import {
   phantomLoginSuccess,
   phantomLoginFailure,
   signupStart,
+  registrationCountStart,
   signupSuccess,
   signupFailure,
   googleLoginStart,
@@ -51,6 +52,7 @@ import {
   googleService,
   loginService,
   logoutService,
+  registrationCountService,
   resendOTP2FAService,
   resendOTPService,
   resetForgetPasswordService,
@@ -72,7 +74,6 @@ import { clearOdds, setOpenBetSlip } from '../sportsbook/betslip/betslip.redux';
 function* loginWorker(action) {
   try {
     const result = yield loginService(action.payload);
-    // eslint-disable-next-line no-debugger
     const { isTwoFactor, accessToken, user, userId } = result;
     if (!isTwoFactor && accessToken && user) {
       signIn(accessToken);
@@ -272,6 +273,13 @@ function* verifyEmailWorker(action) {
     yield put(verifyEmailFailure(error));
   }
 }
+function* registerationCountWorker() {
+  try {
+    yield registrationCountService();
+  } catch (error) {
+    console.error('Registration count error:', error);
+  }
+}
 
 function* codeVerificationWorker(action) {
   try {
@@ -345,6 +353,7 @@ function* authenticationWatcher() {
   yield takeLatest(loginStart.type, loginWorker);
   yield takeLatest(logoutStart.type, logoutWorker);
   yield takeLatest(signupStart.type, signupWorker);
+  yield takeLatest(registrationCountStart.type, registerationCountWorker);
   yield takeLatest(forgotPasswordStart.type, forgetPasswordWorker);
   yield takeLatest(metamaskLoginStart.type, metamaskLoginWorker);
   yield takeLatest(phantomLoginStart.type, phantomLoginWorker);

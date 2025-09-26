@@ -11,7 +11,7 @@ import CurrencyName from '../../../UI-kit/CurrencyIcon';
 const StackField = () => {
   const dispatch = useDispatch();
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
-  const comboStake = useSelector((state) => state.sportsbook.betslip.comboStake);
+  // const comboStake = useSelector((state) => state.sportsbook.betslip.comboStake);
   const stakeError = useSelector((state) => state.sportsbook.betslip.stakeError);
 
   const handleOnChange = (e) => {
@@ -28,8 +28,8 @@ const StackField = () => {
           inputType="textField"
           error={!!stakeError}
           type="text"
-          // placeholder="0"
-          value={comboStake}
+          placeholder="Enter Stake"
+          // value={comboStake}
           onChange={handleOnChange}
           InputProps={{
             endAdornment: (

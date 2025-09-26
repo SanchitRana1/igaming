@@ -11,6 +11,7 @@ import {
   setLogout,
   setModalContent,
   setOpenAuthPopup,
+  registrationCountStart,
 } from '@reduxSaga/auth/auth.redux';
 import { profileMenuList } from '../constant';
 
@@ -23,6 +24,7 @@ const useAuthHooks = () => {
   const { selectedLanguageIndex } = useSelector((state) => state.user);
 
   const handleOpen = (content) => {
+    if (content === 'Register') dispatch(registrationCountStart());
     dispatch(setModalContent(content));
     dispatch(setOpenAuthPopup(true));
   };
