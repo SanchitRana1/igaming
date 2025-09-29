@@ -553,12 +553,12 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
       borderRadius: theme.spacing(0.375),
-      aspectRatio: '3/1',
+      aspectRatio: '3/2',
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      padding: theme.spacing(0.75),
-      marginBottom: theme.spacing(0.5),
+      padding: theme.spacing(0.5),
+      margin: theme.spacing(0.5, 0),
 
       img: {
         width: '100%',

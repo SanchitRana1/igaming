@@ -5,7 +5,7 @@ const ScoreCardWrapper = styled(Box)(({ theme }) => ({
   minHeight: theme.spacing(12.5),
   backgroundColor: theme.palette.oxfordBlue.main,
   borderRadius: theme.spacing(0.5),
-  margin: `${theme.spacing(-0.75)} auto ${theme.spacing(0)}`,
+  margin: `${theme.spacing(0)} auto`,
 
   '.score-card-section': {
     width: '100%',
@@ -22,11 +22,9 @@ const ScoreCardWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(1),
         position: 'relative',
 
-        '&::before': {
-          content: '""',
+        '.bg-img-box': {
           width: '100%',
           height: '100%',
-          backgroundImage: 'url("/public/assets/images/stock-images/basketball.png")',
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -44,7 +42,7 @@ const ScoreCardWrapper = styled(Box)(({ theme }) => ({
           backgroundColor: theme.palette.cetaceanBlue.main,
           borderRadius: 'inherit',
           pointerEvents: 'none',
-          filter: 'opacity(0.5)',
+          filter: 'opacity(0.4)',
           position: 'absolute',
           inset: theme.spacing(0),
         },

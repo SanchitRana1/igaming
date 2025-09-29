@@ -1,11 +1,12 @@
-import React from 'react';
-import { Box } from '@mui/material';
+import React, { useState } from 'react';
+import { Box, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import i18next from 'i18next';
 import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { OddsButtonWrapper } from '../../../../style';
 import { getTypeEn } from '../../../../helpers/sportsBookHelper';
+import CustomRangeSlider from '../../../../components/Common_UI/CustomRangeSlider/CustomRangeSlider';
+import { OddsButtonWrapper } from '../../../../style';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -23,6 +24,12 @@ const Outcomes = ({
   // Flatten the nested array to simplify layout
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
+
+  const [value, setValue] = useState(30);
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
 
   const uniqueNames = [
     ...new Set(
@@ -50,9 +57,9 @@ const Outcomes = ({
           outcomeName.length > 0 &&
           outcomeName.map((name, idx) => (
             <React.Fragment key={idx}>
-              <h3 className="text-center" style={{ fontSize: '14px', fontWeight: '400', textAlign: 'center' }}>
+              <Typography variant="h3" sx={{ fontSize: '0.875rem', fontWeight: '400', textAlign: 'center' }}>
                 {name.charAt(0).toUpperCase() + name.slice(1)}
-              </h3>
+              </Typography>
             </React.Fragment>
           ))}
         {LockStatus
@@ -94,6 +101,13 @@ const Outcomes = ({
                 gridView={gridView}
               />
             ))}
+
+        <Box className="slider-box">
+          <Typography component="label" className="slider-label">
+            Select Range:
+          </Typography>
+          <CustomRangeSlider value={value} onChange={handleChange} min={0} max={4} step={1} showStepsNumbers />
+        </Box>
       </Box>
     </OddsButtonWrapper>
   );

@@ -22,7 +22,7 @@ const CurrencyAccordion = ({ solutionList, isLoading, setSelectedSolutionId }) =
             </Grid>
           ) : (
             solutionList?.map((event, index) => (
-              <Grid item sm={4} xs={6} key={index} onClick={() => setSelectedSolutionId(event.id)}>
+              <Grid item sm={4} us={6} key={index} onClick={() => setSelectedSolutionId(event.id)}>
                 <CardDepositMethod event={event} />
               </Grid>
             ))

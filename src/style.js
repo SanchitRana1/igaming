@@ -107,6 +107,19 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
+
+    '.slider-box': {
+      width: '100%',
+
+      '.slider-label': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        textAlign: 'center',
+        display: 'block',
+      },
+    },
   },
 }));
 
