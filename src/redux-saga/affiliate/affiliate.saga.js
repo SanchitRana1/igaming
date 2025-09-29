@@ -37,6 +37,7 @@ import {
   getReferredUsersService,
 } from '../../network/services/affiliate.service';
 import notify from '../../helpers/notify.helpers';
+import convertUtcToLocal from '../../helpers/convertUtcToLocalTime';
 
 function* affiliateWatcher() {
   yield takeEvery(fetchCreatedCodesStart.type, getUserCodesWorker);
@@ -152,8 +153,13 @@ function* getReferredUsersWorker(action) {
   try {
     const response = yield getReferredUsersService(action?.payload);
     if (response) {
-      const referredUsersData = response?.rows || response?.data || [];
-      yield put(fetchReferredUsersSuccess(referredUsersData));
+      const referredUsersData = response?.data?.rows || response?.rows || [];
+      // Format the created_at date to DD-MM-YYYY format
+      const formattedData = referredUsersData.map((user) => ({
+        ...user,
+        created_at: user.created_at ? convertUtcToLocal(user.created_at, 'DD-MM-YYYY') : user.created_at,
+      }));
+      yield put(fetchReferredUsersSuccess(formattedData));
     } else {
       yield put(fetchReferredUsersSuccess([]));
     }

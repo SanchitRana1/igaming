@@ -21,6 +21,11 @@ const CampaignsTabContent = () => {
     navigator.clipboard.writeText(link);
   };
 
+  const generateReferralLink = (campaignCode) => {
+    const currentDomain = window.location.origin;
+    return `${currentDomain}?r=${campaignCode}`;
+  };
+
   if (fetchCampaignsLoading) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
@@ -89,16 +94,14 @@ const CampaignsTabContent = () => {
                   <CustomTextField
                     inputType="textField"
                     inputLabel="Referral Link"
-                    value={campaign.referralLink || `https://platform.com/ref/${campaign.code}`}
+                    value={generateReferralLink(campaign.code)}
                     InputProps={{
                       readOnly: true,
                       endAdornment: (
                         <InputAdornment position="end">
                           <CustomButton
                             buttonType="primary"
-                            onClick={() =>
-                              handleCopyLink(campaign.referralLink || `https://platform.com/ref/${campaign.code}`)
-                            }
+                            onClick={() => handleCopyLink(generateReferralLink(campaign.code))}
                           >
                             Copy
                           </CustomButton>

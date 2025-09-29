@@ -15,7 +15,16 @@ const CreateCampaignModal = () => {
   const dispatch = useDispatch();
   const { createCampaignLoading, createCampaignSuccess } = useSelector((state) => state.affiliate);
 
-  const handleOpen = () => setOpen(true);
+  const generateCampaignCode = () => {
+    const timestamp = Date.now().toString().slice(-6);
+    const randomString = Math.random().toString(36).substring(2, 6).toUpperCase();
+    return `CAMP_${randomString}_${timestamp}`;
+  };
+
+  const handleOpen = () => {
+    setOpen(true);
+    setCampaignCode(generateCampaignCode());
+  };
   const handleClose = () => {
     setOpen(false);
     setCampaignName('');

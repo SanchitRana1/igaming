@@ -16,9 +16,23 @@ import AuthFormWrapper from '../../style';
 const AuthStep = () => {
   const { t } = useTranslation();
   const { handleSignupSubmit, signupLoading, setCaptcha, resetCaptchaTrigger, error, setError } = useSignupHook();
+  const getInitialValues = () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const referralCode = urlParams.get('r');
+
+    if (referralCode) {
+      return {
+        ...initialValues,
+        referralCode: decodeURIComponent(referralCode),
+      };
+    }
+
+    return initialValues;
+  };
+
   return (
     <AuthFormWrapper>
-      <Formik initialValues={initialValues} validationSchema={userSignupSchema} onSubmit={handleSignupSubmit}>
+      <Formik initialValues={getInitialValues()} validationSchema={userSignupSchema} onSubmit={handleSignupSubmit}>
         {({ values, handleChange, handleBlur }) => (
           <Form autoComplete="off">
             {/* hidden input fields to prevent autofill */}

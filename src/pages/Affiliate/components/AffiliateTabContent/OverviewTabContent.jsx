@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
 import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
 import CustomHeading from '@component/Common_UI/CustomHeading/CustomHeading';
 import FAQSection from '@component/Common_Sections/FAQSection';
@@ -12,6 +13,29 @@ const OverviewTabContent = () => {
   const { headingText, faqAccordionData } = affiliatePageTextContent.faqTextContent;
   const { titleText, paraText, characterImgSrc, bgImgSrc, btnText, bgCircle } =
     affiliatePageTextContent.affiliateStepsContent;
+
+  const userDataFromUser = useSelector((state) => state.user?.userData);
+  const userDataFromProfile = useSelector((state) => state.profile?.userData);
+  const isLoggedIn = useSelector((state) => state.user?.isLoggedIn);
+
+  const userData = userDataFromUser || userDataFromProfile;
+
+  const generateReferralLink = () => {
+    const currentDomain = window.location.origin;
+
+    if (!isLoggedIn || !userData) {
+      return `${currentDomain}?r=your-referral-code`;
+    }
+
+    const username = userData?.userName;
+
+    return `${currentDomain}?r=${username}`;
+  };
+
+  const handleCopyLink = () => {
+    const referralLink = generateReferralLink();
+    navigator.clipboard.writeText(referralLink);
+  };
 
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
@@ -33,9 +57,14 @@ const OverviewTabContent = () => {
           <Box className="link-share-form-box">
             <CustomTextField
               inputType="textField"
-              value="https://platform.com/ery/dfiu/sdufhiush454545hd=85464dfdfhfjk"
+              value={generateReferralLink()}
+              InputProps={{
+                readOnly: true,
+              }}
             />
-            <CustomButton buttonType="primary">Copy</CustomButton>
+            <CustomButton buttonType="primary" onClick={handleCopyLink}>
+              Copy
+            </CustomButton>
           </Box>
         </Box>
 
