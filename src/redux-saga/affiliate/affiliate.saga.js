@@ -16,6 +16,15 @@ import {
   getUserRefferalReportFailure,
   getUserRefferalReportStart,
   getUserRefferalReportSuccess,
+  createCampaignStart,
+  createCampaignSuccess,
+  createCampaignFailure,
+  fetchCampaignsStart,
+  fetchCampaignsSuccess,
+  fetchCampaignsFailure,
+  fetchReferredUsersStart,
+  fetchReferredUsersSuccess,
+  fetchReferredUsersFailure,
 } from './affiliate.redux';
 import {
   claimEarningsService,
@@ -23,6 +32,9 @@ import {
   fetchRefferedUsersListService,
   fetchUserCodesService,
   getUserRefferalReportService,
+  createCampaignService,
+  getCampaignsService,
+  getReferredUsersService,
 } from '../../network/services/affiliate.service';
 import notify from '../../helpers/notify.helpers';
 
@@ -32,6 +44,9 @@ function* affiliateWatcher() {
   yield takeEvery(createNewCodeStart, createCodeWorker);
   yield takeEvery(getUserRefferalReportStart, getUserRefferalReportWorker);
   yield takeEvery(claimEarningsStart, claimEarningWorker);
+  yield takeEvery(createCampaignStart, createCampaignWorker);
+  yield takeEvery(fetchCampaignsStart.type, fetchCampaignsWorker);
+  yield takeEvery(fetchReferredUsersStart.type, getReferredUsersWorker);
 }
 
 function* claimEarningWorker(action) {
@@ -99,6 +114,54 @@ function* getUserRefferalReportWorker(action) {
     }
   } catch (error) {
     yield put(getUserRefferalReportFailure());
+  }
+}
+
+function* createCampaignWorker(action) {
+  try {
+    const resp = yield createCampaignService(action.payload);
+    if (resp) {
+      yield put(createCampaignSuccess());
+      notify('SUCCESS', 'Campaign created successfully');
+      yield put(fetchCampaignsStart());
+    }
+  } catch (error) {
+    notify('ERROR', error[0]?.description || 'Error while creating campaign!');
+    yield put(createCampaignFailure());
+  }
+}
+
+function* fetchCampaignsWorker() {
+  try {
+    const response = yield getCampaignsService();
+    if (response) {
+      const campaignsData = response?.rows || [];
+      yield put(fetchCampaignsSuccess(campaignsData));
+    } else {
+      yield put(fetchCampaignsSuccess([]));
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(fetchCampaignsFailure());
+    }
+  } catch (error) {
+    yield put(fetchCampaignsFailure());
+  }
+}
+
+function* getReferredUsersWorker(action) {
+  try {
+    const response = yield getReferredUsersService(action?.payload);
+    if (response) {
+      const referredUsersData = response?.rows || response?.data || [];
+      yield put(fetchReferredUsersSuccess(referredUsersData));
+    } else {
+      yield put(fetchReferredUsersSuccess([]));
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(fetchReferredUsersFailure());
+    }
+  } catch (error) {
+    yield put(fetchReferredUsersFailure());
   }
 }
 

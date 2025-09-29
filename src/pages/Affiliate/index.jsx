@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
+import { useDispatch } from 'react-redux';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import AffiliateIcon from '@assets/icons/Affiliate';
@@ -10,6 +11,7 @@ import EarningsTabContent from './components/AffiliateTabContent/EarningsTabCont
 import CreateCampaignModal from './components/CreateCampaignModal/CreateCampaignModal';
 import useAffiliate from './hooks/useAffiliate';
 import AffiliateWrapper from './style';
+import { fetchCampaignsStart } from '../../redux-saga/affiliate/affiliate.redux';
 
 const tabs = [
   {
@@ -36,11 +38,19 @@ const tabs = [
 
 const Affiliate = () => {
   const [activeTab, setActiveTab] = useState(null);
+  const dispatch = useDispatch();
+
   const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
   };
 
   const { columns } = useAffiliate([], activeTab);
+
+  useEffect(() => {
+    if (activeTab === 2) {
+      dispatch(fetchCampaignsStart());
+    }
+  }, [activeTab, dispatch]);
 
   const panels = [
     { value: 0, content: <OverviewTabContent /> },

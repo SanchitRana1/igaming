@@ -61,7 +61,7 @@ const Matches = ({ matches = [], filterType, isLive }) => {
                     panelId={panelId}
                     expanded={!expandedPanels[panelId]}
                     onChange={() => handleToggle(panelId)}
-                    titleText={match?.tournamentName?.en}
+                    titleText={match?.tournamentName?.en === 'LaLiga' ? 'La Liga' : match?.tournamentName?.en}
                     accordionContent={
                       <Match
                         filterType={filterType}

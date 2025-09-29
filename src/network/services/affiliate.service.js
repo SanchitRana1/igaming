@@ -59,3 +59,22 @@ export const createCodeService = (data) =>
     },
     data
   );
+
+export const createCampaignService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/create-campaign', data, {
+    server: microServices.SERVICE_URL_1,
+  });
+
+export const getCampaignsService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-campaign', {
+    server: microServices.SERVICE_URL_1,
+  });
+
+export const getReferredUsersService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-referred-users', {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
