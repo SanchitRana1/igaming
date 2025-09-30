@@ -88,7 +88,7 @@ const affiliatePageTextContent = {
         id: 'casino',
         titleText: 'Casino',
         descriptionText:
-          'Every game on Shuffle generates commission based on its house edge. The commission is calculated using this formula:',
+          'Every game on Betski generates commission based on its house edge. The commission is calculated using this formula:',
         inputText: '(Edge * Wagered Amount * Commission Rate) / 2',
         btnText: '',
         icon: `${svgPath}casino.svg`,
