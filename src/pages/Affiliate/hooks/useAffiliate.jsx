@@ -43,8 +43,8 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
             { mapTo: 'user_name', col: 'Username', alignment: 'left' },
             { mapTo: 'created_at', col: 'Registered', alignment: 'left' },
             { mapTo: 'referred_code', col: 'Campaign', alignment: 'left' },
-            { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
-            { mapTo: 'commission', col: 'Commission Earned', alignment: 'left' },
+            { mapTo: 'wageredAmount', col: 'Wagered', alignment: 'left' },
+            { mapTo: 'commissionEarned', col: 'Commission Earned', alignment: 'left' },
           ]
         : [
             { mapTo: 'crypto', col: 'Crypto Currency', alignment: 'left' },
