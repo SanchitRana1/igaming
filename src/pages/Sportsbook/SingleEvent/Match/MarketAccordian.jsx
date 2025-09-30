@@ -27,7 +27,10 @@ const MarketAccordian = ({
   const [expandedPanels, setExpandedPanels] = useState([panelId]);
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
   const [gridView, setGridView] = React.useState(false);
+  const [sliderView, setSliderView] = React.useState(false);
+  console.log('formattedOutcomes', formattedOutcomes);
   const hasTotal = specifier?.some((item) => item.name === 'total' || item.name === 'hcp') || false;
+  const hasScore = specifier?.some((item) => item.name === 'variant') || false;
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
   };
@@ -43,19 +46,34 @@ const MarketAccordian = ({
         onChange={() => handleToggle(panelId)}
         titleText={marketName}
         tableContent={
-          hasTotal ? (
-            <>
-              <CustomButton
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setGridView(!gridView);
-                }}
-              >
-                {gridView ? 'Table' : 'All'}
-              </CustomButton>
-              <ChevronDownIcon />
-            </>
-          ) : null
+          <>
+            {hasTotal && (
+              <>
+                <CustomButton
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setGridView(!gridView);
+                  }}
+                >
+                  {gridView ? 'Table' : 'All'}
+                </CustomButton>
+                <ChevronDownIcon />
+              </>
+            )}
+            {hasScore ? (
+              <>
+                <CustomButton
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSliderView(!sliderView);
+                  }}
+                >
+                  {sliderView ? 'All' : 'Slider'}
+                </CustomButton>
+                <ChevronDownIcon />
+              </>
+            ) : null}
+          </>
         }
         accordionContent={
           <Outcomes
@@ -68,6 +86,7 @@ const MarketAccordian = ({
             betStatus={betStatus}
             providerMatchId={providerMatchId}
             gridView={gridView}
+            sliderView={sliderView}
           />
         }
       />

@@ -20,53 +20,66 @@ const Outcomes = ({
   isMarketActive,
   providerMatchId,
   gridView,
+  sliderView,
 }) => {
-  // Flatten the nested array to simplify layout
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
 
-  const [value, setValue] = useState(30);
-
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
+  const flatOutcomes = outcomes?.flat() || [];
 
   const uniqueNames = [
     ...new Set(
       market.outcome.map((item) => {
         let outcomeName = getTypeEn(item?.type) || '';
-
         const firstWord = outcomeName.split(' ')[0];
         const competitor1 = teamName?.[0]?.team?.teamName?.[i18next.language] || firstWord;
         const competitor2 = teamName?.[1]?.team?.teamName?.[i18next.language] || firstWord;
-
         outcomeName = outcomeName.replaceAll('{$competitor1}', competitor1);
         outcomeName = outcomeName.replaceAll('{$competitor2}', competitor2);
-
         return outcomeName;
       })
     ),
   ];
+
   const removeTotal = uniqueNames.map((item) => item.replace(/\s*\{total\}/g, ''));
-  const outcomeName = removeTotal.sort((a, b) => a.startsWith('under') - b.startsWith('under'));
-  const flatOutcomes = outcomes?.flat() || [];
+  const outcomeNames = removeTotal.sort((a, b) => a.startsWith('under') - b.startsWith('under'));
+
+  const scoreOutcomes = flatOutcomes
+    .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
+    .filter((name) => /^\d+:\d+$/.test(name)); // only "x:y" format
+
+  const allScores = scoreOutcomes.map((name) => name.split(':').map(Number)).flat();
+  const minScore = allScores.length ? Math.min(...allScores) : 0;
+  const maxScore = allScores.length ? Math.max(...allScores) : 5;
+
+  const [homeScore, setHomeScore] = useState(minScore);
+  const [awayScore, setAwayScore] = useState(minScore);
+
+  const handleHomeChange = (event, newValue) => setHomeScore(newValue);
+  const handleAwayChange = (event, newValue) => setAwayScore(newValue);
+
+  const sliderMatch = `${homeScore}:${awayScore}`;
+  const filteredOutcomes =
+    marketName === 'Correct score' && sliderView
+      ? flatOutcomes.filter((outcome) => outcome?.marketOutcome?.outcomeName?.en === sliderMatch)
+      : flatOutcomes;
+
   return (
     <OddsButtonWrapper className="odds-button-wrapper">
       <Box className={`odds-btn-grid-box ${is2Column ? 'column-2' : 'column-3'}`}>
         {gridView &&
-          outcomeName.length > 0 &&
-          outcomeName.map((name, idx) => (
-            <React.Fragment key={idx}>
-              <Typography variant="h3" sx={{ fontSize: '0.875rem', fontWeight: '400', textAlign: 'center' }}>
-                {name.charAt(0).toUpperCase() + name.slice(1)}
-              </Typography>
-            </React.Fragment>
+          outcomeNames.length > 0 &&
+          outcomeNames.map((name, idx) => (
+            <Typography key={idx} variant="h3" sx={{ fontSize: '0.875rem', fontWeight: '400', textAlign: 'center' }}>
+              {name.charAt(0).toUpperCase() + name.slice(1)}
+            </Typography>
           ))}
+
         {LockStatus
-          ? flatOutcomes.length
-            ? flatOutcomes.map((outcome) => (
+          ? filteredOutcomes.length
+            ? filteredOutcomes.map((outcome) => (
                 <Outcome
-                  key={outcome?.id || outcome?.outcomeId} // Always good to add a key
+                  key={outcome?.id || outcome?.outcomeId}
                   outcome={outcome}
                   is2Column={is2Column}
                   market={market}
@@ -74,21 +87,19 @@ const Outcomes = ({
                   betStatus={betStatus}
                   isLive={isLive}
                   isMarketActive={isMarketActive}
-                  outcomeslength={flatOutcomes.length}
+                  outcomeslength={filteredOutcomes.length}
                   providerMatchId={providerMatchId}
                   gridView={gridView}
                 />
               ))
             : Array.from({ length: 2 }).map((_, i) => (
-                <React.Fragment key={i}>
-                  <CustomButton buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
-                    Suspended
-                  </CustomButton>
-                </React.Fragment>
+                <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
+                  Suspended
+                </CustomButton>
               ))
-          : flatOutcomes?.map((outcome) => (
+          : filteredOutcomes.map((outcome) => (
               <Outcome
-                key={outcome?.id || outcome?.outcomeId} // Always good to add a key
+                key={outcome?.id || outcome?.outcomeId}
                 outcome={outcome}
                 is2Column={is2Column}
                 market={market}
@@ -96,18 +107,45 @@ const Outcomes = ({
                 betStatus={betStatus}
                 isLive={isLive}
                 isMarketActive={isMarketActive}
-                outcomeslength={flatOutcomes.length}
+                outcomeslength={filteredOutcomes.length}
                 providerMatchId={providerMatchId}
                 gridView={gridView}
               />
             ))}
 
-        <Box className="slider-box">
-          <Typography component="label" className="slider-label">
-            Select Range:
-          </Typography>
-          <CustomRangeSlider value={value} onChange={handleChange} min={0} max={4} step={1} showStepsNumbers />
-        </Box>
+        {marketName === 'Correct score' && sliderView && (
+          <Box className="slider-box" sx={{ display: 'flex', alignItems: 'center', gap: 2, mt: 2 }}>
+            {/* Home Slider */}
+            <Box sx={{ flex: 1 }}>
+              <Typography component="label" className="slider-label">
+                Home
+              </Typography>
+              <CustomRangeSlider
+                value={homeScore}
+                onChange={handleHomeChange}
+                min={minScore}
+                max={maxScore}
+                step={1}
+                showStepsNumbers
+              />
+            </Box>
+
+            {/* Away Slider */}
+            <Box sx={{ flex: 1 }}>
+              <Typography component="label" className="slider-label">
+                Away
+              </Typography>
+              <CustomRangeSlider
+                value={awayScore}
+                onChange={handleAwayChange}
+                min={minScore}
+                max={maxScore}
+                step={1}
+                showStepsNumbers
+              />
+            </Box>
+          </Box>
+        )}
       </Box>
     </OddsButtonWrapper>
   );
