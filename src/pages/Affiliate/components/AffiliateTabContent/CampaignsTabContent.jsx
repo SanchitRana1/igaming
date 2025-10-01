@@ -69,7 +69,7 @@ const CampaignsTabContent = () => {
                   <Typography className="sub-label-text">Commission Earned:</Typography>
                   <Typography className="amount-text">
                     <img src={currencyIcon} alt="icon" />
-                    {campaign.commissionEarned || '0.00'}
+                    {campaign.total_commission_earned || '0.00'}
                   </Typography>
                 </Box>
               </Box>
@@ -79,7 +79,7 @@ const CampaignsTabContent = () => {
                 <Box className="campaigns-content-box">
                   <Box className="text-box">
                     <Typography className="label-text">Signups</Typography>
-                    <Typography className="text">{campaign.signups || '0'}</Typography>
+                    <Typography className="text">{campaign.total_referred_users || '0'}</Typography>
                   </Box>
                 </Box>
 

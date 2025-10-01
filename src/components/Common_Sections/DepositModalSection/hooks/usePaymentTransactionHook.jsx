@@ -124,7 +124,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   ];
 
   const ensureProfileComplete = () => {
-    if (!isLoggedIn || !userData?.isProfileComplete) {
+    if ((!isLoggedIn || !userData?.isProfileComplete) && WithdrawalAmountConveted?.estimated_amount > 10000) {
       openErrorToaster({ message: t('completeProfile') });
       navigate('/account/profile');
       return false;
@@ -412,7 +412,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   };
 
   const handleSendTip = (values) => {
-    if (!isLoggedIn || !userData?.isProfileComplete) {
+    if ((!isLoggedIn || !userData?.isProfileComplete) && WithdrawalAmountConveted?.estimated_amount > 10000) {
       openErrorToaster({ message: t('completeProfile') });
       navigate('/account/profile');
       return;
