@@ -1,42 +1,54 @@
-// import React, { useMemo } from 'react';
-// import { Box, Typography } from '@mui/material';
-// import affiliatePageTextContent from '../../constant';
-// import { useTranslation } from 'react-i18next';
-import AffiliateTabContentWrapper from './style';
+import React, { useEffect } from 'react';
+import { Box } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+import { fetchReferredUsersStart } from '../../../../redux-saga/affiliate/affiliate.redux';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
+import AffiliateTabContentWrapper from './style';
 
-const ReferredUsersTabContent = ({ columns }) => {
-  console.log();
-  const data = [
-    {
-      username: 'john_doe',
-      registered: '2025-07-01',
-      campaign: 'Summer Blast',
-      wagered: '1200.50',
-      commission: '150.25',
-    },
-    {
-      username: 'jane_smith',
-      registered: '2025-06-28',
-      campaign: 'Crypto Promo',
-      wagered: '850.00',
-      commission: '95.75',
-    },
-    {
-      username: 'crypto_king',
-      registered: '2025-06-15',
-      campaign: 'VIP Referral',
-      wagered: '5600.00',
-      commission: '700.00',
-    },
-  ];
+const ReferredUsersTabContent = ({ columns, data }) => {
+  const dispatch = useDispatch();
+  const { fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
+  const { isLoggedIn } = useSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      dispatch(fetchReferredUsersStart());
+    }
+  }, [dispatch, isLoggedIn]);
+
+  if (!isLoggedIn) {
+    return (
+      <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
+        <Box>
+          <Typography>Please log in to view your referred users.</Typography>
+        </Box>
+      </AffiliateTabContentWrapper>
+    );
+  }
+
+  if (fetchReferredUsersLoading) {
+    return (
+      <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
+        <Box sx={{ display: 'flex', justifyContent: 'center', padding: '2rem 0' }}>
+          <ThreeDotLoader size={32} />
+        </Box>
+      </AffiliateTabContentWrapper>
+    );
+  }
+
+  if (!data || data.length === 0) {
+    return (
+      <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
+        <DataNotFound label="No referred users found." />
+      </AffiliateTabContentWrapper>
+    );
+  }
 
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
-      {/* <Box>
-        <Typography variant="h4">Referred Users Tab Content</Typography>
-      </Box> */}
-      <CustomTable stickyHeader columns={columns} data={data || []} loading={false} />
+      <CustomTable stickyHeader columns={columns} data={data} loading={fetchReferredUsersLoading} />
     </AffiliateTabContentWrapper>
   );
 };

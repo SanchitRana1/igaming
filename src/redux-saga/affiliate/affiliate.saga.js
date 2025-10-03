@@ -16,6 +16,18 @@ import {
   getUserRefferalReportFailure,
   getUserRefferalReportStart,
   getUserRefferalReportSuccess,
+  createCampaignStart,
+  createCampaignSuccess,
+  createCampaignFailure,
+  fetchCampaignsStart,
+  fetchCampaignsSuccess,
+  fetchCampaignsFailure,
+  fetchReferredUsersStart,
+  fetchReferredUsersSuccess,
+  fetchReferredUsersFailure,
+  fetchAffiliateDetailsStart,
+  fetchAffiliateDetailsSuccess,
+  fetchAffiliateDetailsFailure,
 } from './affiliate.redux';
 import {
   claimEarningsService,
@@ -23,8 +35,13 @@ import {
   fetchRefferedUsersListService,
   fetchUserCodesService,
   getUserRefferalReportService,
+  createCampaignService,
+  getCampaignsService,
+  getReferredUsersService,
+  getAffiliateDetailsService,
 } from '../../network/services/affiliate.service';
 import notify from '../../helpers/notify.helpers';
+import convertUtcToLocal from '../../helpers/convertUtcToLocalTime';
 
 function* affiliateWatcher() {
   yield takeEvery(fetchCreatedCodesStart.type, getUserCodesWorker);
@@ -32,6 +49,10 @@ function* affiliateWatcher() {
   yield takeEvery(createNewCodeStart, createCodeWorker);
   yield takeEvery(getUserRefferalReportStart, getUserRefferalReportWorker);
   yield takeEvery(claimEarningsStart, claimEarningWorker);
+  yield takeEvery(createCampaignStart, createCampaignWorker);
+  yield takeEvery(fetchCampaignsStart.type, fetchCampaignsWorker);
+  yield takeEvery(fetchReferredUsersStart.type, getReferredUsersWorker);
+  yield takeEvery(fetchAffiliateDetailsStart.type, fetchAffiliateDetailsWorker);
 }
 
 function* claimEarningWorker(action) {
@@ -99,6 +120,75 @@ function* getUserRefferalReportWorker(action) {
     }
   } catch (error) {
     yield put(getUserRefferalReportFailure());
+  }
+}
+
+function* createCampaignWorker(action) {
+  try {
+    const resp = yield createCampaignService(action.payload);
+    if (resp) {
+      yield put(createCampaignSuccess());
+      notify('SUCCESS', 'Campaign created successfully');
+      yield put(fetchCampaignsStart());
+    }
+  } catch (error) {
+    notify('ERROR', error[0]?.description || 'Error while creating campaign!');
+    yield put(createCampaignFailure());
+  }
+}
+
+function* fetchCampaignsWorker() {
+  try {
+    const response = yield getCampaignsService();
+    if (response) {
+      const campaignsData = response?.rows || [];
+      yield put(fetchCampaignsSuccess(campaignsData));
+    } else {
+      yield put(fetchCampaignsSuccess([]));
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(fetchCampaignsFailure());
+    }
+  } catch (error) {
+    yield put(fetchCampaignsFailure());
+  }
+}
+
+function* getReferredUsersWorker(action) {
+  try {
+    const response = yield getReferredUsersService(action?.payload);
+    if (response) {
+      const referredUsersData = response?.data?.rows || response?.rows || [];
+      // Format the created_at date to DD-MM-YYYY format
+      const formattedData = referredUsersData.map((user) => ({
+        ...user,
+        created_at: user.created_at ? convertUtcToLocal(user.created_at, 'DD-MM-YYYY') : user.created_at,
+      }));
+      yield put(fetchReferredUsersSuccess(formattedData));
+    } else {
+      yield put(fetchReferredUsersSuccess([]));
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(fetchReferredUsersFailure());
+    }
+  } catch (error) {
+    yield put(fetchReferredUsersFailure());
+  }
+}
+
+function* fetchAffiliateDetailsWorker() {
+  try {
+    const response = yield getAffiliateDetailsService();
+    if (response) {
+      yield put(fetchAffiliateDetailsSuccess(response));
+    } else {
+      yield put(fetchAffiliateDetailsSuccess(null));
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(fetchAffiliateDetailsFailure());
+    }
+  } catch (error) {
+    yield put(fetchAffiliateDetailsFailure());
   }
 }
 

@@ -36,20 +36,22 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
   };
 
   // cloumns and their mappings (common for all)
-  const col = useMemo(() =>
-    tab === 1
-      ? [
-          { mapTo: 'username', col: 'Username', alignment: 'left' },
-          { mapTo: 'registered', col: 'Registered', alignment: 'left' },
-          { mapTo: 'campaign', col: 'Campaign', alignment: 'left' },
-          { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
-          { mapTo: 'commission', col: 'Commission Earned', alignment: 'left' },
-        ]
-      : [
-          { mapTo: 'crypto', col: 'Crypto Currency', alignment: 'left' },
-          { mapTo: 'claimed', col: 'Previously Claimed', alignment: 'left' },
-          { mapTo: 'claimable', col: 'Claimable', alignment: 'left' },
-        ]
+  const col = useMemo(
+    () =>
+      tab === 1
+        ? [
+            { mapTo: 'user_name', col: 'Username', alignment: 'left' },
+            { mapTo: 'created_at', col: 'Registered', alignment: 'left' },
+            { mapTo: 'referred_code', col: 'Campaign', alignment: 'left' },
+            { mapTo: 'wageredAmount', col: 'Wagered', alignment: 'left' },
+            { mapTo: 'commissionEarned', col: 'Commission Earned', alignment: 'left' },
+          ]
+        : [
+            { mapTo: 'crypto', col: 'Crypto Currency', alignment: 'left' },
+            { mapTo: 'claimed', col: 'Previously Claimed', alignment: 'left' },
+            { mapTo: 'claimable', col: 'Claimable', alignment: 'left' },
+          ],
+    [tab]
   );
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
   const coinIcon = '/assets/images/stock-images/b-coin.webp';
@@ -93,19 +95,42 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
         const textColor = '';
         switch (el?.mapTo) {
           case 'rank':
-            // val = (
-            //   <Box display="flex" alignItems="center" justifyContent="center">
-            //     {rankIcons[player?.rank] || player?.rank || ''}
-            //   </Box>
-            // );
             val = rankIcons[player?.rank] || player?.rank || '';
             break;
-          case 'user':
+          case 'user_name':
             val = player?.user_name || '';
             break;
+          case 'created_at': {
+            const date = new Date(player?.created_at);
+            val = date.toLocaleDateString() || '';
+            break;
+          }
+          case 'referred_code':
+            val = player?.referred_code || '';
+            break;
+          case 'wageredAmount': {
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={currencyIcon} alt="currency" />
+                <Typography component="span">
+                  {formatCurrencyWithComma(Number(player?.wageredAmount || '0.0').toFixed(2))}
+                </Typography>
+              </Box>
+            );
+            break;
+          }
+          case 'commissionEarned': {
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={currencyIcon} alt="currency" />
+                <Typography component="span">
+                  {formatCurrencyWithComma(Number(player?.commissionEarned || '0.0').toFixed(2))}
+                </Typography>
+              </Box>
+            );
+            break;
+          }
           case 'wagered': {
-            // const formatedAmount = betObj?.[el.mapTo] ?? 0;
-
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
                 <img src={currencyIcon} alt="currency" />
@@ -114,7 +139,6 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
                 </Typography>
               </Box>
             );
-            // val = player?.totalXp || '';
             break;
           }
           case 'totalXp': {
@@ -146,34 +170,14 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
           //   break;
           // }
           default:
-            val = '123';
+            val = player[el?.mapTo] || '-';
         }
         // console.log("val",val)
-        obj[el?.col?.toLowerCase()] =
-          el?.mapTo === 'user' ? (
-            // || el?.mapTo === 'user'
+        obj[el?.mapTo?.toLowerCase()] =
+          el?.mapTo === 'user_name' ? (
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
-                {el?.mapTo === 'user' && !player?.profile_image ? (
-                  player?.profile_image ? (
-                    <img
-                      src={el?.mapTo === 'user' && player?.profile_image}
-                      alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                    />
-                  ) : (
-                    <UserIcon />
-                  )
-                ) : (
-                  <img
-                    src={
-                      el?.mapTo === 'user'
-                        ? player?.profile_image
-                        : '/assets/images/stock-images/table-game-thumbanil.png'
-                    }
-                    alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                    // style={{ width: '85%', height: '85%' }} // to be edited
-                  />
-                )}
+                {player?.profile_image ? <img src={player?.profile_image} alt="User Profile" /> : <UserIcon />}
               </Box>
               <Typography textAlign={el?.alignment}>{val}</Typography>
             </Box>

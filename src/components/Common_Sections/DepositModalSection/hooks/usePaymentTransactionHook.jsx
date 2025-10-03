@@ -124,7 +124,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   ];
 
   const ensureProfileComplete = () => {
-    if (!isLoggedIn || !userData?.isProfileComplete) {
+    if ((!isLoggedIn || !userData?.isProfileComplete) && WithdrawalAmountConveted?.estimated_amount > 10000) {
       openErrorToaster({ message: t('completeProfile') });
       navigate('/account/profile');
       return false;
@@ -167,7 +167,8 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   };
 
   const getActualAmount = (option, values) => {
-    if (values?.withdrawalAmount && values?.cryptoCurrencyCode) {
+    const numericAmount = Number(values?.withdrawalAmount);
+    if (values?.withdrawalAmount && values?.cryptoCurrencyCode && numericAmount > 0) {
       dispatch(
         getWithdrawalAmountConvetedStart({
           from_currency: option?.value || values?.networkCode || values?.cryptoCurrencyCode,
@@ -193,7 +194,8 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   const debouncedGetActualAmount = useMemo(
     () =>
       debounce((amount, currentValues) => {
-        if (currentValues?.cryptoCurrencyCode && amount) {
+        const numericAmount = Number(amount);
+        if (currentValues?.cryptoCurrencyCode && amount && numericAmount > 0) {
           dispatch(
             getWithdrawalAmountConvetedStart({
               from_currency: currentValues?.networkCode || currentValues?.cryptoCurrencyCode,
@@ -343,7 +345,8 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
         );
       }, 1000);
     }
-    if (values?.withdrawalAmount > 0 && currencyCode) {
+    const numericWithdrawAmount = Number(values?.withdrawalAmount);
+    if (numericWithdrawAmount > 0 && currencyCode) {
       dispatch(
         getEstimationFeesStart({
           currency: filteredNetworks?.[0]?.value || currencyCode,
@@ -412,7 +415,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   };
 
   const handleSendTip = (values) => {
-    if (!isLoggedIn || !userData?.isProfileComplete) {
+    if ((!isLoggedIn || !userData?.isProfileComplete) && WithdrawalAmountConveted?.estimated_amount > 10000) {
       openErrorToaster({ message: t('completeProfile') });
       navigate('/account/profile');
       return;

@@ -11,9 +11,19 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, showLoadMore, providerMatchId }) => {
+const Markets = ({
+  betStatus,
+  isLive,
+  singleEventMarket,
+  marketIds,
+  onLoadMore,
+  showLoadMore,
+  providerMatchId,
+  matchDetails,
+}) => {
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
+
   const getMarkets = () => {
     // if (!Array.isArray(marketIds) || marketIds.length === 0) {
     //   return (
@@ -37,6 +47,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
               isLive={isLive}
               betStatus={betStatus}
               providerMatchId={providerMatchId}
+              matchDetails={matchDetails}
             />
           );
         }
@@ -49,6 +60,7 @@ const Markets = ({ betStatus, isLive, singleEventMarket, marketIds, onLoadMore, 
             isLive={isLive}
             betStatus={betStatus}
             providerMatchId={providerMatchId}
+            matchDetails={matchDetails}
           />
         );
       }

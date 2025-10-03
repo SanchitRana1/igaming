@@ -19,6 +19,21 @@ const initialState = {
   fetchReferralReportLoading: false,
   fetchReferralReportSuccess: true,
   fetchReferralReportError: false,
+  createCampaignLoading: false,
+  createCampaignSuccess: false,
+  createCampaignError: false,
+  fetchCampaignsLoading: false,
+  fetchCampaignsSuccess: false,
+  fetchCampaignsError: false,
+  campaigns: [],
+  fetchReferredUsersLoading: false,
+  fetchReferredUsersSuccess: false,
+  fetchReferredUsersError: false,
+  referredUsers: [],
+  fetchAffiliateDetailsLoading: false,
+  fetchAffiliateDetailsSuccess: false,
+  fetchAffiliateDetailsError: false,
+  affiliateDetails: null,
 };
 
 const affiliateSlice = createSlice({
@@ -99,6 +114,72 @@ const affiliateSlice = createSlice({
       state.claimSuccess = false;
       state.claimError = true;
     },
+    createCampaignStart: (state) => {
+      state.createCampaignLoading = true;
+      state.createCampaignSuccess = false;
+      state.createCampaignError = false;
+    },
+    createCampaignSuccess: (state) => {
+      state.createCampaignLoading = false;
+      state.createCampaignSuccess = true;
+      state.createCampaignError = false;
+    },
+    createCampaignFailure: (state) => {
+      state.createCampaignLoading = false;
+      state.createCampaignSuccess = false;
+      state.createCampaignError = true;
+    },
+    fetchCampaignsStart: (state) => {
+      state.fetchCampaignsLoading = true;
+      state.fetchCampaignsSuccess = false;
+      state.fetchCampaignsError = false;
+    },
+    fetchCampaignsSuccess: (state, action) => {
+      state.campaigns = action?.payload || [];
+      state.fetchCampaignsLoading = false;
+      state.fetchCampaignsSuccess = true;
+      state.fetchCampaignsError = false;
+    },
+    fetchCampaignsFailure: (state) => {
+      state.campaigns = initialState.campaigns;
+      state.fetchCampaignsLoading = false;
+      state.fetchCampaignsSuccess = false;
+      state.fetchCampaignsError = true;
+    },
+    fetchReferredUsersStart: (state) => {
+      state.fetchReferredUsersLoading = true;
+      state.fetchReferredUsersSuccess = false;
+      state.fetchReferredUsersError = false;
+    },
+    fetchReferredUsersSuccess: (state, action) => {
+      state.referredUsers = action?.payload || [];
+      state.fetchReferredUsersLoading = false;
+      state.fetchReferredUsersSuccess = true;
+      state.fetchReferredUsersError = false;
+    },
+    fetchReferredUsersFailure: (state) => {
+      state.referredUsers = initialState.referredUsers;
+      state.fetchReferredUsersLoading = false;
+      state.fetchReferredUsersSuccess = false;
+      state.fetchReferredUsersError = true;
+    },
+    fetchAffiliateDetailsStart: (state) => {
+      state.fetchAffiliateDetailsLoading = true;
+      state.fetchAffiliateDetailsSuccess = false;
+      state.fetchAffiliateDetailsError = false;
+    },
+    fetchAffiliateDetailsSuccess: (state, action) => {
+      state.affiliateDetails = action?.payload || null;
+      state.fetchAffiliateDetailsLoading = false;
+      state.fetchAffiliateDetailsSuccess = true;
+      state.fetchAffiliateDetailsError = false;
+    },
+    fetchAffiliateDetailsFailure: (state) => {
+      state.affiliateDetails = initialState.affiliateDetails;
+      state.fetchAffiliateDetailsLoading = false;
+      state.fetchAffiliateDetailsSuccess = false;
+      state.fetchAffiliateDetailsError = true;
+    },
     resetAffiliateState: () => initialState,
   },
 });
@@ -119,6 +200,18 @@ export const {
   getUserRefferalReportStart,
   getUserRefferalReportSuccess,
   getUserRefferalReportFailure,
+  createCampaignStart,
+  createCampaignSuccess,
+  createCampaignFailure,
+  fetchCampaignsStart,
+  fetchCampaignsSuccess,
+  fetchCampaignsFailure,
+  fetchReferredUsersStart,
+  fetchReferredUsersSuccess,
+  fetchReferredUsersFailure,
+  fetchAffiliateDetailsStart,
+  fetchAffiliateDetailsSuccess,
+  fetchAffiliateDetailsFailure,
   resetAffiliateState,
 } = affiliateSlice.actions;
 

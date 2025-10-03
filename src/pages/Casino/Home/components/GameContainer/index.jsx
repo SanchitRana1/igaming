@@ -162,7 +162,7 @@ const GameContainer = () => {
 
   useEffect(() => {
     if (gameId && RESTRICTED_PROVIDERS.includes(Number(subCategoryId) || 0)) {
-      if (activeWallet?.amount <= 0) {
+      if (activeWallet?.totalAmount <= 0 && activeWallet?.amount <= 0) {
         openErrorToaster({ message: 'Insufficient balance' });
         navigate(-1);
       } else {
@@ -175,7 +175,7 @@ const GameContainer = () => {
   }, [activeWallet?.Currency?.code, gameId, subCategoryId]);
 
   const handleGamePlay = (mode) => {
-    if (gameId && activeWallet?.amount <= 0 && !mode) {
+    if (gameId && activeWallet?.totalAmount <= 0 && activeWallet?.amount <= 0 && !mode) {
       openErrorToaster({ message: 'Insufficient balance' });
       setShowConfirm(true);
       return;
@@ -224,16 +224,16 @@ const GameContainer = () => {
 
       if (eventName === 'GAME_CONTAINER_HEIGHT') {
         const isMobile = window.innerWidth <= 1024;
-        const deviceHeight = window.innerHeight
+        const deviceHeight = window.innerHeight;
         const gameContainerHeight = Number(data?.gameContainerHeight);
         const height = (gameContainerHeight && gameContainerHeight < 200 ? 700 : gameContainerHeight || 700) + 2;
         if (isMobile) {
           setIframeHeigth(`${height}px`);
         }
-        if(!isMobile && deviceHeight < 800) {
-          setIframeHeigth('100vh')
-        } else if(!isMobile && deviceHeight > 800) {
-          setIframeHeigth('calc(100vh - 90px)')
+        if (!isMobile && deviceHeight < 800) {
+          setIframeHeigth('100vh');
+        } else if (!isMobile && deviceHeight > 800) {
+          setIframeHeigth('calc(100vh - 90px)');
         }
       }
     };

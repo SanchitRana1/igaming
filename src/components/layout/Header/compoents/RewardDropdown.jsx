@@ -48,7 +48,12 @@ const RewardDropdown = () => {
     }
   };
 
-  const isBonusClaimable = (bonus) => bonus.status === 'active' && bonus.amount > 0;
+  const formatAmount = (amount) => {
+    if (!amount || amount === 0) return '0.00';
+    return Number(amount).toFixed(2);
+  };
+
+  const isBonusClaimable = (bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0;
   const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
 
   const handleViewAllRewards = () => {
@@ -103,32 +108,87 @@ const RewardDropdown = () => {
           </MenuItem>
         ) : (
           userBonuses.map((bonus) => (
-            <MenuItem onClick={handleClose} key={bonus.id}>
-              <Box className="rewards-box">
-                <Box className="icon-box">{getIconComponent(bonus.iconType)}</Box>
-                <Box className="text-box">
+            <MenuItem
+              onClick={bonus.isFromAPI ? handleClose : undefined}
+              key={bonus.id}
+              sx={{
+                opacity: !bonus.isFromAPI ? 0.6 : 1,
+                pointerEvents: !bonus.isFromAPI ? 'none' : 'auto',
+              }}
+            >
+              <Box
+                className="rewards-box"
+                style={{ display: 'flex', alignItems: 'center', width: '100%', minHeight: '50px' }}
+              >
+                <Box className="icon-box" style={{ flexShrink: 0, marginRight: '8px' }}>
+                  {getIconComponent(bonus.iconType)}
+                </Box>
+                <Box className="text-box" style={{ flex: 1, marginRight: '8px', minWidth: 0 }}>
                   {bonus.titleText && (
-                    <Typography variant="h5" className="title-text" style={{ fontWeight: 700 }}>
-                      {bonus.titleText}
+                    <Typography
+                      variant="h6"
+                      className="title-text"
+                      style={{
+                        fontWeight: 700,
+                        wordWrap: 'break-word',
+                        overflowWrap: 'anywhere',
+                        hyphens: 'auto',
+                        lineHeight: 1.2,
+                        fontSize: '14px',
+                        maxWidth: '180px',
+                        wordBreak: 'break-word',
+                        whiteSpace: 'pre-line',
+                      }}
+                    >
+                      {bonus.titleText.includes('Daily Calendar Bonus') ||
+                      bonus.titleText.includes('Daily Calender Bonus')
+                        ? bonus.titleText.replace(/Daily Calend[ae]r Bonus/, 'Daily Calendar\nBonus')
+                        : bonus.titleText}
                     </Typography>
                   )}
                   {bonus.paraText && (
-                    <Typography variant="h6" className="subtitle-text" style={{ fontWeight: 600 }}>
+                    <Typography
+                      variant="body2"
+                      className="subtitle-text"
+                      style={{
+                        fontWeight: 500,
+                        wordWrap: 'break-word',
+                        overflowWrap: 'anywhere',
+                        lineHeight: 1.2,
+                        fontSize: '12px',
+                        maxWidth: '180px',
+                        wordBreak: 'break-word',
+                        marginTop: '2px',
+                      }}
+                    >
                       {bonus.paraText}
                     </Typography>
                   )}
                 </Box>
-                <Box className="btn-box">
+                <Box className="btn-box" style={{ flexShrink: 0, alignSelf: 'center' }}>
                   <CustomButton
                     buttonType="primary"
+                    size="small"
                     disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleClaimBonus(bonus.id, bonus.amount);
+                      if (bonus.isFromAPI) {
+                        handleClaimBonus(bonus);
+                      }
                     }}
-                    endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={16} /> : null}
+                    endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={14} /> : null}
+                    style={{
+                      fontSize: '11px',
+                      padding: '6px 10px',
+                      minWidth: '70px',
+                      height: '30px',
+                    }}
                   >
-                    {isCurrentlyClaimingBonus(bonus.id) ? 'Claiming...' : 'Claim'}
+                    {isCurrentlyClaimingBonus(bonus.id)
+                      ? 'Claiming...'
+                      : bonus.isFromAPI && bonus.amount > 0
+                        ? `$${formatAmount(bonus.amount)}`
+                        : 'Claim'}
                   </CustomButton>
                 </Box>
               </Box>

@@ -9,10 +9,10 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
 import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import useFetchGames from './useFetchGames';
-import ViewAllWrapper from './style';
 import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import BetsTableSection from '../BetsTableSection';
-import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
+import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
+import ViewAllWrapper from './style';
 
 const cardAnimation = {
   initial: {
@@ -63,13 +63,9 @@ const Favorites = () => {
             />
 
             <Box className="games-grid-wrap">
-              <Box className="games-grid-box">
-                {loading ? (
-                  <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-                    <ThreeDotLoader size={32} />
-                  </Box>
-                ) : favGames?.length > 0 ? ( // gamesLoader
-                  favGames?.map((game, index) => (
+              {loading ? null : favGames?.length > 0 ? (
+                <Box className="games-grid-box">
+                  {favGames?.map((game, index) => (
                     <motion.div
                       key={game.casinoGameId || `game-${index}`}
                       initial="initial"
@@ -95,13 +91,11 @@ const Favorites = () => {
                         isLoggedIn={isLoggedIn}
                       />
                     </motion.div>
-                  ))
-                ) : (
-                  <Typography sx={{ textAlign: 'center', width: '100%', py: 5, gridColumn: '1 / -1' }}>
-                    {t('noFavorites')}
-                  </Typography>
-                )}
-              </Box>
+                  ))}
+                </Box>
+              ) : (
+                <DataNotFound label="No referred users found." />
+              )}
 
               {favGames?.length > 0 && (
                 <Box className="load-more-btn-box">

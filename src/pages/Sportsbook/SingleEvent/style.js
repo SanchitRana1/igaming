@@ -16,6 +16,10 @@ const SingleEventWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  '.data-not-found-wrapper': {
+    margin: `${theme.spacing(0)} auto ${theme.spacing(1.75)}`,
+  },
+
   '.single-event-section': {
     '.single-event-wrap': {
       '.single-event-box': {
@@ -30,11 +34,19 @@ const SingleEventWrapper = styled(Box)(({ theme }) => ({
     '.tabs-wrapper': {
       margin: `${theme.spacing(1.75)} auto`,
     },
+
+    '.data-not-found-wrapper': {
+      margin: `${theme.spacing(0)} auto ${theme.spacing(1.75)}`,
+    },
   },
 
   [theme.breakpoints.down('md')]: {
     '.tabs-wrapper': {
       margin: `${theme.spacing(1)} auto`,
+    },
+
+    '.data-not-found-wrapper': {
+      margin: `${theme.spacing(0)} auto ${theme.spacing(1)}`,
     },
   },
 }));

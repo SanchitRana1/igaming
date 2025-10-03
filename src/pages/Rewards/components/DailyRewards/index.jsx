@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Divider, Typography } from '@mui/material';
+import { Box, Divider, Typography, CircularProgress } from '@mui/material';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -11,9 +11,18 @@ import {
   usePrevNextButtons,
 } from '../../../../components/Common_Sections/GamesSliderSection/components/EmblaArrowButtons';
 import DailyRewardsWrapper from './style';
+import useDailyRewards from './hooks/useDailyRewards';
 
 const DailyRewards = () => {
   const imgPath = '/assets/images/stock-images';
+
+  const {
+    handleClaimDailyReward,
+    isDailyRewardClaimable,
+    isDailyRewardClaimed,
+    isCurrentlyClaimingDailyReward,
+    formattedDailyRewardAmount,
+  } = useDailyRewards();
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -29,6 +38,30 @@ const DailyRewards = () => {
   );
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
+
+  const getDateForDay = (dayIndex) => {
+    const today = new Date();
+    const targetDate = new Date(today);
+    targetDate.setDate(today.getDate() + dayIndex);
+
+    const month = targetDate.toLocaleDateString('en-US', { month: 'short' });
+    const day = targetDate.getDate();
+
+    return `${month} ${day}`;
+  };
+
+  const getButtonText = () => {
+    if (isCurrentlyClaimingDailyReward) return 'Claiming...';
+    if (isDailyRewardClaimed) return 'Claimed';
+    return 'Claim Now';
+  };
+
+  const getButtonProps = () => ({
+    buttonType: 'secondary',
+    disabled: !isDailyRewardClaimable || isCurrentlyClaimingDailyReward || isDailyRewardClaimed,
+    onClick: isDailyRewardClaimable ? handleClaimDailyReward : undefined,
+    endIcon: isCurrentlyClaimingDailyReward ? <CircularProgress size={16} /> : null,
+  });
 
   return (
     <DailyRewardsWrapper className="daily-rewards-wrapper">
@@ -62,16 +95,16 @@ const DailyRewards = () => {
                           </Box>
                           <Box className="text-box">
                             <Typography variant="h5" className="title-text">
-                              $0.00
+                              {i === 0 ? formattedDailyRewardAmount : '$0.00'}
                             </Typography>
                             <Typography variant="h6" className="subtitle-text">
-                              Jun {8 + i}
+                              {getDateForDay(i)}
                             </Typography>
                           </Box>
                         </Box>
 
-                        <CustomButton buttonType="secondary" disabled={i !== 0}>
-                          Claim Now
+                        <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
+                          {i === 0 ? getButtonText() : 'Claim Now'}
                         </CustomButton>
                       </Box>
                     </Box>

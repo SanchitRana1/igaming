@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import Autoplay from 'embla-carousel-autoplay';
@@ -7,9 +8,17 @@ import PromoBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 
 const PromoBannerSection = ({ cardContent = [] }) => {
+  const navigate = useNavigate();
+
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
   });
+
+  const handleBannerClick = (redirectUrl) => {
+    if (redirectUrl) {
+      navigate(redirectUrl);
+    }
+  };
 
   const [emblaRef] = useEmblaCarousel(
     {
@@ -64,13 +73,21 @@ const PromoBannerSection = ({ cardContent = [] }) => {
                           )}
 
                           {card.cardContentImg && (
-                            <Box className="img-box">
+                            <Box
+                              className="img-box"
+                              onClick={() => handleBannerClick(card.redirectUrl)}
+                              style={{ cursor: card.redirectUrl ? 'pointer' : 'default' }}
+                            >
                               <img src={card.cardContentImg} alt={card.titleText || 'Promo Banner'} />
                             </Box>
                           )}
 
                           {card.bannerImg && (
-                            <Box className="banner-img-box">
+                            <Box
+                              className="banner-img-box"
+                              onClick={() => handleBannerClick(card.redirectUrl)}
+                              style={{ cursor: card.redirectUrl ? 'pointer' : 'default' }}
+                            >
                               <img src={card.bannerImg} alt={card.titleText || 'Promo Banner'} />
                             </Box>
                           )}

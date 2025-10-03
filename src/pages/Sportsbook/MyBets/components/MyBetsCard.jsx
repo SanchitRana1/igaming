@@ -123,7 +123,11 @@ const MyBetsCard = ({
                   {formatMarketName(
                     bet?.Market?.marketName?.[i18n.language],
                     bet?.Market?.specifier[0],
-                    bet?.outcome?.specialBetValue
+                    bet?.outcome?.specialBetValue,
+                    [
+                      { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
+                      { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
+                    ]
                   )}
                 </Typography>
 

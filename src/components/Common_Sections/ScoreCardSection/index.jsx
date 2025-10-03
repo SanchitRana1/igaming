@@ -11,6 +11,8 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(localizedFormat);
 
+const bgImg = '/public/assets/images/stock-images/globalImage.png';
+
 const ScoreCard = ({ matchDetails }) => {
   const parsedScore = typeof matchDetails?.score === 'string' ? JSON.parse(matchDetails?.score) : matchDetails?.score;
   const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(matchDetails?.teams), [matchDetails?.teams]);
@@ -21,6 +23,7 @@ const ScoreCard = ({ matchDetails }) => {
       <Box className="score-card-section">
         <Box className="score-card-wrap">
           <Box className="score-card-box">
+            <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImg})` }} />
             <TableContainer component={Paper}>
               <Table>
                 <TableHead>

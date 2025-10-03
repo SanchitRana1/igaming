@@ -11,6 +11,7 @@ const promoBannerTextContent = {
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-casino-img-01.webp`,
         bannerImg: `${imgPath}casino-promo-banner-img-01.webp`,
+        redirectUrl: '/casino/view-all/56',
       },
       {
         // labelText: 'Promo',
@@ -20,6 +21,7 @@ const promoBannerTextContent = {
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-casino-img-02.webp`,
         bannerImg: `${imgPath}casino-promo-banner-img-02.webp`,
+        redirectUrl: '/vip',
       },
       {
         // labelText: 'Promo',
@@ -29,6 +31,7 @@ const promoBannerTextContent = {
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-casino-img-03.webp`,
         bannerImg: `${imgPath}casino-promo-banner-img-03.webp`,
+        redirectUrl: '/affiliate',
       },
       {
         // labelText: 'Promo',
@@ -38,6 +41,7 @@ const promoBannerTextContent = {
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-casino-img-01.webp`,
         bannerImg: `${imgPath}casino-promo-banner-img-04.webp`,
+        redirectUrl: '/leaderboard',
       },
     ],
   },
@@ -52,6 +56,7 @@ const promoBannerTextContent = {
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-sportsbook-img-01.webp`,
         bannerImg: `${imgPath}sports-promo-banner-img-01.webp`,
+        redirectUrl: '/affiliate',
       },
       {
         // labelText: 'Promo',
@@ -61,6 +66,7 @@ const promoBannerTextContent = {
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-sportsbook-img-02.webp`,
         bannerImg: `${imgPath}sports-promo-banner-img-02.webp`,
+        redirectUrl: '/casino',
       },
       {
         // labelText: 'Promo',
@@ -70,6 +76,7 @@ const promoBannerTextContent = {
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-sportsbook-img-03.webp`,
         bannerImg: `${imgPath}sports-promo-banner-img-03.webp`,
+        redirectUrl: '/promotions',
       },
     ],
   },
