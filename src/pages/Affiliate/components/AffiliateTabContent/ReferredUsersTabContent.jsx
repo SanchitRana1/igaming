@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
