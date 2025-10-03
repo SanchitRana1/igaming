@@ -311,6 +311,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
           onLoadMore={handleLoadMoreMarkets}
           showLoadMore={currentPage < totalPage}
           providerMatchId={singleEvent?.providerMatchId}
+          matchDetails={matchDetails}
         />
       ),
       value: 'All',
@@ -325,12 +326,12 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
           onLoadMore={handleLoadMoreMarkets}
           showLoadMore={currentPage < totalPage}
           providerMatchId={singleEvent?.providerMatchId}
+          matchDetails={matchDetails}
         />
       ),
       value: cat.marketCategoryId,
     })),
   ];
-
   return matchDetails?.currentState !== 'ended' ? (
     <>
       {!isMobile && <ScoreCard matchDetails={matchDetails} />}

@@ -103,7 +103,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
             formatMarketName(
               market?.matchMarket?.marketName?.[i18n?.language],
               market?.matchMarket?.specifier || '',
-              null
+              null,
+              match?.teams
             ),
             isMobileScreen,
             providerMatchId,
@@ -159,7 +160,8 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
           formatMarketName(
             market?.matchMarket?.marketName?.[i18n?.language],
             market?.matchMarket?.specifier || '',
-            null
+            null,
+            match?.teams
           ),
           isMobileScreen,
           providerMatchId,

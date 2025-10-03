@@ -208,15 +208,15 @@ const getNameValuePairs = (data) => {
   return finalData;
 };
 
-// eslint-disable-next-line no-unused-vars
-export const formatMarketName = (marketName = '', marketSpecifier = null, outcomeSpecifier = null) => {
+// eslint-disable-next-line no-unused-vars, default-param-last
+export const formatMarketName = (marketName = '', marketSpecifier = null, outcomeSpecifier = null, teams) => {
   if (!marketName) {
     return '';
   }
   let tempMarketName = marketName;
   if (tempMarketName.includes('competitor')) {
-    tempMarketName = tempMarketName.replaceAll('{$competitor1}', '1');
-    tempMarketName = tempMarketName.replaceAll('{$competitor2}', '2');
+    tempMarketName = tempMarketName.replaceAll('{$competitor1}', teams?.[0]?.team?.teamName?.[i18next.language] || '1');
+    tempMarketName = tempMarketName.replaceAll('{$competitor2}', teams?.[1]?.team?.teamName?.[i18next.language] || '2');
   }
   if (marketSpecifier && marketSpecifier?.name === 'hcp' && marketSpecifier?.type === 'string') {
     tempMarketName = tempMarketName.replaceAll('{hcp}', 'line');

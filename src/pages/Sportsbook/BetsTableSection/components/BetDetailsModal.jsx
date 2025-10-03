@@ -74,13 +74,16 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     formatMarketName: formatMarketName(
       betInfo?.Market?.marketName?.[i18n?.language],
       betInfo?.Market?.specifier || '',
-      null
+      null,
+      [
+        { type: 'home', team: { ...betInfo?.homeTeam, teamId: Number(betInfo?.homeTeamId) } },
+        { type: 'away', team: { ...betInfo?.awayTeam, teamId: Number(betInfo?.awayTeamId) } },
+      ]
     ),
     isLive: betInfo?.outcome?.isLive ?? null,
   }));
 
   const { Bets = [] } = fullData || {};
-
   const handleClick = async () => {
     try {
       await navigator.clipboard.writeText(fullData?.Bets?.[0]?.betId);
@@ -190,7 +193,15 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                           </Typography>
 
                           <Typography component="span" className="label-text">
-                            {subBet?.Market?.marketName?.en}
+                            {formatMarketName(
+                              subBet?.Market?.marketName?.[i18n?.language],
+                              subBet?.Market?.specifier || '',
+                              null,
+                              [
+                                { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
+                                { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
+                              ]
+                            )}
                           </Typography>
                         </Box>
 

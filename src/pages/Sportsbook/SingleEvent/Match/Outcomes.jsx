@@ -22,9 +22,8 @@ const Outcomes = ({
   providerMatchId,
   gridView,
   sliderView,
+  selectView,
 }) => {
-  const [marketSelect, setMarketSelect] = useState('');
-
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
 
@@ -47,38 +46,50 @@ const Outcomes = ({
   const removeTotal = uniqueNames.map((item) => item.replace(/\s*\{total\}/g, ''));
   const outcomeNames = removeTotal.sort((a, b) => a.startsWith('under') - b.startsWith('under'));
 
+  // Extract scores like "1:0", "2:1"
   const scoreOutcomes = flatOutcomes
     .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
-    .filter((name) => /^\d+:\d+$/.test(name)); // only "x:y" format
+    .filter((name) => /^\d+:\d+$/.test(name));
 
   const allScores = scoreOutcomes.map((name) => name.split(':').map(Number)).flat();
   const minScore = allScores.length ? Math.min(...allScores) : 0;
   const maxScore = allScores.length ? Math.max(...allScores) : 5;
 
+  // Slider state
   const [homeScore, setHomeScore] = useState(minScore);
   const [awayScore, setAwayScore] = useState(minScore);
+
+  // Dropdown state
+  const [homeSelect, setHomeSelect] = useState('');
+  const [awaySelect, setAwaySelect] = useState('');
 
   const handleHomeChange = (event, newValue) => setHomeScore(newValue);
   const handleAwayChange = (event, newValue) => setAwayScore(newValue);
 
+  const handleHomeSelect = (event) => setHomeSelect(event.target.value);
+  const handleAwaySelect = (event) => setAwaySelect(event.target.value);
+
   const sliderMatch = `${homeScore}:${awayScore}`;
+
+  const selectMatch = homeSelect && awaySelect ? `${homeSelect}:${awaySelect}` : '';
+
+  const homeOptions = scoreOutcomes.map((info) => ({
+    value: info,
+    label: info.split(':')[0],
+  }));
+
+  const awayOptions = scoreOutcomes.map((info) => ({
+    value: info,
+    label: info.split(':')[1],
+  }));
+
   const filteredOutcomes =
-    marketName === 'Correct score' && sliderView
-      ? flatOutcomes.filter((outcome) => outcome?.marketOutcome?.outcomeName?.en === sliderMatch)
+    ['Correct score', 'Halftime/fulltime correct score', 'Halftime/fulltime'].includes(marketName) &&
+    ((sliderView && sliderMatch) || (selectView && selectMatch))
+      ? flatOutcomes.filter(
+          (outcome) => outcome?.marketOutcome?.outcomeName?.en === (sliderView ? sliderMatch : selectMatch)
+        )
       : flatOutcomes;
-
-  const handleChange = (event) => {
-    setMarketSelect(event.target.value);
-  };
-
-  const sportsMarketOptions = [
-    { value: 'match_winner', label: 'Match Winner' },
-    { value: 'total_goals', label: 'Total Goals Over/Under' },
-    { value: 'both_teams_score', label: 'Both Teams to Score' },
-    { value: 'handicap', label: 'Asian Handicap' },
-    { value: 'correct_score', label: 'Correct Score' },
-    { value: 'half_time_full_time', label: 'Half Time / Full Time' },
-  ];
 
   return (
     <OddsButtonWrapper className="odds-button-wrapper">
@@ -99,6 +110,72 @@ const Outcomes = ({
               {name.charAt(0).toUpperCase() + name.slice(1)}
             </Typography>
           ))}
+
+        {/* Sliders for Correct Score */}
+        {['Correct score'].includes(marketName) && sliderView && (
+          <>
+            <Box className="slider-box">
+              <Typography component="label" className="slider-label">
+                {teamName?.[0]?.team?.teamName?.[i18next.language]}
+              </Typography>
+              <CustomRangeSlider
+                value={homeScore}
+                onChange={handleHomeChange}
+                min={minScore}
+                max={maxScore}
+                step={1}
+                showStepsNumbers
+              />
+            </Box>
+
+            <Box className="slider-box">
+              <Typography component="label" className="slider-label">
+                {teamName?.[1]?.team?.teamName?.[i18next.language]}
+              </Typography>
+              <CustomRangeSlider
+                value={awayScore}
+                onChange={handleAwayChange}
+                min={minScore}
+                max={maxScore}
+                step={1}
+                showStepsNumbers
+              />
+            </Box>
+          </>
+        )}
+
+        {/* Two Dropdowns for Halftime/Fulltime Correct Score */}
+        {['Halftime/fulltime correct score', 'Halftime/fulltime'].includes(marketName) && selectView && (
+          <>
+            <Box className="select-box" sx={{ mt: 2, width: '100%' }}>
+              <Typography component="label" className="slider-label">
+                Home
+              </Typography>
+              <CustomTextField
+                inputType="selectField"
+                id="home-score-dropdown"
+                placeholder="Select Home Score"
+                value={homeSelect}
+                onChange={handleHomeSelect}
+                options={homeOptions}
+              />
+            </Box>
+
+            <Box className="select-box" sx={{ mt: 2, width: '100%' }}>
+              <Typography component="label" className="slider-label">
+                Away
+              </Typography>
+              <CustomTextField
+                inputType="selectField"
+                id="away-score-dropdown"
+                placeholder="Select Away Score"
+                value={awaySelect}
+                onChange={handleAwaySelect}
+                options={awayOptions}
+              />
+            </Box>
+          </>
+        )}
 
         {/* Main Outcomes rendering */}
         {LockStatus
@@ -144,52 +221,6 @@ const Outcomes = ({
                   Suspended
                 </CustomButton>
               ))}
-
-        <Box className="select-box">
-          <CustomTextField
-            inputType="selectField"
-            id="sports-market-dropdown"
-            placeholder="Choose a market"
-            value={marketSelect}
-            onChange={handleChange}
-            options={sportsMarketOptions}
-          />
-        </Box>
-
-        {/* Correct Score Sliders */}
-        {marketName === 'Correct score' && sliderView && (
-          <>
-            {/* Home Slider */}
-            <Box className="slider-box">
-              <Typography component="label" className="slider-label">
-                Home
-              </Typography>
-              <CustomRangeSlider
-                value={homeScore}
-                onChange={handleHomeChange}
-                min={minScore}
-                max={maxScore}
-                step={1}
-                showStepsNumbers
-              />
-            </Box>
-
-            {/* Away Slider */}
-            <Box className="slider-box">
-              <Typography component="label" className="slider-label">
-                Away
-              </Typography>
-              <CustomRangeSlider
-                value={awayScore}
-                onChange={handleAwayChange}
-                min={minScore}
-                max={maxScore}
-                step={1}
-                showStepsNumbers
-              />
-            </Box>
-          </>
-        )}
       </Box>
     </OddsButtonWrapper>
   );

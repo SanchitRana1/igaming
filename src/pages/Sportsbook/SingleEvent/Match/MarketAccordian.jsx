@@ -28,9 +28,10 @@ const MarketAccordian = ({
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
   const [gridView, setGridView] = React.useState(false);
   const [sliderView, setSliderView] = React.useState(false);
-  console.log('formattedOutcomes', formattedOutcomes);
+  const [selectView, setSelectView] = React.useState(false);
   const hasTotal = specifier?.some((item) => item.name === 'total' || item.name === 'hcp') || false;
   const hasScore = specifier?.some((item) => item.name === 'variant') || false;
+  const hasSelect = specifier?.some((item) => item.name === 'select') || false;
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
   };
@@ -50,6 +51,7 @@ const MarketAccordian = ({
             {hasTotal && (
               <>
                 <CustomButton
+                  buttonType="textButton"
                   onClick={(e) => {
                     e.stopPropagation();
                     setGridView(!gridView);
@@ -63,12 +65,27 @@ const MarketAccordian = ({
             {hasScore ? (
               <>
                 <CustomButton
+                  buttonType="textButton"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSliderView(!sliderView);
                   }}
                 >
                   {sliderView ? 'All' : 'Slider'}
+                </CustomButton>
+                <ChevronDownIcon />
+              </>
+            ) : null}
+            {hasSelect ? (
+              <>
+                <CustomButton
+                  buttonType="textButton"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectView(!selectView);
+                  }}
+                >
+                  {selectView ? 'All' : 'Select'}
                 </CustomButton>
                 <ChevronDownIcon />
               </>
@@ -87,6 +104,7 @@ const MarketAccordian = ({
             providerMatchId={providerMatchId}
             gridView={gridView}
             sliderView={sliderView}
+            selectView={selectView}
           />
         }
       />
@@ -109,6 +127,8 @@ const MarketAccordian = ({
           isLive={isLive}
           betStatus={betStatus}
           gridView={gridView}
+          sliderView={sliderView}
+          selectView={selectView}
         />
       }
     />
