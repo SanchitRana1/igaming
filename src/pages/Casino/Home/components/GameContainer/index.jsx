@@ -217,6 +217,15 @@ const GameContainer = () => {
   // }, []);
 
   useEffect(() => {
+    if (subCategoryId === '54' && currencyOptions?.length) {
+      const usdWallet = currencyOptions.find((item) => item.value === 'USD');
+      if (usdWallet) {
+        handleCurrencyItem(usdWallet); // force update active wallet
+      }
+    }
+  }, [subCategoryId, currencyOptions]);
+
+  useEffect(() => {
     const element = document.getElementById('game-container');
 
     const handleMessage = (event) => {
@@ -336,8 +345,14 @@ const GameContainer = () => {
                   </Typography>
                   <CurrencyDropdown
                     buttonType="tertiary"
-                    menuItems={currencyOptions}
-                    defaultSelected={currencyOptions?.find((item) => item.value === activeWallet?.Currency?.code)}
+                    menuItems={
+                      subCategoryId === '54' ? currencyOptions?.filter((item) => item.value === 'USD') : currencyOptions
+                    }
+                    defaultSelected={
+                      subCategoryId === '54'
+                        ? currencyOptions?.find((item) => item.value === 'USD')
+                        : currencyOptions?.find((item) => item.value === activeWallet?.Currency?.code)
+                    }
                     onSelect={(option) => {
                       handleCurrencyItem(option);
                     }}
