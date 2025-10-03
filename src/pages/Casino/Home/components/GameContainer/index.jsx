@@ -217,15 +217,6 @@ const GameContainer = () => {
   // }, []);
 
   useEffect(() => {
-    if (subCategoryId === '54' && currencyOptions?.length) {
-      const usdWallet = currencyOptions.find((item) => item.value === 'USD');
-      if (usdWallet) {
-        handleCurrencyItem(usdWallet); // force update active wallet
-      }
-    }
-  }, [subCategoryId, currencyOptions]);
-
-  useEffect(() => {
     const element = document.getElementById('game-container');
 
     const handleMessage = (event) => {
