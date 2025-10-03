@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
@@ -7,18 +7,16 @@ import { fetchReferredUsersStart } from '../../../../redux-saga/affiliate/affili
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import AffiliateTabContentWrapper from './style';
 
-const ReferredUsersTabContent = ({ columns, data }) => {
+const ReferredUsersTabContent = ({ columns }) => {
   const dispatch = useDispatch();
-  const { fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
-  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { referredUsers, fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
 
   useEffect(() => {
-    if (isLoggedIn) {
-      dispatch(fetchReferredUsersStart());
-    }
-  }, [dispatch, isLoggedIn]);
+    dispatch(fetchReferredUsersStart());
+  }, [dispatch]);
 
-  if (!isLoggedIn) {
+  const referredUsersArray = Array.isArray(referredUsers) ? referredUsers : [];
+  if (fetchReferredUsersLoading) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box>
@@ -28,7 +26,7 @@ const ReferredUsersTabContent = ({ columns, data }) => {
     );
   }
 
-  if (fetchReferredUsersLoading) {
+  if (referredUsersArray.length === 0) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box sx={{ display: 'flex', justifyContent: 'center', padding: '2rem 0' }}>
@@ -38,7 +36,7 @@ const ReferredUsersTabContent = ({ columns, data }) => {
     );
   }
 
-  if (!data || data.length === 0) {
+  if (!referredUsersArray || referredUsersArray.length === 0) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <DataNotFound label="No referred users found." />
@@ -48,7 +46,7 @@ const ReferredUsersTabContent = ({ columns, data }) => {
 
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
-      <CustomTable stickyHeader columns={columns} data={data} loading={fetchReferredUsersLoading} />
+      <CustomTable stickyHeader columns={columns} data={referredUsersArray} loading={fetchReferredUsersLoading} />
     </AffiliateTabContentWrapper>
   );
 };
