@@ -7,16 +7,18 @@ import { fetchReferredUsersStart } from '../../../../redux-saga/affiliate/affili
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import AffiliateTabContentWrapper from './style';
 
-const ReferredUsersTabContent = ({ columns }) => {
+const ReferredUsersTabContent = ({ columns, data }) => {
   const dispatch = useDispatch();
-  const { referredUsers, fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
+  const { fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
+  const { isLoggedIn } = useSelector((state) => state.auth);
 
   useEffect(() => {
-    dispatch(fetchReferredUsersStart());
-  }, [dispatch]);
+    if (isLoggedIn) {
+      dispatch(fetchReferredUsersStart());
+    }
+  }, [dispatch, isLoggedIn]);
 
-  const referredUsersArray = Array.isArray(referredUsers) ? referredUsers : [];
-  if (fetchReferredUsersLoading) {
+  if (!isLoggedIn) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box>
@@ -26,7 +28,7 @@ const ReferredUsersTabContent = ({ columns }) => {
     );
   }
 
-  if (referredUsersArray.length === 0) {
+  if (fetchReferredUsersLoading) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box sx={{ display: 'flex', justifyContent: 'center', padding: '2rem 0' }}>
@@ -36,7 +38,7 @@ const ReferredUsersTabContent = ({ columns }) => {
     );
   }
 
-  if (!referredUsersArray || referredUsersArray.length === 0) {
+  if (!data || data.length === 0) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <DataNotFound label="No referred users found." />
@@ -46,7 +48,7 @@ const ReferredUsersTabContent = ({ columns }) => {
 
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
-      <CustomTable stickyHeader columns={columns} data={referredUsersArray} loading={fetchReferredUsersLoading} />
+      <CustomTable stickyHeader columns={columns} data={data} loading={fetchReferredUsersLoading} />
     </AffiliateTabContentWrapper>
   );
 };

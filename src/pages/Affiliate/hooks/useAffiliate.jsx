@@ -25,6 +25,30 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
   // const theme = useTheme();
   // const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
 
+  const formatDate = (dateString) => {
+    if (!dateString) return 'N/A';
+
+    try {
+      // Check if it's already in DD-MM-YYYY format (from the saga)
+      if (typeof dateString === 'string' && dateString.match(/^\d{2}-\d{2}-\d{4}$/)) {
+        // Convert DD-MM-YYYY to MM/DD/YYYY
+        const parts = dateString.split('-');
+        const day = parts[0];
+        const month = parts[1];
+        const year = parts[2];
+        return `${month}/${day}/${year}`;
+      }
+
+      // Otherwise, try to parse as ISO date
+      const date = new Date(dateString);
+      if (Number.isNaN(date.getTime())) return 'N/A';
+
+      return date.toLocaleDateString();
+    } catch (error) {
+      return 'N/A';
+    }
+  };
+
   const rankIcons = {
     1: <img src="/assets/images/stock-images/ranking-img-01.webp" alt="icon" />,
     2: <img src="/assets/images/stock-images/ranking-img-02.webp" alt="icon" />,
@@ -100,11 +124,9 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
           case 'user_name':
             val = player?.user_name || '';
             break;
-          case 'created_at': {
-            const date = new Date(player?.created_at);
-            val = date.toLocaleDateString() || '';
+          case 'created_at':
+            val = formatDate(player?.created_at);
             break;
-          }
           case 'referred_code':
             val = player?.referred_code || '';
             break;
