@@ -12,6 +12,7 @@ const CampaignsTabContent = () => {
 
   const [expanded, setExpanded] = useState(null); // Track which panel is open
   const { campaigns, fetchCampaignsLoading } = useSelector((state) => state.affiliate);
+  const { isLoggedIn } = useSelector((state) => state.auth);
 
   const handleChange = (panelId) => (event, isExpanded) => {
     setExpanded(isExpanded ? panelId : null); // Only one can be open
@@ -25,6 +26,16 @@ const CampaignsTabContent = () => {
     const currentDomain = window.location.origin;
     return `${currentDomain}?r=${campaignCode}`;
   };
+
+  if (!isLoggedIn) {
+    return (
+      <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
+        <Box className="affiliate-campaigns-box">
+          <Typography>Please log in to view and manage your campaigns.</Typography>
+        </Box>
+      </AffiliateTabContentWrapper>
+    );
+  }
 
   if (fetchCampaignsLoading) {
     return (

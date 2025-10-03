@@ -25,6 +25,9 @@ import {
   fetchReferredUsersStart,
   fetchReferredUsersSuccess,
   fetchReferredUsersFailure,
+  fetchAffiliateDetailsStart,
+  fetchAffiliateDetailsSuccess,
+  fetchAffiliateDetailsFailure,
 } from './affiliate.redux';
 import {
   claimEarningsService,
@@ -35,6 +38,7 @@ import {
   createCampaignService,
   getCampaignsService,
   getReferredUsersService,
+  getAffiliateDetailsService,
 } from '../../network/services/affiliate.service';
 import notify from '../../helpers/notify.helpers';
 import convertUtcToLocal from '../../helpers/convertUtcToLocalTime';
@@ -48,6 +52,7 @@ function* affiliateWatcher() {
   yield takeEvery(createCampaignStart, createCampaignWorker);
   yield takeEvery(fetchCampaignsStart.type, fetchCampaignsWorker);
   yield takeEvery(fetchReferredUsersStart.type, getReferredUsersWorker);
+  yield takeEvery(fetchAffiliateDetailsStart.type, fetchAffiliateDetailsWorker);
 }
 
 function* claimEarningWorker(action) {
@@ -168,6 +173,22 @@ function* getReferredUsersWorker(action) {
     }
   } catch (error) {
     yield put(fetchReferredUsersFailure());
+  }
+}
+
+function* fetchAffiliateDetailsWorker() {
+  try {
+    const response = yield getAffiliateDetailsService();
+    if (response) {
+      yield put(fetchAffiliateDetailsSuccess(response));
+    } else {
+      yield put(fetchAffiliateDetailsSuccess(null));
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(fetchAffiliateDetailsFailure());
+    }
+  } catch (error) {
+    yield put(fetchAffiliateDetailsFailure());
   }
 }
 

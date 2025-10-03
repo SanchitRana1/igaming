@@ -30,6 +30,10 @@ const initialState = {
   fetchReferredUsersSuccess: false,
   fetchReferredUsersError: false,
   referredUsers: [],
+  fetchAffiliateDetailsLoading: false,
+  fetchAffiliateDetailsSuccess: false,
+  fetchAffiliateDetailsError: false,
+  affiliateDetails: null,
 };
 
 const affiliateSlice = createSlice({
@@ -159,6 +163,23 @@ const affiliateSlice = createSlice({
       state.fetchReferredUsersSuccess = false;
       state.fetchReferredUsersError = true;
     },
+    fetchAffiliateDetailsStart: (state) => {
+      state.fetchAffiliateDetailsLoading = true;
+      state.fetchAffiliateDetailsSuccess = false;
+      state.fetchAffiliateDetailsError = false;
+    },
+    fetchAffiliateDetailsSuccess: (state, action) => {
+      state.affiliateDetails = action?.payload || null;
+      state.fetchAffiliateDetailsLoading = false;
+      state.fetchAffiliateDetailsSuccess = true;
+      state.fetchAffiliateDetailsError = false;
+    },
+    fetchAffiliateDetailsFailure: (state) => {
+      state.affiliateDetails = initialState.affiliateDetails;
+      state.fetchAffiliateDetailsLoading = false;
+      state.fetchAffiliateDetailsSuccess = false;
+      state.fetchAffiliateDetailsError = true;
+    },
     resetAffiliateState: () => initialState,
   },
 });
@@ -188,6 +209,9 @@ export const {
   fetchReferredUsersStart,
   fetchReferredUsersSuccess,
   fetchReferredUsersFailure,
+  fetchAffiliateDetailsStart,
+  fetchAffiliateDetailsSuccess,
+  fetchAffiliateDetailsFailure,
   resetAffiliateState,
 } = affiliateSlice.actions;
 

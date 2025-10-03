@@ -5,15 +5,26 @@ import AffiliateTabContentWrapper from './style';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import { fetchReferredUsersStart } from '../../../../redux-saga/affiliate/affiliate.redux';
 
-const ReferredUsersTabContent = ({ columns }) => {
+const ReferredUsersTabContent = ({ columns, data }) => {
   const dispatch = useDispatch();
-  const { referredUsers, fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
+  const { fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
+  const { isLoggedIn } = useSelector((state) => state.auth);
 
   useEffect(() => {
-    dispatch(fetchReferredUsersStart());
-  }, [dispatch]);
+    if (isLoggedIn) {
+      dispatch(fetchReferredUsersStart());
+    }
+  }, [dispatch, isLoggedIn]);
 
-  const referredUsersArray = Array.isArray(referredUsers) ? referredUsers : [];
+  if (!isLoggedIn) {
+    return (
+      <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
+        <Box>
+          <Typography>Please log in to view your referred users.</Typography>
+        </Box>
+      </AffiliateTabContentWrapper>
+    );
+  }
 
   if (fetchReferredUsersLoading) {
     return (
@@ -25,7 +36,7 @@ const ReferredUsersTabContent = ({ columns }) => {
     );
   }
 
-  if (referredUsersArray.length === 0) {
+  if (!data || data.length === 0) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box>
@@ -37,7 +48,7 @@ const ReferredUsersTabContent = ({ columns }) => {
 
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
-      <CustomTable stickyHeader columns={columns} data={referredUsersArray} loading={fetchReferredUsersLoading} />
+      <CustomTable stickyHeader columns={columns} data={data} loading={fetchReferredUsersLoading} />
     </AffiliateTabContentWrapper>
   );
 };

@@ -78,3 +78,11 @@ export const getReferredUsersService = (data) =>
       cache: false,
     },
   });
+
+export const getAffiliateDetailsService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/affiliate-details', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });

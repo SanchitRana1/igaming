@@ -6,19 +6,19 @@ import CustomHeading from '@component/Common_UI/CustomHeading/CustomHeading';
 import FAQSection from '@component/Common_Sections/FAQSection';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import affiliatePageTextContent from '../../constant';
+import { getAffiliatePageTextContent } from '../../constant';
 import AffiliateTabContentWrapper from './style';
 
 const OverviewTabContent = () => {
-  const { headingText, faqAccordionData } = affiliatePageTextContent.faqTextContent;
-  const { titleText, paraText, characterImgSrc, bgImgSrc, btnText, bgCircle } =
-    affiliatePageTextContent.affiliateStepsContent;
-
   const userDataFromUser = useSelector((state) => state.user?.userData);
   const userDataFromProfile = useSelector((state) => state.profile?.userData);
-  const isLoggedIn = useSelector((state) => state.user?.isLoggedIn);
+  const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
+  const affiliateDetails = useSelector((state) => state.affiliate?.affiliateDetails);
 
   const userData = userDataFromUser || userDataFromProfile;
+  const currentContent = getAffiliatePageTextContent(affiliateDetails);
+  const { headingText, faqAccordionData } = currentContent.faqTextContent;
+  const { titleText, paraText, characterImgSrc, bgImgSrc, btnText, bgCircle } = currentContent.affiliateStepsContent;
 
   const generateReferralLink = () => {
     const currentDomain = window.location.origin;
@@ -74,7 +74,7 @@ const OverviewTabContent = () => {
       </Box>
 
       <Box className="affiliate-steps-grid-box">
-        {affiliatePageTextContent.affiliateStatisticsContent.map((step, index) => (
+        {currentContent.affiliateStatisticsContent.map((step, index) => (
           <Box key={index} className="affiliate-step-card">
             <Box className="text-box">
               {step.labelText && (
@@ -104,10 +104,10 @@ const OverviewTabContent = () => {
       />
 
       <Box className="affiliate-details-box">
-        <CustomHeading headingText={affiliatePageTextContent.commissionStructureContent.headingText} />
+        <CustomHeading headingText={currentContent.commissionStructureContent.headingText} />
 
         <Box className="affiliate-details-grid-box">
-          {affiliatePageTextContent.commissionStructureContent.data.map((item) => (
+          {currentContent.commissionStructureContent.data.map((item) => (
             <Box key={item.id} className="affiliate-details-card">
               {item.icon && (
                 <Box className="img-box">
@@ -139,10 +139,10 @@ const OverviewTabContent = () => {
       </Box>
 
       <Box className="affiliate-details-box">
-        <CustomHeading headingText={affiliatePageTextContent.moreInformationContent.headingText} />
+        <CustomHeading headingText={currentContent.moreInformationContent.headingText} />
 
         <Box className="affiliate-details-grid-box">
-          {affiliatePageTextContent.moreInformationContent.data.map((item) => (
+          {currentContent.moreInformationContent.data.map((item) => (
             <Box key={item.id} className="affiliate-details-card">
               {item.icon && (
                 <Box className="img-box">

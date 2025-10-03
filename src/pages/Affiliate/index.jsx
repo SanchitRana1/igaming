@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import AffiliateIcon from '@assets/icons/Affiliate';
@@ -11,7 +11,7 @@ import EarningsTabContent from './components/AffiliateTabContent/EarningsTabCont
 import CreateCampaignModal from './components/CreateCampaignModal/CreateCampaignModal';
 import useAffiliate from './hooks/useAffiliate';
 import AffiliateWrapper from './style';
-import { fetchCampaignsStart } from '../../redux-saga/affiliate/affiliate.redux';
+import { fetchCampaignsStart, fetchAffiliateDetailsStart } from '../../redux-saga/affiliate/affiliate.redux';
 
 const tabs = [
   {
@@ -39,22 +39,32 @@ const tabs = [
 const Affiliate = () => {
   const [activeTab, setActiveTab] = useState(null);
   const dispatch = useDispatch();
+  const { referredUsers } = useSelector((state) => state.affiliate);
+  const { isLoggedIn } = useSelector((state) => state.auth);
 
   const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
   };
 
-  const { columns } = useAffiliate([], activeTab);
+  const referredUsersArray = Array.isArray(referredUsers) ? referredUsers : [];
+
+  const { columns, data } = useAffiliate(referredUsersArray, activeTab);
 
   useEffect(() => {
-    if (activeTab === 2) {
+    if (activeTab === 2 && isLoggedIn) {
       dispatch(fetchCampaignsStart());
     }
-  }, [activeTab, dispatch]);
+  }, [activeTab, dispatch, isLoggedIn]);
+
+  useEffect(() => {
+    if ((activeTab === 0 || activeTab === null) && isLoggedIn) {
+      dispatch(fetchAffiliateDetailsStart());
+    }
+  }, [activeTab, dispatch, isLoggedIn]);
 
   const panels = [
     { value: 0, content: <OverviewTabContent /> },
-    { value: 1, content: <ReferredUsersTabContent columns={columns} /> },
+    { value: 1, content: <ReferredUsersTabContent columns={columns} data={data} /> },
     { value: 2, content: <CampaignsTabContent /> },
     { value: 3, content: <EarningsTabContent columns={columns} /> },
   ];

@@ -17,6 +17,7 @@ export const withdrawValidationSchema = (t) =>
       .number()
       .typeError(() => t('Withdraw Amount must be a number'))
       .positive(() => t('Withdraw Amount must be greater than 0'))
+      .min(0.00000001, () => t('Withdraw Amount must be greater than 0'))
       .required(() => t('Withdraw Amount is required')),
     // actualAmount: yup.string().required(() => t('Withdraw Actual Amount is required')),
   });

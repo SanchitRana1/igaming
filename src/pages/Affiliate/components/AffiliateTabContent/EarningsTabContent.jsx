@@ -1,12 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
+import { useSelector, useDispatch } from 'react-redux';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import affiliatePageTextContent from '../../constant';
+import { getAffiliatePageTextContent } from '../../constant';
 import AffiliateTabContentWrapper from './style';
+import { fetchAffiliateDetailsStart } from '../../../../redux-saga/affiliate/affiliate.redux';
 
 const EarningsTabContent = ({ columns }) => {
-  console.log();
+  const dispatch = useDispatch();
+  const affiliateDetails = useSelector((state) => state.affiliate?.affiliateDetails);
+  const isLoggedIn = useSelector((state) => state.user?.isLoggedIn);
+
+  const currentContent = getAffiliatePageTextContent(affiliateDetails);
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      dispatch(fetchAffiliateDetailsStart());
+    }
+  }, [dispatch, isLoggedIn]);
+
   const mockAffiliateData = [
     {
       crypto: 'BTC',
@@ -43,7 +56,7 @@ const EarningsTabContent = ({ columns }) => {
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
       <Box className="affiliate-earnings-claimed-grid-box">
-        {affiliatePageTextContent.affiliateEarningsClaimedContent.map((items, index) => (
+        {currentContent.affiliateEarningsClaimedContent.map((items, index) => (
           <Box key={index} className="affiliate-earnings-claimed-card">
             <Box className="text-box">
               {items.icon && (

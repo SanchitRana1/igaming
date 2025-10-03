@@ -209,7 +209,12 @@ const Withdraw = ({ handleClose }) => {
                     value={values.withdrawalAmount}
                     onChange={(e) => {
                       handleChange(e);
-                      debouncedGetActualAmount(e.target.value, values);
+                      const value = e.target.value;
+                      const numericValue = Number(value);
+                      // Only trigger API calls if value is greater than 0
+                      if (value && numericValue > 0) {
+                        debouncedGetActualAmount(value, values);
+                      }
                     }}
                     onKeyDown={NumberFieldValidation}
                   />
@@ -227,10 +232,14 @@ const Withdraw = ({ handleClose }) => {
                               label === 'Min'
                                 ? transactionLimit && typeof transactionLimit.min_amount === 'number'
                                   ? transactionLimit.min_amount
-                                  : 0
+                                  : 0.00000001 // Minimum valid amount instead of 0
                                 : availableAmount * percent;
-                            setFieldValue('withdrawalAmount', Number(amount).toFixed(8));
-                            getActualAmount('', values);
+                            const finalAmount = Math.max(amount, 0.00000001); // Ensure minimum valid amount
+                            setFieldValue('withdrawalAmount', Number(finalAmount).toFixed(8));
+                            // Only call API if amount is greater than 0
+                            if (finalAmount > 0) {
+                              getActualAmount('', values);
+                            }
                           }}
                         >
                           {label}

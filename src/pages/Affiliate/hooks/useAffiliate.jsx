@@ -108,6 +108,28 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
           case 'referred_code':
             val = player?.referred_code || '';
             break;
+          case 'wageredAmount': {
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={currencyIcon} alt="currency" />
+                <Typography component="span">
+                  {formatCurrencyWithComma(Number(player?.wageredAmount || '0.0').toFixed(2))}
+                </Typography>
+              </Box>
+            );
+            break;
+          }
+          case 'commissionEarned': {
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <img src={currencyIcon} alt="currency" />
+                <Typography component="span">
+                  {formatCurrencyWithComma(Number(player?.commissionEarned || '0.0').toFixed(2))}
+                </Typography>
+              </Box>
+            );
+            break;
+          }
           case 'wagered': {
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
@@ -151,7 +173,7 @@ const useAffiliate = (affiliateData = [], tab = 0) => {
             val = player[el?.mapTo] || '-';
         }
         // console.log("val",val)
-        obj[el?.col?.toLowerCase()] =
+        obj[el?.mapTo?.toLowerCase()] =
           el?.mapTo === 'user_name' ? (
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
