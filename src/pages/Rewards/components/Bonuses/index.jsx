@@ -10,7 +10,7 @@ import RewardWeeklyIcon from '../../../../assets/icons/Reward-Weekly';
 import RewardMonthlyIcon from '../../../../assets/icons/Reward-Monthly';
 import InfoIcon from '../../../../assets/icons/Info';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
-import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+// import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import useBonuses from './hooks/useBonuses';
 import BonusesWrapper from './style';
 
@@ -38,13 +38,13 @@ const Bonuses = () => {
   };
 
   const getButtonText = (bonus) => {
-    if (bonus.amount > 0) {
-      return `Claim ${formatAmount(bonus.amount)}`;
+    if (bonus.amount > 0 && bonus.isFromAPI) {
+      return `Claim $${formatAmount(bonus.amount)}`;
     }
-    return 'Claim Bonus';
+    return 'Claim Now';
   };
 
-  const isBonusClaimable = (bonus) => bonus.status === 'active' && bonus.amount > 0;
+  const isBonusClaimable = (bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0;
 
   const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
 
@@ -93,11 +93,20 @@ const Bonuses = () => {
 
             <Box className="bonuses-grid">
               {userBonuses.map((bonus) => (
-                <Box key={bonus.id} className="bonus-card">
+                <Box
+                  key={bonus.id}
+                  className={`bonus-card ${!bonus.isFromAPI ? 'disabled' : ''}`}
+                  sx={{
+                    opacity: !bonus.isFromAPI ? 0.6 : 1,
+                    pointerEvents: !bonus.isFromAPI ? 'none' : 'auto',
+                  }}
+                >
                   <Box className="text-box">
                     <Typography variant="h6" className="title-text">
                       {bonus.titleText}
-                      <CustomTooltip title={bonus.paraText}>
+                      <CustomTooltip
+                        title={!bonus.isFromAPI ? 'This bonus is currently not available' : bonus.paraText}
+                      >
                         <Box className="info-icon-box">
                           <InfoIcon className="info-icon" />
                         </Box>
@@ -113,7 +122,7 @@ const Bonuses = () => {
                       buttonType="primary"
                       endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={16} /> : <ArrowRightIcon />}
                       disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
-                      onClick={() => handleClaimBonus(bonus.id, bonus.amount)}
+                      onClick={() => handleClaimBonus(bonus)}
                     >
                       {isCurrentlyClaimingBonus(bonus.id) ? 'Claiming...' : getButtonText(bonus)}
                     </CustomButton>
@@ -122,9 +131,9 @@ const Bonuses = () => {
               ))}
             </Box>
 
-            {userBonuses.length === 0 && !userBonusLoading && (
-              <DataNotFound label="No bonuses available at the moment." />
-            )}
+            {/* {userBonuses.filter(bonus => bonus.isFromAPI).length === 0 && !userBonusLoading && (
+              <DataNotFound label="No active bonuses available at the moment." />
+            )} */}
           </Box>
         </Box>
       </Box>

@@ -48,7 +48,7 @@ const RewardDropdown = () => {
     }
   };
 
-  const isBonusClaimable = (bonus) => bonus.status === 'active' && bonus.amount > 0;
+  const isBonusClaimable = (bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0;
   const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
 
   const handleViewAllRewards = () => {
@@ -103,7 +103,14 @@ const RewardDropdown = () => {
           </MenuItem>
         ) : (
           userBonuses.map((bonus) => (
-            <MenuItem onClick={handleClose} key={bonus.id}>
+            <MenuItem
+              onClick={bonus.isFromAPI ? handleClose : undefined}
+              key={bonus.id}
+              sx={{
+                opacity: !bonus.isFromAPI ? 0.6 : 1,
+                pointerEvents: !bonus.isFromAPI ? 'none' : 'auto',
+              }}
+            >
               <Box className="rewards-box">
                 <Box className="icon-box">{getIconComponent(bonus.iconType)}</Box>
                 <Box className="text-box">
@@ -124,11 +131,13 @@ const RewardDropdown = () => {
                     disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleClaimBonus(bonus.id, bonus.amount);
+                      if (bonus.isFromAPI) {
+                        handleClaimBonus(bonus);
+                      }
                     }}
                     endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={16} /> : null}
                   >
-                    {isCurrentlyClaimingBonus(bonus.id) ? 'Claiming...' : 'Claim'}
+                    {isCurrentlyClaimingBonus(bonus.id) ? 'Claiming...' : 'Claim Now'}
                   </CustomButton>
                 </Box>
               </Box>

@@ -7,14 +7,14 @@ const useBonuses = () => {
   const [hasInitialized, setHasInitialized] = useState(false);
 
   const {
-    loading: userBonusLoading,
-    bonuses: userBonusesFromState,
-    error: userBonusError,
-    claimLoading,
-    claimingBonus,
-  } = useSelector((state) => state.bonuses);
+    loading: userBonusLoading = false,
+    bonuses: userBonusesFromState = [],
+    error: userBonusError = null,
+    claimLoading = false,
+    claimingBonus = null,
+  } = useSelector((state) => state.bonuses || {});
 
-  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { isLoggedIn = false } = useSelector((state) => state.auth || {});
 
   useEffect(() => {
     // Only call API once when component mounts and user is logged in
@@ -35,6 +35,8 @@ const useBonuses = () => {
         return 'weekly';
       case 'monthly':
         return 'monthly';
+      case 'daily_calender_bonus':
+        return 'daily';
       default:
         return 'daily';
     }
@@ -50,6 +52,8 @@ const useBonuses = () => {
         return 'Weekly Bonus';
       case 'monthly':
         return 'Monthly Bonus';
+      case 'daily_calender_bonus':
+        return 'Daily Calender Bonus';
       default:
         return 'Daily Bonus';
     }
@@ -65,32 +69,65 @@ const useBonuses = () => {
         return 'Enjoy consistent returns on your gameplay with weekly cashback rewards.';
       case 'monthly':
         return 'Play more, earn more—get a lump-sum cashback every month based on your activity.';
+      case 'daily_calender_bonus':
+        return 'Complete daily tasks and collect your calendar rewards every day.';
       default:
         return 'Earn back a share of your daily bets and boost your balance every day.';
     }
   };
 
-  const formatBonusData = (bonuses) =>
-    bonuses?.map((bonus) => ({
-      id: bonus.id,
-      titleText: getTitleByType(bonus.type),
-      paraText: getDescriptionByType(bonus.type),
-      iconType: getIconByType(bonus.type),
-      amount: bonus.amount,
-      status: bonus.status,
-      type: bonus.type,
-      createdAt: bonus.createdAt,
-      updatedAt: bonus.updatedAt,
-    })) || [];
+  const allBonusTypes = ['instant', 'daily', 'weekly', 'monthly', 'daily_calender_bonus'];
 
-  const handleClaimBonus = (bonusId, amount) => {
+  const formatBonusData = (bonuses) => {
+    const apiBonusMap = {};
+    bonuses?.forEach((bonus) => {
+      apiBonusMap[bonus.type?.toLowerCase()] = bonus;
+    });
+
+    return allBonusTypes.map((type) => {
+      const apiBonus = apiBonusMap[type];
+
+      if (apiBonus) {
+        return {
+          id: apiBonus.id,
+          titleText: getTitleByType(apiBonus.type),
+          paraText: getDescriptionByType(apiBonus.type),
+          iconType: getIconByType(apiBonus.type),
+          amount: apiBonus.amount,
+          status: apiBonus.status,
+          type: apiBonus.type,
+          createdAt: apiBonus.createdAt,
+          updatedAt: apiBonus.updatedAt,
+          isFromAPI: true,
+        };
+      }
+      return {
+        id: `disabled-${type}`,
+        titleText: getTitleByType(type),
+        paraText: getDescriptionByType(type),
+        iconType: getIconByType(type),
+        amount: 0,
+        status: 'disabled',
+        type,
+        createdAt: null,
+        updatedAt: null,
+        isFromAPI: false,
+      };
+    });
+  };
+
+  const handleClaimBonus = (bonus) => {
+    if (!bonus) return;
     dispatch(
       claimBonusStart({
-        bonusId,
-        amount,
+        bonusId: bonus.id,
+        amount: bonus.amount,
+        bonusType: bonus.type,
       })
     );
   };
+
+  const refetchBonuses = () => dispatch(getBonusesStart());
 
   return {
     userBonusLoading,
@@ -98,7 +135,7 @@ const useBonuses = () => {
     userBonusError,
     claimLoading,
     claimingBonus,
-    refetchBonuses: () => dispatch(getBonusesStart()),
+    refetchBonuses,
     handleClaimBonus,
   };
 };
