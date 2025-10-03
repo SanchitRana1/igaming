@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, useTheme } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import PageHeadingSection from '@component/Common_Sections/PageHeadingSection';
@@ -30,7 +30,6 @@ const cardAnimation = {
 };
 
 const Recents = () => {
-  const theme = useTheme();
   const { t } = useTranslation();
   const {
     games,
@@ -95,10 +94,7 @@ const Recents = () => {
                   ))}
                 </Box>
               ) : (
-                <DataNotFound
-                  label={t('noRecentlyPlayed', 'No recently played games found.')}
-                  sx={{ borderRadius: theme.spacing(0.5) }}
-                />
+                <DataNotFound label={t('noRecentlyPlayed', 'No recently played games found.')} />
               )}
 
               {games?.length > 0 && (

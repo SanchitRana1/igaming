@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
+import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 // import affiliatePageTextContent from '../../constant';
 import AffiliateTabContentWrapper from './style';
 
@@ -40,8 +42,8 @@ const CampaignsTabContent = () => {
   if (fetchCampaignsLoading) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
-        <Box className="affiliate-campaigns-box">
-          <Typography>Loading campaigns...</Typography>
+        <Box sx={{ display: 'flex', justifyContent: 'center', padding: '2rem 0' }}>
+          <ThreeDotLoader size={32} />
         </Box>
       </AffiliateTabContentWrapper>
     );
@@ -54,7 +56,14 @@ const CampaignsTabContent = () => {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box className="affiliate-campaigns-box">
-          <Typography>No campaigns found. Create your first campaign!</Typography>
+          <DataNotFound
+            label={
+              <>
+                No campaigns found.
+                <br /> Create your first campaign!
+              </>
+            }
+          />
         </Box>
       </AffiliateTabContentWrapper>
     );

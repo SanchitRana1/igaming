@@ -73,15 +73,18 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
         padding: `${theme.spacing(0.5, 0.75)} !important`,
 
         span: {
-          width: '100%',
+          width: 'fit-content',
           color: theme.palette.white.main,
           fontSize: theme.spacing(0.875),
           fontWeight: 500,
           lineHeight: 1,
           textAlign: 'left',
-          whiteSpace: 'nowrap',
-          textOverflow: 'ellipsis',
-          overflow: 'hidden',
+
+          '&:not(.odds-value-text)': {
+            whiteSpace: 'nowrap',
+            textOverflow: 'ellipsis',
+            overflow: 'hidden',
+          },
 
           '&.odds-value-text': {
             color: theme.palette.secondary.main,
@@ -118,6 +121,41 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
         lineHeight: 1.4,
         textAlign: 'center',
         display: 'block',
+      },
+    },
+
+    '.select-box': {
+      width: '100%',
+      marginBottom: theme.spacing(0),
+
+      '.custom-input-field-box': {
+        '.MuiFormControl-root.custom-text-field': {
+          '.MuiInputBase-root': {
+            backgroundColor: `${theme.palette.cetaceanBlue.main} !important`,
+
+            '&:hover': {
+              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.35) !important`,
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '&.odds-button-wrapper': {
+      '.odds-btn-grid-box': {
+        gap: theme.spacing(0.25),
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '&.odds-button-wrapper': {
+      '.odds-btn-grid-box': {
+        '&.column-3': {
+          gridTemplateColumns: 'repeat(1, minmax(0, 1fr))',
+        },
       },
     },
   },

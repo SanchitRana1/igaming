@@ -478,6 +478,20 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
       },
     },
   },
+
+  [theme.breakpoints.down('sm')]: {
+    '.sportsbook-odds-section': {
+      '.sportsbook-odds-wrap': {
+        '.sportsbook-odds-box': {
+          '.sportsbook-odds-grid': {
+            '.odds-btn-box': {
+              gap: theme.spacing(0.25),
+            },
+          },
+        },
+      },
+    },
+  },
 }));
 
 export default SportsbookOddsWrapper;
