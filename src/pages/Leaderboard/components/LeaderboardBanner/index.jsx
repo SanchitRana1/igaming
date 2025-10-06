@@ -62,11 +62,24 @@ const LeaderboardBanner = () => {
         customModalDialog="how-it-works-modal-dialog"
       >
         <Typography variant="body1" className="para-text">
-          Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+          Climb the Betski Leaderboard by earning XP every time you play! XP depends on game type and bet size.{' '}
         </Typography>
         <Typography variant="body1" className="para-text">
-          Lorem Ipsum has been the industry&#39;s standard dummy text ever since the 1500s, when an unknown printer took
-          a galley of type and scrambled it to make a type specimen book.
+          <b>🎯 XP Rules: </b>
+          <br />
+          <br />
+          Sports Bets: x 3 <br />
+          Slots: x 3 <br />
+          <br />
+          <b>Original Games: Based on house edge </b>
+          <br />
+          <br />
+          1% x 1 <br />
+          2% x 2 <br />
+          3% x 3 <br />
+          Live Casino: x 1 <br />
+          Table Games: x 3 <br />
+          Game Shows: x 3
         </Typography>
       </CustomModalDialog>
     </>

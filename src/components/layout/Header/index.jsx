@@ -32,14 +32,15 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { isLoggedIn } = useAuthHooks();
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
-  const { gameId } = useParams();
+  const { gameId, subCategoryId } = useParams();
   const gameIdRef = useRef(gameId);
   const authToken = getAuthToken();
   const token = !!authToken;
+
+  const isPlayingGame75 = subCategoryId === '75';
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
-  // const location = useLocation();
 
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const handleOpenDepositModal = () => setOpenDepositModal(true);
@@ -170,12 +171,20 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     <>
       <HeaderWrapper theme={theme} className={`header-section ${className}`}>
         <Box className="header-wrap">
-          <NavLink to="/" className="brand-logo-box">
+          <NavLink
+            to="/"
+            className="brand-logo-box"
+            onClick={() => {
+              if (isMobileScreen && isSideNavbarOpen) {
+                handleClickSideNavbarOpen();
+              }
+            }}
+          >
             <img src={brandLogoImg} alt="Brand Logo" />
           </NavLink>
           {isLoggedIn ? (
             <>
-              <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
+              {!isPlayingGame75 && <HeaderWalletSection onDepositClick={handleOpenDepositModal} />}
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} />
             </>
           ) : (

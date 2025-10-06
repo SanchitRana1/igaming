@@ -67,7 +67,11 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
             <Box className="game-card-box">
               <CustomGameCard
                 gameImgSrc={
-                  bet?.thumbnailUrl?.s4 || bet?.thumbnailUrl?.s3 || bet?.thumbnailUrl?.s2 || bet?.thumbnailUrl?.s1
+                  bet?.thumbnailUrl?.s4 ||
+                  bet?.thumbnailUrl?.s3 ||
+                  bet?.thumbnailUrl?.s2 ||
+                  bet?.thumbnailUrl?.s1 ||
+                  bet?.thumbnailUrl
                 }
                 // noPlayBtn
               />
