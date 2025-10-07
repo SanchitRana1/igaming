@@ -40,7 +40,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        navigate(`/casino/play-game/${game?.gamesubcategoryid}/${game?.casinogameid}`);
+        navigate(`/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.casinogameid}`);
         return; // Explicit return
       }
 

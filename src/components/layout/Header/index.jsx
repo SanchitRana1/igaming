@@ -32,12 +32,11 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { isLoggedIn } = useAuthHooks();
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
-  const { gameId, subCategoryId } = useParams();
+  const { gameId } = useParams();
   const gameIdRef = useRef(gameId);
   const authToken = getAuthToken();
   const token = !!authToken;
 
-  const isPlayingGame75 = subCategoryId === '75';
   const { userWallets } = useSelector((state) => state.user);
   const userWalletsRef = useRef(userWallets);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
@@ -184,7 +183,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           </NavLink>
           {isLoggedIn ? (
             <>
-              {!isPlayingGame75 && <HeaderWalletSection onDepositClick={handleOpenDepositModal} />}
+              <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} />
             </>
           ) : (

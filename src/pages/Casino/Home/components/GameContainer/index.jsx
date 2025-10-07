@@ -114,7 +114,6 @@ const GameContainer = () => {
           ) : (
             categoryIcons[subcategory?.gameCategoryId]
           );
-
           setNowPlayingGame(subcategory?.CasinoGames.filter((game) => game?.casinoGameId === Number(gameId)));
           return {
             ...subcategory,
@@ -131,7 +130,7 @@ const GameContainer = () => {
     setShowConfirm(false);
     if (activeWallet?.Currency?.code) {
       setIframeLoaded(false);
-      if (subCategoryId === '53') {
+      if (subCategoryId === 'betskiOriginals') {
         dispatch(
           launchGameStart({
             currencyId: activeWallet?.Currency?.id || '1',
@@ -238,7 +237,7 @@ const GameContainer = () => {
       }
     };
 
-    if (subCategoryId === '53' && !isFullScreen) {
+    if (subCategoryId === 'betskiOriginals' && !isFullScreen) {
       window.addEventListener('message', handleMessage);
     } else {
       element.style.minHeight = 'calc(100vh - 130px)';
@@ -289,7 +288,7 @@ const GameContainer = () => {
               style={{
                 display: iframeLoaded ? 'block' : 'none',
                 border: 'none',
-                height: subCategoryId === '53' && !isFullScreen ? iframeHeigth : '100%',
+                height: subCategoryId === 'betskiOriginals' && !isFullScreen ? iframeHeigth : '100%',
               }}
               onLoad={() => setIframeLoaded(true)}
             />
@@ -337,10 +336,12 @@ const GameContainer = () => {
                   <CurrencyDropdown
                     buttonType="tertiary"
                     menuItems={
-                      subCategoryId === '54' ? currencyOptions?.filter((item) => item.value === 'USD') : currencyOptions
+                      subCategoryId === 'softswiss'
+                        ? currencyOptions?.filter((item) => item.value === 'USD')
+                        : currencyOptions
                     }
                     defaultSelected={
-                      subCategoryId === '54'
+                      subCategoryId === 'softswiss'
                         ? currencyOptions?.find((item) => item.value === 'USD')
                         : currencyOptions?.find((item) => item.value === activeWallet?.Currency?.code)
                     }
