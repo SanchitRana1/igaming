@@ -174,8 +174,8 @@ const HeaderWalletSection = ({ onDepositClick }) => {
                 onClick={handleClick}
               >
                 {/* {displayInFiat
-                ? `$ ${Number(formatCurrency((activeWallet?.amount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-                : formatCurrency(activeWallet?.amount)} */}
+                ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
+                : formatCurrency(activeWallet?.totalAmount)} */}
                 {displayInFiat ? (
                   fiatCurrencyDataLoading ? (
                     <CircularProgress size={16} sx={{ color: '#fff' }} />
