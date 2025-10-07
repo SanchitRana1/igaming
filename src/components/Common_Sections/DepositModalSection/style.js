@@ -17,9 +17,7 @@ const DepositModalWrapper = styled(Box)(({ theme }) => ({
             flexGrow: 1,
 
             '&.Mui-selected': {
-              '.label-text': {
-                color: theme.palette.oxfordBlue.main,
-              },
+              '--tab-btn-color': theme.palette.oxfordBlue.main,
             },
           },
 

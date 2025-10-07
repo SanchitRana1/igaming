@@ -60,6 +60,10 @@ const RewardDropdown = () => {
     handleClose();
     navigate('/rewards');
   };
+  const handleLeaderboardClick = () => {
+    handleClose();
+    navigate('/leaderboard');
+  };
 
   return (
     <Box className="rewards-dropdown-box">
@@ -81,9 +85,9 @@ const RewardDropdown = () => {
         anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         classCustomMenu="rewards-dropdown-menu"
       >
-        <MenuItem onClick={handleClose}>
+        <MenuItem onClick={handleLeaderboardClick}>
           {/* <RaceSection /> */}
-          <RaceSection customText="XP Leaderboard" />
+          <RaceSection customText="XP Leaderboard" buttonText="Live" />
         </MenuItem>
 
         {userBonusLoading ? (

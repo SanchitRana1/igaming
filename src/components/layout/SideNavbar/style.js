@@ -137,6 +137,9 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
                 height: theme.spacing(1),
                 objectFit: 'contain',
                 objectPosition: 'center',
+                filter:
+                  'brightness(0) saturate(100%) invert(90%) sepia(39%) saturate(1%) hue-rotate(193deg) brightness(107%) contrast(101%)',
+                transition: '500ms all ease-in-out',
               },
             },
 
@@ -160,14 +163,21 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               backgroundPosition: 'center !important',
             },
 
-            // '&:hover': {
-            //   '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
-            //   '--nav-link-color': 'var(--list-text-color-hover)',
-            // },
+            '&:hover': {
+              '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
+              '--nav-link-color': 'var(--list-text-color-hover)',
+            },
 
             '&.active': {
               '--list-item-box-bg-color': 'var(--list-bg-color-active)',
               '--nav-link-color': 'var(--list-text-color-active)',
+
+              '.icon-box': {
+                img: {
+                  filter:
+                    'brightness(0) saturate(100%) invert(10%) sepia(26%) saturate(4304%) hue-rotate(200deg) brightness(99%) contrast(106%)',
+                },
+              },
 
               '&.casino-sports-btn': {
                 backgroundImage: 'url("/assets/images/svg-images/btn-bg-img.svg") !important',
@@ -435,10 +445,6 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
         cursor: 'pointer',
         gap: theme.spacing(0.125),
       },
-      '.disabled': {
-        opacity: '0.6 !important',
-        cursor: 'not-allowed',
-      },
 
       '.search-field-wrapper': {
         width: '100%',
@@ -478,6 +484,11 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             },
           },
         },
+      },
+
+      '.disabled': {
+        opacity: '0.6 !important',
+        cursor: 'not-allowed',
       },
     },
   },
@@ -538,23 +549,6 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
     '.sidenavbar-wrap': {
       '.sidenavbar-header': {
         height: theme.layoutComponent.headerHeightSmall,
-      },
-    },
-  },
-
-  [theme.breakpoints.up('sm')]: {
-    '.sidenavbar-wrap': {
-      '.sidenavbar-body': {
-        '.list-item-box': {
-          '.list-item': {
-            '.nav-link': {
-              '&:hover': {
-                '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
-                '--nav-link-color': 'var(--list-text-color-hover)',
-              },
-            },
-          },
-        },
       },
     },
   },

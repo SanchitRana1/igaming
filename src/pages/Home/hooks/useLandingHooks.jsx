@@ -78,7 +78,9 @@ const useLandingHooks = (t) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        navigate(`/casino/play-game/${game?.gameSubCategoryId}/${game?.casinoGameId}`);
+        navigate(
+          `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gameSubCategoryId}/${game?.casinoGameId}`
+        );
       } else {
         if (toasterLock.current) {
           return;

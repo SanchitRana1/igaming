@@ -11,7 +11,7 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(localizedFormat);
 
-const bgImg = '/public/assets/images/stock-images/globalImage.png';
+const bgImg = '/assets/images/stock-images/globalImage.png';
 
 const ScoreCard = ({ matchDetails }) => {
   const parsedScore = typeof matchDetails?.score === 'string' ? JSON.parse(matchDetails?.score) : matchDetails?.score;

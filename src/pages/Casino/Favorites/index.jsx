@@ -94,7 +94,7 @@ const Favorites = () => {
                   ))}
                 </Box>
               ) : (
-                <DataNotFound label="No referred users found." />
+                <DataNotFound label="No Favorites" />
               )}
 
               {favGames?.length > 0 && (

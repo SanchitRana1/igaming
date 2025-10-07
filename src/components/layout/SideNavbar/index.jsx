@@ -291,7 +291,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               ) : null}
 
               <Box component="ul" className="list-item-box">
-                {sideNavBarContent.primaryLinkContent.map((link, idx) => (
+                {sideNavBarContent.primaryLinkContent(location).map((link, idx) => (
                   <Box component="li" className="list-item" key={`primaryLinkContent-${link.linkText}-${idx}`}>
                     {/* <NavLink to={link.route} className="nav-link"> */}
                     <Box
@@ -364,7 +364,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                               animate="visible"
                               exit="hidden"
                               variants={slideVariants}
-                              className="text"
+                              className="text fsvsdfvdf"
                             >
                               {category.label}
                             </motion.span>

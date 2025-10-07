@@ -189,6 +189,7 @@ const useBets = ({ betData }) => {
                               bet?.thumbnailUrl?.s3 ||
                               bet?.thumbnailUrl?.s2 ||
                               bet?.thumbnailUrl?.s1 ||
+                              bet?.thumbnailUrl ||
                               '/assets/images/stock-images/table-game-thumbanil.png'
                       }
                       alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}

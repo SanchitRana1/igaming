@@ -33,16 +33,25 @@ const sideNavBarContent = {
   // dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
   leaderboardIcon: { linkIcon: <RankingIcon />, linkText: 'Leaderboard', route: '/leaderboard' },
   racesIcon: { linkIcon: <RaceIcon />, linkText: 'Monthly Races', route: '/monthly-races' },
-  primaryLinkContent: [
-    { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
-    { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
-    { linkIcon: <RecentlyPlayedIcon />, linkText: 'Recently Played', route: '/casino/recents' },
-    // { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
-    // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
-    // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },
-    { linkIcon: <CrownVIPIcon />, linkText: 'VIP', route: '/vip' },
-    { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
-  ],
+  primaryLinkContent: (location) => {
+    const baseLinks = [
+      { linkIcon: <HomeIcon />, linkText: 'Home', route: '/' },
+      // { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
+      // { linkIcon: <RocketIcon />, linkText: 'Rewards', route: '/' },
+      // { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/casino' },
+      { linkIcon: <CrownVIPIcon />, linkText: 'VIP', route: '/vip' },
+      { linkIcon: <TrophyIcon />, linkText: 'Rewards', route: '/rewards' },
+    ];
+    if (!location?.pathname?.includes('/sportsbook')) {
+      baseLinks.splice(
+        1,
+        0,
+        { linkIcon: <HeartStrokeIcon />, linkText: 'Favorites', route: '/casino/favourites' },
+        { linkIcon: <RecentlyPlayedIcon />, linkText: 'Recently Played', route: '/casino/recents' }
+      );
+    }
+    return baseLinks;
+  },
 
   secondaryLinkContent: [
     // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },

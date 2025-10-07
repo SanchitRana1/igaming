@@ -215,14 +215,27 @@ function* getWalletWorker(action) {
         ...row,
         Currency: row?.Currency || row?.CurrencyNetwork,
       }));
+      const currentState = yield select((state) => state.user);
+      const currentActiveWallet = currentState.activeWallet;
 
       const { activeWallet, activeFiatWallet, fiatWallets, wallets } = getCryptoAndFiatWallets(updatedRows);
+
+      let finalActiveWallet = activeWallet;
+      if (currentActiveWallet && currentActiveWallet.Currency) {
+        const updatedActiveWallet = updatedRows.find(
+          (row) => row?.Currency?.code === currentActiveWallet.Currency.code
+        );
+        if (updatedActiveWallet) {
+          finalActiveWallet = updatedActiveWallet;
+        }
+      }
+
       yield put(
         getUserWalletsSuccess({
           isFiat: !!action.payload?.isFiat,
           wallets,
           fiatWallets,
-          activeWallet,
+          activeWallet: finalActiveWallet,
           activeFiatWallet,
         })
       );

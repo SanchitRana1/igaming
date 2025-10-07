@@ -142,9 +142,10 @@ function* fetchCampaignsWorker() {
     const response = yield getCampaignsService();
     if (response) {
       const campaignsData = response?.rows || [];
-      yield put(fetchCampaignsSuccess(campaignsData));
+      const commissionRate = response?.commissionRate || 0;
+      yield put(fetchCampaignsSuccess({ campaigns: campaignsData, commissionRate }));
     } else {
-      yield put(fetchCampaignsSuccess([]));
+      yield put(fetchCampaignsSuccess({ campaigns: [], commissionRate: 0 }));
     }
     if (response && Array.isArray(response.errors) && response.errors.length > 0) {
       yield put(fetchCampaignsFailure());

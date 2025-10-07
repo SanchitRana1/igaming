@@ -7,7 +7,7 @@ const imgPath = '/assets/images/stock-images/';
 
 const landingPageTextContent = {
   landingBannerContent: {
-    titleText: 'The Undisputed King of Online Betting',
+    titleText: 'The Most Rewarding Casino Experience',
     btnText: 'Claim Welcome Bonus',
     imgSrcCasino: `${imgPath}landing-banner-img-01.webp`,
     casinoIcon: <CasinoIcon />,
@@ -116,10 +116,10 @@ const landingPageTextContent = {
         scoreSubtext: 'Half Time',
         oddsList: [
           { text: 'Win A', value: 1.65 },
-          { text: 'Draw', value: 3.20 },
-          { text: 'Win B', value: 2.45 }
+          { text: 'Draw', value: 3.2 },
+          { text: 'Win B', value: 2.45 },
         ],
-        oddsMarketsCount: '+50'
+        oddsMarketsCount: '+50',
       },
       {
         id: 2,
@@ -132,10 +132,10 @@ const landingPageTextContent = {
         scoreSubtext: 'Half Time',
         oddsList: [
           { text: 'Win A', value: 1.65 },
-          { text: 'Draw', value: 3.20 },
-          { text: 'Win B', value: 2.45 }
+          { text: 'Draw', value: 3.2 },
+          { text: 'Win B', value: 2.45 },
         ],
-        oddsMarketsCount: '+12'
+        oddsMarketsCount: '+12',
       },
       {
         id: 3,
@@ -148,10 +148,10 @@ const landingPageTextContent = {
         scoreSubtext: 'Half Time',
         oddsList: [
           { text: 'Win A', value: 1.65 },
-          { text: 'Draw', value: 3.20 },
-          { text: 'Win B', value: 2.45 }
+          { text: 'Draw', value: 3.2 },
+          { text: 'Win B', value: 2.45 },
         ],
-        oddsMarketsCount: '+12'
+        oddsMarketsCount: '+12',
       },
       {
         id: 4,
@@ -164,10 +164,10 @@ const landingPageTextContent = {
         scoreSubtext: 'Half Time',
         oddsList: [
           { text: 'Win A', value: 1.65 },
-          { text: 'Draw', value: 3.20 },
-          { text: 'Win B', value: 2.45 }
+          { text: 'Draw', value: 3.2 },
+          { text: 'Win B', value: 2.45 },
         ],
-        oddsMarketsCount: '+50'
+        oddsMarketsCount: '+50',
       },
       {
         id: 5,
@@ -180,10 +180,10 @@ const landingPageTextContent = {
         scoreSubtext: 'Half Time',
         oddsList: [
           { text: 'Win A', value: 1.65 },
-          { text: 'Draw', value: 3.20 },
-          { text: 'Win B', value: 2.45 }
+          { text: 'Draw', value: 3.2 },
+          { text: 'Win B', value: 2.45 },
         ],
-        oddsMarketsCount: '+12'
+        oddsMarketsCount: '+12',
       },
       {
         id: 6,
@@ -196,13 +196,13 @@ const landingPageTextContent = {
         scoreSubtext: 'Half Time',
         oddsList: [
           { text: 'Win A', value: 1.65 },
-          { text: 'Draw', value: 3.20 },
-          { text: 'Win B', value: 2.45 }
+          { text: 'Draw', value: 3.2 },
+          { text: 'Win B', value: 2.45 },
         ],
-        oddsMarketsCount: '+12'
+        oddsMarketsCount: '+12',
       },
-    ]
-  }
+    ],
+  },
 };
 
 export default landingPageTextContent;
