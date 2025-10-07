@@ -297,7 +297,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
 
         '.list-box': {
           width: '100%',
-          maxHeight: theme.spacing(20),
+          maxHeight: theme.spacing(18),
           borderTop: `1px solid ${theme.palette.policeBlue.main}`,
           borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
           display: 'flex',
@@ -366,21 +366,81 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
         },
 
         '.currency-search-box': {
+          backgroundColor: theme.palette.oxfordBlue.main,
           padding: theme.spacing(0.5),
+          zIndex: 2,
+          position: 'sticky',
+          top: theme.spacing(0),
+          left: theme.spacing(0),
 
           '.custom-input-field-box': {
             width: '100%',
-            marginBottom: theme.spacing(0.5),
+            marginBottom: theme.spacing(0),
           },
         },
 
-        '.fiat-radio-box': {
+        '.bottom-box': {
           backgroundColor: theme.palette.indigoRainbow.main,
           display: 'flex',
           justifyContent: 'flex-start',
           alignItems: 'flex-start',
           flexDirection: 'column',
           zIndex: 1,
+          position: 'sticky',
+          left: theme.spacing(0),
+          bottom: theme.spacing(0),
+
+          '.bonus-balance-box': {
+            width: '100%',
+            minHeight: theme.spacing(2.25),
+            backgroundColor: 'transparent',
+            borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
+            borderRadius: theme.spacing(0),
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            gap: theme.spacing(0.75),
+            padding: theme.spacing(0.5, 0.625),
+            marginBottom: theme.spacing(0),
+
+            '.icon-box': {
+              width: theme.spacing(1),
+              minWidth: theme.spacing(1),
+              height: theme.spacing(1),
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              zIndex: 1,
+              padding: theme.spacing(0.5),
+              transition: '200ms all ease-in-out',
+
+              svg: {
+                width: 'inherit',
+                height: 'inherit',
+                fill: theme.palette.white.main,
+                transition: '200ms all ease-in-out',
+              },
+
+              img: {
+                width: 'inherit',
+                height: 'inherit',
+                objectFit: 'contain',
+                objectPosition: 'center',
+              },
+            },
+
+            '.MuiTypography-root': {
+              fontFamily: "'Lexend', serif",
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 500,
+              lineHeight: 1.2,
+
+              '&.label-text': {
+                fontWeight: 600,
+              },
+            },
+          },
 
           '.custom-input-field-box': {
             width: '100%',
@@ -396,6 +456,40 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               justifyContent: 'space-between',
               padding: theme.spacing(0, 0, 0, 1),
               margin: theme.spacing(0),
+            },
+          },
+        },
+
+        '.tabs-wrapper': {
+          '.tabs-box': {
+            '.tabs-nav-box': {
+              marginBottom: theme.spacing(0),
+              '.MuiTabs-root': {
+                backgroundColor: theme.palette.cetaceanBlue.main,
+                borderRadius: theme.spacing(0),
+
+                '.MuiButtonBase-root.MuiTab-root': {
+                  width: `calc(100% / 2 - ${theme.spacing(0.5)})`,
+                  borderRadius: theme.spacing(0.25),
+                  flexGrow: 1,
+
+                  '&.Mui-selected': {
+                    '--tab-btn-color': theme.palette.oxfordBlue.main,
+                  },
+                },
+
+                '.MuiTabs-scroller': {
+                  borderRadius: theme.spacing(0.25),
+
+                  '.MuiTabs-indicator': {
+                    height: '100%',
+                    background: 'none',
+                    backgroundColor: theme.palette.secondary.main,
+                    borderBottom: `3px solid ${theme.palette.secondary.main}`,
+                    borderRadius: theme.spacing(0.25),
+                  },
+                },
+              },
             },
           },
         },

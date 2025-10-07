@@ -8,6 +8,22 @@ import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import SearchIcon from '../../../../assets/icons/Search';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import WalletIcon from '../../../../assets/icons/Wallet';
+import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
+import CryptoIcon from '../../../../assets/icons/Crypto';
+import FiatIcon from '../../../../assets/icons/Fiat';
+
+const tabs = [
+  {
+    label: 'Crypto',
+    icon: <CryptoIcon />,
+    value: 0,
+  },
+  {
+    label: 'Fiat',
+    icon: <FiatIcon />,
+    value: 1,
+  },
+];
 
 const HeaderWalletSection = ({ onDepositClick }) => {
   const theme = useTheme();
@@ -24,8 +40,10 @@ const HeaderWalletSection = ({ onDepositClick }) => {
     fiatCurrencyDataLoading,
     formattedFiatCurrencyData,
   } = useWalletHooks();
+
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
+  const [selectedTab, setSelectedTab] = useState(0);
 
   const handleClick = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
@@ -39,6 +57,85 @@ const HeaderWalletSection = ({ onDepositClick }) => {
       setIsWideAmount(width > 56);
     }
   }, [activeWallet, displayInFiat]);
+
+  const handleTabChange = (event, newValue) => {
+    setSelectedTab(newValue);
+  };
+
+  const tabPanels = [
+    {
+      value: 0,
+      content: (
+        <>
+          <Box className="list-box">
+            {filteredWallets?.map((filteredWallet) => {
+              const wallet = filteredWallet?.id === activeWallet?.id ? activeWallet : filteredWallet;
+              let amount;
+
+              if (displayInFiat) {
+                if (fiatCurrencyDataLoading) {
+                  amount = <CircularProgress size={14} thickness={4} sx={{ ml: 1 }} />;
+                } else {
+                  const code = wallet?.Currency?.code;
+                  const rate = formattedFiatCurrencyData?.[code] || 0;
+                  const rawAmount = parseFloat(wallet?.totalAmount || '0');
+                  const converted = rate ? rawAmount * rate : 0;
+                  amount = `$ ${converted.toFixed(2)}`;
+                }
+              } else {
+                amount = Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
+              }
+
+              return (
+                <MenuItem
+                  key={wallet?.Currency?.code}
+                  onKeyDown={(e) => e.stopPropagation()}
+                  divider
+                  onClick={() => {
+                    handleCurrencyItem(wallet);
+                    handleClose();
+                  }}
+                  value={wallet?.Currency?.code}
+                  className="currency-item"
+                >
+                  <Box display="flex" gap={0.5} width="100%">
+                    <Box className="icon-box">
+                      {wallet?.Currency?.symbol ? (
+                        <img src={wallet?.Currency?.symbol} alt="currency-icon" />
+                      ) : (
+                        <img alt="" src="/assets/images/stock-images/dollar-yellow.svg" />
+                      )}
+                    </Box>
+                    <Typography className="currency-name">{wallet?.Currency?.code}</Typography>
+                    <Typography ml="auto">{amount}</Typography>
+                  </Box>
+                </MenuItem>
+              );
+            })}
+          </Box>
+
+          <Box className="bottom-box">
+            <Box className="bonus-balance-box">
+              <Typography className="label-text">Bonus Balance</Typography>
+              <Typography ml="auto">$500</Typography>
+            </Box>
+
+            <CustomTextField
+              inputType="switchField"
+              switchLabel="Display In Fiat"
+              labelPlacement="start"
+              onChange={handleFiatChange}
+              switchChecked={!!displayInFiat}
+            />
+          </Box>
+        </>
+      ),
+    },
+    {
+      value: 1,
+      content: <>Fiat Content</>,
+    },
+  ];
 
   return (
     <Box className="header-wallet-wrap">
@@ -62,9 +159,6 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               ref={walletAmountRef}
               onClick={handleClick}
             >
-              {/* {displayInFiat
-                ? `$ ${Number(formatCurrency((activeWallet?.totalAmount || 0) / (activeWallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-                : formatCurrency(activeWallet?.totalAmount)} */}
               {displayInFiat ? (
                 fiatCurrencyDataLoading ? (
                   <CircularProgress size={16} sx={{ color: '#fff' }} />
@@ -118,72 +212,17 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               />
             </Box>
 
-            <Box className="list-box">
-              {filteredWallets?.map((filteredWallet) => {
-                const wallet = filteredWallet?.id === activeWallet?.id ? activeWallet : filteredWallet;
-                // const amount = displayInFiat
-                //   ? `$ ${Number(formatCurrency((wallet?.totalAmount || 0) / (wallet?.Currency?.exchangeRate || 1))).toFixed(2)}`
-                //   : Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
-                let amount;
-                // if (displayInFiat) {
-                //   const code = wallet?.Currency?.code;
-                //   const rate = formattedFiatCurrencyData?.[code] || 0;
-                //   const rawAmount = parseFloat(wallet?.totalAmount || "0");
-                //   const converted = rate ? rawAmount * rate : 0;
-                //   amount = `$ ${converted.toFixed(2)}`;
-                // } else {
-                //   amount = Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
-                // }
-                if (displayInFiat) {
-                  if (fiatCurrencyDataLoading) {
-                    amount = <CircularProgress size={14} thickness={4} sx={{ ml: 1 }} />;
-                  } else {
-                    const code = wallet?.Currency?.code;
-                    const rate = formattedFiatCurrencyData?.[code] || 0;
-                    const rawAmount = parseFloat(wallet?.totalAmount || '0');
-                    const converted = rate ? rawAmount * rate : 0;
-                    amount = `$ ${converted.toFixed(2)}`;
-                  }
-                } else {
-                  amount = Number(formatCurrency(wallet?.totalAmount || 0)).toFixed(8);
-                }
-                return (
-                  <MenuItem
-                    key={wallet?.Currency?.code}
-                    onKeyDown={(e) => e.stopPropagation()}
-                    divider
-                    onClick={() => {
-                      handleCurrencyItem(wallet);
-                      handleClose();
-                    }}
-                    value={wallet?.Currency?.code}
-                    className="currency-item"
-                  >
-                    <Box display="flex" gap={0.5} width="100%">
-                      <Box className="icon-box">
-                        {wallet?.Currency?.symbol ? (
-                          <img src={wallet?.Currency?.symbol} alt="currency-icon" />
-                        ) : (
-                          <img alt="" src="/assets/images/stock-images/dollar-yellow.svg" />
-                        )}
-                      </Box>
-                      <Typography className="currency-name">{wallet?.Currency?.code}</Typography>
-                      <Typography ml="auto">{amount}</Typography>
-                    </Box>
-                  </MenuItem>
-                );
-              })}
-            </Box>
-
-            <Box className="fiat-radio-box">
-              <CustomTextField
-                inputType="switchField"
-                switchLabel="Display In Fiat"
-                labelPlacement="start"
-                onChange={handleFiatChange}
-                switchChecked={!!displayInFiat}
-              />
-            </Box>
+            <CustomTabs
+              tabs={tabs}
+              tabPanels={tabPanels}
+              useButtonTabs
+              value={selectedTab}
+              onChange={handleTabChange}
+              scrollButtons={false}
+              allowScrollButtonsMobile
+              orientation="horizontal"
+              variant="scrollable"
+            />
           </CustomMenu>
         </Box>
       )}

@@ -364,7 +364,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                               animate="visible"
                               exit="hidden"
                               variants={slideVariants}
-                              className="text"
+                              className="text fsvsdfvdf"
                             >
                               {category.label}
                             </motion.span>
