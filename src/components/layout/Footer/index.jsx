@@ -30,12 +30,6 @@ const Footer = () => {
   } = useLanguageSelectorHooks();
   const { oddFormatesOptions, formatorChangeHandler, selectedOddFormate } = useOddFormatorSelectorHooks();
 
-  console.log(
-    'selectedOddFormate',
-    selectedOddFormate,
-    oddFormatesOptions,
-    oddFormatesOptions?.find((info) => info.value === selectedOddFormate)
-  );
   return (
     <FooterWrapper theme={theme} className="footer-wrapper">
       <Box className="footer-section">

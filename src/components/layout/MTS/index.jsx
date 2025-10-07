@@ -26,8 +26,6 @@ const MtsToast = () => {
       const decompressedData = await decodeSocketData(data);
       const connection = decompressedData?.data?.online;
       dispatch(setConnectionStatus(connection));
-      console.log('decompressedData:', decompressedData);
-      console.log('Feed Status:', connection);
       if (!connection) {
         dispatch(disableBets());
       }

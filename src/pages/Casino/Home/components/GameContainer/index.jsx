@@ -41,7 +41,7 @@ const GameContainer = () => {
   //   const location = useLocation();
   // const theme = useTheme();
   const { handleFavouriteGame, onGamePlayRedirect, isLoggedIn } = useLandingHooks();
-  const { gameId, subCategoryId } = useParams();
+  const { gameId, subCategoryId, provider } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   // const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -98,7 +98,6 @@ const GameContainer = () => {
       );
     }
   }, [userInfo?.id, dispatch, casinoGames?.count]);
-
   const BetskiOriginalGames = useMemo(
     () =>
       casinoGames?.rows
@@ -117,7 +116,7 @@ const GameContainer = () => {
           setNowPlayingGame(subcategory?.CasinoGames.filter((game) => game?.casinoGameId === Number(gameId)));
           return {
             ...subcategory,
-            name: { en: Number(subCategoryId) === 53 ? `More from ${subcategory?.name?.en}` : 'Recommended' },
+            name: { en: provider === 'betskiOriginals' ? `More from ${subcategory?.name?.en}` : 'Recommended' },
             subCategory: subcategory?.name,
             icon,
             CasinoGames: (subcategory?.CasinoGames || []).filter((game) => game?.casinoGameId !== Number(gameId)),
@@ -130,7 +129,7 @@ const GameContainer = () => {
     setShowConfirm(false);
     if (activeWallet?.Currency?.code) {
       setIframeLoaded(false);
-      if (subCategoryId === 'betskiOriginals') {
+      if (provider === 'betskiOriginals') {
         dispatch(
           launchGameStart({
             currencyId: activeWallet?.Currency?.id || '1',
@@ -160,7 +159,7 @@ const GameContainer = () => {
   }, [userInfo, activeWallet]);
 
   useEffect(() => {
-    if (gameId && RESTRICTED_PROVIDERS.includes(Number(subCategoryId) || 0)) {
+    if (gameId && RESTRICTED_PROVIDERS.includes(provider)) {
       if (activeWallet?.totalAmount <= 0 && activeWallet?.amount <= 0) {
         openErrorToaster({ message: 'Insufficient balance' });
         navigate(-1);
@@ -171,7 +170,7 @@ const GameContainer = () => {
       setShowConfirm(true);
     }
     // return () => dispatch(resetLaunchUrlData())
-  }, [activeWallet?.Currency?.code, gameId, subCategoryId]);
+  }, [activeWallet?.Currency?.code, gameId, provider]);
 
   const handleGamePlay = (mode) => {
     if (gameId && activeWallet?.totalAmount <= 0 && activeWallet?.amount <= 0 && !mode) {
@@ -237,7 +236,7 @@ const GameContainer = () => {
       }
     };
 
-    if (subCategoryId === 'betskiOriginals' && !isFullScreen) {
+    if (provider === 'betskiOriginals' && !isFullScreen) {
       window.addEventListener('message', handleMessage);
     } else {
       element.style.minHeight = 'calc(100vh - 130px)';
@@ -247,7 +246,7 @@ const GameContainer = () => {
     return () => {
       window.removeEventListener('message', handleMessage);
     };
-  }, [subCategoryId, isFullScreen]);
+  }, [provider, isFullScreen]);
 
   //   useEffect(() => {
   //     if (insufficientBalance) {
@@ -288,7 +287,7 @@ const GameContainer = () => {
               style={{
                 display: iframeLoaded ? 'block' : 'none',
                 border: 'none',
-                height: subCategoryId === 'betskiOriginals' && !isFullScreen ? iframeHeigth : '100%',
+                height: provider === 'betskiOriginals' && !isFullScreen ? iframeHeigth : '100%',
               }}
               onLoad={() => setIframeLoaded(true)}
             />
@@ -336,12 +335,12 @@ const GameContainer = () => {
                   <CurrencyDropdown
                     buttonType="tertiary"
                     menuItems={
-                      subCategoryId === 'softswiss'
+                      provider === 'softswiss'
                         ? currencyOptions?.filter((item) => item.value === 'USD')
                         : currencyOptions
                     }
                     defaultSelected={
-                      subCategoryId === 'softswiss'
+                      provider === 'softswiss'
                         ? currencyOptions?.find((item) => item.value === 'USD')
                         : currencyOptions?.find((item) => item.value === activeWallet?.Currency?.code)
                     }

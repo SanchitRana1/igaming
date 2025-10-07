@@ -53,10 +53,10 @@ const useFetchGames = (t) => {
   // Handle game play navigation
   const onGamePlayRedirect = useCallback(
     (game) => {
-      // eslint-disable-next-line no-debugger
-      debugger;
       if (isLoggedIn) {
-        navigate(`/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.casinoGameId}`);
+        navigate(
+          `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gameSubCategoryId}/${game?.casinoGameId}`
+        );
       } else {
         openErrorToaster({ message: 'loginFirstPlay' });
       }

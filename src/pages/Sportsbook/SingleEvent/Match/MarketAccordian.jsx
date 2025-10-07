@@ -29,9 +29,12 @@ const MarketAccordian = ({
   const [gridView, setGridView] = React.useState(false);
   const [sliderView, setSliderView] = React.useState(false);
   const [selectView, setSelectView] = React.useState(false);
-  const hasTotal = specifier?.some((item) => item.name === 'total' || item.name === 'hcp') || false;
-  const hasScore = specifier?.some((item) => item.name === 'variant') || false;
-  const hasSelect = specifier?.some((item) => item.name === 'select') || false;
+  const arrSpecifier = typeof specifier === 'string' ? JSON.parse(specifier || '[]') : specifier || [];
+
+  const hasTotal = arrSpecifier?.some((item) => item.name === 'total' || item.name === 'hcp') || false;
+  const hasScore = arrSpecifier?.some((item) => item.name === 'variant') || false;
+  const hasSelect = arrSpecifier?.some((item) => item.name === 'select') || false;
+
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
   };
