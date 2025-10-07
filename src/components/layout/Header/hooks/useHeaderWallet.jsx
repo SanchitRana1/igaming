@@ -68,7 +68,7 @@ const useWalletHooks = () => {
             toggleModal: false,
           })
         );
-        dispatch(updateWalletBalance(Number(walletData[0]?.totalAmount).toFixed(9)));
+        dispatch(updateWalletBalance(Number(walletData[0]?.amount).toFixed(9)));
         setLocalStorage('activeWallet', walletData[0]);
         dispatch(updateActiveWallet(walletData[0]));
       }
@@ -83,7 +83,7 @@ const useWalletHooks = () => {
     setSearchTerm(e.target.value);
     if (e.target.value) {
       const wallets = userWallets
-        ?.filter((wallet) => !nonZeroDisplay || wallet?.totalAmount > 0)
+        ?.filter((wallet) => !nonZeroDisplay || wallet?.amount > 0)
         ?.filter((wallet) => wallet.Currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
       setFilteredWallets(wallets);
     } else {
@@ -110,7 +110,7 @@ const useWalletHooks = () => {
 
   const handleNonZeroDisplay = (e) => {
     const wallets = userWallets
-      ?.filter((wallet) => !e?.target?.checked || wallet?.totalAmount > 0)
+      ?.filter((wallet) => !e?.target?.checked || wallet?.amount > 0)
       ?.filter((wallet) => wallet.Currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
     setFilteredWallets(wallets);
 
@@ -121,7 +121,7 @@ const useWalletHooks = () => {
       title: item?.Currency?.name,
       value: item?.Currency?.code,
       icon: item?.Currency?.symbol,
-      amount: Number(item?.totalAmount).toFixed(2),
+      amount: Number(item?.amount).toFixed(2),
     })) || [];
 
   // useEffect(() => {

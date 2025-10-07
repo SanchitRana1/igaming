@@ -22,7 +22,7 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
     { label: 'Withdraw', value: 4 },
     { label: 'SportsBook', value: 0 },
     { label: 'Casino', value: 'casino' },
-    { label: 'Bonus', value: 5 },
+    { label: 'Bonus', value: 23 },
   ];
 
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
@@ -97,7 +97,7 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
     if (activeTab === 2) transactionTypeOption = [...sportsbookOptionList];
     if (activeTab === 3 || activeTab === 4) transactionTypeOption = [...depositOptionList];
     if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
-    if (activeTab === 5) transactionTypeOption = [...bonusOptionList];
+    if (activeTab === 23) transactionTypeOption = [...bonusOptionList];
     return transactionTypeOption.map((item) => ({ ...item, label: item.label }));
   }, [activeTab]);
 

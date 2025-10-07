@@ -26,6 +26,7 @@ const initialState = {
   fetchCampaignsSuccess: false,
   fetchCampaignsError: false,
   campaigns: [],
+  commissionRate: 0,
   fetchReferredUsersLoading: false,
   fetchReferredUsersSuccess: false,
   fetchReferredUsersError: false,
@@ -135,13 +136,15 @@ const affiliateSlice = createSlice({
       state.fetchCampaignsError = false;
     },
     fetchCampaignsSuccess: (state, action) => {
-      state.campaigns = action?.payload || [];
+      state.campaigns = action?.payload?.campaigns || [];
+      state.commissionRate = action?.payload?.commissionRate || 0;
       state.fetchCampaignsLoading = false;
       state.fetchCampaignsSuccess = true;
       state.fetchCampaignsError = false;
     },
     fetchCampaignsFailure: (state) => {
       state.campaigns = initialState.campaigns;
+      state.commissionRate = initialState.commissionRate;
       state.fetchCampaignsLoading = false;
       state.fetchCampaignsSuccess = false;
       state.fetchCampaignsError = true;

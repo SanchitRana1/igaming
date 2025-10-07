@@ -9,8 +9,9 @@ import {
   claimBonusFailure,
   claimBonusSuccess,
 } from './bonus.redux';
+import { getUserWalletsStart } from '../user/user.redux';
 import notify from '../../helpers/notify.helpers';
-import { claimBonusService, getAllBonuses } from '../../network/services/bonus.service';
+import { claimBonusService, getUserBonusService } from '../../network/services/bonus.service';
 
 function* bonusWatcher() {
   yield takeEvery(getBonusesStart.type, getListWorker);
@@ -19,7 +20,7 @@ function* bonusWatcher() {
 
 function* getListWorker(action) {
   try {
-    const data = yield getAllBonuses(action.payload);
+    const data = yield getUserBonusService(action.payload);
     if (data) {
       yield put(
         getBonusesSuccess({
@@ -43,6 +44,7 @@ function* claimWorker(action) {
     const data = yield claimBonusService(action.payload);
     if (data) {
       yield put(claimBonusSuccess());
+      yield put(getUserWalletsStart());
       yield delay(1000);
       yield put(getBonusesStart());
     }

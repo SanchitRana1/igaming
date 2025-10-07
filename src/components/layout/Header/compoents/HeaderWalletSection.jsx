@@ -72,7 +72,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
         ?.map((walletData) => {
           const wallet = walletData?.id === activeWallet?.id ? activeWallet : walletData;
           const code = wallet?.Currency?.code;
-          const rawAmount = parseFloat(wallet?.totalAmount || '0');
+          const rawAmount = parseFloat(wallet?.amount || '0');
 
           let amount;
 
@@ -183,13 +183,13 @@ const HeaderWalletSection = ({ onDepositClick }) => {
                     (() => {
                       const code = activeWallet?.Currency?.code;
                       const rate = formattedFiatCurrencyData?.[code] || 0;
-                      const amount = parseFloat(activeWallet?.totalAmount || '0');
+                      const amount = parseFloat(activeWallet?.amount || '0');
                       const converted = amount * rate;
                       return `$ ${converted.toFixed(2)}`;
                     })()
                   )
                 ) : (
-                  formatCurrency(activeWallet?.totalAmount)
+                  formatCurrency(activeWallet?.amount)
                 )}
               </Typography>
               <ChevronDownIcon className="dropdown-icon" />

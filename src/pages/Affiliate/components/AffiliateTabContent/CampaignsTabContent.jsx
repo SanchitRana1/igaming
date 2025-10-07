@@ -13,7 +13,7 @@ const CampaignsTabContent = () => {
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
 
   const [expanded, setExpanded] = useState(null); // Track which panel is open
-  const { campaigns, fetchCampaignsLoading } = useSelector((state) => state.affiliate);
+  const { campaigns, fetchCampaignsLoading, commissionRate } = useSelector((state) => state.affiliate);
   const { isLoggedIn } = useSelector((state) => state.auth);
 
   const handleChange = (panelId) => (event, isExpanded) => {
@@ -106,7 +106,7 @@ const CampaignsTabContent = () => {
                 <Box className="campaigns-content-box">
                   <Box className="text-box">
                     <Typography className="label-text">Commission Rate</Typography>
-                    <Typography className="text">{campaign.commissionRate || '10%'}</Typography>
+                    <Typography className="text">{commissionRate ? `${commissionRate}%` : '33%'}</Typography>
                   </Box>
                 </Box>
 

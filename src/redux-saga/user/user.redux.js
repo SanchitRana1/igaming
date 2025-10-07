@@ -6,7 +6,7 @@ import { compareInString } from '../../helpers/helper';
 import { getLocalLanguage, setLocalLanguage } from '../../helpers/cookie.helpers';
 import { defaultLanguage, languageOptions } from '../../components/layout/LanguageSelector/constant';
 import i18n from '../../translation/index';
-import { getLocalStorage, setLocalStorage } from '../../utils/storage';
+import { getLocalStorage } from '../../utils/storage';
 
 const initialState = {
   loading: false,
@@ -93,13 +93,14 @@ const userSlice = createSlice({
         compareInString(curr?.Currency?.id, action.payload?.currencyId)
       );
       if (state.activeWallet?.Currency?.id === Number(action?.payload?.currencyId)) {
+        state.activeWallet.amount = action.payload?.balance || action.payload?.amount || action.payload?.totalBalance;
         state.activeWallet.totalAmount =
           action.payload?.balance || action.payload?.amount || action.payload?.totalBalance;
-        setLocalStorage('activeWallet', state.activeWallet);
       }
       if (activeWalletIndex !== -1) {
         state.userWallets[activeWalletIndex] = {
           ...state.userWallets[activeWalletIndex],
+          amount: action.payload?.balance || action.payload?.amount || action.payload?.totalBalance,
           totalAmount: action.payload?.balance || action.payload?.amount || action.payload?.totalBalance,
         };
       }
@@ -206,10 +207,22 @@ const userSlice = createSlice({
         state.fiatWallets = action.payload?.fiatWallets || initialState.fiatWallets;
         state.activeFiatWallet = action.payload?.activeFiatWallet || initialState.activeFiatWallet;
       } else {
-        state.userWallets =
+        const newWallets =
           [...(action.payload?.wallets || []), ...(action.payload?.fiatWallets || [])] || initialState.userWallets;
+        state.userWallets = newWallets;
         state.fiatWallets = action.payload?.fiatWallets || initialState.fiatWallets;
-        state.activeWallet = action.payload?.activeWallet || initialState.activeWallet;
+        const incomingActiveWallet = action.payload?.activeWallet;
+        if (incomingActiveWallet) {
+          state.activeWallet = incomingActiveWallet;
+        } else if (state.activeWallet && state.activeWallet.Currency) {
+          const updatedActiveWallet = newWallets.find(
+            (wallet) => wallet?.Currency?.code === state.activeWallet.Currency.code
+          );
+          if (updatedActiveWallet) {
+            state.activeWallet = updatedActiveWallet;
+          }
+        }
+
         state.activeFiatWallet = action.payload?.activeFiatWallet || initialState.activeFiatWallet;
         // state.walletAmount = convertCurrency({
         //   displayInFiat: state.displayInFiat,
