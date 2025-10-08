@@ -10,13 +10,13 @@ const useTransactions = () => {
   const { t } = useTranslation();
   const linkTabs = isLoggedIn
     ? [
-        { label: t('bets'), value: 0, key: '' },
+        { label: t('casinoBets'), value: 0, key: '' },
         { label: t('highRollers'), value: 1, key: 'highrollerBets' },
         { label: t('leaderboard'), value: 2, key: 'luckyBets' },
         { label: t('myBets'), value: 3, key: 'myBets' },
       ]
     : [
-        { label: t('bets'), value: 0, key: '' },
+        { label: t('casinoBets'), value: 0, key: '' },
         { label: t('highRollers'), value: 1, key: 'highrollerBets' },
         { label: t('leaderboard'), value: 2, key: 'luckyBets' },
       ];

@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import MenuDotIcon from '../../../../assets/icons/Menu-Dot';
@@ -55,6 +56,7 @@ const MyBetsCard = ({
   // confirmCashout,
   confirmCashoutSlipId,
 }) => {
+  const { t } = useTranslation();
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const navigate = useNavigate();
   const handleMatchRedirect = (bet) => {
@@ -79,7 +81,7 @@ const MyBetsCard = ({
         )}
         {transaction?.Bets?.some((bet) => bet?.outcome?.isLive) && (
           <Typography component="span" className="live-label">
-            Live
+            {t('live')}
           </Typography>
         )}
         <Typography variant="h5" className="heading-text">
@@ -111,7 +113,8 @@ const MyBetsCard = ({
                     <DotCircleIcon />
                   </Box>
                   <Typography variant="h5" className="team-name">
-                    {bet?.homeTeam?.teamName?.[i18n?.language] || ''}- {bet?.awayTeam?.teamName?.[i18n?.language] || ''}
+                    {bet?.homeTeam?.teamName?.[i18n?.language] || bet?.homeTeam?.teamName?.en}-{' '}
+                    {bet?.awayTeam?.teamName?.[i18n?.language] || bet?.awayTeam?.teamName?.en || ''}
                   </Typography>
                 </Box>
 
@@ -121,8 +124,8 @@ const MyBetsCard = ({
 
                 <Typography variant="h6" className="winner-text">
                   {formatMarketName(
-                    bet?.Market?.marketName?.[i18n.language],
-                    bet?.Market?.specifier[0],
+                    bet?.Market?.marketName?.en,
+                    bet?.Market?.specifier?.[0],
                     bet?.outcome?.specialBetValue,
                     [
                       { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
@@ -136,7 +139,8 @@ const MyBetsCard = ({
                     <CircleCheckIcon />
                   </Box>
                   <Typography variant="h5" className="winner-team-name">
-                    {bet?.homeTeam?.teamName?.[i18n?.language] || ''}, {bet?.awayTeam?.teamName?.[i18n?.language] || ''}
+                    {bet?.homeTeam?.teamName?.[i18n?.language] || bet?.homeTeam?.teamName?.en || ''},{' '}
+                    {bet?.awayTeam?.teamName?.[i18n?.language] || bet?.awayTeam?.teamName?.en || ''}
                   </Typography>
 
                   <Typography variant="h5" className="winner-odds-text">
@@ -157,7 +161,7 @@ const MyBetsCard = ({
         <Box className="cashout-list-text-wrap">
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              Odds
+              {t('bets.odds')}
             </Typography>
             <Typography component="span" className="text-right odds-text">
               {oddsConverter(transaction?.multiPrice, selectedOddFormate)}
@@ -166,7 +170,7 @@ const MyBetsCard = ({
 
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              Stake
+              {t('bets.stake')}
             </Typography>
             <Typography component="span" className="text-right">
               {transaction?.stake}
@@ -179,7 +183,7 @@ const MyBetsCard = ({
 
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              Payout
+              {t('bets.payout')}
             </Typography>
             <Typography component="span" className="text-right text-highlight">
               {/* {transaction.possibleWinAmount} */}

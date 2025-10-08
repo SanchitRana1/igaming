@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import Match from './Match';
 // import MatchLoaderCard from './MatchLoaderCard';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
@@ -12,6 +13,7 @@ import {
 
 const Matches = ({ matches = [], filterType, isLive }) => {
   // const isMobile = useMediaQuery('(max-width: 767px)');
+  const { t, i18n } = useTranslation();
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
     matches.forEach((match) => {
@@ -31,7 +33,7 @@ const Matches = ({ matches = [], filterType, isLive }) => {
   };
 
   const handleMoreMatchesClick = (tournamentId) => {
-    const tournament = matches.find((t) => t.tournamentId === tournamentId);
+    const tournament = matches.find((match) => match.tournamentId === tournamentId);
     const matchPage = tournament?.matchPage ? Number(tournament?.matchPage) + 1 : 2;
     if (isLive) {
       dispatch(getLiveTournamentMatchesStart({ isLive: true, tournamentId, matchPage }));
@@ -61,9 +63,15 @@ const Matches = ({ matches = [], filterType, isLive }) => {
                     panelId={panelId}
                     expanded={!expandedPanels[panelId]}
                     onChange={() => handleToggle(panelId)}
-                    titleText={match?.tournamentName?.en === 'LaLiga' ? 'La Liga' : match?.tournamentName?.en}
+                    titleText={
+                      match?.tournamentName?.[i18n?.language] === 'LaLiga'
+                        ? t('Laliga')
+                        : match?.tournamentName?.[i18n?.language] || match?.tournamentName?.en
+                    }
                     accordionContent={
                       <Match
+                        t={t}
+                        i18n={i18n}
                         filterType={filterType}
                         handleLoadMoreClick={() => {
                           handleMoreMatchesClick(match?.tournamentId);

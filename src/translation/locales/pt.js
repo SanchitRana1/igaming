@@ -429,7 +429,10 @@ const pt = {
   BETS_PLACED_FAILED: 'Falha ao realizar apostas',
   BETS_PLACED_FAILED_MSG: 'Falha ao realizar apostas. Tente novamente mais tarde.',
   BETS_PLACED_SUCCESS_MSG: 'Apostas realizadas com sucesso. Você pode ver suas apostas na seção Minhas Apostas.',
-
+  settled: 'Settled',
+  noBetsAvailable: 'No Bets Available',
+  noMarketFound: 'No Market Found',
+  betsV: 'Bets',
   // languages
   myBets: 'Minhas Apostas',
   transactions: 'Transações',
@@ -446,6 +449,7 @@ const pt = {
   copyFailed: 'Falha ao copiar',
   betIdCopied: 'ID da aposta copiado',
   betslipIdCopied: 'ID do cupom de aposta copiado',
+  mybets: 'My Bets',
 
   // UI Elements
   selectOption: 'Selecionar Opção',
@@ -585,13 +589,13 @@ const pt = {
   // Casino changes
   lobby: 'Lobby',
   provider: 'Provedores',
-  bets: 'Apostas',
+  casinoBets: 'Apostas',
   highRollers: 'Grandes Apostadores',
   leaderboard: 'Classificação',
   luckyBets: 'Apostas da Sorte',
   loadMore: 'Carregar Mais',
   displayingGames: 'Exibindo {{count}} de {{totalCount}} jogos',
-  betDetails: 'Detalhes da Aposta',
+  // betDetails: 'Detalhes da Aposta',
   betId: 'ID da Aposta',
   game: 'Jogo',
   payout: 'Pagamento',
@@ -628,6 +632,62 @@ const pt = {
   mostPopular: 'Mais Popular',
   noDescriptionAvailable: 'Nenhuma descrição disponível.',
   edge: 'Edge',
+
+  // sportsbook
+
+  betDetails: {
+    title: 'Detalhes da Aposta',
+    copySuccess: 'ID da Aposta copiado',
+    copyError: 'Falha ao copiar',
+    stake: 'Valor Apostado',
+    totalOdds: 'Odd Total',
+    payout: 'Ganho',
+    odds: 'Odds',
+    estPayout: 'Ganho Estimado',
+    betExists: 'Esta aposta já está no seu talão',
+    addBetButton: 'Adicionar 1 aposta ao meu Talão',
+  },
+  bets: {
+    multiple: 'Múltipla',
+    vs: 'vs',
+    match: 'Jogo',
+    username: 'Nome de Utilizador',
+    stake: 'Valor Apostado',
+    currency: 'Moeda',
+    odds: 'Odds',
+    placedAt: 'Data da Aposta',
+    possibleWin: 'Ganho Possível',
+    userProfile: 'Perfil do Utilizador',
+    viewProfile: 'Ver Perfil',
+    player: 'Jogador',
+    payout: 'Ganho',
+    time: 'Hora',
+  },
+  transactionsPage: {
+    latestBets: 'Apostas Recentes',
+    highRollers: 'Grandes Apostadores',
+    myBets: 'As Minhas Apostas',
+    weeklyRace: 'Corrida Semanal',
+  },
+  tournamentName: {
+    'UEFA Champions League': 'Liga dos Campeões da UEFA',
+    'UEFA Europa League': 'Liga Europa da UEFA',
+    'UEFA Europa Conference League': 'Liga Conferência da UEFA',
+    'FIFA World Cup': 'Campeonato do Mundo da FIFA',
+    LaLiga: 'La Liga',
+  },
+  tabs: {
+    lobby: 'Lobby',
+    myBets: 'As Minhas Apostas',
+    startingSoon: 'A Começar Brevemente',
+    search: {
+      placeholder: 'Procurar jogos...',
+    },
+  },
+  promoBanner: {
+    title: 'Promoções Especiais',
+    subtitle: 'Não perca as nossas últimas ofertas!',
+  },
 };
 
 export default pt;

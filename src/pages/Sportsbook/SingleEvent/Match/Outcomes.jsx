@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import i18next from 'i18next';
+import { useTranslation } from 'react-i18next';
 import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { getTypeEn } from '../../../../helpers/sportsBookHelper';
@@ -26,7 +27,7 @@ const Outcomes = ({
 }) => {
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
-
+  const { t } = useTranslation();
   const flatOutcomes = outcomes?.flat() || [];
 
   const uniqueNames = [
@@ -34,8 +35,10 @@ const Outcomes = ({
       market.outcome.map((item) => {
         let outcomeName = getTypeEn(item?.type) || '';
         const firstWord = outcomeName.split(' ')[0];
-        const competitor1 = teamName?.[0]?.team?.teamName?.[i18next.language] || firstWord;
-        const competitor2 = teamName?.[1]?.team?.teamName?.[i18next.language] || firstWord;
+        const competitor1 =
+          teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || firstWord;
+        const competitor2 =
+          teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || firstWord;
         outcomeName = outcomeName.replaceAll('{$competitor1}', competitor1);
         outcomeName = outcomeName.replaceAll('{$competitor2}', competitor2);
         return outcomeName;
@@ -197,7 +200,7 @@ const Outcomes = ({
               ))
             : Array.from({ length: 2 }).map((_, i) => (
                 <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
-                  Suspended
+                  {t('suspended')}
                 </CustomButton>
               ))
           : filteredOutcomes.length > 0
@@ -218,7 +221,7 @@ const Outcomes = ({
               ))
             : Array.from({ length: 2 }).map((_, i) => (
                 <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
-                  Suspended
+                  {t('suspended')}
                 </CustomButton>
               ))}
       </Box>

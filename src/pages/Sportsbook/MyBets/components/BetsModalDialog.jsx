@@ -41,7 +41,7 @@ const BetsModalDialog = ({ transaction }) => {
           <Box className="text-wrap icon">
             <img src={transaction?.Bets[0]?.Sport?.iconUrl} alt="Currency" />{' '}
             <Typography variant="h6" className="bet-type-text">
-              {transaction?.Bets[0]?.Sport?.sportName?.[i18next.language]}
+              {transaction?.Bets[0]?.Sport?.sportName?.[i18next.language] || transaction?.Bets[0]?.Sport?.sportName?.en}
             </Typography>
           </Box>
           <Typography variant="h6" className="date-time-text">

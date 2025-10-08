@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   closeEventsSocket,
   getLiveMatchesStart,
@@ -9,7 +10,6 @@ import {
 } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
-import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
@@ -22,6 +22,8 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 
 const LiveMatches = ({ matchesRef, searchText }) => {
   const dispatch = useDispatch();
+  const { t, i18n } = useTranslation();
+
   const { sportId } = useParams();
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const isLiveMatches = useSelector((state) => state.sportsbook.setting.isLiveMatches);
@@ -98,7 +100,7 @@ const LiveMatches = ({ matchesRef, searchText }) => {
               <DiamondIcon />
             </Box>
             <Typography variant="h2" className="heading-text">
-              Live
+              {t('live')}
             </Typography>
           </Box>
           <Box className="heading-btn-box">
@@ -141,7 +143,7 @@ const LiveMatches = ({ matchesRef, searchText }) => {
                   onClick={handleViewAllPage}
                   disabled={liveMatchesCurrentPage >= liveMatchesTotalPage}
                 >
-                  Load More
+                  {t('loadMore')}
                 </CustomButton>
               ) : null
             ) : (

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useMediaQuery, useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import useBets from '../hooks/useBets';
 import BetDetailModal from './BetDetailsModal';
@@ -12,19 +13,22 @@ const getInitials = (name) =>
     .map((word) => word[0]?.toUpperCase())
     .join('');
 
-const transformSimpleBets = (betslipList, isMobile) =>
+const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
   betslipList.map((betslip) => {
     const { User, stake, createdAt, Bets, betType, Currency, possibleWinAmount } = betslip;
 
     const isMultiple = betType === 2;
     const totalPrice = Bets?.reduce((acc, b) => acc + (b?.price || 1), 0);
 
+    const homeName = Bets[0]?.homeTeam?.teamName?.[i18n?.language] || Bets[0]?.homeTeam?.teamName?.en || '';
+    const awayName = Bets[0]?.awayTeam?.teamName?.[i18n?.language] || Bets[0]?.awayTeam?.teamName?.en || '';
+
     return {
       matchName: isMultiple
-        ? 'Multiple'
+        ? t('bets.multiple')
         : isMobile
-          ? `${getInitials(Bets[0]?.homeTeam?.teamName?.en || '')} vs ${getInitials(Bets[0]?.awayTeam?.teamName?.en)}`
-          : `${Bets[0]?.homeTeam?.teamName?.en || ''} vs ${Bets[0]?.awayTeam?.teamName?.en || ''}`,
+          ? `${getInitials(homeName)} ${t('bets.vs')} ${getInitials(awayName)}`
+          : `${homeName} ${t('bets.vs')} ${awayName}`,
       username: User?.userName || '',
       stake,
       Currency,
@@ -38,15 +42,16 @@ const transformSimpleBets = (betslipList, isMobile) =>
   });
 
 const BetTabContent = ({ bets }) => {
+  const { t, i18n } = useTranslation();
   const { loading } = useSelector((state) => state.sportsbook.sportsBets);
   const [selectedBet, setSelectedBet] = useState(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const transformed = useMemo(() => transformSimpleBets(bets, isMobile), [bets]);
+  const transformed = useMemo(() => transformSimpleBets(bets, isMobile, t, i18n), [bets, t, isMobile, i18n]);
   const [selectedProfileUser, setSelectedProfileUser] = useState(null);
 
-  const { columns, data } = useBets({ betData: transformed });
+  const { columns, data } = useBets({ betData: transformed, t });
   const [isProfileOpen, setProfileOpen] = useState(false);
   const handleClose = () => setProfileOpen(false);
   const { isLoggedIn } = useSelector((state) => state?.auth);
@@ -76,6 +81,7 @@ const BetTabContent = ({ bets }) => {
           betSlipId={selectedBet?.fullData?.Bets?.[0]?.betslipId}
         />
       )}
+
       <UserProfileModal open={isProfileOpen} onClose={handleClose} userId={selectedProfileUser?.fullData?.User?.id} />
     </>
   );

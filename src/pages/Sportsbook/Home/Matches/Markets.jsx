@@ -7,7 +7,7 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import LockIcon from '../../../../assets/icons/Lock';
 
 const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatchId, isHome }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
   // const { is2Column } = checkIs2Column(market?.matchMarket?.specifier);
@@ -20,7 +20,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
         <Box className="odds-market-name-box">
           <Divider />
           <Typography variant="h6" className="odds-market-name">
-            {market?.matchMarket?.marketName?.en}
+            {market?.matchMarket?.marketName?.[i18n?.language] || market?.matchMarket?.marketName?.en}
           </Typography>
           <Divider />
         </Box>
@@ -30,6 +30,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
           {market && market.status === 'active' && outcomes?.length ? (
             outcomes.map((odd, index) => (
               <Outcome
+                t={t}
                 key={`${odd.outcomeId}-${odd.providerOutcomeId}-${odd.matchMarketId}-${key}-${index}`}
                 outcome={odd}
                 is2Column={false}
@@ -54,6 +55,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
         <Box className="odds-btn-box">
           {outcomes.map((odd, index) => (
             <Outcome
+              t={t}
               key={`${odd.outcomeId}-${odd.providerOutcomeId}-${odd.matchMarketId}-${key}-${index}`}
               outcome={odd}
               is2Column={false}

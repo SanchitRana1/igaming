@@ -7,7 +7,7 @@ import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../he
 
 const MatchContent = ({ match, filterType }) => {
   const [matchDetails, setMatchDetails] = useState(match);
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const currentLang = i18n.language.split('-')[0];
   const isConnectionActive = useSelector((state) => state.sportsbook.setting.isConnectionActive);
   const betStatus = isConnectionActive === false ? false : `${matchDetails?.betStatus}` === '1';
@@ -44,6 +44,8 @@ const MatchContent = ({ match, filterType }) => {
   return (
     <>
       <MatchDetail
+        t={t}
+        i18n={i18n}
         matchDate={matchDetails?.matchDate}
         teams={matchDetails?.teams}
         marketsLength={matchDetails?.totalMarket || 0}
@@ -53,8 +55,15 @@ const MatchContent = ({ match, filterType }) => {
         isLive={isLive}
         providerMatchId={matchDetails?.providerMatchId}
         matchTime={matchDetails?.matchTime}
-        matchStatus={matchDetails?.matchStatus?.[currentLang] || matchDetails?.matchStatus?.en || ''}
-        countryName={matchDetails?.country?.countryName?.en || ''}
+        matchStatus={
+          matchDetails?.matchStatus?.[currentLang] ||
+          matchDetails?.matchStatus?.[i18n?.language] ||
+          matchDetails?.matchStatus?.en ||
+          ''
+        }
+        countryName={
+          matchDetails?.country?.countryName?.[i18n?.language] || matchDetails?.country?.countryName?.en || ''
+        }
         matchDetails={matchDetails}
         betStatus={betStatus}
         matchScore={matchDetails?.score}

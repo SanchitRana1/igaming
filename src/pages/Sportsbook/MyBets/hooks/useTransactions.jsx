@@ -112,6 +112,7 @@ const useTransactions = () => {
   }, [date, page, numberOfRecords, activeTab, activeFilter?.value, transactionType, dispatch]);
 
   return {
+    t,
     activeTab,
     activeFilter,
     setActiveFilter,

@@ -10,7 +10,7 @@ import useOutcome from '../hooks/useOutcome';
 // import LockIcon from '../../../../assets/icons/Lock';
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, isLive, teamName, providerMatchId }) => {
+const Outcome = ({ t, outcome, is2Column, index, match, market, betStatus, isLive, teamName, providerMatchId }) => {
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teamName,
     outcome,
@@ -101,7 +101,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
             market,
             oddName,
             formatMarketName(
-              market?.matchMarket?.marketName?.[i18n?.language],
+              market?.matchMarket?.marketName?.en,
               market?.matchMarket?.specifier || '',
               null,
               match?.teams
@@ -136,7 +136,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
         className="locked-market-btn odds-btn"
         disabled
       >
-        Suspended
+        {t('suspended')}
         {/* <LockIcon /> */}
       </CustomButton>
     );
@@ -158,7 +158,7 @@ const Outcome = ({ outcome, is2Column, index, i18n, match, market, betStatus, is
           market,
           oddName,
           formatMarketName(
-            market?.matchMarket?.marketName?.[i18n?.language],
+            market?.matchMarket?.marketName?.en,
             market?.matchMarket?.specifier || '',
             null,
             match?.teams
