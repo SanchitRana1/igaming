@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomSectionHeading from '../../Common_UI/CustomSectionHeading/CustomSectionHeading';
 import WinningListCard from './components/WinningListCard';
 import DotIcon from '../../../assets/icons/Dot';
@@ -11,7 +12,7 @@ import CasinoBetDetailsModal from '../../../pages/Casino/BetsTableSection/compon
 // const transformSimpleBets = (betslipList) => betslipList;
 
 const WinningListSliderSection = ({ winningListSlider = winningListSliderTextContent.winningListSlider }) => {
-  console.log();
+  const { t } = useTranslation();
   const { bets, loading } = useSelector((state) => state.casino.casinoBets);
   const [selectedBet, setSelectedBet] = useState(null);
 
@@ -136,7 +137,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
           <Box className="winning-list-slider-box">
             {winningListSlider.length > 0 && (
               <>
-                <CustomSectionHeading headingIcon={<DotIcon />} headingText="Recent Wins" />
+                <CustomSectionHeading headingIcon={<DotIcon />} headingText={t('recentWins')} />
 
                 <Box className="winning-list-slider-container">
                   <Box className="embla">

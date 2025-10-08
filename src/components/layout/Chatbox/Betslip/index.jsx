@@ -49,7 +49,7 @@ const Betslip = ({ selectedTab }) => {
     if (!isLoggedIn && tabValue === 2) {
       dispatch(setTabValue(0));
     }
-  }, [isLoggedIn]);
+  }, [isLoggedIn, dispatch, tabValue]);
 
   useEffect(() => {
     if (selectedTab === 'betSlip') {

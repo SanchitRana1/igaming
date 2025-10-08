@@ -36,7 +36,7 @@ const useBets = ({ betData }) => {
             { col: 'Multiplier', alignment: 'left', mapTo: 'multiplier' },
             { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
           ],
-    []
+    [isMobile]
   );
 
   const columns = useMemo(
@@ -75,9 +75,23 @@ const useBets = ({ betData }) => {
           let val = '';
           let textColor = '';
           switch (el?.mapTo) {
-            case 'gameName':
-              val = (bet?.gameName && startCase(bet?.gameName?.[i18next?.language].toLowerCase())) || '';
+            case 'gameName': {
+              let gameName = '';
+              if (bet?.gameName) {
+                if (typeof bet.gameName === 'string') {
+                  gameName = startCase(bet.gameName.toLowerCase());
+                } else if (typeof bet.gameName === 'object' && bet.gameName[i18next?.language]) {
+                  gameName = startCase(bet.gameName[i18next.language].toLowerCase());
+                } else if (typeof bet.gameName === 'object') {
+                  const fallbackLang = bet.gameName.en || bet.gameName[Object.keys(bet.gameName)[0]];
+                  if (fallbackLang) {
+                    gameName = startCase(fallbackLang.toLowerCase());
+                  }
+                }
+              }
+              val = gameName;
               break;
+            }
             case 'user':
               val = bet?.username || '';
               break;

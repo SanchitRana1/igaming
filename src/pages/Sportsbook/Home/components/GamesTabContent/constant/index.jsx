@@ -1,14 +1,16 @@
 import React from 'react';
 import DiamondIcon from '../../../../../../assets/icons/Diamond';
+import i18n from '../../../../../../translation';
 
+const { t } = i18n;
 const imgPath = '/assets/images/stock-images/';
 
 const sportsbookPageTabsTextContent = {
   sportsbookLobbyGamesContent: [
     {
       headingIcon: <DiamondIcon />,
-      headingText: 'Top Sports',
-      viewAllBtnText: 'View All',
+      headingText: t('topSports'),
+      viewAllBtnText: t('viewAll'),
     },
   ],
 

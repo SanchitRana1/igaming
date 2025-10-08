@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import greenDotImage from '@stock-images/green-dot-img.webp';
 import { useNavigate } from 'react-router-dom';
@@ -32,6 +33,7 @@ const cardAnimation = {
 };
 
 const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, isLoggedIn }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -72,7 +74,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
 
                   <Box className="heading-btn-box">
                     <CustomButton buttonType="textButton" onClick={handleViewAll}>
-                      View All
+                      {t('viewAll')}
                     </CustomButton>
 
                     <Box className="slider-btn-box">

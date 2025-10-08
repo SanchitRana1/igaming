@@ -76,7 +76,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
         return acc;
       }, []) || []),
     ],
-    [casinoGames?.rows, categoryIcons]
+    [casinoGames?.rows]
   );
   const classNameCoinValue = coinValue < 0 ? 'minus-value' : 'plus-value';
 
@@ -123,7 +123,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       : 'none',
                   }}
                 >
-                  Sports
+                  {t('sports')}
                 </CustomButton>
               </motion.div>
             ) : null}
@@ -161,7 +161,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           variants={slideVariants}
                           className="text"
                         >
-                          Casino
+                          {t('casino')}
                         </motion.span>
                       ) : null}
                     </NavLink>
@@ -233,8 +233,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     variants={slideVariants}
                     className="text-btn-box"
                   >
-                    <CustomButton>Buy/Sell</CustomButton>
-                    <CustomButton>Dashboard</CustomButton>
+                    <CustomButton>{t('buySell')}</CustomButton>
+                    <CustomButton>{t('dashboard')}</CustomButton>
                   </motion.div>
                 ) : null}
 
@@ -252,7 +252,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                         {sideNavBarContent?.leaderboardIcon?.linkIcon}
                       </CustomButtonIcon>
                     </CustomTooltip>
-                    <CustomTooltip title="Coming Soon" placement="right">
+                    <CustomTooltip title={t('comingSoon')} placement="right">
                       <CustomButtonIcon disabled>
                         {/* <img src={sideNavBarContent.dashboardImg} alt="Icon" /> */}
                         {sideNavBarContent?.racesIcon?.linkIcon}
@@ -275,7 +275,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     {/* <RaceSection title="Weekly Race" amount="10000" /> */}
                     <RaceSection title="XP Leaderboard" buttonText="Live" customText="Betski" />
                   </motion.div>
-                  <CustomTooltip title="Coming Soon" placement="top" bold>
+                  <CustomTooltip title={t('comingSoon')} placement="top" bold>
                     <motion.div
                       initial="hidden"
                       animate="visible"

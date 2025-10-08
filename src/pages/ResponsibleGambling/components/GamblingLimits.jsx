@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Grid, InputAdornment, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
+import { useTranslation } from 'react-i18next';
 import ResponsibleGamblingContentCard from '@component/Common_UI/ResponsibleGamblingContentCard/ResponsibleGamblingContentCard';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
@@ -11,6 +12,7 @@ import validationSchema from '../schema';
 import PasswordModal from './modals/PasswordModal';
 
 const GamblingLimits = () => {
+  const { t } = useTranslation();
   const {
     loading,
     initialValues,
@@ -37,10 +39,10 @@ const GamblingLimits = () => {
             <ResponsibleGamblingContentCard
               bgImgSrc={responsibleGamblingTextContent.bgImgSrc}
               brandLogo={responsibleGamblingTextContent.brandLogo}
-              title="Gambling Limits"
+              title={t('gamblingLimits')}
               cardActions={
                 <CustomButton buttonType="primary" type="submit" disabled={loading}>
-                  {loading ? <ThreeDotLoader /> : 'Add Limit'}
+                  {loading ? <ThreeDotLoader /> : t('addLimit')}
                 </CustomButton>
               }
             >
@@ -57,7 +59,7 @@ const GamblingLimits = () => {
                 <Grid item md={12} xs={12}>
                   <CustomTextField
                     inputType="selectField"
-                    inputLabel="Limit Type"
+                    inputLabel={t('limitType')}
                     name="limitType"
                     value={values.limitType}
                     onChange={(e) => {
@@ -71,9 +73,9 @@ const GamblingLimits = () => {
                 <Grid item md={12} xs={12}>
                   <CustomTextField
                     inputType="textField"
-                    inputLabel="Limit Amount"
+                    inputLabel={t('limitAmount')}
                     name="limitAmount"
-                    placeholder="Enter Limit Amount"
+                    placeholder={t('enterLimitAmount')}
                     value={values.limitAmount}
                     onChange={handleChange}
                     required
@@ -92,7 +94,7 @@ const GamblingLimits = () => {
                 <Grid item md={12} xs={12}>
                   <CustomTextField
                     inputType="selectField"
-                    inputLabel="Limit Period"
+                    inputLabel={t('limitPeriod')}
                     name="limitPeriod"
                     value={values.limitPeriod}
                     onChange={(e) => {

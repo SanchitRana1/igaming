@@ -1,14 +1,11 @@
-import { Typography } from '@mui/material';
+import i18n from '../../../../translation';
 
+const { t } = i18n;
 const imgPath = '/assets/images/stock-images/';
 
 const payOptionsContent = {
-  titleText: '100% Deposit Bonus',
-  subtitleText: (
-    <>
-      Up to <Typography component="span">$25,000</Typography>
-    </>
-  ),
+  titleText: t('depositBonus100Percent'),
+  subtitleText: t('upTo25000'),
   payOptionImgs: [
     `${imgPath}payment-option-apple-pay.webp`,
     `${imgPath}payment-option-master-card.webp`,

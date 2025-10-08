@@ -42,7 +42,7 @@ const Addons = () => {
             style={{ cursor: 'pointer' }}
             onClick={handleClick}
           >
-            Settings
+            {t('settings')}
           </Typography>
         ) : (
           ''
@@ -68,7 +68,7 @@ const Addons = () => {
           </Box>
         </Popover>
         <Typography variant="button" onClick={() => handleChatRules()} style={{ cursor: 'pointer' }}>
-          Rules
+          {t('rules')}
         </Typography>
       </Box>
       {/* <CustomDialog

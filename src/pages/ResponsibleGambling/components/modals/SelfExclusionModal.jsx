@@ -13,12 +13,12 @@ const SelfExclusionModal = ({ show, loading, initialValues, handleSubmit, handle
   const { t } = useTranslation();
 
   const options = [
-    { value: '1d', label: '1 Day' },
-    { value: '7d', label: '7 Days' },
-    { value: '30d', label: '30 Days' },
-    { value: '6M', label: '6 Months' },
-    { value: '12M', label: '12 Months' },
-    { value: '-1', label: 'Permanent' },
+    { value: '1d', label: t('oneDay') },
+    { value: '7d', label: t('sevenDays') },
+    { value: '30d', label: t('thirtyDays') },
+    { value: '6M', label: t('sixMonths') },
+    { value: '12M', label: t('twelveMonths') },
+    { value: '-1', label: t('permanent') },
   ];
 
   return (
@@ -28,7 +28,7 @@ const SelfExclusionModal = ({ show, loading, initialValues, handleSubmit, handle
       fullWidth
       dialogTitleContent={
         <Typography variant="h1" className="dialog-title-text">
-          {t('Self Exclusion')}
+          {t('selfExclusion')}
         </Typography>
       }
     >
@@ -40,7 +40,7 @@ const SelfExclusionModal = ({ show, loading, initialValues, handleSubmit, handle
                 <Grid item md={12} xs={12}>
                   <CustomTextField
                     inputType="selectField"
-                    inputLabel="Self Exclusion Type"
+                    inputLabel={t('selfExclusionType')}
                     name="selfExclusionType"
                     value={values.selfExclusionType}
                     onChange={handleChange}

@@ -1,21 +1,24 @@
 import * as yup from 'yup';
+import i18n from '../../translation';
+
+const { t } = i18n;
 
 export const PasswordSchema = yup.object().shape({
-  password: yup.string().required('Password is Required'),
+  password: yup.string().required(t('passwordIsRequired')),
 });
 
 export const SelfExclusionSchema = yup.object().shape({
-  selfExclusionType: yup.string().required('Self Exclusion type is Required'),
+  selfExclusionType: yup.string().required(t('selfExclusionTypeIsRequired')),
 });
 
 const validationSchema = yup.object({
-  limitType: yup.string().required('Limit Type is required'),
+  limitType: yup.string().required(t('limitTypeIsRequired')),
   limitAmount: yup
     .number()
-    .typeError('Limit Amount must be a number')
-    .positive('Limit Amount must be positive')
-    .required('Limit Amount is required'),
-  limitPeriod: yup.string().required('Limit Period is required'),
+    .typeError(t('limitAmountMustBeNumber'))
+    .positive(t('limitAmountMustBePositive'))
+    .required(t('limitAmountIsRequired')),
+  limitPeriod: yup.string().required(t('limitPeriodIsRequired')),
 });
 
 export default validationSchema;
