@@ -1,9 +1,6 @@
-import i18n from '../../../../translation';
-
-const { t } = i18n;
 const imgPath = '/assets/images/stock-images/';
 
-const payOptionsContent = {
+const payOptionsContent = (t) => ({
   titleText: t('depositBonus100Percent'),
   subtitleText: t('upTo25000'),
   payOptionImgs: [
@@ -21,6 +18,6 @@ const payOptionsContent = {
     `${imgPath}currency-xrp-img.webp`,
     `${imgPath}currency-avalanche-img.webp`,
   ],
-};
+});
 
 export default payOptionsContent;

@@ -60,7 +60,7 @@ const useLandingHooks = (t) => {
   const handleFavouriteGame = useCallback(
     (game) => {
       if (!isLoggedIn) {
-        return openErrorToaster({ message: 'loginFirst' });
+        return openErrorToaster({ message: t('loginFirst') });
       }
 
       dispatch(
@@ -71,7 +71,7 @@ const useLandingHooks = (t) => {
       );
       // return;
     },
-    [isLoggedIn, dispatch, userInfo?.id]
+    [isLoggedIn, dispatch, userInfo?.id, t]
   );
 
   // Handle game play navigation

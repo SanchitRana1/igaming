@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import sportsbookPageTabsTextContent from './constant';
 // import SportsbookOdsSection from '../../../../../components/Common_Sections/SportsbookOdsSection';
 import GamesSliderSection from '../GamesSliderSection';
@@ -12,6 +13,7 @@ import ThreeDotLoader from '../../../../../components/layout/Loader/ThreeDotLoad
 // import Search from '../../../OldCode/Search';
 
 const LobbyTabContent = ({ searchText }) => {
+  const { t } = useTranslation();
   const matchesRef = useRef();
   const location = useLocation();
   const { sports, loading } = useSelector((state) => state.sportsbook.sport);
@@ -46,7 +48,10 @@ const LobbyTabContent = ({ searchText }) => {
   return (
     <>
       {!loading ? (
-        <GamesSliderSection {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]} gamesSlider={topSport} />
+        <GamesSliderSection
+          {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
+          gamesSlider={topSport}
+        />
       ) : (
         <ThreeDotLoader />
       )}

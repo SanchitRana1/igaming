@@ -1,14 +1,17 @@
 import React from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import LandingSimpleBannerSection from '../LandingSimpleBannerSection';
 import transferVIPStatusBannerContent from './constant';
 import TransferVIPStatusWrapper from './style';
 
 const TransferVIPStatusSection = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const { titleText, subtitleText, paraText, btnText, characterImgSrc, bgImgSrc, bgMobileImgSrc } =
-    transferVIPStatusBannerContent;
+
+  const contentData = transferVIPStatusBannerContent(t);
+  const { titleText, subtitleText, paraText, btnText, characterImgSrc, bgImgSrc, bgMobileImgSrc } = contentData;
 
   return (
     <TransferVIPStatusWrapper className="transfer-vip-status-wrapper">

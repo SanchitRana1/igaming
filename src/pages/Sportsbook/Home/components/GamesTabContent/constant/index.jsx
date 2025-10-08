@@ -1,11 +1,9 @@
 import React from 'react';
 import DiamondIcon from '../../../../../../assets/icons/Diamond';
-import i18n from '../../../../../../translation';
 
-const { t } = i18n;
 const imgPath = '/assets/images/stock-images/';
 
-const sportsbookPageTabsTextContent = {
+const sportsbookPageTabsTextContent = (t) => ({
   sportsbookLobbyGamesContent: [
     {
       headingIcon: <DiamondIcon />,
@@ -53,7 +51,7 @@ const sportsbookPageTabsTextContent = {
       ],
     },
   ],
-};
+});
 
 export const SPORTS_DATA = [
   {

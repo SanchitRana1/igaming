@@ -573,6 +573,14 @@ const en = {
   // Company Information
   betskiCompanyDescription:
     'Betski is owned and operated by Betski International LTD. registration number: 00000000, registered address: Sea Urchin street, Ambergris Caye, San Pedro, Belize. Betski is licensed and regulated by the Government of the Autonomous Island of Anjouan, Union of Comoros and operates under License No. AAA-000000-0000. Betski has passed all regulatory compliance and is legally authorized to conduct gaming operations for any and all games of chance and wagering.',
+
+  // Home Page Additional Translations
+  'Live Sports': 'Live Sports',
+  contactSupportToApply: 'Contact support to apply',
+
+  // VIP Progress Card
+  rankingProgress: 'Ranking Progress',
+  wagered: 'Wagered',
 };
 
 export default en;

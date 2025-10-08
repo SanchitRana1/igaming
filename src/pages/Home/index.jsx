@@ -198,7 +198,7 @@ const Landing = () => {
 
             {!sportsLoading ? (
               <SportsbookGamesSliderSection
-                {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]}
+                {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
                 gamesSlider={topSport}
               />
             ) : (
