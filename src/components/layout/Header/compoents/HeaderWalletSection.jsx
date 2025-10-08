@@ -151,7 +151,10 @@ const HeaderWalletSection = ({ onDepositClick }) => {
         <Box className="wallet-dropdown-box">
           {isPlayingSoftswiss ? (
             <CustomButton buttonType="tertiary">
-              <Typography component="span">In Game Play</Typography>
+              <Typography component="span" sx={{ fontWeight: 'bold' }}>
+                {' '}
+                In Game Play
+              </Typography>
             </CustomButton>
           ) : (
             <CustomButton
