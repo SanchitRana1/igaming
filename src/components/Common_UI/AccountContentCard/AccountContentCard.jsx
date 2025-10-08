@@ -1,21 +1,47 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Avatar, Box, CardActions, CardContent, CardHeader, CardMedia, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CardWrapper from './style';
 
 const AccountContentCard = (props) => {
-  const { avatarContent, actionElement, bgImgSrc, heading, brandLogo, title, verified, subheader, image, altText, children, cardActions } = props;
+  const { t } = useTranslation();
+  const {
+    avatarContent,
+    actionElement,
+    bgImgSrc,
+    heading,
+    brandLogo,
+    title,
+    verified,
+    subheader,
+    image,
+    altText,
+    children,
+    cardActions,
+  } = props;
 
   return (
     <CardWrapper className="account-content-card">
-      {bgImgSrc && <Box className="heading-text-box" sx={{ backgroundImage: `url(${bgImgSrc})` }}>
-        {heading && <Typography variant="h1" className="heading-text">
-          {heading}
-        </Typography>}
-        {brandLogo && (
-          <CardMedia component="img" width="184" height="60" image={brandLogo} alt={altText} className="heading-brand-logo-img" />
-        )}
-      </Box>}
+      {bgImgSrc && (
+        <Box className="heading-text-box" sx={{ backgroundImage: `url(${bgImgSrc})` }}>
+          {heading && (
+            <Typography variant="h1" className="heading-text">
+              {heading}
+            </Typography>
+          )}
+          {brandLogo && (
+            <CardMedia
+              component="img"
+              width="184"
+              height="60"
+              image={brandLogo}
+              alt={altText}
+              className="heading-brand-logo-img"
+            />
+          )}
+        </Box>
+      )}
       <CardHeader
         avatar={avatarContent && <Avatar className="account-content-card-header-avatar">{avatarContent}</Avatar>}
         action={actionElement}
@@ -26,7 +52,7 @@ const AccountContentCard = (props) => {
             </Typography>
             {verified && (
               <Box className={`verify-badge ${verified ? 'verified' : 'unverified'}`}>
-                {verified ? 'Verified' : 'Unverified'}
+                {verified ? t('verified') : t('unverified')}
               </Box>
             )}
           </>

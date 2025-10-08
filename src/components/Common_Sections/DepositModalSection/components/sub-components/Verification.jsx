@@ -74,10 +74,10 @@ const Verification = () => {
         <Box className="text-box-wrap">
           <Box className="text-box">
             <Typography variant="h6" className="title-text">
-              Verification Steps
+              {t('VerificationSteps')}
             </Typography>
             <Typography variant="body1" className="para-text">
-              Please complete the verification steps below.
+              {t('PleaseCompleteVerificationSteps')}
             </Typography>
           </Box>
         </Box>
@@ -87,12 +87,12 @@ const Verification = () => {
           onChange={handleAccordionChange('panel1')}
           titleText={
             <>
-              Email
+              {t('Email')}
               <Typography
                 component="span"
                 className={`chip-label ${userData?.emailVerified ? 'text-success' : 'text-warning'}`}
               >
-                {userData?.emailVerified ? 'Verification Completed !' : 'Required'}
+                {userData?.emailVerified ? t('VerificationCompleted') : t('Required')}
               </Typography>
             </>
           }
@@ -102,9 +102,9 @@ const Verification = () => {
                 <CustomTextField
                   name="email"
                   inputType="textField"
-                  inputLabel="Email"
+                  inputLabel={t('email')}
                   value={formData?.email}
-                  placeholder="Enter email"
+                  placeholder={t('enterEmail')}
                   required
                   onChange={(e) => handleChangeDetails('email', e.target.value)}
                   // onChange={onChange}
@@ -121,7 +121,7 @@ const Verification = () => {
                   onClick={() => handleEmailVerify(formData?.email)}
                   disabled={userData?.emailVerified || sendVerifyEmailLoader}
                 >
-                  {sendVerifyEmailLoader ? <ThreeDotLoader /> : 'Send Verification Email'}
+                  {sendVerifyEmailLoader ? <ThreeDotLoader /> : t('SendVerificationEmail')}
                 </CustomButton>
               </Grid>
             </Grid>
@@ -134,13 +134,13 @@ const Verification = () => {
           onChange={handleAccordionChange('panel2')}
           titleText={
             <>
-              Profile
+              {t('Profile')}
               <Typography
                 component="span"
                 className={`chip-label ${userData?.isProfileComplete ? 'text-success' : 'text-warning'}`}
               >
                 {/* Required */}
-                {userData?.isProfileComplete ? 'Profile Complete' : `Required`}
+                {userData?.isProfileComplete ? t('ProfileComplete') : t('Required')}
               </Typography>
             </>
           }
@@ -150,8 +150,8 @@ const Verification = () => {
                 <CustomTextField
                   name="firstName"
                   inputType="textField"
-                  inputLabel="First Name"
-                  placeholder="Enter first name"
+                  inputLabel={t('firstName')}
+                  placeholder={t('enterFirstName')}
                   required
                   value={formData?.firstName}
                   onChange={(e) => handleChangeDetails('firstName', e.target.value)}
@@ -164,10 +164,10 @@ const Verification = () => {
                 <CustomTextField
                   name="lastName"
                   inputType="textField"
-                  inputLabel="Last Name"
+                  inputLabel={t('lastName')}
                   value={formData?.lastName}
                   onChange={(e) => handleChangeDetails('lastName', e.target.value)}
-                  placeholder="Enter last name"
+                  placeholder={t('enterLastName')}
                   required
                   // onChange={onChange}
                   // onBlur={onBlur}
@@ -192,7 +192,7 @@ const Verification = () => {
                 <CustomTextField
                   name="dateOfBirth"
                   inputType="dateField"
-                  inputLabel="Date of Birth"
+                  inputLabel={t('dateOfBirth')}
                   value={formData?.dateOfBirth ? dayjs(formData.dateOfBirth) : null}
                   onChange={(date) => {
                     handleChangeDetails('dateOfBirth', date ? date?.toISOString() : '');
@@ -208,11 +208,11 @@ const Verification = () => {
                 <CustomTextField
                   name="address"
                   inputType="textField"
-                  inputLabel="Address"
+                  inputLabel={t('address')}
                   // value={userData?.address}
                   value={formData?.address}
                   onChange={(e) => handleChangeDetails('address', e.target.value)}
-                  placeholder="Enter address"
+                  placeholder={t('enterAddress')}
                   required
                   // onChange={onChange}
                   // onBlur={onBlur}
@@ -223,11 +223,11 @@ const Verification = () => {
                 <CustomTextField
                   name="zipCode"
                   inputType="textField"
-                  inputLabel="Postal Code"
+                  inputLabel={t('postalCode')}
                   // value={userData?.zipCode}
                   value={formData?.zipCode}
                   onChange={(e) => handleChangeDetails('zipCode', e.target.value)}
-                  placeholder="Enter postal code"
+                  placeholder={t('enterPostalCode')}
                   onKeyDown={NumberFieldValidation}
                   required
                   // onChange={onChange}
@@ -239,11 +239,11 @@ const Verification = () => {
                 <CustomTextField
                   name="city"
                   inputType="textField"
-                  inputLabel="City"
+                  inputLabel={t('city')}
                   // value={userData?.city}
                   value={formData?.city}
                   onChange={(e) => handleChangeDetails('city', e.target.value)}
-                  placeholder="Enter city"
+                  placeholder={t('enterCity')}
                   required
                   // onChange={onChange}
                   // onBlur={onBlur}
@@ -254,12 +254,12 @@ const Verification = () => {
                 <CustomTextField
                   name="countryCode"
                   inputType="selectField"
-                  inputLabel="Country"
+                  inputLabel={t('countryCode')}
                   // value={selectedCountry}
                   // onChange={(e) => setSelectedCountry(e.target.value)}
                   value={formData?.countryCode}
                   onChange={(e) => handleChangeDetails('countryCode', e.target.value)}
-                  placeholder="Choose a country"
+                  placeholder={t('chooseACountry')}
                   required
                   options={renderCountryData}
                 />

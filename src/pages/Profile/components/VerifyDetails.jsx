@@ -5,7 +5,7 @@ import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountC
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { getKycDataStart, getKycURLStart } from '@reduxSaga/kyc/kyc.redux';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
-import { KYC_STATUS } from '@utils/constants';
+import { getKYCStatus } from '@utils/constants';
 import { useTranslation } from 'react-i18next';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
 
@@ -16,6 +16,7 @@ const VerifyDetails = ({ handleTabChange }) => {
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { userData } = useSelector((state) => state.profile);
   const { t } = useTranslation();
+  const kycStatusTranslations = getKYCStatus(t);
 
   useEffect(() => {
     dispatch(getKycDataStart());
@@ -34,16 +35,13 @@ const VerifyDetails = ({ handleTabChange }) => {
 
   return (
     <Stack spacing={{ us: 1, lg: 1.75, xl: 2.5 }}>
-      <AccountContentCard
-        title="Upload identification"
-        subheader="Please upload your identification. This step will unlock more capabilities such as higher betting limits and enhanced account security."
-      >
+      <AccountContentCard title={t('uploadIdentification')} subheader={t('uploadIdentificationSubheader')}>
         <Grid container spacing={1.5}>
           <Grid item lg={12} sm={12}>
             <Typography variant="h5" className="kyc-message-text">
-              <Typography component="strong">KYC : </Typography>
+              <Typography component="strong">{t('kyc')} : </Typography>
               <Typography component="span" className="status-text">
-                {KYC_STATUS?.[kycData.kycStatus] || ''}
+                {kycStatusTranslations?.[kycData.kycStatus] || ''}
               </Typography>
             </Typography>
           </Grid>
@@ -51,7 +49,7 @@ const VerifyDetails = ({ handleTabChange }) => {
           {kycData.reason ? (
             <Grid item lg={12} sm={12}>
               <Typography variant="h5" className="kyc-message-text">
-                <Typography component="strong">Reason : </Typography>
+                <Typography component="strong">{t('reason')} : </Typography>
                 <Typography component="span">{kycData.reason || ''}</Typography>
               </Typography>
             </Grid>
@@ -60,7 +58,7 @@ const VerifyDetails = ({ handleTabChange }) => {
           <Grid item lg={12} sm={12}>
             {showVerifyButton ? (
               <CustomButton disabled={loading} onClick={handleKycVerification} buttonType="primary">
-                Click Here to Complete KYC
+                {t('clickHereToCompleteKYC')}
               </CustomButton>
             ) : null}
           </Grid>

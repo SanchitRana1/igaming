@@ -72,7 +72,7 @@ const DepositCrypto = ({ handleClose }) => {
 
   const handleCopyToClipboard = (text) => {
     if (copyToClipboard(text)) {
-      openSuccessToaster({ message: 'Amount copied' });
+      openSuccessToaster({ message: t('AmountCopied') });
     }
   };
 
@@ -156,12 +156,12 @@ const DepositCrypto = ({ handleClose }) => {
                 <Grid item us={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
-                      {t('Deposit Currency')}
+                      {t('DepositCurrency')}
                     </Typography>
 
                     <CurrencyDropdown
                       ref={currencyDropdownRef}
-                      btnText={t('Select Currency')}
+                      btnText={t('SelectCurrency')}
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
                       onSelect={async (option) => {
@@ -184,11 +184,11 @@ const DepositCrypto = ({ handleClose }) => {
                   <Grid item us={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
-                        {t('Choose Coin Network')}
+                        {t('ChooseCoinNetwork')}
                       </Typography>
 
                       <CurrencyDropdown
-                        btnText={t('Select Network')}
+                        btnText={t('SelectNetwork')}
                         menuItems={networkOptions}
                         defaultSelected={networkOptions.find((n) => n.value === values.networkCode)}
                         onSelect={(option) => handleNetworkCurrency(option.value, values, setFieldValue)}
@@ -202,14 +202,14 @@ const DepositCrypto = ({ handleClose }) => {
                 <Grid item us={12}>
                   <Box className="bonus-dropdown-box">
                     <Typography component="label" className="label-text">
-                      {t('Choose Your Bonus')}
+                      {t('ChooseYourBonus')}
                       <Typography component="span" className="input-sub-label-text">
-                        Min. Deposit: 10.00 USDT
+                        {t('MinDeposit')}: 10.00 USDT
                       </Typography>
                     </Typography>
 
                     <BonusDropdown
-                      btnText={t('Select Bonus')}
+                      btnText={t('SelectBonus')}
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
                       onSelect={() => {
@@ -253,7 +253,7 @@ const DepositCrypto = ({ handleClose }) => {
                         <Grid item us={12} md={9}>
                           <Box className="deposit-address-box">
                             <Typography component="label" className="label-text">
-                              {t('Deposit Address')}
+                              {t('DepositAddress')}
                             </Typography>
                             <Typography className="address-text">{payAddress}</Typography>
                             <CustomButton
@@ -261,7 +261,7 @@ const DepositCrypto = ({ handleClose }) => {
                               startIcon={<CopyIcon />}
                               onClick={() => handleCopyCode(payAddress)}
                             >
-                              {t('Copy Address')}
+                              {t('CopyAddress')}
                             </CustomButton>
                           </Box>
                         </Grid>
@@ -286,7 +286,7 @@ const DepositCrypto = ({ handleClose }) => {
                         {`Send only ${transactionLimit?.currency_from?.toUpperCase()} to this deposit address. Transfers below ${transactionLimit?.min_amount} ${transactionLimit?.currency_from?.toUpperCase()} ( ${transactionLimit?.fiat_equivalent} USD ) will not be credited.`}
                       </Typography> */}
                       <Typography variant="body1" className="text">
-                        Send only{' '}
+                        {t('SendOnly')}{' '}
                         <Typography
                           variant="body1"
                           component="span"
@@ -296,7 +296,7 @@ const DepositCrypto = ({ handleClose }) => {
                           {values?.currencyCode?.toUpperCase()}{' '}
                           {values?.networkCode.replace(values?.currencyCode, '').trim()?.toUpperCase()}
                         </Typography>{' '}
-                        to this deposit address. Transfers below
+                        {t('ToThisDepositAddress')}
                         <Typography
                           variant="body1"
                           component="span"
@@ -323,7 +323,7 @@ const DepositCrypto = ({ handleClose }) => {
                           {' '}
                           {formatCurrency(transactionLimit?.fiat_equivalent, 2)} )
                         </Typography>{' '}
-                        will not be credited.
+                        {t('WillNotBeCredited')}.
                       </Typography>
                     </Box>
                   </Grid>

@@ -76,7 +76,7 @@ const WalletList = ({ handleChange }) => {
         <Box className="wallet-balance-summary">
           <Box className="wallet-balance-card">
             <Typography component="span" className="label-text">
-              {t('Total Balance')}
+              {t('TotalBalance')}
             </Typography>
             <Typography component="span" className="amount-text">
               ${cashWallets?.[0]?.totalAmount || '0.00'}
@@ -84,7 +84,7 @@ const WalletList = ({ handleChange }) => {
           </Box>
           <Box className="wallet-balance-card">
             <Typography component="span" className="label-text">
-              {t('Deposits Balance')}
+              {t('DepositsBalance')}
             </Typography>
             <Typography component="span" className="amount-text">
               ${cashWallets?.[0]?.amount || '0.00'}
@@ -92,7 +92,7 @@ const WalletList = ({ handleChange }) => {
           </Box>
           <Box className="wallet-balance-card">
             <Typography component="span" className="label-text">
-              {t('Total Bonus')}
+              {t('TotalBonus')}
             </Typography>
             <Typography component="span" className="amount-text">
               ${cashWallets?.[0]?.nonCashAmount || '0.00'}
@@ -103,7 +103,7 @@ const WalletList = ({ handleChange }) => {
         <Box className="wallet-controls">
           <CustomTextField
             inputType="switchField"
-            switchLabel={t('Hide 0 balance')}
+            switchLabel={t('HideZeroBalance')}
             onChange={() => setHideZero(!hideZero)}
           />
 
@@ -111,9 +111,9 @@ const WalletList = ({ handleChange }) => {
         </Box>
 
         {cashWallets?.length > 0 && renderWalletList(cashWallets, t('Cash'), true)}
-        {cryptoWallets?.length > 0 && renderWalletList(cryptoWallets, t('Crypto currency'), false)}
+        {cryptoWallets?.length > 0 && renderWalletList(cryptoWallets, t('CryptoCurrency'), false)}
 
-        {!filteredWallets?.length && <DataNotFound label={t('No Wallets Available')} />}
+        {!filteredWallets?.length && <DataNotFound label={t('NoWalletsAvailable')} />}
       </AccountContentCard>
     </WalletListWrapper>
   );

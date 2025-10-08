@@ -22,27 +22,27 @@ const useWallets = () => {
   };
 
   const linkTabs = [
-    { label: 'Balance', value: 1, content: <WalletList handleChange={handleTabChange} /> },
-    { label: 'Deposit', value: 2, content: <Deposit /> },
-    { label: 'Withdraw', value: 3, content: <Withdraw /> },
+    { label: t('balance'), value: 1, content: <WalletList handleChange={handleTabChange} /> },
+    { label: t('deposit'), value: 2, content: <Deposit /> },
+    { label: t('withdraw'), value: 3, content: <Withdraw /> },
     {
-      label: 'Buy Crypto',
+      label: t('buyCrypto'),
       value: 4,
       content: (
-        <AccountContentCard title={t('Buy Crypto')}>
+        <AccountContentCard title={t('buyCrypto')}>
           {/* <BuyCrypto /> */}
           {/* To be completed */}
           <Typography variant="h6" sx={{ textAlign: 'center', padding: '1.5rem 0' }}>
-            Coming Soon
+            {t('comingSoon')}
           </Typography>
         </AccountContentCard>
       ),
     },
     {
-      label: 'Tip',
+      label: t('tip'),
       value: 5,
       content: (
-        <AccountContentCard title={t('Tip')}>
+        <AccountContentCard title={t('tip')}>
           <Tip />
         </AccountContentCard>
       ),

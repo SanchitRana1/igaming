@@ -109,7 +109,7 @@ const Withdraw = ({ handleClose }) => {
                           <CircularProgress size={14} />
                         ) : (
                           <>
-                            <span style={{ color: 'rgb(141, 225, 165)' }}>Available : </span>${' '}
+                            <span style={{ color: 'rgb(141, 225, 165)' }}>{t('Available')} : </span>${' '}
                             {(availableAmountConveted?.estimated_amount &&
                               Number(availableAmountConveted?.estimated_amount).toFixed(2)) ||
                               0}
@@ -118,7 +118,7 @@ const Withdraw = ({ handleClose }) => {
                       </Typography>
                     </Typography>
                     <CurrencyDropdown
-                      btnText="Select Currency"
+                      btnText={t('SelectCurrency')}
                       menuItems={currencyOptions}
                       defaultSelected={currencyOptions?.find((c) => c.value === values.cryptoCurrencyCode)}
                       onSelect={async (option) => {
@@ -142,7 +142,7 @@ const Withdraw = ({ handleClose }) => {
                         {t('Choose Coin Network')}
                       </Typography>
                       <CurrencyDropdown
-                        btnText="Select Network"
+                        btnText={t('SelectNetwork')}
                         // menuItems={networkOptions}
                         menuItems={withdrawNetworkOptions}
                         // defaultSelected={networkOptions?.find((n) => n.value === values.networkCode)}
@@ -171,8 +171,8 @@ const Withdraw = ({ handleClose }) => {
                   <CustomTextField
                     inputType="textField"
                     name="withdrawalAddress"
-                    inputLabel={t('Withdrawal Address')}
-                    placeholder={t('Fill in carefully according to the specific currency')}
+                    inputLabel={t('WithdrawalAddress')}
+                    placeholder={t('FillInCarefullyAccordingToSpecificCurrency')}
                     value={values.withdrawalAddress}
                     onBlur={handleBlur}
                     onChange={handleChange}
@@ -194,7 +194,7 @@ const Withdraw = ({ handleClose }) => {
                   <CustomTextField
                     inputType="textField"
                     name="withdrawalAmount"
-                    inputLabel={t('Withdraw Amount')}
+                    inputLabel={t('WithdrawAmount')}
                     inputSubLabel={
                       isWithdrawalAmountConvetedLoading ? (
                         <CircularProgress size={14} />
@@ -204,7 +204,7 @@ const Withdraw = ({ handleClose }) => {
                         )
                       )
                     }
-                    placeholder={t('Withdraw Amount')}
+                    placeholder={t('WithdrawAmount')}
                     type="number"
                     value={values.withdrawalAmount}
                     onChange={(e) => {
@@ -251,7 +251,7 @@ const Withdraw = ({ handleClose }) => {
                   <Box className="withdraw-amount-text-wrap">
                     <Box className="withdraw-amount-text-box">
                       <Box className="withdraw-amount-text-box-inner">
-                        <Typography className="label-text">Minimum Withdrawal:</Typography>
+                        <Typography className="label-text">{t('MinimumWithdrawal')}:</Typography>
                         <Typography className="text">
                           {isTransactionLimitLoading ? (
                             <CircularProgress size={16} />
@@ -262,7 +262,7 @@ const Withdraw = ({ handleClose }) => {
                       </Box>
 
                       <Box className="withdraw-amount-text-box-inner">
-                        <Typography className="label-text">Withdrawal Fee:</Typography>
+                        <Typography className="label-text">{t('WithdrawalFee')}:</Typography>
                         <Typography className="text">
                           $ {estimationFees?.faitEquivalent ? Number(estimationFees?.faitEquivalent).toFixed(2) : 0}
                         </Typography>
@@ -320,7 +320,7 @@ const Withdraw = ({ handleClose }) => {
                     {estimationFees && values.withdrawalAmount && (
                       <Box className="currency-amount-text-box">
                         <Box className="currency-amount-text-box-inner">
-                          <Typography className="sub-label-text">{t('Estimation Fees')}:</Typography>
+                          <Typography className="sub-label-text">{t('EstimationFees')}:</Typography>
                           <Typography className="highlight-success">
                             {isEstimationFeesLoading ? (
                               <CircularProgress size={16} />
@@ -367,9 +367,7 @@ const Withdraw = ({ handleClose }) => {
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
                     <Typography variant="body1" className="text">
-                      {t(
-                        'For security purposes, large or suspicious withdrawal may take 1–6 hours for audit process. We appreciate your patience!'
-                      )}
+                      {t('ForSecurityPurposesLargeWithdrawal')}
                     </Typography>
                   </Box>
                 </Grid>

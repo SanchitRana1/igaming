@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import UserIcon from '../../assets/icons/User';
@@ -10,10 +11,11 @@ import ProfileWrapper from './style';
 import { CommonWrapper } from '../style';
 
 const ProfileSection = () => {
+  const { t } = useTranslation();
   const linkTabs = [
-    { label: 'General', value: 0 },
-    { label: 'Security', value: 1 },
-    { label: 'Verify', value: 2 },
+    { label: t('general'), value: 0 },
+    { label: t('security'), value: 1 },
+    { label: t('verify'), value: 2 },
   ];
   const theme = useTheme();
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);
@@ -35,7 +37,7 @@ const ProfileSection = () => {
         <Box className="profile-page-wrap">
           <Box className="account-section">
             <Box className="account-wrap">
-              <CustomSectionHeading headingIcon={<UserIcon />} headingText="Profile" />
+              <CustomSectionHeading headingIcon={<UserIcon />} headingText={t('profile')} />
 
               <CustomTabs
                 tabs={linkTabs}

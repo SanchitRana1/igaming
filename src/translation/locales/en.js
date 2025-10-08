@@ -256,6 +256,9 @@ const en = {
   linkWillExpire: 'The link will expire in {{time}} minutes. Please use it before it expires.',
   ok: 'OK',
   profile: 'Profile',
+  general: 'General',
+  security: 'Security',
+  verify: 'Verify',
   myAccount: 'My Account',
   logout: 'Logout',
   logoutSuccessfully: 'Logged out successfully',
@@ -441,6 +444,11 @@ const en = {
   betskiLeaderboard: 'Betski Leaderboard',
   token: 'Token',
   deposit: 'Deposit',
+  balance: 'Balance',
+  withdraw: 'Withdraw',
+  buyCrypto: 'Buy Crypto',
+  tip: 'Tip',
+  comingSoon: 'Coming Soon',
   wager: 'Wager',
   step01: 'Step 01',
   step02: 'Step 02',
@@ -745,9 +753,7 @@ const en = {
   favorites: 'Favorites',
   recentlyPlayed: 'Recently Played',
   placedBy: 'Placed by',
-  on: 'on',
   play: 'Play',
-  tip: 'Tip',
   ignore: 'Ignore',
   joinDate: 'Join date',
   totalBets: 'Total bets',
@@ -950,6 +956,132 @@ const en = {
   liveCasinoRule: 'Live Casino: x 1',
   tableGamesRule: 'Table Games: x 3',
   gameShowsRule: 'Game Shows: x 3',
+  // Two-Factor Authentication
+  twoFactorAuthentication: 'Two-Factor Authentication',
+  addExtraLayerOfSecurity: 'Add an extra layer of security to protect your account',
+  on: 'ON',
+  off: 'OFF',
+  pendingVerification: 'Pending verification...',
+  pleaseEnterOTPSentToEmail: 'Please enter the OTP sent to your email',
+
+  // Verification Status
+  verified: 'Verified',
+  unverified: 'Unverified',
+
+  // OTP/PIN Form
+  pleaseEnterVerificationCode: 'Please enter your verification code',
+  verificationCodeSentToEmail: "We've sent a verification code to your email, please enter the code below to continue.",
+  otpExpiresIn: 'OTP expires in',
+  otpExpiredRequestNew: 'OTP has expired. Please request a new one.',
+  verifyOTP: 'Verify OTP',
+  yourOTPHasExpired: 'Your OTP has expired.',
+  requestNewOTP: 'Request New OTP',
+  didntReceiveEmail: "If you didn't receive the email,",
+  resendOTP: 'Resend OTP',
+  toResendIt: 'to resend it',
+  resendOTPIn: 'Resend OTP in:',
+  verifyAccount: 'Verify Account',
+
+  // Auth Modal
+  enjoy200PercentDepositBonus: 'Enjoy a 200% deposit bonus,',
+  matchUpto25000: 'Match upto $25,000',
+
+  // KYC Verification
+  uploadIdentification: 'Upload identification',
+  uploadIdentificationSubheader:
+    'Please upload your identification. This step will unlock more capabilities such as higher betting limits and enhanced account security.',
+  kyc: 'KYC',
+  reason: 'Reason',
+  clickHereToCompleteKYC: 'Click Here to Complete KYC',
+
+  // KYC Status
+  kycPending: 'Pending',
+  kycSubmitted: 'Submitted',
+  kycApproved: 'Approved',
+  kycDeclined: 'Declined',
+  kycResubmission: 'Resubmission',
+
+  // Wallet Page
+  Balance: 'Balance',
+  TotalBalance: 'Total Balance',
+  DepositsBalance: 'Deposits Balance',
+  TotalBonus: 'Total Bonus',
+  HideZeroBalance: 'Hide 0 balance',
+  Cash: 'Cash',
+  CryptoCurrency: 'Crypto currency',
+  NoWalletsAvailable: 'No Wallets Available',
+  Deposit: 'Deposit',
+  Withdraw: 'Withdraw',
+  Search: 'Search',
+
+  // Header Menu
+  Affiliate: 'Affiliate',
+  LiveSupport: 'Live Support',
+  Wallets: 'Wallets',
+
+  // Deposit Modal
+  DepositCurrency: 'Deposit Currency',
+  SelectCurrency: 'Select Currency',
+  Amount: 'Amount',
+  EnterValue: 'Enter value',
+  DepositMethod: 'Deposit Method',
+  Processing: 'Processing...',
+  ContinueToDeposit: 'Continue to Deposit',
+  PaymentGateway: 'Payment Gateway',
+  Currency: 'Currency',
+  ChooseCoinNetwork: 'Choose Coin Network',
+  SelectNetwork: 'Select Network',
+  ChooseYourBonus: 'Choose Your Bonus',
+  SelectBonus: 'Select Bonus',
+  DepositAddress: 'Deposit Address',
+  CopyAddress: 'Copy Address',
+  WithdrawCurrency: 'Withdraw Currency',
+  Available: 'Available',
+  WithdrawalAddress: 'Withdrawal Address',
+  FillInCarefullyAccordingToSpecificCurrency: 'Fill in carefully according to the specific currency',
+  WithdrawAmount: 'Withdraw Amount',
+  Min: 'Min',
+  MinimumWithdrawal: 'Minimum Withdrawal',
+  WithdrawalFee: 'Withdrawal Fee',
+  EstimationFees: 'Estimation Fees',
+  ForSecurityPurposesLargeWithdrawal:
+    'For security purposes, large or suspicious withdrawal may take 1–6 hours for audit process. We appreciate your patience!',
+
+  // Buy Crypto Modal
+  YouPayWith: 'You pay with',
+  EnterFiatAmount: 'Enter fiat amount',
+  Fiat: 'Fiat',
+  EstimateToObtain: 'Estimate to obtain',
+  EnterCryptoAmount: 'Enter crypto amount',
+  Crypto: 'Crypto',
+  Network: 'Network',
+  EstimateTotalInclFee: 'Estimate Total (incl. fee)',
+  DependingOnBlockchainDepositMayTake:
+    'Depending on the blockchain, the deposit may take a few minutes to 1 hour to arrive.',
+  IHaveReadAndAgreeToThe: 'I have read and agree to the',
+  Disclaimer: 'disclaimer',
+  BuyCrypto: 'Buy Crypto',
+  FiatCurrencyIsRequired: 'Fiat currency is required',
+  FiatValueIsRequired: 'Fiat value is required',
+  MustBePositiveNumber: 'Must be a positive number',
+  NetworkIsRequired: 'Network is required',
+
+  // DepositCrypto Additional
+  MinDeposit: 'Min. Deposit',
+  SendOnly: 'Send only',
+  ToThisDepositAddress: 'to this deposit address. Transfers below',
+  WillNotBeCredited: 'will not be credited.',
+  AmountCopied: 'Amount copied',
+
+  // Verification Modal
+  VerificationSteps: 'Verification Steps',
+  PleaseCompleteVerificationSteps: 'Please complete the verification steps below.',
+  Email: 'Email',
+  VerificationCompleted: 'Verification Completed !',
+  Required: 'Required',
+  SendVerificationEmail: 'Send Verification Email',
+  Profile: 'Profile',
+  ProfileComplete: 'Profile Complete',
 };
 
 export default en;
