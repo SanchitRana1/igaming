@@ -27,7 +27,7 @@ import CustomButton from '../../../../../components/Common_UI/CustomButton/Custo
 import CurrencyDropdown from '../../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
 import { GameContainerWrapper, GamePlayModalWrapper } from './style';
 import useWalletHooks from '../../../../../components/layout/Header/hooks/useHeaderWallet';
-
+import i18n from '../../../../../translation';
 // const currencyOptions = [
 //   {
 //     value: 'usd',
@@ -116,7 +116,12 @@ const GameContainer = () => {
           setNowPlayingGame(subcategory?.CasinoGames.filter((game) => game?.casinoGameId === Number(gameId)));
           return {
             ...subcategory,
-            name: { en: provider === 'betskiOriginals' ? `More from ${subcategory?.name?.en}` : 'Recommended' },
+            name: {
+              en:
+                provider === 'betskiOriginals'
+                  ? t('moreFrom', { subcategory: subcategory?.name?.[i18n?.language] || subcategory?.name?.en })
+                  : t('recommended'),
+            },
             subCategory: subcategory?.name,
             icon,
             CasinoGames: (subcategory?.CasinoGames || []).filter((game) => game?.casinoGameId !== Number(gameId)),
@@ -153,7 +158,7 @@ const GameContainer = () => {
 
   useEffect(() => {
     if (userInfo?.Wallet?.limit?.daily_bet_limit > userInfo?.Wallet?.limit?.total_todays_place_bet) {
-      openErrorToaster({ message: 'Todays bet limit is exceeded' });
+      openErrorToaster({ message: t('todaysBetLimitExceeded') });
       navigate(-1);
     }
   }, [userInfo, activeWallet]);
@@ -277,7 +282,7 @@ const GameContainer = () => {
         <Box className="iframe-container" ref={iframeRef}>
           {!gameData?.launch_url && error ? (
             <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
-              {error || 'This game is currently unavailable'}
+              {error || t('thisGameUnavailable')}
             </Typography>
           ) : (
             <iframe
@@ -317,12 +322,12 @@ const GameContainer = () => {
           }}
           fullWidth
           maxWidth="xs"
-          dialogTitleContent="Game Play"
+          dialogTitleContent={t('gamePlay')}
         >
           <GamePlayModalWrapper className="game-play-modal-wrapper">
             <Box className="text-box">
               <Typography variant="h6" className="title-text">
-                Please select a game play mode!
+                {t('selectGamePlayMode')}
               </Typography>
             </Box>
 
@@ -330,7 +335,7 @@ const GameContainer = () => {
               <Grid item us={12}>
                 <Box className="currency-dropdown-box">
                   <Typography component="label" className="label-text">
-                    {t('Balance In')}
+                    {t('balanceIn')}
                   </Typography>
                   <CurrencyDropdown
                     buttonType="tertiary"
@@ -354,13 +359,13 @@ const GameContainer = () => {
 
               <Grid item us={6}>
                 <CustomButton buttonType="primary" fullWidth onClick={() => handleGamePlay(true)}>
-                  Demo
+                  {t('demo')}
                 </CustomButton>
               </Grid>
 
               <Grid item us={6}>
                 <CustomButton buttonType="secondary" fullWidth onClick={() => handleGamePlay(false)}>
-                  Real
+                  {t('real')}
                 </CustomButton>
               </Grid>
             </Grid>

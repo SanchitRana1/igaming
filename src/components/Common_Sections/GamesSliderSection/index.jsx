@@ -11,6 +11,7 @@ import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaAr
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import { formatName } from '../../../helpers/helper';
 import GamesSliderWrapper from './style';
+import i18n from '../../../translation';
 
 const cardAnimation = {
   initial: {
@@ -67,7 +68,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                     <Box className="heading-text-box" onClick={handleViewAll}>
                       <Box className="icon-box">{games?.icon}</Box>
                       <Typography variant="h2" className="heading-text">
-                        {formatName(games?.name?.en)}
+                        {formatName(games?.name?.[i18n.language] || games?.name?.en)}
                       </Typography>
                     </Box>
                   )}

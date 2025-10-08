@@ -20,6 +20,7 @@ import promoBannerTextContent from '../../../components/Common_Sections/PromoBan
 import BetsTableSection from '../BetsTableSection';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
+import i18n from '../../../translation';
 
 const Home = () => {
   const location = useLocation();
@@ -149,13 +150,13 @@ const Home = () => {
 
   const linkGamesTab = useMemo(
     () => [
-      { label: 'Lobby', icon: <HomeIcon />, categoryId: 0 },
+      { label: t('lobby'), icon: <HomeIcon />, categoryId: 0 },
       ...(casinoGames?.rows?.reduce((acc, game) => {
         const { gameSubCategoryId, name, imageUrl } = game || {};
         if (!gameSubCategoryId || acc.some((item) => item.gameSubCategoryId === gameSubCategoryId)) return acc;
 
         acc.push({
-          label: formatName(name?.en) || 'Unknown',
+          label: formatName(name?.[i18n.language] || name?.en) || 'Unknown',
           icon: imageUrl ? <img src={imageUrl} alt="img" /> : categoryIcons[gameSubCategoryId],
           categoryId: gameSubCategoryId,
         });

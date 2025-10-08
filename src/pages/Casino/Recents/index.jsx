@@ -51,7 +51,7 @@ const Recents = () => {
   return (
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
-        <PageHeadingSection pageHeadingText="Recently Played" pageHeadingIcon={<RecentlyPlayedIcon />} />
+        <PageHeadingSection pageHeadingText={t('recentlyPlayed')} pageHeadingIcon={<RecentlyPlayedIcon />} />
 
         <Box className="view-all-section">
           <Box className="view-all-wrap">
@@ -100,7 +100,7 @@ const Recents = () => {
               {games?.length > 0 && (
                 <Box className="load-more-btn-box">
                   <Typography component="span" className="display-text">
-                    {`Displaying ${count} of ${totalCount} games`}
+                    {t('displayingGames', { count, totalCount })}
                   </Typography>
                   {count < totalCount && (
                     <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>

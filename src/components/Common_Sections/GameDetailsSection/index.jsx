@@ -3,6 +3,7 @@ import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import i18next from 'i18next';
 import { startCase } from 'lodash';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -14,7 +15,7 @@ const GameDetailsSection = ({ nowPlayingGame, casinoGameEdge }) => {
   const theme = useTheme();
   const [isClose, setIsClose] = useState(true);
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-
+  const { t } = useTranslation();
   const handleClick = () => {
     setIsClose((prev) => !prev);
   };
@@ -78,9 +79,9 @@ const GameDetailsSection = ({ nowPlayingGame, casinoGameEdge }) => {
 
                 {(!isMobile || !isClose) && (
                   <Box className="btn-box">
-                    <CustomButton buttonType="outlineButton">Betski Game</CustomButton>
-                    <CustomButton buttonType="tertiary">Original </CustomButton>
-                    <CustomButton buttonType="outlineButton">Most Popular</CustomButton>
+                    <CustomButton buttonType="outlineButton">{t('betskiGame')}</CustomButton>
+                    <CustomButton buttonType="tertiary"> {t('original')}</CustomButton>
+                    <CustomButton buttonType="outlineButton">{t('mostPopular')}</CustomButton>
                   </Box>
                 )}
 
@@ -94,7 +95,7 @@ const GameDetailsSection = ({ nowPlayingGame, casinoGameEdge }) => {
               {!isClose && (
                 <Box className="text-box">
                   <Typography variant="body1" className="para-text">
-                    {nowPlayingGame?.description || 'No description available.'}
+                    {nowPlayingGame?.description || t('noDescriptionAvailable')}
                   </Typography>
                   {/* <Typography variant="body1" className="para-text">
                   The Epic Games Store has a global audience of over 295M+ users, a standard 100%/0% revenue share up to
@@ -105,7 +106,7 @@ const GameDetailsSection = ({ nowPlayingGame, casinoGameEdge }) => {
                 </Typography> */}
 
                   <Typography variant="body1" className="edge-text">
-                    Edge: {gameEdge}%
+                    {t('edge')}: {gameEdge}%
                   </Typography>
                 </Box>
               )}

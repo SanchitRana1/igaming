@@ -1,10 +1,12 @@
 import React from 'react';
 import { Box, InputAdornment } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import SearchFieldWrapper from './style';
 import CustomTextField from '../CustomTextField/CustomTextField';
 import SearchIcon from '../../../assets/icons/Search';
 
 const CustomSearchField = ({ searchVal, setSearchVal }) => {
+  const { t } = useTranslation();
   const handleSearchChange = (event) => {
     const value = event.target.value;
     setSearchVal(value);
@@ -14,7 +16,7 @@ const CustomSearchField = ({ searchVal, setSearchVal }) => {
     <SearchFieldWrapper className="search-field-wrapper">
       <CustomTextField
         inputType="textField"
-        placeholder="Search"
+        placeholder={t('search')}
         value={searchVal}
         classCustomTextField="search-field"
         onChange={handleSearchChange}

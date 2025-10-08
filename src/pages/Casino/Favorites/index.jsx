@@ -51,7 +51,7 @@ const Favorites = () => {
   return (
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
-        <PageHeadingSection pageHeadingText="Favorites" pageHeadingIcon={<HeartStrokeIcon />} />
+        <PageHeadingSection pageHeadingText={t('favorites')} pageHeadingIcon={<HeartStrokeIcon />} />
 
         <Box className="view-all-section">
           <Box className="view-all-wrap">
@@ -67,7 +67,7 @@ const Favorites = () => {
                 <Box className="games-grid-box">
                   {favGames?.map((game, index) => (
                     <motion.div
-                      key={game.casinoGameId || `game-${index}`}
+                      key={game?.casinoGameId || `game-${index}`}
                       initial="initial"
                       animate="animate"
                       variants={cardAnimation}
@@ -100,7 +100,7 @@ const Favorites = () => {
               {favGames?.length > 0 && (
                 <Box className="load-more-btn-box">
                   <Typography component="span" className="display-text">
-                    {`Displaying ${count} of ${totalCount} games`}
+                    {t('displayingGames', { count, totalCount })}
                   </Typography>
                   {count < totalCount && (
                     <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>

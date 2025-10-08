@@ -17,7 +17,7 @@ const providersSliderCards = Array.from({ length: 26 }, (_, i) => {
 
 const providersSliderTextContent = {
   headingIcon: <ProviderIcon />,
-  headingText: 'Provider',
+  headingText: 'provider',
   viewAllBtnText: 'View All',
   providersSlider: providersSliderCards,
 };

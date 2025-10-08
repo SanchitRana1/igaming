@@ -8,7 +8,7 @@ import notify from '@helpers/notify.helpers';
 import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
 
-const useFetchGames = (t) => {
+const useFetchGames = (t, langCode) => {
   const { categoryId = '', subCategoryId = '' } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -23,12 +23,12 @@ const useFetchGames = (t) => {
 
   // Generate unique providers list
   const Providers = [
-    { value: 'all', title: 'All' }, // Default "All" option
+    { value: 'all', title: t('all') }, // Default "All" option
     ...Object.values(
       categoriesGames?.CasinoGames?.reduce((acc, item) => {
         acc[item.casinoProviderId] = {
           value: item.casinoProviderId,
-          title: item.CasinoProvider?.name?.en,
+          title: item.CasinoProvider?.name?.en || item.CasinoProvider?.name?.[langCode],
         };
         return acc;
       }, {}) || []

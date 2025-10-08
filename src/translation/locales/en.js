@@ -581,6 +581,59 @@ const en = {
   // VIP Progress Card
   rankingProgress: 'Ranking Progress',
   wagered: 'Wagered',
+
+  // casino
+  // custom tabs section
+  lobby: 'Lobby',
+  provider: 'Provider',
+  // bets table section
+  bets: 'Bets',
+  highRollers: 'High Rollers',
+  leaderboard: 'Leaderboard',
+  luckyBets: 'Lucky Bets',
+  loadMore: 'Load More',
+  displayingGames: 'Displaying {{count}} of {{totalCount}} games',
+
+  // bet details popup
+  betDetails: 'Bet Details',
+  betId: 'Bet ID',
+  game: 'Game',
+  payout: 'Payout',
+  status: 'Status',
+  noBetsFound: 'No bets found.',
+  player: 'Player',
+  type: 'Type',
+  result: 'Result',
+  multiplier: 'Multiplier',
+  showDetails: 'Show Details',
+  hideDetails: 'Hide Details',
+  filterBy: 'Filter by',
+  favorites: 'Favorites',
+  recentlyPlayed: 'Recently Played',
+  placedBy: 'Placed by',
+  on: 'on',
+  play: 'Play',
+  tip: 'Tip',
+  ignore: 'Ignore',
+  joinDate: 'Join date',
+  totalBets: 'Total bets',
+  totalWagered: 'Total wagered',
+
+  // casino game container
+  thisGameUnavailable: 'This game is currently unavailable',
+  gamePlay: 'Game Play',
+  selectGamePlayMode: 'Please select a game play mode!',
+  balanceIn: 'Balance In',
+  real: 'Real',
+  todaysBetLimitExceeded: "Today's bet limit is exceeded",
+  moreFrom: 'More from {{subcategory}}',
+
+  betskiGame: 'Betski Game',
+  original: 'Original',
+  mostPopular: 'Most Popular',
+  noDescriptionAvailable: 'No description available.',
+  edge: 'Edge',
+  noDataAvailable: 'No Data Available',
 };
 
 export default en;
