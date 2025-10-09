@@ -353,7 +353,7 @@ const GameContainer = () => {
                     onSelect={(option) => {
                       handleCurrencyItem(option);
                     }}
-                    showAmount
+                    // showAmount
                   />
                 </Box>
               </Grid>

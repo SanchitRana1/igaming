@@ -32,8 +32,9 @@ const MarketAccordian = ({
   const arrSpecifier = typeof specifier === 'string' ? JSON.parse(specifier || '[]') : specifier || [];
 
   const hasTotal = arrSpecifier?.some((item) => item.name === 'total' || item.name === 'hcp') || false;
-  const hasScore = arrSpecifier?.some((item) => item.name === 'variant') || false;
-  const hasSelect = arrSpecifier?.some((item) => item.name === 'select') || false;
+  const hasScore =
+    ['1st half - correct score', 'Correct score', '2nd half - correct score'].includes(marketName) || false;
+  const hasSelect = ['Halftime/fulltime'].includes(marketName) || false;
 
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
@@ -60,7 +61,7 @@ const MarketAccordian = ({
                     setGridView(!gridView);
                   }}
                 >
-                  {gridView ? 'Table' : 'All'}
+                  {gridView ? 'All' : 'Table'}
                 </CustomButton>
                 <ChevronDownIcon />
               </>

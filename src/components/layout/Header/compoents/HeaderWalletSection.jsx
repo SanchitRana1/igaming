@@ -150,7 +150,16 @@ const HeaderWalletSection = ({ onDepositClick }) => {
       {!getWalletsLoading && (
         <Box className="wallet-dropdown-box">
           {isPlayingSoftswiss ? (
-            <CustomButton buttonType="tertiary">
+            <CustomButton
+              buttonType="tertiary"
+              startIcon={
+                activeWallet?.Currency?.symbol ? (
+                  <img alt="" src={activeWallet?.Currency?.symbol} />
+                ) : (
+                  <img alt="" src="/assets/images/stock-images/dollar-yellow.svg" />
+                )
+              }
+            >
               <Typography component="span" sx={{ fontWeight: 'bold' }}>
                 {' '}
                 In Game Play

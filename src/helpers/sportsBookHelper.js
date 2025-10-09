@@ -764,7 +764,7 @@ export const updateSingleMatchMarket = (
               isSettled: newOutcome.isSettled,
               isLive: newOutcome.isLive,
               messageNumber: Number(newOutcome?.messageNumber || 0),
-              ...(newOutcome?.marketOutcome?.outcomeName?.[i18n?.language] || newOutcome.marketOutcome.outcomeName?.en
+              ...(newOutcome?.marketOutcome?.outcomeName?.[i18n?.language] || newOutcome?.marketOutcome?.outcomeName?.en
                 ? { marketOutcome: newOutcome.marketOutcome }
                 : {}),
             };

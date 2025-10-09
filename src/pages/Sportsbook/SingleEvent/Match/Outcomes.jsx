@@ -29,7 +29,33 @@ const Outcomes = ({
   const teamName = teams || [];
   const { t } = useTranslation();
   const flatOutcomes = outcomes?.flat() || [];
+  // Replace placeholders in outcome names
+  const flatOutcomesWithNames = flatOutcomes.map((outcome) => {
+    let outcomeName = outcome?.marketOutcome?.outcomeName?.en || '';
+    const firstWord = outcomeName.split(' ')[0];
 
+    const competitor1 =
+      teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || firstWord;
+
+    const competitor2 =
+      teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || firstWord;
+
+    outcomeName = outcomeName.replaceAll('{$competitor1}', competitor1);
+    outcomeName = outcomeName.replaceAll('{$competitor2}', competitor2);
+
+    return {
+      ...outcome,
+      marketOutcome: {
+        ...outcome.marketOutcome,
+        outcomeName: {
+          ...outcome.marketOutcome.outcomeName,
+          en: outcomeName,
+        },
+      },
+    };
+  });
+
+  // ✅ Grid headers
   const uniqueNames = [
     ...new Set(
       market.outcome.map((item) => {
@@ -49,8 +75,8 @@ const Outcomes = ({
   const removeTotal = uniqueNames.map((item) => item.replace(/\s*\{total\}/g, ''));
   const outcomeNames = removeTotal.sort((a, b) => a.startsWith('under') - b.startsWith('under'));
 
-  // Extract scores like "1:0", "2:1"
-  const scoreOutcomes = flatOutcomes
+  // ✅ Slider: Extract scores like "1:0", "2:1"
+  const scoreOutcomes = flatOutcomesWithNames
     .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
     .filter((name) => /^\d+:\d+$/.test(name));
 
@@ -58,41 +84,53 @@ const Outcomes = ({
   const minScore = allScores.length ? Math.min(...allScores) : 0;
   const maxScore = allScores.length ? Math.max(...allScores) : 5;
 
-  // Slider state
   const [homeScore, setHomeScore] = useState(minScore);
   const [awayScore, setAwayScore] = useState(minScore);
-
-  // Dropdown state
-  const [homeSelect, setHomeSelect] = useState('');
-  const [awaySelect, setAwaySelect] = useState('');
 
   const handleHomeChange = (event, newValue) => setHomeScore(newValue);
   const handleAwayChange = (event, newValue) => setAwayScore(newValue);
 
-  const handleHomeSelect = (event) => setHomeSelect(event.target.value);
-  const handleAwaySelect = (event) => setAwaySelect(event.target.value);
-
   const sliderMatch = `${homeScore}:${awayScore}`;
 
-  const selectMatch = homeSelect && awaySelect ? `${homeSelect}:${awaySelect}` : '';
+  const selectOutcomes = flatOutcomesWithNames
+    .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
+    .filter((name) => name && name.includes('/'));
 
-  const homeOptions = scoreOutcomes.map((info) => ({
-    value: info,
-    label: info.split(':')[0],
+  const homeOptions = [...new Set(selectOutcomes.map((val) => val.split('/')[0]))].map((val) => ({
+    value: val,
+    label: val,
   }));
 
-  const awayOptions = scoreOutcomes.map((info) => ({
-    value: info,
-    label: info.split(':')[1],
+  const awayOptions = [...new Set(selectOutcomes.map((val) => val.split('/')[1]))].map((val) => ({
+    value: val,
+    label: val,
   }));
 
+  // After defining homeOptions and awayOptions
+  const [homeSelect, setHomeSelect] = useState(homeOptions[0]?.value || '');
+  const [awaySelect, setAwaySelect] = useState(awayOptions[0]?.value || '');
+
+  const handleHomeSelect = (e) => setHomeSelect(e.target.value);
+  const handleAwaySelect = (e) => setAwaySelect(e.target.value);
+
+  const selectMatch = homeSelect && awaySelect ? `${homeSelect}/${awaySelect}` : '';
+
+  // ✅ Filtering outcomes: Slider and Dropdown use separate variables
   const filteredOutcomes =
-    ['Correct score', 'Halftime/fulltime correct score', 'Halftime/fulltime'].includes(marketName) &&
-    ((sliderView && sliderMatch) || (selectView && selectMatch))
-      ? flatOutcomes.filter(
-          (outcome) => outcome?.marketOutcome?.outcomeName?.en === (sliderView ? sliderMatch : selectMatch)
+    ['Correct score', 'Halftime/fulltime', '1st half - correct score', '2nd half - correct score'].includes(
+      marketName
+    ) &&
+    ((selectView && selectMatch) || (sliderView && sliderMatch))
+      ? flatOutcomesWithNames.filter(
+          (outcome) =>
+            (sliderView &&
+              scoreOutcomes.includes(outcome?.marketOutcome?.outcomeName?.en) &&
+              outcome?.marketOutcome?.outcomeName?.en === sliderMatch) ||
+            (selectView &&
+              selectOutcomes.includes(outcome?.marketOutcome?.outcomeName?.en) &&
+              outcome?.marketOutcome?.outcomeName?.en === selectMatch)
         )
-      : flatOutcomes;
+      : flatOutcomesWithNames;
 
   return (
     <OddsButtonWrapper className="odds-button-wrapper">
@@ -114,8 +152,8 @@ const Outcomes = ({
             </Typography>
           ))}
 
-        {/* Sliders for Correct Score */}
-        {['Correct score'].includes(marketName) && sliderView && (
+        {/* Slider for Correct Score */}
+        {sliderView && (
           <>
             <Box className="slider-box">
               <Typography component="label" className="slider-label">
@@ -147,40 +185,42 @@ const Outcomes = ({
           </>
         )}
 
-        {/* Two Dropdowns for Halftime/Fulltime Correct Score */}
-        {['Halftime/fulltime correct score', 'Halftime/fulltime'].includes(marketName) && selectView && (
+        {/* Dropdowns for Halftime/Fulltime Correct Score */}
+        {selectView && (
           <>
-            <Box className="select-box" sx={{ mt: 2, width: '100%' }}>
-              <Typography component="label" className="slider-label">
+            {/* <Box className="select-box" > */}
+            {/* <Typography component="label" className="slider-label">
                 Home
-              </Typography>
-              <CustomTextField
-                inputType="selectField"
-                id="home-score-dropdown"
-                placeholder="Select Home Score"
-                value={homeSelect}
-                onChange={handleHomeSelect}
-                options={homeOptions}
-              />
-            </Box>
+              </Typography> */}
+            <CustomTextField
+              inputType="selectField"
+              id="home-score-dropdown"
+              placeholder="Select Home Score"
+              value={homeSelect}
+              className="locked-market-btn odds-btn"
+              onChange={handleHomeSelect}
+              options={homeOptions}
+            />
+            {/* </Box> */}
 
-            <Box className="select-box" sx={{ mt: 2, width: '100%' }}>
-              <Typography component="label" className="slider-label">
+            {/* <Box className="select-box" > */}
+            {/* <Typography component="label" className="slider-label">
                 Away
-              </Typography>
-              <CustomTextField
-                inputType="selectField"
-                id="away-score-dropdown"
-                placeholder="Select Away Score"
-                value={awaySelect}
-                onChange={handleAwaySelect}
-                options={awayOptions}
-              />
-            </Box>
+              </Typography> */}
+            <CustomTextField
+              inputType="selectField"
+              id="away-score-dropdown"
+              placeholder="Select Away Score"
+              className="locked-market-btn odds-btn"
+              value={awaySelect}
+              onChange={handleAwaySelect}
+              options={awayOptions}
+            />
+            {/* </Box> */}
           </>
         )}
 
-        {/* Main Outcomes rendering */}
+        {/* Outcome buttons */}
         {LockStatus
           ? filteredOutcomes.length > 0
             ? filteredOutcomes.map((outcome) => (
