@@ -92,7 +92,7 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
                   <Box className="playing-text-box">
                     <img src={greenDotImage} alt="Icon" />
                     <Typography variant="h2" className="playing-text">
-                      {playingText} Playing
+                      {playingText}
                     </Typography>
                   </Box>
                 )}

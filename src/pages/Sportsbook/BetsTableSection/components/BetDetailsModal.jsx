@@ -23,9 +23,9 @@ import CustomCopyButton from '../../../../components/UI-kit/CustomCopyButton';
 import BetDetailModalWrapper from './style';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
+  const { t, i18n } = useTranslation();
   const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
   const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
-  const { i18n } = useTranslation();
   const bets = useSelector(
     (state) => state.sportsbook.betslip.bets,
     (oldValue, newValue) =>
@@ -37,7 +37,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
   const { currentBetInfoLoading, currentBetInfo } = useSelector((state) => state.sportsbook.betslip);
   const dispatch = useDispatch();
-  // const transformedBets = fullData.Bets.map((betInfo) => ({
+
   const transformedBets = currentBetInfo?.Bets?.map((betInfo) => ({
     outcome: betInfo.outcome,
     market: {
@@ -72,7 +72,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
       isLive: betInfo?.Match?.isLive,
     },
     formatMarketName: formatMarketName(
-      betInfo?.Market?.marketName?.[i18n?.language],
+      betInfo?.Market?.marketName?.[i18n?.language] || betInfo?.Market?.marketName?.en,
       betInfo?.Market?.specifier || '',
       null,
       [
@@ -84,13 +84,14 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   }));
 
   const { Bets = [] } = fullData || {};
+
   const handleClick = async () => {
     try {
       await navigator.clipboard.writeText(fullData?.Bets?.[0]?.betId);
-      openSuccessToaster({ message: 'Bet Id copied' });
+      openSuccessToaster({ message: t('betDetails.copySuccess') });
     } catch (err) {
       console.error('Failed to copy text:', err);
-      openErrorToaster({ message: 'Copy Failed' });
+      openErrorToaster({ message: t('betDetails.copyError') });
     }
   };
 
@@ -109,7 +110,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
       dialogTitleContent={
         <Typography variant="h1" className="dialog-title-text">
           <BetIcon />
-          Bet Details
+          {t('betDetails.title')}
         </Typography>
       }
       customModalDialog="bet-detail-modal-dialog"
@@ -132,7 +133,6 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                     <CustomCopyButton onClick={handleClick} />
                   </Typography>
                   <Typography component="span" className="date-time-text">
-                    {/* {dayjs(createdAt).format('YYYY-MM-DD HH:mm')} */}
                     {formattedDate(createdAt)}
                   </Typography>
                 </Box>
@@ -141,7 +141,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
               <Box className="bet-statistics-box">
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Stake
+                    {t('betDetails.stake')}
                   </Typography>
                   <Typography variant="h6" className="text">
                     {stake?.toFixed(2)}
@@ -151,7 +151,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Total Odds
+                    {t('betDetails.totalOdds')}
                   </Typography>
                   <Typography variant="h6" className="text">
                     {price?.toFixed(2)}
@@ -160,7 +160,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Payout
+                    {t('betDetails.payout')}
                   </Typography>
                   <Typography variant="h6" className="text">
                     {(stake * price).toFixed(2)}
@@ -182,19 +182,19 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 {Bets.length > 0 && (
                   <>
                     {Bets.map((subBet) => (
-                      <Box className="card-body-inner">
+                      <Box key={subBet.betId} className="card-body-inner">
                         <Box className="teams-text-box">
                           <Typography component="h6" className="teams-name-text">
                             <DotIcon />
                             <Typography component="span">
-                              {subBet?.homeTeam?.teamName?.en} & <br />
-                              {subBet?.awayTeam?.teamName?.en}
+                              {subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en} & <br />
+                              {subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en}
                             </Typography>
                           </Typography>
 
                           <Typography component="span" className="label-text">
                             {formatMarketName(
-                              subBet?.Market?.marketName?.[i18n?.language],
+                              subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
                               subBet?.Market?.specifier || '',
                               null,
                               [
@@ -206,16 +206,15 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                         </Box>
 
                         <Typography component="span" className="date-time-text">
-                          {/* {dayjs(subBet?.matchDetails?.matchTime).format('YYYY-MM-DD HH:mm')} */}
                           {formattedDate(subBet?.Match?.matchDate)}
                         </Typography>
 
                         <Box className="winner-team-box">
                           <Typography variant="h6" className="winner-team-name">
                             {getTypeEn(subBet?.outcome?.type) === '{$competitor1}'
-                              ? subBet?.homeTeam?.teamName?.en
+                              ? subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en
                               : getTypeEn(subBet?.outcome?.type) === '{$competitor2}'
-                                ? subBet?.awayTeam?.teamName?.en
+                                ? subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en
                                 : getTypeEn(subBet?.outcome?.type)}
                           </Typography>
                           <Typography component="span" className="winner-team-odd-text">
@@ -231,7 +230,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
               <Box className="cashout-list-text-wrap">
                 <Box className="text-box">
                   <Typography component="span" className="text-left">
-                    Odds
+                    {t('betDetails.odds')}
                   </Typography>
                   <Typography component="span" className="text-right text-highlight">
                     {price?.toFixed(2)}
@@ -240,7 +239,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
                 <Box className="text-box">
                   <Typography component="span" className="text-left">
-                    Stake
+                    {t('betDetails.stake')}
                   </Typography>
                   <CustomTooltip title={Number(currentBetInfo?.stakeUSD || 0)?.toFixed(2)} placement="top" bold>
                     <Typography component="span" className="text-right">
@@ -254,7 +253,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
                 <Box className="text-box">
                   <Typography component="span" className="text-left">
-                    Est. Payout
+                    {t('betDetails.estPayout')}
                   </Typography>
                   <Typography component="span" className="text-right">
                     {(stake * price).toFixed(2)}
@@ -278,7 +277,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                     const isActive = isOddActive(bets, outcome, isLive);
 
                     if (isActive) {
-                      openInfoToaster({ message: 'This bet is already in your bet slip' });
+                      openInfoToaster({ message: t('betDetails.betExists') });
                       return;
                     }
                     addOrRemoveToBetslip(outcome, match, market, oddName, name, isMobileScreen, isActive, isLive);
@@ -286,7 +285,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                   onClose();
                 }}
               >
-                Add 1 bet to my Bet Slip
+                {t('betDetails.addBetButton')}
               </CustomButton>
             </Box>
           </>

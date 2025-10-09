@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { getBonusesStart, claimBonusStart } from '../../../../../redux-saga/bonus/bonus.redux';
 
 const useBonuses = () => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const [hasInitialized, setHasInitialized] = useState(false);
 
   const {
@@ -45,34 +47,34 @@ const useBonuses = () => {
   const getTitleByType = (type) => {
     switch (type?.toLowerCase()) {
       case 'instant':
-        return 'Instant Rakeback';
+        return t('instantRakeback');
       case 'daily':
-        return 'Daily Bonus';
+        return t('dailyBonus');
       case 'weekly':
-        return 'Weekly Bonus';
+        return t('weeklyBonus');
       case 'monthly':
-        return 'Monthly Bonus';
+        return t('monthlyBonus');
       case 'daily_calender_bonus':
-        return 'Daily Calender Bonus';
+        return t('dailyCalendarBonus');
       default:
-        return 'Daily Bonus';
+        return t('dailyBonus');
     }
   };
 
   const getDescriptionByType = (type) => {
     switch (type?.toLowerCase()) {
       case 'instant':
-        return 'Get a portion of your wagers back instantly—no waiting, no hassle!';
+        return t('bonusHookInstantRakebackDescription');
       case 'daily':
-        return 'Earn back a share of your daily bets and boost your balance every day.';
+        return t('bonusHookDailyBonusDescription');
       case 'weekly':
-        return 'Enjoy consistent returns on your gameplay with weekly cashback rewards.';
+        return t('bonusHookWeeklyBonusDescription');
       case 'monthly':
-        return 'Play more, earn more—get a lump-sum cashback every month based on your activity.';
+        return t('bonusHookMonthlyBonusDescription');
       case 'daily_calender_bonus':
-        return 'Complete daily tasks and collect your calendar rewards every day.';
+        return t('dailyCalendarBonusDescription');
       default:
-        return 'Earn back a share of your daily bets and boost your balance every day.';
+        return t('bonusHookDailyBonusDescription');
     }
   };
 

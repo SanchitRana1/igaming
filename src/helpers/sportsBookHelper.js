@@ -14,12 +14,12 @@ export const getTypeEn = (type) => {
   if (typeof type === 'string') {
     try {
       const parsed = JSON.parse(type);
-      return parsed?.[i18n.language] || '';
+      return parsed?.[i18n.language] || parsed?.en || '';
     } catch (e) {
       return '';
     }
   }
-  return type?.[i18n.language] || '';
+  return type?.[i18n.language] || type?.en || '';
 };
 
 export const getSpecialBetValue = (specialBetValue = '') => {
@@ -56,8 +56,14 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
   let oddName = name;
   const specialArr = getSpecialBetValue(specialBetValue);
   if (is2Column && specialArr.length === 0) {
-    oddName = oddName.replaceAll('{$competitor1}', teamName?.[0]?.team?.teamName?.[i18next.language] || '1');
-    oddName = oddName.replaceAll('{$competitor2}', teamName?.[1]?.team?.teamName?.[i18next.language] || '2');
+    oddName = oddName.replaceAll(
+      '{$competitor1}',
+      teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || '1'
+    );
+    oddName = oddName.replaceAll(
+      '{$competitor2}',
+      teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || '2'
+    );
     oddName = oddName.replaceAll('{', '');
     oddName = oddName.replaceAll('}', '');
     return oddName;
@@ -105,10 +111,16 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
 
   oddName = gridView
     ? oddName.replaceAll('{$competitor1}', '')
-    : oddName.replaceAll('{$competitor1}', teamName?.[0]?.team?.teamName?.[i18next.language] || '1');
+    : oddName.replaceAll(
+        '{$competitor1}',
+        teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || '1'
+      );
   oddName = gridView
     ? oddName.replaceAll('{$competitor2}', '')
-    : oddName.replaceAll('{$competitor2}', teamName?.[1]?.team?.teamName?.[i18next.language] || '2');
+    : oddName.replaceAll(
+        '{$competitor2}',
+        teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || '2'
+      );
   // oddName = gridView ? oddName.replaceAll('{draw}', '') : oddName
 
   oddName = oddName.replaceAll('{', '');
@@ -215,8 +227,14 @@ export const formatMarketName = (marketName = '', marketSpecifier = null, outcom
   }
   let tempMarketName = marketName;
   if (tempMarketName.includes('competitor')) {
-    tempMarketName = tempMarketName.replaceAll('{$competitor1}', teams?.[0]?.team?.teamName?.[i18next.language] || '1');
-    tempMarketName = tempMarketName.replaceAll('{$competitor2}', teams?.[1]?.team?.teamName?.[i18next.language] || '2');
+    tempMarketName = tempMarketName.replaceAll(
+      '{$competitor1}',
+      teams?.[0]?.team?.teamName?.[i18next.language] || teams?.[0]?.team?.teamName?.en || '1'
+    );
+    tempMarketName = tempMarketName.replaceAll(
+      '{$competitor2}',
+      teams?.[1]?.team?.teamName?.[i18next.language] || teams?.[1]?.team?.teamName?.en || '2'
+    );
   }
   if (marketSpecifier && marketSpecifier?.name === 'hcp' && marketSpecifier?.type === 'string') {
     tempMarketName = tempMarketName.replaceAll('{hcp}', 'line');
@@ -418,8 +436,8 @@ export const getEventTeams = (teams = null) => {
     }
   }
 
-  awayTeamName = awayTeam?.team?.teamName?.[i18next.language] || '';
-  homeTeamName = homeTeam?.team?.teamName?.[i18next.language] || '';
+  awayTeamName = awayTeam?.team?.teamName?.[i18next.language] || awayTeam?.team?.teamName?.en || '';
+  homeTeamName = homeTeam?.team?.teamName?.[i18next.language] || homeTeam?.team?.teamName?.en || '';
   return { awayTeam, homeTeam, homeTeamName, awayTeamName };
 };
 
@@ -590,7 +608,7 @@ export const updateMatchMarket = (
               isSettled: newOutcome?.isSettled,
               isLive: newOutcome?.isLive,
               messageNumber: Number(newOutcome?.messageNumber || 0),
-              // ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
+              // ...(newOutcome?.marketOutcome?.outcomeName?.[i18n?.language] ? { marketOutcome: newOutcome.marketOutcome } : {}),
             };
           }
           break;
@@ -746,7 +764,9 @@ export const updateSingleMatchMarket = (
               isSettled: newOutcome.isSettled,
               isLive: newOutcome.isLive,
               messageNumber: Number(newOutcome?.messageNumber || 0),
-              ...(newOutcome?.marketOutcome?.outcomeName?.en ? { marketOutcome: newOutcome.marketOutcome } : {}),
+              ...(newOutcome?.marketOutcome?.outcomeName?.[i18n?.language] || newOutcome?.marketOutcome?.outcomeName?.en
+                ? { marketOutcome: newOutcome.marketOutcome }
+                : {}),
             };
           } else if (logging.sportsbookLog) {
             // eslint-disable-next-line no-console

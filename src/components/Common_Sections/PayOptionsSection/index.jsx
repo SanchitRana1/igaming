@@ -1,10 +1,12 @@
 import React from 'react';
 import { Avatar, AvatarGroup, Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import payOptionsContent from './constant';
 import PayOptionsWrapper from './style';
 
 const PayOptionsSection = () => {
-  const { titleText, subtitleText, payOptionImgs, currencyImgs } = payOptionsContent;
+  const { t } = useTranslation();
+  const { titleText, subtitleText, payOptionImgs, currencyImgs } = payOptionsContent(t);
 
   return (
     <PayOptionsWrapper className="pay-options-wrapper">

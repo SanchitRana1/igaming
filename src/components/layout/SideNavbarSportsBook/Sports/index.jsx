@@ -83,7 +83,7 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                     isSideNavbarOpen={isSideNavbarOpen}
                     expanded={selectedSport === sport?.sportId}
                     onChange={() => handleTopSportClick(sport?.sportId)}
-                    titleText={sport?.sportName?.[i18n.language]}
+                    titleText={sport?.sportName?.[i18n.language] || sport?.sportName?.en}
                     tournaments={sport?.tournaments}
                     sport={sport}
                     setIsSideNavbarOpen={setIsSideNavbarOpen}
@@ -150,7 +150,7 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                           {!isSideNavbarOpen ? (
                             <CustomTooltip
                               placement="right"
-                              title={sport?.sportName?.[i18n.language]}
+                              title={sport?.sportName?.[i18n.language] || sport?.sportName?.en}
                               secondary={sport?.count || ''}
                             >
                               <Box component="span" className="icon-box">
@@ -170,7 +170,7 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                               variants={slideVariants}
                               className="text"
                             >
-                              {sport?.sportName?.[i18n.language]}
+                              {sport?.sportName?.[i18n.language] || sport?.sportName?.en}
                             </motion.span>
                           ) : null}
                         </NavLink>
@@ -237,7 +237,7 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                           {!isSideNavbarOpen ? (
                             <CustomTooltip
                               placement="right"
-                              title={sport?.sportName?.[i18n.language]}
+                              title={sport?.sportName?.[i18n.language] || sport?.sportName?.en}
                               secondary={sport?.count || ''}
                             >
                               <Box component="span" className="icon-box">
@@ -257,7 +257,7 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
                               variants={slideVariants}
                               className="text"
                             >
-                              {sport?.sportName?.[i18n.language]}
+                              {sport?.sportName?.[i18n.language] || sport?.sportName?.en}
                             </motion.span>
                           ) : null}
                         </NavLink>

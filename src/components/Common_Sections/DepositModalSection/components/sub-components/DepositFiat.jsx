@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
@@ -13,6 +14,7 @@ import { depositSolutionListFiatStart } from '../../../../../redux-saga/transact
 import Verification from './Verification';
 
 const DepositFiat = () => {
+  const { t } = useTranslation();
   const {
     currencyOptions,
     selectedCurrency,
@@ -58,7 +60,7 @@ const DepositFiat = () => {
           <Box sx={{ width: '100%', height: '600px', border: 'none' }}>
             <iframe
               src={paymentURL}
-              title="Payment Gateway"
+              title={t('PaymentGateway')}
               width="100%"
               height="100%"
               style={{ border: 'none', borderRadius: 8 }}
@@ -79,10 +81,10 @@ const DepositFiat = () => {
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
                       <Typography component="label" className="label-text">
-                        Deposit Currency
+                        {t('DepositCurrency')}
                       </Typography>
                       <CurrencyDropdown
-                        btnText="Select Currency"
+                        btnText={t('SelectCurrency')}
                         menuItems={currencyOptions}
                         defaultSelected={currencyOptions.find((cur) => cur.value === values.currency)}
                         onSelect={(option) => {
@@ -112,8 +114,8 @@ const DepositFiat = () => {
                         <CustomTextField
                           name="amount"
                           inputType="numberField"
-                          inputLabel="Amount"
-                          placeholder="Enter value"
+                          inputLabel={t('Amount')}
+                          placeholder={t('EnterValue')}
                           value={values.amount}
                           onChange={handleChange}
                           required
@@ -122,7 +124,7 @@ const DepositFiat = () => {
                       ) : (
                         <>
                           <Typography component="label" className="label-text">
-                            Deposit Method
+                            {t('DepositMethod')}
                           </Typography>
 
                           <CurrencyAccordion
@@ -141,7 +143,7 @@ const DepositFiat = () => {
                   {selectedSolutionId && (
                     <Grid item us={12}>
                       <CustomButton buttonType="primary" type="submit" disabled={isDepositFiatLoading} fullWidth>
-                        {isDepositFiatLoading ? 'Processing...' : 'Continue to Deposit'}
+                        {isDepositFiatLoading ? t('Processing') : t('ContinueToDeposit')}
                       </CustomButton>
                     </Grid>
                   )}

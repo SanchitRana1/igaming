@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Box, Grid, InputAdornment, Typography } from '@mui/material';
 import * as Yup from 'yup';
 import { Formik, Form } from 'formik';
+import { useTranslation } from 'react-i18next';
 
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import ExclamationCircleIcon from '../../../../../assets/icons/Exclamation-Circle';
@@ -11,6 +12,7 @@ import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import useBuyCrypto from '../../hooks/useBuyCrypto';
 
 const BuyCrypto = () => {
+  const { t } = useTranslation();
   const [agreed, setAgreed] = useState(false);
 
   const {
@@ -34,9 +36,9 @@ const BuyCrypto = () => {
   };
 
   const depositValidationSchema = Yup.object().shape({
-    fromCurrencyCode: Yup.string().required('Fiat currency is required'),
-    amount: Yup.number().required('Fiat value is required').positive('Must be a positive number'),
-    toCurrencyCode: Yup.string().required('Network is required'),
+    fromCurrencyCode: Yup.string().required(t('FiatCurrencyIsRequired')),
+    amount: Yup.number().required(t('FiatValueIsRequired')).positive(t('MustBePositiveNumber')),
+    toCurrencyCode: Yup.string().required(t('NetworkIsRequired')),
   });
 
   const handleCheckboxChange = (e) => setAgreed(e.target.checked);
@@ -58,8 +60,8 @@ const BuyCrypto = () => {
                 <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
-                    inputLabel="You pay with"
-                    placeholder="Enter fiat amount"
+                    inputLabel={t('YouPayWith')}
+                    placeholder={t('EnterFiatAmount')}
                     value={values.amount}
                     onChange={(e) => {
                       setFieldValue('amount', e.target.value);
@@ -71,7 +73,7 @@ const BuyCrypto = () => {
                       endAdornment: (
                         <InputAdornment position="end">
                           <CurrencyDropdown
-                            btnText="Fiat"
+                            btnText={t('Fiat')}
                             menuItems={fiatCurrencyOptions}
                             defaultSelected={fiatCurrencyOptions.find((n) => n.value === values.fromCurrencyCode)}
                             onSelect={(option) => {
@@ -88,14 +90,14 @@ const BuyCrypto = () => {
                 <Grid item us={12}>
                   <CustomTextField
                     inputType="textField"
-                    inputLabel="Estimate to obtain"
-                    placeholder="Enter crypto amount"
+                    inputLabel={t('EstimateToObtain')}
+                    placeholder={t('EnterCryptoAmount')}
                     value={convertedCryptoAmount}
                     InputProps={{
                       endAdornment: (
                         <InputAdornment position="end" sx={{ gap: 1 }}>
                           <CurrencyDropdown
-                            btnText="Crypto"
+                            btnText={t('Crypto')}
                             menuItems={cryptoCurrencyOptions}
                             defaultSelected={cryptoCurrencyOptions.find((n) => n.value === values.cryptoCode)}
                             onSelect={(option) => {
@@ -105,7 +107,7 @@ const BuyCrypto = () => {
                           />
                           {networkOptions?.length > 0 && (
                             <CurrencyDropdown
-                              btnText="Network"
+                              btnText={t('Network')}
                               menuItems={networkOptions}
                               defaultSelected={networkOptions.find((n) => n.value === values.toCurrencyCode)}
                               onSelect={(option) => handleNetworkCurrency(option.value, values, setFieldValue)}
@@ -121,14 +123,14 @@ const BuyCrypto = () => {
                   <Box className="currency-amount-text-wrap">
                     <Box className="currency-amount-text-box">
                       <Box className="currency-amount-text-box-inner">
-                        <Typography className="sub-label-text">Estimate Total (incl. fee)</Typography>
+                        <Typography className="sub-label-text">{t('EstimateTotalInclFee')}</Typography>
                         <Typography className="sub-label-text highlight">
                           {values?.amount} {values?.fromCurrencyCode}
                         </Typography>
                       </Box>
 
                       <Box className="currency-amount-text-box-inner">
-                        <Typography className="sub-label-text">Estimate to obtain</Typography>
+                        <Typography className="sub-label-text">{t('EstimateToObtain')}</Typography>
                         <Typography className="sub-label-text highlight-success">
                           {convertedCryptoAmount} {values?.toCurrencyCode || values?.cryptoCode}
                         </Typography>
@@ -141,7 +143,7 @@ const BuyCrypto = () => {
                   <Box className="note-text-box success-box">
                     <ExclamationCircleIcon />
                     <Typography variant="body1" className="text">
-                      Depending on the blockchain, the deposit may take a few minutes to 1 hour to arrive.
+                      {t('DependingOnBlockchainDepositMayTake')}
                     </Typography>
                   </Box>
                 </Grid>
@@ -151,8 +153,8 @@ const BuyCrypto = () => {
                     inputType="checkboxField"
                     checkboxLabel={
                       <Box display="flex" alignItems="center" flexWrap="wrap">
-                        I have read and agree to the
-                        <CustomButton buttonType="textButton">disclaimer</CustomButton>.
+                        {t('IHaveReadAndAgreeToThe')}
+                        <CustomButton buttonType="textButton">{t('Disclaimer')}</CustomButton>.
                       </Box>
                     }
                     value={agreed}
@@ -164,7 +166,7 @@ const BuyCrypto = () => {
 
                 <Grid item us={12}>
                   <CustomButton buttonType="primary" fullWidth type="submit" disabled={!agreed || !isValid}>
-                    Buy Crypto
+                    {t('BuyCrypto')}
                   </CustomButton>
                 </Grid>
               </Grid>

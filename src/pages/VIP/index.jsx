@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomSectionHeading from '../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import WelcomeBanner from './components/WelcomeBanner';
 import VIPRanking from './components/VIPRanking';
@@ -9,7 +10,7 @@ import VIPMillionDollarClubSection from '../../components/Common_Sections/VIPMil
 import VIPPerks from './components/VIPPerks';
 import FAQSection from '../../components/Common_Sections/FAQSection';
 import CrownVIPIcon from '../../assets/icons/Crown-VIP';
-import vipPageTextContent from './constant';
+import getVipPageTextContent from './constant';
 import {
   fetchAllVipRanksStart,
   fetchAllVipSubcategoriesStart,
@@ -18,6 +19,9 @@ import {
 import VIPWrapper from './style';
 
 const VIPPage = () => {
+  // eslint-disable-next-line no-unused-vars
+  const { i18n } = useTranslation(); // This will make component re-render on language change
+  const vipPageTextContent = getVipPageTextContent();
   const { headingText, faqAccordionData } = vipPageTextContent.faqTextContent;
   const dispatch = useDispatch();
   // const { handleOpen } = useAuthHooks();

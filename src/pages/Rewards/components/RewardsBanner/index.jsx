@@ -1,9 +1,11 @@
 import React from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import RewardsBannerWrapper from './style';
 
 const RewardsBanner = () => {
+  const { t } = useTranslation();
   const bgImgSrc = '/assets/images/stock-images/rewards-banner-img.webp';
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -16,16 +18,14 @@ const RewardsBanner = () => {
             <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />
             <Box className="text-box">
               <Typography variant="h2" className="title-text">
-                Rewards & Bonuses
+                {t('rewardsAndBonuses')}
               </Typography>
               {isMobileScreen ? null : (
                 <Typography component="p" className="para-text">
-                  Unlock a world of exciting rewards with our daily, weekly, and monthly bonus offers. The more you
-                  play, the more you earn! Climb your way up the VIP ladder to gain access to exclusive perks, special
-                  prizes, and premium experiences reserved just for our most loyal players.
+                  {t('rewardsBannerDescription')}
                 </Typography>
               )}
-              <CustomButton buttonType="primary">Join Now</CustomButton>
+              <CustomButton buttonType="primary">{t('joinNow')}</CustomButton>
             </Box>
           </Box>
         </Box>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, InputAdornment, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -10,6 +11,7 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 import AffiliateTabContentWrapper from './style';
 
 const CampaignsTabContent = () => {
+  const { t } = useTranslation();
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
 
   const [expanded, setExpanded] = useState(null); // Track which panel is open
@@ -33,7 +35,7 @@ const CampaignsTabContent = () => {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box className="affiliate-campaigns-box">
-          <Typography>Please log in to view and manage your campaigns.</Typography>
+          <Typography>{t('pleaseLogInToViewCampaigns')}</Typography>
         </Box>
       </AffiliateTabContentWrapper>
     );
@@ -59,8 +61,8 @@ const CampaignsTabContent = () => {
           <DataNotFound
             label={
               <>
-                No campaigns found.
-                <br /> Create your first campaign!
+                {t('noCampaignsFound')}
+                <br /> {t('createFirstCampaign')}
               </>
             }
           />
@@ -81,12 +83,12 @@ const CampaignsTabContent = () => {
             titleText={
               <Box className="text-box">
                 <Box className="user-text-box">
-                  <Typography className="username-text">{campaign.name || 'Campaign Name'}</Typography>
-                  <Typography className="link-text">{campaign.code || 'Campaign Code'}</Typography>
+                  <Typography className="username-text">{campaign.name || t('campaignName')}</Typography>
+                  <Typography className="link-text">{campaign.code || t('campaignCode')}</Typography>
                 </Box>
 
                 <Box className="commission-text-box">
-                  <Typography className="sub-label-text">Commission Earned:</Typography>
+                  <Typography className="sub-label-text">{t('commissionEarned')}:</Typography>
                   <Typography className="amount-text">
                     <img src={currencyIcon} alt="icon" />
                     {campaign.total_commission_earned || '0.00'}
@@ -98,14 +100,14 @@ const CampaignsTabContent = () => {
               <Box className="campaigns-content-wrap">
                 <Box className="campaigns-content-box">
                   <Box className="text-box">
-                    <Typography className="label-text">Signups</Typography>
+                    <Typography className="label-text">{t('signups')}</Typography>
                     <Typography className="text">{campaign.total_referred_users || '0'}</Typography>
                   </Box>
                 </Box>
 
                 <Box className="campaigns-content-box">
                   <Box className="text-box">
-                    <Typography className="label-text">Commission Rate</Typography>
+                    <Typography className="label-text">{t('commissionRate')}</Typography>
                     <Typography className="text">{commissionRate ? `${commissionRate}%` : '33%'}</Typography>
                   </Box>
                 </Box>
@@ -113,7 +115,7 @@ const CampaignsTabContent = () => {
                 <Box className="campaigns-content-box">
                   <CustomTextField
                     inputType="textField"
-                    inputLabel="Referral Link"
+                    inputLabel={t('referralLink')}
                     value={generateReferralLink(campaign.code)}
                     InputProps={{
                       readOnly: true,
@@ -123,7 +125,7 @@ const CampaignsTabContent = () => {
                             buttonType="primary"
                             onClick={() => handleCopyLink(generateReferralLink(campaign.code))}
                           >
-                            Copy
+                            {t('copy')}
                           </CustomButton>
                         </InputAdornment>
                       ),

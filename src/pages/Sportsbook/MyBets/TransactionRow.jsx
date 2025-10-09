@@ -140,7 +140,7 @@ const TransactionRow = ({
           ))}
         </Box>
       ) : (
-        <DataNotFound label={t('No Bets Available')} sx={{ borderRadius: theme.spacing(0.5) }} />
+        <DataNotFound label={t('noBetsAvailable')} sx={{ borderRadius: theme.spacing(0.5) }} />
       )}
       {/* </AccountContentCard > */}
 
@@ -151,7 +151,7 @@ const TransactionRow = ({
         onClose={handleClose}
         dialogTitleContent={
           <Typography variant="h1" className="dialog-title-text">
-            Bet
+            {t('betsV')}
           </Typography>
         }
       >

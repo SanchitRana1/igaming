@@ -14,24 +14,26 @@ const useBets = ({ betData }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
+
   const col = useMemo(
     () =>
       isMobile
         ? [
-            { col: 'Match', alignment: 'left', mapTo: 'matchName' },
-            { col: 'Payout', alignment: 'left', mapTo: 'payout' },
+            { col: 'bets.match', alignment: 'left', mapTo: 'matchName' },
+            { col: 'bets.payout', alignment: 'left', mapTo: 'payout' },
           ]
         : [
-            { col: 'Match', alignment: 'left', mapTo: 'matchName' },
-            { col: 'Player', alignment: 'left', mapTo: 'username' },
-            { col: 'Stake', alignment: 'left', mapTo: 'stake' },
-            { col: 'Odds', alignment: 'right', mapTo: 'price' },
-            { col: 'Time', alignment: 'right', mapTo: 'createdAt' },
+            { col: 'bets.match', alignment: 'left', mapTo: 'matchName' },
+            { col: 'bets.player', alignment: 'left', mapTo: 'username' },
+            { col: 'bets.stake', alignment: 'left', mapTo: 'stake' },
+            { col: 'bets.odds', alignment: 'right', mapTo: 'price' },
+            { col: 'bets.time', alignment: 'right', mapTo: 'createdAt' },
           ],
     [isMobile]
   );
+
   const columns = useMemo(
     () =>
       col.map((el) => ({
@@ -40,6 +42,7 @@ const useBets = ({ betData }) => {
       })),
     [col, t]
   );
+
   const data =
     betData?.length &&
     betData.map((bet) => {
@@ -57,9 +60,7 @@ const useBets = ({ betData }) => {
             const formattedStake = formatCurrency(bet?.stake, bet?.stake > 0 ? 5 : 2);
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                {/* <img src={bet?.Currency?.symbol} alt="currency" /> */}
                 <img src={bet?.Currency?.symbol ? bet?.Currency?.symbol : dollarIcon} alt="Currency" />
-                {/* <Typography component="span">{formatCurrency(bet?.stake?.toFixed(2) || '0.00', 5)}</Typography> */}
                 <Typography component="span">{formattedStake}</Typography>
               </Box>
             );
@@ -68,7 +69,6 @@ const useBets = ({ betData }) => {
           case 'payout':
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                {/* <img src={bet?.Currency?.symbol} alt="currency" /> */}
                 <img src={bet?.Currency?.symbol ? bet?.Currency?.symbol : dollarIcon} alt="Currency" />
                 <Typography component="span">
                   {formatCurrency(bet?.possibleWinAmount?.toFixed(2) || '0.00', 5)}
@@ -107,7 +107,6 @@ const useBets = ({ betData }) => {
                             '/assets/images/stock-images/table-game-thumbanil.png'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                    // style={{ width: '85%', height: '85%' }} // to be edited
                   />
                 )}
               </Box>

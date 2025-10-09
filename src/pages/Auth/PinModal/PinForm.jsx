@@ -43,20 +43,19 @@ const PinForm = () => {
 
         <Box className="text-box">
           <Typography variant="h6" className="title-text">
-            {t('Please enter your verification code')}
+            {t('pleaseEnterVerificationCode')}
           </Typography>
           <Typography variant="body1" className="para-text para-text-grey">
-            {/* {verificationMessage} */}
-            We’ve sent a verification code to your email, <br /> please enter the code below to continue.
+            {t('verificationCodeSentToEmail')}
           </Typography>
 
           {!isOtpExpired ? (
             <Typography variant="body2" className="para-text">
-              OTP expires in: {formatExpirationTime(otpExpiration)}
+              {t('otpExpiresIn')}: {formatExpirationTime(otpExpiration)}
             </Typography>
           ) : (
             <Typography variant="body2" className="para-text">
-              OTP has expired. Please request a new one.
+              {t('otpExpiredRequestNew')}
             </Typography>
           )}
         </Box>
@@ -85,23 +84,22 @@ const PinForm = () => {
 
         <Box className="btn-box">
           <CustomButton
-            CustomButton
             buttonType="primary"
             disabled={codeVerificationLoading || isOtpExpired}
             fullWidth
             onClick={() => handleVerification()}
           >
-            {!codeVerificationLoading ? t('Verify OTP') : <CircularProgress />}
+            {!codeVerificationLoading ? t('verifyOTP') : <CircularProgress />}
           </CustomButton>
         </Box>
 
         {isOtpExpired ? (
           <Stack className="form-switch-box">
             <Typography component="p" className="label-text" sx={{ color: 'error.main' }}>
-              Your OTP has expired.
+              {t('yourOTPHasExpired')}
             </Typography>
             <CustomButton buttonType="textButton" onClick={handleResendClick}>
-              {!resendOTPLoading ? t('Request New OTP') : <CircularProgress />}
+              {!resendOTPLoading ? t('requestNewOTP') : <CircularProgress />}
             </CustomButton>
           </Stack>
         ) : !resendDisabled ? (
@@ -109,21 +107,21 @@ const PinForm = () => {
             <RecycleIcon />
 
             <Typography component="p" className="label-text">
-              It you didn’t receive the email,
+              {t('didntReceiveEmail')}
             </Typography>
 
             <CustomButton buttonType="textButton" onClick={handleResendClick}>
-              {!resendOTPLoading ? t('Resend OTP') : <CircularProgress />}
+              {!resendOTPLoading ? t('resendOTP') : <CircularProgress />}
             </CustomButton>
 
             <Typography component="p" className="label-text">
-              to resend it
+              {t('toResendIt')}
             </Typography>
           </Stack>
         ) : (
           <Stack className="form-switch-box">
             <Typography component="p" className="label-text">
-              Resend OTP in:{' '}
+              {t('resendOTPIn')}{' '}
               <Typography
                 component="span"
                 sx={{ minWidth: '1.25rem', fontVariantNumeric: 'tabular-nums', display: 'inline-block' }}

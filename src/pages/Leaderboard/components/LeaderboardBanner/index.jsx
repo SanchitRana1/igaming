@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
@@ -18,7 +19,7 @@ const LeaderboardBanner = () => {
     console.log('Modal closed with value:', value);
     setOpen(false);
   };
-
+  const { t } = useTranslation();
   return (
     <>
       <LeaderboardBannerWrapper className="leaderboard-banner-wrapper">
@@ -30,10 +31,10 @@ const LeaderboardBanner = () => {
                 <img src={`${brandLogoImg}`} alt="Brand Logo" className="brand-logo-img" />
 
                 <Typography variant="h2" className="title-text">
-                  Leaderboard
+                  {t('leaderboard')}
                 </Typography>
                 <Typography variant="h6" className="subtitle-text">
-                  Betski XP Rush - Climb the Rank for the Token Drop!
+                  {t('betskiRush')}
                 </Typography>
               </Box>
 
@@ -44,7 +45,7 @@ const LeaderboardBanner = () => {
                   </CustomButtonIcon>
                 ) : (
                   <CustomButton buttonType="quaternary" onClick={handleOpen}>
-                    How it Works
+                    {t('howItWorks')}
                   </CustomButton>
                 )}
               </Box>
@@ -62,24 +63,24 @@ const LeaderboardBanner = () => {
         customModalDialog="how-it-works-modal-dialog"
       >
         <Typography variant="body1" className="para-text">
-          Climb the Betski Leaderboard by earning XP every time you play! XP depends on game type and bet size.{' '}
+          {t('leaderboardDescription')}
         </Typography>
         <Typography variant="body1" className="para-text">
-          <b>🎯 XP Rules: </b>
+          <b>🎯 {t('xpRulesTitle')} </b>
           <br />
           <br />
-          Sports Bets: x 3 <br />
-          Slots: x 3 <br />
+          {t('sportsBetsRule')} <br />
+          {t('slotsRule')} <br />
           <br />
-          <b>Original Games: Based on house edge </b>
+          <b>{t('originalGamesRule')}</b>
           <br />
           <br />
-          1% x 1 <br />
-          2% x 2 <br />
-          3% x 3 <br />
-          Live Casino: x 1 <br />
-          Table Games: x 3 <br />
-          Game Shows: x 3
+          {t('onePercentRule')} <br />
+          {t('twoPercentRule')} <br />
+          {t('threePercentRule')} <br />
+          {t('liveCasinoRule')} <br />
+          {t('tableGamesRule')} <br />
+          {t('gameShowsRule')}
         </Typography>
       </CustomModalDialog>
     </>

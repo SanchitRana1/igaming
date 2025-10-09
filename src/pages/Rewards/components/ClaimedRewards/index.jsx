@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 // import useEmblaCarousel from 'embla-carousel-react';
 // import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
@@ -15,27 +16,28 @@ import OtherBonusesTooltip from './components/ClaimedBonusesTooltip';
 import ClaimedRewardsWrapper from './style';
 import { formatCurrencyWithComma } from '../../../../helpers/helper';
 
-const bonusTypeMap = {
-  level_up_bonus: 'Level-Up Bonuses',
-  tier_up_bonus: 'Tier-Up Bonuses',
-  instant_rakeback: 'Instant Rakeback',
-  daily_bonus: 'Daily Bonuses',
-  weekly_bonus: 'Weekly Bonuses',
-  monthly_bonus: 'Monthly Bonuses',
-  other_bonus: 'Other Bonuses',
-  total_reward: 'Total Rewarded',
-};
-
 const ClaimedRewards = ({ claimedRewards }) => {
+  const { t } = useTranslation();
+
+  const bonusTypeMap = {
+    level_up_bonus: t('levelUpBonuses'),
+    tier_up_bonus: t('tierUpBonuses'),
+    instant_rakeback: t('instantRakeback'),
+    daily_bonus: t('dailyBonuses'),
+    weekly_bonus: t('weeklyBonuses'),
+    monthly_bonus: t('monthlyBonuses'),
+    other_bonus: t('otherBonuses'),
+    total_reward: t('totalRewarded'),
+  };
   const claimedRewardTypes = [
-    'Total Rewarded',
-    'Instant Rakeback',
-    'Daily Bonuses',
-    'Weekly Bonuses',
-    'Monthly Bonuses',
-    'Level-Up Bonuses',
-    'Tier-Up Bonuses',
-    'Other Bonuses',
+    t('totalRewarded'),
+    t('instantRakeback'),
+    t('dailyBonuses'),
+    t('weeklyBonuses'),
+    t('monthlyBonuses'),
+    t('levelUpBonuses'),
+    t('tierUpBonuses'),
+    t('otherBonuses'),
   ];
   // console.log("claimedRewards",claimedRewards)
   const rewardsMap = claimedRewards?.reduce((acc, item) => {
@@ -66,7 +68,7 @@ const ClaimedRewards = ({ claimedRewards }) => {
         <Box className="claimed-rewards-wrap">
           <Box className="claimed-rewards-box">
             <Box className="heading-box">
-              <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Claimed Rewards" />
+              <CustomSectionHeading headingIcon={<TrophyIcon />} headingText={t('claimedRewards')} />
               {/* <Box className="slider-btn-box">
                 <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
                 <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
@@ -81,7 +83,7 @@ const ClaimedRewards = ({ claimedRewards }) => {
                     <Box className="text-box">
                       <Typography variant="body1" className="label-text">
                         {label}
-                        {label === 'Other Bonuses' && (
+                        {label === t('otherBonuses') && (
                           <CustomTooltip title={<OtherBonusesTooltip />}>
                             <Box className="info-icon-box">
                               <InfoIcon className="info-icon" />

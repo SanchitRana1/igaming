@@ -3,12 +3,12 @@ import DiamondIcon from '../../../../../../assets/icons/Diamond';
 
 const imgPath = '/assets/images/stock-images/';
 
-const sportsbookPageTabsTextContent = {
+const sportsbookPageTabsTextContent = (t) => ({
   sportsbookLobbyGamesContent: [
     {
       headingIcon: <DiamondIcon />,
-      headingText: 'Top Sports',
-      viewAllBtnText: 'View All',
+      headingText: t('topSports'),
+      viewAllBtnText: t('viewAll'),
     },
   ],
 
@@ -51,7 +51,7 @@ const sportsbookPageTabsTextContent = {
       ],
     },
   ],
-};
+});
 
 export const SPORTS_DATA = [
   {

@@ -2,14 +2,18 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import LandingSimpleBannerSection from '../../../../components/Common_Sections/LandingSimpleBannerSection';
 import useAuthHooks from '../../../../components/layout/Header/hooks/useAuthHooks';
 
-import vipPageTextContent from '../../constant';
+import getVipPageTextContent from '../../constant';
 import WelcomeBannerWrapper from './style';
 import UserRankingCard from '../VIPRanking/UserRankingCard';
 
 const WelcomeBanner = () => {
+  // eslint-disable-next-line no-unused-vars
+  const { i18n } = useTranslation(); // Force re-render on language change
+  const vipPageTextContent = getVipPageTextContent();
   const theme = useTheme();
   const {
     characterImgSrc,

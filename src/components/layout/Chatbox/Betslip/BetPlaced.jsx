@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-// import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import Lottie from 'lottie-react';
@@ -11,7 +11,7 @@ import notify from '../../../../helpers/notify.helpers';
 // import CloseXIcon from '../../../../assets/icons/Close-X';
 
 const BetPlaced = () => {
-  // const { t } = useTranslation();
+  const { t } = useTranslation();
   const dispatch = useDispatch();
 
   // const handleBetPlacedModal = () => {
@@ -21,14 +21,14 @@ const BetPlaced = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       dispatch(setBetPlaced(false));
-      notify('SUCCESS', 'Bet placed successfully', 'top-right');
+      notify('SUCCESS', t('BET_PLACED_SUCCESS'), 'top-right');
     }, 4000);
     return () => {
       if (timer) {
         clearTimeout(timer);
       }
     };
-  }, [dispatch]);
+  }, [dispatch, t]);
 
   return (
     <Box className="bet-placed-card">
@@ -38,7 +38,7 @@ const BetPlaced = () => {
         </Box>
       </Box>
       <Typography variant="h6" className="text">
-        Bet sent for Processing
+        {t('betSentForProcessing')}
       </Typography>
       {/* <CustomButtonIcon onClick={handleBetPlacedModal} className="close-btn">
         <CloseXIcon />

@@ -42,7 +42,7 @@ const useFetchGames = (t) => {
   const handleFavouriteGame = useCallback(
     (game) => {
       if (!isLoggedIn) {
-        return openErrorToaster({ message: 'loginFirst' });
+        return openErrorToaster({ message: t('loginFirst') });
       }
 
       dispatch(
@@ -52,7 +52,7 @@ const useFetchGames = (t) => {
         })
       );
     },
-    [isLoggedIn, dispatch, userInfo?.id]
+    [isLoggedIn, dispatch, userInfo?.id, t]
   );
 
   // Handle game play navigation
@@ -63,10 +63,10 @@ const useFetchGames = (t) => {
           `/casino/play-game/${game?.CasinoGame?.GameAggregator?.name?.en}/${game?.CasinoGame?.gameSubCategoryId}/${game?.casinoGameId}`
         );
       } else {
-        openErrorToaster({ message: 'loginFirstPlay' });
+        openErrorToaster({ message: t('loginFirstPlay') });
       }
     },
-    [isLoggedIn, navigate]
+    [isLoggedIn, navigate, t]
   );
 
   // Fetch games based on filters and search

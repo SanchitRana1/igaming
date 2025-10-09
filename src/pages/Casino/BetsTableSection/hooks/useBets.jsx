@@ -13,6 +13,7 @@ import UserIcon from '../../../../assets/icons/User';
 import UpIcon from '../../../../../public/assets/images/stock-images/Up.webp';
 import DownIcon from '../../../../../public/assets/images/stock-images/Down.webp';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
+import i18n from '../../../../translation';
 
 const useBets = ({ betData }) => {
   const { t } = useTranslation();
@@ -24,19 +25,19 @@ const useBets = ({ betData }) => {
     () =>
       isMobile
         ? [
-            { col: 'Game', alignment: 'left', mapTo: 'gameName' },
+            { col: t('game'), alignment: 'left', mapTo: 'gameName' },
             // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
-            { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
+            { col: t('payout'), alignment: 'left', mapTo: 'winAmount' },
           ]
         : [
-            { col: 'Game', alignment: 'left', mapTo: 'gameName' },
-            { col: 'Player', alignment: 'left', mapTo: 'user' },
+            { col: t('game'), alignment: 'left', mapTo: 'gameName' },
+            { col: t('player'), alignment: 'left', mapTo: 'user' },
             // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
-            { col: 'Wager', alignment: 'left', mapTo: 'amount' },
-            { col: 'Multiplier', alignment: 'left', mapTo: 'multiplier' },
-            { col: 'Payout', alignment: 'left', mapTo: 'winAmount' },
+            { col: t('wager'), alignment: 'left', mapTo: 'amount' },
+            { col: t('multiplier'), alignment: 'left', mapTo: 'multiplier' },
+            { col: t('payout'), alignment: 'left', mapTo: 'winAmount' },
           ],
-    []
+    [isMobile, i18n?.language]
   );
 
   const columns = useMemo(
@@ -75,9 +76,23 @@ const useBets = ({ betData }) => {
           let val = '';
           let textColor = '';
           switch (el?.mapTo) {
-            case 'gameName':
-              val = (bet?.gameName && startCase(bet?.gameName?.[i18next?.language].toLowerCase())) || '';
+            case 'gameName': {
+              let gameName = '';
+              if (bet?.gameName) {
+                if (typeof bet.gameName === 'string') {
+                  gameName = startCase(bet.gameName.toLowerCase());
+                } else if (typeof bet.gameName === 'object' && bet.gameName[i18next?.language]) {
+                  gameName = startCase(bet.gameName[i18next?.language].toLowerCase());
+                } else if (typeof bet.gameName === 'object') {
+                  const fallbackLang = bet.gameName.en || bet.gameName[Object.keys(bet.gameName)[0]];
+                  if (fallbackLang) {
+                    gameName = startCase(fallbackLang.toLowerCase());
+                  }
+                }
+              }
+              val = gameName;
               break;
+            }
             case 'user':
               val = bet?.username || '';
               break;

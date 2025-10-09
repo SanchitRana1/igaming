@@ -15,6 +15,7 @@ import MyBets from '../../Casino/BetsTableSection/components/MyBets';
 
 const MyBetsSection = () => {
   const {
+    t,
     activeTab,
     totalPage,
     page,
@@ -66,7 +67,7 @@ const MyBetsSection = () => {
       <Box className="my-bets-page-wrap">
         <Box className="my-bets-section">
           <Box className="my-bets-wrap">
-            <CustomSectionHeading headingIcon={<BetIcon />} headingText="My Bets" />
+            <CustomSectionHeading headingIcon={<BetIcon />} headingText={t('mybets')} />
 
             <CustomTabs
               tabs={linkTabs}

@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import dayjs from 'dayjs';
 import profileImg from '@stock-images/profilePic.png';
+import { useTranslation } from 'react-i18next';
 import CustomModalDialog from '../CustomModalDialog/CustomModalDialog';
 import CustomButton from '../CustomButton/CustomButton';
 import EyeHideIcon from '../../../assets/icons/Eye-Hide';
@@ -21,6 +22,7 @@ const UserProfileModal = ({ open, onClose, userId }) => {
   const dispatch = useDispatch();
   const { betPlayerInfoLoading, betPlayerInfo } = useSelector((state) => state?.user);
   const [showTipTab, setShowTipTab] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (userId) {
@@ -67,10 +69,10 @@ const UserProfileModal = ({ open, onClose, userId }) => {
                   startIcon={<DollarCircleIcon />}
                   onClick={() => setShowTipTab((prev) => !prev)}
                 >
-                  Tip
+                  {t('tip')}
                 </CustomButton>
                 <CustomButton buttonType="tertiary" startIcon={<EyeHideIcon />} onClick={onClose}>
-                  Ignore
+                  {t('ignore')}
                 </CustomButton>
               </Box>
             </Box>
@@ -84,7 +86,7 @@ const UserProfileModal = ({ open, onClose, userId }) => {
               <Box className="user-profile-statistics-box">
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Join date
+                    {t('joinDate')}
                   </Typography>
                   <Typography variant="h6" className="text">
                     {dayjs(betPlayerInfo?.createdAt).format('YYYY-MM-DD HH:mm')}
@@ -93,7 +95,7 @@ const UserProfileModal = ({ open, onClose, userId }) => {
 
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Total bets
+                    {t('totalBets')}
                   </Typography>
                   <Typography variant="h6" className="text">
                     {betPlayerInfo?.totalBets}
@@ -102,7 +104,7 @@ const UserProfileModal = ({ open, onClose, userId }) => {
 
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Total wagered
+                    {t('totalWagered')}
                   </Typography>
                   <Typography variant="h6" className="text">
                     {formatCurrencyWithComma(Number(betPlayerInfo?.totalWager).toFixed(2))}

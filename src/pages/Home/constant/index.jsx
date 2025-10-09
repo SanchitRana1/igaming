@@ -5,30 +5,30 @@ import NewSportIcon from '../../../assets/icons/New-Sport';
 
 const imgPath = '/assets/images/stock-images/';
 
-const landingPageTextContent = {
+const landingPageTextContent = (t) => ({
   landingBannerContent: {
-    titleText: 'The Most Rewarding Casino Experience',
-    btnText: 'Claim Welcome Bonus',
+    titleText: t('theMostRewardingCasinoExperience'),
+    btnText: t('claimWelcomeBonus'),
     imgSrcCasino: `${imgPath}landing-banner-img-01.webp`,
     casinoIcon: <CasinoIcon />,
-    casinoText: 'Casino',
+    casinoText: t('casino'),
     imgSrcSports: `${imgPath}landing-banner-img-02.webp`,
     sportsIcon: <NewSportIcon />,
-    sportsText: 'Sports',
+    sportsText: t('sports'),
   },
 
   landingSimpleBannerContent: {
     content: [
       {
-        titleText: 'Watch and bet on the biggest events across sports and beyond',
-        btnText: 'Sign Up',
+        titleText: t('watchAndBetOnBiggestEvents'),
+        btnText: t('signUp'),
         characterImgSrc: `${imgPath}landing-betski-banner-character-img-01.webp`,
         bgCircle: 'var(--secondaryMain-1000)',
         bgImgSrc: `${imgPath}landing-betski-banner-bg-img-01.webp`,
       },
       {
-        titleText: 'Thousands of thrilling games. Thousands of ways to win big.',
-        btnText: 'Sign Up',
+        titleText: t('thousandsOfThrillingGames'),
+        btnText: t('signUp'),
         characterImgSrc: `${imgPath}landing-betski-banner-character-img-02.webp`,
         bgCircle: 'var(--primaryMain-1000)',
         bgImgSrc: `${imgPath}landing-betski-banner-bg-img-02.webp`,
@@ -39,63 +39,54 @@ const landingPageTextContent = {
   vipContent: {
     content: [
       {
-        titleText: 'Enjoy the best odds with up to 99.5% return-to-player games',
+        titleText: t('enjoyBestOdds'),
         cardContent: [
           {
             headerIcon: <ImageIcon />,
-            headerText: 'Bonus Boosts',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+            headerText: t('bonusBoosts'),
+            bodyText: t('loremIpsumText'),
           },
           {
             headerIcon: <ImageIcon />,
-            headerText: 'Raffles & Races',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+            headerText: t('rafflesAndRaces'),
+            bodyText: t('loremIpsumText'),
           },
           {
             headerIcon: <ImageIcon />,
-            headerText: 'Promotions',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+            headerText: t('promotions'),
+            bodyText: t('loremIpsumText'),
           },
           {
             headerIcon: <ImageIcon />,
-            headerText: 'High return-to-player (RTP)',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+            headerText: t('highReturnToPlayerRTP'),
+            bodyText: t('loremIpsumText'),
           },
         ],
       },
       {
-        titleText: 'Wager more and see your rewards grow as a Betski Affiliate',
-        paraText:
-          'Step into a world of unique benefits, personalized service and exclusive bonuses, only as a Betski Affiliate.',
-        btnText: 'Become an Affiliate',
+        titleText: t('wagerMoreAndSeeRewardsGrow'),
+        paraText: t('stepIntoWorldOfUniqueBenefits'),
+        btnText: t('becomeAnAffiliate'),
         cardContent: [
           {
             headerIcon: <ImageIcon />,
-            headerText: 'Bonus Boosts',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+            headerText: t('bonusBoosts'),
+            bodyText: t('loremIpsumShortText'),
           },
           {
             headerIcon: <ImageIcon />,
-            headerText: 'Raffles & Races',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+            headerText: t('rafflesAndRaces'),
+            bodyText: t('loremIpsumShortText'),
           },
           {
             headerIcon: <ImageIcon />,
-            headerText: 'Promotions',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+            headerText: t('promotions'),
+            bodyText: t('loremIpsumShortText'),
           },
           {
             headerIcon: <ImageIcon />,
-            headerText: 'High return-to-player (RTP)',
-            bodyText:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+            headerText: t('highReturnToPlayerRTP'),
+            bodyText: t('loremIpsumShortText'),
           },
         ],
       },
@@ -203,6 +194,6 @@ const landingPageTextContent = {
       },
     ],
   },
-};
+});
 
 export default landingPageTextContent;

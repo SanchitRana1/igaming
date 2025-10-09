@@ -34,10 +34,11 @@ const Landing = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  const landingPageContent = landingPageTextContent(t);
   const {
     landingBannerContent,
     // vipContent
-  } = landingPageTextContent;
+  } = landingPageContent;
   // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
   const {
     openSignUpPopup,
@@ -197,7 +198,7 @@ const Landing = () => {
 
             {!sportsLoading ? (
               <SportsbookGamesSliderSection
-                {...sportsbookPageTabsTextContent.sportsbookLobbyGamesContent[0]}
+                {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
                 gamesSlider={topSport}
               />
             ) : (

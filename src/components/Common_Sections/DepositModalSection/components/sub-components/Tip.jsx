@@ -63,7 +63,7 @@ const Tip = () => {
           validateOnBlur
           validateOnChange
           initialValues={tipInitialValues}
-          validationSchema={tipValidationSchema}
+          validationSchema={tipValidationSchema(t)}
           onSubmit={(values, helpers) => handleTip(values, helpers)}
         >
           {({ values, setFieldValue, setFieldTouched, touched, errors }) => (
@@ -72,10 +72,10 @@ const Tip = () => {
                 <Grid item us={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
-                      Currency
+                      {t('Currency')}
                     </Typography>
                     <CurrencyDropdown
-                      btnText={t('Select Currency')}
+                      btnText={t('SelectCurrency')}
                       menuItems={tipCurrencyOptions}
                       defaultSelected={tipCurrencyOptions.find((c) => c.value === values.currency) || null}
                       onSelect={async (currency) => {
@@ -92,8 +92,8 @@ const Tip = () => {
                   <CustomTextField
                     inputType="textField"
                     name="username"
-                    inputLabel="Username"
-                    placeholder="Enter Username"
+                    inputLabel={t('Username')}
+                    placeholder={t('EnterUsername')}
                     required
                     value={values.username}
                     onChange={(e) => setFieldValue('username', e.target.value)}
@@ -105,14 +105,14 @@ const Tip = () => {
                   <CustomTextField
                     name="amount"
                     inputType="numberField"
-                    inputLabel="Amount"
+                    inputLabel={t('Amount')}
                     value={values.amount}
                     // inputSubLabel={
                     //   transactionLimit?.min_amount && transactionLimit?.currency_from
                     //     ? `${transactionLimit.min_amount} ${transactionLimit.currency_from.toUpperCase()}`
                     //     : ''
                     // }
-                    placeholder="Enter value"
+                    placeholder={t('EnterValue')}
                     required
                     onChange={(e) => setFieldValue('amount', e.target.value)}
                     onBlur={() => setFieldTouched('amount', true)}
@@ -126,7 +126,7 @@ const Tip = () => {
                                   ? currentCurrency?.icon
                                   : '/assets/images/stock-images/currency-bitcoin-img.webp'
                               }
-                              alt="Currency"
+                              alt={t('Currency')}
                             />
                           </Box>
                         </InputAdornment>
@@ -137,7 +137,7 @@ const Tip = () => {
 
                 <Grid item us={12}>
                   <CustomButton buttonType="primary" fullWidth type="submit" disabled={isDepositTipLoading}>
-                    {isDepositTipLoading ? 'Sending...' : 'Send Tip'}
+                    {isDepositTipLoading ? t('Sending') : t('SendTip')}
                   </CustomButton>
                 </Grid>
               </Grid>

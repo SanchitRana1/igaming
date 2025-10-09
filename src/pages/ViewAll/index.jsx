@@ -14,6 +14,7 @@ import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
 import ViewAllWrapper from './style';
 import BetsTableSection from '../Casino/BetsTableSection';
+import i18n from '../../translation';
 
 const cardAnimation = {
   initial: {
@@ -48,12 +49,17 @@ const ViewAll = () => {
     handleLoadMore,
     selectedProvider,
     setSelectedProvider,
-  } = useFetchGames(t);
+  } = useFetchGames(t, i18n.language);
+
   return (
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
         <PageHeadingSection
-          pageHeadingText={(categoriesGames?.CasinoGames?.length > 0 && formatName(categoriesGames.name.en)) || ''}
+          pageHeadingText={
+            (categoriesGames?.CasinoGames?.length > 0 &&
+              formatName(categoriesGames?.name?.[i18n.language] || categoriesGames?.name?.en)) ||
+            ''
+          }
           pageHeadingIcon={categoryIcons[categoryId] || categoryIcons[0]}
         />
 
@@ -108,12 +114,12 @@ const ViewAll = () => {
 
               <Box className="load-more-btn-box">
                 <Typography component="span" className="display-text">
-                  {`Displaying ${count} of ${totalCount} games`}
+                  {t('displayingGames', { count, totalCount })}
                 </Typography>
                 {/* disable load more if no more data to load */}
                 {count < totalCount && (
                   <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>
-                    Load More
+                    {t('loadMore')}
                   </CustomButton>
                 )}
               </Box>

@@ -72,7 +72,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                       key={tournament.tournamentId}
                       onClick={() => handleViewAllPage(tournament.tournamentId)}
                     >
-                      {tournament?.tournamentName?.[i18n.language]}
+                      {tournament?.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
                     </CustomButton>
                   ))}
                 </Box>
@@ -87,7 +87,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                         panelId={tournamentPanelId}
                         expanded={!!expandedPanels[tournamentPanelId]}
                         onChange={() => handleToggle(tournamentPanelId, tournament, true)}
-                        titleText={tournament?.tournamentName?.[i18n.language]}
+                        titleText={tournament?.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
                         // count={tournament?.matchCount}
                         accordionContent={
                           isLoading ? (

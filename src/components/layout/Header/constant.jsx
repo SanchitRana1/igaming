@@ -28,13 +28,13 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
     onClick: () => changePath('/account/wallets'),
   },
   {
-    title: 'VIP',
+    title: t('VIP'),
     icon: <CrownVIPIcon />,
     value: 'vip',
     onClick: () => changePath('/vip'),
   },
   {
-    title: 'Affiliate',
+    title: t('Affiliate'),
     icon: <AffiliateIcon />,
     value: 'affiliate',
     onClick: () => changePath('/affiliate'),
@@ -52,7 +52,7 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
     onClick: () => changePath('/Transactions'),
   },
   {
-    title: 'Live Support',
+    title: t('LiveSupport'),
     icon: <HeadphoneSupportIcon />,
     value: 'support',
     onClick: () => window.Intercom('show'),
@@ -69,9 +69,9 @@ export const profileMenuList = (t, changePath, logoutFunc) => [
 ];
 export const customGameId = ['179', '182', '186', '185', '181', '191', '180', '189', '190', '192', '183'];
 
-export const walletMenuList = (changePath) => [
+export const walletMenuList = (t, changePath) => [
   {
-    title: 'No data found',
+    title: t('noDataFound'),
     value: 'profile',
     onClick: () => changePath('/profile'),
   },

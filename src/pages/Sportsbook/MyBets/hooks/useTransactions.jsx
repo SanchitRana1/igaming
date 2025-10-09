@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
@@ -15,13 +16,15 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 const useTransactions = () => {
+  const { t } = useTranslation();
+
   const linkTabs = [
-    { label: 'Casino', value: 1 },
-    { label: 'Sports', value: 2 },
+    { label: t('casino'), value: 1 },
+    { label: t('sports'), value: 2 },
   ];
   const filterOption = [
-    { title: 'Active', value: BET_FILTER.IN_GAME },
-    { title: 'Settled', value: BET_FILTER.SETTLED },
+    { title: t('active'), value: BET_FILTER.IN_GAME },
+    { title: t('settled'), value: BET_FILTER.SETTLED },
     // { title: 'Won', value: BET_FILTER.WON },
     // { title: 'Lost', value: BET_FILTER.LOST },
     // { title: 'Cashed Out', value: BET_FILTER.CASHOUT },
@@ -69,13 +72,13 @@ const useTransactions = () => {
         .writeText(id)
         .then(() => {
           if (isBet) {
-            notify('SUCCESS', 'Bet Id copied', 'bottom-left');
+            notify('SUCCESS', t('betIdCopied'), 'bottom-left');
           } else {
-            notify('SUCCESS', 'Betslip Id copied', 'bottom-left');
+            notify('SUCCESS', t('betslipIdCopied'), 'bottom-left');
           }
         })
         .catch(() => {
-          notify('ERROR', 'Copy Failed', 'bottom-left');
+          notify('ERROR', t('copyFailed'), 'bottom-left');
         });
     }
   };
@@ -109,6 +112,7 @@ const useTransactions = () => {
   }, [date, page, numberOfRecords, activeTab, activeFilter?.value, transactionType, dispatch]);
 
   return {
+    t,
     activeTab,
     activeFilter,
     setActiveFilter,

@@ -1,12 +1,14 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomLinearProgress from '../CustomLinearProgress';
 import RankingProgressCardWrapper from './style';
 import useVip from '../../../pages/VIP/hooks/useVip';
 import CustomSkeleton from '../CustomSkeleton';
 
 const RankingProgressCard = () => {
+  const { t } = useTranslation();
   const { vipUser, vipUserLoading } = useSelector((state) => state.vip);
   const { formatCurrency } = useVip();
   const formattedProgress =
@@ -30,7 +32,7 @@ const RankingProgressCard = () => {
         <>
           <Box className="welcome-text-box">
             <Typography variant="h5" className="welcome-text">
-              Welcome{' '}
+              {t('welcome')}{' '}
               <Typography component="span" className="user-name-text">
                 {vipUser && vipUser?.userName}
               </Typography>
@@ -40,7 +42,7 @@ const RankingProgressCard = () => {
           <Box className="ranking-progress-card">
             <Box className="header-box">
               <Typography variant="h6" className="header-text">
-                Ranking Progress
+                {t('rankingProgress')}
               </Typography>
             </Box>
             <Box className="body-box">
@@ -49,7 +51,7 @@ const RankingProgressCard = () => {
                   {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'} /{' '}
                   <Typography component="span">{formatCurrency(vipUser?.nextVipTier?.minWagerAmount)} </Typography>{' '}
                   <Typography component="div" className="chip-text">
-                    Wagered
+                    {t('wagered')}
                   </Typography>
                 </Typography>
                 <Typography component="span" className="progress-text">

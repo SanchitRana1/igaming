@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Box } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import {
   closeSingleEventSocket,
   getSingleEventStart,
@@ -22,6 +23,7 @@ const SingleEvent = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const { t } = useTranslation();
   const urlParams = new URLSearchParams(window.location.search);
   const matchId = urlParams.get('matchId');
   const isLive = urlParams.get('isLive');
@@ -92,9 +94,9 @@ const SingleEvent = () => {
         <CustomBreadcrumbs
           maxItems={3}
           items={[
-            { label: 'Home', href: '/' },
-            { label: 'Sportsbook', href: '/sportsbook' },
-            { label: 'Market', href: '/sportsbook' },
+            { label: t('home'), href: '/' },
+            { label: t('Sportsbook'), href: '/sportsbook' },
+            { label: t('Market'), href: '/sportsbook' },
           ]}
         />
       </BackButtonWrapper>

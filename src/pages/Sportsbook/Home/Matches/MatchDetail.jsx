@@ -21,6 +21,7 @@ dayjs.extend(relativeTime);
 dayjs.extend(isSameOrAfter);
 
 const MatchDetail = ({
+  t,
   matchDate,
   teams,
   marketsLength,
@@ -66,7 +67,7 @@ const MatchDetail = ({
         {isLive ? (
           <Box className="status-box">
             <Typography component="span" className="live-label">
-              Live
+              {t('live')}
             </Typography>
             <Typography component="span" className="score-status">
               {`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}

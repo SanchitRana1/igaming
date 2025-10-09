@@ -190,3 +190,11 @@ export const KYC_STATUS = {
   3: 'declined',
   4: 'resubmission',
 };
+
+export const getKYCStatus = (t) => ({
+  0: t('kycPending'),
+  1: t('kycSubmitted'),
+  2: t('kycApproved'),
+  3: t('kycDeclined'),
+  4: t('kycResubmission'),
+});

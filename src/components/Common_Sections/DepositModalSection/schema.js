@@ -27,11 +27,12 @@ export const depositInitialValues = {
   amount: '',
 };
 
-export const depositFiatvalidationSchema = yup.object().shape({
-  currency: yup.string().required('Currency is required'),
-  method: yup.string().required('Deposit method is required'),
-  amount: yup.number().required('Amount is required').min(1, 'Amount must be greater than 0'),
-});
+export const depositFiatvalidationSchema = (t) =>
+  yup.object().shape({
+    currency: yup.string().required(t('currencyIsRequired')),
+    method: yup.string().required(t('depositMethodIsRequired')),
+    amount: yup.number().required(t('amountIsRequired')).min(1, t('amountMustBeGreaterThan0')),
+  });
 
 export const depositValidationSchema = (t) =>
   yup.object().shape({
@@ -46,8 +47,9 @@ export const depositValidationSchema = (t) =>
     //   .nullable(),
   });
 
-export const tipValidationSchema = yup.object().shape({
-  currency: yup.string().required('Currency is required'),
-  username: yup.string().required('Username is required'),
-  amount: yup.number().required('Amount is required').min(1, 'Amount must be greater than 0'),
-});
+export const tipValidationSchema = (t) =>
+  yup.object().shape({
+    currency: yup.string().required(t('currencyIsRequired')),
+    username: yup.string().required(t('usernameIsRequired')),
+    amount: yup.number().required(t('amountIsRequired')).min(1, t('amountMustBeGreaterThan0')),
+  });

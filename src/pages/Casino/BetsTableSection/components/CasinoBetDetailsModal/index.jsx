@@ -19,6 +19,7 @@ import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
 // import { formatCurrencyWithComma } from '../../../../../helpers/helper';
 import CustomCopyButton from '../../../../../components/UI-kit/CustomCopyButton';
 import CasinoBetDetailsModalWrapper from './style';
+import i18n from '../../../../../translation';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
@@ -82,17 +83,17 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
             <Box className="text-box">
               <Box className="inner-text-box">
                 <Typography variant="h5" className="game-name-text">
-                  {startCase(cleanGameName(bet?.gameName?.en))}
+                  {startCase(cleanGameName(bet?.gameName?.[i18n?.language] || bet?.gameName?.en))}
                 </Typography>
                 <Typography variant="h6" className="game-provider-text">
-                  {startCase(bet?.subCategoryName?.en)}
+                  {startCase(bet?.gameName?.[i18n?.language] || bet?.subCategoryName?.en)}
                 </Typography>
               </Box>
 
               <Box className="inner-text-box">
                 {bet?.roundId && (
                   <Typography variant="h6" className="bet-text">
-                    Bet ID:
+                    {t('betId')}:
                     <Typography className="id-text">
                       <Typography component="span">{bet?.roundId}</Typography>
                       <CustomCopyButton data={bet?.roundId} message="Bet ID Copied" />
@@ -101,7 +102,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
                 )}
 
                 <Typography variant="h6" className="bet-text">
-                  Placed by:
+                  {t('placedBy')}:
                   <Typography className="level-chip">
                     <img src={bet?.vipImageUrl} alt="Level" />
                     {bet?.username || 'Rank999'}
@@ -119,7 +120,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
         <Box className="bet-details-statistics-box">
           <Box className="text-box">
             <Typography component="span" className="label-text">
-              Bet
+              {t('bet')}
             </Typography>
             <Typography variant="h6" className="text">
               <img src={betObj?.currencySymbol} alt="" />
@@ -129,7 +130,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
 
           <Box className="text-box">
             <Typography component="span" className="label-text">
-              Multiplier
+              {t('multiplier')}
             </Typography>
             <Typography variant="h6" className="text">
               {multiplierVal}x
@@ -138,7 +139,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
 
           <Box className="text-box">
             <Typography component="span" className="label-text">
-              Payout
+              {t('payout')}
             </Typography>
             <Typography variant="h6" className="text">
               <img src={betObj?.currencySymbol} alt="" />
@@ -164,7 +165,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
               onClose();
             }}
           >
-            Play {cleanGameName(bet?.gameName?.en)}
+            {t('play')} {cleanGameName(bet?.gameName?.[i18n?.language] || bet?.gameName?.en)}
           </CustomButton>
 
           {/* <CustomTextField

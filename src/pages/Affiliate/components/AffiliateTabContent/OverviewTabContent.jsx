@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
 import CustomHeading from '@component/Common_UI/CustomHeading/CustomHeading';
 import FAQSection from '@component/Common_Sections/FAQSection';
@@ -9,7 +10,8 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import { getAffiliatePageTextContent } from '../../constant';
 import AffiliateTabContentWrapper from './style';
 
-const OverviewTabContent = () => {
+  const OverviewTabContent = ({ setActiveTab }) => {
+  const { t } = useTranslation();
   const userDataFromUser = useSelector((state) => state.user?.userData);
   const userDataFromProfile = useSelector((state) => state.profile?.userData);
   const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
@@ -24,7 +26,7 @@ const OverviewTabContent = () => {
     const currentDomain = window.location.origin;
 
     if (!isLoggedIn || !userData) {
-      return `${currentDomain}?r=your-referral-code`;
+      return `${currentDomain}?r=${t('yourReferralCode')}`;
     }
 
     const username = userData?.userName;
@@ -43,13 +45,12 @@ const OverviewTabContent = () => {
         <Box className="link-share-box">
           <Box className="text-box">
             <Typography variant="h3" className="title-text">
-              Share Your Link!
+              {t('shareYourLink')}
             </Typography>
             <Typography variant="body1" className="para-text">
-              Earn lifetime commission for your referrals on all their wager amount across Casino and Sportsbook with
-              advanced real-time campaign performance tracking. Share your link to get started.{' '}
+              {t('earnLifetimeCommission')}{' '}
               <Typography component="span" className="link-text">
-                Terms and Conditions
+                {t('termsAndConditions')}
               </Typography>
             </Typography>
           </Box>
@@ -63,13 +64,13 @@ const OverviewTabContent = () => {
               }}
             />
             <CustomButton buttonType="primary" onClick={handleCopyLink}>
-              Copy
+              {t('copyLink')}
             </CustomButton>
           </Box>
         </Box>
 
         <Box className="img-box">
-          <img src="/assets/images/stock-images/affiliate-overview-img.webp" alt="Affiliate" />
+          <img src="/assets/images/stock-images/affiliate-overview-img.webp" alt={t('affiliate')} />
         </Box>
       </Box>
 
@@ -101,6 +102,7 @@ const OverviewTabContent = () => {
         bgImgSrc={bgImgSrc}
         btnText={btnText}
         bgCircle={bgCircle}
+        onClick={() => setActiveTab(2)}
       />
 
       <Box className="affiliate-details-box">

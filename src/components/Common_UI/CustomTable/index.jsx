@@ -59,7 +59,7 @@ const CustomTable = ({
                       </TableCell>
                     ))} */}
                     {columns.map((column) => {
-                      const isPlayerCol = column.id === 'player';
+                      const isPlayerCol = column.id === t('player').toLowerCase();
 
                       return (
                         <TableCell
@@ -86,7 +86,7 @@ const CustomTable = ({
               ) : (
                 <TableRow>
                   <TableCell colSpan={columns.length || 1} align="center" className="no-data-cell">
-                    <DataNotFound label={t('No Data Available')} />
+                    <DataNotFound label={t('noDataAvailable')} />
                   </TableCell>
                 </TableRow>
               ))}

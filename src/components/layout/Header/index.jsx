@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
 // import brandLogoImg from '@stock-images/brand-logo.webp';
@@ -27,6 +28,7 @@ import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { isLoggedIn } = useAuthHooks();
@@ -58,7 +60,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       window.Intercom('shutdown');
       window.Intercom('boot', { app_id: IntercomId });
     }
-  }, [dispatch, token, userData]);
+  }, [dispatch, token, userData, IntercomId]);
 
   useEffect(() => {
     gameIdRef.current = gameId;
@@ -83,16 +85,16 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     (event, data) => {
       const currentGameId = gameIdRef.current;
       if (data?.daily_loss_limit !== null && Number(data?.total_todays_net_loss) > Number(data?.daily_loss_limit)) {
-        openErrorToaster({ message: 'You have reached todays loss limit' });
+        openErrorToaster({ message: t('dailyLossLimitReached') });
       }
       if (data?.weekly_loss_limit !== null && Number(data?.total_week_net_loss) > Number(data?.weekly_loss_limit)) {
-        openErrorToaster({ message: 'You have reached weekly loss limit' });
+        openErrorToaster({ message: t('weeklyLossLimitReached') });
       }
       if (data?.monthly_loss_limit !== null && Number(data?.total_month_net_loss) > Number(data?.monthly_loss_limit)) {
-        openErrorToaster({ message: 'You have reached monthly loss limit' });
+        openErrorToaster({ message: t('monthlyLossLimitReached') });
       }
       if (data?.daily_bet_limit !== null && Number(data?.total_todays_place_bet) > Number(data?.daily_bet_limit)) {
-        openErrorToaster({ message: 'You have reached the daily bet limit' });
+        openErrorToaster({ message: t('dailyBetLimitReached') });
       }
       if (customGameId.includes(currentGameId)) return;
 
@@ -118,16 +120,13 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           break;
       }
     },
-    [dispatch]
+    [dispatch, t]
   );
-  const handlePaymentStatus = useCallback(
-    (event, data) => {
-      if (data?.message !== null) {
-        openErrorToaster({ message: data?.message });
-      }
-    },
-    [dispatch]
-  );
+  const handlePaymentStatus = useCallback((event, data) => {
+    if (data?.message !== null) {
+      openErrorToaster({ message: data?.message });
+    }
+  }, []);
 
   useEffect(() => {
     userWalletsRef.current = userWallets;
@@ -153,7 +152,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   useEffect(() => {
     dispatch(startLiveBetsPoll());
     dispatch(startLiveSportsBetsPoll());
-  }, []);
+  }, [dispatch]);
 
   useWebSocket(
     `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`,

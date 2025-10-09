@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { toggleTwoFactorSettingStart, resetTwoFactorState } from '../../../redux-saga/twoFactorSetting/setting.redux';
 import CustomTextField from '../../../components/Common_UI/CustomTextField/CustomTextField';
 import AccountContentCard from '../../../components/Common_UI/AccountContentCard/AccountContentCard';
@@ -13,6 +14,7 @@ import {
 } from '../../../redux-saga/auth/auth.redux';
 
 const MultiFactorAuth = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
   const { success: authSuccess, openAuthPopUp } = useSelector((state) => state.auth);
@@ -63,7 +65,7 @@ const MultiFactorAuth = () => {
 
     dispatch(
       setVerificationDetails({
-        message: 'Please enter the OTP sent to your email',
+        message: t('pleaseEnterOTPSentToEmail'),
         verificationDetails: { userId: userData?.id },
       })
     );
@@ -83,14 +85,11 @@ const MultiFactorAuth = () => {
   };
 
   return (
-    <AccountContentCard
-      title="Two-Factor Authentication"
-      subheader="Add an extra layer of security to protect your account"
-    >
+    <AccountContentCard title={t('twoFactorAuthentication')} subheader={t('addExtraLayerOfSecurity')}>
       <MultiFactorAuthWrapper>
         <CustomTextField
           inputType="switchField"
-          switchLabel={`Two-Factor Authentication: ${isTwoFactor ? 'ON' : 'OFF'}${pendingToggleValue !== null ? ' (Pending verification...)' : ''}`}
+          switchLabel={`${t('twoFactorAuthentication')}: ${isTwoFactor ? t('on') : t('off')}${pendingToggleValue !== null ? ` (${t('pendingVerification')})` : ''}`}
           onChange={toggleTwoFactor}
           switchChecked={isTwoFactor}
           labelPlacement="bottom"

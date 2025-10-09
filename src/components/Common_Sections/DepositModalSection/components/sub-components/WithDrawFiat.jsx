@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
@@ -13,6 +14,7 @@ import useFiatWithdraw from '../../hooks/useFiatWithdraw ';
 import Verification from './Verification';
 
 const WithDrawFiat = () => {
+  const { t } = useTranslation();
   const {
     currencyOptions,
     selectedCurrency,
@@ -58,7 +60,7 @@ const WithDrawFiat = () => {
           <Box sx={{ width: '100%', height: '600px', border: 'none' }}>
             <iframe
               src={paymentURL}
-              title="Payment Gateway"
+              title={t('PaymentGateway')}
               width="100%"
               height="100%"
               style={{ border: 'none', borderRadius: 8 }}
@@ -79,10 +81,10 @@ const WithDrawFiat = () => {
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
                       <Typography component="label" className="label-text">
-                        withdraw Currency
+                        {t('WithdrawCurrency')}
                       </Typography>
                       <CurrencyDropdown
-                        btnText="Select Currency"
+                        btnText={t('SelectCurrency')}
                         menuItems={currencyOptions}
                         defaultSelected={currencyOptions.find((cur) => cur.value === values.currency)}
                         onSelect={(option) => {
@@ -112,8 +114,8 @@ const WithDrawFiat = () => {
                         <CustomTextField
                           name="amount"
                           inputType="textField"
-                          inputLabel="Amount"
-                          placeholder="Enter Value"
+                          inputLabel={t('Amount')}
+                          placeholder={t('EnterValue')}
                           value={values.amount}
                           onChange={handleChange}
                           onBlur={handleBlur}
@@ -122,7 +124,7 @@ const WithDrawFiat = () => {
                       ) : (
                         <>
                           <Typography component="label" className="label-text">
-                            Withdraw Method
+                            {t('WithdrawMethod')}
                           </Typography>
                           <CurrencyAccordion
                             solutionList={solutionList}
@@ -140,7 +142,7 @@ const WithDrawFiat = () => {
                   {selectedSolutionId && (
                     <Grid item us={12}>
                       <CustomButton buttonType="primary" type="submit" disabled={isWithDrawFiatLoading} fullWidth>
-                        {isWithDrawFiatLoading ? 'Processing...' : 'Continue to Withdraw'}
+                        {isWithDrawFiatLoading ? t('Processing') : t('ContinueToWithdraw')}
                       </CustomButton>
                     </Grid>
                   )}

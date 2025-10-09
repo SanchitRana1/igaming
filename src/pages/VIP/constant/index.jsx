@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { translateLanguage } from '../../../translation';
 import UserRankingCard from '../components/VIPRanking/UserRankingCard';
 import CircleCheckIcon from '../../../assets/icons/Circle-Check';
 import DepositIcon from '../../../assets/icons/Deposit';
@@ -7,767 +8,761 @@ import TrophyIcon from '../../../assets/icons/Trophy';
 
 const imgPath = '/assets/images/stock-images/';
 
-const vipPageTextContent = {
-  imgPath: '/assets/images/stock-images/',
-  vipBannerContent: {
-    titleText: 'The unrivalled VIP experience',
-    paraText:
-      'Our VIP program is crafted to cater to every kind of player, focusing on maximizing your rewards and delivering exceptional value with cumulative bonuses on every wager you place',
-    btnText: 'Sign Up',
-    characterImgSrc: `${imgPath}vip-banner-character-img-01.webp`,
-    bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,
+const getVipPageTextContent = () => {
+  const t = translateLanguage;
 
-    customContent: <UserRankingCard />,
-  },
+  return {
+    imgPath: '/assets/images/stock-images/',
+    vipBannerContent: {
+      titleText: t('theUnrivalledVipExperience'),
+      paraText: t('vipProgramDescription'),
+      btnText: t('signUp'),
+      characterImgSrc: `${imgPath}vip-banner-character-img-01.webp`,
+      bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,
 
-  welcomeBannerContent: {
-    titleText: 'The unrivalled VIP experience',
-    // paraText:
-    //   'Our VIP program is crafted to cater to every kind of player, focusing on maximizing your rewards and delivering exceptional value with cumulative bonuses on every wager you place',
-    btnText: 'Sign Up',
-    characterImgSrc: `${imgPath}vip-banner-character-img-01.webp`,
-    bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,
-
-    customContent: <UserRankingCard />,
-  },
-
-  vipStepsContent: [
-    {
-      labelText: 'Step 01',
-      text: 'Deposit',
-      icon: <DepositIcon />,
+      customContent: <UserRankingCard />,
     },
-    {
-      labelText: 'Step 02',
-      text: 'Wager',
-      icon: <WagerIcon />,
+
+    welcomeBannerContent: {
+      titleText: t('theUnrivalledVipExperience'),
+      // paraText: t('vipProgramDescription'),
+      btnText: t('signUp'),
+      characterImgSrc: `${imgPath}vip-banner-character-img-01.webp`,
+      bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,
+
+      customContent: <UserRankingCard />,
     },
-    {
-      labelText: 'Step 03',
-      text: 'Rewards',
-      icon: <TrophyIcon />,
+
+    vipStepsContent: [
+      {
+        labelText: t('step01'),
+        text: t('deposit'),
+        icon: <DepositIcon />,
+      },
+      {
+        labelText: t('step02'),
+        text: t('wager'),
+        icon: <WagerIcon />,
+      },
+      {
+        labelText: t('step03'),
+        text: t('rewards'),
+        icon: <TrophyIcon />,
+      },
+    ],
+
+    vipRankingContent: {
+      headingText: t('betskiVipRankingSystem'),
+      rankingItem: [
+        {
+          labelText: t('bronze'),
+          amountText: '$10K',
+          paraText: t('wagerAmount'),
+          listItems: [t('monthlyBonuses'), t('levelUpBonuses'), t('rakeback'), t('weeklyBonuses')],
+        },
+        {
+          labelText: t('silver'),
+          amountText: '$50K',
+          paraText: t('wagerAmount'),
+          listItems: [t('monthlyBonuses'), t('levelUpBonuses'), t('rakeback'), t('weeklyBonuses'), t('bonusGrowth')],
+        },
+        {
+          labelText: t('gold'),
+          amountText: '$100K',
+          paraText: t('wagerAmount'),
+          listItems: [t('monthlyBonuses'), t('levelUpBonuses'), t('rakeback'), t('weeklyBonuses'), t('bonusGrowth')],
+        },
+        {
+          labelText: t('platinumIPlatinumIII'),
+          amountText: '$250K - $1M',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('monthlyBonuses'),
+            t('levelUpBonuses'),
+            t('rakeback'),
+            t('weeklyBonuses'),
+            t('bonusGrowth'),
+            t('dailyBonusesReload'),
+          ],
+        },
+      ],
+      rankingItems: [
+        {
+          level: 1,
+          labelText: t('freshman'),
+          amountText: '$500 USD',
+          paraText: t('wagerAmount'),
+          listItems: [t('monthlyBonus'), t('rakeback')],
+          firstTimeClaim: true,
+          category: 'Freshman',
+        },
+        {
+          labelText: t('bronzeI'),
+          amountText: '$5K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('rakeback'),
+            t('dailyBonuses'),
+            t('weeklyBonuses'),
+            t('monthlyBonuses'),
+            t('levelUpBonusesText'),
+            t('tierUpBonuses'),
+          ],
+          level: 1,
+          category: 'Bronze',
+        },
+        {
+          labelText: t('bronzeII'),
+          amountText: '$10K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('rakeback'),
+            t('dailyBonuses'),
+            t('weeklyBonuses'),
+            t('monthlyBonuses'),
+            t('levelUpBonusesText'),
+            t('tierUpBonuses'),
+          ],
+          level: 2,
+          category: 'Bronze',
+        },
+        {
+          labelText: t('bronzeIII'),
+          amountText: '$20K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('rakeback'),
+            t('dailyBonuses'),
+            t('weeklyBonuses'),
+            t('monthlyBonuses'),
+            t('levelUpBonusesText'),
+            t('tierUpBonuses'),
+          ],
+          level: 3,
+          category: 'Bronze',
+        },
+        {
+          labelText: t('bronzeIV'),
+          amountText: '$30K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('rakeback'),
+            t('dailyBonuses'),
+            t('weeklyBonuses'),
+            t('monthlyBonuses'),
+            t('levelUpBonusesText'),
+            t('tierUpBonuses'),
+          ],
+          level: 4,
+          category: 'Bronze',
+        },
+        {
+          labelText: t('bronzeV'),
+          amountText: '$40K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('rakeback'),
+            t('dailyBonuses'),
+            t('weeklyBonuses'),
+            t('monthlyBonuses'),
+            t('levelUpBonusesText'),
+            t('tierUpBonuses'),
+          ],
+          level: 5,
+          category: 'Bronze',
+        },
+        {
+          labelText: t('silverI'),
+          amountText: '$50K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          level: 1,
+          category: 'Silver',
+        },
+        {
+          labelText: t('silverII'),
+          amountText: '$75K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          level: 2,
+          category: 'Silver',
+        },
+        {
+          labelText: t('silverIII'),
+          amountText: '$100K',
+          paraText: t('wagerAmount'),
+          level: 3,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          category: 'Silver',
+        },
+        {
+          labelText: t('silverIV'),
+          amountText: '$125K',
+          paraText: t('wagerAmount'),
+          level: 4,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          category: 'Silver',
+        },
+        {
+          labelText: t('silverV'),
+          amountText: '$150K',
+          paraText: t('wagerAmount'),
+          level: 5,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          category: 'Silver',
+        },
+        {
+          labelText: t('goldI'),
+          amountText: '$200K',
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          level: 1,
+          category: 'Gold',
+        },
+        {
+          labelText: t('goldII'),
+          amountText: '$300K',
+          paraText: t('wagerAmount'),
+          level: 2,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          category: 'Gold',
+        },
+        {
+          labelText: t('goldIII'),
+          amountText: '$400K',
+          paraText: t('wagerAmount'),
+          level: 3,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          category: 'Gold',
+        },
+        {
+          labelText: t('goldIV'),
+          amountText: '$500K',
+          paraText: t('wagerAmount'),
+          level: 4,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          category: 'Gold',
+        },
+        {
+          labelText: t('goldV'),
+          amountText: '$600K',
+          paraText: t('wagerAmount'),
+          level: 5,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('birthdayBonus'),
+          ],
+          usersToClaimPrizes: t('firstUsersOnly'),
+          category: 'Gold',
+        },
+        {
+          labelText: t('platinumI'),
+          amountText: '$700K',
+          paraText: t('wagerAmount'),
+          level: 1,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+          ],
+          category: 'Platinum',
+        },
+        {
+          labelText: t('platinumII'),
+          amountText: '$1.25M',
+          paraText: t('wagerAmount'),
+          level: 2,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+          ],
+          usersToClaimPrizes: 20,
+          category: 'Platinum',
+        },
+        {
+          labelText: t('platinumIII'),
+          amountText: '$2M',
+          paraText: t('wagerAmount'),
+          level: 3,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Platinum',
+        },
+        {
+          labelText: t('platinumIV'),
+          amountText: '$4M',
+          paraText: t('wagerAmount'),
+          level: 4,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Platinum',
+        },
+        {
+          labelText: t('platinumV'),
+          amountText: '$7M',
+          paraText: t('wagerAmount'),
+          level: 5,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Platinum',
+        },
+        {
+          labelText: t('platinumVI'),
+          amountText: '$10M',
+          paraText: t('wagerAmount'),
+          level: 6,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Platinum',
+        },
+        {
+          labelText: t('diamond'),
+          amountText: '$25M',
+          paraText: t('wagerAmount'),
+          level: 1,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+            t('exclusiveMilestoneReward'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Diamond',
+          single: true,
+        },
+        {
+          labelText: t('sapphire'),
+          amountText: '$50M',
+          paraText: t('wagerAmount'),
+          level: 1,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+            t('exclusiveMilestoneReward'),
+            t('personalizedRewards'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Sapphire',
+          single: true,
+        },
+        {
+          labelText: t('obsidian'),
+          amountText: '$100M',
+          paraText: t('wagerAmount'),
+          level: 1,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+            t('exclusiveMilestoneReward'),
+            t('personalizedRewards'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Obsidian',
+          single: true,
+        },
+        {
+          labelText: t('betskiRanger'),
+          amountText: '$250M',
+          paraText: t('wagerAmount'),
+          level: 1,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+            t('exclusiveMilestoneReward'),
+            t('personalizedRewards'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Betski Ranger',
+          single: true,
+        },
+        {
+          labelText: t('betskiWarrior'),
+          amountText: '$500M',
+          level: 1,
+          paraText: t('wagerAmount'),
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+            t('exclusiveMilestoneReward'),
+            t('personalizedRewards'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Betski Warrior',
+          single: true,
+        },
+        {
+          labelText: t('betskiRoyal'),
+          amountText: '$1B',
+          paraText: t('wagerAmount'),
+          level: 1,
+          listItems: [
+            t('increasedRakeback'),
+            t('increasedDailyBonusReload'),
+            t('weeklyBonuses'),
+            t('increasedMonthlyBonuses'),
+            t('increasedLevelUpBonuses'),
+            t('increasedTierUpBonuses'),
+            t('dedicatedVipHost'),
+            t('birthdayBonus'),
+            t('exclusiveMilestoneReward'),
+            t('personalizedRewards'),
+          ],
+          usersToClaimPrizes: 10,
+          category: 'Betski Royal',
+          single: true,
+        },
+      ],
     },
-  ],
 
-  vipRankingContent: {
-    headingText: 'Betski VIP Ranking System',
-    rankingItem: [
-      {
-        labelText: 'Bronze',
-        amountText: '$10K',
-        paraText: 'Wager amount',
-        listItems: ['Monthly Bonuses', 'Level-Up Bonuses', 'Rakeback', 'Weekly Bonuses'],
+    vipPerksTableContent: {
+      headingText: t('vipPerks'),
+      columns: [
+        { id: 'vip-rank', label: t('vipRank'), align: 'left' },
+        { id: 'bronze', label: t('bronze'), align: 'center' },
+        { id: 'silver', label: t('silver'), align: 'center' },
+        { id: 'gold', label: t('gold'), align: 'center' },
+        { id: 'platinum', label: t('platinum'), align: 'center' },
+        { id: 'diamond', label: t('diamond'), align: 'center' },
+      ],
+      rows: [
+        {
+          'vip-rank': t('instantRakeback'),
+          bronze: <CircleCheckIcon key="instant-rakeback-bronze" />,
+          silver: <CircleCheckIcon key="instant-rakeback-silver" />,
+          gold: <CircleCheckIcon key="instant-rakeback-gold" />,
+          platinum: <CircleCheckIcon key="instant-rakeback-platinum" />,
+          diamond: <CircleCheckIcon key="instant-rakeback-diamond" />,
+        },
+        {
+          'vip-rank': t('weeklyBonus'),
+          bronze: <CircleCheckIcon key="weekly-bonus-bronze" />,
+          silver: <CircleCheckIcon key="weekly-bonus-silver" />,
+          gold: <CircleCheckIcon key="weekly-bonus-gold" />,
+          platinum: <CircleCheckIcon key="weekly-bonus-platinum" />,
+          diamond: <CircleCheckIcon key="weekly-bonus-diamond" />,
+        },
+        {
+          'vip-rank': t('monthlyBonus'),
+          bronze: <CircleCheckIcon key="monthly-bonus-bronze" />,
+          silver: <CircleCheckIcon key="monthly-bonus-silver" />,
+          gold: <CircleCheckIcon key="monthly-bonus-gold" />,
+          platinum: <CircleCheckIcon key="monthly-bonus-platinum" />,
+          diamond: <CircleCheckIcon key="monthly-bonus-diamond" />,
+        },
+        {
+          'vip-rank': t('levelUpBonus'),
+          bronze: <CircleCheckIcon key="rank-up-bonus-bronze" />,
+          silver: <CircleCheckIcon key="rank-up-bonus-silver" />,
+          gold: <CircleCheckIcon key="rank-up-bonus-gold" />,
+          platinum: <CircleCheckIcon key="rank-up-bonus-platinum" />,
+          diamond: <CircleCheckIcon key="rank-up-bonus-diamond" />,
+        },
+        {
+          'vip-rank': t('vipHost'),
+          bronze: '',
+          silver: '',
+          gold: <CircleCheckIcon key="vip-host-gold" />,
+          platinum: <CircleCheckIcon key="vip-host-platinum" />,
+          diamond: <CircleCheckIcon key="vip-host-diamond" />,
+        },
+        {
+          'vip-rank': t('dailyBonus'),
+          bronze: '',
+          silver: '',
+          gold: <CircleCheckIcon key="daily-bonus-gold" />,
+          platinum: <CircleCheckIcon key="daily-bonus-platinum" />,
+          diamond: <CircleCheckIcon key="daily-bonus-diamond" />,
+        },
+        {
+          'vip-rank': t('birthdayBonus'),
+          bronze: '',
+          silver: '',
+          gold: '',
+          platinum: <CircleCheckIcon key="birthday-bonus-platinum" />,
+          diamond: <CircleCheckIcon key="birthday-bonus-diamond" />,
+        },
+        {
+          'vip-rank': t('personalizedBenefits'),
+          bronze: '',
+          silver: '',
+          gold: '',
+          platinum: '',
+          diamond: <CircleCheckIcon key="personalized-benefits-diamond" />,
+        },
+        {
+          'vip-rank': t('milestoneRewards'),
+          bronze: '',
+          silver: '',
+          gold: '',
+          platinum: '',
+          diamond: <CircleCheckIcon key="milestone-rewards-diamond" />,
+        },
+      ],
+      perkGroups: {
+        [t('highRakeback')]: [t('rakeback'), t('increasedRakeback')],
+        [t('monthlyBonus')]: [t('monthlyBonus'), t('monthlyBonuses'), t('increasedMonthlyBonuses')],
+        [t('weeklyBonus')]: [t('weeklyBonus'), t('weeklyBonuses')],
+        [t('dailyBonus')]: [t('dailyBonus'), t('dailyBonuses'), t('increasedDailyBonusReload')],
+        [t('levelUpBonus')]: [t('levelUpBonus'), t('levelUpBonuses'), t('increasedLevelUpBonuses')],
+        [t('tierUpBonus')]: [t('tierUpBonus'), t('tierUpBonuses'), t('increasedTierUpBonuses')],
+        [t('birthdayBonus')]: [t('birthdayBonus')],
+        [t('vipHost')]: [t('vipHost'), t('dedicatedVipHost')],
+        [t('milestoneRewards')]: [t('exclusiveMilestoneReward'), t('milestoneRewards')],
+        [t('personalizedRewards')]: [t('personalizedRewards'), t('personalizedBenefits')],
       },
-      {
-        labelText: 'Silver',
-        amountText: '$50K',
-        paraText: 'Wager amount',
-        listItems: ['Monthly Bonuses', 'Level-Up Bonuses', 'Rakeback', 'Weekly Bonuses', 'Bonus Growth'],
-      },
-      {
-        labelText: 'Gold',
-        amountText: '$100K',
-        paraText: 'Wager amount',
-        listItems: ['Monthly Bonuses', 'Level-Up Bonuses', 'Rakeback', 'Weekly Bonuses', 'Bonus Growth'],
-      },
-      {
-        labelText: 'Platinum I-III',
-        amountText: '$250K - $1M',
-        paraText: 'Wager amount',
-        listItems: [
-          'Monthly Bonuses',
-          'Level-Up Bonuses',
-          'Rakeback',
-          'Weekly Bonuses',
-          'Bonus Growth',
-          'Daily bonuses / Reload',
-        ],
-      },
-    ],
-    rankingItems: [
-      {
-        level: 1,
-        labelText: 'Freshman',
-        amountText: '$500 USD',
-        paraText: 'Wager amount',
-        listItems: ['Monthly Bonus', 'Rakeback'],
-        firstTimeClaim: true,
-        category: 'Freshman',
-      },
-      {
-        labelText: 'Bronze I',
-        amountText: '$5K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Rakeback',
-          'Daily Bonuses',
-          'Weekly Bonuses',
-          'Monthly Bonuses',
-          'Level up bonuses',
-          'Tier Up Bonuses',
-        ],
-        level: 1,
-        category: 'Bronze',
-      },
-      {
-        labelText: 'Bronze II',
-        amountText: '$10K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Rakeback',
-          'Daily Bonuses',
-          'Weekly Bonuses',
-          'Monthly Bonuses',
-          'Level up bonuses',
-          'Tier Up Bonuses',
-        ],
-        level: 2,
-        category: 'Bronze',
-      },
-      {
-        labelText: 'Bronze III',
-        amountText: '$20K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Rakeback',
-          'Daily Bonuses',
-          'Weekly Bonuses',
-          'Monthly Bonuses',
-          'Level up bonuses',
-          'Tier Up Bonuses',
-        ],
-        level: 3,
-        category: 'Bronze',
-      },
-      {
-        labelText: 'Bronze IV',
-        amountText: '$30K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Rakeback',
-          'Daily Bonuses',
-          'Weekly Bonuses',
-          'Monthly Bonuses',
-          'Level up bonuses',
-          'Tier Up Bonuses',
-        ],
-        level: 4,
-        category: 'Bronze',
-      },
-      {
-        labelText: 'Bronze V',
-        amountText: '$40K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Rakeback',
-          'Daily Bonuses',
-          'Weekly Bonuses',
-          'Monthly Bonuses',
-          'Level up bonuses',
-          'Tier Up Bonuses',
-        ],
-        level: 5,
-        category: 'Bronze',
-      },
-      {
-        labelText: 'Silver I',
-        amountText: '$50K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        level: 1,
-        category: 'Silver',
-      },
-      {
-        labelText: 'Silver II',
-        amountText: '$75K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        level: 2,
-        category: 'Silver',
-      },
-      {
-        labelText: 'Silver III',
-        amountText: '$100K',
-        paraText: 'Wager amount',
-        level: 3,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        category: 'Silver',
-      },
-      {
-        labelText: 'Silver IV',
-        amountText: '$125K',
-        paraText: 'Wager amount',
-        level: 4,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        category: 'Silver',
-      },
-      {
-        labelText: 'Silver V',
-        amountText: '$150K',
-        paraText: 'Wager amount',
-        level: 5,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        category: 'Silver',
-      },
-      {
-        labelText: 'Gold I',
-        amountText: '$200K',
-        paraText: 'Wager amount',
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        level: 1,
-        category: 'Gold',
-      },
-      {
-        labelText: 'Gold II',
-        amountText: '$300K',
-        paraText: 'Wager amount',
-        level: 2,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        category: 'Gold',
-      },
-      {
-        labelText: 'Gold III',
-        amountText: '$400K',
-        paraText: 'Wager amount',
-        level: 3,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        category: 'Gold',
-      },
-      {
-        labelText: 'Gold IV',
-        amountText: '$500K',
-        paraText: 'Wager amount',
-        level: 4,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        category: 'Gold',
-      },
-      {
-        labelText: 'Gold V',
-        amountText: '$600K',
-        paraText: 'Wager amount',
-        level: 5,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Birthday Bonus',
-        ],
-        usersToClaimPrizes: 'First users only',
-        category: 'Gold',
-      },
-      {
-        labelText: 'Platinum I',
-        amountText: '$700K',
-        paraText: 'Wager amount',
-        level: 1,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-        ],
-        category: 'Platinum',
-      },
-      {
-        labelText: 'Platinum II',
-        amountText: '$1.25M',
-        paraText: 'Wager amount',
-        level: 2,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-        ],
-        usersToClaimPrizes: 20,
-        category: 'Platinum',
-      },
-      {
-        labelText: 'Platinum III',
-        amountText: '$2M',
-        paraText: 'Wager amount',
-        level: 3,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Platinum',
-      },
-      {
-        labelText: 'Platinum IV',
-        amountText: '$4M',
-        paraText: 'Wager amount',
-        level: 4,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Platinum',
-      },
-      {
-        labelText: 'Platinum V',
-        amountText: '$7M',
-        paraText: 'Wager amount',
-        level: 5,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Platinum',
-      },
-      {
-        labelText: 'Platinum VI',
-        amountText: '$10M',
-        paraText: 'Wager amount',
-        level: 6,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Platinum',
-      },
-      {
-        labelText: 'Diamond',
-        amountText: '$25M',
-        paraText: 'Wager amount',
-        level: 1,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-          'Exclusive milestone reward',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Diamond',
-        single: true,
-      },
-      {
-        labelText: 'Sapphire',
-        amountText: '$50M',
-        paraText: 'Wager amount',
-        level: 1,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-          'Exclusive milestone reward',
-          'Personalized rewards',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Sapphire',
-        single: true,
-      },
-      {
-        labelText: 'Obsidian',
-        amountText: '$100M',
-        paraText: 'Wager amount',
-        level: 1,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-          'Exclusive milestone reward',
-          'Personalized rewards',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Obsidian',
-        single: true,
-      },
-      {
-        labelText: 'Betski Ranger',
-        amountText: '$250M',
-        paraText: 'Wager amount',
-        level: 1,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-          'Exclusive milestone reward',
-          'Personalized rewards',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Betski Ranger',
-        single: true,
-      },
-      {
-        labelText: 'Betski Warrior',
-        amountText: '$500M',
-        level: 1,
-        paraText: 'Wager amount',
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-          'Exclusive milestone reward',
-          'Personalized rewards',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Betski Warrior',
-        single: true,
-      },
-      {
-        labelText: 'Betski Royal',
-        amountText: '$1B',
-        paraText: 'Wager amount',
-        level: 1,
-        listItems: [
-          'Increased Rakeback',
-          'Increased Daily Bonus/Reload',
-          'Weekly Bonuses',
-          'Increased Monthly Bonuses',
-          'Increased Level up bonuses',
-          'Increased Tier Up Bonuses',
-          'Dedicated VIP HOST',
-          'Birthday Bonus',
-          'Exclusive milestone reward',
-          'Personalized rewards',
-        ],
-        usersToClaimPrizes: 10,
-        category: 'Betski Royal',
-        single: true,
-      },
-    ],
-  },
-
-  vipPerksTableContent: {
-    headingText: 'VIP Perks',
-    columns: [
-      { id: 'vip-rank', label: 'VIP Rank', align: 'left' },
-      { id: 'bronze', label: 'Bronze', align: 'center' },
-      { id: 'silver', label: 'Silver', align: 'center' },
-      { id: 'gold', label: 'Gold', align: 'center' },
-      { id: 'platinum', label: 'Platinum', align: 'center' },
-      { id: 'diamond', label: 'Diamond+', align: 'center' },
-    ],
-    rows: [
-      {
-        'vip-rank': 'Instant Rakeback',
-        bronze: <CircleCheckIcon />,
-        silver: <CircleCheckIcon />,
-        gold: <CircleCheckIcon />,
-        platinum: <CircleCheckIcon />,
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'Weekly Bonus',
-        bronze: <CircleCheckIcon />,
-        silver: <CircleCheckIcon />,
-        gold: <CircleCheckIcon />,
-        platinum: <CircleCheckIcon />,
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'Monthly Bonus',
-        bronze: <CircleCheckIcon />,
-        silver: <CircleCheckIcon />,
-        gold: <CircleCheckIcon />,
-        platinum: <CircleCheckIcon />,
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'Rank Up Bonus',
-        bronze: <CircleCheckIcon />,
-        silver: <CircleCheckIcon />,
-        gold: <CircleCheckIcon />,
-        platinum: <CircleCheckIcon />,
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'VIP Host',
-        bronze: '',
-        silver: '',
-        gold: <CircleCheckIcon />,
-        platinum: <CircleCheckIcon />,
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'Daily Bonus',
-        bronze: '',
-        silver: '',
-        gold: <CircleCheckIcon />,
-        platinum: <CircleCheckIcon />,
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'Birthday Bonus',
-        bronze: '',
-        silver: '',
-        gold: '',
-        platinum: <CircleCheckIcon />,
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'Personalized Benefits',
-        bronze: '',
-        silver: '',
-        gold: '',
-        platinum: '',
-        diamond: <CircleCheckIcon />,
-      },
-      {
-        'vip-rank': 'Milestone Rewards',
-        bronze: '',
-        silver: '',
-        gold: '',
-        platinum: '',
-        diamond: <CircleCheckIcon />,
-      },
-    ],
-    perkGroups: {
-      'High Rakeback': ['Rakeback', 'Increased Rakeback'],
-      'Monthly Bonus': ['Monthly Bonus', 'Monthly Bonuses', 'Increased Monthly Bonuses'],
-      'Weekly Bonus': ['Weekly Bonus', 'Weekly Bonuses'],
-      'Daily Bonus': ['Daily Bonus', 'Daily Bonuses', 'Increased Daily Bonus/Reload'],
-      'Level-Up Bonus': ['Level-Up Bonus', 'Level up bonuses', 'Increased Level up bonuses'],
-      'Tier-Up Bonus': ['Tier-Up Bonus', 'Tier Up Bonuses', 'Increased Tier Up Bonuses'],
-      'Birthday Bonus': ['Birthday Bonus'],
-      'VIP Host': ['VIP Host', 'Dedicated VIP HOST'],
-      'Milestone Rewards': ['Exclusive milestone reward', 'Milestone Rewards'],
-      'Personalized Rewards': ['Personalized rewards', 'Personalized Benefits'],
+      baseCategories: [t('bronze'), t('silver'), t('gold'), t('platinum'), t('diamond')],
+      sapphirePlusCategories: [t('sapphire'), t('obsidian'), t('betskiRanger'), t('betskiWarrior'), t('betskiRoyal')],
     },
-    baseCategories: ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond'],
-    sapphirePlusCategories: ['Sapphire', 'Obsidian', 'Betski Ranger', 'Betski Warrior', 'Betski Royal'],
-  },
 
-  faqTextContent: {
-    headingText: 'FAQ',
-    faqAccordionData: [
-      {
-        id: 'panel1',
-        title: 'What is Rakeback?',
-        content:
-          'This feature allows players to earn back a percentage of the house edge from every bet placed, win or lose. Rakeback starts at Bronze VIP.',
-      },
-      {
-        id: 'panel7',
-        title: 'What type of rewards and rakeback we offer?',
-        content: (
-          <>
-            <Box className="text-box">
-              <Typography variant="h6" className="heading-text">
-                Instant Rakeback
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                This type of reward occurs instantly after you place a bet and has no expiration date.
-              </Typography>
-            </Box>
+    faqTextContent: {
+      headingText: t('faq'),
+      faqAccordionData: [
+        {
+          id: 'panel1',
+          title: t('whatIsRakeback'),
+          content: t('rakebackDescription'),
+        },
+        {
+          id: 'panel7',
+          title: t('whatTypeOfRewardsRakeback'),
+          content: (
+            <>
+              <Box className="text-box">
+                <Typography variant="h6" className="heading-text">
+                  {t('instantRakeback')}
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  {t('instantRakebackDescription')}
+                </Typography>
+              </Box>
 
-            <Box className="text-box">
-              <Typography variant="h6" className="heading-text">
-                Daily Reload
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                This bonus type is based on your previous day&#39;s wagering and is available daily at 12:30 am GMT.
-                This bonus expires exactly 24 hours after it is released.
-              </Typography>
-            </Box>
+              <Box className="text-box">
+                <Typography variant="h6" className="heading-text">
+                  {t('dailyReload')}
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  {t('dailyReloadDescription')}
+                </Typography>
+              </Box>
 
-            <Box className="text-box">
-              <Typography variant="h6" className="heading-text">
-                Daily Bonus
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                Weekly bonuses are based on your previous week&#39;s wagering and released every Thursday at 12:30 am
-                GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
-              </Typography>
-            </Box>
+              <Box className="text-box">
+                <Typography variant="h6" className="heading-text">
+                  {t('dailyBonus')}
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  {t('dailyBonusDescription')}
+                </Typography>
+              </Box>
 
-            <Box className="text-box">
-              <Typography variant="h6" className="heading-text">
-                Weekly Bonus
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                Weekly bonuses are based on your previous week&#39;s wagering and released every Thursday at 12:30 am
-                GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.
-              </Typography>
-            </Box>
+              <Box className="text-box">
+                <Typography variant="h6" className="heading-text">
+                  {t('weeklyBonuses')}
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  {t('weeklyBonusDescription')}
+                </Typography>
+              </Box>
 
-            <Box className="text-box">
-              <Typography variant="h6" className="heading-text">
-                Monthly Bonus
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                Monthly bonuses are based on your previous month&#39;s wagering and released on the second Thursday of
-                each month at 12:30 am GMT. Monthly bonuses expire 1 month exactly after they&#39;re released and cannot
-                be returned.
-              </Typography>
-            </Box>
+              <Box className="text-box">
+                <Typography variant="h6" className="heading-text">
+                  {t('monthlyBonus')}
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  {t('monthlyBonusDescription')}
+                </Typography>
+              </Box>
 
-            <Box className="text-box">
-              <Typography variant="h6" className="heading-text">
-                Level-Up Bonus
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                An instant bonus type that you receive when you level up, for example leveling up from Gold 1 to Gold 2.
-                These bonuses do not expire.
-              </Typography>
-            </Box>
+              <Box className="text-box">
+                <Typography variant="h6" className="heading-text">
+                  {t('levelUpBonuses')}
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  {t('levelUpBonusDescription')}
+                </Typography>
+              </Box>
 
-            <Box className="text-box">
-              <Typography variant="h6" className="heading-text">
-                Tier-Up Bonus
-              </Typography>
-              <Typography variant="body1" className="para-text">
-                An instant bonus type that you receive when you tier up, for example tier-ing up from Bronze 5 to Silver
-                1. These bonuses do not expire.
-              </Typography>
-            </Box>
-          </>
-        ),
-      },
-      {
-        id: 'panel8',
-        title: 'Do my bonuses increase as I rank up?',
-        content: `Absolutely — as you climb through the VIP tiers, all your bonus rates and multipliers improve. That includes enhanced rakeback, reload bonuses, lossback offers, and more!!`,
-      },
-      {
-        id: 'panel9',
-        title: 'When do I get a VIP host?',
-        content: `Once you reach Gold I, you’ll unlock access to our dedicated VIP Host service. Just reach out to our live support team, and they’ll connect you directly with your assigned host to elevate your experience.`,
-      },
-      {
-        id: 'panel10',
-        title: 'What can my VIP host do for me?',
-        content: `Your VIP Host is here to elevate your gameplay by recognizing your activity with tailored rewards. From personalized bonuses and level-up guidance to reviewing your sports betting limits, unlocking extra perks, and assisting with any issues on the platform they’ve got you covered every step of the way.`,
-      },
-    ],
-  },
+              <Box className="text-box">
+                <Typography variant="h6" className="heading-text">
+                  {t('increasedTierUpBonuses')}
+                </Typography>
+                <Typography variant="body1" className="para-text">
+                  {t('tierUpBonusDescription')}
+                </Typography>
+              </Box>
+            </>
+          ),
+        },
+        {
+          id: 'panel8',
+          title: t('doBonusesIncreaseRankUp'),
+          content: t('bonusesIncreaseDescription'),
+        },
+        {
+          id: 'panel9',
+          title: t('whenDoIGetVipHost'),
+          content: t('vipHostAccessDescription'),
+        },
+        {
+          id: 'panel10',
+          title: t('whatCanMyVipHostDoForMe'),
+          content: t('vipHostServicesDescription'),
+        },
+      ],
+    },
+  };
 };
 
-export default vipPageTextContent;
+export default getVipPageTextContent;

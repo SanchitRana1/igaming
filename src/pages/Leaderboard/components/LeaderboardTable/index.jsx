@@ -1,22 +1,24 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import LeaderboardTableWrapper from './style';
 
 const LeaderboardTable = ({ columns, data, loading, leaderboardData, formatCurrencyWithComma }) => {
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
   // '/assets/images/stock-images/b-coin.webp',
+  const { t } = useTranslation();
 
   return (
     <LeaderboardTableWrapper className="leaderboard-table-wrapper">
       <Box className="currency-rank-box">
         <Typography className="label-text">
-          Current rank: # {leaderboardData?.myRankResult ? leaderboardData?.myRankResult?.rank : ''}
+          {t('currentRank')}: # {leaderboardData?.myRankResult ? leaderboardData?.myRankResult?.rank : ''}
         </Typography>
 
         <Box className="rant-text-box">
           <Box className="rant-text-box-inner">
-            <Typography className="sub-label-text">Total Wagered:</Typography>
+            <Typography className="sub-label-text">{t('totalWagered')}:</Typography>
             <Typography className="amount-text">
               <img src={currencyIcon} alt="icon" />
               {leaderboardData?.myRankResult

@@ -31,7 +31,7 @@ const AuthModel = () => {
           </Typography>
         ) : modalContent === 'PinForm' || modalContent === 'confirmPinForm' ? (
           <Typography variant="h1" className="dialog-title-text">
-            {t('Verify Account')}
+            {t('verifyAccount')}
           </Typography>
         ) : (
           <Box className="brand-logo-box">
@@ -45,8 +45,8 @@ const AuthModel = () => {
             <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
             <img src={BILogo} className="bi-logo" alt="BI Logo" />
             <Typography className="auth-img-text">
-              Enjoy a 200% deposit bonus,
-              <br /> Match upto $25,000
+              {t('enjoy200PercentDepositBonus')}
+              <br /> {t('matchUpto25000')}
             </Typography>
           </>
         ) : modalContent === 'Register' ? (
@@ -54,8 +54,8 @@ const AuthModel = () => {
             <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
             <img src={BILogo} className="bi-logo" alt="BI Logo" />
             <Typography className="auth-img-text">
-              Enjoy a 200% deposit bonus,
-              <br /> Match upto $25,000
+              {t('enjoy200PercentDepositBonus')}
+              <br /> {t('matchUpto25000')}
             </Typography>
           </>
         ) : null

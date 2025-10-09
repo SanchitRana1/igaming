@@ -1,23 +1,24 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAuthToken } from '@utils/tokenOps';
+import { useTranslation } from 'react-i18next';
 import { getAllCasinoBetsStart } from '../../../../redux-saga/casino/casinoBets/casinoBets.redux';
 
 const useTransactions = () => {
   const { userData } = useSelector((state) => state.profile);
   const isLoggedIn = getAuthToken() && userData;
-
+  const { t } = useTranslation();
   const linkTabs = isLoggedIn
     ? [
-        { label: 'Bets', value: 0, key: '' },
-        { label: 'High Rollers', value: 1, key: 'highrollerBets' },
-        { label: 'Leaderboard', value: 2, key: 'luckyBets' },
-        { label: 'My Bets', value: 3, key: 'myBets' },
+        { label: t('casinoBets'), value: 0, key: '' },
+        { label: t('highRollers'), value: 1, key: 'highrollerBets' },
+        { label: t('leaderboard'), value: 2, key: 'luckyBets' },
+        { label: t('myBets'), value: 3, key: 'myBets' },
       ]
     : [
-        { label: 'Bets', value: 0, key: '' },
-        { label: 'High Rollers', value: 1, key: 'highrollerBets' },
-        { label: 'Leaderboard', value: 2, key: 'luckyBets' },
+        { label: t('casinoBets'), value: 0, key: '' },
+        { label: t('highRollers'), value: 1, key: 'highrollerBets' },
+        { label: t('leaderboard'), value: 2, key: 'luckyBets' },
       ];
 
   const [transactionType, setTransactionType] = useState('all');

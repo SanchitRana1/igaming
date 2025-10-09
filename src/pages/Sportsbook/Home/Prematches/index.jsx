@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   closeEventsSocket,
   getTopSportMatchesStart,
@@ -9,7 +10,6 @@ import {
 } from '../../../../redux-saga/sportsbook/matches/matches.redux';
 import Matches from '../Matches';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
-import i18n from '../../../../translation';
 import DiamondIcon from '../../../../assets/icons/Diamond';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
@@ -24,6 +24,7 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 
 const Prematches = ({ matchesRef, searchText }) => {
   const dispatch = useDispatch();
+  const { t, i18n } = useTranslation();
   const { sportId } = useParams();
   const [selectedSport, setSelectedSport] = useState(null);
   const [uniqueMarkets, setUniqueMarkets] = useState([{ value: null, title: 'All' }]);
@@ -226,7 +227,7 @@ const Prematches = ({ matchesRef, searchText }) => {
               <DiamondIcon />
             </Box>
             <Typography variant="h2" className="heading-text">
-              Pre Matches
+              {t('preMatches')}
             </Typography>
           </Box>
           <Box className="heading-btn-box">
@@ -267,7 +268,7 @@ const Prematches = ({ matchesRef, searchText }) => {
             {!topSportMatchesLoading && !preMatchesTabChangeLoading ? (
               currentPage < totalPage ? (
                 <CustomButton buttonType="tertiary" onClick={handleViewAllPage} disabled={currentPage >= totalPage}>
-                  Load More
+                  {t('loadMore')}
                 </CustomButton>
               ) : null
             ) : (

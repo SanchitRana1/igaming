@@ -11,6 +11,7 @@ const Match = ({
   filterType = '',
   loadMoreButtonDisabled = false,
   loadMoreButtonLoading = false,
+  t,
 }) => (
   // eslint-disable-next-line react/jsx-no-useless-fragment
   <>
@@ -20,7 +21,7 @@ const Match = ({
     {!loadMoreButtonDisabled && (
       <Box className="load-more-btn-box">
         <CustomButton buttonType="quaternary" onClick={handleLoadMoreClick}>
-          {loadMoreButtonLoading ? <ThreeDotLoader /> : 'Load More'}
+          {loadMoreButtonLoading ? <ThreeDotLoader /> : t('loadMore')}
         </CustomButton>
       </Box>
     )}

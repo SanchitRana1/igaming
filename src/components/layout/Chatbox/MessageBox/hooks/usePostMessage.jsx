@@ -4,6 +4,7 @@
 /* eslint-disable computed-property-spacing */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import Decimal from 'decimal.js-light';
 import i18next from 'i18next';
 import { debounce } from '@mui/material';
@@ -19,6 +20,7 @@ import { notifyError } from '../../../../../helpers/helper';
 const usePostMessage = () => {
   // const customFilter = new FilterHacked();
   // customFilter.removeWords('hells', 'sadist', 'hell');
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
   const fileInputRef = useRef(null);
@@ -140,9 +142,9 @@ const usePostMessage = () => {
       return;
     }
     if (!userData) {
-      notify('ERROR', 'Please login to send message!');
+      notify('ERROR', t('pleaseLoginToSendMessage'));
     } else if (messageContainsBadWords) {
-      notify('ERROR', 'Profane words detected, please remove them to send message');
+      notify('ERROR', t('profaneWordsDetected'));
       return;
     } else if (!userData?.isChat) {
       notify(
