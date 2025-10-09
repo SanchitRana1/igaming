@@ -10,7 +10,7 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import { getAffiliatePageTextContent } from '../../constant';
 import AffiliateTabContentWrapper from './style';
 
-const OverviewTabContent = () => {
+  const OverviewTabContent = ({ setActiveTab }) => {
   const { t } = useTranslation();
   const userDataFromUser = useSelector((state) => state.user?.userData);
   const userDataFromProfile = useSelector((state) => state.profile?.userData);
@@ -102,6 +102,7 @@ const OverviewTabContent = () => {
         bgImgSrc={bgImgSrc}
         btnText={btnText}
         bgCircle={bgCircle}
+        onClick={() => setActiveTab(2)}
       />
 
       <Box className="affiliate-details-box">

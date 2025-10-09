@@ -65,7 +65,7 @@ const Affiliate = () => {
   }, [activeTab, dispatch, isLoggedIn]);
 
   const panels = [
-    { value: 0, content: <OverviewTabContent /> },
+    { value: 0, content: <OverviewTabContent setActiveTab={setActiveTab} /> },
     { value: 1, content: <ReferredUsersTabContent columns={columns} data={data} /> },
     { value: 2, content: <CampaignsTabContent /> },
     { value: 3, content: <EarningsTabContent columns={columns} /> },
@@ -91,7 +91,7 @@ const Affiliate = () => {
               tabs={tabs}
               tabPanels={panels}
               useButtonTabs={false}
-              defaultValue={0}
+              defaultValue={activeTab ?? 0}
               onChange={handleTabChange}
               tabsSubContent={activeTab === 2 ? <CreateCampaignModal /> : null}
             />

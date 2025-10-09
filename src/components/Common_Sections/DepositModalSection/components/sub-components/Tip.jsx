@@ -63,7 +63,7 @@ const Tip = () => {
           validateOnBlur
           validateOnChange
           initialValues={tipInitialValues}
-          validationSchema={tipValidationSchema}
+          validationSchema={tipValidationSchema(t)}
           onSubmit={(values, helpers) => handleTip(values, helpers)}
         >
           {({ values, setFieldValue, setFieldTouched, touched, errors }) => (
