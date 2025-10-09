@@ -27,6 +27,11 @@ const en = {
   paste: 'Paste',
   download: 'Download',
   upload: 'Upload',
+
+  vipHostServicesDescription:
+    "Your VIP Host is here to elevate your gameplay by recognizing your activity with tailored rewards. From personalized bonuses and level-up guidance to reviewing your sports betting limits, unlocking extra perks, and assisting with any issues on the platform they've got you covered every step of the way.",
+
+  // Affiliate Program
   import: 'Import',
   export: 'Export',
   print: 'Print',
@@ -472,6 +477,10 @@ const en = {
   increasedDailyBonusReload: 'Increased Daily Bonus/Reload',
   increasedMonthlyBonuses: 'Increased Monthly Bonuses',
   increasedLevelUpBonuses: 'Increased Level up bonuses',
+  vipPerks: 'VIP Perks',
+  vipRank: 'VIP Rank',
+  platinum: 'Platinum',
+  diamond: 'Diamond+',
   increasedTierUpBonuses: 'Increased Tier Up Bonuses',
   dedicatedVipHost: 'Dedicated VIP HOST',
   birthdayBonus: 'Birthday Bonus',
@@ -553,7 +562,55 @@ const en = {
   weHaveDailyReloads:
     'We have daily reloads, instant rakebacks, daily bonus, weekly bonus, monthly bonus, token rewards, Level up and Tier up, and exclusive prize drops.',
 
+  // VIP FAQ
+  whatIsRakeback: 'What is Rakeback?',
+  rakebackDescription:
+    'This feature allows players to earn back a percentage of the house edge from every bet placed, win or lose. Rakeback starts at Bronze VIP.',
+  whatTypeOfRewardsRakeback: 'What type of rewards and rakeback we offer?',
+  instantRakeback: 'Instant Rakeback',
+  instantRakebackDescription: 'This type of reward occurs instantly after you place a bet and has no expiration date.',
+  dailyReload: 'Daily Reload',
+  dailyReloadDescription:
+    "This bonus type is based on your previous day's wagering and is available daily at 12:30 am GMT. This bonus expires exactly 24 hours after it is released.",
+  dailyBonusDescription:
+    "Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.",
+  weeklyBonusDescription:
+    "Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.",
+  monthlyBonusDescription:
+    "Monthly bonuses are based on your previous month's wagering and released on the second Thursday of each month at 12:30 am GMT. Monthly bonuses expire 1 month exactly after they're released and cannot be returned.",
+  levelUpBonusDescription:
+    'An instant bonus type that you receive when you level up, for example leveling up from Gold 1 to Gold 2. These bonuses do not expire.',
+  tierUpBonusDescription:
+    'An instant bonus type that you receive when you tier up, for example tier-ing up from Bronze 5 to Silver 1. These bonuses do not expire.',
+  doBonusesIncreaseRankUp: 'Do my bonuses increase as I rank up?',
+  bonusesIncreaseDescription:
+    'Absolutely — as you climb through the VIP tiers, all your bonus rates and multipliers improve. That includes enhanced rakeback, reload bonuses, lossback offers, and more!!',
+  whenGetVipHost: 'When do I get a VIP host?',
+  whenDoIGetVipHost: 'When do I get a VIP host?',
+  vipHostDescription:
+    "Once you reach Gold I, you'll unlock access to our dedicated VIP Host service. Just reach out to our live support team, and they'll connect you directly with your assigned host to elevate your experience.",
+  vipHostAccessDescription:
+    "Once you reach Gold I, you'll unlock access to our dedicated VIP Host service. Just reach out to our live support team, and they'll connect you directly with your assigned host to elevate your experience.",
+  whatCanVipHostDo: 'What can my VIP host do for me?',
+  whatCanMyVipHostDoForMe: 'What can my VIP host do for me?',
+  vipHostCapabilitiesDescription:
+    "Your VIP Host is here to elevate your gameplay by recognizing your activity with tailored rewards. From personalized bonuses and level-up guidance to reviewing your sports betting limits, unlocking extra perks, and assisting with any issues on the platform they've got you covered every step of the way.",
+
   // Affiliate Program
+  affiliate: 'Affiliate',
+  affiliateProgram: 'Affiliate Program',
+  overview: 'Overview',
+  referredUsers: 'Referred Users',
+  campaigns: 'Campaigns',
+  earnings: 'Earnings',
+  brandLogo: 'Brand Logo',
+  worldwideCustomers: 'Worldwide Customers',
+  paymentMethods: 'Payment Methods',
+  languagesSupported: 'Languages Supported',
+  lifetimeSignups: 'Lifetime Signups',
+  users: 'users',
+  totalWageredAffiliate: 'Total wagered',
+  referralEarnings: 'Referral Earnings',
   affiliateTitleText: 'Refer and earn big with our Affiliate Program',
   affiliateParaText: 'Earn commission for all bets placed by your referrals across Casino and Sportsbook.',
   referralLineTitleText:
@@ -562,6 +619,74 @@ const en = {
   becomeAnAffiliateBtnText: 'Become An Affiliate',
   becomeAnAffiliateText: 'Become an Affiliate Partner Today! Earn commissions by referring new users to our platform.',
   affiliateLinkBtnText: 'Copy Affiliate Link',
+
+  // Affiliate Steps Content
+  howToGetStarted: 'How to get Started',
+  step1CreateCampaign: 'Step 1: Create your campaign',
+  step1Description:
+    'Create an affiliate campaign so you can earn commission for all bets placed by your referrals across Casino and Sportsbook.',
+  step2ShareCampaign: 'Step 2: Share your campaign',
+  step2Description:
+    "Once you're ready, share your referral link anywhere — email, social media, chat groups, or directly with friends.",
+  step3EarnCommission: 'Step 3: Earn Commission',
+  step3Description:
+    'Earn commission each time someone joins and places bets using your referral link. Track your earnings in real time.',
+  viewCampaign: 'View Campaign',
+
+  // Commission Structure
+  commissionStructure: 'Commission Structure',
+  sportsAffiliate: 'Sports',
+  sportsCommissionDescription:
+    'Every sports bet generates commission at 3% of the wagered amount. The commission is calculated using this formula:',
+  sportsCommissionFormula: '(0.03 * Wagered Amount * Commission Rate) / 2',
+  casinoAffiliate: 'Casino',
+  casinoCommissionDescription:
+    'Every game on Betski generates commission based on its house edge. The commission is calculated using this formula:',
+  casinoCommissionFormula: '(Edge * Wagered Amount * Commission Rate) / 2',
+
+  // More Information
+  moreInformation: 'More Information',
+  becomePartner: 'Become a Partner',
+  becomePartnerDescription:
+    "If you're a KOL, or have an exceptional online presence, reach out to us for personalized deals. Contact our affiliate team.",
+  contactUs: 'Contact Us',
+  promotionalMaterials: 'Promotional Materials',
+  promotionalMaterialsDescription:
+    'Our team have compiled promotional materials that you can use to engage with your audience.',
+  getMaterials: 'Get Materials',
+
+  // FAQ Content
+  faqAffiliate: 'FAQ',
+  whatIsBetskiAffiliateProgram: 'What is the Betski Affiliate Program?',
+  whoCanJoinProgram: 'Who can join the Betski Affiliate Program?',
+  howToJoinProgram: 'How do I join the Betski Affiliate Program?',
+  whatAreBenefits: 'What are the benefits of joining the Betski Affiliate Program?',
+
+  // Earnings Content
+  totalClaimed: 'Total Claimed',
+  claimableEarnings: 'Claimable Earnings',
+  claimAffiliate: 'Claim',
+
+  // Overview Tab Content
+  shareYourLink: 'Share Your Link!',
+  earnLifetimeCommission:
+    'Earn lifetime commission for your referrals on all their wager amount across Casino and Sportsbook with advanced real-time campaign performance tracking. Share your link to get started.',
+  termsAndConditions: 'Terms and Conditions',
+  copyLink: 'Copy',
+  yourReferralCode: 'your-referral-code',
+
+  // VIP Bonus Content
+  vipLevelUpBonus: 'VIP Level-Up Bonus',
+  vipRankDefault: 'VIP Rank',
+  until: 'until',
+  nextVipTier: 'Next VIP Tier',
+  vipRealLifeRewards: 'VIP Real Life Rewards',
+  weeklyCashback: 'Weekly Cashback',
+  monthlyCashback: 'Monthly Cashback',
+  sportsWeeklyCashback: 'Sports Weekly Cashback',
+  rechargeBoost: 'Recharge Boost',
+  exclusiveRewards: 'Exclusive Rewards',
+  vipDefaultLevel: 'VIP 14',
 
   // Bet Slip
   emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
@@ -587,6 +712,10 @@ const en = {
   // VIP Progress Card
   rankingProgress: 'Ranking Progress',
   wagered: 'Wagered',
+  welcomeBack: 'Welcome back',
+  yourProgress: 'Your progress',
+  currentRank: 'Current rank',
+  nextRank: 'Next rank',
 
   // casino
   // custom tabs section
@@ -622,7 +751,7 @@ const en = {
   ignore: 'Ignore',
   joinDate: 'Join date',
   totalBets: 'Total bets',
-  totalWagered: 'Total wagered',
+  // totalWagered: 'Total wagered',
 
   // casino game container
   thisGameUnavailable: 'This game is currently unavailable',
@@ -712,6 +841,90 @@ const en = {
   Promotions: 'Promotions',
   Tournaments: 'Tournaments',
   VIP: 'VIP',
+
+  // VIP Page Missing Keys
+  betskiRanger: 'Betski Ranger',
+  betskiRoyal: 'Betski Royal',
+  betskiWarrior: 'Betski Warrior',
+  bronzeIV: 'Bronze IV',
+  bronzeV: 'Bronze V',
+  dailyBonus: 'Daily Bonus',
+  dailyBonuses: 'Daily Bonuses',
+  exclusiveMilestoneReward: 'Exclusive Milestone Reward',
+  firstUsersOnly: 'First Users Only',
+  goldIV: 'Gold IV',
+  goldV: 'Gold V',
+  highRakeback: 'High Rakeback',
+  levelUpBonus: 'Level Up Bonus',
+  levelUpBonusesText: 'Level Up Bonuses',
+  milestoneRewards: 'Milestone Rewards',
+  obsidian: 'Obsidian',
+  personalizedBenefits: 'Personalized Benefits',
+  personalizedRewards: 'Personalized Rewards',
+  platinumIPlatinumIII: 'Platinum I - Platinum III',
+  platinumIV: 'Platinum IV',
+  platinumV: 'Platinum V',
+  platinumVI: 'Platinum VI',
+  sapphire: 'Sapphire',
+  silverIV: 'Silver IV',
+  silverV: 'Silver V',
+  tierUpBonus: 'Tier Up Bonus',
+  tierUpBonuses: 'Tier Up Bonuses',
+  vipHost: 'VIP Host',
+  weeklyBonus: 'Weekly Bonus',
+
+  // Additional Rewards Page Keys
+  rewardsAndBonuses: 'Rewards & Bonuses',
+  rewardsBannerDescription: 'Earn rewards through daily bonuses, leveling up, and more!',
+
+  // Daily Rewards
+  dailyRewards: 'Daily Rewards',
+  claiming: 'Claiming',
+  claimed: 'Claimed',
+  calendarIcon: 'Calendar',
+
+  // Redeem Code
+  claimSpecialBonusDescription: 'Claim your special bonus by entering a redeem code below.',
+  enterRedeemCodePlaceholder: 'Enter redeem code',
+  redeemCode: 'Redeem Code',
+
+  // Bonuses
+  failedToLoadBonuses: 'Failed to load bonuses',
+  bonusNotAvailable: 'Bonus not available',
+
+  // Claimed Rewards
+  claimedRewards: 'Claimed Rewards',
+  otherBonuses: 'Other Bonuses',
+  totalRewarded: 'Total Rewarded',
+
+  // Claimed Bonuses Tooltip
+  bonusesFrom: 'Bonuses from',
+  bonusCodes: 'Bonus Codes',
+  races: 'Races',
+  challenges: 'Challenges',
+  raffles: 'Raffles',
+
+  // Bonus Hook Titles and Descriptions
+  dailyCalendarBonus: 'Daily Calendar Bonus',
+  bonusHookInstantRakebackDescription: 'Get a portion of your wagers back instantly—no waiting, no hassle!',
+  bonusHookDailyBonusDescription: 'Earn back a share of your daily bets and boost your balance every day.',
+  bonusHookWeeklyBonusDescription: 'Enjoy consistent returns on your gameplay with weekly cashback rewards.',
+  bonusHookMonthlyBonusDescription: 'Play more, earn more—get a lump-sum cashback every month based on your activity.',
+  dailyCalendarBonusDescription: 'Complete daily tasks and collect your calendar rewards every day.',
+
+  // Referred Users Tab Content
+  pleaseLogInToViewReferredUsers: 'Please log in to view your referred users.',
+  noReferredUsersFound: 'No referred users found.',
+
+  // Campaigns Tab Content
+  pleaseLogInToViewCampaigns: 'Please log in to view and manage your campaigns.',
+  noCampaignsFound: 'No campaigns found.',
+  createFirstCampaign: 'Create your first campaign!',
+  campaignName: 'Campaign Name',
+  campaignCode: 'Campaign Code',
+  commissionEarned: 'Commission Earned',
+  signups: 'Signups',
+  referralLink: 'Referral Link',
 };
 
 export default en;

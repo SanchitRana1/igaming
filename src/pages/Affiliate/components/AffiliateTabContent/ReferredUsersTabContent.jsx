@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import { fetchReferredUsersStart } from '../../../../redux-saga/affiliate/affiliate.redux';
@@ -9,6 +10,7 @@ import AffiliateTabContentWrapper from './style';
 
 const ReferredUsersTabContent = ({ columns, data }) => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const { fetchReferredUsersLoading } = useSelector((state) => state.affiliate);
   const { isLoggedIn } = useSelector((state) => state.auth);
 
@@ -22,7 +24,7 @@ const ReferredUsersTabContent = ({ columns, data }) => {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
         <Box>
-          <Typography>Please log in to view your referred users.</Typography>
+          <Typography>{t('pleaseLogInToViewReferredUsers')}</Typography>
         </Box>
       </AffiliateTabContentWrapper>
     );
@@ -41,7 +43,7 @@ const ReferredUsersTabContent = ({ columns, data }) => {
   if (!data || data.length === 0) {
     return (
       <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
-        <DataNotFound label="No referred users found." />
+        <DataNotFound label={t('noReferredUsersFound')} />
       </AffiliateTabContentWrapper>
     );
   }

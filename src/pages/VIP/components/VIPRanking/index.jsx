@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import CustomHeading from '../../../../components/Common_UI/CustomHeading/CustomHeading';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -35,6 +36,7 @@ import VIPRankingWrapper from './style';
 // ];
 
 const VIPRanking = ({ vipRanks, vipSubCategories }) => {
+  const { t } = useTranslation();
   const formatCategoryForImage = (category) =>
     category
       .toLowerCase()
@@ -42,7 +44,7 @@ const VIPRanking = ({ vipRanks, vipSubCategories }) => {
       .replace(/[^\w-]/g, '');
 
   const newTabs = [
-    { label: 'All', value: 0 },
+    { label: t('all'), value: 0 },
     ...(Array.isArray(vipRanks) && vipRanks.length > 0
       ? vipRanks.map((rank) => ({
           label: rank.name,
@@ -63,7 +65,7 @@ const VIPRanking = ({ vipRanks, vipSubCategories }) => {
   ];
 
   const tabPanels = newTabs?.map((tab) => {
-    const category = tab.label === 'All' ? null : tab.label;
+    const category = tab.label === t('all') ? null : tab.label;
     return {
       value: tab.value,
       content: (
@@ -80,7 +82,7 @@ const VIPRanking = ({ vipRanks, vipSubCategories }) => {
     <VIPRankingWrapper className="vip-ranking-system-wrapper">
       <Box className="vip-ranking-section">
         <Box className="vip-ranking-wrap">
-          <CustomHeading headingText="Betski VIP Ranking System" />
+          <CustomHeading headingText={t('betskiVipRankingSystem')} />
 
           <Box className="ranking-tabs-box">
             <CustomTabs tabs={newTabs} tabPanels={tabPanels} defaultValue={0} useButtonTabs />

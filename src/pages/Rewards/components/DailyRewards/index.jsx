@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Divider, Typography, CircularProgress } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -14,6 +15,7 @@ import DailyRewardsWrapper from './style';
 import useDailyRewards from './hooks/useDailyRewards';
 
 const DailyRewards = () => {
+  const { t } = useTranslation();
   const imgPath = '/assets/images/stock-images';
 
   const {
@@ -51,9 +53,9 @@ const DailyRewards = () => {
   };
 
   const getButtonText = () => {
-    if (isCurrentlyClaimingDailyReward) return 'Claiming...';
-    if (isDailyRewardClaimed) return 'Claimed';
-    return 'Claim Now';
+    if (isCurrentlyClaimingDailyReward) return t('claiming');
+    if (isDailyRewardClaimed) return t('claimed');
+    return t('claimNow');
   };
 
   const getButtonProps = () => ({
@@ -69,7 +71,7 @@ const DailyRewards = () => {
         <Box className="daily-rewards-wrap">
           <Box className="daily-rewards-box">
             <Box className="heading-box">
-              <CustomSectionHeading headingIcon={<TrophyIcon />} headingText="Daily Rewards" />
+              <CustomSectionHeading headingIcon={<TrophyIcon />} headingText={t('dailyRewards')} />
               <Box className="slider-btn-box">
                 <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
                 <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
@@ -84,14 +86,14 @@ const DailyRewards = () => {
                       <Box className="days-counter-box">
                         <Divider />
                         <Typography component="span" className="days-counter">
-                          {i === 0 ? 'Today' : `${i + 1} Day`}
+                          {i === 0 ? t('today') : `${i + 1} ${t('day')}`}
                         </Typography>
                       </Box>
 
                       <Box key={i} className="daily-rewards-card">
                         <Box className="daily-rewards-card-body">
                           <Box className="img-box">
-                            <img src={`${imgPath}/treasure-img.webp`} alt="Calendar Icon" />
+                            <img src={`${imgPath}/treasure-img.webp`} alt={t('calendarIcon')} />
                           </Box>
                           <Box className="text-box">
                             <Typography variant="h5" className="title-text">
@@ -104,7 +106,7 @@ const DailyRewards = () => {
                         </Box>
 
                         <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
-                          {i === 0 ? getButtonText() : 'Claim Now'}
+                          {i === 0 ? getButtonText() : t('claimNow')}
                         </CustomButton>
                       </Box>
                     </Box>

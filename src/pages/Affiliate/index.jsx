@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import AffiliateIcon from '@assets/icons/Affiliate';
@@ -13,34 +14,35 @@ import useAffiliate from './hooks/useAffiliate';
 import AffiliateWrapper from './style';
 import { fetchCampaignsStart, fetchAffiliateDetailsStart } from '../../redux-saga/affiliate/affiliate.redux';
 
-const tabs = [
-  {
-    label: 'Overview',
-    href: '#overview',
-    value: 0,
-  },
-  {
-    label: 'Referred Users',
-    href: '#referredUsers',
-    value: 1,
-  },
-  {
-    label: 'Campaigns',
-    href: '#campaigns',
-    value: 2,
-  },
-  {
-    label: 'Earnings',
-    href: '#earnings',
-    value: 3,
-  },
-];
-
 const Affiliate = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(null);
   const dispatch = useDispatch();
   const { referredUsers } = useSelector((state) => state.affiliate);
   const { isLoggedIn } = useSelector((state) => state.auth);
+
+  const tabs = [
+    {
+      label: t('overview'),
+      href: '#overview',
+      value: 0,
+    },
+    {
+      label: t('referredUsers'),
+      href: '#referredUsers',
+      value: 1,
+    },
+    {
+      label: t('campaigns'),
+      href: '#campaigns',
+      value: 2,
+    },
+    {
+      label: t('earnings'),
+      href: '#earnings',
+      value: 3,
+    },
+  ];
 
   const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -74,14 +76,14 @@ const Affiliate = () => {
       <Box className="affiliate-page-wrap">
         <Box className="affiliate-section">
           <Box className="affiliate-wrap">
-            <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText="Affiliate" />
+            <CustomSectionHeading headingIcon={<AffiliateIcon />} headingText={t('affiliate')} />
 
             <Box className="heading-text-box">
               <Box className="logo-box">
-                <img src="/assets/images/stock-images/brand-logo-white.webp" alt="Brand Logo" />
+                <img src="/assets/images/stock-images/brand-logo-white.webp" alt={t('brandLogo')} />
               </Box>
               <Typography variant="h2" className="heading-text">
-                Affiliate program
+                {t('affiliateProgram')}
               </Typography>
             </Box>
 

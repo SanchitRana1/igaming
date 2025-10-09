@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { ArrowRightIcon } from '@mui/x-date-pickers';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
@@ -15,6 +16,7 @@ import useBonuses from './hooks/useBonuses';
 import BonusesWrapper from './style';
 
 const Bonuses = () => {
+  const { t } = useTranslation();
   const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, handleClaimBonus } = useBonuses();
 
   const getIconComponent = (iconType) => {
@@ -39,9 +41,9 @@ const Bonuses = () => {
 
   const getButtonText = (bonus) => {
     if (bonus.amount > 0 && bonus.isFromAPI) {
-      return `Claim $${formatAmount(bonus.amount)}`;
+      return `${t('claim')} $${formatAmount(bonus.amount)}`;
     }
-    return 'Claim Now';
+    return t('claimNow');
   };
 
   const isBonusClaimable = (bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0;
@@ -54,7 +56,7 @@ const Bonuses = () => {
         <Box className="bonuses-section">
           <Box className="bonuses-wrap">
             <Box className="bonuses-box">
-              <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="Bonuses" />
+              <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText={t('bonuses')} />
               <Box display="flex" justifyContent="center" alignItems="center" minHeight="200px">
                 <CircularProgress />
               </Box>
@@ -71,10 +73,10 @@ const Bonuses = () => {
         <Box className="bonuses-section">
           <Box className="bonuses-wrap">
             <Box className="bonuses-box">
-              <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="Bonuses" />
+              <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText={t('bonuses')} />
               <Box display="flex" justifyContent="center" alignItems="center" minHeight="200px">
                 <Typography variant="body1" color="error">
-                  Failed to load bonuses. Please try again.
+                  {t('failedToLoadBonuses')}
                 </Typography>
               </Box>
             </Box>
@@ -89,7 +91,7 @@ const Bonuses = () => {
       <Box className="bonuses-section">
         <Box className="bonuses-wrap">
           <Box className="bonuses-box">
-            <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText="Bonuses" />
+            <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText={t('bonuses')} />
 
             <Box className="bonuses-grid">
               {userBonuses.map((bonus) => (
@@ -104,9 +106,7 @@ const Bonuses = () => {
                   <Box className="text-box">
                     <Typography variant="h6" className="title-text">
                       {bonus.titleText}
-                      <CustomTooltip
-                        title={!bonus.isFromAPI ? 'This bonus is currently not available' : bonus.paraText}
-                      >
+                      <CustomTooltip title={!bonus.isFromAPI ? t('bonusNotAvailable') : bonus.paraText}>
                         <Box className="info-icon-box">
                           <InfoIcon className="info-icon" />
                         </Box>
@@ -124,7 +124,7 @@ const Bonuses = () => {
                       disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
                       onClick={() => handleClaimBonus(bonus)}
                     >
-                      {isCurrentlyClaimingBonus(bonus.id) ? 'Claiming...' : getButtonText(bonus)}
+                      {isCurrentlyClaimingBonus(bonus.id) ? t('claiming') : getButtonText(bonus)}
                     </CustomButton>
                   </Box>
                 </Box>

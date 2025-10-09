@@ -1,11 +1,13 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@mui/material';
 import CustomSkeleton from '../../../../../components/Common_UI/CustomSkeleton';
 import UserRankingCardWrapper from './style';
 import useVip from '../../../hooks/useVip';
 
 const UserRankingCard = ({ vipUserLoading }) => {
+  const { t } = useTranslation();
   const imgPath = '/assets/images/stock-images/';
   const { vipUser } = useSelector((state) => state.vip);
   const { formatCurrency } = useVip();
@@ -31,7 +33,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
           </Box>
           <Box className="card-text-box">
             <Typography variant="h5" className="welcome-text">
-              Welcome back{' '}
+              {t('welcomeBack')}{' '}
               <Typography component="span" className="user-name-text">
                 {vipUser && vipUser?.userName}
               </Typography>
@@ -39,7 +41,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
 
             <Box className="wagered-wrap">
               <Typography variant="body1" className="wagered-label-text">
-                Wagered
+                {t('wagered')}
               </Typography>
               <Box className="wagered-box">
                 <Typography variant="h5" className="wagered-text">
@@ -57,14 +59,14 @@ const UserRankingCard = ({ vipUserLoading }) => {
             </Box>
 
             <Typography variant="h6" className="progress-text">
-              Your progress -{' '}
+              {t('yourProgress')} -{' '}
               <Typography component="span" className="text">
                 {Number(vipUser?.progress).toFixed(2) || '0.00'}%
               </Typography>
             </Typography>
 
             <Typography variant="h6" className="rank-text">
-              Current rank -{' '}
+              {t('currentRank')} -{' '}
               <Typography component="span" className="text">
                 {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
                 {/* <img src={vipUser?.nextVipTier?.imageUrl} alt="User" /> */}
@@ -73,7 +75,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
             </Typography>
 
             <Typography variant="h6" className="rank-text">
-              Next rank -{' '}
+              {t('nextRank')} -{' '}
               <Typography component="span" className="text">
                 {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
                 {/* <img src={vipUser?.nextVipTier?.imageUrl} alt="User" /> */}

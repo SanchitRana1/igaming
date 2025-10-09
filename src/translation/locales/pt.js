@@ -62,6 +62,10 @@ const pt = {
   increasedDailyBonusReload: 'Bônus Diário/Recarga Aumentado',
   increasedMonthlyBonuses: 'Bônus Mensais Aumentados',
   increasedLevelUpBonuses: 'Bônus de subida de nível aumentados',
+  vipPerks: 'Vantagens VIP',
+  vipRank: 'Nível VIP',
+  platinum: 'Platina',
+  diamond: 'Diamante+',
   increasedTierUpBonuses: 'Bônus de subida de nível aumentados',
   dedicatedVipHost: 'HOST VIP Dedicado',
   birthdayBonus: 'Bônus de Aniversário',
@@ -551,7 +555,58 @@ const pt = {
   weHaveDailyReloads:
     'Temos recargas diárias, rakebacks instantâneos, bônus diário, bônus semanal, bônus mensal, recompensas de token, Level up e Tier up, e drops de prêmios exclusivos.',
 
+  // VIP FAQ
+  whatIsRakeback: 'O que é Rakeback?',
+  rakebackDescription:
+    'Este recurso permite que os jogadores ganhem de volta uma porcentagem da vantagem da casa de cada aposta feita, ganhando ou perdendo. O Rakeback começa no Bronze VIP.',
+  whatTypeOfRewardsRakeback: 'Que tipo de recompensas e rakeback oferecemos?',
+  instantRakeback: 'Rakeback Instantâneo',
+  instantRakebackDescription:
+    'Este tipo de recompensa ocorre instantaneamente após você fazer uma aposta e não tem data de expiração.',
+  dailyReload: 'Recarga Diária',
+  dailyReloadDescription:
+    'Este tipo de bônus é baseado nas suas apostas do dia anterior e está disponível diariamente às 12:30 GMT. Este bônus expira exatamente 24 horas após ser liberado.',
+  dailyBonusDescription:
+    'Os bônus semanais são baseados nas suas apostas da semana anterior e liberados toda quinta-feira às 12:30 GMT. Os bônus semanais expiram exatamente 7 dias após serem liberados e não podem ser devolvidos.',
+  weeklyBonusDescription:
+    'Os bônus semanais são baseados nas suas apostas da semana anterior e liberados toda quinta-feira às 12:30 GMT. Os bônus semanais expiram exatamente 7 dias após serem liberados e não podem ser devolvidos.',
+  monthlyBonusDescription:
+    'Os bônus mensais são baseados nas suas apostas do mês anterior e liberados na segunda quinta-feira de cada mês às 12:30 GMT. Os bônus mensais expiram exatamente 1 mês após serem liberados e não podem ser devolvidos.',
+  levelUpBonusDescription:
+    'Um tipo de bônus instantâneo que você recebe quando sobe de nível, por exemplo, subindo do Ouro 1 para Ouro 2. Esses bônus não expiram.',
+  tierUpBonusDescription:
+    'Um tipo de bônus instantâneo que você recebe quando muda de categoria, por exemplo, mudando do Bronze 5 para Prata 1. Esses bônus não expiram.',
+  doBonusesIncreaseRankUp: 'Meus bônus aumentam conforme eu subo de ranking?',
+  bonusesIncreaseDescription:
+    'Absolutamente — conforme você sobe nos níveis VIP, todas as suas taxas de bônus e multiplicadores melhoram. Isso inclui rakeback aprimorado, bônus de recarga, ofertas de lossback e muito mais!!',
+  whenGetVipHost: 'Quando consigo um host VIP?',
+  whenDoIGetVipHost: 'Quando consigo um host VIP?',
+  vipHostDescription:
+    'Uma vez que você alcance o Ouro I, você desbloqueará acesso ao nosso serviço dedicado de Host VIP. Apenas entre em contato com nossa equipe de suporte ao vivo, e eles conectarão você diretamente com seu host designado para elevar sua experiência.',
+  vipHostAccessDescription:
+    'Uma vez que você alcance o Ouro I, você desbloqueará acesso ao nosso serviço dedicado de Host VIP. Apenas entre em contato com nossa equipe de suporte ao vivo, e eles conectarão você diretamente com seu host designado para elevar sua experiência.',
+  whatCanVipHostDo: 'O que meu host VIP pode fazer por mim?',
+  whatCanMyVipHostDoForMe: 'O que meu host VIP pode fazer por mim?',
+  vipHostCapabilitiesDescription:
+    'Seu Host VIP está aqui para elevar seu jogo reconhecendo sua atividade com recompensas personalizadas. Desde bônus personalizados e orientação de subida de nível até revisar seus limites de apostas esportivas, desbloquear vantagens extras e ajudar com qualquer problema na plataforma, eles cuidam de você em cada passo do caminho.',
+  vipHostServicesDescription:
+    'Seu Host VIP está aqui para elevar seu jogo reconhecendo sua atividade com recompensas personalizadas. Desde bônus personalizados e orientação de subida de nível até revisar seus limites de apostas esportivas, desbloquear vantagens extras e ajudar com qualquer problema na plataforma, eles cuidam de você em cada passo do caminho.',
+
   // Affiliate Program
+  affiliate: 'Afiliado',
+  affiliateProgram: 'Programa de Afiliados',
+  overview: 'Visão Geral',
+  referredUsers: 'Usuários Indicados',
+  campaigns: 'Campanhas',
+  earnings: 'Ganhos',
+  brandLogo: 'Logo da Marca',
+  worldwideCustomers: 'Clientes Mundiais',
+  paymentMethods: 'Métodos de Pagamento',
+  languagesSupported: 'Idiomas Suportados',
+  lifetimeSignups: 'Registros Vitalícios',
+  users: 'usuários',
+  totalWageredAffiliate: 'Total apostado',
+  referralEarnings: 'Ganhos de Indicação',
   affiliateTitleText: 'Indique e ganhe muito com nosso Programa de Afiliados',
   affiliateParaText: 'Ganhe comissão por todas as apostas feitas por suas indicações no Cassino e Casa de Apostas.',
   referralLineTitleText:
@@ -561,6 +616,74 @@ const pt = {
   becomeAnAffiliateText:
     'Torne-se um Parceiro Afiliado Hoje! Ganhe comissões indicando novos usuários para nossa plataforma.',
   affiliateLinkBtnText: 'Copiar Link de Afiliado',
+
+  // Affiliate Steps Content
+  howToGetStarted: 'Como Começar',
+  step1CreateCampaign: 'Passo 1: Crie sua campanha',
+  step1Description:
+    'Crie uma campanha de afiliado para ganhar comissão por todas as apostas feitas por suas indicações no Cassino e Casa de Apostas.',
+  step2ShareCampaign: 'Passo 2: Compartilhe sua campanha',
+  step2Description:
+    'Quando estiver pronto, compartilhe seu link de indicação em qualquer lugar — email, redes sociais, grupos de chat ou diretamente com amigos.',
+  step3EarnCommission: 'Passo 3: Ganhe Comissão',
+  step3Description:
+    'Ganhe comissão cada vez que alguém se cadastrar e apostar usando seu link de indicação. Acompanhe seus ganhos em tempo real.',
+  viewCampaign: 'Ver Campanha',
+
+  // Commission Structure
+  commissionStructure: 'Estrutura de Comissão',
+  sportsAffiliate: 'Esportes',
+  sportsCommissionDescription:
+    'Cada aposta esportiva gera comissão de 3% do valor apostado. A comissão é calculada usando esta fórmula:',
+  sportsCommissionFormula: '(0,03 * Valor Apostado * Taxa de Comissão) / 2',
+  casinoAffiliate: 'Cassino',
+  casinoCommissionDescription:
+    'Cada jogo no Betski gera comissão baseada na margem da casa. A comissão é calculada usando esta fórmula:',
+  casinoCommissionFormula: '(Margem * Valor Apostado * Taxa de Comissão) / 2',
+
+  // More Information
+  moreInformation: 'Mais Informações',
+  becomePartner: 'Torne-se um Parceiro',
+  becomePartnerDescription:
+    'Se você é um KOL, ou tem uma presença online excepcional, entre em contato conosco para ofertas personalizadas. Contate nossa equipe de afiliados.',
+  contactUs: 'Fale Conosco',
+  promotionalMaterials: 'Materiais Promocionais',
+  promotionalMaterialsDescription:
+    'Nossa equipe compilou materiais promocionais que você pode usar para se envolver com seu público.',
+  getMaterials: 'Obter Materiais',
+
+  // FAQ Content
+  faqAffiliate: 'Perguntas Frequentes',
+  whatIsBetskiAffiliateProgram: 'O que é o Programa de Afiliados Betski?',
+  whoCanJoinProgram: 'Quem pode participar do Programa de Afiliados Betski?',
+  howToJoinProgram: 'Como posso participar do Programa de Afiliados Betski?',
+  whatAreBenefits: 'Quais são os benefícios de participar do Programa de Afiliados Betski?',
+
+  // Earnings Content
+  totalClaimed: 'Total Reivindicado',
+  claimableEarnings: 'Ganhos Disponíveis',
+  claimAffiliate: 'Resgatar',
+
+  // Overview Tab Content
+  shareYourLink: 'Compartilhe Seu Link!',
+  earnLifetimeCommission:
+    'Ganhe comissão vitalícia por suas indicações em todo o valor apostado por elas no Cassino e Casa de Apostas com acompanhamento avançado de desempenho de campanha em tempo real. Compartilhe seu link para começar.',
+  termsAndConditions: 'Termos e Condições',
+  copyLink: 'Copiar',
+  yourReferralCode: 'seu-codigo-de-indicacao',
+
+  // VIP Bonus Content
+  vipLevelUpBonus: 'Bônus de Subida de Nível VIP',
+  vipRankDefault: 'Classificação VIP',
+  until: 'até',
+  nextVipTier: 'Próximo Nível VIP',
+  vipRealLifeRewards: 'Recompensas VIP da Vida Real',
+  weeklyCashback: 'Cashback Semanal',
+  monthlyCashback: 'Cashback Mensal',
+  sportsWeeklyCashback: 'Cashback Semanal de Esportes',
+  rechargeBoost: 'Impulso de Recarga',
+  exclusiveRewards: 'Recompensas Exclusivas',
+  vipDefaultLevel: 'VIP 14',
 
   // Bet Slip
   emptyBetSlipText: 'Cupom de Apostas Vazio. Comece a Apostar Agora!',
@@ -586,6 +709,10 @@ const pt = {
   // VIP Progress Card
   rankingProgress: 'Progresso de Classificação',
   wagered: 'Apostado',
+  welcomeBack: 'Bem-vindo de volta',
+  yourProgress: 'Seu progresso',
+  currentRank: 'Classificação atual',
+  nextRank: 'Próxima classificação',
   // Casino changes
   lobby: 'Lobby',
   provider: 'Provedores',
@@ -688,6 +815,92 @@ const pt = {
     title: 'Promoções Especiais',
     subtitle: 'Não perca as nossas últimas ofertas!',
   },
+
+  // VIP Page Missing Keys
+  betskiRanger: 'Betski Ranger',
+  betskiRoyal: 'Betski Royal',
+  betskiWarrior: 'Betski Warrior',
+  bronzeIV: 'Bronze IV',
+  bronzeV: 'Bronze V',
+  dailyBonus: 'Bônus Diário',
+  dailyBonuses: 'Bônus Diários',
+  exclusiveMilestoneReward: 'Recompensa Exclusiva de Marco',
+  firstUsersOnly: 'Apenas Primeiros Usuários',
+  goldIV: 'Ouro IV',
+  goldV: 'Ouro V',
+  highRakeback: 'Rakeback Alto',
+  levelUpBonus: 'Bônus de Subida de Nível',
+  levelUpBonusesText: 'Bônus de Subida de Nível',
+  milestoneRewards: 'Recompensas de Marco',
+  obsidian: 'Obsidiana',
+  personalizedBenefits: 'Benefícios Personalizados',
+  personalizedRewards: 'Recompensas Personalizadas',
+  platinumIPlatinumIII: 'Platina I - Platina III',
+  platinumIV: 'Platina IV',
+  platinumV: 'Platina V',
+  platinumVI: 'Platina VI',
+  sapphire: 'Safira',
+  silverIV: 'Prata IV',
+  silverV: 'Prata V',
+  tierUpBonus: 'Bônus de Subida de Categoria',
+  tierUpBonuses: 'Bônus de Subida de Categoria',
+  vipHost: 'Host VIP',
+  weeklyBonus: 'Bônus Semanal',
+
+  // Chaves Adicionais da Página de Recompensas
+  rewardsAndBonuses: 'Recompensas e Bônus',
+  rewardsBannerDescription: 'Ganhe recompensas através de bônus diários, subindo de nível e muito mais!',
+
+  // Recompensas Diárias
+  dailyRewards: 'Recompensas Diárias',
+  claiming: 'Resgatando',
+  claimed: 'Resgatado',
+  calendarIcon: 'Calendário',
+
+  // Código de Resgate
+  claimSpecialBonusDescription: 'Reivindique seu bônus especial inserindo um código de resgate abaixo.',
+  enterRedeemCodePlaceholder: 'Digite o código de resgate',
+  redeemCode: 'Código de Resgate',
+
+  // Bônus
+  failedToLoadBonuses: 'Falha ao carregar bônus',
+  bonusNotAvailable: 'Bônus não disponível',
+
+  // Recompensas Resgatadas
+  claimedRewards: 'Recompensas Resgatadas',
+  otherBonuses: 'Outros Bônus',
+  totalRewarded: 'Total Recompensado',
+
+  // Tooltip de Bônus Resgatados
+  bonusesFrom: 'Bônus de',
+  bonusCodes: 'Códigos de Bônus',
+  races: 'Corridas',
+  challenges: 'Desafios',
+  raffles: 'Sorteios',
+
+  // Títulos e Descrições do Hook de Bônus
+  dailyCalendarBonus: 'Bônus do Calendário Diário',
+  bonusHookInstantRakebackDescription:
+    'Receba uma parte das suas apostas de volta instantaneamente—sem espera, sem complicações!',
+  bonusHookDailyBonusDescription:
+    'Ganhe de volta uma parte das suas apostas diárias e aumente seu saldo todos os dias.',
+  bonusHookWeeklyBonusDescription: 'Aproveite retornos consistentes no seu jogo com recompensas de cashback semanais.',
+  bonusHookMonthlyBonusDescription: 'Jogue mais, ganhe mais—receba um cashback mensal baseado na sua atividade.',
+  dailyCalendarBonusDescription: 'Complete tarefas diárias e colete suas recompensas do calendário todos os dias.',
+
+  // Conteúdo da Aba de Usuários Referidos
+  pleaseLogInToViewReferredUsers: 'Por favor, faça login para ver seus usuários referidos.',
+  noReferredUsersFound: 'Nenhum usuário referido encontrado.',
+
+  // Conteúdo da Aba de Campanhas
+  pleaseLogInToViewCampaigns: 'Por favor, faça login para visualizar e gerenciar suas campanhas.',
+  noCampaignsFound: 'Nenhuma campanha encontrada.',
+  createFirstCampaign: 'Crie sua primeira campanha!',
+  campaignName: 'Nome da Campanha',
+  campaignCode: 'Código da Campanha',
+  commissionEarned: 'Comissão Ganha',
+  signups: 'Inscrições',
+  referralLink: 'Link de Indicação',
 };
 
 export default pt;
