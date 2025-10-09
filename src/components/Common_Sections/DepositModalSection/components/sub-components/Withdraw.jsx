@@ -103,7 +103,7 @@ const Withdraw = ({ handleClose }) => {
                 <Grid item us={12}>
                   <Box className="currency-dropdown-box">
                     <Typography component="label" className="label-text">
-                      {t('Withdraw Currency')}
+                      {t('WithdrawCurrency')}
                       <Typography component="span" className="input-sub-label-text white-text">
                         {isAvailableAmountConvetedLoading ? (
                           <CircularProgress size={14} />
@@ -139,7 +139,7 @@ const Withdraw = ({ handleClose }) => {
                   <Grid item us={12}>
                     <Box className="network-dropdown-box">
                       <Typography component="label" className="label-text">
-                        {t('Choose Coin Network')}
+                        {t('ChooseCoinNetwork')}
                       </Typography>
                       <CurrencyDropdown
                         btnText={t('SelectNetwork')}

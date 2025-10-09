@@ -1053,6 +1053,16 @@ const pt = {
   WillNotBeCredited: 'não serão creditadas.',
   AmountCopied: 'Valor copiado',
 
+  // WithdrawFiat Modal
+  WithdrawMethod: 'Método de Saque',
+  ContinueToWithdraw: 'Continuar para Saque',
+
+  // Tip Modal
+  Username: 'Nome de Usuário',
+  EnterUsername: 'Digite o nome de usuário',
+  Sending: 'Enviando...',
+  SendTip: 'Enviar Gorjeta',
+
   // Verification Modal
   VerificationSteps: 'Passos de Verificação',
   PleaseCompleteVerificationSteps: 'Por favor, complete os passos de verificação abaixo.',

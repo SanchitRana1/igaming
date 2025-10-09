@@ -1073,6 +1073,16 @@ const en = {
   WillNotBeCredited: 'will not be credited.',
   AmountCopied: 'Amount copied',
 
+  // WithdrawFiat Modal
+  WithdrawMethod: 'Withdraw Method',
+  ContinueToWithdraw: 'Continue to Withdraw',
+
+  // Tip Modal
+  Username: 'Username',
+  EnterUsername: 'Enter Username',
+  Sending: 'Sending...',
+  SendTip: 'Send Tip',
+
   // Verification Modal
   VerificationSteps: 'Verification Steps',
   PleaseCompleteVerificationSteps: 'Please complete the verification steps below.',
