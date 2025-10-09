@@ -41,16 +41,16 @@ const useLeaderboard = ({ leaderboardData }) => {
     () =>
       isMobile
         ? [
-            { mapTo: 'rank', col: 'Rank', alignment: 'left' },
-            { mapTo: 'user', col: 'User', alignment: 'left' },
+            { mapTo: 'rank', col: t('rank'), alignment: 'left' },
+            { mapTo: 'user', col: t('user'), alignment: 'left' },
             // { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
-            { mapTo: 'totalXp', col: 'Points', alignment: 'left' },
+            { mapTo: 'totalXp', col: t('points'), alignment: 'left' },
           ]
         : [
-            { mapTo: 'rank', col: 'Rank', alignment: 'left' },
-            { mapTo: 'user', col: 'User', alignment: 'left' },
+            { mapTo: 'rank', col: t('rank'), alignment: 'left' },
+            { mapTo: 'user', col: t('user'), alignment: 'left' },
             // { mapTo: 'wagered', col: 'Wagered', alignment: 'left' },
-            { mapTo: 'totalXp', col: 'XP', alignment: 'left' },
+            { mapTo: 'totalXp', col: t('xp'), alignment: 'left' },
           ],
     [isMobile]
   );
