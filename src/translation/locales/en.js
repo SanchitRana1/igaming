@@ -933,6 +933,23 @@ const en = {
   recentlyplayed: 'Recently Played',
   myProfile: 'My Profile',
   allpromotions: 'All Promotions',
+  // leaderboard
+  rank: 'Rank',
+  xp: 'XP',
+  howItWorks: 'How it',
+  betskiRush: 'Betski XP Rush - Climb the Rank for the Token Drop!',
+  leaderboardDescription:
+    'Climb the Betski Leaderboard by earning XP every time you play! XP depends on game type and bet size.',
+  xpRulesTitle: 'XP Rules:',
+  sportsBetsRule: 'Sports Bets: x 3',
+  slotsRule: 'Slots: x 3',
+  originalGamesRule: 'Original Games: Based on house edge',
+  onePercentRule: '1% x 1',
+  twoPercentRule: '2% x 2',
+  threePercentRule: '3% x 3',
+  liveCasinoRule: 'Live Casino: x 1',
+  tableGamesRule: 'Table Games: x 3',
+  gameShowsRule: 'Game Shows: x 3',
 };
 
 export default en;

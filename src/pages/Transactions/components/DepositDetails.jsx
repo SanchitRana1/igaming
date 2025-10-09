@@ -138,7 +138,7 @@ const DepositDetails = ({
                   />
 
                   {/* for tips */}
-                  {transaction?.type === '7' && transaction?.comments && (
+                  {(transaction?.type === '7' || transaction?.type === 'TIP') && transaction?.comments && (
                     <ListItemText
                       primary={
                         <Box display="flex" flexDirection="column" textAlign="center" className="status-badge-box">

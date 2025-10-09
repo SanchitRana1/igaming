@@ -165,8 +165,9 @@ const GameContainer = () => {
 
   useEffect(() => {
     if (gameId && RESTRICTED_PROVIDERS.includes(provider)) {
-      if (activeWallet?.totalAmount <= 0 && activeWallet?.amount <= 0) {
-        openErrorToaster({ message: 'Insufficient balance' });
+      // allow minigames with 0 balance
+      if (activeWallet?.totalAmount < 0 && activeWallet?.amount < 0) {
+        openErrorToaster({ message: t('insufficientBalance') });
         navigate(-1);
       } else {
         initGame(false);
@@ -179,7 +180,7 @@ const GameContainer = () => {
 
   const handleGamePlay = (mode) => {
     if (gameId && activeWallet?.totalAmount <= 0 && activeWallet?.amount <= 0 && !mode) {
-      openErrorToaster({ message: 'Insufficient balance' });
+      openErrorToaster({ message: t('insufficientBalance') });
       setShowConfirm(true);
       return;
     }

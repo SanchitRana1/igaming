@@ -718,7 +718,7 @@ const pt = {
   provider: 'Provedores',
   casinoBets: 'Apostas',
   highRollers: 'Grandes Apostadores',
-  leaderboard: 'Classificação',
+  leaderboard: 'Tabela de classificação',
   luckyBets: 'Apostas da Sorte',
   loadMore: 'Carregar Mais',
   displayingGames: 'Exibindo {{count}} de {{totalCount}} jogos',
@@ -909,6 +909,25 @@ const pt = {
   recentlyplayed: 'Jogados Recentemente',
   myProfile: 'Meu Perfil',
   allpromotions: 'Todas as Promoções',
+  noDataAvailable: 'Nenhum dado disponível',
+
+  // leaderboard
+  rank: 'Classificação',
+  xp: 'XP',
+  howItWorks: 'Como funciona',
+  betskiRush: 'Betski XP Rush - Sobe na classificação para ganhares o Token Drop!',
+  leaderboardDescription:
+    'Suba na Classificação Betski ganhando XP sempre que jogar! O XP depende do tipo de jogo e do valor da aposta.',
+  xpRulesTitle: 'Regras de XP:',
+  sportsBetsRule: 'Apostas Desportivas: x 3',
+  slotsRule: 'Caça-níqueis: x 3',
+  originalGamesRule: 'Jogos Originais: com base na vantagem da casa',
+  onePercentRule: '1% x 1',
+  twoPercentRule: '2% x 2',
+  threePercentRule: '3% x 3',
+  liveCasinoRule: 'Casino ao Vivo: x 1',
+  tableGamesRule: 'Jogos de Mesa: x 3',
+  gameShowsRule: 'Game Shows: x 3',
 };
 
 export default pt;
