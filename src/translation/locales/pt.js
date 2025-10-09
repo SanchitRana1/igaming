@@ -901,6 +901,14 @@ const pt = {
   commissionEarned: 'Comissão Ganha',
   signups: 'Inscrições',
   referralLink: 'Link de Indicação',
+
+  // Navegação Lateral (Apenas Novas Chaves)
+  betskiToken: 'Token Betski',
+  xpLeaderboard: 'Ranking XP',
+  monthlyRace: 'Corrida Mensal',
+  recentlyplayed: 'Jogados Recentemente',
+  myProfile: 'Meu Perfil',
+  allpromotions: 'Todas as Promoções',
 };
 
 export default pt;

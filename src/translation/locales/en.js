@@ -925,6 +925,14 @@ const en = {
   commissionEarned: 'Commission Earned',
   signups: 'Signups',
   referralLink: 'Referral Link',
+
+  // Side Navigation (New Keys Only)
+  betskiToken: 'Betski Token',
+  xpLeaderboard: 'XP Leaderboard',
+  monthlyRace: 'Monthly Race',
+  recentlyplayed: 'Recently Played',
+  myProfile: 'My Profile',
+  allpromotions: 'All Promotions',
 };
 
 export default en;

@@ -111,7 +111,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       : 'none',
                   }}
                 >
-                  Casino
+                  {t('casino')}
                 </CustomButton>
                 <CustomButton
                   buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
@@ -188,7 +188,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           variants={slideVariants}
                           className="text"
                         >
-                          Sports
+                          {t('sports')}
                         </motion.span>
                       ) : null}
                     </NavLink>
@@ -214,7 +214,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
 
                   <Box className="text-box">
                     <Typography variant="h5" className="title-text">
-                      Betski Token
+                      {t('betskiToken')}
                     </Typography>
                     <Typography variant="h6" className="subtitle-text">
                       $0.1000{' '}
@@ -273,7 +273,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     className="race-wrap"
                   >
                     {/* <RaceSection title="Weekly Race" amount="10000" /> */}
-                    <RaceSection title="XP Leaderboard" buttonText="Live" customText="Betski" />
+                    <RaceSection title={t('xpLeaderboard')} buttonText={t('live')} customText="Betski" />
                   </motion.div>
                   <CustomTooltip title={t('comingSoon')} placement="top" bold>
                     <motion.div
@@ -284,7 +284,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       // onClick={() => handleRouteClick('/monthly-races')}
                       className="disabled race-wrap"
                     >
-                      <RaceSection title="Monthly Race" customText="$20,000" />
+                      <RaceSection title={t('monthlyRace')} customText="$20,000" />
                     </motion.div>
                   </CustomTooltip>
                 </>
@@ -307,7 +307,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       sx={{ cursor: 'pointer' }}
                     >
                       {!isSideNavbarOpen ? (
-                        <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                        <CustomTooltip placement="right" title={t(link.linkText.toLowerCase().replace(/\s+/g, ''))}>
                           <Box component="span" className="icon-box">
                             {link.linkIcon}
                           </Box>
@@ -325,7 +325,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           variants={slideVariants}
                           className="text"
                         >
-                          {link.linkText}
+                          {t(link.linkText.toLowerCase().replace(/\s+/g, ''))}
                         </motion.span>
                       ) : null}
                       {/* </Nav> */}
@@ -403,7 +403,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       sx={{ cursor: 'pointer' }}
                     >
                       {!isSideNavbarOpen ? (
-                        <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                        <CustomTooltip placement="right" title={t(link.linkText.toLowerCase())}>
                           <Box component="span" className="icon-box">
                             {link.linkIcon}
                           </Box>
@@ -421,7 +421,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           variants={slideVariants}
                           className="text"
                         >
-                          {link.linkText}
+                          {t(link.linkText.toLowerCase())}
                         </motion.span>
                       ) : null}
                     </Box>
@@ -447,7 +447,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     >
                       {/* <NavLink className="nav-link"> */}
                       {!isSideNavbarOpen ? (
-                        <CustomTooltip placement="right" title={t(`${link.linkText}`)}>
+                        <CustomTooltip placement="right" title={t(link.linkText.toLowerCase())}>
                           <Box component="span" className="icon-box">
                             {link.linkIcon}
                           </Box>
@@ -465,7 +465,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                           variants={slideVariants}
                           className="text"
                         >
-                          {link.linkText}
+                          {t(link.linkText.toLowerCase())}
                         </motion.span>
                       ) : null}
                       {/* </NavLink> */}

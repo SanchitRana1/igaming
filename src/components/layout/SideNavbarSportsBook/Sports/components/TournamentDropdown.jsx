@@ -57,7 +57,10 @@ const TournamentDropdown = (props) => {
                 className="nav-link"
               >
                 {!isSideNavbarOpen ? (
-                  <CustomTooltip placement="right" title={tournament?.tournamentName?.en}>
+                  <CustomTooltip
+                    placement="right"
+                    title={tournament?.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
+                  >
                     <Box component="span" className="icon-box">
                       {tournament?.iconUrl}
                     </Box>
@@ -75,7 +78,7 @@ const TournamentDropdown = (props) => {
                     variants={slideVariants}
                     className="text"
                   >
-                    {tournament.tournamentName?.[i18n.language]}
+                    {tournament.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
                   </motion.span>
                 ) : null}
               </NavLink>
