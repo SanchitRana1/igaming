@@ -16,6 +16,7 @@ const CustomModalDialog = ({
   children,
   dialogAuthBgImage,
   customModalDialog,
+  hideCloseButton,
 }) => {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -36,9 +37,11 @@ const CustomModalDialog = ({
       TransitionComponent={Transition}
       className={`custom-modal-dialog ${customModalDialog || ''}`}
     >
-      <CustomButtonIcon className="close-btn" onClick={handleClose}>
-        <CloseXIcon />
-      </CustomButtonIcon>
+      {!hideCloseButton && (
+        <CustomButtonIcon className="close-btn" onClick={handleClose}>
+          <CloseXIcon />
+        </CustomButtonIcon>
+      )}
       {dialogAuthBgImage && <Box className="dialog-auth-bg-img">{dialogAuthBgImage}</Box>}
       <Box className="dialog-content-wrap">
         {dialogTitleContent && <DialogTitle component="div">{dialogTitleContent}</DialogTitle>}
