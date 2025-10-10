@@ -235,7 +235,7 @@ export const formattedDate = (matchDate) => {
   const now = dayjs();
   const match = dayjs(matchDate);
   const base = match.format('MMM DD, hh:mm A');
-  return match.isAfter(now) ? `${base} (${match?.fromNow()})` : base;
+  return match.isAfter(now) ? `${base} (${match?.fromNow})` : base;
 };
 
 /**

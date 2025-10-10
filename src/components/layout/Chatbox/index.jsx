@@ -2,6 +2,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Badge, Box, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import Betslip from './Betslip';
 import BetIcon from '../../../assets/icons/Bet';
 import CloseXIcon from '../../../assets/icons/Close-X';
@@ -10,17 +11,18 @@ import CustomMenuDropdown from '../../Common_UI/CustomMenuDropdown/CustomMenuDro
 import BetSlipWrapper from '../BetSlip/style';
 
 const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { bets } = useSelector((state) => state.sportsbook.betslip);
   const { isLoggedIn } = useSelector((state) => state.auth);
   const menuItems = useMemo(() => {
-    const items = [{ value: 'betSlip', title: 'Bet Slip' }];
+    const items = [{ value: 'betSlip', title: t('betSlip') }];
     if (isLoggedIn) {
-      items.push({ value: 'myBets', title: 'My Bets' });
+      items.push({ value: 'myBets', title: t('myBets') });
     }
     return items;
-  }, [isLoggedIn]);
+  }, [isLoggedIn, t]);
   const [selectedItem, setSelectedItem] = useState(menuItems[0]);
   const handleMenuClick = (item) => {
     setSelectedItem(item);
@@ -46,9 +48,9 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
 
   useEffect(() => {
     if (bets?.length > 0) {
-      setSelectedItem({ value: 'betSlip', title: 'Bet Slip' });
+      setSelectedItem({ value: 'betSlip', title: t('betSlip') });
     }
-  }, [bets?.length]);
+  }, [bets?.length, t]);
   return (
     <BetSlipWrapper theme={theme} className={`bet-slip-section ${isChatBoxOpen ? 'bet-slip-open' : ''}`}>
       <Box className="bet-slip-wrap">

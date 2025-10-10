@@ -116,20 +116,19 @@ const HeaderWalletSection = ({ onDepositClick }) => {
           })}
       </Box>
       <Box className="bottom-box">
+        <Box className="bonus-balance-box">
+          <Typography className="label-text">Bonus Balance</Typography>
+          <Typography ml="auto">$500</Typography>
+        </Box>
         {walletType === 'crypto' && (
-          <Box className="bonus-balance-box">
-            <Typography className="label-text">Bonus Balance</Typography>
-            <Typography ml="auto">$500</Typography>
-          </Box>
+          <CustomTextField
+            inputType="switchField"
+            switchLabel="Display In Fiat"
+            labelPlacement="start"
+            onChange={handleFiatChange}
+            switchChecked={!!displayInFiat}
+          />
         )}
-
-        <CustomTextField
-          inputType="switchField"
-          switchLabel="Display In Fiat"
-          labelPlacement="start"
-          onChange={handleFiatChange}
-          switchChecked={!!displayInFiat}
-        />
       </Box>
     </>
   );

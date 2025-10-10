@@ -347,6 +347,7 @@ const en = {
   AddressValidationFailed: 'Address validation failed',
   Withdrawrequestedsuccessfully: 'Withdrawal requested successfully',
   Widhrawrequestfailed: 'Withdrawal request failed',
+  ConversionFailed: 'Conversion failed',
   depositShouldBeNumber: 'Deposit amount should be number only',
   getAddress: 'Get Coin Address',
   addressCopied: 'Address copied successfully',
@@ -442,6 +443,8 @@ const en = {
   promotions: 'Promotions',
   bonuses: 'Bonuses',
   betskiLeaderboard: 'Betski Leaderboard',
+  noBonusesAvailable: 'No bonuses available',
+  viewAllRewards: 'View All Rewards',
   token: 'Token',
   deposit: 'Deposit',
   balance: 'Balance',
@@ -488,7 +491,7 @@ const en = {
   vipPerks: 'VIP Perks',
   vipRank: 'VIP Rank',
   platinum: 'Platinum',
-  diamond: 'Diamond+',
+  diamond: 'Diamond',
   increasedTierUpBonuses: 'Increased Tier Up Bonuses',
   dedicatedVipHost: 'Dedicated VIP HOST',
   birthdayBonus: 'Birthday Bonus',
@@ -697,6 +700,7 @@ const en = {
   vipDefaultLevel: 'VIP 14',
 
   // Bet Slip
+  betSlip: 'Bet Slip',
   emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
   betPlacedByUser: 'This bet was placed by {{userName}} on {{date}} at {{time}}.',
   noFavorites: 'You have no favorite games yet.',
@@ -846,7 +850,8 @@ const en = {
   Esports: 'Esports',
   Promotions: 'Promotions',
   Tournaments: 'Tournaments',
-  VIP: 'VIP',
+  // Aliases for sidebar-derived keys
+  vip: 'VIP',
 
   // VIP Page Missing Keys
   betskiRanger: 'Betski Ranger',
@@ -996,6 +1001,7 @@ const en = {
 
   // KYC Status
   kycPending: 'Pending',
+
   kycSubmitted: 'Submitted',
   kycApproved: 'Approved',
   kycDeclined: 'Declined',

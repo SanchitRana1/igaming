@@ -67,7 +67,7 @@ const RewardDropdown = () => {
 
   return (
     <Box className="rewards-dropdown-box">
-      <CustomTooltip placement="bottom" title={t('Rewards')}>
+      <CustomTooltip placement="bottom" title={t('rewards')}>
         <CustomButtonIcon onClick={handleClick}>
           <GiftBoxIcon />
         </CustomButtonIcon>
@@ -87,7 +87,7 @@ const RewardDropdown = () => {
       >
         <MenuItem onClick={handleLeaderboardClick}>
           {/* <RaceSection /> */}
-          <RaceSection customText="XP Leaderboard" buttonText="Live" />
+          <RaceSection customText={t('xpLeaderboard')} buttonText={t('live')} />
         </MenuItem>
 
         {userBonusLoading ? (
@@ -100,14 +100,14 @@ const RewardDropdown = () => {
           <MenuItem>
             <Box display="flex" justifyContent="center" alignItems="center" minHeight="100px" width="100%">
               <Typography variant="body2" color="error">
-                Failed to load bonuses
+                {t('failedToLoadBonuses')}
               </Typography>
             </Box>
           </MenuItem>
         ) : userBonuses.length === 0 ? (
           <MenuItem>
             <Box display="flex" justifyContent="center" alignItems="center" minHeight="100px" width="100%">
-              <Typography variant="body2">No bonuses available</Typography>
+              <Typography variant="body2">{t('noBonusesAvailable')}</Typography>
             </Box>
           </MenuItem>
         ) : (
@@ -144,10 +144,7 @@ const RewardDropdown = () => {
                         whiteSpace: 'pre-line',
                       }}
                     >
-                      {bonus.titleText.includes('Daily Calendar Bonus') ||
-                      bonus.titleText.includes('Daily Calender Bonus')
-                        ? bonus.titleText.replace(/Daily Calend[ae]r Bonus/, 'Daily Calendar\nBonus')
-                        : bonus.titleText}
+                      {t(bonus.titleText)}
                     </Typography>
                   )}
                   {bonus.paraText && (
@@ -165,7 +162,7 @@ const RewardDropdown = () => {
                         marginTop: '2px',
                       }}
                     >
-                      {bonus.paraText}
+                      {t(bonus.paraText)}
                     </Typography>
                   )}
                 </Box>
@@ -189,10 +186,10 @@ const RewardDropdown = () => {
                     }}
                   >
                     {isCurrentlyClaimingBonus(bonus.id)
-                      ? 'Claiming...'
+                      ? t('claiming')
                       : bonus.isFromAPI && bonus.amount > 0
                         ? `$${formatAmount(bonus.amount)}`
-                        : 'Claim'}
+                        : t('claim')}
                   </CustomButton>
                 </Box>
               </Box>
@@ -202,7 +199,7 @@ const RewardDropdown = () => {
 
         <Box className="bottom-btn-box">
           <CustomButton buttonType="tertiary" fullWidth onClick={handleViewAllRewards}>
-            View All Rewards
+            {t('viewAllRewards')}
           </CustomButton>
         </Box>
       </CustomMenu>
