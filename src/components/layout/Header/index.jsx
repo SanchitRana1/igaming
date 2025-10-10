@@ -10,14 +10,13 @@ import brandLogoImg from '@stock-images/brand-logo-white.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import { debounce } from 'lodash';
-import AuthSection from './compoents/AuthSection';
+import AuthSection from './components/AuthSection';
 import useAuthHooks from './hooks/useAuthHooks';
-import HeaderWalletSection from './compoents/HeaderWalletSection';
-import HeaderProfileSection from './compoents/HeaderProfileSection';
-import AuthModel from './compoents/AuthModel';
-import HeaderWrapper from './style';
+import HeaderWalletSection from './components/HeaderWalletSection';
+import HeaderProfileSection from './components/HeaderProfileSection';
+import AuthModel from './components/AuthModel';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
-import MobileBottomNavbar from './compoents/MobileBottomNavbar/MobileBottomNavbar';
+import MobileBottomNavbar from './components/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
@@ -26,6 +25,8 @@ import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoB
 import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
+// import WaitingListAuthModel from './components/WaitingListAuthModel';
+import HeaderWrapper from './style';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const { t } = useTranslation();
@@ -202,6 +203,8 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       )}
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
+
+      {/* <WaitingListAuthModel /> */}
     </>
   );
 };

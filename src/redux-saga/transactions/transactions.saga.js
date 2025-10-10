@@ -335,7 +335,7 @@ function* validateAddressWorker(action) {
   } catch (error) {
     yield put(validateAddressFailure(error));
     // action?.payload?.dispatch(setOpenAuthPopup(true));
-    openWarningToaster({ message: translateLanguage('AddressValidationFailed') });
+    openWarningToaster({ message: error?.message || translateLanguage('AddressValidationFailed') });
   }
 }
 

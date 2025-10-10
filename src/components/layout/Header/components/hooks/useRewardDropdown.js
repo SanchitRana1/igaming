@@ -40,17 +40,17 @@ const useRewardDropdown = () => {
   const getTitleByType = (type) => {
     switch (type?.toLowerCase()) {
       case 'instant':
-        return 'Instant Rakeback';
+        return 'instantRakeback';
       case 'daily':
-        return 'Daily Bonus';
+        return 'dailyBonus';
       case 'weekly':
-        return 'Weekly Bonus';
+        return 'weeklyBonus';
       case 'monthly':
-        return 'Monthly Bonus';
+        return 'monthlyBonus';
       case 'daily_calender_bonus':
-        return 'Daily Calender Bonus';
+        return 'dailyCalendarBonus';
       default:
-        return 'Daily Bonus';
+        return 'dailyBonus';
     }
   };
 

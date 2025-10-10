@@ -275,6 +275,117 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  '.waiting-list-register-form-box': {
+    '.heading-box': {
+      width: '100%',
+      margin: theme.spacing(1.25, 0),
+
+      '.label-text': {
+        width: 'fit-content',
+        backgroundColor: theme.palette.primary.main,
+        borderRadius: theme.spacing(0.25),
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 600,
+        lineHeight: 1.5,
+        padding: theme.spacing(0.375, 0.75),
+        marginBottom: theme.spacing(0.5),
+      },
+
+      '.heading-text': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(1.25),
+        fontWeight: 700,
+        lineHeight: 1.5,
+      },
+
+      '.sub-heading-text': {
+        color: theme.palette.secondary.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 500,
+        lineHeight: 1.5,
+      },
+    },
+  },
+
+  '.waiting-list-joined-box': {
+    '.heading-box': {
+      width: '100%',
+      margin: theme.spacing(1.25, 0),
+
+      '.heading-text': {
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(1.25),
+        fontWeight: 700,
+        lineHeight: 1.5,
+        textAlign: 'center',
+        marginBottom: theme.spacing(0.5),
+      },
+
+      '.sub-heading-text': {
+        color: theme.palette.secondary.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 500,
+        lineHeight: 1.5,
+        textAlign: 'center',
+      },
+    },
+
+    '.waiting-list-numbers-wrap': {
+      width: '100%',
+      maxWidth: theme.spacing(27.625),
+      backgroundColor: theme.palette.tertiary.main,
+      borderRadius: theme.spacing(0.25),
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'flex-start',
+      padding: theme.spacing(1, 0),
+      margin: `${theme.spacing(2.625)} auto ${theme.spacing(4)}`,
+
+      '.waiting-list-numbers-box': {
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexDirection: 'column',
+        gap: theme.spacing(0.625),
+        padding: theme.spacing(0.313, 1),
+
+        '.number-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 400,
+          lineHeight: 1.5,
+          textAlign: 'center',
+        },
+
+        '.number-name-text': {
+          color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 400,
+          lineHeight: 1.5,
+          textAlign: 'center',
+        },
+      },
+    },
+
+    '.waiting-list-social-box': {
+      width: '100%',
+      maxWidth: theme.spacing(17.25),
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: theme.spacing(0.5),
+      margin: `${theme.spacing(1.5)} auto ${theme.spacing(0)}`,
+
+      '.icon-default-btn': {
+        svg: {
+          fill: `${theme.palette.secondary.main} !important`,
+        },
+      },
+    },
+  },
+
   '.auth-welcome-box': {
     '.text-box': {
       textAlign: 'center',

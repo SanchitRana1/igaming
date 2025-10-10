@@ -70,8 +70,6 @@ const Matches = ({ matches = [], filterType, isLive }) => {
                     }
                     accordionContent={
                       <Match
-                        t={t}
-                        i18n={i18n}
                         filterType={filterType}
                         handleLoadMoreClick={() => {
                           handleMoreMatchesClick(match?.tournamentId);

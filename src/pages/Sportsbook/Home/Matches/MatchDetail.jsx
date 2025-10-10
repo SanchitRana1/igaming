@@ -41,7 +41,7 @@ const MatchDetail = ({
     const now = dayjs();
     const match = dayjs(matchDate);
     const base = match.format('MMM DD, hh:mm A');
-    return match.isAfter(now) ? `${base} (${match.fromNow()})` : base;
+    return match.isAfter(now) ? `${base} (${match?.fromNow})` : base;
   }, [matchDate]);
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const min = matchTime ? matchTime.split(':')[0] : '';
