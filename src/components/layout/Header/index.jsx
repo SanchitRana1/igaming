@@ -25,7 +25,7 @@ import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoB
 import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
-import WaitingListAuthModel from './components/WaitingListAuthModel';
+// import WaitingListAuthModel from './components/WaitingListAuthModel';
 import HeaderWrapper from './style';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
@@ -204,7 +204,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
 
-      <WaitingListAuthModel />
+      {/* <WaitingListAuthModel /> */}
     </>
   );
 };
