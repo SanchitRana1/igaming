@@ -20,6 +20,13 @@ const useSignupHook = () => {
   });
   const [success, setSuccess] = useState({ isRegistered: false });
 
+  // Set default modal to 'Register' if modalContent is empty
+  useEffect(() => {
+    if (!modalContent) {
+      dispatch(setModalContent('Register'));
+    }
+  }, []);
+
   const encodePassword = (password) => {
     if (typeof window !== 'undefined') {
       return btoa(password);
@@ -44,6 +51,7 @@ const useSignupHook = () => {
       resolveErrorFirst: false,
       isCaptchaNotValidated: false,
     }));
+
     const payload = {
       ...values,
       ...(btag ? { btag } : {}),
@@ -75,6 +83,7 @@ const useSignupHook = () => {
 
   useEffect(() => {
     if (!signupData) return;
+
     setError((prevError) => ({
       ...prevError,
       userNameExist: signupData?.message === 'Username already exist',
@@ -85,6 +94,7 @@ const useSignupHook = () => {
         (signupData?.message.includes('exist') || signupData?.message.includes('failed'))
       ),
     }));
+
     setSuccess((prevSuccess) => {
       if (!prevSuccess.isRegistered && signupData.isUserSignup) {
         return { ...prevSuccess, isRegistered: true };
