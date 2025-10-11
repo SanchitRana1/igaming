@@ -119,7 +119,7 @@ const Landing = () => {
           <Box className="landing-wrap">
             <LandingBannerSection
               titleText={landingBannerContent.titleText}
-              btnText={landingBannerContent.btnText}
+              // btnText={landingBannerContent.btnText}
               imgSrcCasino={landingBannerContent.imgSrcCasino}
               casinoIcon={landingBannerContent.casinoIcon}
               casinoText={landingBannerContent.casinoText}

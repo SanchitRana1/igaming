@@ -51,7 +51,7 @@ const LandingBannerSection = (props) => {
                   </Typography>
                 )}
 
-                {isButtonVisible && <CustomButton buttonType="primary">{btnText}</CustomButton>}
+                {isButtonVisible && btnText && <CustomButton buttonType="primary">{btnText}</CustomButton>}
 
                 {isButtonVisible && (
                   <Box className="social-signup-wrap">
