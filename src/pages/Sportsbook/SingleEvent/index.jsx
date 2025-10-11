@@ -23,7 +23,7 @@ const SingleEvent = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [isInitialLoad, setIsInitialLoad] = useState(true);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const urlParams = new URLSearchParams(window.location.search);
   const matchId = urlParams.get('matchId');
   const isLive = urlParams.get('isLive');
@@ -32,6 +32,7 @@ const SingleEvent = () => {
   const sportsBetsLoading = useSelector((state) => state?.sportsbook?.sportsBets?.loading);
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
+  const allSports = useSelector((state) => state?.sportsbook?.sport?.allSports);
   const isPageFullyLoaded =
     !singleEventLoading &&
     !sportsBetsLoading &&
@@ -39,6 +40,7 @@ const SingleEvent = () => {
     singleEvent &&
     Object.keys(singleEventMarket || {}).length > 0;
 
+  const sportInfo = allSports.find((sport) => sport.sportId === singleEvent?.sportId);
   useEffect(() => {
     if (!matchId) {
       navigate('/sportsbook');
@@ -92,11 +94,15 @@ const SingleEvent = () => {
           <ArrowLeftIcon />
         </CustomButtonIcon>
         <CustomBreadcrumbs
-          maxItems={3}
+          maxItems={4}
           items={[
             { label: t('home'), href: '/' },
             { label: t('Sportsbook'), href: '/sportsbook' },
-            { label: t('Market'), href: '/sportsbook' },
+            {
+              label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || t('Market'),
+              href: `/sportsbook/${singleEvent?.sportId || ''}`,
+            },
+            { label: singleEvent?.tournaments?.tournamentName?.[i18n.language] || t('Match') },
           ]}
         />
       </BackButtonWrapper>
