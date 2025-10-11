@@ -405,6 +405,8 @@ const en = {
   language: 'Language',
   english: 'English',
   portuguese: 'Portuguese',
+  spanish: 'Spanish',
+  polish: 'Polish',
 
   // Chat and messaging
   rules: 'Rules',

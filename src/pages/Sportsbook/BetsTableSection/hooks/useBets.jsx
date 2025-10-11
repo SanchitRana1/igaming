@@ -104,7 +104,7 @@ const useBets = ({ betData }) => {
                         : bet?.isMultiple
                           ? '/assets/images/svg-images/connection.svg'
                           : bet?.fullData?.Bets?.[0]?.Sport?.iconUrl ||
-                            '/assets/images/stock-images/table-game-thumbanil.png'
+                            '/assets/images/svg-images/table-game-thumbanil.svg'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                   />

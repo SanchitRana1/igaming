@@ -177,7 +177,7 @@ const useLeaderboard = ({ leaderboardData }) => {
                     src={
                       el?.mapTo === 'user'
                         ? player?.vip_image_url
-                        : '/assets/images/stock-images/table-game-thumbanil.png'
+                        : '/assets/images/svg-images/table-game-thumbanil.svg'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                     // style={{ width: '85%', height: '85%' }} // to be edited

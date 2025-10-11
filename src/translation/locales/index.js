@@ -1,8 +1,10 @@
 import en from './en';
-import pt from './pt';
+import pl from './pl';
+import es from './es';
 
 const lanugages = {
   en: { translation: en },
-  pt: { translation: pt },
+  pl: { translation: pl },
+  es: { translation: es },
 };
 export default lanugages;

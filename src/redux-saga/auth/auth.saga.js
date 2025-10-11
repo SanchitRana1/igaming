@@ -68,6 +68,8 @@ import Phantom from './phantom.utils';
 import { translateLanguage } from '../../translation';
 import { navigateTo, setIsChatBoxOpen } from '../UI/UI.redux';
 import { clearOdds, setOpenBetSlip } from '../sportsbook/betslip/betslip.redux';
+import { resetAffiliateState } from '../affiliate/affiliate.redux';
+import { resetUserData } from '../user/user.redux';
 // import authenticationService from '../../services/authentication/index';
 // import Phantom from '../../services/phantom/index';
 
@@ -123,6 +125,8 @@ function* logoutWorker(action) {
       yield put(setIsChatBoxOpen(false));
       yield put(setOpenBetSlip(false));
       yield put(clearOdds());
+      yield put(resetAffiliateState());
+      yield put(resetUserData());
       yield put(logoutSuccess());
     }
   } catch (error) {

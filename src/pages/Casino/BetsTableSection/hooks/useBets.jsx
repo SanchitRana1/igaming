@@ -205,7 +205,7 @@ const useBets = ({ betData }) => {
                               bet?.thumbnailUrl?.s2 ||
                               bet?.thumbnailUrl?.s1 ||
                               bet?.thumbnailUrl ||
-                              '/assets/images/stock-images/table-game-thumbanil.png'
+                              '/assets/images/svg-images/table-game-thumbanil.svg'
                       }
                       alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                       // style={{ width: '85%', height: '85%' }} // to be edited

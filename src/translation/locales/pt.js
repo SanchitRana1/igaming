@@ -454,6 +454,8 @@ const pt = {
   language: 'Idioma',
   english: 'Inglês',
   portuguese: 'Português',
+  spanish: 'Espanhol',
+  polish: 'Polonês',
 
   // Chat and messaging
   rules: 'Regras',
