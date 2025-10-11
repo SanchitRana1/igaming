@@ -24,89 +24,91 @@ const ScoreCard = ({ matchDetails }) => {
         <Box className="score-card-wrap">
           <Box className="score-card-box">
             <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImg})` }} />
-            <TableContainer component={Paper}>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>
-                      <Stack direction="row">
-                        {matchDetails?.currentState === 'Not started'
-                          ? dayjs.utc(matchDetails?.matchDate).local().format('hh:mm A MM/DD/YYYY')
-                          : matchDetails?.currentState}
-                      </Stack>
-                    </TableCell>
-                    {periods?.map((info, index) => (
-                      <TableCell key={index}>
+            {matchDetails && (
+              <TableContainer component={Paper}>
+                <Table>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>
                         <Stack direction="row">
-                          {(info?.matchStatusCode?.en || info?.matchStatusCode || '').split(' ')[0]}
+                          {matchDetails?.currentState === 'Not started'
+                            ? dayjs.utc(matchDetails?.matchDate).local().format('hh:mm A MM/DD/YYYY')
+                            : matchDetails?.currentState}
                         </Stack>
                       </TableCell>
-                    ))}
-                    {parsedScore?.ft && (
+                      {periods?.map((info, index) => (
+                        <TableCell key={index}>
+                          <Stack direction="row">
+                            {(info?.matchStatusCode?.en || info?.matchStatusCode || '').split(' ')[0]}
+                          </Stack>
+                        </TableCell>
+                      ))}
+                      {parsedScore?.ft && (
+                        <TableCell>
+                          <Stack direction="row">Final</Stack>
+                        </TableCell>
+                      )}
+                      {!parsedScore && (
+                        <TableCell>
+                          <Stack direction="row">Final</Stack>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    <TableRow>
                       <TableCell>
-                        <Stack direction="row">Final</Stack>
+                        <Stack direction="row">{homeTeamName}</Stack>
                       </TableCell>
-                    )}
-                    {!parsedScore && (
-                      <TableCell>
-                        <Stack direction="row">Final</Stack>
-                      </TableCell>
-                    )}
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Stack direction="row">{homeTeamName}</Stack>
-                    </TableCell>
-                    {periods.map((period, idx) => (
-                      <TableCell key={idx}>
-                        <Stack direction="row">{period.homeScore}</Stack>
-                      </TableCell>
-                    ))}
-                    {parsedScore?.ft && (
-                      <TableCell>
-                        <Stack direction="row" className="highlighted-score">
-                          {parsedScore.ft.split(':')[0]}
-                        </Stack>
-                      </TableCell>
-                    )}
-                    {!parsedScore && (
-                      <TableCell>
-                        <Stack direction="row" className="highlighted-score">
-                          -
-                        </Stack>
-                      </TableCell>
-                    )}
-                  </TableRow>
+                      {periods.map((period, idx) => (
+                        <TableCell key={idx}>
+                          <Stack direction="row">{period.homeScore}</Stack>
+                        </TableCell>
+                      ))}
+                      {parsedScore?.ft && (
+                        <TableCell>
+                          <Stack direction="row" className="highlighted-score">
+                            {parsedScore.ft.split(':')[0]}
+                          </Stack>
+                        </TableCell>
+                      )}
+                      {!parsedScore && (
+                        <TableCell>
+                          <Stack direction="row" className="highlighted-score">
+                            -
+                          </Stack>
+                        </TableCell>
+                      )}
+                    </TableRow>
 
-                  <TableRow>
-                    <TableCell>
-                      <Stack direction="row">{awayTeamName}</Stack>
-                    </TableCell>
-                    {periods.map((period, idx) => (
-                      <TableCell key={idx}>
-                        <Stack direction="row">{period.awayScore}</Stack>
-                      </TableCell>
-                    ))}
-                    {parsedScore?.ft && (
+                    <TableRow>
                       <TableCell>
-                        <Stack direction="row" className="highlighted-score">
-                          {parsedScore.ft.split(':')[1]}
-                        </Stack>
+                        <Stack direction="row">{awayTeamName}</Stack>
                       </TableCell>
-                    )}
-                    {!parsedScore && (
-                      <TableCell>
-                        <Stack direction="row" className="highlighted-score">
-                          -
-                        </Stack>
-                      </TableCell>
-                    )}
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </TableContainer>
+                      {periods.map((period, idx) => (
+                        <TableCell key={idx}>
+                          <Stack direction="row">{period.awayScore}</Stack>
+                        </TableCell>
+                      ))}
+                      {parsedScore?.ft && (
+                        <TableCell>
+                          <Stack direction="row" className="highlighted-score">
+                            {parsedScore.ft.split(':')[1]}
+                          </Stack>
+                        </TableCell>
+                      )}
+                      {!parsedScore && (
+                        <TableCell>
+                          <Stack direction="row" className="highlighted-score">
+                            -
+                          </Stack>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
           </Box>
         </Box>
       </Box>

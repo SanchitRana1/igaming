@@ -18,6 +18,7 @@ import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomB
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
 import BetsTableSection from '../BetsTableSection';
+import { liveTrackerSports } from '../shared/sportsConfig';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();
@@ -56,7 +57,7 @@ const SingleEvent = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
   useEffect(() => {
-    if (singleEvent?.matchId && !marketLoading && Object.keys(singleEventMarket || {}).length === 0) {
+    if (singleEvent?.matchId && !marketLoading) {
       const isLiveMatch = singleEvent.status === '1';
       dispatch(
         getSingleEventMarketStart({
@@ -71,7 +72,7 @@ const SingleEvent = () => {
       );
       dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
     }
-  }, [singleEvent, marketLoading, singleEventMarket, dispatch]);
+  }, [singleEvent]);
 
   useEffect(() => {
     if (isPageFullyLoaded && isInitialLoad) {
@@ -107,7 +108,7 @@ const SingleEvent = () => {
         />
       </BackButtonWrapper>
       <TrackerHolderWrapper className="tracker-holder-wrapper">
-        <Tracker />
+        {liveTrackerSports.includes(singleEvent?.sportId) && <Tracker />}
         <SingleEventWrapper className="single-event-wrapper">
           <Box className="single-event-page-wrap">
             <Box className="single-event-section">
