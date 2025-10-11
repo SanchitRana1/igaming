@@ -71,7 +71,7 @@ const WithDrawFiat = () => {
           <Formik
             initialValues={initialValues}
             enableReinitialize
-            validationSchema={depositFiatvalidationSchema}
+            validationSchema={depositFiatvalidationSchema(t)}
             onSubmit={handleSubmit}
           >
             {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
