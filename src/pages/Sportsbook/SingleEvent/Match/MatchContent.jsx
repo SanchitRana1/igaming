@@ -18,6 +18,7 @@ import {
 import { singleEventdisableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import ScoreCard from '../../../../components/Common_Sections/ScoreCardSection';
+import { liveTrackerSports } from '../../shared/sportsConfig';
 
 const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMarketLoad = false }) => {
   const { t, i18n } = useTranslation();
@@ -168,43 +169,44 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
             return { markets, marketIds: Ids };
           });
         }
+        // if (!type) {
+        setMatchDetails((currentMatchDetails) => {
+          let dataUpdated = false;
+          const matchData = { ...currentMatchDetails };
 
-        if (!type) {
-          setMatchDetails((currentMatchDetails) => {
-            let dataUpdated = false;
-            const matchData = { ...currentMatchDetails };
+          if (BetStatus || BetStatus === 0) {
+            matchData.betStatus = BetStatus;
+            dataUpdated = true;
+          }
+          if (currentState) {
+            matchData.currentState = currentState;
+            dataUpdated = true;
+          }
+          if (typeof isMatchLive === 'boolean') {
+            matchData.isLive = isMatchLive;
+            dataUpdated = true;
+          }
+          if (matchTime) {
+            matchData.matchTime = matchTime;
+            dataUpdated = true;
+          }
 
-            if (BetStatus || BetStatus === 0) {
-              matchData.betStatus = BetStatus;
-              dataUpdated = true;
-            }
-            if (currentState) {
-              matchData.currentState = currentState;
-              dataUpdated = true;
-            }
-            if (typeof isMatchLive === 'boolean') {
-              matchData.isLive = isMatchLive;
-              dataUpdated = true;
-            }
-            if (matchTime) {
-              matchData.matchTime = matchTime;
-              dataUpdated = true;
-            }
-            if (score) {
-              matchData.score = score;
-              dataUpdated = true;
-            }
-            if (totalMarket) {
-              matchData.totalMarket = totalMarket;
-              dataUpdated = true;
-            }
-            if (matchScoreResult) {
-              matchData.matchScoreResult = matchScoreResult;
-              dataUpdated = true;
-            }
-            return dataUpdated ? matchData : currentMatchDetails;
-          });
-        }
+          if (score) {
+            // console.log('Score Update:', score);
+            matchData.score = score;
+            dataUpdated = true;
+          }
+          if (totalMarket) {
+            matchData.totalMarket = totalMarket;
+            dataUpdated = true;
+          }
+          if (matchScoreResult) {
+            matchData.matchScoreResult = matchScoreResult;
+            dataUpdated = true;
+          }
+          return dataUpdated ? matchData : currentMatchDetails;
+        });
+        // }
       }
     },
     [dispatch, singleEvent]
@@ -335,6 +337,8 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
   return matchDetails?.currentState !== 'ended' ? (
     <>
       {!isMobile && <ScoreCard matchDetails={matchDetails} />}
+      {isMobile && !liveTrackerSports.includes(singleEvent?.sportId) && <ScoreCard matchDetails={matchDetails} />}
+
       <CustomTabs
         tabs={linkGamesTab}
         tabPanels={linkGamesTabPanel}

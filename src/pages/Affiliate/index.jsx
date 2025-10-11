@@ -12,7 +12,11 @@ import EarningsTabContent from './components/AffiliateTabContent/EarningsTabCont
 import CreateCampaignModal from './components/CreateCampaignModal/CreateCampaignModal';
 import useAffiliate from './hooks/useAffiliate';
 import AffiliateWrapper from './style';
-import { fetchCampaignsStart, fetchAffiliateDetailsStart } from '../../redux-saga/affiliate/affiliate.redux';
+import {
+  fetchCampaignsStart,
+  fetchAffiliateDetailsStart,
+  fetchEarningsStart,
+} from '../../redux-saga/affiliate/affiliate.redux';
 
 const Affiliate = () => {
   const { t } = useTranslation();
@@ -61,6 +65,12 @@ const Affiliate = () => {
   useEffect(() => {
     if ((activeTab === 0 || activeTab === null) && isLoggedIn) {
       dispatch(fetchAffiliateDetailsStart());
+    }
+  }, [activeTab, dispatch, isLoggedIn]);
+
+  useEffect(() => {
+    if (activeTab === 3 && isLoggedIn) {
+      dispatch(fetchEarningsStart());
     }
   }, [activeTab, dispatch, isLoggedIn]);
 

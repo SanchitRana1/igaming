@@ -86,3 +86,11 @@ export const getAffiliateDetailsService = () =>
       cache: false,
     },
   });
+
+export const getEarningsService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-earning', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });

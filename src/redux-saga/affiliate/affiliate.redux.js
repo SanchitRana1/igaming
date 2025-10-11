@@ -35,6 +35,10 @@ const initialState = {
   fetchAffiliateDetailsSuccess: false,
   fetchAffiliateDetailsError: false,
   affiliateDetails: null,
+  fetchEarningsLoading: false,
+  fetchEarningsSuccess: false,
+  fetchEarningsError: false,
+  earnings: null,
 };
 
 const affiliateSlice = createSlice({
@@ -183,6 +187,23 @@ const affiliateSlice = createSlice({
       state.fetchAffiliateDetailsSuccess = false;
       state.fetchAffiliateDetailsError = true;
     },
+    fetchEarningsStart: (state) => {
+      state.fetchEarningsLoading = true;
+      state.fetchEarningsSuccess = false;
+      state.fetchEarningsError = false;
+    },
+    fetchEarningsSuccess: (state, action) => {
+      state.earnings = action?.payload || null;
+      state.fetchEarningsLoading = false;
+      state.fetchEarningsSuccess = true;
+      state.fetchEarningsError = false;
+    },
+    fetchEarningsFailure: (state) => {
+      state.earnings = initialState.earnings;
+      state.fetchEarningsLoading = false;
+      state.fetchEarningsSuccess = false;
+      state.fetchEarningsError = true;
+    },
     resetAffiliateState: () => initialState,
   },
 });
@@ -215,6 +236,9 @@ export const {
   fetchAffiliateDetailsStart,
   fetchAffiliateDetailsSuccess,
   fetchAffiliateDetailsFailure,
+  fetchEarningsStart,
+  fetchEarningsSuccess,
+  fetchEarningsFailure,
   resetAffiliateState,
 } = affiliateSlice.actions;
 

@@ -98,10 +98,20 @@ export const languageList = (t) => [
     text: t('english'),
     value: 'EN',
   },
+  // {
+  //   icon: <img src={FlagBrazil} alt="Flag" />,
+  //   text: t('portuguese'),
+  //   value: 'PT',
+  // },
   {
     icon: <img src={FlagBrazil} alt="Flag" />,
-    text: t('portuguese'),
-    value: 'PT',
+    text: t('spanish'),
+    value: 'ES',
+  },
+  {
+    icon: <img src={FlagBrazil} alt="Flag" />,
+    text: t('polish'),
+    value: 'PL',
   },
 ];
 

@@ -4,7 +4,7 @@ import { translateLanguage } from '../../../translation';
 const imgPath = '/assets/images/stock-images/';
 const svgPath = '/assets/images/svg-images/';
 
-const getAffiliatePageTextContent = (affiliateDetails = null) => {
+const getAffiliatePageTextContent = (affiliateDetails = null, earnings = null) => {
   const t = translateLanguage;
   return {
     affiliateBannerContent: {
@@ -129,15 +129,17 @@ const getAffiliatePageTextContent = (affiliateDetails = null) => {
     affiliateEarningsClaimedContent: [
       {
         labelText: t('totalClaimed'),
-        text: '0.00 USD', // This field is not provided in the API response
+        text:
+          earnings?.totalClaimedEarning !== undefined ? `${earnings.totalClaimedEarning.toFixed(2)} USD` : '0.00 USD',
         icon: `${imgPath}earnings-claimed-wallet-img.webp`,
         btnText: '',
       },
       {
         labelText: t('claimableEarnings'),
-        text: affiliateDetails?.data?.totalReferralEarning
-          ? `${affiliateDetails.data.totalReferralEarning.toFixed(2)} USD`
-          : '0.00 USD',
+        text:
+          earnings?.totalClaimableEarning !== undefined
+            ? `${earnings.totalClaimableEarning.toFixed(2)} USD`
+            : '0.00 USD',
         icon: `${imgPath}earnings-claimed-money-img.webp`,
         btnText: t('claimAffiliate'),
       },

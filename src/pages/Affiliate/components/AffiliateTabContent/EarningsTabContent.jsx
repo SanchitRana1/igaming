@@ -1,24 +1,16 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Box, Typography } from '@mui/material';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { getAffiliatePageTextContent } from '../../constant';
 import AffiliateTabContentWrapper from './style';
-import { fetchAffiliateDetailsStart } from '../../../../redux-saga/affiliate/affiliate.redux';
 
 const EarningsTabContent = ({ columns }) => {
-  const dispatch = useDispatch();
   const affiliateDetails = useSelector((state) => state.affiliate?.affiliateDetails);
-  const isLoggedIn = useSelector((state) => state.user?.isLoggedIn);
+  const earnings = useSelector((state) => state.affiliate?.earnings);
 
-  const currentContent = getAffiliatePageTextContent(affiliateDetails);
-
-  useEffect(() => {
-    if (isLoggedIn) {
-      dispatch(fetchAffiliateDetailsStart());
-    }
-  }, [dispatch, isLoggedIn]);
+  const currentContent = getAffiliatePageTextContent(affiliateDetails, earnings);
 
   const mockAffiliateData = [
     {

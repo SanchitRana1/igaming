@@ -369,6 +369,7 @@ export const isOddActive = (bets = [], odd = null, isLive = false) => {
   }
   return isActive;
 };
+console.log('🚀 ~ isOddActive ~ isOddActive:', isOddActive());
 
 export const oddConvertor = (format, odd) => {
   const ERROR_SIGN = '-';
