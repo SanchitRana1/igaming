@@ -19,7 +19,8 @@ import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const SportEvent = () => {
   const dispatch = useDispatch();
-  const { sportId, tournamentId } = useParams();
+  const { sportId, tournamentId, countryId } = useParams();
+  console.log('🚀 ~ SportEvent ~ useParams:', useParams());
   const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport);
   const { tournaments } = useSelector((state) => state.sportsbook.tournament);
   const { i18n } = useTranslation();
@@ -31,7 +32,7 @@ const SportEvent = () => {
   const sportInfo = allSports.find((sport) => sport.sportId === sportId);
   const tournamentName = useMemo(
     () => tournaments?.[0]?.tournaments?.tournamentName?.[i18n.language] || '',
-    [tournaments, tournamentId, i18n.language]
+    [tournaments, tournamentId, countryId, i18n.language]
   );
 
   const filterList = useMemo(
@@ -93,26 +94,38 @@ const SportEvent = () => {
                 <ThreeDotLoader size={32} />
               </Box>
             ) : sportsEvents?.length > 0 ? (
-              sportsEvents.map((event, idx) => (
-                <Matches
-                  key={event.id || idx}
-                  matches={event}
-                  tab={cat.id}
-                  handleTournaments={handleTournaments}
-                  sportId={sportId}
-                />
-              ))
+              sportsEvents
+                .filter((event) => (countryId ? event.countryId === countryId : event))
+                .map((event, idx) => (
+                  <Matches
+                    key={event.id || idx}
+                    matches={event}
+                    tab={cat.id}
+                    handleTournaments={handleTournaments}
+                    sportId={sportId}
+                  />
+                ))
             ) : (
               <DataNotFound label="No Matches Found" />
             )}
           </Box>
         ),
       })),
-    [filterList, sportsEvents, isSportEventLoading, selectedCategory, tournamentId]
+    [filterList, sportsEvents, isSportEventLoading, selectedCategory, tournamentId, countryId]
   );
 
   const handleCategoryChange = (_, value) => {
     setSelectedCategory(value);
+  };
+
+  const handleBackButton = () => {
+    if (countryId) {
+      navigate(`/sportsbook/${sportId}/${tournamentId}`);
+    } else if (tournamentId) {
+      navigate(`/sportsbook/${sportId}`);
+    } else {
+      navigate('/sportsbook');
+    }
   };
 
   return (
@@ -121,11 +134,11 @@ const SportEvent = () => {
         <Box className="sportsbook-odds-wrap">
           <Box className="sportsbook-odds-box">
             <BackButtonWrapper className="back-btn-wrapper">
-              <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+              <CustomButtonIcon buttonType="tertiary" onClick={handleBackButton}>
                 <ArrowLeftIcon />
               </CustomButtonIcon>
               <CustomBreadcrumbs
-                maxItems={3}
+                maxItems={5}
                 items={[
                   { label: 'Home', href: '/' },
                   { label: 'Sportsbook', href: '/sportsbook' },
@@ -133,10 +146,18 @@ const SportEvent = () => {
                     label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || 'Sport',
                     href: `/sportsbook/${sportId}`,
                   },
+                  ...(countryId
+                    ? [
+                        {
+                          label: sportsEvents?.[0]?.countryName?.[i18n.language] || sportsEvents?.[0]?.countryName?.en,
+                        },
+                      ]
+                    : []),
                   ...(tournamentId
                     ? [
                         {
                           label: tournamentName || 'Tournament',
+                          href: `/sportsbook/${sportId}/${tournamentId} `,
                         },
                       ]
                     : []),
@@ -147,7 +168,7 @@ const SportEvent = () => {
             {/* put condition for mobile */}
             {!isMobile && <ScoreCard />}
 
-            {tournamentId ? (
+            {tournamentId && !countryId ? (
               <Box className="tournaments-accordion-box">
                 <Tournament serchId={tournamentId} />
               </Box>

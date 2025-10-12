@@ -247,6 +247,13 @@ const routesList = [
     showFooter: false,
   },
   {
+    path: SPORT_ROUTES.SPORTSBOOK_COUNTRY,
+    component: SportsEvent,
+    isPrivate: false,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
     path: SPORT_ROUTES.PREMATCH,
     component: PrematchEvent,
     isPrivate: false,

@@ -42,6 +42,20 @@ const SingleEvent = () => {
     Object.keys(singleEventMarket || {}).length > 0;
 
   const sportInfo = allSports.find((sport) => sport.sportId === singleEvent?.sportId);
+
+  const handleBackButton = () => {
+    if (singleEvent?.country?.countryId && singleEvent?.tournaments?.tournamentId) {
+      navigate(
+        `/sportsbook/${singleEvent.sportId}/${singleEvent.tournaments.tournamentId}/${singleEvent.country.countryId}`
+      );
+    } else if (singleEvent?.tournaments?.tournamentId) {
+      navigate(`/sportsbook/${singleEvent.sportId}/${singleEvent.tournaments.tournamentId}`);
+    } else if (singleEvent?.sportId) {
+      navigate(`/sportsbook/${singleEvent.sportId}`);
+    } else {
+      navigate('/sportsbook');
+    }
+  };
   useEffect(() => {
     if (!matchId) {
       navigate('/sportsbook');
@@ -91,19 +105,46 @@ const SingleEvent = () => {
   return (
     <>
       <BackButtonWrapper className="back-btn-wrapper">
-        <CustomButtonIcon buttonType="tertiary" onClick={() => navigate(-1)}>
+        <CustomButtonIcon buttonType="tertiary" onClick={handleBackButton}>
           <ArrowLeftIcon />
         </CustomButtonIcon>
         <CustomBreadcrumbs
-          maxItems={4}
+          maxItems={6}
           items={[
             { label: t('home'), href: '/' },
-            { label: t('Sportsbook'), href: '/sportsbook' },
+            { label: 'Sportsbook', href: '/sportsbook' },
             {
               label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || t('Market'),
               href: `/sportsbook/${singleEvent?.sportId || ''}`,
             },
-            { label: singleEvent?.tournaments?.tournamentName?.[i18n.language] || t('Match') },
+            ...(singleEvent?.country?.countryId
+              ? [
+                  {
+                    label:
+                      singleEvent?.country?.countryName?.[i18n.language] ||
+                      singleEvent?.country?.countryName?.en ||
+                      t('Country'),
+                    href: `/sportsbook/${singleEvent?.sportId || ''}/${singleEvent?.country?.countryId || ''}`,
+                  },
+                ]
+              : []),
+            ...(singleEvent?.country?.countryId && singleEvent?.tournaments?.tournamentId
+              ? [
+                  {
+                    label:
+                      singleEvent?.tournaments?.tournamentName?.[i18n.language] ||
+                      singleEvent?.tournaments?.tournamentName?.en ||
+                      t('Tournament'),
+                    href: `/sportsbook/${singleEvent?.sportId || ''}/${singleEvent?.country?.countryId || ''}/${singleEvent?.tournaments?.tournamentId || ''}`,
+                  },
+                ]
+              : []),
+            {
+              label:
+                singleEvent?.teams?.length >= 2
+                  ? `${singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.en || 'Team 1'} vs ${singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.en || 'Team 2'}`
+                  : t('Match'),
+            },
           ]}
         />
       </BackButtonWrapper>
