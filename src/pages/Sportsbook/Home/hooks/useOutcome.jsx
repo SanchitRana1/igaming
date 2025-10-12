@@ -25,7 +25,14 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId
   const isActive = isOddActive(bets, outcome, isLive);
 
   const oddName = useMemo(
-    () => getOddName(teamName, getTypeEn(outcome?.type || ''), outcome?.specialBetValue, is2Column, gridView),
+    () =>
+      getOddName(
+        teamName,
+        getTypeEn(outcome?.type) || outcome?.marketOutcome?.outcomeName?.en,
+        outcome?.specialBetValue,
+        is2Column,
+        gridView
+      ),
     [i18n.language, is2Column, outcome?.specialBetValue, getTypeEn(outcome?.type), teamName, gridView]
   );
 
