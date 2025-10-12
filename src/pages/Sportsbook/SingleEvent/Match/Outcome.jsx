@@ -26,7 +26,6 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActiv
     providerMatchId,
     gridView
   );
-  console.log('Outcome Rendered', isActive);
   const prevOdd = usePrevious(Number(outcome?.odd));
   const btnRef = useRef();
   const removeTimeout = useRef();

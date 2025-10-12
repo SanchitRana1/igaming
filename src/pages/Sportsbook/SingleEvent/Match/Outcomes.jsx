@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useSelector } from 'react-redux';
 import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,8 @@ const Outcomes = ({
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const flatOutcomes = outcomes?.flat() || [];
   // Replace placeholders in outcome names
   const flatOutcomesWithNames = flatOutcomes.map((outcome) => {
@@ -134,7 +136,10 @@ const Outcomes = ({
 
   return (
     <OddsButtonWrapper className="odds-button-wrapper">
-      <Box className={`odds-btn-grid-box ${is2Column ? 'column-2' : 'column-3'}`}>
+      <Box
+        className={`odds-btn-grid-box ${is2Column ? 'column-2' : 'column-3'}`}
+        style={isMobile && !gridView ? { display: 'block' } : null}
+      >
         {/* Grid headers */}
         {gridView &&
           outcomeNames.length > 0 &&

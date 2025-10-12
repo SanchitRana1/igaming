@@ -58,10 +58,19 @@ const MarketAccordian = ({
                   buttonType="textButton"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setGridView(!gridView);
+                    setGridView(true);
                   }}
                 >
-                  {gridView ? 'All' : 'Table'}
+                  Table
+                </CustomButton>
+                <CustomButton
+                  buttonType="textButton"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setGridView(false);
+                  }}
+                >
+                  All
                 </CustomButton>
                 <ChevronDownIcon />
               </>
@@ -72,10 +81,20 @@ const MarketAccordian = ({
                   buttonType="textButton"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSliderView(!sliderView);
+                    setSliderView(true);
                   }}
                 >
-                  {sliderView ? 'All' : 'Slider'}
+                  Slider
+                </CustomButton>
+
+                <CustomButton
+                  buttonType="textButton"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSliderView(false);
+                  }}
+                >
+                  All
                 </CustomButton>
                 <ChevronDownIcon />
               </>
@@ -86,10 +105,19 @@ const MarketAccordian = ({
                   buttonType="textButton"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSelectView(!selectView);
+                    setSelectView(true);
                   }}
                 >
-                  {selectView ? 'All' : 'Select'}
+                  Select
+                </CustomButton>
+                <CustomButton
+                  buttonType="textButton"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectView(false);
+                  }}
+                >
+                  All
                 </CustomButton>
                 <ChevronDownIcon />
               </>
