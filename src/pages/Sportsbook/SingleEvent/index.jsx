@@ -19,6 +19,7 @@ import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
 import BetsTableSection from '../BetsTableSection';
 import { liveTrackerSports } from '../shared/sportsConfig';
+import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 
 const SingleEvent = () => {
   const dispatch = useDispatch();
@@ -34,6 +35,7 @@ const SingleEvent = () => {
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
   const allSports = useSelector((state) => state?.sportsbook?.sport?.allSports);
+
   const isPageFullyLoaded =
     !singleEventLoading &&
     !sportsBetsLoading &&
@@ -43,13 +45,19 @@ const SingleEvent = () => {
 
   const sportInfo = allSports.find((sport) => sport.sportId === singleEvent?.sportId);
 
+  useEffect(() => {
+    if (!allSports || allSports.length === 0) {
+      dispatch(getSportsAllStart());
+    }
+  }, [allSports, dispatch]);
+
   const handleBackButton = () => {
     if (singleEvent?.country?.countryId && singleEvent?.tournaments?.tournamentId) {
       navigate(
-        `/sportsbook/${singleEvent.sportId}/${singleEvent.tournaments.tournamentId}/${singleEvent.country.countryId}`
+        `/sportsbook/${singleEvent.sportId}/${singleEvent.country.countryId}/${singleEvent.tournaments.tournamentId}`
       );
-    } else if (singleEvent?.tournaments?.tournamentId) {
-      navigate(`/sportsbook/${singleEvent.sportId}/${singleEvent.tournaments.tournamentId}`);
+    } else if (singleEvent?.country?.countryId) {
+      navigate(`/sportsbook/${singleEvent.sportId}/${singleEvent.country.countryId}`);
     } else if (singleEvent?.sportId) {
       navigate(`/sportsbook/${singleEvent.sportId}`);
     } else {
@@ -114,7 +122,7 @@ const SingleEvent = () => {
             { label: t('home'), href: '/' },
             { label: 'Sportsbook', href: '/sportsbook' },
             {
-              label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || t('Market'),
+              label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || t('sport'),
               href: `/sportsbook/${singleEvent?.sportId || ''}`,
             },
             ...(singleEvent?.country?.countryId

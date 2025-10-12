@@ -52,7 +52,7 @@ const TournamentDropdown = (props) => {
               // onClick={() => handleCheckboxChange(tournament)}
             >
               <NavLink
-                to={`/sportsbook/${sport?.sportId}/${tournament?.tournamentId}`}
+                to={`/sportsbook/${sport?.sportId}/${tournament?.Country?.countryId}/${tournament?.tournamentId}`}
                 onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
                 className="nav-link"
               >

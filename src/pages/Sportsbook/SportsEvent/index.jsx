@@ -4,7 +4,11 @@ import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import Matches from './Matches';
-import { getSportsEventStart, getTournamentEventStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
+import {
+  getSportsAllStart,
+  getSportsEventStart,
+  getTournamentEventStart,
+} from '../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import SportsbookOddsWrapper from '../../../components/Common_Sections/SportsbookOddsSection/style';
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
@@ -20,21 +24,14 @@ import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId, countryId } = useParams();
-  console.log('🚀 ~ SportEvent ~ useParams:', useParams());
   const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport);
-  const { tournaments } = useSelector((state) => state.sportsbook.tournament);
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const sportInfo = allSports.find((sport) => sport.sportId === sportId);
-  const tournamentName = useMemo(
-    () => tournaments?.[0]?.tournaments?.tournamentName?.[i18n.language] || '',
-    [tournaments, tournamentId, countryId, i18n.language]
-  );
-
+  const sportInfo = allSports.find((sport) => String(sport.sportId) === String(sportId));
   const filterList = useMemo(
     () => [
       { id: 1, name: 'Live & Upcoming' },
@@ -43,31 +40,26 @@ const SportEvent = () => {
     ],
     [i18n.language, sportInfo]
   );
+  useEffect(() => {
+    if (!allSports || allSports.length === 0) {
+      dispatch(getSportsAllStart());
+    }
+  }, [allSports, dispatch]);
+
   const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
+
+  // 🔸 Fetch data on category or params change
   useEffect(() => {
     if (sportId) {
-      let all = true;
-      let params = {
-        all,
-        sportId,
-        isMatch: true,
-      };
+      let params = { all: true, sportId, isMatch: true };
+
       if (selectedCategory === 2) {
-        all = false;
-        params = {
-          all,
-          sportId,
-          isMatch: false,
-        };
+        params = { all: false, sportId, isMatch: false };
+      } else if (selectedCategory === 3) {
+        params = { all: false, sportId };
       }
-      if (selectedCategory === 3) {
-        all = false;
-        params = {
-          all,
-          sportId,
-        };
-      }
-      dispatch(getSportsEventStart({ ...params }));
+
+      dispatch(getSportsEventStart(params));
     }
   }, [dispatch, sportId, selectedCategory, location.key]);
 
@@ -75,14 +67,34 @@ const SportEvent = () => {
     dispatch(getTournamentEventStart({ tournamentId: id }));
   };
 
+  const filteredEvents = useMemo(() => {
+    if (!sportsEvents || sportsEvents.length === 0) return [];
+
+    if (tournamentId) {
+      return sportsEvents
+        .map((event) => ({
+          ...event,
+          Tournaments: event.Tournaments?.filter((t) => String(t.tournamentId) === String(tournamentId)),
+        }))
+        .filter((event) => event.Tournaments && event.Tournaments.length > 0);
+    }
+
+    if (countryId) {
+      return sportsEvents.filter((event) => String(event.countryId) === String(countryId));
+    }
+
+    return sportsEvents;
+  }, [sportsEvents, countryId, tournamentId]);
+
   const linkGamesTab = useMemo(
     () =>
       filterList.map((info) => ({
-        label: info?.name?.[i18n.language] || info.name || '',
+        label: info.name,
         value: info.id,
       })),
-    [filterList, i18n.language]
+    [filterList]
   );
+
   const linkGamesTabPanel = useMemo(
     () =>
       filterList.map((cat) => ({
@@ -93,40 +105,71 @@ const SportEvent = () => {
               <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
                 <ThreeDotLoader size={32} />
               </Box>
-            ) : sportsEvents?.length > 0 ? (
-              sportsEvents
-                .filter((event) => (countryId ? event.countryId === countryId : event))
-                .map((event, idx) => (
-                  <Matches
-                    key={event.id || idx}
-                    matches={event}
-                    tab={cat.id}
-                    handleTournaments={handleTournaments}
-                    sportId={sportId}
-                  />
-                ))
+            ) : filteredEvents.length > 0 ? (
+              filteredEvents.map((event, idx) => (
+                <Matches
+                  key={event.id || idx}
+                  matches={event}
+                  tab={cat.id}
+                  handleTournaments={handleTournaments}
+                  sportId={sportId}
+                />
+              ))
             ) : (
               <DataNotFound label="No Matches Found" />
             )}
           </Box>
         ),
       })),
-    [filterList, sportsEvents, isSportEventLoading, selectedCategory, tournamentId, countryId]
+    [filterList, filteredEvents, isSportEventLoading, sportId]
   );
 
-  const handleCategoryChange = (_, value) => {
-    setSelectedCategory(value);
-  };
+  const handleCategoryChange = (_, value) => setSelectedCategory(value);
 
   const handleBackButton = () => {
-    if (countryId) {
-      navigate(`/sportsbook/${sportId}/${tournamentId}`);
-    } else if (tournamentId) {
+    if (sportId && countryId && tournamentId) {
+      navigate(`/sportsbook/${sportId}/${countryId}`);
+    } else if (sportId && countryId) {
       navigate(`/sportsbook/${sportId}`);
+    } else if (sportId) {
+      navigate(`/sportsbook`);
     } else {
       navigate('/sportsbook');
     }
   };
+
+  const breadcrumbItems = useMemo(() => {
+    const items = [
+      { label: 'Home', href: '/' },
+      { label: 'Sportsbook', href: '/sportsbook' },
+      {
+        label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || 'Sport',
+        href: `/sportsbook/${sportId}`,
+      },
+    ];
+
+    if (countryId && filteredEvents[0]?.countryName) {
+      items.push({
+        label: filteredEvents[0]?.countryName?.[i18n.language] || filteredEvents[0]?.countryName?.en || 'Country',
+        href: `/sportsbook/${sportId}/${countryId}`,
+      });
+    }
+
+    if (tournamentId) {
+      const tournamentName =
+        sportsEvents
+          .flatMap((info) => info?.Tournaments || [])
+          .find((t) => String(t.tournamentId) === String(tournamentId))?.tournamentName?.[i18n.language] ||
+        'Tournament';
+
+      items.push({
+        label: tournamentName,
+        href: `/sportsbook/${sportId}/${countryId}/${tournamentId}`,
+      });
+    }
+
+    return items;
+  }, [sportInfo, sportId, countryId, tournamentId, i18n.language, filteredEvents, sportsEvents]);
 
   return (
     <SportsbookOddsWrapper className="sportsbook-odds-wrapper">
@@ -137,35 +180,9 @@ const SportEvent = () => {
               <CustomButtonIcon buttonType="tertiary" onClick={handleBackButton}>
                 <ArrowLeftIcon />
               </CustomButtonIcon>
-              <CustomBreadcrumbs
-                maxItems={5}
-                items={[
-                  { label: 'Home', href: '/' },
-                  { label: 'Sportsbook', href: '/sportsbook' },
-                  {
-                    label: sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || 'Sport',
-                    href: `/sportsbook/${sportId}`,
-                  },
-                  ...(countryId
-                    ? [
-                        {
-                          label: sportsEvents?.[0]?.countryName?.[i18n.language] || sportsEvents?.[0]?.countryName?.en,
-                        },
-                      ]
-                    : []),
-                  ...(tournamentId
-                    ? [
-                        {
-                          label: tournamentName || 'Tournament',
-                          href: `/sportsbook/${sportId}/${tournamentId} `,
-                        },
-                      ]
-                    : []),
-                ]}
-              />
+              <CustomBreadcrumbs maxItems={5} items={breadcrumbItems} />
             </BackButtonWrapper>
 
-            {/* put condition for mobile */}
             {!isMobile && <ScoreCard />}
 
             {tournamentId && !countryId ? (

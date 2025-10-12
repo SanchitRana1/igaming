@@ -31,8 +31,8 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
 
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
 
-  const handleViewAllPage = (tournamentId) => {
-    navigate(`/sportsbook/${sportId}/${tournamentId}`);
+  const handleViewAllPage = (countryId, tournament) => {
+    navigate(`/sportsbook/${sportId}/${countryId}/${tournament?.tournamentId}`);
   };
 
   const handleToggle = (panelId, tournament, shouldFetch) => {
@@ -70,7 +70,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                     <CustomButton
                       buttonType="tertiary"
                       key={tournament.tournamentId}
-                      onClick={() => handleViewAllPage(tournament.tournamentId)}
+                      onClick={() => handleViewAllPage(matches?.countryId, tournament)}
                     >
                       {tournament?.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
                     </CustomButton>
