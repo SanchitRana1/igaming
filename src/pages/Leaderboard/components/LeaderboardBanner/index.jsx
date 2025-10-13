@@ -62,26 +62,57 @@ const LeaderboardBanner = () => {
         dialogTitleContent="Leaderboard"
         customModalDialog="how-it-works-modal-dialog"
       >
-        <Typography variant="body1" className="para-text">
-          {t('leaderboardDescription')}
-        </Typography>
-        <Typography variant="body1" className="para-text">
-          <b>🎯 {t('xpRulesTitle')} </b>
-          <br />
-          <br />
-          {t('sportsBetsRule')} <br />
-          {t('slotsRule')} <br />
-          <br />
-          <b>{t('originalGamesRule')}</b>
-          <br />
-          <br />
-          {t('onePercentRule')} <br />
-          {t('twoPercentRule')} <br />
-          {t('threePercentRule')} <br />
-          {t('liveCasinoRule')} <br />
-          {t('tableGamesRule')} <br />
-          {t('gameShowsRule')}
-        </Typography>
+        <Box
+          sx={{
+            '& p': {
+              marginBottom: '0.5rem',
+              lineHeight: 1.5,
+              color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.8)`,
+            },
+            '& ul': { paddingLeft: '0.5rem', marginBottom: '0.5rem', listStyle: 'none' },
+            '& li': {
+              marginBottom: '0.1rem',
+              lineHeight: 1.5,
+              color: theme.palette.text.secondary,
+              fontWeight: 600,
+              paddingLeft: theme.spacing(1.5),
+              position: 'relative',
+            },
+            '& li::before': {
+              content: '"➤"',
+              position: 'absolute',
+              left: 0,
+              top: '0.1em',
+              color: theme.palette.secondary.main,
+              fontWeight: 700,
+            },
+            '& b': { color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.9)` },
+          }}
+        >
+          <Typography variant="body1" className="para-text" component="div">
+            <b>{t('leaderboardDescription')}</b>
+          </Typography>
+          <Typography variant="body1" className="para-text" component="div">
+            <p>
+              <b>🎯 {t('xpRulesTitle')}</b>
+            </p>
+            <ul>
+              <li>{t('sportsBetsRule')}</li>
+              <li>{t('slotsRule')}</li>
+            </ul>
+            <p>
+              <b>{t('originalGamesRule')}</b>
+            </p>
+            <ul>
+              <li>{t('onePercentRule')}</li>
+              <li>{t('twoPercentRule')}</li>
+              <li>{t('threePercentRule')}</li>
+              <li>{t('liveCasinoRule')}</li>
+              <li>{t('tableGamesRule')}</li>
+              <li>{t('gameShowsRule')}</li>
+            </ul>
+          </Typography>
+        </Box>
       </CustomModalDialog>
     </>
   );

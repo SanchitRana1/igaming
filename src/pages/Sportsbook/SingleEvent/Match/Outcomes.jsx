@@ -45,12 +45,22 @@ const Outcomes = ({
     outcomeName = outcomeName.replaceAll('{$competitor1}', competitor1);
     outcomeName = outcomeName.replaceAll('{$competitor2}', competitor2);
 
+    // return {
+    //   ...outcome,
+    //   marketOutcome: {
+    //     ...outcome.marketOutcome,
+    //     outcomeName: {
+    //       ...outcome.marketOutcome.outcomeName,
+    //       en: outcomeName,
+    //     },
+    //   },
+    // };
     return {
       ...outcome,
       marketOutcome: {
-        ...outcome.marketOutcome,
+        ...outcome?.marketOutcome,
         outcomeName: {
-          ...outcome.marketOutcome.outcomeName,
+          ...(outcome?.marketOutcome?.outcomeName || outcome?.providerOutcomeId),
           en: outcomeName,
         },
       },
@@ -94,19 +104,86 @@ const Outcomes = ({
 
   const sliderMatch = `${homeScore}:${awayScore}`;
 
-  const selectOutcomes = flatOutcomesWithNames
-    .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
-    .filter((name) => name && name.includes('/'));
+  // const selectOutcomes = flatOutcomesWithNames
+  //   .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
+  //   .filter((name) => name && name.includes('/'));
 
-  const homeOptions = [...new Set(selectOutcomes.map((val) => val.split('/')[0]))].map((val) => ({
-    value: val,
-    label: val,
-  }));
+  //   console.log("flatOutcomesWithNames",flatOutcomesWithNames[0])
 
-  const awayOptions = [...new Set(selectOutcomes.map((val) => val.split('/')[1]))].map((val) => ({
-    value: val,
-    label: val,
-  }));
+  // const homeOptions = [...new Set(selectOutcomes.map((val) => val.split('/')[0]))].map((val) => ({
+  //   value: val,
+  //   label: val,
+  // }));
+
+  // const awayOptions = [...new Set(selectOutcomes.map((val) => val.split('/')[1]))].map((val) => ({
+  //   value: val,
+  //   label: val,
+  // }));
+  // Include both formats: "0:1 0:1" or "0:1/0:1"
+  // ✅ Detect separator automatically from first outcome name
+  const firstOutcomeName = flatOutcomesWithNames[0]?.marketOutcome?.outcomeName?.en || '';
+  const separator = firstOutcomeName.includes('/') ? '/' : ' ';
+
+  // ✅ Extract all names that match the format
+  const selectOutcomes =
+    marketName === 'Halftime/fulltime'
+      ? flatOutcomesWithNames
+          .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
+          .filter((name) => name && name.includes('/'))
+      : flatOutcomesWithNames
+          .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
+          .filter((name) => name && name.includes(separator));
+
+  // ✅ Team names (localized fallback)
+  const homeTeam = teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || 'Home';
+  const awayTeam = teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || 'Away';
+
+  // options for select
+  const transformedOptions = selectOutcomes.map((val) => {
+    // special case for draw 4+
+    if (val === '4+ 4+') {
+      return { value: val, label: 'Draw 4+' };
+    }
+    // detect separator automatically
+    const sep = val.includes('/') ? '/' : ' ';
+    const [first] = val.split(sep);
+    // parse home/away numbers, treat "4+" as 4 for comparison
+    const parseNum = (str) => (str === '4+' ? 4 : Number(str));
+    const [hNum, aNum] = first.split(':').map(parseNum);
+
+    let label = '';
+    if (hNum > aNum) label = `${homeTeam} ${first}`;
+    else if (hNum < aNum) label = `${awayTeam} ${first}`;
+    else label = `Draw ${first}`;
+
+    return { value: first, label };
+  });
+
+  // remove duplicates
+  const seen = new Set();
+  const options = transformedOptions.filter((opt) => {
+    if (seen.has(opt.label)) return false;
+    seen.add(opt.label);
+    return true;
+  });
+
+  // home options for select dropdown
+  const homeOptions =
+    marketName === 'Halftime/fulltime'
+      ? [...new Set(selectOutcomes.map((val) => val.split('/')[0]))].map((val) => ({
+          value: val,
+          label: val,
+        }))
+      : options;
+
+  // away options for select dropdown
+  const awayOptions =
+    marketName === 'Halftime/fulltime'
+      ? [...new Set(selectOutcomes.map((val) => val.split('/')[1]))].map((val) => ({
+          value: val,
+          label: val,
+        }))
+      : options;
 
   // After defining homeOptions and awayOptions
   const [homeSelect, setHomeSelect] = useState(homeOptions[0]?.value || '');
@@ -115,13 +192,23 @@ const Outcomes = ({
   const handleHomeSelect = (e) => setHomeSelect(e.target.value);
   const handleAwaySelect = (e) => setAwaySelect(e.target.value);
 
-  const selectMatch = homeSelect && awaySelect ? `${homeSelect}/${awaySelect}` : '';
+  // select value for home and away dropdowns
+  const selectMatch =
+    homeSelect && awaySelect
+      ? marketName === 'Halftime/fulltime'
+        ? `${homeSelect}/${awaySelect}` // space-separated for Halftime/Fulltime
+        : `${homeSelect} ${awaySelect}` // slash-separated for other markets
+      : '';
 
   // ✅ Filtering outcomes: Slider and Dropdown use separate variables
   const filteredOutcomes =
-    ['Correct score', 'Halftime/fulltime', '1st half - correct score', '2nd half - correct score'].includes(
-      marketName
-    ) &&
+    [
+      'Correct score',
+      'Halftime/fulltime',
+      '1st half - correct score',
+      '2nd half - correct score',
+      'Halftime/fulltime correct score',
+    ].includes(marketName) &&
     ((selectView && selectMatch) || (sliderView && sliderMatch))
       ? flatOutcomesWithNames.filter(
           (outcome) =>

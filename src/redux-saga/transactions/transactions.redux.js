@@ -237,6 +237,19 @@ const transactionSlice = createSlice({
       state.isWithdrawalAmountConvetedLoading = false;
       state.WithdrawalAmountConveted = null;
     },
+
+    getBonusTransactionStart: (state) => {
+      state.userTransactionLoading = true;
+      state.userTransactionData = null;
+    },
+    getBonusTransactionSuccess: (state, action) => {
+      state.userTransactionLoading = false;
+      state.userTransactionData = action.payload;
+    },
+    getBonusTransactionFailure: (state) => {
+      state.userTransactionLoading = false;
+      state.userTransactionData = null;
+    },
   },
 });
 export const {
@@ -293,6 +306,9 @@ export const {
   getWithdrawalAmountConvetedStart,
   getWithdrawalAmountConvetedSuccess,
   getWithdrawalAmountConvetedFailure,
+  getBonusTransactionStart,
+  getBonusTransactionSuccess,
+  getBonusTransactionFailure,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

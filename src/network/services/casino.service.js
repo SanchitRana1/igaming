@@ -76,6 +76,12 @@ export const getSportsbookTransaction = (data) =>
     server: microServices.SERVICE_URL_1,
   });
 
+export const getBonusTransaction = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/bonus/bonusTransactions', data, {
+    params: data,
+    server: microServices.SERVICE_URL_1,
+  });
+
 export const getCasinoProviderService = () =>
   axiosInstanceService(METHOD_TYPES.get, '/casino/provider', {
     server: microServices.SERVICE_URL_1,

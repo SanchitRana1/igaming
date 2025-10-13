@@ -949,7 +949,7 @@ const en = {
   // leaderboard
   rank: 'Rank',
   xp: 'XP',
-  howItWorks: 'How it',
+  howItWorks: 'How it Works',
   betskiRush: 'Betski XP Rush - Climb the Rank for the Token Drop!',
   leaderboardDescription:
     'Climb the Betski Leaderboard by earning XP every time you play! XP depends on game type and bet size.',

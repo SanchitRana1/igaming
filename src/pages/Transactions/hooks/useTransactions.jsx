@@ -8,6 +8,7 @@ import {
   getCasinoTransactionStart,
   getUserTransactionStart,
   getSportsbookTransactionStart,
+  getBonusTransactionStart,
 } from '@reduxSaga/transactions/transactions.redux';
 import { bonusOptionList, casinoOptionList, depositOptionList, sportsbookOptionList } from '../constant';
 
@@ -93,7 +94,6 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
   const renderTransactionTypeList = useMemo(() => {
     setTransactionType('all');
     let transactionTypeOption = [];
-    console.log('activeTab', activeTab);
     if (activeTab === 2) transactionTypeOption = [...sportsbookOptionList];
     if (activeTab === 3 || activeTab === 4) transactionTypeOption = [...depositOptionList];
     if (activeTab === 'casino') transactionTypeOption = [...casinoOptionList];
@@ -131,6 +131,16 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
           limit: numberOfRecords,
           page,
           status: transactionType !== 'all' ? transactionType : '',
+        })
+      );
+    } else if (activeTab === 23) {
+      dispatch(
+        getBonusTransactionStart({
+          ...formattedDates,
+          limit: numberOfRecords,
+          page,
+          // status: transactionType !== 'all' ? transactionType : '',
+          transactionType: activeTab,
         })
       );
     } else {
