@@ -74,9 +74,16 @@ import {
   getSportsbookTransactionSuccess,
   getSportsbookTransactionFailure,
   getSportsbookTransactionStart,
+  getBonusTransactionStart,
+  getBonusTransactionSuccess,
+  getBonusTransactionFailure,
 } from './transactions.redux';
 import { setOpenAuthPopup } from '../auth/auth.redux';
-import { getCasinoTransaction, getSportsbookTransaction } from '../../network/services/casino.service';
+import {
+  getBonusTransaction,
+  getCasinoTransaction,
+  getSportsbookTransaction,
+} from '../../network/services/casino.service';
 
 function* depositWorker(action) {
   try {
@@ -297,6 +304,22 @@ function* userSportsbookTransactionWorker(action) {
   }
 }
 
+function* userBonusTransactionWorker(action) {
+  try {
+    const response = yield call(getBonusTransaction, action.payload);
+
+    if (response) {
+      yield put(getBonusTransactionSuccess(response?.data));
+    } else {
+      yield put(getBonusTransactionFailure());
+      openErrorToaster({ message: 'User Bonus transaction not found' });
+    }
+  } catch (error) {
+    yield put(getBonusTransactionFailure());
+    openErrorToaster({ message: error?.message || 'User Bonus transaction not found' });
+  }
+}
+
 function* userCasinoTransactionWorker(action) {
   try {
     const response = yield call(getCasinoTransaction, action.payload);
@@ -391,6 +414,7 @@ function* transactionWatcher() {
   yield takeEvery(getUserTransactionStart.type, userTransactionWorker);
   yield takeEvery(getCasinoTransactionStart.type, userCasinoTransactionWorker);
   yield takeEvery(getSportsbookTransactionStart.type, userSportsbookTransactionWorker);
+  yield takeEvery(getBonusTransactionStart.type, userBonusTransactionWorker);
   yield takeLatest(fetchAllCurrencyStart.type, fetchAllCurrencyWorker);
   yield takeLatest(depositStart.type, depositWorker);
   yield takeLatest(depositFiatStart.type, depositFiatWorker);

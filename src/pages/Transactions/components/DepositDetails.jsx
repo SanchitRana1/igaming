@@ -47,6 +47,22 @@ const DepositDetails = ({
 }) => {
   const { t } = useTranslation();
 
+  const getTitleByType = (bonusType) => {
+    switch (bonusType?.toLowerCase()) {
+      case 'instant':
+        return t('instantRakeback');
+      case 'daily':
+        return t('dailyBonus');
+      case 'weekly':
+        return t('weeklyBonus');
+      case 'monthly':
+        return t('monthlyBonus');
+      case 'daily_calender_bonus':
+        return t('dailyCalendarBonus');
+      default:
+        return t('dailyBonus');
+    }
+  };
   return (
     <AccountContentCard title={t(type.label)}>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -132,6 +148,13 @@ const DepositDetails = ({
                             <Divider orientation="vertical" />
                           </Box>
                         )}
+                        {type.value === 23 && (
+                          <Box className="status-badge-box">
+                            <Box className="status-badge success-badge">{getTitleByType(transaction?.bonusType)}</Box>
+
+                            <Divider orientation="vertical" />
+                          </Box>
+                        )}
                         {formattedDate}
                       </>
                     }
@@ -152,6 +175,7 @@ const DepositDetails = ({
                       }
                     />
                   )}
+
                   <ListItemText
                     primary={
                       <>
