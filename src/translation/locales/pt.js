@@ -676,6 +676,7 @@ const pt = {
   totalClaimed: 'Total Reivindicado',
   claimableEarnings: 'Ganhos Disponíveis',
   claimAffiliate: 'Resgatar',
+  selectCurrencyToClaim: 'Selecione a moeda na qual deseja resgatar seus ganhos',
 
   // Overview Tab Content
   shareYourLink: 'Compartilhe Seu Link!',

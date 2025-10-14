@@ -39,6 +39,13 @@ const initialState = {
   fetchEarningsSuccess: false,
   fetchEarningsError: false,
   earnings: null,
+  fetchCryptoAmountLoading: false,
+  fetchCryptoAmountSuccess: false,
+  fetchCryptoAmountError: false,
+  cryptoAmount: null,
+  claimAffiliateEarningsLoading: false,
+  claimAffiliateEarningsSuccess: false,
+  claimAffiliateEarningsError: false,
 };
 
 const affiliateSlice = createSlice({
@@ -204,6 +211,38 @@ const affiliateSlice = createSlice({
       state.fetchEarningsSuccess = false;
       state.fetchEarningsError = true;
     },
+    fetchCryptoAmountStart: (state) => {
+      state.fetchCryptoAmountLoading = true;
+      state.fetchCryptoAmountSuccess = false;
+      state.fetchCryptoAmountError = false;
+    },
+    fetchCryptoAmountSuccess: (state, action) => {
+      state.cryptoAmount = action?.payload || null;
+      state.fetchCryptoAmountLoading = false;
+      state.fetchCryptoAmountSuccess = true;
+      state.fetchCryptoAmountError = false;
+    },
+    fetchCryptoAmountFailure: (state) => {
+      state.cryptoAmount = initialState.cryptoAmount;
+      state.fetchCryptoAmountLoading = false;
+      state.fetchCryptoAmountSuccess = false;
+      state.fetchCryptoAmountError = true;
+    },
+    claimAffiliateEarningsStart: (state) => {
+      state.claimAffiliateEarningsLoading = true;
+      state.claimAffiliateEarningsSuccess = false;
+      state.claimAffiliateEarningsError = false;
+    },
+    claimAffiliateEarningsSuccess: (state) => {
+      state.claimAffiliateEarningsLoading = false;
+      state.claimAffiliateEarningsSuccess = true;
+      state.claimAffiliateEarningsError = false;
+    },
+    claimAffiliateEarningsFailure: (state) => {
+      state.claimAffiliateEarningsLoading = false;
+      state.claimAffiliateEarningsSuccess = false;
+      state.claimAffiliateEarningsError = true;
+    },
     resetAffiliateState: () => initialState,
   },
 });
@@ -239,6 +278,12 @@ export const {
   fetchEarningsStart,
   fetchEarningsSuccess,
   fetchEarningsFailure,
+  fetchCryptoAmountStart,
+  fetchCryptoAmountSuccess,
+  fetchCryptoAmountFailure,
+  claimAffiliateEarningsStart,
+  claimAffiliateEarningsSuccess,
+  claimAffiliateEarningsFailure,
   resetAffiliateState,
 } = affiliateSlice.actions;
 

@@ -94,3 +94,23 @@ export const getEarningsService = () =>
       cache: false,
     },
   });
+
+export const getCryptoAmountService = (data) => {
+  const url = `/payment/get-crypto-amount?currencyCode=${data.currencyCode}&usdAmount=${data.usdAmount}`;
+  return axiosInstanceService(METHOD_TYPES.get, url, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+};
+
+export const claimAffiliateEarningsService = (data) => {
+  const url = `/user/claim-earning?currencyCode=${data.currencyCode}&amount=${data.amount}&currencyId=${data.currencyId}`;
+  return axiosInstanceService(METHOD_TYPES.get, url, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+};

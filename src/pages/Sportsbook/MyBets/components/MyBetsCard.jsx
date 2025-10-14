@@ -139,8 +139,15 @@ const MyBetsCard = ({
                     <CircleCheckIcon />
                   </Box>
                   <Typography variant="h5" className="winner-team-name">
-                    {bet?.homeTeam?.teamName?.[i18n?.language] || bet?.homeTeam?.teamName?.en || ''},{' '}
-                    {bet?.awayTeam?.teamName?.[i18n?.language] || bet?.awayTeam?.teamName?.en || ''}
+                    {formatMarketName(
+                      bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+                      bet?.Market?.specifier?.[0],
+                      bet?.outcome?.specialBetValue,
+                      [
+                        { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
+                        { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
+                      ]
+                    )}
                   </Typography>
 
                   <Typography variant="h5" className="winner-odds-text">

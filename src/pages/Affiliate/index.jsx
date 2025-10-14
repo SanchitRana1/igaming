@@ -17,6 +17,7 @@ import {
   fetchAffiliateDetailsStart,
   fetchEarningsStart,
 } from '../../redux-saga/affiliate/affiliate.redux';
+import useClaimEarnings from './hooks/useClaimEarnings';
 
 const Affiliate = () => {
   const { t } = useTranslation();
@@ -56,6 +57,8 @@ const Affiliate = () => {
 
   const { columns, data } = useAffiliate(referredUsersArray, activeTab);
 
+  const { columns: earningsColumns, data: earningsData } = useClaimEarnings();
+
   useEffect(() => {
     if (activeTab === 2 && isLoggedIn) {
       dispatch(fetchCampaignsStart());
@@ -78,7 +81,7 @@ const Affiliate = () => {
     { value: 0, content: <OverviewTabContent setActiveTab={setActiveTab} /> },
     { value: 1, content: <ReferredUsersTabContent columns={columns} data={data} /> },
     { value: 2, content: <CampaignsTabContent /> },
-    { value: 3, content: <EarningsTabContent columns={columns} /> },
+    { value: 3, content: <EarningsTabContent columns={earningsColumns} data={earningsData} /> },
   ];
 
   return (

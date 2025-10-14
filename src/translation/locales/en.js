@@ -679,6 +679,7 @@ const en = {
   totalClaimed: 'Total Claimed',
   claimableEarnings: 'Claimable Earnings',
   claimAffiliate: 'Claim',
+  selectCurrencyToClaim: 'Select the currency you want to claim your earnings to',
 
   // Overview Tab Content
   shareYourLink: 'Share Your Link!',

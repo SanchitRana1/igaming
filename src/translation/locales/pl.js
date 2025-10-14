@@ -682,6 +682,7 @@ const pl = {
   totalClaimed: 'Łącznie odebrano',
   claimableEarnings: 'Zarobki do odebrania',
   claimAffiliate: 'Odbierz',
+  selectCurrencyToClaim: 'Wybierz walutę, w której chcesz odebrać swoje zarobki',
 
   // Overview Tab Content
   shareYourLink: 'Udostępnij swój link!',
