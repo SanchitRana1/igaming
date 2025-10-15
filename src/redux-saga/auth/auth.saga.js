@@ -44,11 +44,19 @@ import {
   codeVerificationStart,
   setModalContent,
   setVerificationDetails,
+  getWaitlistDetailsStart,
+  getWaitlistDetailsSuccess,
+  getWaitlistDetailsFail,
+  getWaitlistStart,
+  getWaitlistSuccess,
+  getWaitlistFail,
 } from './auth.redux';
 import {
   codeVerificationLoginService,
   codeVerificationService,
   forgetPasswordService,
+  getWaitlistService,
+  getWaitlistUserDetailsService,
   googleService,
   loginService,
   logoutService,
@@ -148,10 +156,12 @@ function* signupWorker(action) {
       yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
+    console.log('Error', error);
     openErrorToaster({
       message:
         error?.message === 'EMAIL_ALREADY_EXIST'
-          ? translateLanguage('alreadyExist', { name: 'Email' })
+          ? // ? translateLanguage('alreadyExist', { name: translateLanguage('email') })
+            'Email Already Exist.'
           : error?.message || error?.data || '',
     });
     yield put(signupFailure(error));
@@ -353,6 +363,30 @@ function* resetForgetPasswordWorker(action) {
   }
 }
 
+function* getWaitlistWorker() {
+  try {
+    const result = yield getWaitlistService();
+    if (result) {
+      yield put(getWaitlistSuccess(result));
+    }
+  } catch (error) {
+    yield put(getWaitlistFail(error));
+  }
+}
+
+function* getWaitlistUserDetailsWorker(action) {
+  try {
+    // console.log("action.payload", action.payload)
+    const { userId } = action.payload;
+    const result = yield getWaitlistUserDetailsService(userId);
+    console.log('Result', result);
+    if (result) {
+      yield put(getWaitlistDetailsSuccess(result));
+    }
+  } catch (error) {
+    yield put(getWaitlistDetailsFail(error));
+  }
+}
 function* authenticationWatcher() {
   yield takeLatest(loginStart.type, loginWorker);
   yield takeLatest(logoutStart.type, logoutWorker);
@@ -368,6 +402,8 @@ function* authenticationWatcher() {
   yield takeLatest(resetForgetPasswordStart.type, resetForgetPasswordWorker);
   yield takeLatest(resendOTPStart.type, resendOTPWorker);
   yield takeLatest(codeVerificationStart.type, codeVerificationWorker);
+  yield takeLatest(getWaitlistStart.type, getWaitlistWorker);
+  yield takeLatest(getWaitlistDetailsStart.type, getWaitlistUserDetailsWorker);
 }
 
 export default authenticationWatcher;

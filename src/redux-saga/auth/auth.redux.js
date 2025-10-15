@@ -32,6 +32,8 @@ const initialState = {
   codeVerificationSuccess: false,
   verificationDetails: null,
   verificationContext: 'login',
+  waitlistUserDetails: null,
+  waitlistUserDetailsLoading: false,
 };
 
 const authenticationSlice = createSlice({
@@ -57,7 +59,7 @@ const authenticationSlice = createSlice({
     }),
     setLoginData: (state, action) => ({ ...state, loginData: action.payload }),
 
-    signupStart: (state) => ({ ...state, signupLoading: true }),
+    signupStart: (state) => ({ ...state, signupLoading: true, waitlistUserDetailsLoading: true }),
     registrationCountStart: () => {},
     resetSignUp: (state) => ({ ...state, signupData: null }),
     signupSuccess: (state, action) => ({
@@ -65,8 +67,14 @@ const authenticationSlice = createSlice({
       signupData: { isUserSignup: true },
       signupLoading: false,
       loginData: action?.payload,
+      waitlistUserDetailsLoading: false,
     }),
-    signupFailure: (state, action) => ({ ...state, signupLoading: false, signupData: action.payload }),
+    signupFailure: (state, action) => ({
+      ...state,
+      signupLoading: false,
+      signupData: action.payload,
+      waitlistUserDetailsLoading: false,
+    }),
     setLogout: (state, action) => ({ ...state, isLoggedOut: action.payload }),
     logoutStart: (state) => ({ ...state, loading: true, isLoggedOut: false }),
     logoutSuccess: (state) => {
@@ -221,6 +229,30 @@ const authenticationSlice = createSlice({
     resetAuthSuccess: (state) => {
       state.success = initialState.success;
     },
+    getWaitlistStart: (state) => {
+      state.isWaitlist = false;
+      state.isWaitlistLoading = true;
+    },
+    getWaitlistSuccess: (state, action) => {
+      state.isWaitlist = action?.payload?.isWaitList;
+      state.isWaitlistLoading = false;
+    },
+    getWaitlistFail: (state) => {
+      state.isWaitlist = false;
+      state.isWaitlistLoading = false;
+    },
+    getWaitlistDetailsStart: (state) => {
+      state.waitlistUserDetails = false;
+      state.waitlistUserDetailsLoading = true;
+    },
+    getWaitlistDetailsSuccess: (state, action) => {
+      state.waitlistUserDetails = action?.payload;
+      state.waitlistUserDetailsLoading = false;
+    },
+    getWaitlistDetailsFail: (state) => {
+      state.waitlistUserDetails = false;
+      state.waitlistUserDetailsLoading = false;
+    },
   },
 });
 
@@ -281,6 +313,14 @@ export const {
   resendOTPFailure,
   resendOTPSuccess,
   resetAuthSuccess,
+
+  getWaitlistStart,
+  getWaitlistSuccess,
+  getWaitlistFail,
+
+  getWaitlistDetailsStart,
+  getWaitlistDetailsSuccess,
+  getWaitlistDetailsFail,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;
