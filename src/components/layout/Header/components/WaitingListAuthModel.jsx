@@ -8,11 +8,19 @@ import PinForm from '@page/Auth/PinModal/PinForm';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import BILogo from '@stock-images/bi-logo.webp';
+import { useDispatch, useSelector } from 'react-redux';
 import useAuthHooks from '../hooks/useAuthHooks';
+import { getWaitlistDetailsStart } from '../../../../redux-saga/auth/auth.redux';
 
 const WaitingListAuthModel = () => {
   const { t, modalContent: modalContentFromHook } = useAuthHooks();
-  const modalContent = modalContentFromHook || 'Register';
+  const { userData } = useSelector((state) => state.profile);
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const { waitlistUserDetails, waitlistUserDetailsLoading } = useSelector((state) => state.auth);
+  const modalContent = userData && isLoggedIn ? 'WaitingListJoined' : modalContentFromHook || 'Register';
+  // const modalContent = modalContentFromHook || 'Register';
+  // console.log('modalContent',modalContent)
 
   // Force modal open by default
   const [isAlwaysOpen, setIsAlwaysOpen] = useState(true);
@@ -26,7 +34,8 @@ const WaitingListAuthModel = () => {
 
   useEffect(() => {
     setIsAlwaysOpen(true);
-  }, []);
+    if (userData) dispatch(getWaitlistDetailsStart({ userId: userData?.id }));
+  }, [userData]);
 
   return (
     <CustomModalDialog
@@ -72,12 +81,18 @@ const WaitingListAuthModel = () => {
           </>
         ) : null
       }
+      isWaitlist
     >
       {modalContent === 'Login' && <Login />}
       {modalContent === 'Register' && <WaitingListSignup />}
       {modalContent === 'ForgotPassword' && <ForgetPassword />}
       {(modalContent === 'PinForm' || modalContent === 'confirmPinForm') && <PinForm />}
-      {modalContent === 'WaitingListJoined' && <WaitingListJoined />}
+      {modalContent === 'WaitingListJoined' && (
+        <WaitingListJoined
+          waitlistUserDetails={waitlistUserDetails}
+          waitlistUserDetailsLoading={waitlistUserDetailsLoading}
+        />
+      )}
     </CustomModalDialog>
   );
 };

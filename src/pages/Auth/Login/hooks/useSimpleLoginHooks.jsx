@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 const useSimpleLoginHooks = () => {
   const dispatch = useDispatch();
-  const { loading, loginData, metamaskAddress, modalContent } = useSelector((state) => state.auth); // get modalContent from redux
+  const { loading, loginData, metamaskAddress, modalContent, isWaitlist } = useSelector((state) => state.auth); // get modalContent from redux
   const [showOtp, setShowOtp] = useState(false);
 
   const handleLoginSubmit = (values) => {
@@ -18,6 +18,7 @@ const useSimpleLoginHooks = () => {
     const payload = {
       ...values,
       password: encodePassword(values?.password),
+      isWaitlist: isWaitlist && 'true',
     };
     dispatch(loginStart(payload));
   };

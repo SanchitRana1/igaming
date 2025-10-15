@@ -141,3 +141,19 @@ export const resendOTP2FAService = (data) =>
     params: data,
     server: microServices.SERVICE_URL_1,
   });
+
+export const getWaitlistService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/get-waitlist', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });
+
+export const getWaitlistUserDetailsService = (id) =>
+  axiosInstanceService(METHOD_TYPES.get, `/user/waitlist-user-details?userId=${id}`, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: true,
+    },
+  });

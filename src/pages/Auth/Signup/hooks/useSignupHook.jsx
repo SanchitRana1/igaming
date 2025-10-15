@@ -5,7 +5,9 @@ import { getQueryParam } from '../../../../helpers/helper';
 
 const useSignupHook = () => {
   const dispatch = useDispatch();
-  const { signupLoading, basicFormData, signupData, isLoggedIn, modalContent } = useSelector((state) => state.auth); // get modalContent
+  const { signupLoading, basicFormData, signupData, isLoggedIn, modalContent, isWaitlist } = useSelector(
+    (state) => state.auth
+  ); // get modalContent
   const [captcha, setCaptcha] = useState(null);
   const [resetCaptchaTrigger, setResetCaptchaTrigger] = useState(false);
   const [btag] = useState(getQueryParam('btag'));
@@ -66,9 +68,35 @@ const useSignupHook = () => {
     dispatch(signupStart(payload));
     setResetCaptchaTrigger((prev) => !prev);
   };
-
   const changeModal = (content) => {
     dispatch(setModalContent(content));
+  };
+
+  const handleJoinWaitlist = (values) => {
+    const hasFieldErrors = error.userNameExist || error.emailExist;
+    if (hasFieldErrors) {
+      setError((prevError) => ({ ...prevError, resolveErrorFirst: true }));
+      return;
+    }
+    setError((prevError) => ({
+      ...prevError,
+      resolveErrorFirst: false,
+    }));
+
+    const payload = {
+      ...values,
+      ...(btag ? { btag } : {}),
+      ...(cxd ? { cxd } : {}),
+      password: encodePassword(values?.password),
+      ...basicFormData,
+      isWaitlist: isWaitlist && 'true',
+    };
+
+    delete payload.termsAndCondition;
+    // console.log("Payload", payload)
+
+    dispatch(signupStart(payload));
+    // changeModal('WaitingListJoined')
   };
 
   useEffect(() => {
@@ -84,6 +112,7 @@ const useSignupHook = () => {
   useEffect(() => {
     if (!signupData) return;
 
+    console.log('signupData', signupData);
     setError((prevError) => ({
       ...prevError,
       userNameExist: signupData?.message === 'Username already exist',
@@ -91,7 +120,7 @@ const useSignupHook = () => {
       isCaptchaNotValidated: signupData?.message === 'CAPTCHA verification failed. Please try again.',
       resolveErrorFirst: !!(
         signupData?.message &&
-        (signupData?.message.includes('exist') || signupData?.message.includes('failed'))
+        (signupData?.message?.includes('exist') || signupData?.message?.includes('failed'))
       ),
     }));
 
@@ -114,7 +143,7 @@ const useSignupHook = () => {
   }, [error]);
 
   useEffect(() => {
-    if (signupData?.isUserSignup && isLoggedIn) {
+    if (signupData?.isUserSignup && isLoggedIn && !isWaitlist) {
       dispatch(setModalContent('Welcome'));
       dispatch(setOpenAuthPopup(true));
     }
@@ -122,6 +151,7 @@ const useSignupHook = () => {
 
   return {
     handleSignupSubmit,
+    handleJoinWaitlist,
     signupLoading,
     changeModal,
     captcha,

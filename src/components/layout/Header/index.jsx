@@ -25,8 +25,12 @@ import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoB
 import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
-// import WaitingListAuthModel from './components/WaitingListAuthModel';
+import WaitingListAuthModel from './components/WaitingListAuthModel';
 import HeaderWrapper from './style';
+import {
+  // getWaitlistDetailsStart,
+  getWaitlistStart,
+} from '../../../redux-saga/auth/auth.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const { t } = useTranslation();
@@ -41,6 +45,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const token = !!authToken;
 
   const { userWallets } = useSelector((state) => state.user);
+  const { isWaitlist } = useSelector((state) => state.auth);
   const userWalletsRef = useRef(userWallets);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
 
@@ -73,6 +78,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       dispatch(getUserWalletsStart());
     }
     dispatch(getBannerListStart());
+    dispatch(getWaitlistStart());
   }, [dispatch, isLoggedIn]);
 
   // Fetch vip user when logged in OR when vipUser changes
@@ -204,7 +210,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
 
-      {/* <WaitingListAuthModel /> */}
+      {isWaitlist && <WaitingListAuthModel />}
     </>
   );
 };

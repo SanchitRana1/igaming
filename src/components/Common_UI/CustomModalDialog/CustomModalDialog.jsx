@@ -17,6 +17,7 @@ const CustomModalDialog = ({
   dialogAuthBgImage,
   customModalDialog,
   hideCloseButton,
+  isWaitlist,
 }) => {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -36,6 +37,7 @@ const CustomModalDialog = ({
       maxWidth={maxWidth}
       TransitionComponent={Transition}
       className={`custom-modal-dialog ${customModalDialog || ''}`}
+      isWaitlist={isWaitlist}
     >
       {!hideCloseButton && (
         <CustomButtonIcon className="close-btn" onClick={handleClose}>
