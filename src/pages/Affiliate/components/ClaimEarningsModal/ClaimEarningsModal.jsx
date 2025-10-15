@@ -22,12 +22,24 @@ const ClaimEarningsModal = ({ open, onClose }) => {
   const { cryptoAmount, fetchCryptoAmountLoading, claimAffiliateEarningsLoading, fetchCryptoAmount, claimEarnings } =
     useClaimEarnings();
 
+  const isBonusWallet = (wallet) => {
+    if (!wallet) return false;
+    if (wallet.isBonus || wallet?.is_bonus) return true;
+    const code = wallet?.Currency?.code;
+    const type = wallet?.Currency?.type;
+    if (typeof code === 'string' && code.toLowerCase().includes('bonus')) return true;
+    if (typeof type === 'string' && type.toLowerCase().includes('bonus')) return true;
+    return false;
+  };
+
   const currencyOptions =
-    userWallets?.map((wallet) => ({
-      label: wallet?.Currency?.code,
-      value: wallet?.Currency?.code,
-      icon: wallet?.Currency?.symbol,
-    })) || [];
+    userWallets
+      ?.filter((wallet) => !isBonusWallet(wallet))
+      .map((wallet) => ({
+        label: wallet?.Currency?.code,
+        value: wallet?.Currency?.code,
+        icon: wallet?.Currency?.symbol,
+      })) || [];
 
   // Fetch earnings if not available when modal opens
   useEffect(() => {

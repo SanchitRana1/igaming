@@ -142,6 +142,7 @@ const getAffiliatePageTextContent = (affiliateDetails = null, earnings = null) =
             : '0.00 USD',
         icon: `${imgPath}earnings-claimed-money-img.webp`,
         btnText: t('claimAffiliate'),
+        btnDisabled: !(earnings?.totalClaimableEarning && Number(earnings.totalClaimableEarning) > 0),
       },
     ],
   };

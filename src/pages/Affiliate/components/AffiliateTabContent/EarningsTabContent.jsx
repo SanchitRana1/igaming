@@ -48,7 +48,7 @@ const EarningsTabContent = ({ columns, data }) => {
             </Box>
 
             {items.btnText && (
-              <CustomButton buttonType="primary" onClick={handleOpenClaimModal}>
+              <CustomButton buttonType="primary" disabled={items.btnDisabled} onClick={handleOpenClaimModal}>
                 {items.btnText}
               </CustomButton>
             )}

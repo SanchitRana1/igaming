@@ -13,6 +13,7 @@ const initialState = {
   success: false,
   error: false,
   bets: [],
+  recentBets: [],
   stake: 0,
   comboStake: 0,
   stakeError: '',
@@ -87,9 +88,20 @@ const betslipSlice = createSlice({
       }
     },
     removeOddfromBetslip: (state, action) => {
-      if (action.payload.index || action.payload.index === 0) {
-        state.bets.splice(action.payload.index, 1);
+      // If payload indicates recent bet, remove from recentBets
+      if (action.payload?.isRecent) {
+        if (action.payload.index || action.payload.index === 0) {
+          state.recentBets.splice(action.payload.index, 1);
+        } else {
+          const recentIndex = state.recentBets.findIndex((item) => isBetEqual(item, action.payload.betDetails));
+          if (recentIndex !== -1) {
+            state.recentBets.splice(recentIndex, 1);
+          }
+        }
       } else {
+        if (action.payload.index || action.payload.index === 0) {
+          state.bets.splice(action.payload.index, 1);
+        }
         const betIndex = state.bets.findIndex((item) => isBetEqual(item, action.payload.betDetails));
         if (betIndex !== -1) {
           state.bets.splice(betIndex, 1);
@@ -125,6 +137,9 @@ const betslipSlice = createSlice({
       state.error = initialState.error;
       state.success = initialState.success;
     },
+    clearRecentBets: (state) => {
+      state.recentBets = [];
+    },
     addStakeInBet: (state, action) => {
       state.bets[action.payload.index].stake = action.payload?.stake;
       // state.bets[ action.payload.index ].error = validateBetAmountStake(action.payload?.stake);
@@ -150,6 +165,7 @@ const betslipSlice = createSlice({
       state.loading = true;
     },
     placeBetSuccess: (state) => {
+      state.recentBets = state.bets;
       state.bets = initialState.bets;
       state.totalOdds = initialState.totalOdds;
       state.potentialWin = initialState.potentialWin;
@@ -446,6 +462,7 @@ export const {
   getBetInfoSuccess,
   getBetInfoFailure,
   clearBetPlacedSuccess,
+  clearRecentBets,
 } = betslipSlice.actions;
 
 export default betslipSlice.reducer;

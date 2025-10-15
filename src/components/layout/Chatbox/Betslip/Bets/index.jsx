@@ -4,29 +4,36 @@ import Bet from './Bet';
 
 const Bets = ({ tabValue = 0, isCombo = false, boxRef }) => {
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
+  const recentBets = useSelector((state) => state.sportsbook.betslip.recentBets);
   const betsCount = useRef(0);
+  const betsValue = bets && bets.length > 0 ? bets : recentBets || [];
+  const usingRecent = !(bets && bets.length > 0) && recentBets && recentBets.length > 0;
 
   useEffect(() => {
-    if (bets.length > betsCount.current) {
-      const lastChildElement = boxRef.current?.lastElementChild;
+    const currentLen = betsValue?.length || 0;
+    if (currentLen > betsCount.current) {
+      const lastChildElement = boxRef?.current?.lastElementChild;
       lastChildElement?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
-    betsCount.current = bets.length;
-  }, [bets.length, boxRef]);
+    betsCount.current = currentLen;
+  }, [betsValue?.length, boxRef]);
 
-  return bets.length ? (
+  if (!betsValue || betsValue.length === 0) return null;
+
+  return (
     <div ref={boxRef}>
-      {bets.map((bet, index) => (
+      {betsValue.map((bet, index) => (
         <Bet
-          key={`${bet?.matchId}${bet?.outcomeId}`}
+          key={`${bet?.matchId}${bet?.outcomeId || index}`}
           outcome={bet}
           tabValue={tabValue}
           isCombo={isCombo}
           outcomeIndex={index}
+          isRecent={usingRecent}
         />
       ))}
     </div>
-  ) : null;
+  );
 };
 
 export default Bets;

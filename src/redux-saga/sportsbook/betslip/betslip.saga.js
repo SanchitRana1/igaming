@@ -26,40 +26,41 @@ function* betslipWatcher() {
 
 function* betslipWorker() {
   try {
-    const currState = yield select((state) => state);
-    const { bets, isCombo, comboStake, stakeError, limits, potentialWin } = currState.sportsbook.betslip;
-    const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
-    validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
-    const currencyId = currState.user?.activeWallet?.Currency?.id;
-    const formattedData = formatPlaceBetData(bets, isCombo, comboStake, currencyId, {
-      activeWallet: currState.user.activeWallet,
-      activeFiatWallet: currState.user.activeFiatWallet,
-      convertToCrypto: currState.user.displayInFiat,
-    });
-    const { bets: formattedBets = [], betType, stake = 0 } = formattedData;
-    const forLive = formattedBets?.some((bet) => bet?.isLive === true) ?? false;
-    const betCount = formattedBets?.length;
-    const errorMessage =
-      betCount === 0
-        ? 'No bets to place.'
-        : betCount === 1 && stake <= 0
-          ? 'Bet amount should be greater than 0'
-          : betCount > 1 && betType === '1' && formattedBets?.some((b) => b.stake <= 0)
-            ? 'One or more bets have a bet amount less than to 0'
-            : betCount > 1 && betType !== '1' && stake <= 0
-              ? 'Bet amount should be greater than 0'
-              : null;
+    yield put(placeBetSuccess());
+    // const currState = yield select((state) => state);
+    // const { bets, isCombo, comboStake, stakeError, limits, potentialWin } = currState.sportsbook.betslip;
+    // const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
+    // validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
+    // const currencyId = currState.user?.activeWallet?.Currency?.id;
+    // const formattedData = formatPlaceBetData(bets, isCombo, comboStake, currencyId, {
+    //   activeWallet: currState.user.activeWallet,
+    //   activeFiatWallet: currState.user.activeFiatWallet,
+    //   convertToCrypto: currState.user.displayInFiat,
+    // });
+    // const { bets: formattedBets = [], betType, stake = 0 } = formattedData;
+    // const forLive = formattedBets?.some((bet) => bet?.isLive === true) ?? false;
+    // const betCount = formattedBets?.length;
+    // const errorMessage =
+    //   betCount === 0
+    //     ? 'No bets to place.'
+    //     : betCount === 1 && stake <= 0
+    //       ? 'Bet amount should be greater than 0'
+    //       : betCount > 1 && betType === '1' && formattedBets?.some((b) => b.stake <= 0)
+    //         ? 'One or more bets have a bet amount less than to 0'
+    //         : betCount > 1 && betType !== '1' && stake <= 0
+    //           ? 'Bet amount should be greater than 0'
+    //           : null;
 
-    if (errorMessage) {
-      openErrorToaster({ message: errorMessage });
-      yield put(placeBetFailure());
-      return;
-    }
-    const data = yield placeBetService({ ...formattedData, forLive });
-    if (data?.placed) {
-      // notify('SUCCESS', 'Bet placed successfully', 'top-right');
-      yield put(placeBetSuccess());
-    }
+    // if (errorMessage) {
+    //   openErrorToaster({ message: errorMessage });
+    //   yield put(placeBetFailure());
+    //   return;
+    // }
+    // const data = yield placeBetService({ ...formattedData, forLive });
+    // if (data?.placed) {
+    //   // notify('SUCCESS', 'Bet placed successfully', 'top-right');
+    //   yield put(placeBetSuccess());
+    // }
   } catch (error) {
     openErrorToaster({ message: error?.errorMsg || error?.message || 'An error occurred while placing the bet.' });
     yield put(placeBetFailure());

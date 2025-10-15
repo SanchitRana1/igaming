@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { fetchCryptoAmountStart, claimAffiliateEarningsStart } from '../../../redux-saga/affiliate/affiliate.redux';
-import { formatCurrencyWithComma } from '../../../helpers/helper';
 
 const useClaimEarnings = () => {
   const dispatch = useDispatch();
@@ -74,9 +73,7 @@ const useClaimEarnings = () => {
           case 'amount': {
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                <Typography component="span">
-                  {formatCurrencyWithComma(Number(Earning?.amount || '0.0').toFixed(2))}
-                </Typography>
+                <Typography component="span">{Earning?.amount || '0.0'}</Typography>
               </Box>
             );
             break;
