@@ -48,6 +48,22 @@ const SportEvent = () => {
 
   const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
 
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(location.search || '');
+      const tabParam = params.get('tab');
+      if (tabParam) {
+        setSelectedCategory(Number(tabParam));
+        return;
+      }
+    } catch (e) {
+      // ignore
+    }
+    if (location && location.state && location.state.tab) {
+      setSelectedCategory(location.state.tab);
+    }
+  }, [location]);
+
   // 🔸 Fetch data on category or params change
   useEffect(() => {
     if (sportId) {
@@ -63,9 +79,12 @@ const SportEvent = () => {
     }
   }, [dispatch, sportId, selectedCategory, location.key]);
 
-  const handleTournaments = (id) => {
-    dispatch(getTournamentEventStart({ tournamentId: id }));
-  };
+  const handleTournaments = React.useCallback(
+    (id) => {
+      dispatch(getTournamentEventStart({ tournamentId: id }));
+    },
+    [dispatch]
+  );
 
   const filteredEvents = useMemo(() => {
     if (!sportsEvents || sportsEvents.length === 0) return [];
@@ -121,7 +140,7 @@ const SportEvent = () => {
           </Box>
         ),
       })),
-    [filterList, filteredEvents, isSportEventLoading, sportId]
+    [filterList, filteredEvents, isSportEventLoading, sportId, handleTournaments]
   );
 
   const handleCategoryChange = (_, value) => setSelectedCategory(value);
@@ -193,6 +212,7 @@ const SportEvent = () => {
               <CustomTabs
                 tabs={linkGamesTab}
                 tabPanels={linkGamesTabPanel}
+                value={selectedCategory}
                 defaultValue={linkGamesTab[0]?.value}
                 onChange={handleCategoryChange}
                 useButtonTabs

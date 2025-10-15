@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect } from 'react';
 import { Box, Divider } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 // import { BetslipWrapper } from '../style';
 // import CustomRadio from '../../../common-ui/CustomRadio/CustomCheckbox';
 import BetslipAmount from './BetslipAmount';
-import { setBetType, setTabValue } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import { setBetType, setTabValue, setOpenBetSlip } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import NavTabs from './NavTabs';
 import StackField from './StackField';
 // import ShareBets from './ShareBets';
@@ -12,10 +13,12 @@ import StackField from './StackField';
 import BetslipContent from './BetslipContent';
 import PlaceBetBtn from './PlaceBetBtn';
 import ClearBtn from './ClearBtn';
+import ReuseBtn from './ReuseBtn';
 import QuickBet from './QuickBet';
 import Settings from './Settings';
 import OpenMyBets from './OpenBets';
-import { toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
+import { setIsChatBoxOpen, toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
+import { navigateToPage } from '../../../../helpers/store-operations';
 import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 import EmptyBetSlip from './EmptyBetSlip';
 
@@ -24,6 +27,8 @@ const Betslip = ({ selectedTab }) => {
   const quickBet = useSelector((state) => state.sportsbook.betslip.quickBet);
   const tabValue = useSelector((state) => state.sportsbook.betslip.tabValue);
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
+  const recentBets = useSelector((state) => state.sportsbook.betslip.recentBets);
+  const usingRecent = !(bets && bets.length > 0) && recentBets && recentBets.length > 0;
   const betPlaced = useSelector((state) => state.sportsbook.betslip.betPlaced);
   const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
   const value = isCombo ? 1 : 0;
@@ -75,31 +80,55 @@ const Betslip = ({ selectedTab }) => {
 
             <Divider />
 
-            <Box className="clear-btn-box">{tabValue < 2 && <ClearBtn tabValue={tabValue} />}</Box>
+            <Box className="clear-btn-box">
+              {tabValue < 2 && recentBets && recentBets.length > 0 && <ReuseBtn />}
+              {tabValue < 2 && <ClearBtn tabValue={tabValue} />}
+            </Box>
           </Box>
 
           <Box className="bet-slip-body">
             <Box className="bet-slip-body-inner">
               <BetSlipCardWrapper
                 className={`bet-slip-card-wrapper 
-                  ${bets.length === 0 ? 'empty-bet-slip-bets' : ''}`}
+                  ${bets?.length === 0 ? 'empty-bet-slip-bets' : ''}`}
                 //  ${isCombo ? 'multiple-bets' : ''}
               >
-                {tabValue < 2 ? <BetslipContent isCombo={isCombo} tabValue={value} /> : null}
+                {tabValue < 2 && (bets.length > 0 || recentBets.length > 0) ? (
+                  <BetslipContent isCombo={isCombo} tabValue={value} />
+                ) : null}
                 {tabValue === 2 || tabValue === 3 ? <OpenMyBets tabValue={tabValue} /> : null}
-                {tabValue !== 2 && tabValue !== 3 && !betPlaced && bets.length === 0 && <EmptyBetSlip />}
+                {tabValue !== 2 && tabValue !== 3 && !betPlaced && bets.length === 0 && recentBets.length === 0 && (
+                  <EmptyBetSlip />
+                )}
               </BetSlipCardWrapper>
             </Box>
           </Box>
           {tabValue < 2 ? (
-            <Box className="bet-slip-footer">
-              {tabValue === 1 && bets.length > 0 ? <StackField /> : null}
-              <Box className="bet-place-list-text-wrap">
-                <BetslipAmount />
+            usingRecent ? (
+              <Box className="bet-slip-footer">
+                <CustomButton
+                  buttonType="primary"
+                  fullWidth
+                  className="view-my-bets-btn"
+                  onClick={() => {
+                    dispatch(setIsChatBoxOpen(false));
+                    dispatch(setOpenBetSlip(false));
+                    navigateToPage('/sportsbook/myBets');
+                  }}
+                >
+                  View My Bets
+                </CustomButton>
               </Box>
+            ) : (
+              <Box className="bet-slip-footer">
+                {tabValue === 1 && bets.length > 0 ? <StackField /> : null}
+                <Box className="bet-place-list-text-wrap">
+                  <BetslipAmount />
+                </Box>
 
-              <PlaceBetBtn />
-            </Box>
+                <PlaceBetBtn />
+              </Box>
+            )
           ) : null}
         </>
       ) : (

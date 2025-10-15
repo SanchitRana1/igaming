@@ -684,6 +684,7 @@ const es = {
   totalClaimed: 'Total reclamado',
   claimableEarnings: 'Ganancias reclamables',
   claimAffiliate: 'Reclamar',
+  selectCurrencyToClaim: 'Selecciona la moneda en la que deseas reclamar tus ganancias',
 
   // Overview Tab Content
   shareYourLink: '¡Comparte tu enlace!',

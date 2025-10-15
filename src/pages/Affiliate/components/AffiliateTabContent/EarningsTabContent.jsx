@@ -1,49 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { getAffiliatePageTextContent } from '../../constant';
 import AffiliateTabContentWrapper from './style';
+import ClaimEarningsModal from '../ClaimEarningsModal/ClaimEarningsModal';
 
-const EarningsTabContent = ({ columns }) => {
+const EarningsTabContent = ({ columns, data }) => {
   const affiliateDetails = useSelector((state) => state.affiliate?.affiliateDetails);
   const earnings = useSelector((state) => state.affiliate?.earnings);
+  const [openClaimModal, setOpenClaimModal] = useState(false);
 
   const currentContent = getAffiliatePageTextContent(affiliateDetails, earnings);
 
-  const mockAffiliateData = [
-    {
-      crypto: 'BTC',
-      claimed: 0.002345,
-      claimable: 0.000543,
-      profile_image: '/assets/images/stock-images/bitcoin.png',
-      rank: 4,
-      user_name: 'Satoshi',
-      total_wager: 12345.67,
-      total_xp: 1500,
-    },
-    {
-      crypto: 'ETH',
-      claimed: 1.234,
-      claimable: 0.432,
-      profile_image: '/assets/images/stock-images/ethereum.png',
-      rank: 5,
-      user_name: 'Vitalik',
-      total_wager: 98765.43,
-      total_xp: 3400,
-    },
-    {
-      crypto: 'USDT',
-      claimed: 500,
-      claimable: 120,
-      profile_image: '/assets/images/stock-images/tether.png',
-      rank: 6,
-      user_name: 'StableJoe',
-      total_wager: 1200,
-      total_xp: 200,
-    },
-  ];
+  const handleOpenClaimModal = () => {
+    setOpenClaimModal(true);
+  };
+
+  const handleCloseClaimModal = () => {
+    setOpenClaimModal(false);
+  };
 
   return (
     <AffiliateTabContentWrapper className="affiliate-tab-content-wrapper">
@@ -70,12 +47,18 @@ const EarningsTabContent = ({ columns }) => {
               </Box>
             </Box>
 
-            {items.btnText && <CustomButton buttonType="primary">{items.btnText}</CustomButton>}
+            {items.btnText && (
+              <CustomButton buttonType="primary" disabled={items.btnDisabled} onClick={handleOpenClaimModal}>
+                {items.btnText}
+              </CustomButton>
+            )}
           </Box>
         ))}
       </Box>
 
-      <CustomTable stickyHeader columns={columns} data={mockAffiliateData} loading={false} />
+      <CustomTable stickyHeader columns={columns} data={data} loading={false} />
+
+      <ClaimEarningsModal open={openClaimModal} onClose={handleCloseClaimModal} />
     </AffiliateTabContentWrapper>
   );
 };

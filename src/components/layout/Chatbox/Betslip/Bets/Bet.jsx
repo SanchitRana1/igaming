@@ -15,7 +15,7 @@ import CustomButtonIcon from '../../../../Common_UI/CustomButton/CustomButtonIco
 import { navigateToPage } from '../../../../../helpers/store-operations';
 // import { navigateToPage } from '../../../../../helpers/store-operations';
 
-const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
+const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const prevOdd = usePrevious(Number(outcome?.odds));
@@ -46,8 +46,8 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
       dispatch(addStakeInBet({ stake: value, index, odd: bet, displayInFiat }));
     }
   };
-  const removeOdd = (index, bet) => {
-    dispatch(removeOddfromBetslip({ index, betDetails: bet }));
+  const removeOdd = (index, bet, isRecentFlag = false) => {
+    dispatch(removeOddfromBetslip({ index, betDetails: bet, isRecent: isRecentFlag }));
   };
 
   return (
@@ -77,7 +77,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
         >
           {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
         </Typography>
-        <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome)} className="close-btn">
+        <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome, isRecent)} className="close-btn">
           <CloseXIcon />
         </CustomButtonIcon>
       </Box>
@@ -114,7 +114,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex }) => {
       </Box>
 
       <Collapse orientation="vertical" in={tabValue === 0} unmountOnExit>
-        <BetField addStake={addStake} index={outcomeIndex} bet={outcome} />
+        <BetField addStake={addStake} index={outcomeIndex} bet={outcome} isRecent={isRecent} />
       </Collapse>
       <Collapse in={isCombo ? false : !!outcome.error} unmountOnExit>
         <Typography className="error-msg" variant="body2">

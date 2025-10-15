@@ -101,14 +101,22 @@ const BetsCard = ({
                 <Box className="cashout-teams-name-box">
                   <Box className="text-box">
                     <Typography variant="h5" className="cashout-team-name">
-                      {getTeamName(bet?.homeTeam)}
+                      {formatMarketName(
+                        bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+                        bet?.Market?.specifier?.[0],
+                        bet?.outcome?.specialBetValue,
+                        [
+                          { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
+                          { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
+                        ]
+                      )}
                     </Typography>
                   </Box>
-                  <Box className="text-box">
+                  {/* <Box className="text-box">
                     <Typography variant="h5" className="cashout-team-name">
                       {getTeamName(bet?.awayTeam)}
                     </Typography>
-                  </Box>
+                  </Box> */}
                 </Box>
 
                 <Box className="cashout-scores-wrap">

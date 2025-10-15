@@ -31,6 +31,12 @@ import {
   fetchEarningsStart,
   fetchEarningsSuccess,
   fetchEarningsFailure,
+  fetchCryptoAmountStart,
+  fetchCryptoAmountSuccess,
+  fetchCryptoAmountFailure,
+  claimAffiliateEarningsStart,
+  claimAffiliateEarningsSuccess,
+  claimAffiliateEarningsFailure,
 } from './affiliate.redux';
 import {
   claimEarningsService,
@@ -43,6 +49,8 @@ import {
   getReferredUsersService,
   getAffiliateDetailsService,
   getEarningsService,
+  getCryptoAmountService,
+  claimAffiliateEarningsService,
 } from '../../network/services/affiliate.service';
 import notify from '../../helpers/notify.helpers';
 import convertUtcToLocal from '../../helpers/convertUtcToLocalTime';
@@ -58,6 +66,8 @@ function* affiliateWatcher() {
   yield takeEvery(fetchReferredUsersStart.type, getReferredUsersWorker);
   yield takeEvery(fetchAffiliateDetailsStart.type, fetchAffiliateDetailsWorker);
   yield takeEvery(fetchEarningsStart.type, fetchEarningsWorker);
+  yield takeEvery(fetchCryptoAmountStart.type, fetchCryptoAmountWorker);
+  yield takeEvery(claimAffiliateEarningsStart.type, claimAffiliateEarningsWorker);
 }
 
 function* claimEarningWorker(action) {
@@ -211,6 +221,42 @@ function* fetchEarningsWorker() {
     }
   } catch (error) {
     yield put(fetchEarningsFailure());
+  }
+}
+
+function* fetchCryptoAmountWorker(action) {
+  try {
+    const response = yield getCryptoAmountService(action.payload);
+    if (response) {
+      yield put(fetchCryptoAmountSuccess(response));
+    } else {
+      yield put(fetchCryptoAmountSuccess(null));
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(fetchCryptoAmountFailure());
+    }
+  } catch (error) {
+    yield put(fetchCryptoAmountFailure());
+  }
+}
+
+function* claimAffiliateEarningsWorker(action) {
+  try {
+    const response = yield claimAffiliateEarningsService(action.payload);
+    if (response) {
+      yield put(claimAffiliateEarningsSuccess());
+      notify('SUCCESS', 'Earnings claimed successfully');
+      // Refresh earnings after claiming
+      yield put(fetchEarningsStart());
+    } else {
+      yield put(claimAffiliateEarningsSuccess());
+    }
+    if (response && Array.isArray(response.errors) && response.errors.length > 0) {
+      yield put(claimAffiliateEarningsFailure());
+    }
+  } catch (error) {
+    notify('ERROR', error[0]?.description || 'Error while claiming earnings!');
+    yield put(claimAffiliateEarningsFailure());
   }
 }
 
