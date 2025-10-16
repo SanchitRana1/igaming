@@ -82,6 +82,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     ),
     isLive: betInfo?.outcome?.isLive ?? null,
   }));
+  console.log('🚀 ~ BetDetailModal ~ currentBetInfo:', currentBetInfo);
 
   const { Bets = [] } = fullData || {};
 
@@ -101,6 +102,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     }
   }, [betSlipId]);
 
+  console.log('🚀 ~ BetDetailModal ~ Bets:', Bets);
   return (
     <CustomModalDialog
       open
@@ -179,9 +181,9 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 </Typography>
               </Box>
               <Box className="card-body">
-                {Bets.length > 0 && (
+                {currentBetInfo?.Bets?.length > 0 && (
                   <>
-                    {Bets.map((subBet) => (
+                    {currentBetInfo.Bets.map((subBet) => (
                       <Box key={subBet.betId} className="card-body-inner">
                         <Box className="teams-text-box">
                           <Typography component="h6" className="teams-name-text">
@@ -195,7 +197,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                           <Typography component="span" className="label-text">
                             {formatMarketName(
                               subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
-                              subBet?.Market?.specifier || '',
+                              subBet?.Market?.specifier,
                               null,
                               [
                                 { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
@@ -211,11 +213,11 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
                         <Box className="winner-team-box">
                           <Typography variant="h6" className="winner-team-name">
-                            {getTypeEn(subBet?.outcome?.type) === '{$competitor1}'
+                            {subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor1}'
                               ? subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en
-                              : getTypeEn(subBet?.outcome?.type) === '{$competitor2}'
+                              : subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor2}'
                                 ? subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en
-                                : getTypeEn(subBet?.outcome?.type)}
+                                : subBet?.outcome?.marketOutcome?.outcomeName?.en}
                           </Typography>
                           <Typography component="span" className="winner-team-odd-text">
                             {subBet?.price?.toFixed(2)}
