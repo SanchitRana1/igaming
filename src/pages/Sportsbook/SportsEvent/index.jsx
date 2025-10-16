@@ -19,6 +19,7 @@ import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/C
 import { BackButtonWrapper } from '../../../style';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import ScoreCard from '../../../components/Common_Sections/ScoreCardSection';
+import FeaturedSports from './FeaturedSports';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const SportEvent = () => {
@@ -202,7 +203,10 @@ const SportEvent = () => {
               <CustomBreadcrumbs maxItems={5} items={breadcrumbItems} />
             </BackButtonWrapper>
 
-            {!isMobile && <ScoreCard />}
+            {!isMobile && !sportId && <ScoreCard />}
+            {(isMobile || sportId) && !tournamentId && !countryId && (
+              <FeaturedSports sportId={sportId} handleTournaments={handleTournaments} />
+            )}
 
             {tournamentId && !countryId ? (
               <Box className="tournaments-accordion-box">
