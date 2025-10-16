@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
@@ -33,6 +33,7 @@ const SportEvent = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const sportInfo = allSports.find((sport) => String(sport.sportId) === String(sportId));
+
   const filterList = useMemo(
     () => [
       { id: 1, name: 'Live & Upcoming' },
@@ -41,6 +42,7 @@ const SportEvent = () => {
     ],
     [i18n.language, sportInfo]
   );
+
   useEffect(() => {
     if (!allSports || allSports.length === 0) {
       dispatch(getSportsAllStart());
@@ -50,22 +52,13 @@ const SportEvent = () => {
   const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(location.search || '');
-      const tabParam = params.get('tab');
-      if (tabParam) {
-        setSelectedCategory(Number(tabParam));
-        return;
-      }
-    } catch (e) {
-      // ignore
+    const params = new URLSearchParams(location.search);
+    const tabParam = Number(params.get('tab'));
+    if (tabParam && tabParam !== selectedCategory) {
+      setSelectedCategory(tabParam);
     }
-    if (location && location.state && location.state.tab) {
-      setSelectedCategory(location.state.tab);
-    }
-  }, [location]);
+  }, [location.search, selectedCategory]);
 
-  // 🔸 Fetch data on category or params change
   useEffect(() => {
     if (sportId) {
       let params = { all: true, sportId, isMatch: true };
@@ -78,14 +71,21 @@ const SportEvent = () => {
 
       dispatch(getSportsEventStart(params));
     }
-  }, [dispatch, sportId, selectedCategory, location.key]);
+  }, [dispatch, sportId, selectedCategory]);
 
-  const handleTournaments = React.useCallback(
+  const handleTournaments = useCallback(
     (id) => {
       dispatch(getTournamentEventStart({ tournamentId: id }));
     },
     [dispatch]
   );
+
+  const handleCategoryChange = (_, value) => {
+    setSelectedCategory(value);
+    const params = new URLSearchParams(location.search);
+    params.set('tab', value);
+    navigate(`${location.pathname}?${params.toString()}`, { replace: true });
+  };
 
   const filteredEvents = useMemo(() => {
     if (!sportsEvents || sportsEvents.length === 0) return [];
@@ -144,20 +144,6 @@ const SportEvent = () => {
     [filterList, filteredEvents, isSportEventLoading, sportId, handleTournaments]
   );
 
-  const handleCategoryChange = (_, value) => setSelectedCategory(value);
-
-  const handleBackButton = () => {
-    if (sportId && countryId && tournamentId) {
-      navigate(`/sportsbook/${sportId}/${countryId}`);
-    } else if (sportId && countryId) {
-      navigate(`/sportsbook/${sportId}`);
-    } else if (sportId) {
-      navigate(`/sportsbook`);
-    } else {
-      navigate('/sportsbook');
-    }
-  };
-
   const breadcrumbItems = useMemo(() => {
     const items = [
       { label: 'Home', href: '/' },
@@ -190,6 +176,16 @@ const SportEvent = () => {
 
     return items;
   }, [sportInfo, sportId, countryId, tournamentId, i18n.language, filteredEvents, sportsEvents]);
+
+  const handleBackButton = () => {
+    if (sportId && countryId && tournamentId) {
+      navigate(`/sportsbook/${sportId}/${countryId}`);
+    } else if (sportId && countryId) {
+      navigate(`/sportsbook/${sportId}`);
+    } else {
+      navigate(`/sportsbook`);
+    }
+  };
 
   return (
     <SportsbookOddsWrapper className="sportsbook-odds-wrapper">
