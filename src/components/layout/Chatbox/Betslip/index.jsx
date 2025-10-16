@@ -29,6 +29,7 @@ const Betslip = ({ selectedTab }) => {
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
   const recentBets = useSelector((state) => state.sportsbook.betslip.recentBets);
   const usingRecent = !(bets && bets.length > 0) && recentBets && recentBets.length > 0;
+  const reuseClicked = useSelector((state) => state.sportsbook.betslip.reuseClicked);
   const betPlaced = useSelector((state) => state.sportsbook.betslip.betPlaced);
   const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
   const value = isCombo ? 1 : 0;
@@ -62,7 +63,11 @@ const Betslip = ({ selectedTab }) => {
     } else if (selectedTab === 'myBets') {
       dispatch(setTabValue(2));
     }
-  }, [selectedTab, dispatch]);
+    // if we switched into recent-bets view, reset reuseClicked so Reuse button can reappear
+    if (usingRecent && reuseClicked) {
+      dispatch({ type: 'betslip/setReuseClicked', payload: false });
+    }
+  }, [selectedTab, dispatch, usingRecent, reuseClicked]);
 
   return (
     <>

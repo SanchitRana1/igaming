@@ -12,6 +12,7 @@ import {
 const ReuseBtn = () => {
   const dispatch = useDispatch();
   const recentBets = useSelector((state) => state.sportsbook.betslip.recentBets || []);
+  const reuseClicked = useSelector((state) => state.sportsbook.betslip.reuseClicked);
 
   const handleReuse = () => {
     if (!recentBets || recentBets.length === 0) return;
@@ -20,17 +21,21 @@ const ReuseBtn = () => {
       dispatch(addOddToBetslip({ betDetails: bet }));
     });
     dispatch(setOpenBetSlip(true));
+    dispatch({ type: 'betslip/setReuseClicked', payload: true });
     if (recentBets.length > 1) {
       // enable combo mode and open multi tab
       dispatch(setBetType({ isCombo: true }));
       dispatch(setTabValue(1));
     } else {
+      dispatch(setBetType({ isCombo: false }));
       dispatch(setTabValue(0));
     }
   };
 
+  if (!recentBets || !recentBets.length || reuseClicked) return null;
+
   return (
-    <CustomButton buttonType="textButton" disabled={!recentBets || !recentBets.length} onClick={handleReuse}>
+    <CustomButton buttonType="textButton" onClick={handleReuse}>
       Reuse Slip
     </CustomButton>
   );

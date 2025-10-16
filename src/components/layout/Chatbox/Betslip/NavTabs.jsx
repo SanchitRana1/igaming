@@ -11,10 +11,13 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
   const isSingleBet = bets.length < 2;
 
   useEffect(() => {
-    if (isSingleBet) {
-      handleTabChange('_', 0);
+    if (selectedTab === 'betSlip') {
+      const desired = isSingleBet ? 0 : 1;
+      if (value !== desired) {
+        handleTabChange('_', desired);
+      }
     }
-  }, [bets.length, handleTabChange, isSingleBet]);
+  }, [bets.length, handleTabChange, isSingleBet, selectedTab, value]);
   const tabs =
     selectedTab === 'betSlip'
       ? [

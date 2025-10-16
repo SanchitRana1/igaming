@@ -41,6 +41,7 @@ const initialState = {
   tabValue: 0,
   currentBetInfo: [],
   currentBetInfoLoading: false,
+  reuseClicked: false,
 };
 
 const betslipSlice = createSlice({
@@ -139,6 +140,9 @@ const betslipSlice = createSlice({
     },
     clearRecentBets: (state) => {
       state.recentBets = [];
+    },
+    setReuseClicked: (state, action) => {
+      state.reuseClicked = !!action.payload;
     },
     addStakeInBet: (state, action) => {
       state.bets[action.payload.index].stake = action.payload?.stake;
@@ -463,6 +467,7 @@ export const {
   getBetInfoFailure,
   clearBetPlacedSuccess,
   clearRecentBets,
+  setReuseClicked,
 } = betslipSlice.actions;
 
 export default betslipSlice.reducer;
