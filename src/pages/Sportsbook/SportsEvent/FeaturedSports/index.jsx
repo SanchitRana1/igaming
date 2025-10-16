@@ -1,17 +1,25 @@
-import React, { useEffect, useMemo } from 'react';
-import { Box } from '@mui/material';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import StarCheckIcon from '../../../../assets/icons/Star-Check';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import Matches from '../Matches';
+import GridSingleIcon from '../../../../assets/icons/Grid-Single';
+import GridThreeIcon from '../../../../assets/icons/Grid-Three';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import { getSportsEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
+import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
+import { setGridView, setSelectMarketView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
+import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
+import SportsbookHomeWrapper from '../style';
 
 const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialEvents = null, tab = 1 }) => {
   const dispatch = useDispatch();
   const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport || {});
   const { i18n } = useTranslation();
+  const gridView = useSelector((state) => state.sportsbook.setting.gridView);
+  const [uniqueMarkets, setUniqueMarkets] = useState([{ value: null, title: 'All' }]);
 
   // If initialEvents is provided (test/dev), use it and skip dispatching the API.
   useEffect(() => {
@@ -22,6 +30,13 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
 
     dispatch(getSportsEventStart(params));
   }, [dispatch, sportId, initialEvents]);
+
+  const handleGridView = (viewType) => {
+    dispatch(setGridView(viewType));
+  };
+  const handleSelectMarketView = (marketId) => {
+    dispatch(setSelectMarketView(marketId));
+  };
 
   const sourceEvents = initialEvents || sportsEvents;
 
@@ -44,6 +59,36 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
       })
       .filter((ev) => ev?.Tournaments && ev.Tournaments.length > 0);
   }, [filteredEvents]);
+  // Build unique market list for the PopularFilter dropdown from visible events
+  useEffect(() => {
+    if (!visibleEvents || visibleEvents.length === 0) {
+      setUniqueMarkets([{ value: null, title: 'All' }]);
+      return;
+    }
+
+    const uniqueMarketMap = new Map();
+
+    visibleEvents.forEach((event) => {
+      // event can have Tournaments -> matches -> matchMarkets
+      (event?.Tournaments || []).forEach((tournament) => {
+        (tournament?.matches || []).forEach((match) => {
+          (match?.matchMarkets || []).forEach((info) => {
+            const name = info?.matchMarket?.marketName?.en;
+            const id = info?.matchMarket?.marketId;
+
+            if (name && !uniqueMarketMap.has(name)) {
+              uniqueMarketMap.set(name, {
+                value: id,
+                title: name,
+              });
+            }
+          });
+        });
+      });
+    });
+
+    setUniqueMarkets([{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())]);
+  }, [visibleEvents]);
   const sportDisplayName = useMemo(() => {
     if (sportId && allSports && allSports.length > 0) {
       const sportInfo = allSports.find((s) => String(s.sportId) === String(sportId));
@@ -56,31 +101,56 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
   }, [sportId, allSports, visibleEvents, i18n.language]);
 
   return (
-    <Box className="parent-accordion-box">
-      {sportDisplayName ? (
-        <Box className="featured-header" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
-          <StarCheckIcon width="20" height="20" fill="currentColor" style={{ color: '#ffffff' }} aria-hidden />
-          <h3 className="featured-title">Featured{` ${sportDisplayName}`}</h3>
+    <SportsbookHomeWrapper>
+      <Box className="sportsbook-home-page-wrap">
+        <Box className="sportsbook-home-section">
+          <Box className="sportsbook-home-wrap">
+            <Box className="parent-accordion-box">
+              {sportDisplayName ? (
+                <Box className="heading-wrap">
+                  <Box className="heading-text-box">
+                    <Box className="icon-box">
+                      <StarCheckIcon />
+                    </Box>
+                    <Typography variant="h3" className="heading-text">
+                      Featured {` ${sportDisplayName}`}
+                    </Typography>
+                  </Box>
+                  <Box className="heading-btn-box">
+                    <CustomButtonIcon buttonType="tertiary" onClick={() => handleGridView(!gridView)}>
+                      {gridView ? <GridSingleIcon /> : <GridThreeIcon />}
+                    </CustomButtonIcon>
+                    <PopularFilter
+                      menuItems={uniqueMarkets}
+                      labelText=""
+                      onSelect={handleSelectMarketView}
+                      buttonContent="All"
+                    />
+                  </Box>
+                </Box>
+              ) : null}
+              {isSportEventLoading ? (
+                <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
+                  <ThreeDotLoader size={32} />
+                </Box>
+              ) : visibleEvents.length > 0 ? (
+                visibleEvents.map((event, idx) => (
+                  <Matches
+                    key={event.id || idx}
+                    matches={event}
+                    tab={tab}
+                    handleTournaments={handleTournaments}
+                    sportId={sportId}
+                  />
+                ))
+              ) : (
+                <DataNotFound label="No Matches Found" />
+              )}
+            </Box>
+          </Box>
         </Box>
-      ) : null}
-      {isSportEventLoading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
-          <ThreeDotLoader size={32} />
-        </Box>
-      ) : visibleEvents.length > 0 ? (
-        visibleEvents.map((event, idx) => (
-          <Matches
-            key={event.id || idx}
-            matches={event}
-            tab={tab}
-            handleTournaments={handleTournaments}
-            sportId={sportId}
-          />
-        ))
-      ) : (
-        <DataNotFound label="No Matches Found" />
-      )}
-    </Box>
+      </Box>
+    </SportsbookHomeWrapper>
   );
 };
 
