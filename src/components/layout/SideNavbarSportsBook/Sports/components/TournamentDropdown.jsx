@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { NavLink, useLocation } from 'react-router-dom';
@@ -12,8 +12,8 @@ import Outrights from '../../../../../assets/icons/Outrights';
 import ViewAllIcon from '../../../../../assets/icons/ViewAll';
 
 const slideVariants = {
-  hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.4 } },
-  visible: { opacity: 1, transition: { duration: 0.5, delay: 0.4 } },
+  hidden: { opacity: 0, transition: { duration: 0.3 } },
+  visible: { opacity: 1, transition: { duration: 0.3 } },
 };
 
 const TournamentDropdown = (props) => {
@@ -22,22 +22,30 @@ const TournamentDropdown = (props) => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { i18n } = useTranslation();
   const location = useLocation();
-  const [localActiveTab, setLocalActiveTab] = React.useState(null);
 
-  const firstTournament = tournaments && tournaments.length > 0 ? tournaments[0] : null;
-  const firstTournamentPath = firstTournament
-    ? `/sportsbook/${sport?.sportId}/${firstTournament?.Country?.countryId}/${firstTournament?.tournamentId}`
-    : null;
+  const [localActiveTab, setLocalActiveTab] = useState(null);
 
-  const activeTab = location && location.state && location.state.tab ? Number(location.state.tab) : null;
-  const isActiveForTab = (tabId, fallbackPathStartsWith) => {
-    if (firstTournamentPath) {
-      return location.pathname === firstTournamentPath && activeTab === tabId;
-    }
-    if (fallbackPathStartsWith) {
-      return location.pathname.startsWith(fallbackPathStartsWith) && activeTab === tabId;
-    }
-    return false;
+  const activeTabFromUrl = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    return Number(params.get('tab')) || null;
+  }, [location.search]);
+
+  useEffect(() => {
+    setLocalActiveTab(activeTabFromUrl);
+  }, [activeTabFromUrl]);
+
+  const basePath = `/sportsbook/${sport?.sportId}`;
+
+  const buildLink = (tabId) => ({
+    pathname: basePath,
+    search: `?tab=${tabId}`,
+  });
+
+  const isActiveForTab = (tabId) => localActiveTab === tabId;
+
+  const handleNavClick = (tabId) => {
+    setLocalActiveTab(tabId);
+    if (isMobile) setIsSideNavbarOpen((prev) => !prev);
   };
 
   return (
@@ -56,35 +64,20 @@ const TournamentDropdown = (props) => {
           <Box component="span" className="icon-box">
             {sport?.iconUrl ? <img src={sport?.iconUrl} alt="sportImg" /> : <DotCircleIcon />}
           </Box>
-          {isSideNavbarOpen ? (
+          {isSideNavbarOpen && (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
               {titleText}
             </motion.span>
-          ) : null}
+          )}
         </Box>
       }
       accordionContent={
         <Box component="ul" className="list-item-box">
           <Box component="li" className="list-item" key={`live-${sport?.sportId}`}>
             <NavLink
-              to={
-                tournaments && tournaments.length > 0
-                  ? {
-                      pathname: firstTournamentPath,
-                      search: '?tab=1',
-                      state: { tab: 1 },
-                    }
-                  : `/sportsbook/${sport?.sportId}?tab=1`
-              }
-              onClick={() => {
-                setLocalActiveTab(1);
-                if (isMobile) setIsSideNavbarOpen((prev) => !prev);
-              }}
-              className={() =>
-                `nav-link ${
-                  localActiveTab === 1 || isActiveForTab(1, `/sportsbook/live/${sport?.sportId}`) ? 'active' : ''
-                }`
-              }
+              to={buildLink(1)}
+              onClick={() => handleNavClick(1)}
+              className={() => `nav-link ${isActiveForTab(1) && location.pathname === basePath ? 'active' : ''}`}
             >
               {!isSideNavbarOpen ? (
                 <CustomTooltip placement="right" title="Live & Upcoming">
@@ -97,34 +90,19 @@ const TournamentDropdown = (props) => {
                   <LiveIcon />
                 </Box>
               )}
-              {isSideNavbarOpen ? (
+              {isSideNavbarOpen && (
                 <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
                   Live & Upcoming
                 </motion.span>
-              ) : null}
+              )}
             </NavLink>
           </Box>
 
           <Box component="li" className="list-item" key={`outrights-${sport?.sportId}`}>
             <NavLink
-              to={
-                tournaments && tournaments.length > 0
-                  ? {
-                      pathname: firstTournamentPath,
-                      search: '?tab=2',
-                      state: { tab: 2 },
-                    }
-                  : `/sportsbook/${sport?.sportId}?tab=2`
-              }
-              onClick={() => {
-                setLocalActiveTab(2);
-                if (isMobile) setIsSideNavbarOpen((prev) => !prev);
-              }}
-              className={() =>
-                `nav-link ${
-                  localActiveTab === 2 || isActiveForTab(2, `/sportsbook/prematch/${sport?.sportId}`) ? 'active' : ''
-                }`
-              }
+              to={buildLink(2)}
+              onClick={() => handleNavClick(2)}
+              className={() => `nav-link ${isActiveForTab(2) && location.pathname === basePath ? 'active' : ''}`}
             >
               {!isSideNavbarOpen ? (
                 <CustomTooltip placement="right" title="Outrights">
@@ -137,25 +115,20 @@ const TournamentDropdown = (props) => {
                   <Outrights />
                 </Box>
               )}
-              {isSideNavbarOpen ? (
+              {isSideNavbarOpen && (
                 <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
                   Outrights
                 </motion.span>
-              ) : null}
+              )}
             </NavLink>
           </Box>
 
           {tournaments.map((tournament) => (
-            <Box
-              component="li"
-              className="list-item"
-              key={tournament.tournamentId}
-              // onClick={() => handleCheckboxChange(tournament)}
-            >
+            <Box component="li" className="list-item" key={tournament.tournamentId}>
               <NavLink
-                to={`/sportsbook/${sport?.sportId}/${tournament?.Country?.countryId}/${tournament?.tournamentId}`}
+                to={`${basePath}/${tournament?.Country?.countryId}/${tournament?.tournamentId}`}
                 onClick={() => isMobile && setIsSideNavbarOpen((prev) => !prev)}
-                className="nav-link"
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
               >
                 {!isSideNavbarOpen ? (
                   <CustomTooltip
@@ -171,7 +144,7 @@ const TournamentDropdown = (props) => {
                     {tournament?.iconUrl}
                   </Box>
                 )}
-                {isSideNavbarOpen ? (
+                {isSideNavbarOpen && (
                   <motion.span
                     initial="hidden"
                     animate="visible"
@@ -179,30 +152,18 @@ const TournamentDropdown = (props) => {
                     variants={slideVariants}
                     className="text"
                   >
-                    {tournament.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
+                    {tournament?.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
                   </motion.span>
-                ) : null}
+                )}
               </NavLink>
             </Box>
           ))}
+
           <Box component="li" className="list-item" key={`all-${sport?.sportId}`}>
             <NavLink
-              to={
-                tournaments && tournaments.length > 0
-                  ? {
-                      pathname: firstTournamentPath,
-                      search: '?tab=3',
-                      state: { tab: 3 },
-                    }
-                  : `/sportsbook/${sport?.sportId}?tab=3`
-              }
-              onClick={() => {
-                setLocalActiveTab(3);
-                if (isMobile) setIsSideNavbarOpen((prev) => !prev);
-              }}
-              className={() =>
-                `nav-link ${localActiveTab === 3 || isActiveForTab(3, `/sportsbook/${sport?.sportId}`) ? 'active' : ''}`
-              }
+              to={buildLink(3)}
+              onClick={() => handleNavClick(3)}
+              className={() => `nav-link ${isActiveForTab(3) && location.pathname === basePath ? 'active' : ''}`}
             >
               {!isSideNavbarOpen ? (
                 <CustomTooltip placement="right" title="View All">
@@ -215,11 +176,11 @@ const TournamentDropdown = (props) => {
                   <ViewAllIcon />
                 </Box>
               )}
-              {isSideNavbarOpen ? (
+              {isSideNavbarOpen && (
                 <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
                   View All
                 </motion.span>
-              ) : null}
+              )}
             </NavLink>
           </Box>
         </Box>
