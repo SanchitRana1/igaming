@@ -195,7 +195,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           ) : (
             <AuthSection />
           )}
-          <AuthModel />
+          {!isWaitlist ? <AuthModel /> : <WaitingListAuthModel />}
         </Box>
       </HeaderWrapper>
 
@@ -209,8 +209,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       )}
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
-
-      {isWaitlist && <WaitingListAuthModel />}
     </>
   );
 };

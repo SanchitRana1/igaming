@@ -69,7 +69,11 @@ import {
   twitchService,
   verifyEmailService,
 } from '../../network/services/auth.service';
-import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import {
+  openErrorToaster,
+  // openInfoToaster,
+  openSuccessToaster,
+} from '../../network/interceptors/handlers/toaster.helpers';
 import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
 import Phantom from './phantom.utils';
@@ -83,12 +87,17 @@ import { resetUserData } from '../user/user.redux';
 
 function* loginWorker(action) {
   try {
-    const result = yield loginService(action.payload);
+    const result = yield loginService(action.payload.data);
     const { isTwoFactor, accessToken, user, userId } = result;
     if (!isTwoFactor && accessToken && user) {
       signIn(accessToken);
       yield put(loginSuccess(user));
-      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      openSuccessToaster({
+        message:
+          user && user?.emailVerified
+            ? translateLanguage('loggedinSuccessfully')
+            : translateLanguage('Verification Emai Sent'),
+      });
     } else {
       yield put(
         setVerificationDetails({
@@ -97,7 +106,7 @@ function* loginWorker(action) {
         })
       );
       yield put(setModalContent('PinForm'));
-      yield put(setOpenAuthPopup(true));
+      yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
     yield put(loginFailure(error));
@@ -144,6 +153,7 @@ function* logoutWorker(action) {
 
 function* signupWorker(action) {
   try {
+    const { isWaitlist } = action.payload;
     const result = yield signupService(action.payload);
     if (result) {
       yield put(signupSuccess(result));
@@ -151,9 +161,10 @@ function* signupWorker(action) {
       if (token) {
         signIn(token);
         yield put(loginSuccess(user));
-        openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+        openSuccessToaster({ message: 'Verification Emai Sent.' });
+        // openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       }
-      yield put(setOpenAuthPopup(false));
+      yield put(setOpenAuthPopup(isWaitlist === 'true'));
     }
   } catch (error) {
     console.log('Error', error);

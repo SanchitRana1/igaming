@@ -2,6 +2,38 @@ import { Box, styled } from '@mui/material';
 
 const AuthFormWrapper = styled(Box)(({ theme }) => ({
   '.auth-form-box': {
+    '.verify-mail-centered': {
+      width: '100%',
+      height: '100%',
+      minHeight: theme.spacing(40),
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      textAlign: 'center',
+      flexDirection: 'column',
+
+      '.verify-mail-bg': {
+        background: 'rgba(255, 255, 255, 0.15)', // subtle white tint instead of dark
+        backdropFilter: 'blur(6px)', // gives a soft glassy look
+        borderRadius: theme.spacing(2),
+        padding: theme.spacing(2),
+        boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)',
+      },
+
+      '.verify-mail-text': {
+        // fontSize: theme.spacing(2.5),
+        fontWeight: 500,
+        lineHeight: 1.4,
+        letterSpacing: '2px',
+        textTransform: 'uppercase',
+        color: '#ffffffff',
+        background: `linear-gradient(90deg, ${theme.palette.primary.light}, ${theme.palette.secondary.main})`,
+        WebkitBackgroundClip: 'text',
+        // WebkitTextFillColor: 'transparent',
+        display: 'inline-block',
+      },
+    },
+
     '.custom-input-field-box': {
       marginBottom: theme.spacing(1),
     },

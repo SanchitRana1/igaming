@@ -2,7 +2,7 @@ import { Dialog, styled } from '@mui/material';
 
 const ModalDialog = styled(Dialog)(({ theme, isWaitlist }) => ({
   '.MuiModal-backdrop': {
-    backgroundColor: `rgba(${theme.palette.black.mainOpacity}, ${isWaitlist ? 0.9 : 0.75})`,
+    backgroundColor: `rgba(${theme.palette.black.mainOpacity}, ${isWaitlist ? 0.95 : 0.75})`,
     // backgroundColor: `rgba(${theme.palette.black.mainOpacity}, 0.925)`,
     backdropFilter: 'blur(0px)',
   },
@@ -126,7 +126,9 @@ const ModalDialog = styled(Dialog)(({ theme, isWaitlist }) => ({
         '.dialog-auth-bg-img': {
           width: '100%',
           maxWidth: theme.spacing(21.25),
-          backgroundImage: "url('../../../../assets/images/stock-images/auth-modal-bg-img.webp')",
+          backgroundImage: isWaitlist
+            ? "url('../../../../assets/images/stock-images/auth-modal-bg-img_1.webp')"
+            : "url('../../../../assets/images/stock-images/auth-modal-bg-img.webp')",
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
           backgroundPosition: 'center',

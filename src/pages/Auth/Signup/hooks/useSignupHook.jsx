@@ -112,7 +112,6 @@ const useSignupHook = () => {
   useEffect(() => {
     if (!signupData) return;
 
-    console.log('signupData', signupData);
     setError((prevError) => ({
       ...prevError,
       userNameExist: signupData?.message === 'Username already exist',

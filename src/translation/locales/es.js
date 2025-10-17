@@ -1109,6 +1109,19 @@ const es = {
   SendVerificationEmail: 'Enviar correo de verificación',
   Profile: 'Perfil',
   ProfileComplete: 'Perfil completo',
+
+  TabDisabled: 'Esta funcionalidad está restringida para este usuario',
+
+  // Waitlist
+  VerifyMailSent: 'Se ha enviado el correo electrónico de verificación.',
+  WaitlistJoined: 'Te has unido a nuestra lista de espera',
+  WaitlistLimitedAccess: 'Gracias por unirse a nuestra lista de espera de acceso limitado',
+  WaitlistPosition: 'Posición en la lista de espera',
+  TotalRegisteredUsers: 'Total de usuarios registrados',
+  YourReferrals: 'Tus referencias',
+  LimitedAccess: 'Acceso limitado',
+  JoinOurWaitlist: 'Únase a nuestra lista de espera',
+  UnlockEasyAccess: 'Ingrese su información para desbloquear acceso temprano + recompensas mejoradas.',
 };
 
 export default es;

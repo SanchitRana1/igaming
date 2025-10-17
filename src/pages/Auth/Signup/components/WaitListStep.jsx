@@ -39,12 +39,12 @@ const AuthStep = () => {
   return (
     <AuthFormWrapper>
       <Box className="heading-box">
-        <Box className="label-text">Limited Access</Box>
+        <Box className="label-text">{t('LimitedAccess')}</Box>
         <Typography variant="h5" className="heading-text">
-          Join our Waitlist
+          {t('JoinOurWaitlist')}
         </Typography>
         <Typography variant="h6" className="sub-heading-text">
-          Enter your information to unlock early access + boosted rewards.
+          {t('UnlockEasyAccess')}
         </Typography>
       </Box>
 
