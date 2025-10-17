@@ -44,18 +44,24 @@ import PageLayout from '@pageLayout';
 import { useSelector } from 'react-redux';
 
 const CustomRoutes = () => {
-  // Get isWaitlist from auth store
   const isWaitlist = useSelector((state) => state.auth?.isWaitlist);
 
-  // If waitlist is true, mark all routes as private
+  // Helper: determine if route should be skipped
+  const shouldSkipWaitlistProtection = (path) => {
+    if (!path) return false;
+    const lower = path.toLowerCase();
+    return lower === '/' || lower.includes('verify-email');
+  };
+
+  // If waitlist is true, mark all routes as private — except '/' or 'verify-email'
   const adjustedRoutes = routes.map((route) => ({
     ...route,
-    isPrivate: isWaitlist ? true : route.isPrivate,
+    isPrivate: isWaitlist && !shouldSkipWaitlistProtection(route.path) ? true : route.isPrivate,
   }));
 
   const adjustedAccountRoutes = accountRoutes.map((route) => ({
     ...route,
-    isPrivate: isWaitlist ? true : route.isPrivate,
+    isPrivate: isWaitlist && !shouldSkipWaitlistProtection(route.path) ? true : route.isPrivate,
   }));
 
   return (
