@@ -3,6 +3,7 @@ import { Box, styled } from '@mui/material';
 const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
   '&.bet-slip-card-wrapper': {
     width: '100%',
+    height: '100%',
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(0.75),
@@ -251,6 +252,10 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
+    '.empty-bet-slip-card': {
+      margin: 'auto !important',
+    },
+
     '&.multiple-bets': {
       backgroundColor: theme.palette.tertiary.main,
       borderRadius: theme.spacing(0.5, 0.5, 0, 0),
@@ -272,19 +277,6 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.bet-slip-card': {
-        '&::before': {
-          display: 'none',
-        },
-      },
-    },
-
-    '&.empty-bet-slip-bets': {
-      width: '100%',
-      margin: 'auto !important',
-
-      '&.multiple-bets': {
-        all: 'unset',
-
         '&::before': {
           display: 'none',
         },

@@ -112,7 +112,8 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
         display: 'flex',
         justifyContent: 'flex-end',
         alignItems: 'center',
-        padding: theme.spacing(0.125, 0.75),
+        gap: theme.spacing(0.25),
+        padding: theme.spacing(0.125, 0.375),
       },
 
       '.MuiDivider-root': {
