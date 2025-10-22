@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
+import { useDispatch } from 'react-redux';
 import useEmailVerifyHook from '../../hooks/useEmailVerifyHook';
 import AuthFormWrapper from '../../../style';
+import { setVerifyEmailOpen } from '../../../../../redux-saga/auth/auth.redux';
 
 const Index = () => {
   const {
@@ -17,7 +19,14 @@ const Index = () => {
     responseMessage,
     verifyEmailLoader,
     handleLoginPopup,
+    isWaitlist,
   } = useEmailVerifyHook();
+
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(setVerifyEmailOpen(true));
+  }, []);
+
   return (
     <CustomModalDialog
       onClose={handleClose}
@@ -28,6 +37,7 @@ const Index = () => {
           {responseMessage?.isEmailVerified ? t('emailVerified') : t('verifyYourEmail')}
         </Typography>
       }
+      isWaitlist={isWaitlist}
     >
       <AuthFormWrapper>
         <Box className="auth-form-box">

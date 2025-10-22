@@ -9,7 +9,7 @@ import {
 
 const useForgetPasswordHooks = () => {
   const dispatch = useDispatch();
-  const { forgotPasswordLoading, forgotPasswordData } = useSelector((state) => state.auth);
+  const { forgotPasswordLoading, forgotPasswordData, isWaitlist } = useSelector((state) => state.auth);
   const [success, setSuccess] = useState({
     isMailSent: false,
     tokenExpireTime: 0,
@@ -38,7 +38,7 @@ const useForgetPasswordHooks = () => {
   useEffect(() => {
     if (forgotPasswordData?.changePasswordRequest) {
       dispatch(setModalContent(''));
-      dispatch(setOpenAuthPopup(false));
+      dispatch(setOpenAuthPopup(isWaitlist));
       dispatch(setForgotPasswordData(null));
     }
   }, [dispatch, forgotPasswordData]);

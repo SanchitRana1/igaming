@@ -44,11 +44,19 @@ import {
   codeVerificationStart,
   setModalContent,
   setVerificationDetails,
+  getWaitlistDetailsStart,
+  getWaitlistDetailsSuccess,
+  getWaitlistDetailsFail,
+  getWaitlistStart,
+  getWaitlistSuccess,
+  getWaitlistFail,
 } from './auth.redux';
 import {
   codeVerificationLoginService,
   codeVerificationService,
   forgetPasswordService,
+  getWaitlistService,
+  getWaitlistUserDetailsService,
   googleService,
   loginService,
   logoutService,
@@ -61,7 +69,11 @@ import {
   twitchService,
   verifyEmailService,
 } from '../../network/services/auth.service';
-import { openErrorToaster, openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import {
+  openErrorToaster,
+  // openInfoToaster,
+  openSuccessToaster,
+} from '../../network/interceptors/handlers/toaster.helpers';
 import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
 import Phantom from './phantom.utils';
@@ -75,12 +87,17 @@ import { resetUserData } from '../user/user.redux';
 
 function* loginWorker(action) {
   try {
-    const result = yield loginService(action.payload);
+    const result = yield loginService(action.payload.data);
     const { isTwoFactor, accessToken, user, userId } = result;
     if (!isTwoFactor && accessToken && user) {
       signIn(accessToken);
       yield put(loginSuccess(user));
-      openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+      openSuccessToaster({
+        message:
+          user && user?.emailVerified
+            ? translateLanguage('loggedinSuccessfully')
+            : translateLanguage('Verification Emai Sent'),
+      });
     } else {
       yield put(
         setVerificationDetails({
@@ -89,7 +106,7 @@ function* loginWorker(action) {
         })
       );
       yield put(setModalContent('PinForm'));
-      yield put(setOpenAuthPopup(true));
+      yield put(setOpenAuthPopup(false));
     }
   } catch (error) {
     yield put(loginFailure(error));
@@ -136,6 +153,7 @@ function* logoutWorker(action) {
 
 function* signupWorker(action) {
   try {
+    const { isWaitlist } = action.payload;
     const result = yield signupService(action.payload);
     if (result) {
       yield put(signupSuccess(result));
@@ -143,15 +161,18 @@ function* signupWorker(action) {
       if (token) {
         signIn(token);
         yield put(loginSuccess(user));
-        openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
+        openSuccessToaster({ message: 'Verification Emai Sent.' });
+        // openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       }
-      yield put(setOpenAuthPopup(false));
+      yield put(setOpenAuthPopup(isWaitlist === 'true'));
     }
   } catch (error) {
+    console.log('Error', error);
     openErrorToaster({
       message:
         error?.message === 'EMAIL_ALREADY_EXIST'
-          ? translateLanguage('alreadyExist', { name: 'Email' })
+          ? // ? translateLanguage('alreadyExist', { name: translateLanguage('email') })
+            'Email Already Exist.'
           : error?.message || error?.data || '',
     });
     yield put(signupFailure(error));
@@ -353,6 +374,30 @@ function* resetForgetPasswordWorker(action) {
   }
 }
 
+function* getWaitlistWorker() {
+  try {
+    const result = yield getWaitlistService();
+    if (result) {
+      yield put(getWaitlistSuccess(result));
+    }
+  } catch (error) {
+    yield put(getWaitlistFail(error));
+  }
+}
+
+function* getWaitlistUserDetailsWorker(action) {
+  try {
+    // console.log("action.payload", action.payload)
+    const { userId } = action.payload;
+    const result = yield getWaitlistUserDetailsService(userId);
+    console.log('Result', result);
+    if (result) {
+      yield put(getWaitlistDetailsSuccess(result));
+    }
+  } catch (error) {
+    yield put(getWaitlistDetailsFail(error));
+  }
+}
 function* authenticationWatcher() {
   yield takeLatest(loginStart.type, loginWorker);
   yield takeLatest(logoutStart.type, logoutWorker);
@@ -368,6 +413,8 @@ function* authenticationWatcher() {
   yield takeLatest(resetForgetPasswordStart.type, resetForgetPasswordWorker);
   yield takeLatest(resendOTPStart.type, resendOTPWorker);
   yield takeLatest(codeVerificationStart.type, codeVerificationWorker);
+  yield takeLatest(getWaitlistStart.type, getWaitlistWorker);
+  yield takeLatest(getWaitlistDetailsStart.type, getWaitlistUserDetailsWorker);
 }
 
 export default authenticationWatcher;

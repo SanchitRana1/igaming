@@ -325,9 +325,7 @@ function* fetchFiatCurrencyDataWorker() {
       'the-open-network',
       'tron',
     ]);
-    console.log('list', list);
     const data = yield fetchFiatCurrencyDataService(list);
-    // console.log("Data", data)
     if (data) {
       yield put(fetchFiatCurrencyDataSuccess(data));
     }

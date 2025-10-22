@@ -19,10 +19,11 @@ const useAuthHooks = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { modalContent, openAuthPopUp, isLoggedIn, isLoggedOut } = useSelector((state) => state.auth);
+  const { modalContent, openAuthPopUp, isLoggedIn, isLoggedOut, isWaitlist, isVerifyEmailOpen } = useSelector(
+    (state) => state.auth
+  );
   const { userData } = useSelector((state) => state.profile);
   const { selectedLanguageIndex } = useSelector((state) => state.user);
-
   const handleOpen = (content) => {
     if (content === 'Register') dispatch(registrationCountStart());
     dispatch(setModalContent(content));
@@ -30,7 +31,7 @@ const useAuthHooks = () => {
   };
 
   const handleClose = () => {
-    dispatch(setOpenAuthPopup(false));
+    dispatch(setOpenAuthPopup(!!isWaitlist && !!isVerifyEmailOpen));
     dispatch(resetSignUp());
     dispatch(setForgotPasswordData(null));
   };
@@ -87,6 +88,8 @@ const useAuthHooks = () => {
     isLoggedIn,
     renderProfileMenuList,
     userData,
+    isWaitlist,
+    isVerifyEmailOpen,
   };
 };
 

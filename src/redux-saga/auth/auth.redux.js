@@ -32,6 +32,11 @@ const initialState = {
   codeVerificationSuccess: false,
   verificationDetails: null,
   verificationContext: 'login',
+  waitlistUserDetails: null,
+  waitlistUserDetailsLoading: false,
+  isVerifyEmailOpen: false,
+  isWaitlist: null,
+  isWaitlistLoading: false,
 };
 
 const authenticationSlice = createSlice({
@@ -57,7 +62,13 @@ const authenticationSlice = createSlice({
     }),
     setLoginData: (state, action) => ({ ...state, loginData: action.payload }),
 
-    signupStart: (state) => ({ ...state, signupLoading: true }),
+    setVerifyEmailOpen: (state, action) => ({ ...state, isVerifyEmailOpen: action.payload }),
+    signupStart: (state) => ({
+      ...state,
+      signupLoading: true,
+      waitlistUserDetailsLoading: true,
+      verifyEmailData: null,
+    }),
     registrationCountStart: () => {},
     resetSignUp: (state) => ({ ...state, signupData: null }),
     signupSuccess: (state, action) => ({
@@ -65,8 +76,14 @@ const authenticationSlice = createSlice({
       signupData: { isUserSignup: true },
       signupLoading: false,
       loginData: action?.payload,
+      waitlistUserDetailsLoading: false,
     }),
-    signupFailure: (state, action) => ({ ...state, signupLoading: false, signupData: action.payload }),
+    signupFailure: (state, action) => ({
+      ...state,
+      signupLoading: false,
+      signupData: action.payload,
+      waitlistUserDetailsLoading: false,
+    }),
     setLogout: (state, action) => ({ ...state, isLoggedOut: action.payload }),
     logoutStart: (state) => ({ ...state, loading: true, isLoggedOut: false }),
     logoutSuccess: (state) => {
@@ -77,6 +94,7 @@ const authenticationSlice = createSlice({
         isLoggedIn: false,
         loginData: null,
         isLoggedOut: true,
+        waitlistUserDetails: null,
       };
     },
     logoutFailure: (state) => ({ ...state, loading: false, isLoggedOut: false }),
@@ -155,7 +173,12 @@ const authenticationSlice = createSlice({
       twitchLoading: false,
     }),
     verifyEmailStart: (state) => ({ ...state, verifyEmailLoader: true, verifyEmailData: null }),
-    verifyEmailSuccess: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
+    verifyEmailSuccess: (state, action) => ({
+      ...state,
+      verifyEmailLoader: false,
+      verifyEmailData: action.payload,
+      isVerifyEmailOpen: false,
+    }),
     verifyEmailFailure: (state, action) => ({ ...state, verifyEmailLoader: false, verifyEmailData: action.payload }),
 
     sendVerifyEmailStart: (state) => ({ ...state, sendVerifyEmailLoader: true, sendVerifyEmailSuccess: false }),
@@ -221,6 +244,30 @@ const authenticationSlice = createSlice({
     resetAuthSuccess: (state) => {
       state.success = initialState.success;
     },
+    getWaitlistStart: (state) => {
+      // state.isWaitlist = null;
+      state.isWaitlistLoading = true;
+    },
+    getWaitlistSuccess: (state, action) => {
+      state.isWaitlist = action?.payload?.isWaitList;
+      state.isWaitlistLoading = false;
+    },
+    getWaitlistFail: (state) => {
+      state.isWaitlist = false;
+      state.isWaitlistLoading = false;
+    },
+    getWaitlistDetailsStart: (state) => {
+      state.waitlistUserDetails = null;
+      state.waitlistUserDetailsLoading = true;
+    },
+    getWaitlistDetailsSuccess: (state, action) => {
+      state.waitlistUserDetails = action?.payload;
+      state.waitlistUserDetailsLoading = false;
+    },
+    getWaitlistDetailsFail: (state) => {
+      state.waitlistUserDetails = null;
+      state.waitlistUserDetailsLoading = false;
+    },
   },
 });
 
@@ -281,6 +328,15 @@ export const {
   resendOTPFailure,
   resendOTPSuccess,
   resetAuthSuccess,
+
+  getWaitlistStart,
+  getWaitlistSuccess,
+  getWaitlistFail,
+
+  getWaitlistDetailsStart,
+  getWaitlistDetailsSuccess,
+  getWaitlistDetailsFail,
+  setVerifyEmailOpen,
 } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;
