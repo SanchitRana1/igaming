@@ -20,7 +20,7 @@ import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import ScoreCard from '../../../../components/Common_Sections/ScoreCardSection';
 import { liveTrackerSports } from '../../shared/sportsConfig';
 
-const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMarketLoad = false }) => {
+const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -38,7 +38,6 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
     marketIds: [],
     markets: {},
   });
-
   const socketData = useRef({
     socket: null,
     matchRoomId: null,
@@ -77,23 +76,23 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
     });
   }, [singleEventMarket, marketIds, singleEvent]);
 
-  // Initial fetch for all markets
-  useEffect(() => {
-    if (singleEvent?.matchId && !preventAutoMarketLoad) {
-      dispatch(
-        getSingleEventMarketStart({
-          matchId: singleEvent.matchId,
-          sportId: singleEvent.sportId,
-          tournamentId: singleEvent.tournamentId,
-          isLive,
-          categoryId: 'All',
-          page: 1,
-          pageSize: 4,
-        })
-      );
-      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
-    }
-  }, [singleEvent?.matchId, preventAutoMarketLoad, dispatch, isLive, singleEvent?.sportId, singleEvent?.tournamentId]);
+  // // Initial fetch for all markets
+  // useEffect(() => {
+  //   if (singleEvent?.matchId && !preventAutoMarketLoad) {
+  //     dispatch(
+  //       getSingleEventMarketStart({
+  //         matchId: singleEvent.matchId,
+  //         sportId: singleEvent.sportId,
+  //         tournamentId: singleEvent.tournamentId,
+  //         isLive,
+  //         categoryId: 'All',
+  //         page: 1,
+  //         pageSize: 4,
+  //       })
+  //     );
+  //     dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+  //   }
+  // }, [singleEvent?.matchId, preventAutoMarketLoad, dispatch, isLive, singleEvent?.sportId, singleEvent?.tournamentId]);
 
   // Load more markets on pagination
   const handleLoadMoreMarkets = useCallback(() => {
@@ -104,7 +103,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
         sportId: matchDetails.sportId,
         tournamentId: matchDetails.tournamentId,
         isLive: compareInString(singleEvent.status, '1'),
-        categoryId: selectedMarketCategory || 'All',
+        categoryId: selectedMarketCategory,
         page: currentPage + 1,
         pageSize: 4,
       })
@@ -258,21 +257,21 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
     dispatch(marketTabChangeLoadingStart());
     setMatchMarket((current) => ({ ...current, markets: {}, marketIds: [] }));
 
-    if (value === 'All') {
-      dispatch(
-        getSingleEventMarketStart({
-          matchId: matchDetails.matchId,
-          sportId: matchDetails.sportId,
-          tournamentId: matchDetails.tournamentId,
-          isLive,
-          categoryId: 'All',
-          page: 1,
-          pageSize: 4,
-        })
-      );
-      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
-      return;
-    }
+    // if (value === 'All') {
+    //   dispatch(
+    //     getSingleEventMarketStart({
+    //       matchId: matchDetails.matchId,
+    //       sportId: matchDetails.sportId,
+    //       tournamentId: matchDetails.tournamentId,
+    //       isLive,
+    //       categoryId: 'All',
+    //       page: 1,
+    //       pageSize: 4,
+    //     })
+    //   );
+    //   dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+    //   return;
+    // }
 
     const selectedCategory = marketCategories.find((cat) => cat.marketCategoryId === value);
     if (selectedCategory) {
@@ -284,7 +283,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
           isLive,
           categoryId: selectedCategory.marketCategoryId,
           page: 1,
-          pageSize: 4,
+          pageSize: 1000,
         })
       );
       dispatch(selectMarketCategory({ categoryId: selectedCategory.marketCategoryId, isLive }));
@@ -292,10 +291,10 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
   };
 
   const linkGamesTab = [
-    {
-      label: t('ALL'),
-      value: 'All',
-    },
+    // {
+    //   label: t('ALL'),
+    //   value: 'All',
+    // },
     ...marketCategories.map((cat) => ({
       label: cat.name[i18n.language] || cat.name.en,
       value: cat.marketCategoryId,
@@ -311,7 +310,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
           isLive={isLive}
           betStatus={betStatus}
           onLoadMore={handleLoadMoreMarkets}
-          showLoadMore={currentPage < totalPage}
+          showLoadMore={false}
           providerMatchId={singleEvent?.providerMatchId}
           matchDetails={matchDetails}
         />
@@ -326,7 +325,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, preventAutoMa
           isLive={isLive}
           betStatus={betStatus}
           onLoadMore={handleLoadMoreMarkets}
-          showLoadMore={currentPage < totalPage}
+          showLoadMore={false}
           providerMatchId={singleEvent?.providerMatchId}
           matchDetails={matchDetails}
         />

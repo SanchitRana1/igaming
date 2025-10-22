@@ -2,6 +2,7 @@ import { put, takeEvery } from 'redux-saga/effects';
 
 import {
   getSportsStart,
+  getFeaturedSportsEventStart,
   getSportsSuccess,
   getSportsFailure,
   getSportsEventStart,
@@ -15,8 +16,11 @@ import {
   getTournamentEventFailure,
   getSportsAllSidebarSuccess,
   getSportsAllSidebarFailure,
+  getFeaturedSportsEventSuccess,
+  getFeaturedSportsEventFailure,
 } from './sport.redux';
 import {
+  getFeaturedSportsEventService,
   getSportsAllService,
   getSportsEventService,
   getSportsService,
@@ -28,6 +32,8 @@ function* sportWatcher() {
   yield takeEvery(getSportsAllStart.type, sportAllWorker);
 
   yield takeEvery(getSportsEventStart.type, sportEventWorker);
+  yield takeEvery(getFeaturedSportsEventStart.type, faeturedSportEventWorker);
+
   yield takeEvery(getTournamentEventStart.type, getTournamentEventWorker);
 }
 
@@ -82,6 +88,22 @@ function* sportEventWorker(action) {
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(getSportsEventFailure());
+  }
+}
+function* faeturedSportEventWorker(action) {
+  try {
+    const data = yield getFeaturedSportsEventService(action.payload);
+
+    if (data) {
+      yield put(getFeaturedSportsEventSuccess(data.matchesData));
+    }
+    if (!data) {
+      // yield put(showErrorMessage({ msg: error.message }));
+      yield put(getFeaturedSportsEventFailure());
+    }
+  } catch (error) {
+    // yield put(showErrorMessage({ msg: error.message }));
+    yield put(getFeaturedSportsEventFailure());
   }
 }
 

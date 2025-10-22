@@ -7,7 +7,7 @@ import store from '../store/store';
 import { navigateTo, toggleLoginModal } from '../redux-saga/UI/UI.redux';
 import { addOrRemoveGameStart } from '../redux-saga/casino/favorite/favorite.redux';
 import { favoriteMatchStart } from '../redux-saga/sportsbook/favorite/favorite.redux';
-import { getEventTeams } from './sportsBookHelper';
+import { getEventTeams, getTypeEn } from './sportsBookHelper';
 
 export const addOrRemoveToBetslip = (
   odd,
@@ -26,7 +26,7 @@ export const addOrRemoveToBetslip = (
     countryId: match?.countryId || match?.country?.countryId,
     sportId: match?.sportId,
     feedProvider: 1,
-    outcomeType: oddName,
+    outcomeType: getTypeEn(odd?.type) || oddName,
     specialBetValue: odd?.specialBetValue,
     tournamentId: match?.tournamentId,
     odds: odd?.odd,
@@ -34,6 +34,7 @@ export const addOrRemoveToBetslip = (
     marketId: oddMarket?.matchMarket?.marketId,
     matchId: match?.matchId,
     matchMarketId: oddMarket?.matchMarketId,
+    matchMarketIds: oddMarket?.matchMarketIds,
     homeTeamId: homeTeam?.team?.teamId,
     awayTeamId: awayTeam?.team?.teamId,
     homeTeam: homeTeamName,
