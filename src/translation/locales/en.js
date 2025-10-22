@@ -1105,7 +1105,6 @@ const en = {
   TabDisabled: 'This Functionality is restricted for this user',
 
   // Waitlist
-  VerifyMailSent: 'Verification email has been sent',
   WaitlistJoined: 'You’ve joined our Waitlist',
   WaitlistLimitedAccess: 'Thanks for joining our Limited Access waitlist',
   WaitlistPosition: 'Waitlist Position',
@@ -1114,6 +1113,10 @@ const en = {
   LimitedAccess: 'Limited Access',
   JoinOurWaitlist: 'Join our Waitlist',
   UnlockEasyAccess: 'Enter your information to unlock early access + boosted rewards.',
+  VerifyMailSent: 'Please Verify your email!',
+  JoinWaitlist: 'Join Waitlist',
+  TokenAirdrop: 'Token Airdrop',
+  BoostRewards: 'Boost your rewards by referring your friends',
 };
 
 export default en;

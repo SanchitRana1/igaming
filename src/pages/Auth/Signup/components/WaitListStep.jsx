@@ -39,7 +39,10 @@ const AuthStep = () => {
   return (
     <AuthFormWrapper>
       <Box className="heading-box">
-        <Box className="label-text">{t('LimitedAccess')}</Box>
+        <Box className="label-box">
+          <Typography className="label-text">{t('LimitedAccess')}</Typography>
+          <Typography className="label-text">{t('TokenAirdrop')}</Typography>
+        </Box>
         <Typography variant="h5" className="heading-text">
           {t('JoinOurWaitlist')}
         </Typography>
@@ -143,7 +146,7 @@ const AuthStep = () => {
             <Box className="btn-box">
               {error?.resolveErrorFirst && <CustomErrorComponent text={t('resolveAboveErrorFirst')} />}
               <CustomButton buttonType="primary" type="submit" fullWidth disabled={signupLoading}>
-                {signupLoading ? <ThreeDotLoader /> : t('Join Waitist')}
+                {signupLoading ? <ThreeDotLoader /> : t('JoinWaitlist')}
               </CustomButton>
             </Box>
           </Form>
