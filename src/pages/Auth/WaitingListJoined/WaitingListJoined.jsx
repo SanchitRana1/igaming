@@ -119,6 +119,11 @@ const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsL
               }}
             />
           )}
+          <Box className="heading-box">
+            <Typography variant="h6" className="referral-sub-heading-text">
+              {t('BoostRewards')}
+            </Typography>
+          </Box>
         </Box>
 
         <Box className="waiting-list-social-box">

@@ -16,7 +16,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         background: 'rgba(255, 255, 255, 0.15)', // subtle white tint instead of dark
         backdropFilter: 'blur(6px)', // gives a soft glassy look
         borderRadius: theme.spacing(2),
-        padding: theme.spacing(2),
+        padding: theme.spacing(2, 1.25),
         boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)',
       },
 
@@ -24,7 +24,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         // fontSize: theme.spacing(2.5),
         fontWeight: 500,
         lineHeight: 1.4,
-        letterSpacing: '2px',
+        // letterSpacing: '1px',
         textTransform: 'uppercase',
         color: '#ffffffff',
         background: `linear-gradient(90deg, ${theme.palette.primary.light}, ${theme.palette.secondary.main})`,
@@ -312,11 +312,27 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       margin: theme.spacing(1.25, 0),
 
+      '.label-box': {
+        display: 'flex',
+        width: '100%',
+        gap: theme.spacing(0.3),
+      },
       '.label-text': {
         width: 'fit-content',
         backgroundColor: theme.palette.primary.main,
         borderRadius: theme.spacing(0.25),
         color: theme.palette.white.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 600,
+        lineHeight: 1.5,
+        padding: theme.spacing(0.375, 0.75),
+        marginBottom: theme.spacing(0.5),
+      },
+      '.label-text-green': {
+        width: 'fit-content',
+        backgroundColor: theme.palette.secondary.main,
+        borderRadius: theme.spacing(0.25),
+        color: theme.palette.black.main,
         fontSize: theme.spacing(0.75),
         fontWeight: 600,
         lineHeight: 1.5,
@@ -361,6 +377,14 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         lineHeight: 1.5,
         textAlign: 'center',
       },
+
+      '.referral-sub-heading-text': {
+        color: theme.palette.secondary.main,
+        fontSize: theme.spacing(0.8),
+        fontWeight: 500,
+        lineHeight: 1.5,
+        // textAlign: 'center',
+      },
     },
 
     '.waiting-list-numbers-wrap': {
@@ -394,7 +418,7 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         '.number-name-text': {
           color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
           fontSize: theme.spacing(0.875),
-          fontWeight: 400,
+          fontWeight: 600,
           lineHeight: 1.5,
           textAlign: 'center',
         },

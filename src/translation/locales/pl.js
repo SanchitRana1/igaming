@@ -1109,7 +1109,6 @@ const pl = {
   TabDisabled: 'Ta funkcjonalność jest ograniczona dla tego użytkownika',
 
   // waitlist
-  VerifyMailSent: 'O e-mail de verificação foi enviado',
   WaitlistJoined: 'Você entrou na nossa lista de espera',
   WaitlistLimitedAccess: 'Obrigado por se juntar à nossa lista de espera de acesso limitado',
   WaitlistPosition: 'Posição na lista de espera',
@@ -1118,6 +1117,10 @@ const pl = {
   LimitedAccess: 'Acesso limitado',
   JoinOurWaitlist: 'Junte-se à nossa lista de espera',
   UnlockEasyAccess: 'Insira suas informações para desbloquear acesso antecipado + recompensas aprimoradas.',
+  VerifyMailSent: 'Zweryfikuj swój adres e-mail!',
+  JoinWaitlist: 'Dołącz do listy oczekujących',
+  TokenAirdrop: 'Zrzut tokenów',
+  BoostRewards: 'Zwiększ swoje nagrody, polecając znajomym',
 };
 
 export default pl;
