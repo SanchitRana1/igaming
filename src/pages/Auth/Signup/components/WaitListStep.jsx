@@ -41,7 +41,7 @@ const AuthStep = () => {
       <Box className="heading-box">
         <Box className="label-box">
           <Typography className="label-text">{t('LimitedAccess')}</Typography>
-          <Typography className="label-text">{t('TokenAirdrop')}</Typography>
+          <Typography className="label-text-green">{t('TokenAirdrop')}</Typography>
         </Box>
         <Typography variant="h5" className="heading-text">
           {t('JoinOurWaitlist')}

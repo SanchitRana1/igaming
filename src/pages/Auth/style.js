@@ -328,6 +328,17 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(0.375, 0.75),
         marginBottom: theme.spacing(0.5),
       },
+      '.label-text-green': {
+        width: 'fit-content',
+        backgroundColor: theme.palette.secondary.main,
+        borderRadius: theme.spacing(0.25),
+        color: theme.palette.black.main,
+        fontSize: theme.spacing(0.75),
+        fontWeight: 600,
+        lineHeight: 1.5,
+        padding: theme.spacing(0.375, 0.75),
+        marginBottom: theme.spacing(0.5),
+      },
 
       '.heading-text': {
         color: theme.palette.white.main,
