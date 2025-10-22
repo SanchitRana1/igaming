@@ -5,6 +5,32 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
   maxWidth: theme.layoutComponent.containerWidth,
   margin: `${theme.spacing(0)} auto`,
 
+  // ensure any heading button box inside this wrapper stays inline
+  '.heading-btn-box': {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: theme.spacing(0.5),
+    flexWrap: 'nowrap',
+
+    // make sure icon buttons don't expand and stay inline
+    '.MuiButtonBase-root': {
+      display: 'inline-flex',
+      flex: '0 0 auto',
+    },
+
+    // dropdown and filter wrappers should be inline and compact
+    '.custom-menu-dropdown-box, .popular-filter-box, .filter-box': {
+      display: 'inline-flex',
+      alignItems: 'center',
+      flex: '0 0 auto',
+
+      '.base-btn': {
+        whiteSpace: 'nowrap',
+      },
+    },
+  },
+
   '.tabs-wrapper': {
     width: '100%',
     margin: `${theme.spacing(1.75)} auto`,
@@ -31,6 +57,38 @@ const SportsbookOddsWrapper = styled(Box)(({ theme }) => ({
           flexDirection: 'column',
           gap: theme.spacing(0.75),
           margin: `${theme.spacing(1.75)} auto`,
+        },
+
+        // ensure heading controls (grid toggle + dropdown) sit side-by-side
+        '.heading-wrap': {
+          '.heading-btn-box': {
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+
+            '.filter-box': {
+              display: 'flex',
+              alignItems: 'center',
+              gap: theme.spacing(0.5),
+              flex: '0 0 auto',
+            },
+
+            '.custom-menu-dropdown-box, .popular-filter-box': {
+              display: 'inline-flex',
+              alignItems: 'center',
+              flex: '0 0 auto',
+
+              '.base-btn': {
+                padding: `${theme.spacing(0.5, 0.75)} !important`,
+                whiteSpace: 'nowrap',
+              },
+            },
+
+            '.slider-btn-box': {
+              flex: '0 0 auto',
+            },
+          },
         },
 
         '.MuiAccordion-root.accordion': {

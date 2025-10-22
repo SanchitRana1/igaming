@@ -13,6 +13,10 @@ import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import SportsbookOddsWrapper from '../../../components/Common_Sections/SportsbookOddsSection/style';
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
+import GridSingleIcon from '../../../assets/icons/Grid-Single';
+import GridThreeIcon from '../../../assets/icons/Grid-Three';
+import PopularFilter from '../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
+import { setGridView, setSelectMarketView } from '../../../redux-saga/sportsbook/setting/setting.redux';
 import Tournament from './Tournament';
 import BetsTableSection from '../../Casino/BetsTableSection';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
@@ -25,14 +29,14 @@ import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId, countryId } = useParams();
-  const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport);
+  const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport || {});
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const sportInfo = allSports.find((sport) => String(sport.sportId) === String(sportId));
+  const sportInfo = (allSports || []).find((sport) => String(sport.sportId) === String(sportId));
 
   const filterList = useMemo(
     () => [
@@ -57,7 +61,8 @@ const SportEvent = () => {
     if (tabParam && tabParam !== selectedCategory) {
       setSelectedCategory(tabParam);
     }
-  }, [location.search, selectedCategory]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
 
   useEffect(() => {
     if (sportId) {
@@ -80,11 +85,14 @@ const SportEvent = () => {
     [dispatch]
   );
 
-  const handleCategoryChange = (_, value) => {
-    setSelectedCategory(value);
-    const params = new URLSearchParams(location.search);
-    params.set('tab', value);
-    navigate(`${location.pathname}?${params.toString()}`, { replace: true });
+  const gridView = useSelector((state) => state.sportsbook.setting.gridView);
+
+  const handleGridView = (viewType) => {
+    dispatch(setGridView(viewType));
+  };
+
+  const handleSelectMarketView = (marketId) => {
+    dispatch(setSelectMarketView(marketId));
   };
 
   const filteredEvents = useMemo(() => {
@@ -105,6 +113,35 @@ const SportEvent = () => {
 
     return sportsEvents;
   }, [sportsEvents, countryId, tournamentId]);
+
+  const uniqueMarkets = useMemo(() => {
+    if (!filteredEvents || filteredEvents.length === 0) return [{ value: null, title: 'All' }];
+
+    const uniqueMarketMap = new Map();
+
+    filteredEvents.forEach((event) => {
+      (event?.Tournaments || []).forEach((tournament) => {
+        (tournament?.matches || []).forEach((match) => {
+          (match?.matchMarkets || []).forEach((info) => {
+            const name = info?.matchMarket?.marketName?.[i18n.language] || info?.matchMarket?.marketName?.en;
+            const id = info?.matchMarket?.marketId;
+            if (name && !uniqueMarketMap.has(name)) {
+              uniqueMarketMap.set(name, { value: id, title: name });
+            }
+          });
+        });
+      });
+    });
+
+    return [{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())];
+  }, [filteredEvents, i18n.language]);
+
+  const handleCategoryChange = (_, value) => {
+    setSelectedCategory(value);
+    const params = new URLSearchParams(location.search);
+    params.set('tab', value);
+    navigate(`${location.pathname}?${params.toString()}`, { replace: true });
+  };
 
   const linkGamesTab = useMemo(
     () =>
@@ -187,6 +224,15 @@ const SportEvent = () => {
     }
   };
 
+  const tabsSubContent = (
+    <Box className="heading-btn-box">
+      <CustomButtonIcon buttonType="tertiary" onClick={() => handleGridView(!gridView)}>
+        {gridView ? <GridSingleIcon /> : <GridThreeIcon />}
+      </CustomButtonIcon>
+      <PopularFilter menuItems={uniqueMarkets} labelText="" onSelect={handleSelectMarketView} buttonContent="All" />
+    </Box>
+  );
+
   return (
     <SportsbookOddsWrapper className="sportsbook-odds-wrapper">
       <Box className="sportsbook-odds-section">
@@ -217,6 +263,7 @@ const SportEvent = () => {
                 onChange={handleCategoryChange}
                 useButtonTabs
                 loading={isSportEventLoading}
+                tabsSubContent={tabsSubContent}
               />
             )}
           </Box>
