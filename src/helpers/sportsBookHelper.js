@@ -21,6 +21,17 @@ export const getTypeEn = (type) => {
   }
   return type?.[i18n.language] || type?.en || '';
 };
+export const getParsedJson = (obj) => {
+  if (typeof obj === 'string') {
+    try {
+      const parsed = JSON.parse(obj);
+      return parsed || '';
+    } catch (e) {
+      return '';
+    }
+  }
+  return obj || '';
+};
 
 export const getSpecialBetValue = (specialBetValue = '') => {
   const specialArr = [];
@@ -170,8 +181,16 @@ export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMark
     const oddsObj = groupOddsData(outcomes);
     formattedOutcomes = Object.values(oddsObj);
     formattedOutcomes = formattedOutcomes.sort((ele1, ele2) => {
-      const outcome1Specifier = ele1?.[0]?.specialBetValue?.split('=')?.[1] || 1;
-      const outcome2Specifier = ele2?.[0]?.specialBetValue?.split('=')?.[1] || 0;
+      const getSpecifierValue = (ele) => {
+        const val = ele?.outcome?.[0]?.specialBetValue || '';
+        const spec = val.includes('|') ? val.split('|')?.[1]?.split('=')?.[1] : val.split('=')?.[1];
+        return spec || '0';
+      };
+
+      const outcome1Specifier = getSpecifierValue(ele1);
+      const outcome2Specifier = getSpecifierValue(ele2);
+      // const outcome1Specifier = ele1?.[0]?.specialBetValue?.split('=')?.[1] || 1;
+      // const outcome2Specifier = ele2?.[0]?.specialBetValue?.split('=')?.[1] || 0;
       if (outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
         const [aFirst, aSecond] = outcome1Specifier.split(':').map(Number);
         const [bFirst, bSecond] = outcome2Specifier.split(':').map(Number);
@@ -311,7 +330,7 @@ export const getMatchTime = (matchTime = '') => {
 export const checkIs2Column = (marketSpecifier = '', outcomeLength = 0) => {
   if (!marketSpecifier) return { is2Column: false, parsedMarketSpecifier: '' };
   let is2Column = false;
-  const parsedMarketSpecifier = marketSpecifier || null;
+  const parsedMarketSpecifier = getParsedJson(marketSpecifier) || null;
   for (let specifierCount = 0; specifierCount < parsedMarketSpecifier.length; specifierCount += 1) {
     const specifier = parsedMarketSpecifier[specifierCount];
     if (specifier) {
@@ -369,7 +388,6 @@ export const isOddActive = (bets = [], odd = null, isLive = false) => {
   }
   return isActive;
 };
-console.log('🚀 ~ isOddActive ~ isOddActive:', isOddActive());
 
 export const oddConvertor = (format, odd) => {
   const ERROR_SIGN = '-';
@@ -463,16 +481,26 @@ const groupMarketOutcomes = (market) => {
     tempMarkets.push(obj);
   });
   tempMarkets = tempMarkets.sort((ele1, ele2) => {
-    const outcome1Specifier = ele1?.outcome[0]?.specialBetValue?.split('=')?.[1] || 1;
-    const outcome2Specifier = ele2?.outcome[0].specialBetValue?.split('=')?.[1] || 0;
-    if (outcome1Specifier && outcome1Specifier?.includes(':') && outcome2Specifier?.includes(':')) {
+    const getSpecifierValue = (ele) => {
+      const val = ele?.outcome?.[0]?.specialBetValue || '';
+      const spec = val.includes('|') ? val.split('|')?.[1]?.split('=')?.[1] : val.split('=')?.[1];
+      return spec || '0';
+    };
+
+    const outcome1Specifier = getSpecifierValue(ele1);
+    const outcome2Specifier = getSpecifierValue(ele2);
+
+    // If both specifiers are in "a:b" format
+    if (outcome1Specifier.includes(':') && outcome2Specifier?.includes(':')) {
       const [aFirst, aSecond] = outcome1Specifier.split(':').map(Number);
       const [bFirst, bSecond] = outcome2Specifier.split(':').map(Number);
       return aFirst - bFirst || aSecond - bSecond;
     }
 
-    return outcome1Specifier - outcome2Specifier;
+    // Otherwise, compare as numbers
+    return Number(outcome1Specifier) - Number(outcome2Specifier);
   });
+
   return tempMarkets;
 };
 
@@ -495,9 +523,9 @@ export const formatMarket = (market) => {
   let tempMarket = [market];
   let splitMarket = false;
   const specifier = market.matchMarket.specifier;
-  // if (specifier?.[ 0 ]?.name === 'hcp' && specifier?.[ 0 ]?.type === 'string') {
-  //   splitMarket = true
-  // }
+  if (specifier?.[0]?.name === 'hcp' && specifier?.[0]?.type === 'string') {
+    splitMarket = true;
+  }
   let parsedSpecifier = specifier;
 
   try {
@@ -700,7 +728,36 @@ export const updateDashboardMatches = (match, socketData) => {
     return match;
   }
 };
+const findMarketByMatchMarketId = (currentMarkets, matchMarketId) => {
+  if (!currentMarkets || typeof currentMarkets !== 'object') return null;
 
+  const targetId = String(matchMarketId);
+
+  // eslint-disable-next-line no-restricted-syntax
+  for (const key of Object.keys(currentMarkets)) {
+    const market = currentMarkets[key];
+    if (Array.isArray(market?.matchMarketIds) && market.matchMarketIds.includes(targetId)) {
+      return market;
+    }
+  }
+
+  return null;
+};
+const findMarketKeyId = (currentMarkets, matchMarketId) => {
+  if (!currentMarkets || typeof currentMarkets !== 'object') return null;
+
+  const targetId = String(matchMarketId);
+
+  // eslint-disable-next-line no-restricted-syntax
+  for (const key of Object.keys(currentMarkets)) {
+    const market = currentMarkets[key];
+    if (Array.isArray(market?.matchMarketIds) && market.matchMarketIds.includes(targetId)) {
+      return key;
+    }
+  }
+
+  return null;
+};
 export const updateSingleMatchMarket = (
   currentMarkets = {},
   newMarket = null,
@@ -718,8 +775,7 @@ export const updateSingleMatchMarket = (
 
   if (type === 'odd-change') {
     const marketKey = Number(newMarket?.matchMarketId);
-    const market = currentMarkets?.[marketKey] || null;
-
+    const market = findMarketByMatchMarketId(currentMarkets, marketKey);
     if (market) {
       isMarketUpdated = true;
       let currentMarket = market;
@@ -783,7 +839,8 @@ export const updateSingleMatchMarket = (
         isMarketActive: newMarket?.isMarketActive || true,
         outcome: currentOutcomes,
       };
-      tempMarkets[marketKey] = currentMarket;
+      const existedMarketKey = findMarketKeyId(tempMarkets, marketKey);
+      tempMarkets[existedMarketKey] = currentMarket;
     }
     //  else {
     //   isMarketUpdated = true;

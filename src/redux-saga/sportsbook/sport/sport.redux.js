@@ -7,8 +7,11 @@ const initialState = {
   sports: [],
   selectedSport: 0,
   sportsEvents: [],
+  featuredSportsEvents: [],
   tournamentLoading: {},
   isSportEventLoading: false,
+  isFeaturedSportEventLoading: false,
+
   isSportEventError: false,
   allLoading: false,
   allSports: [],
@@ -67,6 +70,18 @@ const sportSlice = createSlice({
     },
     getSportsEventFailure: (state) => {
       state.isSportEventLoading = false;
+      state.error = true;
+    },
+    getFeaturedSportsEventStart: (state) => {
+      state.isFeaturedSportEventLoading = true;
+    },
+    getFeaturedSportsEventSuccess: (state, action) => {
+      state.isFeaturedSportEventLoading = false;
+      state.success = true;
+      state.featuredSportsEvents = action.payload;
+    },
+    getFeaturedSportsEventFailure: (state) => {
+      state.isFeaturedSportEventLoading = false;
       state.error = true;
     },
     setSelectedSport: (state, action) => {
@@ -157,6 +172,9 @@ export const {
   getSportsEventStart,
   getSportsEventSuccess,
   getSportsEventFailure,
+  getFeaturedSportsEventStart,
+  getFeaturedSportsEventSuccess,
+  getFeaturedSportsEventFailure,
   getTournamentEventStart,
   getTournamentEventSuccess,
   getTournamentEventFailure,

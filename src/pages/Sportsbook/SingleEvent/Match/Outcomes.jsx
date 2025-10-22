@@ -71,7 +71,7 @@ const Outcomes = ({
   const uniqueNames = [
     ...new Set(
       market.outcome.map((item) => {
-        let outcomeName = getTypeEn(item?.type) || '';
+        let outcomeName = item?.marketOutcome?.outcomeName?.en || getTypeEn(item?.type) || '';
         const firstWord = outcomeName.split(' ')[0];
         const competitor1 =
           teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || firstWord;
@@ -84,7 +84,8 @@ const Outcomes = ({
     ),
   ];
 
-  const removeTotal = uniqueNames.map((item) => item.replace(/\s*\{total\}/g, ''));
+  const removeTotal = uniqueNames.map((item) => item.replace(/\s*\(?\{\s*[-+]?\s*(?:hcp|total)\s*\}\)?/gi, ''));
+
   const outcomeNames = removeTotal.sort((a, b) => a.startsWith('under') - b.startsWith('under'));
 
   // ✅ Slider: Extract scores like "1:0", "2:1"

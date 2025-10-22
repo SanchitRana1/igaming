@@ -15,7 +15,6 @@ const Match = ({ navigate, hideLoader = false, preventAutoMarketLoad = false }) 
   if (hideLoader && loading) {
     return null;
   }
-
   return (
     <Box className="match-market-wrap">
       {!loading ? (

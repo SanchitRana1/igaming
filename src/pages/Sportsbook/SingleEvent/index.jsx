@@ -5,9 +5,11 @@ import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import {
   closeSingleEventSocket,
-  getSingleEventStart,
   getSingleEventMarketStart,
+  getSingleEventStart,
   selectMarketCategory,
+  // getSingleEventMarketStart,
+  // selectMarketCategory,
 } from '../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import { getAllSportsBetsStart } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import Match from './Match';
@@ -27,6 +29,8 @@ const SingleEvent = () => {
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const { t, i18n } = useTranslation();
   const urlParams = new URLSearchParams(window.location.search);
+  const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
+
   const matchId = urlParams.get('matchId');
   const isLive = urlParams.get('isLive');
   const singleEventLoading = useSelector((state) => state?.sportsbook?.singleEvent?.loading);
@@ -78,8 +82,25 @@ const SingleEvent = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
+  // useEffect(() => {
+  //   if (singleEvent?.matchId && !marketLoading) {
+  //     const isLiveMatch = singleEvent.status === '1';
+  //     dispatch(
+  //       getSingleEventMarketStart({
+  //         matchId: singleEvent.matchId,
+  //         sportId: singleEvent.sportId,
+  //         tournamentId: singleEvent.tournamentId,
+  //         isLive: isLiveMatch,
+  //         categoryId: null,
+  //         page: 1,
+  //         pageSize: 1000,
+  //       })
+  //     );
+  //     dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
+  //   }
+  // }, [singleEvent]);
   useEffect(() => {
-    if (singleEvent?.matchId && !marketLoading) {
+    if (singleEvent?.matchId && !marketLoading && marketCategories.length > 0) {
       const isLiveMatch = singleEvent.status === '1';
       dispatch(
         getSingleEventMarketStart({
@@ -87,14 +108,14 @@ const SingleEvent = () => {
           sportId: singleEvent.sportId,
           tournamentId: singleEvent.tournamentId,
           isLive: isLiveMatch,
-          categoryId: 'All',
+          categoryId: marketCategories?.[0]?.marketCategoryId,
           page: 1,
-          pageSize: 4,
+          pageSize: 1000,
         })
       );
-      dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
+      dispatch(selectMarketCategory({ categoryId: marketCategories?.[0]?.marketCategoryId, isLive: isLiveMatch }));
     }
-  }, [singleEvent]);
+  }, [singleEvent, marketCategories]);
 
   useEffect(() => {
     if (isPageFullyLoaded && isInitialLoad) {

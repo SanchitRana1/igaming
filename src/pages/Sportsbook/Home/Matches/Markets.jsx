@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Divider, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { getFormattedOutcomes } from '../../../../helpers/sportsBookHelper';
+import { checkIs2Column, getFormattedOutcomes } from '../../../../helpers/sportsBookHelper';
 import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
@@ -10,9 +10,9 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
   const { t, i18n } = useTranslation();
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-  // const { is2Column } = checkIs2Column(market?.matchMarket?.specifier);
-  const outcomes = getFormattedOutcomes(market?.outcome, false, false);
-  // const outcomeSpecifier = market?.outcome?.[ market.outcome.length - 1 ]?.specialBetValue || '';
+  const { is2Column, specifier } = checkIs2Column(market?.matchMarket?.specifier, market.outcome.length);
+  const outcomes = getFormattedOutcomes(market?.outcome, is2Column, false, specifier);
+  const outcomeSpecifier = market?.outcome?.[market.outcome.length - 1]?.specialBetValue || '';
   // const marketName = formatMarketName(market?.matchMarket?.marketName?.en, market?.matchMarket?.specifier?.[0] || null, outcomeSpecifier);
   return (
     <>
@@ -40,7 +40,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
                 market={market}
                 teamName={teamName}
                 providerMatchId={providerMatchId}
-                // outcomeSpecifier={outcomeSpecifier}
+                outcomeSpecifier={outcomeSpecifier}
                 betStatus={betStatus}
                 isLive={isLive}
               />
