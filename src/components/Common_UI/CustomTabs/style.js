@@ -119,7 +119,7 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
     '.tabs-nav-box': {
       width: '100%',
       display: 'flex',
-      justifyContent: 'flex-start',
+      justifyContent: 'space-between',
       alignItems: 'center',
       gap: theme.spacing(1),
       marginBottom: theme.spacing(1.25),

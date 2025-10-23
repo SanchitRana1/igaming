@@ -79,29 +79,30 @@ const Login = ({ userData }) => {
               )}
             </Formik>
 
-            <Box className="auth-form-box">
-              <Box className="or-text-box">
-                <Divider className="horizontal-line" />
-                <Typography component="span" className="text">
-                  {t('orContinueWith')}
-                </Typography>
-                <Divider className="horizontal-line" />
-              </Box>
+            {!isWaitlist && (
+              <Box className="auth-form-box">
+                <Box className="or-text-box">
+                  <Divider className="horizontal-line" />
+                  <Typography component="span" className="text">
+                    {t('orContinueWith')}
+                  </Typography>
+                  <Divider className="horizontal-line" />
+                </Box>
 
-              <SocialAuthButtons />
+                <SocialAuthButtons />
 
-              <Stack
-                direction="row"
-                sx={{
-                  justifyContent: 'center',
-                }}
-              >
-                <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('ForgotPassword')}>
-                  {t('forgotPassword')}
-                </CustomButton>
-              </Stack>
+                <Stack
+                  direction="row"
+                  sx={{
+                    justifyContent: 'center',
+                  }}
+                >
+                  <CustomButton buttonType="textButton" fullWidth={false} onClick={() => changeModal('ForgotPassword')}>
+                    {t('forgotPassword')}
+                  </CustomButton>
+                </Stack>
 
-              {/* <Stack className="form-switch-box">
+                {/* <Stack className="form-switch-box">
             <Typography component="p" className="label-text">
               {t('dontHaveAccount')}
             </Typography>
@@ -109,7 +110,8 @@ const Login = ({ userData }) => {
               {t('registerAccount')}
             </CustomButton>
           </Stack> */}
-            </Box>
+              </Box>
+            )}
           </>
         )}
       </Box>

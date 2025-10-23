@@ -12,6 +12,7 @@ import CustomButton from '../../../components/Common_UI/CustomButton/CustomButto
 import useSignupHook from '../Signup/hooks/useSignupHook';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import config from '../../../config/app.config';
 
 const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsLoading }) => {
   setOpenAuthPopup(false);
@@ -25,6 +26,7 @@ const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsL
     dispatch(logoutStart({ noMsg: true }));
   };
 
+  const { waitlistCount } = config;
   // TotalRegisteredUsers
   // YourReferrals
 
@@ -64,7 +66,10 @@ const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsL
               <ThreeDotLoader />
             ) : (
               <Typography variant="h5" className="number-text">
-                # {waitlistUserDetails ? waitlistUserDetails?.waitlistPosition : '192'}
+                #{' '}
+                {waitlistUserDetails
+                  ? Number(+waitlistCount + Number(waitlistUserDetails?.waitlistPosition ?? 0))
+                  : '192'}
               </Typography>
             )}
             <Typography variant="h6" className="number-name-text">
@@ -77,7 +82,7 @@ const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsL
               <ThreeDotLoader />
             ) : (
               <Typography variant="h5" className="number-text">
-                # {waitlistUserDetails ? waitlistUserDetails?.totalUsers : '9182'}
+                # {waitlistUserDetails ? Number(+waitlistCount + Number(waitlistUserDetails?.totalUsers ?? 0)) : '9182'}
               </Typography>
             )}
             <Typography variant="h6" className="number-name-text">
