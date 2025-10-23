@@ -65,10 +65,10 @@ const useBets = ({ betData }) => {
         // bet data find from the array bet?.betInfo
         const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
         const winObj = winIndex !== -1 ? bet?.betInfo?.[winIndex] || null : null;
-
-        const multiplierVal = winObj
-          ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
-          : 0;
+        const multiplierVal =
+          winObj && Number(betObj?.amount) && Number(winObj?.amount)
+            ? new Decimal(Number(winObj?.amount || 0))?.dividedBy(Number(betObj?.amount || 1))
+            : 0;
         // const createdAt = betObj ? betObj?.createdAt : winObj?.createdAt;
 
         const obj = {};

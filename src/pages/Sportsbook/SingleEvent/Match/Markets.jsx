@@ -21,6 +21,7 @@ const Markets = ({
   showLoadMore,
   providerMatchId,
   matchDetails,
+  categoryName,
 }) => {
   const { t } = useTranslation();
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
@@ -79,7 +80,7 @@ const Markets = ({
     </Box>
   ) : (
     <>
-      {getMarkets()}
+      {categoryName === 'Same Game Multi' ? <DataNotFound label={t('comingSoon')} /> : getMarkets()}
       {showLoadMore && (
         <Box display="flex" justifyContent="center" mt={2}>
           <CustomButton buttonType="tertiary" onClick={onLoadMore} disabled={isLoadingMoreMarkets}>

@@ -9,6 +9,7 @@ import { getTypeEn } from '../../../../helpers/sportsBookHelper';
 import CustomRangeSlider from '../../../../components/Common_UI/CustomRangeSlider/CustomRangeSlider';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import { OddsButtonWrapper } from '../../../../style';
+import { hasScoreMarkets, hasSelectMarkets } from '../../shared/sportsConfig';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -24,6 +25,9 @@ const Outcomes = ({
   gridView,
   sliderView,
   selectView,
+  hasScore,
+  hasTotal,
+  hasSelect,
 }) => {
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
@@ -67,26 +71,27 @@ const Outcomes = ({
     };
   });
 
-  // ✅ Grid headers
   const uniqueNames = [
     ...new Set(
       market.outcome.map((item) => {
-        let outcomeName = item?.marketOutcome?.outcomeName?.en || getTypeEn(item?.type) || '';
-        const firstWord = outcomeName.split(' ')[0];
-        const competitor1 =
-          teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || firstWord;
-        const competitor2 =
-          teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || firstWord;
-        outcomeName = outcomeName.replaceAll('{$competitor1}', competitor1);
-        outcomeName = outcomeName.replaceAll('{$competitor2}', competitor2);
-        return outcomeName;
+        const name = item?.marketOutcome?.outcomeName?.en || getTypeEn(item?.type) || '';
+        const c1 =
+          teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || name.split(' ')[0];
+        const c2 =
+          teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || name.split(' ')[0];
+        return name.replaceAll('{$competitor1}', c1).replaceAll('{$competitor2}', c2);
       })
     ),
-  ];
+  ].sort((a, b) => {
+    const c1 = teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en;
+    const c2 = teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en;
+    return a.includes(c1) ? -1 : b.includes(c1) ? 1 : a.includes(c2) ? 1 : b.includes(c2) ? -1 : 0;
+  });
 
   const removeTotal = uniqueNames.map((item) => item.replace(/\s*\(?\{\s*[-+]?\s*(?:hcp|total)\s*\}\)?/gi, ''));
-
-  const outcomeNames = removeTotal.sort((a, b) => a.startsWith('under') - b.startsWith('under'));
+  const outcomeNames = is2Column
+    ? removeTotal.sort((a, b) => a.startsWith('under') - b.startsWith('under'))
+    : removeTotal;
 
   // ✅ Slider: Extract scores like "1:0", "2:1"
   const scoreOutcomes = flatOutcomesWithNames
@@ -203,14 +208,8 @@ const Outcomes = ({
 
   // ✅ Filtering outcomes: Slider and Dropdown use separate variables
   const filteredOutcomes =
-    [
-      'Correct score',
-      'Halftime/fulltime',
-      '1st half - correct score',
-      '2nd half - correct score',
-      'Halftime/fulltime correct score',
-    ].includes(marketName) &&
-    ((selectView && selectMatch) || (sliderView && sliderMatch))
+    [...hasSelectMarkets, ...hasScoreMarkets].includes(marketName) &&
+    ((hasSelect && selectView && selectMatch) || (hasScore && sliderView && sliderMatch))
       ? flatOutcomesWithNames.filter(
           (outcome) =>
             (sliderView &&
@@ -230,6 +229,7 @@ const Outcomes = ({
       >
         {/* Grid headers */}
         {gridView &&
+          hasTotal &&
           outcomeNames.length > 0 &&
           outcomeNames.map((name, idx) => (
             <Typography
@@ -246,7 +246,7 @@ const Outcomes = ({
           ))}
 
         {/* Slider for Correct Score */}
-        {sliderView && (
+        {sliderView && hasScore && (
           <>
             <Box className="slider-box">
               <Typography component="label" className="slider-label">
@@ -279,7 +279,7 @@ const Outcomes = ({
         )}
 
         {/* Dropdowns for Halftime/Fulltime Correct Score */}
-        {selectView && (
+        {selectView && hasSelect && (
           <>
             {/* <Box className="select-box" > */}
             {/* <Typography component="label" className="slider-label">

@@ -23,7 +23,6 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId
   const isQuickBetError = !!quickBetLoading?.[objId]?.error;
 
   const isActive = isOddActive(bets, outcome, isLive);
-
   const oddName = useMemo(
     () =>
       getOddName(

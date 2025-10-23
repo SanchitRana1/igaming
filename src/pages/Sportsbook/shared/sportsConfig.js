@@ -6,3 +6,12 @@ export const liveTrackerSports = [
   '14', // basketball
   '196',
 ]; // tennis];
+export const notTotalmarkets = [
+  '1x2 & total',
+  'Total & both teams to score',
+  'Both halves over 1.5',
+  'Both halves under 1.5',
+  '1st half - 1x2 & total',
+];
+export const hasScoreMarkets = ['1st half - correct score', 'Correct score', '2nd half - correct score'];
+export const hasSelectMarkets = ['Halftime/fulltime', 'Halftime/fulltime correct score'];

@@ -9,6 +9,7 @@ import Outcomes from './Outcomes';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import { hasScoreMarkets, hasSelectMarkets, notTotalmarkets } from '../../shared/sportsConfig';
 
 const MarketAccordian = ({
   market,
@@ -26,15 +27,18 @@ const MarketAccordian = ({
   const panelId = `panel_SportsbookMarkets_${index}`;
   const [expandedPanels, setExpandedPanels] = useState([panelId]);
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
-  const [gridView, setGridView] = React.useState(false);
-  const [sliderView, setSliderView] = React.useState(false);
-  const [selectView, setSelectView] = React.useState(false);
+  const [gridView, setGridView] = React.useState(true);
+  const [sliderView, setSliderView] = React.useState(true);
+  const [selectView, setSelectView] = React.useState(true);
+
   const arrSpecifier = typeof specifier === 'string' ? JSON.parse(specifier || '[]') : specifier || [];
 
-  const hasTotal = arrSpecifier?.some((item) => item.name === 'total' || item.name === 'hcp') || false;
-  const hasScore =
-    ['1st half - correct score', 'Correct score', '2nd half - correct score'].includes(marketName) || false;
-  const hasSelect = ['Halftime/fulltime', 'Halftime/fulltime correct score'].includes(marketName) || false;
+  const hasTotal =
+    (!notTotalmarkets.includes(marketName) &&
+      arrSpecifier?.some((item) => item.name === 'total' || item.name === 'hcp')) ||
+    false;
+  const hasScore = hasScoreMarkets.includes(marketName) || false;
+  const hasSelect = hasSelectMarkets.includes(marketName) || false;
 
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
@@ -134,9 +138,12 @@ const MarketAccordian = ({
             isLive={isLive}
             betStatus={betStatus}
             providerMatchId={providerMatchId}
-            gridView={gridView}
-            sliderView={sliderView}
-            selectView={selectView}
+            gridView={gridView && hasTotal}
+            sliderView={sliderView && hasScore}
+            selectView={selectView && hasSelect}
+            hasScore={hasScore}
+            hasTotal={hasTotal}
+            hasSelect={hasSelect}
           />
         }
       />
