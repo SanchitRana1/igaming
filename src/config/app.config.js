@@ -18,6 +18,7 @@ const {
   VITE_SPORT_RADAR_CLIENT_ID,
   VITE_SOCCER_MARKET_VALUE,
   VITE_OTHER_MARKETS,
+  VITE_WAITLIST_COUNT,
 } = import.meta.env;
 
 const config = {
@@ -50,6 +51,7 @@ const config = {
     soccerMarkets: VITE_SOCCER_MARKET_VALUE,
     otherMarkets: VITE_OTHER_MARKETS,
   },
+  waitlistCount: VITE_WAITLIST_COUNT,
 };
 
 export default config;
