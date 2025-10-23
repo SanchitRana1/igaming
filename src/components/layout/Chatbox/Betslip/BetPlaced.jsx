@@ -31,7 +31,7 @@ const BetPlaced = () => {
   }, [dispatch, t]);
 
   return (
-    <Box className="bet-placed-card">
+    <Box className="empty-bet-slip-card">
       <Box className="img-box">
         <Box className="lottie-animation-box">
           <Lottie animationData={loadingAnimation} loop />

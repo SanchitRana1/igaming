@@ -28,12 +28,20 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId
     () =>
       getOddName(
         teamName,
-        getTypeEn(outcome?.type) || outcome?.marketOutcome?.outcomeName?.en,
+        outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
         outcome?.specialBetValue,
         is2Column,
         gridView
       ),
-    [i18n.language, is2Column, outcome?.specialBetValue, getTypeEn(outcome?.type), teamName, gridView]
+    [
+      i18n.language,
+      is2Column,
+      outcome?.specialBetValue,
+      outcome?.marketOutcome?.outcomeName?.en,
+      getTypeEn(outcome?.type),
+      teamName,
+      gridView,
+    ]
   );
 
   useEffect(() => {

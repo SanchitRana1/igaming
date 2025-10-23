@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { setModalContent, verifyEmailStart, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
+import { setModalContent, verifyEmailStart, setOpenAuthPopup, setVerifyEmailOpen } from '@reduxSaga/auth/auth.redux';
 import { ROUTE_PATHS } from '@routes/routesPath';
 import { openSuccessToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
@@ -11,7 +11,7 @@ const useEmailVerifyHook = () => {
   const { search } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { verifyEmailData, verifyEmailLoader, isLoggedIn } = useSelector((state) => state.auth);
+  const { verifyEmailData, verifyEmailLoader, isLoggedIn, isWaitlist } = useSelector((state) => state.auth);
   const [responseMessage, setResponseMessage] = useState({
     isEmailVerified: false,
     isTokenExpired: false,
@@ -26,6 +26,9 @@ const useEmailVerifyHook = () => {
 
   const handleClose = () => {
     navigate(ROUTE_PATHS.HOME);
+    if (isLoggedIn) {
+      dispatch(setVerifyEmailOpen(false));
+    }
     setOpenModel((prev) => ({ ...prev, isVerifyEmailPopup: false }));
   };
 
@@ -93,6 +96,7 @@ const useEmailVerifyHook = () => {
     verifyEmailLoader,
     handleLoginPopup,
     isLoggedIn,
+    isWaitlist,
   };
 };
 

@@ -53,7 +53,9 @@ const betslipSlice = createSlice({
       const bet = action.payload.betDetails;
       const tempBets = current(state).bets;
       const minBet = Number(state?.limits?.minBet || 0);
-      state.bets = tempBets.filter((item) => item.matchMarketId !== bet.matchMarketId && item.matchId !== bet.matchId);
+      state.bets = tempBets.filter(
+        (item) => !item?.matchMarketIds?.includes(bet.matchMarketId) && item.matchId !== bet.matchId
+      );
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
         [{ ...bet, stake: minBet.toFixed(1), error: '' }, ...state.bets],
         state.isCombo,
@@ -325,9 +327,9 @@ const betslipSlice = createSlice({
           newOutcome.matchMarketId == bet.matchMarketId &&
           // eslint-disable-next-line eqeqeq
           newOutcome.marketId == bet.marketId &&
-          newOutcome.outcomeId === bet.outcomeId &&
-          newOutcome.providerOutcomeId === bet.providerOutcomeId &&
-          newOutcome.specialBetValue === bet.specialBetValue
+          Number(newOutcome.outcomeId) === Number(bet.outcomeId)
+          // newOutcome.providerOutcomeId === bet.providerOutcomeId &&
+          // newOutcome.specialBetValue === bet.specialBetValue
         ) {
           bet.odds = newOutcome?.odd;
           bet.status = newOutcome?.active;

@@ -86,7 +86,11 @@ const Betslip = ({ selectedTab }) => {
             <Divider />
 
             <Box className="clear-btn-box">
-              {tabValue < 2 && recentBets && recentBets.length > 0 && <ReuseBtn />}
+              {tabValue < 2 && recentBets && recentBets.length > 0 && (
+                <Box sx={{ marginRight: 'auto' }}>
+                  <ReuseBtn />
+                </Box>
+              )}
               {tabValue < 2 && <ClearBtn tabValue={tabValue} />}
             </Box>
           </Box>
@@ -95,7 +99,7 @@ const Betslip = ({ selectedTab }) => {
             <Box className="bet-slip-body-inner">
               <BetSlipCardWrapper
                 className={`bet-slip-card-wrapper 
-                  ${bets?.length === 0 ? 'empty-bet-slip-bets' : ''}`}
+                  ${bets?.length === 0 ? '' : ''}`}
                 //  ${isCombo ? 'multiple-bets' : ''}
               >
                 {tabValue < 2 && (bets.length > 0 || recentBets.length > 0) ? (

@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-syntax */
 import i18next from 'i18next';
 import dayjs from 'dayjs';
 import { io } from 'socket.io-client';
@@ -473,11 +474,28 @@ export const marketTransformer = (matchMarkets, page) => {
 
   const tempMarket = {};
   const marketIds = [];
+  const marketIdMap = {};
 
-  for (let marketCount = 0; marketCount < rows.length; marketCount += 1) {
-    const market = rows[marketCount];
-    tempMarket[market.matchMarketId] = market;
-    marketIds.push(market.matchMarketId);
+  // eslint-disable-next-line no-plusplus
+  for (let i = 0; i < rows.length; i++) {
+    const market = rows[i];
+    const { matchMarketId, marketId, outcome = [] } = market;
+
+    if (marketIdMap[marketId]) {
+      const existingKey = marketIdMap[marketId];
+      // Merge outcomes
+      tempMarket[existingKey].outcome = [...tempMarket[existingKey].outcome, ...outcome];
+      // Add matchMarketId to array
+      tempMarket[existingKey].matchMarketIds.push(matchMarketId);
+    } else {
+      marketIdMap[marketId] = matchMarketId;
+      tempMarket[matchMarketId] = {
+        ...market,
+        outcome: [...outcome],
+        matchMarketIds: [matchMarketId], // 🆕 store all matchMarketIds for this marketId
+      };
+      marketIds.push(matchMarketId);
+    }
   }
 
   return {
@@ -492,7 +510,6 @@ export const marketTransformer = (matchMarkets, page) => {
     marketIds,
   };
 };
-
 // export const updateTopAndTournamentEvents = (
 //   data = {},
 //   topMatches = false,
@@ -676,14 +693,14 @@ export const getOddData = (odd, socketData) => {
   }
   if (socketData?.type !== 'betstop' && odd.matchId === socketData.matchId) {
     // eslint-disable-next-line eqeqeq
-    if (odd.marketId == Number(matchMarkets.marketId) && odd.matchMarketId == matchMarkets.matchMarketId) {
+    if (odd.marketId === Number(matchMarkets.marketId) && odd?.matchMarketIds?.includes(matchMarkets.matchMarketId)) {
       const outcomes = matchMarkets?.outcomes || [];
       for (let oddCount = 0; oddCount < outcomes.length; oddCount += 1) {
         const outcome = outcomes[oddCount];
         if (
-          `${odd.outcomeId}` === `${outcome.outcomeId}` &&
-          `${odd.providerOutcomeId}` === `${outcome.providerOutcomeId}` &&
-          `${odd.specialBetValue}` === `${outcome.specialBetValue}`
+          `${odd.outcomeId}` === `${outcome.outcomeId}`
+          // `${odd.providerOutcomeId}` === `${outcome.providerOutcomeId}` &&
+          // `${odd.specialBetValue}` === `${outcome.specialBetValue}`
         ) {
           if (Number(odd?.messageNumber || 0) <= Number(outcome?.messageNumber || 0)) {
             outcome.matchId = socketData.matchId;

@@ -11,6 +11,7 @@ import CloseXIcon from '../../../../assets/icons/Close-X';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
+import { getOddName, getTypeEn } from '../../../../helpers/sportsBookHelper';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -110,7 +111,13 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActiv
               outcome,
               singleEvent,
               market,
-              oddName,
+              getOddName(
+                teams,
+                outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
+                outcome?.specialBetValue,
+                is2Column,
+                false
+              ),
               marketName,
               isMobileScreen,
               providerMatchId,
@@ -121,7 +128,13 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActiv
               outcome,
               singleEvent,
               market,
-              oddName,
+              getOddName(
+                teams,
+                outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
+                outcome?.specialBetValue,
+                is2Column,
+                false
+              ),
               marketName,
               isMobileScreen,
               providerMatchId,

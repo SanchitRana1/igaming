@@ -6,15 +6,22 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CustomTextField from '@component/Common_UI/CustomTextField/CustomTextField';
 import CustomErrorComponent from '@component/Common_UI/ErrorComponent/CustomErrorComponent';
-import { initialValues, userSignupSchema } from '../schema';
+import { initialValues, waitlistSignupSchema } from '../schema';
 import useSignupHook from '../hooks/useSignupHook';
 import Captcha from '../../components/captcha/Captcha';
 import AuthFormWrapper from '../../style';
 
 const AuthStep = () => {
   const { t } = useTranslation();
-  const { handleSignupSubmit, signupLoading, setCaptcha, resetCaptchaTrigger, error, setError, changeModal } =
-    useSignupHook();
+  const {
+    handleJoinWaitlist,
+    signupLoading,
+    setCaptcha,
+    resetCaptchaTrigger,
+    error,
+    setError,
+    // changeModal
+  } = useSignupHook();
   const getInitialValues = () => {
     const urlParams = new URLSearchParams(window.location.search);
     const referralCode = urlParams.get('r');
@@ -32,16 +39,19 @@ const AuthStep = () => {
   return (
     <AuthFormWrapper>
       <Box className="heading-box">
-        <Box className="label-text">Limited Access</Box>
+        <Box className="label-box">
+          <Typography className="label-text">{t('LimitedAccess')}</Typography>
+          <Typography className="label-text-green">{t('TokenAirdrop')}</Typography>
+        </Box>
         <Typography variant="h5" className="heading-text">
-          Join our Waitlist
+          {t('JoinOurWaitlist')}
         </Typography>
         <Typography variant="h6" className="sub-heading-text">
-          Enter your information to unlock early access + boosted rewards.
+          {t('UnlockEasyAccess')}
         </Typography>
       </Box>
 
-      <Formik initialValues={getInitialValues()} validationSchema={userSignupSchema} onSubmit={handleSignupSubmit}>
+      <Formik initialValues={getInitialValues()} validationSchema={waitlistSignupSchema} onSubmit={handleJoinWaitlist}>
         {({ values, handleChange, handleBlur }) => (
           <Form autoComplete="off">
             {/* hidden input fields to prevent autofill */}
@@ -135,14 +145,8 @@ const AuthStep = () => {
 
             <Box className="btn-box">
               {error?.resolveErrorFirst && <CustomErrorComponent text={t('resolveAboveErrorFirst')} />}
-              <CustomButton
-                buttonType="primary"
-                type="submit"
-                fullWidth
-                onClick={() => changeModal('WaitingListJoined')}
-                disabled={signupLoading}
-              >
-                {signupLoading ? <ThreeDotLoader /> : t('Join Wailist')}
+              <CustomButton buttonType="primary" type="submit" fullWidth disabled={signupLoading}>
+                {signupLoading ? <ThreeDotLoader /> : t('JoinWaitlist')}
               </CustomButton>
             </Box>
           </Form>

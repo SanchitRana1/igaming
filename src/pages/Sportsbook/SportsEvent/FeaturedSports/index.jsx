@@ -8,7 +8,7 @@ import Matches from '../Matches';
 import GridSingleIcon from '../../../../assets/icons/Grid-Single';
 import GridThreeIcon from '../../../../assets/icons/Grid-Three';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
-import { getSportsEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
+import { getFeaturedSportsEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import { setGridView, setSelectMarketView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
@@ -16,7 +16,11 @@ import SportsbookHomeWrapper from '../style';
 
 const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialEvents = null, tab = 1 }) => {
   const dispatch = useDispatch();
-  const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport || {});
+  const {
+    featuredSportsEvents: sportsEvents,
+    isFeaturedSportEventLoading: isSportEventLoading,
+    allSports,
+  } = useSelector((state) => state.sportsbook.sport || {});
   const { i18n } = useTranslation();
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const [uniqueMarkets, setUniqueMarkets] = useState([{ value: null, title: 'All' }]);
@@ -28,7 +32,7 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
     const params = { all: false };
     if (sportId) params.sportId = sportId;
 
-    dispatch(getSportsEventStart(params));
+    dispatch(getFeaturedSportsEventStart(params));
   }, [dispatch, sportId, initialEvents]);
 
   const handleGridView = (viewType) => {

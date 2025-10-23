@@ -265,7 +265,7 @@ const en = {
   captch: 'Captcha',
   termsAndConditionsText: "I accept cookies, privacy policy, terms of use, gambling legality, and confirm I'm 18+.",
   unAuthorized: 'You are unauthorized, please log in again.',
-  alreadyExist: '{{name}} is already exist',
+  alreadyExist: '{{name}} already exist',
   resolveAboveErrorFirst: 'Resolve the above error first before continue.',
   youHaveRegisteredSuccessfully: 'You have registered successfully',
   verifyEmailBeforeLogin:
@@ -1101,6 +1101,22 @@ const en = {
   SendVerificationEmail: 'Send Verification Email',
   Profile: 'Profile',
   ProfileComplete: 'Profile Complete',
+
+  TabDisabled: 'This Functionality is restricted for this user',
+
+  // Waitlist
+  WaitlistJoined: 'You’ve joined our Waitlist',
+  WaitlistLimitedAccess: 'Thanks for joining our Limited Access waitlist',
+  WaitlistPosition: 'Waitlist Position',
+  TotalRegisteredUsers: 'Total Registered Users',
+  YourReferrals: 'Your Referrals',
+  LimitedAccess: 'Limited Access',
+  JoinOurWaitlist: 'Join our Waitlist',
+  UnlockEasyAccess: 'Enter your information to unlock early access + boosted rewards.',
+  VerifyMailSent: 'Please Verify your email!',
+  JoinWaitlist: 'Join Waitlist',
+  TokenAirdrop: 'Token Airdrop',
+  BoostRewards: 'Boost your rewards by referring your friends',
 };
 
 export default en;
