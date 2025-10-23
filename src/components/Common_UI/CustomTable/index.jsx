@@ -59,7 +59,9 @@ const CustomTable = ({
                       </TableCell>
                     ))} */}
                     {columns.map((column) => {
-                      const isPlayerCol = column.id === t('player').toLowerCase();
+                      const idLower = (column.id || '').toLowerCase();
+                      const isPlayerCol =
+                        idLower === 'player' || idLower.endsWith('.player') || idLower.includes('.player');
 
                       return (
                         <TableCell
