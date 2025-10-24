@@ -19,7 +19,7 @@ export const fetchAllCurrencyTypesService = () =>
 export const getDepositService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    `payment/generateAddress?&currencyCode=${payload?.currencyCode}&mainCurrency=${payload?.mainCurrency}`,
+    `payment/generateAddress?&currencyCode=${payload?.currencyCode}&mainCurrency=${payload?.mainCurrency}&bonusType=${payload?.bonusType || ''}&code=${payload?.code || ''}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,

@@ -35,7 +35,11 @@ const DepositCrypto = ({ handleClose }) => {
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
+    generateDepositAddress,
+    userData,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
+
+  const isNewUser = !!userData?.newUser;
   const depositInitialValues = {
     // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',
@@ -66,7 +70,7 @@ const DepositCrypto = ({ handleClose }) => {
       hasInitialized.current = true;
       const mockSetFieldValue = async () => {};
       const mockValues = { currencyCode: 'SOL', networkCode: '' };
-      handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue);
+      handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue, { skipGenerate: true });
     }
   }, [currencyOptions, depositCurrency]);
 
@@ -217,6 +221,15 @@ const DepositCrypto = ({ handleClose }) => {
                         // TODO: Implement proper bonus handling logic here
                         // For now, we'll just prevent the duplicate currency API call
                       }}
+                      isNewUser={isNewUser}
+                      onApplyBonus={(bonusType, code) =>
+                        generateDepositAddress({
+                          mainCurrency: values?.currencyCode,
+                          currencyCode: values?.networkCode || values?.currencyCode,
+                          bonusType,
+                          code,
+                        })
+                      }
                     />
                   </Box>
                 </Grid>

@@ -70,6 +70,7 @@ const ScoreCard = ({ matchDetails }) => {
     if (found) return sportBannerMap[found];
 
     // additional heuristics
+    if (normalized.includes('american') && normalized.includes('football')) return sportBannerMap.nfl || bgImg;
     if (normalized.includes('football') || normalized.includes('soccer')) return sportBannerMap.soccer || bgImg;
     if (normalized.includes('basket')) return sportBannerMap.basketball || bgImg;
     if (normalized.includes('table') && normalized.includes('tennis')) return sportBannerMap['table tennis'] || bgImg;

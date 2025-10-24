@@ -248,9 +248,6 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
       dispatch(setSelectedCurrencyStart(currency));
 
       dispatch(getTransactionLimitStart({ currencyCode: ethNetwork.value, type }));
-      if (type === 'deposit') {
-        dispatch(depositStart({ mainCurrency: currency, currencyCode: ethNetwork.value }));
-      }
 
       if (type === 'withdraw') {
         const filteredWallets = userWallets?.filter((wallet) => wallet?.Currency?.code === currency);
@@ -358,7 +355,8 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     lastProcessedCurrency.current.withdraw = cacheKey;
   };
 
-  const handleCurrency = async (currencyCode, values, setFieldValue) => {
+  const handleCurrency = async (currencyCode, values, setFieldValue, options = {}) => {
+    const { skipGenerate = false } = options;
     const cacheKey = `${currencyCode}-deposit`;
     if (
       currencyCode === selectedCurrency &&
@@ -383,7 +381,11 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
         mainCurrency: currencyCode,
       })
     );
-    dispatch(depositStart({ mainCurrency: currencyCode, currencyCode: filteredNetworks?.[0]?.value || currencyCode }));
+    if (!skipGenerate) {
+      dispatch(
+        depositStart({ mainCurrency: currencyCode, currencyCode: filteredNetworks?.[0]?.value || currencyCode })
+      );
+    }
 
     lastProcessedCurrency.current.deposit = cacheKey;
   };
@@ -395,6 +397,11 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     dispatch(
       getTransactionLimitStart({ currencyCode: currentCode, type: 'deposit', mainCurrency: values?.currencyCode })
     );
+  };
+
+  const generateDepositAddress = (payload) => {
+    if (!payload?.currencyCode || !payload?.mainCurrency) return;
+    dispatch(depositStart(payload));
   };
 
   const NumberFieldValidation = (event) => {
@@ -482,6 +489,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     withdrawNetworkOptions,
     withdrawRequestLoading,
     validateAddressLoading,
+    generateDepositAddress,
   };
 };
 
