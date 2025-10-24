@@ -94,7 +94,7 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
           const replaceSymbol = symbol === '+' ? '+' : symbol === '-' ? '-' : '';
           if (replaceSymbol) {
             oddName = gridView
-              ? `${value}`
+              ? `${replaceSymbol}${value}`
               : oddName.replace(`{${replaceSymbol}hcp}`, `${`${value}` === '0' ? '' : replaceSymbol}${value}`);
           } else {
             oddName = gridView ? `${value}` : oddName.replace(`{hcp}`, `${value}`);
@@ -379,7 +379,7 @@ export const isOddActive = (bets = [], odd = null, isLive = false) => {
   for (let count = 0; count < bets.length; count += 1) {
     const bet = bets[count];
     if (
-      bet.matchMarketId === odd.matchMarketId &&
+      // Number(bet.matchMarketId) === Number(odd.matchMarketId) &&
       bet.providerOutcomeId === odd.providerOutcomeId &&
       bet.specialBetValue === odd.specialBetValue &&
       bet.outcomeId === odd.outcomeId &&

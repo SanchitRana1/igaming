@@ -37,7 +37,7 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId
       is2Column,
       outcome?.specialBetValue,
       outcome?.marketOutcome?.outcomeName?.en,
-      getTypeEn(outcome?.type),
+      outcome?.type,
       teamName,
       gridView,
     ]
