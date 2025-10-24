@@ -302,21 +302,22 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   ];
 
   const linkGamesTabPanel = [
-    {
-      content: (
-        <Markets
-          singleEventMarket={matchMarket?.markets}
-          marketIds={matchMarket?.marketIds}
-          isLive={isLive}
-          betStatus={betStatus}
-          onLoadMore={handleLoadMoreMarkets}
-          showLoadMore={false}
-          providerMatchId={singleEvent?.providerMatchId}
-          matchDetails={matchDetails}
-        />
-      ),
-      value: 'All',
-    },
+    // {
+    //   content: (
+    //     <Markets
+    //       singleEventMarket={matchMarket?.markets}
+    //       marketIds={matchMarket?.marketIds}
+    //       isLive={isLive}
+    //       betStatus={betStatus}
+    //       onLoadMore={handleLoadMoreMarkets}
+    //       showLoadMore={false}
+    //       providerMatchId={singleEvent?.providerMatchId}
+    //       matchDetails={matchDetails}
+    //       categoryName={cat.name.en}
+    //     />
+    //   ),
+    //   value: 'All',
+    // },
     ...marketCategories.map((cat) => ({
       content: (
         <Markets
@@ -328,6 +329,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
           showLoadMore={false}
           providerMatchId={singleEvent?.providerMatchId}
           matchDetails={matchDetails}
+          categoryName={cat.name.en}
         />
       ),
       value: cat.marketCategoryId,

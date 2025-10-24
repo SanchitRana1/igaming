@@ -93,9 +93,11 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
           const symbol = oddName?.[oddNameIndex - 1];
           const replaceSymbol = symbol === '+' ? '+' : symbol === '-' ? '-' : '';
           if (replaceSymbol) {
-            oddName = oddName.replace(`{${replaceSymbol}hcp}`, `${`${value}` === '0' ? '' : replaceSymbol}${value}`);
+            oddName = gridView
+              ? `${replaceSymbol}${value}`
+              : oddName.replace(`{${replaceSymbol}hcp}`, `${`${value}` === '0' ? '' : replaceSymbol}${value}`);
           } else {
-            oddName = oddName.replace(`{hcp}`, `${value}`);
+            oddName = gridView ? `${value}` : oddName.replace(`{hcp}`, `${value}`);
           }
         }
       }
@@ -109,9 +111,9 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
     }
   } else if (oddName.includes('hcp')) {
     const splitValue = specialBetValue?.split('=')?.[1];
-    oddName = oddName.replace(`{hcp}`, `${splitValue}`);
+    oddName = gridView ? `${splitValue}` : oddName.replace(`{hcp}`, `${splitValue}`);
     if (oddName.toLowerCase().includes('draw')) {
-      oddName = oddName.replace(/\bdraw\b\s*/gi, '').trim();
+      oddName = gridView ? `${splitValue}` : oddName.replace(/\bdraw\b\s*/gi, '').trim();
     }
   } else {
     for (let specialCount = 0; specialCount < specialArr.length; specialCount += 1) {
@@ -377,7 +379,7 @@ export const isOddActive = (bets = [], odd = null, isLive = false) => {
   for (let count = 0; count < bets.length; count += 1) {
     const bet = bets[count];
     if (
-      bet.matchMarketId === odd.matchMarketId &&
+      // Number(bet.matchMarketId) === Number(odd.matchMarketId) &&
       bet.providerOutcomeId === odd.providerOutcomeId &&
       bet.specialBetValue === odd.specialBetValue &&
       bet.outcomeId === odd.outcomeId &&
