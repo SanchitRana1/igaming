@@ -57,7 +57,11 @@ const useFiatWithdraw = () => {
   const filteredSolutionList = useMemo(() => {
     if (!solutionList || !selectedCurrency) return solutionList;
 
-    return solutionList.filter((solution) => solution.supported_currencies?.includes(selectedCurrency));
+    return solutionList.filter(
+      (solution) =>
+        solution.supported_currencies?.includes(selectedCurrency) &&
+        !solution?.name?.toLowerCase().includes('globalprocessing')
+    );
   }, [solutionList, selectedCurrency]);
 
   const handleCurrencyChange = (currency) => {
