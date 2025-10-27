@@ -1,6 +1,6 @@
 import React from 'react';
 import { Form, Formik } from 'formik';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
@@ -10,9 +10,12 @@ import { initialValues, waitlistSignupSchema } from '../schema';
 import useSignupHook from '../hooks/useSignupHook';
 import Captcha from '../../components/captcha/Captcha';
 import AuthFormWrapper from '../../style';
+import DividerLogo from '../../../../components/Common_UI/DividerLogo';
 
 const AuthStep = () => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const {
     handleJoinWaitlist,
     signupLoading,
@@ -43,6 +46,7 @@ const AuthStep = () => {
           <Typography className="label-text">{t('LimitedAccess')}</Typography>
           <Typography className="label-text-green">{t('TokenAirdrop')}</Typography>
         </Box>
+        {isMobile && <DividerLogo />}
         <Typography variant="h5" className="heading-text">
           {t('JoinOurWaitlist')}
         </Typography>
@@ -149,6 +153,13 @@ const AuthStep = () => {
                 {signupLoading ? <ThreeDotLoader /> : t('JoinWaitlist')}
               </CustomButton>
             </Box>
+            {isMobile && (
+              <Box className="footer-box">
+                <Typography variant="h1" className="sub-heading-text">
+                  {t('BigAirdrop')}
+                </Typography>
+              </Box>
+            )}
           </Form>
         )}
       </Formik>

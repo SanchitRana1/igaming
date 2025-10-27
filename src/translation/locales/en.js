@@ -1117,6 +1117,7 @@ const en = {
   JoinWaitlist: 'Join Waitlist',
   TokenAirdrop: 'Token Airdrop',
   BoostRewards: 'Boost your rewards by referring your friends',
+  BigAirdrop: 'Earlier Signup = Bigger Airdrop',
 };
 
 export default en;
