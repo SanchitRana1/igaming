@@ -107,22 +107,67 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    '&:hover': {
-      transform: `translateY(${theme.spacing(-0.75)})`,
+    [theme.breakpoints.down('md')]: {
+      '.game-card-overlay': {
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        opacity: 1,
+        position: 'absolute',
+        inset: theme.spacing(0),
+        transition: '300ms all ease-in-out',
 
-      '.game-img-box': {
-        img: {
-          // transform: 'scale(1.15)',
+        '.favourite-btn': {
+          width: `${theme.spacing(2)} !important`,
+          minWidth: `${theme.spacing(2)} !important`,
+          height: `${theme.spacing(2)} !important`,
+          padding: `${theme.spacing(0.25)} !important`,
+          position: 'absolute !important',
+          top: theme.spacing(0.25),
+          left: theme.spacing(0.25),
+
+          '&.is-favourite': {
+            svg: {
+              fill: `${theme.palette.danger.main} !important`,
+            },
+          },
         },
       },
+    },
+    // changes here
+    // '&:hover': {
+    //   transform: `translateY(${theme.spacing(-0.75)})`,
 
-      '.game-card-overlay': {
-        opacity: 1,
+    //   '.game-img-box': {
+    //     img: {
+    //       // transform: 'scale(1.15)',
+    //     },
+    //   },
 
-        '.play-btn': {
+    //   '.game-card-overlay': {
+    //     opacity: 1,
+
+    //     '.play-btn': {
+    //       opacity: 1,
+    //       transform: 'translate(-50%, -50%) scale(1)',
+    //       transition: '1000ms all ease-in-out',
+    //     },
+    //   },
+    // },
+    '@media (hover: hover) and (pointer: fine)': {
+      '&:hover': {
+        transform: `translateY(${theme.spacing(-0.75)})`,
+
+        '.game-card-overlay': {
           opacity: 1,
-          transform: 'translate(-50%, -50%) scale(1)',
-          transition: '1000ms all ease-in-out',
+
+          '.play-btn': {
+            opacity: 1,
+            transform: 'translate(-50%, -50%) scale(1)',
+            transition: '1000ms all ease-in-out',
+          },
         },
       },
     },
