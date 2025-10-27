@@ -13,6 +13,7 @@ import useSignupHook from '../Signup/hooks/useSignupHook';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import { openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import config from '../../../config/app.config';
+import DividerLogo from '../../../components/Common_UI/DividerLogo';
 
 const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsLoading }) => {
   setOpenAuthPopup(false);
@@ -103,8 +104,8 @@ const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsL
             </Typography>
           </Box>
         </Box>
-
-        <Box sx={{ mt: 3, width: '100%' }}>
+        <DividerLogo />
+        <Box sx={{ mt: 2, width: '100%' }}>
           {!waitlistUserDetails || waitlistUserDetailsLoading ? (
             <ThreeDotLoader />
           ) : (
@@ -146,7 +147,7 @@ const WaitingListJoined = ({ userData, waitlistUserDetails, waitlistUserDetailsL
         </Box>
 
         <Box className="waiting-list-social-box">
-          <CustomButton key="logout" onClick={logoutFunc} buttonType="secondary">
+          <CustomButton key="logout" onClick={logoutFunc} buttonType="danger">
             {t('logout')}
           </CustomButton>
         </Box>

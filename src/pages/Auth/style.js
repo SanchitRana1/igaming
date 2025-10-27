@@ -354,6 +354,19 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         lineHeight: 1.5,
       },
     },
+    '.footer-box': {
+      display: 'flex',
+      textAlign: 'center',
+      alignItems: 'center',
+      '.sub-heading-text': {
+        textTransform: 'uppercase',
+        width: '100%',
+        color: theme.palette.secondary.main,
+        fontSize: theme.spacing(1.25),
+        fontWeight: 500,
+        lineHeight: 1.5,
+      },
+    },
   },
 
   '.waiting-list-joined-box': {

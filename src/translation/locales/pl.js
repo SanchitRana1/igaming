@@ -1121,6 +1121,7 @@ const pl = {
   JoinWaitlist: 'Dołącz do listy oczekujących',
   TokenAirdrop: 'Zrzut tokenów',
   BoostRewards: 'Zwiększ swoje nagrody, polecając znajomym',
+  BigAirdrop: 'Wcześniejsza rejestracja = większy airdrop',
 };
 
 export default pl;

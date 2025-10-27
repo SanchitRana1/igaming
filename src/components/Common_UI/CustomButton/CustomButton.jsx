@@ -6,6 +6,7 @@ const buttonClassMap = {
   secondary: 'secondary-btn',
   tertiary: 'tertiary-btn',
   quaternary: 'quaternary-btn',
+  danger: 'danger-btn',
   textButton: 'text-btn',
   outlineButton: 'outline-btn',
   default: 'default-btn',
