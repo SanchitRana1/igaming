@@ -43,6 +43,9 @@ const HeaderWalletSection = ({ onDepositClick }) => {
     searchTerm,
     fiatCurrencyDataLoading,
     formattedFiatCurrencyData,
+    bonusWallet,
+    freeBetWallet,
+    getDisplayAmount,
   } = useWalletHooks();
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -69,7 +72,13 @@ const HeaderWalletSection = ({ onDepositClick }) => {
     <>
       <Box className="list-box">
         {filteredWallets
-          ?.filter((walletInfo) => walletInfo?.Currency?.type === walletType)
+          ?.filter((walletInfo) => {
+            const code = (walletInfo?.Currency?.code || '').toUpperCase();
+            if (walletInfo?.Currency?.type === walletType && walletType === 'fiat') {
+              return code !== 'BONUS' && code !== 'FREE_BET';
+            }
+            return walletInfo?.Currency?.type === walletType;
+          })
           ?.map((walletData) => {
             const wallet = walletData?.id === activeWallet?.id ? activeWallet : walletData;
             const code = wallet?.Currency?.code;
@@ -116,10 +125,50 @@ const HeaderWalletSection = ({ onDepositClick }) => {
           })}
       </Box>
       <Box className="bottom-box">
-        <Box className="bonus-balance-box">
-          <Typography className="label-text">Bonus Balance</Typography>
-          <Typography ml="auto">$500</Typography>
-        </Box>
+        <>
+          <Box
+            className="bonus-balance-box"
+            sx={{ cursor: 'pointer' }}
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              if (bonusWallet) {
+                handleCurrencyItem(bonusWallet);
+                handleClose();
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && bonusWallet) {
+                handleCurrencyItem(bonusWallet);
+                handleClose();
+              }
+            }}
+          >
+            <Typography className="label-text">Bonus Balance</Typography>
+            <Typography ml="auto">$ {getDisplayAmount(bonusWallet)}</Typography>
+          </Box>
+          <Box
+            className="bonus-balance-box"
+            sx={{ cursor: 'pointer' }}
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              if (freeBetWallet) {
+                handleCurrencyItem(freeBetWallet);
+                handleClose();
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && freeBetWallet) {
+                handleCurrencyItem(freeBetWallet);
+                handleClose();
+              }
+            }}
+          >
+            <Typography className="label-text">Free Bet Balance </Typography>
+            <Typography ml="auto">$ {getDisplayAmount(freeBetWallet)}</Typography>
+          </Box>
+        </>
         {walletType === 'crypto' && (
           <CustomTextField
             inputType="switchField"

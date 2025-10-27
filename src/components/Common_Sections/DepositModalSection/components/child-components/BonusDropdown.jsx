@@ -17,6 +17,7 @@ const BonusDropdown = ({
   onBlur = () => {},
   onApplyBonus = () => {},
   isNewUser = false,
+  showPromocode = true,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(defaultSelected);
@@ -109,17 +110,19 @@ const BonusDropdown = ({
             >
               Welcome Bonus
             </MenuItem>
-            <MenuItem
-              onClick={() => {
-                setSelectedBonus('promocode');
-                setSelectedItem({ label: 'Promocode', value: 'promocode' });
-                handleClose();
-                if (!isNewUser && onApplyBonus) onApplyBonus('affiliate', '');
-              }}
-              className={selectedBonus === 'promocode' ? 'active' : ''}
-            >
-              Promocode
-            </MenuItem>
+            {showPromocode && (
+              <MenuItem
+                onClick={() => {
+                  setSelectedBonus('promocode');
+                  setSelectedItem({ label: 'Promocode', value: 'promocode' });
+                  handleClose();
+                  if (!isNewUser && onApplyBonus) onApplyBonus('affiliate', '');
+                }}
+                className={selectedBonus === 'promocode' ? 'active' : ''}
+              >
+                Promocode
+              </MenuItem>
+            )}
           </>
         )}
         <MenuItem
@@ -135,7 +138,7 @@ const BonusDropdown = ({
           No Bonus
         </MenuItem>
       </CustomMenu>
-      {selectedBonus === 'promocode' && (
+      {selectedBonus === 'promocode' && showPromocode && (
         <Box sx={{ mt: 1, display: 'flex', gap: 1, alignItems: 'center' }}>
           <TextField
             fullWidth

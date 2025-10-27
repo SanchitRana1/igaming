@@ -58,14 +58,20 @@ const CustomTable = ({
                         {row[column.id] ?? '-'}
                       </TableCell>
                     ))} */}
-                    {columns.map((column) => {
-                      const idLower = (column.id || '').toLowerCase();
+                    {columns.map((column, colIndex) => {
+                      const mapToLower = (column?.mapTo || '').toString().toLowerCase();
+                      const idLower = (column.id || '').toString().toLowerCase();
                       const isPlayerCol =
-                        idLower === 'player' || idLower.endsWith('.player') || idLower.includes('.player');
+                        mapToLower === 'user' ||
+                        idLower === 'player' ||
+                        idLower.endsWith('.player') ||
+                        idLower.includes('.player');
+
+                      const cellKey = column.id || `col-${colIndex}`;
 
                       return (
                         <TableCell
-                          key={column.id}
+                          key={cellKey}
                           align={column?.align || 'left'}
                           onClick={
                             isPlayerCol

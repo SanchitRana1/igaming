@@ -40,6 +40,8 @@ const DepositCrypto = ({ handleClose }) => {
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
 
   const isNewUser = !!userData?.newUser;
+  const referredCode = userData?.referId;
+  const showPromocode = referredCode == null;
   const depositInitialValues = {
     // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',
@@ -222,6 +224,7 @@ const DepositCrypto = ({ handleClose }) => {
                         // For now, we'll just prevent the duplicate currency API call
                       }}
                       isNewUser={isNewUser}
+                      showPromocode={showPromocode}
                       onApplyBonus={(bonusType, code) =>
                         generateDepositAddress({
                           mainCurrency: values?.currencyCode,

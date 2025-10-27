@@ -47,7 +47,7 @@ const useFiatWithdraw = () => {
   const currencyOptions = useMemo(
     () =>
       Array.from(allSupportedCurrencies).map((currency) => ({
-        label: currency,
+        label: currency === 'BRL' ? 'International Payments' : currency && currency === 'PEN' ? 'PERU' : currency,
         value: currency,
         icon: currencyIconMap[currency] || currency?.symbol,
       })),
