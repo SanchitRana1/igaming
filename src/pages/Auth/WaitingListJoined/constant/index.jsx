@@ -10,7 +10,7 @@ const waitingListJoinedTextContent = {
     // { socialIcon: <InstagramIcon />, href: 'https://www.instagram.com/', external: true },
     // { socialIcon: <TwitterXIcon />, href: 'https://x.com/', external: true },
     { socialIcon: <InstagramIcon />, href: 'http://www.instagram.com/betski', external: true },
-    { socialIcon: <TwitterXIcon />, href: 'https://x.com/betskicom', external: true },
+    { socialIcon: <TwitterXIcon />, href: 'https://x.com/Betski', external: true },
     { socialIcon: <TelegramIcon />, href: 'https://t.me/betski', external: true },
     { socialIcon: <DiscordIcon />, href: 'https://discord.gg/bm4xtMEzBV', external: true },
   ],

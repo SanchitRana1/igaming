@@ -127,7 +127,7 @@ const ModalDialog = styled(Dialog)(({ theme, isWaitlist }) => ({
           width: '100%',
           maxWidth: theme.spacing(21.25),
           backgroundImage: isWaitlist
-            ? "url('../../../../assets/images/stock-images/auth-modal-bg-img_2.webp')"
+            ? "url('../../../../assets/images/stock-images/auth-modal-bg-img_1.jpg')"
             : "url('../../../../assets/images/stock-images/auth-modal-bg-img.webp')",
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
