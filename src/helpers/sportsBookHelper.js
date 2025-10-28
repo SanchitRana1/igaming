@@ -63,8 +63,10 @@ export const getSpecialBetValue = (specialBetValue = '') => {
 };
 
 // eslint-disable-next-line default-param-last
-export const getOddName = (teamName, name = '', specialBetValue = '', is2Column = false, gridView) => {
+export const getOddName = (teams, name = '', specialBetValue = '', is2Column = false, gridView) => {
   let oddName = name;
+  const teamName = teams?.some((t) => t.type === 'home') ? [...teams].sort((a) => (a.type === 'home' ? -1 : 1)) : teams;
+
   const specialArr = getSpecialBetValue(specialBetValue);
   if (is2Column && specialArr.length === 0) {
     oddName = oddName.replaceAll(
@@ -121,7 +123,6 @@ export const getOddName = (teamName, name = '', specialBetValue = '', is2Column 
       oddName = oddName.replace(specialName, value);
     }
   }
-
   oddName = gridView
     ? oddName.replaceAll('{$competitor1}', '')
     : oddName.replaceAll(
