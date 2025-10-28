@@ -15,6 +15,7 @@ const GeneralDetails = () => {
     t,
     userData,
     renderPersonalDetailsInitialValues,
+    isPersonalDetailsReadOnly,
     renderAddressInitialValue,
     renderSocialInitialValue,
     renderPhoneInitialValue,
@@ -65,6 +66,7 @@ const GeneralDetails = () => {
                     value={values?.firstName}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    disabled={isPersonalDetailsReadOnly}
                   />
                 </Grid>
 
@@ -77,6 +79,7 @@ const GeneralDetails = () => {
                     value={values?.lastName}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    disabled={isPersonalDetailsReadOnly}
                     required
                   />
                 </Grid>
@@ -111,6 +114,7 @@ const GeneralDetails = () => {
                     }}
                     onBlur={handleBlur}
                     required
+                    disabled={isPersonalDetailsReadOnly}
                   />
                 </Grid>
 
@@ -124,6 +128,7 @@ const GeneralDetails = () => {
                     options={renderGenderList}
                     inputLabel={t('gender')}
                     // required
+                    disabled={isPersonalDetailsReadOnly}
                   />
                 </Grid>
               </Grid>

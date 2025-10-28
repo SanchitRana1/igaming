@@ -109,6 +109,14 @@ const useProfileHooks = () => {
     return result || [];
   }, [t]);
 
+  const isPersonalDetailsReadOnly = useMemo(() => {
+    const requiredFields = ['username', 'firstName', 'dateOfBirth', 'gender', 'lastName'];
+    return requiredFields.every((key) => {
+      const val = userData?.[key];
+      return val !== undefined && val !== null && String(val).trim() !== '';
+    });
+  }, [userData]);
+
   useEffect(() => {
     dispatch(fetchUserStart());
     dispatch(fetchCountryStart());
@@ -123,6 +131,7 @@ const useProfileHooks = () => {
     renderAddressInitialValue,
     renderSocialInitialValue,
     renderPhoneInitialValue,
+    isPersonalDetailsReadOnly,
     formsTypes,
     isUpdateProfileLoader,
     updateProfileLoader,

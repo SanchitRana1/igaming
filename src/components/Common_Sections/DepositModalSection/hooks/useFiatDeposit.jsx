@@ -49,7 +49,7 @@ const useFiatDeposit = () => {
   const currencyOptions = useMemo(
     () =>
       Array.from(allSupportedCurrencies).map((currency) => ({
-        label: currency,
+        label: currency === 'BRL' ? 'International Payments' : currency && currency === 'PEN' ? 'PERU' : currency,
         value: currency,
         icon: currencyIconMap[currency] || currency?.symbol,
       })),
@@ -59,9 +59,12 @@ const useFiatDeposit = () => {
   const filteredSolutionList = useMemo(() => {
     if (!solutionList || !selectedCurrency) return solutionList;
 
-    return solutionList.filter((solution) => solution.supported_currencies?.includes(selectedCurrency));
+    return solutionList.filter(
+      (solution) =>
+        solution.supported_currencies?.includes(selectedCurrency) &&
+        !solution?.name?.toLowerCase().includes('monetix - payout')
+    );
   }, [solutionList, selectedCurrency]);
-
   useEffect(() => {
     if (currencyOptions.length > 0 && !currencyOptions.find((option) => option.value === selectedCurrency)) {
       setSelectedCurrency(currencyOptions[0].value);

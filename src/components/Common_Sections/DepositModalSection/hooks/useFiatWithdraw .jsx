@@ -47,7 +47,7 @@ const useFiatWithdraw = () => {
   const currencyOptions = useMemo(
     () =>
       Array.from(allSupportedCurrencies).map((currency) => ({
-        label: currency,
+        label: currency === 'BRL' ? 'International Payments' : currency && currency === 'PEN' ? 'PERU' : currency,
         value: currency,
         icon: currencyIconMap[currency] || currency?.symbol,
       })),
@@ -57,7 +57,11 @@ const useFiatWithdraw = () => {
   const filteredSolutionList = useMemo(() => {
     if (!solutionList || !selectedCurrency) return solutionList;
 
-    return solutionList.filter((solution) => solution.supported_currencies?.includes(selectedCurrency));
+    return solutionList.filter(
+      (solution) =>
+        solution.supported_currencies?.includes(selectedCurrency) &&
+        !solution?.name?.toLowerCase().includes('globalprocessing')
+    );
   }, [solutionList, selectedCurrency]);
 
   const handleCurrencyChange = (currency) => {

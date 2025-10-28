@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
@@ -12,6 +13,7 @@ import {
   updateWalletBalance,
 } from '../../../../redux-saga/user/user.redux';
 import { setLocalStorage } from '../../../../utils/storage';
+import { formatCurrency } from '../../../../helpers/helper';
 // import { updateCurrencyAmount } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 // import { EXCHANGE_RATE_POLLING_TIME } from '../../../../utils/constants';
 
@@ -158,6 +160,25 @@ const useWalletHooks = () => {
   formattedFiatCurrencyData.USD = 1;
   formattedFiatCurrencyData.USDTERC20 = 1;
 
+  const bonusWallet = (filteredWallets || []).find(
+    (w) => (w?.Currency?.code || w?.currencyCode || '').toUpperCase() === 'BONUS'
+  );
+  const freeBetWallet = (filteredWallets || []).find(
+    (w) => (w?.Currency?.code || w?.currencyCode || '').toUpperCase() === 'FREE_BET'
+  );
+
+  const getDisplayAmount = (wallet) => {
+    const rawAmount = parseFloat(wallet?.amount || '0');
+    if (displayInFiat) {
+      if (fiatCurrencyDataLoading) return <CircularProgress size={14} thickness={4} sx={{ ml: 1 }} />;
+      const code = (wallet?.Currency?.code || wallet?.currencyCode || '').toUpperCase();
+      const rate = formattedFiatCurrencyData?.[code] || 0;
+      const converted = rate ? rawAmount * rate : rawAmount;
+      return `$ ${Number(converted).toFixed(2)}`;
+    }
+    return formatCurrency(rawAmount);
+  };
+
   return {
     t,
     currencyOptions,
@@ -182,6 +203,9 @@ const useWalletHooks = () => {
     setAnchorEl,
     fiatCurrencyDataLoading,
     formattedFiatCurrencyData,
+    bonusWallet,
+    freeBetWallet,
+    getDisplayAmount,
   };
 };
 

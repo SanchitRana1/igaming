@@ -45,6 +45,7 @@ const useBets = ({ betData }) => {
       col.map((el) => ({
         id: el?.col?.toLowerCase(),
         label: <Typography textAlign={el?.alignment}>{t(el?.col)}</Typography>,
+        mapTo: el?.mapTo,
       })),
     [col, t]
   );
@@ -123,7 +124,7 @@ const useBets = ({ betData }) => {
               break;
             }
             case 'multiplier': {
-              const multiplierValue = multiplierVal > 0 ? `${multiplierVal}x` : '0.00x';
+              const multiplierValue = multiplierVal > 0 ? `${Number(multiplierVal).toFixed(2)}x` : '0.00x';
               val = (
                 <Box display="flex" alignItems="center" gap={0.5}>
                   <img src={multiplierVal >= 1 ? UpIcon : DownIcon} alt="currency" />
