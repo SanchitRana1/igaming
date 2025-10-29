@@ -13,6 +13,11 @@ import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import Verification from './Verification';
 
+const currencyPayloadMap = {
+  ECU: 'USD',
+  PAB: 'USD',
+};
+
 const DepositFiat = () => {
   const { t } = useTranslation();
   const {
@@ -33,7 +38,8 @@ const DepositFiat = () => {
   const { isProfileComplete, emailVerified } = userData || {};
 
   useEffect(() => {
-    dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD' }));
+    const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency || 'USD';
+    dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency }));
   }, [dispatch, selectedCurrency]);
 
   const initialValues = {

@@ -9,6 +9,9 @@ import euroIcon from '../../../../../public/assets/images/svg-images/EUR.svg';
 import clpIcon from '../../../../../public/assets/images/svg-images/CLP.svg';
 import mxnIcon from '../../../../../public/assets/images/svg-images/MXN.svg';
 import penIcon from '../../../../../public/assets/images/svg-images/PERU.svg';
+import pabIcon from '../../../../../public/assets/images/stock-images/PAB.webp';
+import ecuIcon from '../../../../../public/assets/images/stock-images/ECU.webp';
+import internationalPaymentsIcon from '../../../../../public/assets/images/stock-images/international-payments.webp';
 
 const currencyIconMap = {
   USD: dollarYellowIcon,
@@ -16,6 +19,21 @@ const currencyIconMap = {
   CLP: clpIcon,
   MXN: mxnIcon,
   PEN: penIcon,
+  PAB: pabIcon,
+  ECU: ecuIcon,
+  BRL: internationalPaymentsIcon,
+};
+
+const currencyLabelMap = {
+  BRL: 'International Payments',
+  PEN: 'PERU',
+  PAB: 'PAB',
+  ECU: 'ECU',
+};
+
+const currencyPayloadMap = {
+  ECU: 'USD',
+  PAB: 'USD',
 };
 
 const useFiatWithdraw = () => {
@@ -44,24 +62,45 @@ const useFiatWithdraw = () => {
       });
     }
   }, [solutionList]);
-  const currencyOptions = useMemo(
-    () =>
-      Array.from(allSupportedCurrencies).map((currency) => ({
-        label: currency === 'BRL' ? 'International Payments' : currency && currency === 'PEN' ? 'PERU' : currency,
-        value: currency,
-        icon: currencyIconMap[currency] || currency?.symbol,
-      })),
-    [allSupportedCurrencies]
-  );
+  const currencyOptions = useMemo(() => {
+    const providedOptions = Array.from(allSupportedCurrencies).map((currency) => ({
+      label: currencyLabelMap[currency] || currency,
+      value: currency,
+      icon: currencyIconMap[currency] || undefined,
+    }));
+
+    const localOnlyCurrencies = ['PAB', 'ECU'];
+    localOnlyCurrencies.forEach((c) => {
+      if (!providedOptions.find((opt) => opt.value === c)) {
+        providedOptions.push({
+          label: currencyLabelMap[c] || c,
+          value: c,
+          icon: currencyIconMap[c] || undefined,
+        });
+      }
+    });
+
+    return providedOptions;
+  }, [allSupportedCurrencies]);
 
   const filteredSolutionList = useMemo(() => {
     if (!solutionList || !selectedCurrency) return solutionList;
 
-    return solutionList.filter(
-      (solution) =>
-        solution.supported_currencies?.includes(selectedCurrency) &&
-        !solution?.name?.toLowerCase().includes('globalprocessing')
-    );
+    const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency;
+
+    if (['USD', 'ECU', 'PAB'].includes(selectedCurrency)) {
+      return solutionList.filter((solution) => {
+        if (!solution.supported_currencies?.includes(effectiveCurrency)) return false;
+        const name = (solution?.name || '').toLowerCase();
+        return name.includes('monetix');
+      });
+    }
+
+    return solutionList.filter((solution) => {
+      if (!solution.supported_currencies?.includes(selectedCurrency)) return false;
+      const name = (solution?.name || '').toLowerCase();
+      return !name.includes('globalprocessing');
+    });
   }, [solutionList, selectedCurrency]);
 
   const handleCurrencyChange = (currency) => {

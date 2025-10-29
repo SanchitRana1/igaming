@@ -22,7 +22,33 @@ const CurrencyAccordion = ({ solutionList, isLoading, setSelectedSolutionId }) =
             </Grid>
           ) : (
             solutionList?.map((event, index) => (
-              <Grid item sm={4} us={6} key={index} onClick={() => setSelectedSolutionId(event.id)}>
+              <Grid
+                item
+                sm={4}
+                us={6}
+                key={index}
+                onClick={() => {
+                  // If this is the PAB bank transfer option, open support chat instead of redirecting
+                  if (event?.id === 'bank-transfer-pab') {
+                    try {
+                      if (typeof window !== 'undefined' && typeof window.Intercom === 'function') {
+                        window.Intercom('show');
+                      } else {
+                        // Intercom not available: fallback is intentionally a no-op to avoid side effects
+                      }
+                    } catch (err) {
+                      // swallow errors to avoid breaking UI
+                    }
+                    return;
+                  }
+
+                  if (event?.redirectUrl) {
+                    window.open(event.redirectUrl, '_blank');
+                    return;
+                  }
+                  setSelectedSolutionId(event.id);
+                }}
+              >
                 <CardDepositMethod event={event} />
               </Grid>
             ))
