@@ -48,7 +48,8 @@ const Bonuses = () => {
 
   const isBonusClaimable = (bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0;
 
-  const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
+  const isCurrentlyClaimingBonus = (bonusId) =>
+    claimLoading && Array.isArray(claimingBonus) && claimingBonus.includes(Number(bonusId));
 
   if (userBonusLoading) {
     return (
