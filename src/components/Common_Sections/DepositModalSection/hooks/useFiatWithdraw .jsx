@@ -25,7 +25,7 @@ const currencyIconMap = {
 };
 
 const currencyLabelMap = {
-  BRL: 'International Payments',
+  BRL: 'World Wide',
   PEN: 'PERU',
   PAB: 'PAB',
   ECU: 'ECU',
@@ -89,11 +89,24 @@ const useFiatWithdraw = () => {
     const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency;
 
     if (['USD', 'ECU', 'PAB'].includes(selectedCurrency)) {
-      return solutionList.filter((solution) => {
-        if (!solution.supported_currencies?.includes(effectiveCurrency)) return false;
-        const name = (solution?.name || '').toLowerCase();
+      const filtered = solutionList.filter((solution) => {
+        const supportsCurrency =
+          solution.supported_currencies?.includes(effectiveCurrency) || solution.dynamic_currency_supported === 1;
+
+        if (!supportsCurrency) return false;
+        const name = (solution?.name || '')?.toLowerCase() || '';
+
+        if (selectedCurrency === 'ECU') {
+          const isGlobal = name.includes('globalprocessing') || name.includes('global');
+          const isSfpEcuCrd = name.includes('sfp-ecu-crd');
+          if (isGlobal || isSfpEcuCrd) return false;
+
+          return name.includes('monetix') || name.includes('ecu');
+        }
+
         return name.includes('monetix');
       });
+      return filtered;
     }
 
     return solutionList.filter((solution) => {

@@ -25,7 +25,7 @@ const currencyIconMap = {
   BRL: internationalPaymentsIcon,
 };
 const currencyLabelMap = {
-  BRL: 'International Payments',
+  BRL: 'World Wide',
   PEN: 'PERU',
   PAB: 'PAB',
   ECU: 'ECU',
@@ -90,8 +90,15 @@ const useFiatDeposit = () => {
 
     if (['USD', 'ECU', 'PAB'].includes(selectedCurrency)) {
       const filtered = solutionList.filter((solution) => {
-        if (!solution.supported_currencies?.includes(effectiveCurrency)) return false;
+        const supportsCurrency =
+          solution.supported_currencies?.includes(effectiveCurrency) || solution.dynamic_currency_supported === 1;
+
+        if (!supportsCurrency) return false;
         const name = (solution?.name || '')?.toLowerCase() || '';
+        if (selectedCurrency === 'ECU') {
+          return name.includes('globalprocessing') || name.includes('global') || name.includes('ecu');
+        }
+
         return name.includes('globalprocessing') || name.includes('global');
       });
       if (selectedCurrency === 'PAB') {

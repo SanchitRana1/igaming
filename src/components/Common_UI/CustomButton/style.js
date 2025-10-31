@@ -145,6 +145,14 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     '&:hover': {
       backgroundColor: `rgba(${theme.palette.white.mainOpacity}, 0.2) !important`,
     },
+
+    '&.toggle-active': {
+      color: `${theme.palette.white.main} !important`,
+    },
+
+    '&.toggle-inactive': {
+      color: `${theme.palette.coolGrey.main} !important`,
+    },
   },
 
   // OUTLINE BUTTON START
