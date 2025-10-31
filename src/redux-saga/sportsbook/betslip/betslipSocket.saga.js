@@ -40,7 +40,7 @@ function subscribe(socket, payload) {
       } else if (
         !decompressedData.data?.type &&
         (`${odd?.betStatus}` !== `${decompressedData.data?.betStatus}` ||
-          (odd?.matchMarketIds?.includes(decompressedData.data?.market?.matchMarketId) &&
+          (decompressedData.data?.market?.matchMarketId === odd?.matchMarketId &&
             decompressedData.data?.market?.status !== odd?.marketStatus))
       ) {
         odd.betStatus = decompressedData.data?.betStatus || 0;

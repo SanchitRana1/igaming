@@ -692,8 +692,10 @@ export const getOddData = (odd, socketData) => {
     }
   }
   if (socketData?.type !== 'betstop' && odd.matchId === socketData.matchId) {
-    // eslint-disable-next-line eqeqeq
-    if (odd.marketId === Number(matchMarkets.marketId) && odd?.matchMarketIds?.includes(matchMarkets.matchMarketId)) {
+    if (
+      Number(odd.marketId) === Number(matchMarkets.marketId) &&
+      Number(odd?.matchMarketId) === Number(matchMarkets.matchMarketId)
+    ) {
       const outcomes = matchMarkets?.outcomes || [];
       for (let oddCount = 0; oddCount < outcomes.length; oddCount += 1) {
         const outcome = outcomes[oddCount];
@@ -704,8 +706,8 @@ export const getOddData = (odd, socketData) => {
         ) {
           if (Number(odd?.messageNumber || 0) <= Number(outcome?.messageNumber || 0)) {
             outcome.matchId = socketData.matchId;
-            outcome.betStatus = matchMarkets?.betStatus || 0;
-            outcome.marketStatus = matchMarkets.status;
+            outcome.betStatus = socketData?.betStatus;
+            outcome.marketStatus = matchMarkets?.status;
             outcome.marketId = matchMarkets.marketId;
             outcome.matchMarketId = matchMarkets.matchMarketId;
             outcome.messageNumber = Number(outcome?.messageNumber || 0);

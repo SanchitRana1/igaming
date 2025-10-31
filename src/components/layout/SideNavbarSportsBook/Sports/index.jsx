@@ -15,13 +15,14 @@ import TournamentDropdown from './components/TournamentDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
+import sideNavBarContent from '../../SideNavbar/constant';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.4 } },
   visible: { opacity: 1, transition: { duration: 0.5, delay: 0.4 } },
 };
 
-const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
+const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen, handleOtherClick }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
@@ -64,6 +65,39 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen }) => {
 
   return (
     <>
+      <Box component="ul" className="list-item-box">
+        {sideNavBarContent.sportsLinkContent.map((link, idx) => (
+          <Box component="li" className="list-item" key={`primaryLinkContent-${link.linkText}-${idx}`}>
+            {/* <NavLink to={link.route} className="nav-link"> */}
+            <Box
+              className="nav-link"
+              onClick={(e) => {
+                e.preventDefault();
+                handleOtherClick(link.route);
+              }}
+              sx={{ cursor: 'pointer' }}
+            >
+              {!isSideNavbarOpen ? (
+                <CustomTooltip placement="right" title={t(link.linkText.toLowerCase().replace(/\s+/g, ''))}>
+                  <Box component="span" className="icon-box">
+                    {link.linkIcon}
+                  </Box>
+                </CustomTooltip>
+              ) : (
+                <Box component="span" className="icon-box">
+                  {link.linkIcon}
+                </Box>
+              )}
+              {isSideNavbarOpen ? (
+                <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
+                  {t(link.linkText.toLowerCase().replace(/\s+/g, ''))}
+                </motion.span>
+              ) : null}
+              {/* </Nav> */}
+            </Box>
+          </Box>
+        ))}
+      </Box>
       <Box component="ul" className="list-item-box">
         {loading
           ? [...Array(10).keys()].map((item) => (

@@ -335,7 +335,11 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
               </Box>
 
               {location.pathname.includes('/sportsbook') ? (
-                <SportsBookSidebar isSideNavbarOpen={isSideNavbarOpen} setIsSideNavbarOpen={setIsSideNavbarOpen} />
+                <SportsBookSidebar
+                  isSideNavbarOpen={isSideNavbarOpen}
+                  setIsSideNavbarOpen={setIsSideNavbarOpen}
+                  handleOtherClick={handleRouteClick}
+                />
               ) : (
                 <>
                   {casinoGamesTab.map((category, idx) => (
