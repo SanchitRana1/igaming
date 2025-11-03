@@ -48,8 +48,19 @@ const Bonuses = () => {
 
   const isBonusClaimable = (bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0;
 
-  const isCurrentlyClaimingBonus = (bonusId) =>
-    claimLoading && Array.isArray(claimingBonus) && claimingBonus.includes(Number(bonusId));
+  // const isCurrentlyClaimingBonus = (bonusId) =>{
+  //   console.log({claimLoading,claimingBonus, bonusId})
+  //  return claimLoading && Array.isArray(claimingBonus) && claimingBonus.includes(Number(bonusId));
+  // }
+
+  const isCurrentlyClaimingBonus = (bonusId) => {
+    if (!claimLoading || !Array.isArray(claimingBonus)) return false;
+    const bonusIds = String(bonusId)
+      .split(',')
+      .map((id) => Number(id.trim()))
+      .filter((id) => !Number.isNaN(id));
+    return bonusIds.some((id) => claimingBonus.includes(id));
+  };
 
   if (userBonusLoading) {
     return (

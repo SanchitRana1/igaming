@@ -31,7 +31,7 @@ const useDailyRewards = () => {
     if (dailyCalendarBonus && dailyCalendarBonus.amount > 0) {
       dispatch(
         claimBonusStart({
-          bonusId: dailyCalendarBonus.id,
+          bonusId: [dailyCalendarBonus.id],
           amount: dailyCalendarBonus.amount,
           bonusType: dailyCalendarBonus.type,
         })
@@ -44,8 +44,19 @@ const useDailyRewards = () => {
 
   const isDailyRewardClaimed = () => dailyCalendarBonus && dailyCalendarBonus.status === 'claimed';
 
-  const isCurrentlyClaimingDailyReward = () => claimLoading && claimingBonus === dailyCalendarBonus?.id;
+  // const isCurrentlyClaimingDailyReward = () => {
+  //     console.log({claimLoading, claimingBonus, dailyCalendarBonus})
+  //   return claimLoading && claimingBonus === dailyCalendarBonus?.id;
+  // }
 
+  const isCurrentlyClaimingDailyReward = () => {
+    if (!claimLoading || !Array.isArray(claimingBonus)) return false;
+    const bonusIds = String(dailyCalendarBonus?.id)
+      .split(',')
+      .map((id) => Number(id.trim()))
+      .filter((id) => !Number.isNaN(id));
+    return bonusIds.some((id) => claimingBonus.includes(id));
+  };
   const getDailyRewardAmount = () => dailyCalendarBonus?.amount || 0;
 
   const formatAmount = (amount) => {

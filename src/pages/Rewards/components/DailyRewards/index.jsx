@@ -105,8 +105,15 @@ const DailyRewards = () => {
                           </Box>
                         </Box>
 
-                        <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
+                        {/* <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
                           {i === 0 ? getButtonText() : t('claimNow')}
+                        </CustomButton> */}
+                        <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
+                          {i === 0 && isCurrentlyClaimingDailyReward ? (
+                            <CircularProgress size={16} color="inherit" />
+                          ) : (
+                            getButtonText()
+                          )}
                         </CustomButton>
                       </Box>
                     </Box>
