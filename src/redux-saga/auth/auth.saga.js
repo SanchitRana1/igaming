@@ -96,7 +96,7 @@ function* loginWorker(action) {
         message:
           user && user?.emailVerified
             ? translateLanguage('loggedinSuccessfully')
-            : translateLanguage('Verification Emai Sent'),
+            : translateLanguage('verficationMailSuccessFully'),
       });
     } else {
       yield put(
@@ -161,7 +161,12 @@ function* signupWorker(action) {
       if (token) {
         signIn(token);
         yield put(loginSuccess(user));
-        openSuccessToaster({ message: 'Verification Emai Sent.' });
+        openSuccessToaster({
+          message:
+            isWaitlist === 'true'
+              ? translateLanguage('verficationMailSuccessFully')
+              : translateLanguage('loggedinSuccessfully'),
+        });
         // openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       }
       yield put(setOpenAuthPopup(isWaitlist === 'true'));
