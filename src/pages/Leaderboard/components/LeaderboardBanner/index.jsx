@@ -7,8 +7,9 @@ import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialo
 import InfoIcon from '../../../../assets/icons/Info';
 import LeaderboardBannerWrapper from './style';
 
-const bgImgSrc = '/assets/images/stock-images/leaderboard-banner-bg-img-01.webp';
-const brandLogoImg = '/assets/images/stock-images/brand-logo-white.webp';
+const bgImgSrc = '/assets/images/stock-images/leaderboard-banner-bg-img-02.webp';
+const bgImgSrcMobile = '/assets/images/stock-images/mobile-leaderboard-banner-bg-img-02.webp';
+// const brandLogoImg = '/assets/images/stock-images/brand-logo-white.webp';
 
 const LeaderboardBanner = () => {
   const theme = useTheme();
@@ -26,8 +27,11 @@ const LeaderboardBanner = () => {
         <Box className="leaderboard-banner-section">
           <Box className="leaderboard-banner-wrap">
             <Box className="leaderboard-banner-box">
-              <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />
-              <Box className="text-box">
+              <Box
+                className="bg-img-box"
+                sx={{ backgroundImage: `${isMobile ? `url(${bgImgSrcMobile})` : `url(${bgImgSrc})`}` }}
+              />
+              {/* <Box className="text-box">
                 <img src={`${brandLogoImg}`} alt="Brand Logo" className="brand-logo-img" />
 
                 <Typography variant="h2" className="title-text">
@@ -36,7 +40,7 @@ const LeaderboardBanner = () => {
                 <Typography variant="h6" className="subtitle-text">
                   {t('betskiRush')}
                 </Typography>
-              </Box>
+              </Box> */}
 
               <Box className="how-it-works-btn-box">
                 {isMobile ? (

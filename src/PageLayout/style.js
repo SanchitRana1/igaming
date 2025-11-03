@@ -117,15 +117,21 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(0, 1),
         margin: `${theme.spacing(0)} auto ${theme.spacing(1.5)}`,
       },
+
       '.page-without-padding': {
         padding: 0,
       },
+
       '.page-heading-wrapper': {
         '.page-heading-section': {
           '.page-heading-wrap': {
             padding: theme.spacing(0, 1),
           },
         },
+      },
+
+      '&:has(.game-container)': {
+        paddingTop: theme.layoutComponent.headerHeightSmall,
       },
     },
   },
@@ -136,6 +142,7 @@ const PageLayoutWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(0, 1),
         margin: `${theme.spacing(0)} auto ${theme.spacing(1)}`,
       },
+
       '.page-without-padding': {
         padding: 0,
       },

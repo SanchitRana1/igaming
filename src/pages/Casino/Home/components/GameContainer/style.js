@@ -12,7 +12,7 @@ const GameContainerWrapper = styled(Box)(({ theme }) => ({
   },
 
   '.game-container': {
-    minHeight: `calc(100vh - ${theme.spacing(8.125)})`,
+    minHeight: `calc(100dvh - ${theme.spacing(8.125)})`,
     display: 'flex',
     zIndex: 1,
     paddingTop: theme.spacing(1.25),
@@ -61,6 +61,7 @@ const GameContainerWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('md')]: {
     '.game-container': {
       width: `calc(100% + ${theme.spacing(2)})`,
+      minHeight: `calc(100dvh - ${theme.layoutComponent.mobileNavbarHeight} - ${theme.layoutComponent.headerHeightSmall} - ${theme.spacing(2)})`,
       marginLeft: theme.spacing(-1),
 
       '.game-action-container': {
