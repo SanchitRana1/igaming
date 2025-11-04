@@ -550,11 +550,15 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
       '.sidenavbar-header': {
         height: theme.layoutComponent.headerHeightSmall,
       },
+
+      '.sidenavbar-body': {
+        height: `calc(100% - ${theme.layoutComponent.headerHeightSmall})`,
+      },
     },
   },
 
   [theme.breakpoints.down('md')]: {
-    height: `calc(100dvh - ${theme.layoutComponent.mobileNavbarHeight} - ${theme.layoutComponent.headerHeightSmall})`,
+    height: `calc(100dvh - ${theme.layoutComponent.headerHeightSmall})`,
     top: theme.layoutComponent.headerHeightSmall,
 
     '.sidenavbar-wrap': {
@@ -566,6 +570,10 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             width: '100% !important',
           },
         },
+      },
+
+      '.sidenavbar-body': {
+        paddingBottom: theme.layoutComponent.mobileNavbarHeight,
       },
     },
 

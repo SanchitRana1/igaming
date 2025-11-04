@@ -15,7 +15,7 @@ const FooterWrapper = styled(Box)(({ theme }) => ({
         width: '100%',
 
         '.footer-nav-links-grid': {
-          '--footer-nav-links-grid-number': 7,
+          '--footer-nav-links-grid-number': 6,
           '--footer-nav-links-grid-gap': theme.spacing(1.5, 1),
           width: '100%',
           maxWidth: theme.layoutComponent.containerWidth,
@@ -204,7 +204,7 @@ const FooterWrapper = styled(Box)(({ theme }) => ({
 
         '.footer-container': {
           '.footer-nav-links-grid': {
-            '--footer-nav-links-grid-number': 5,
+            '--footer-nav-links-grid-number': 4,
             '--footer-nav-links-grid-gap': theme.spacing(1.5, 1),
 
             '.footer-nav-link-wrap': {
