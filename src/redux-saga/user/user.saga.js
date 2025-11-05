@@ -51,6 +51,8 @@ import { toggleFiatModal } from '../UI/UI.redux';
 import { getCryptoAndFiatWallets } from '../../helpers/sportsbook-redux-saga-helper';
 import { setLocalStorage } from '../../utils/storage';
 import { setChatNotification } from '../chatbox/chatbox.redux';
+import { openErrorToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import { translateLanguage } from '../../translation';
 
 function* userWatcher() {
   yield takeLatest(getUserDataStart.type, userWorker);
@@ -93,7 +95,11 @@ function* userWorker(action) {
     removeAuthToken();
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(getUserDataFailure());
-    notifyError(error);
+    // notifyError(error);
+    // console.log('error',error)
+    openErrorToaster({
+      message: error?.message === 'jwt expired' ? translateLanguage('SessionExpired') : error?.message,
+    });
   }
 }
 

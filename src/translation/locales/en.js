@@ -1118,6 +1118,7 @@ const en = {
   TokenAirdrop: 'Token Airdrop',
   BoostRewards: 'Boost your rewards by referring your friends',
   BigAirdrop: 'Earlier Signup = Bigger Airdrop',
+  SessionExpired: 'Session Expired !',
 };
 
 export default en;

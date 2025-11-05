@@ -1126,6 +1126,7 @@ const es = {
   TokenAirdrop: 'Lanzamiento aéreo de tokens',
   BoostRewards: 'Aumente sus recompensas recomendando a sus amigos',
   BigAirdrop: 'Registro anticipado = Airdrop más grande',
+  SessionExpired: '¡Sesión expirada!',
 };
 
 export default es;
