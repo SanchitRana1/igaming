@@ -34,6 +34,7 @@ const currencyLabelMap = {
 const currencyPayloadMap = {
   ECU: 'USD',
   PAB: 'USD',
+  BRL: 'USD',
 };
 
 const useFiatWithdraw = () => {
@@ -88,7 +89,7 @@ const useFiatWithdraw = () => {
 
     const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency;
 
-    if (['USD', 'ECU', 'PAB'].includes(selectedCurrency)) {
+    if (['USD', 'ECU', 'PAB', 'BRL'].includes(selectedCurrency)) {
       const filtered = solutionList.filter((solution) => {
         const supportsCurrency =
           solution.supported_currencies?.includes(effectiveCurrency) || solution.dynamic_currency_supported === 1;
