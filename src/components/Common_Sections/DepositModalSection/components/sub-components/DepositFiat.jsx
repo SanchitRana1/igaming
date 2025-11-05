@@ -96,6 +96,7 @@ const DepositFiat = () => {
                         onSelect={(option) => {
                           setFieldValue('currency', option.value);
                           handleCurrencyChange(option.value);
+                          setSelectedSolutionId(null);
                         }}
                       />
                       {touched.currency && errors.currency && (
