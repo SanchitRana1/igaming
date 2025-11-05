@@ -33,7 +33,7 @@ export const addOrRemoveToBetslip = (
     providerOutcomeId: odd?.providerOutcomeId,
     marketId: oddMarket?.matchMarket?.marketId,
     matchId: match?.matchId,
-    matchMarketId: oddMarket?.matchMarketId,
+    matchMarketId: odd?.matchMarketId,
     matchMarketIds: oddMarket?.matchMarketIds,
     homeTeamId: homeTeam?.team?.teamId,
     awayTeamId: awayTeam?.team?.teamId,

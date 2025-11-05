@@ -647,9 +647,10 @@ export const updateMatchMarket = (
       for (let oddCount = 0; oddCount < currentMarket?.outcome.length; oddCount += 1) {
         const outcome = currentMarket?.outcome[oddCount];
         if (
-          `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
-          (`${outcome?.outcomeId}` === `${newOutcome?.outcomeId}` && `${outcome?.specialBetValue}`) ===
-            `${newOutcome?.specialBetValue}`
+          // `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
+          `${outcome?.outcomeId}` === `${newOutcome?.outcomeId}`
+          //  && `${outcome?.specialBetValue}`) ===
+          // `${newOutcome?.specialBetValue}`
         ) {
           if (Number(currentOutcomes?.[oddCount]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)) {
             currentOutcomes[oddCount] = {
