@@ -30,9 +30,11 @@ import HeaderWrapper from './style';
 import {
   // getWaitlistDetailsStart,
   getWaitlistStart,
+  setChangeWaitlistStatus,
 } from '../../../redux-saga/auth/auth.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -80,6 +82,14 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     dispatch(getBannerListStart());
     dispatch(getWaitlistStart());
   }, [dispatch, isLoggedIn]);
+
+  useEffect(() => {
+    if (userData && isLoggedIn) {
+      if (userData?.username === waitListUserName || userData?.userName === waitListUserName) {
+        dispatch(setChangeWaitlistStatus(false));
+      }
+    }
+  }, [dispatch, userData, isLoggedIn]);
 
   // Fetch vip user when logged in OR when vipUser changes
   useEffect(() => {
@@ -171,7 +181,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     (event, data) => handlePaymentStatus(event, data),
     authToken
   );
-
   return (
     <>
       <HeaderWrapper theme={theme} className={`header-section ${className}`}>

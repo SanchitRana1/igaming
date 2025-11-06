@@ -50,6 +50,7 @@ import {
   getWaitlistStart,
   getWaitlistSuccess,
   getWaitlistFail,
+  setChangeWaitlistStatus,
 } from './auth.redux';
 import {
   codeVerificationLoginService,
@@ -87,10 +88,15 @@ import { resetUserData } from '../user/user.redux';
 
 function* loginWorker(action) {
   try {
+    const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
+
     const result = yield loginService(action.payload.data);
     const { isTwoFactor, accessToken, user, userId } = result;
     if (!isTwoFactor && accessToken && user) {
       signIn(accessToken);
+      if (user?.userName === waitListUserName) {
+        yield put(setChangeWaitlistStatus(false));
+      }
       yield put(loginSuccess(user));
       openSuccessToaster({
         message:
@@ -395,7 +401,6 @@ function* getWaitlistUserDetailsWorker(action) {
     // console.log("action.payload", action.payload)
     const { userId } = action.payload;
     const result = yield getWaitlistUserDetailsService(userId);
-    console.log('Result', result);
     if (result) {
       yield put(getWaitlistDetailsSuccess(result));
     }

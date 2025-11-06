@@ -256,6 +256,9 @@ const authenticationSlice = createSlice({
       state.isWaitlist = false;
       state.isWaitlistLoading = false;
     },
+    setChangeWaitlistStatus: (state, action) => {
+      state.isWaitlist = action.payload;
+    },
     getWaitlistDetailsStart: (state) => {
       state.waitlistUserDetails = null;
       state.waitlistUserDetailsLoading = true;
@@ -332,6 +335,7 @@ export const {
   getWaitlistStart,
   getWaitlistSuccess,
   getWaitlistFail,
+  setChangeWaitlistStatus,
 
   getWaitlistDetailsStart,
   getWaitlistDetailsSuccess,
