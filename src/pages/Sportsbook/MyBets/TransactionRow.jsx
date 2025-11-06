@@ -28,16 +28,16 @@ const TransactionRow = ({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const [slipId, setSlipId] = useState('');
-  const [confirmCashout, setConfirmCashout] = useState(false);
+  const [confirmCashoutSlipId, setConfirmCashoutSlipId] = useState(null);
 
   const handleCashout = (betslipId, cashOutAmount) => {
     if (betslipId) {
-      setSlipId(betslipId);
-      if (confirmCashout) {
+      if (confirmCashoutSlipId === betslipId) {
         dispatch(cashoutStart({ betslipId, cashOutAmount, feedProvider: '1' }));
-        setConfirmCashout(false);
+        setConfirmCashoutSlipId(null);
       } else {
-        setConfirmCashout(true);
+        setSlipId(betslipId);
+        setConfirmCashoutSlipId(betslipId);
       }
     }
   };
@@ -62,7 +62,7 @@ const TransactionRow = ({
         }
       });
     });
-  }, [transactions]);
+  }, [transactions, dispatch]);
 
   useEffect(() => {}, [transactions, loading]);
   const [open, setOpen] = useState(false);
@@ -134,7 +134,7 @@ const TransactionRow = ({
                 handleCashout={handleCashout}
                 cashoutLoading={cashoutLoading}
                 slipId={slipId}
-                confirmCashout={confirmCashout}
+                confirmCashoutSlipId={confirmCashoutSlipId}
               />
             </Grid>
           ))}

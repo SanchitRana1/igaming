@@ -192,20 +192,16 @@ export const depositOptionList = [
     label: 'All',
   },
   {
-    value: 'expired',
-    label: 'Expired',
-  },
-  {
-    value: 'pending',
-    label: 'Pending',
-  },
-  {
     value: 'waiting',
     label: 'Waiting',
   },
   {
     value: 'success',
     label: 'Success',
+  },
+  {
+    value: 'failed',
+    label: 'Failed',
   },
 ];
 

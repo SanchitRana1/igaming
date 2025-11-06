@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Box, InputAdornment, Typography } from '@mui/material';
 import Decimal from 'decimal.js-light';
@@ -9,6 +9,12 @@ import CurrencyName from '../../../../UI-kit/CurrencyIcon';
 
 const BetField = ({ addStake, index, bet, isRecent = false }) => {
   const displayInFiat = useSelector((state) => state.user.displayInFiat);
+  const [inputValue, setInputValue] = useState(bet?.stake ?? '');
+  const [inputError, setInputError] = useState('');
+
+  useEffect(() => {
+    setInputValue(bet?.stake ?? '');
+  }, [bet?.stake]);
 
   return (
     // <TextField
@@ -48,8 +54,33 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
         <CustomTextField
           inputType="textField"
           placeholder="Enter Stake"
-          // value={bet?.stake}
-          onChange={(e) => addStake(e, index, bet, displayInFiat)}
+          value={inputValue}
+          error={!!inputError}
+          helperText={inputError || ''}
+          onChange={(e) => {
+            const raw = e.target.value;
+            const validNumberPattern = /^(\d*\.?\d*)$/;
+
+            if (!validNumberPattern.test(raw)) {
+              setInputError('Enter Amount Greater Than 0');
+              return;
+            }
+            setInputError('');
+            setInputValue(raw);
+
+            if (raw === '') {
+              addStake({ target: { value: '' } }, index, bet, displayInFiat);
+              return;
+            }
+
+            const numericValue = Number(raw);
+
+            if (Number.isNaN(numericValue) || numericValue <= 0) {
+              setInputError('Stake must be greater than 0');
+              return;
+            }
+            addStake({ target: { value: raw } }, index, bet, displayInFiat);
+          }}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">

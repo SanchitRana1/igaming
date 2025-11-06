@@ -32,7 +32,7 @@ const BetsCard = ({
   showAllBets = false,
   cashoutLoading,
   slipId,
-  confirmCashout,
+  confirmCashoutSlipId,
 }) => {
   const { t, i18n } = useTranslation();
 
@@ -202,12 +202,12 @@ const BetsCard = ({
                     transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
                   ).toFixed(9),
                   slipId,
-                  confirmCashout
+                  confirmCashoutSlipId
                 );
               }}
             >
-              {transaction?.betslipId === slipId && confirmCashout ? (
-                `${t('bets.confirmCashout')}: ${Number(transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(9)} ${transaction.currency}`
+              {transaction?.betslipId === confirmCashoutSlipId ? (
+                `Confirm cashout: ${Number(transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(9)} ${transaction.currency}`
               ) : transaction?.betslipId === slipId && cashoutLoading ? (
                 <CircularProgress size={16} />
               ) : (
