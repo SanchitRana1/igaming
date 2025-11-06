@@ -90,6 +90,7 @@ function* loginWorker(action) {
   try {
     const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
 
+    const { isWaitlist } = action.payload;
     const result = yield loginService(action.payload.data);
     const { isTwoFactor, accessToken, user, userId } = result;
     if (!isTwoFactor && accessToken && user) {
@@ -98,12 +99,24 @@ function* loginWorker(action) {
         yield put(setChangeWaitlistStatus(false));
       }
       yield put(loginSuccess(user));
-      openSuccessToaster({
-        message:
-          user && user?.emailVerified
-            ? translateLanguage('loggedinSuccessfully')
-            : translateLanguage('verficationMailSuccessFully'),
-      });
+      let message = '';
+
+      if (isWaitlist) {
+        if (user?.emailVerified) {
+          message = translateLanguage('loggedinSuccessfully');
+        } else {
+          message = translateLanguage('verficationMailSuccessFully');
+        }
+      } else {
+        message = translateLanguage('loggedinSuccessfully');
+      }
+      openSuccessToaster({ message });
+      // openSuccessToaster({
+      //   message:
+      //     user && user?.emailVerified && isWaitlist
+      //       ? translateLanguage('loggedinSuccessfully')
+      //       : translateLanguage('verficationMailSuccessFully'),
+      // });
     } else {
       yield put(
         setVerificationDetails({
