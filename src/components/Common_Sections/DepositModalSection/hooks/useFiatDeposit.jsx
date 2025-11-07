@@ -9,6 +9,10 @@ import euroIcon from '../../../../../public/assets/images/svg-images/EUR.svg';
 import clpIcon from '../../../../../public/assets/images/svg-images/CLP.svg';
 import mxnIcon from '../../../../../public/assets/images/svg-images/MXN.svg';
 import penIcon from '../../../../../public/assets/images/svg-images/PERU.svg';
+import bankingTransferIcon from '../../../../../public/assets/images/stock-images/bank-transfer.webp';
+import pabIcon from '../../../../../public/assets/images/stock-images/PAB.webp';
+import ecuIcon from '../../../../../public/assets/images/stock-images/ECU.webp';
+import internationalPaymentsIcon from '../../../../../public/assets/images/stock-images/international-payments.webp';
 
 const currencyIconMap = {
   USD: dollarYellowIcon,
@@ -16,6 +20,20 @@ const currencyIconMap = {
   CLP: clpIcon,
   MXN: mxnIcon,
   PEN: penIcon,
+  PAB: pabIcon,
+  ECU: ecuIcon,
+  BRL: internationalPaymentsIcon,
+};
+const currencyLabelMap = {
+  BRL: 'World Wide',
+  PEN: 'PERU',
+  PAB: 'PAB',
+  ECU: 'ECU',
+};
+
+const currencyPayloadMap = {
+  ECU: 'USD',
+  PAB: 'USD',
 };
 
 const useFiatDeposit = () => {
@@ -46,24 +64,63 @@ const useFiatDeposit = () => {
     }
   }, [solutionList]);
 
-  const currencyOptions = useMemo(
-    () =>
-      Array.from(allSupportedCurrencies).map((currency) => ({
-        label: currency === 'BRL' ? 'International Payments' : currency && currency === 'PEN' ? 'PERU' : currency,
-        value: currency,
-        icon: currencyIconMap[currency] || currency?.symbol,
-      })),
-    [allSupportedCurrencies]
-  );
+  const currencyOptions = useMemo(() => {
+    const providedOptions = Array.from(allSupportedCurrencies).map((currency) => ({
+      label: currencyLabelMap[currency] || currency,
+      value: currency,
+      icon: currencyIconMap[currency] || undefined,
+    }));
+    const localOnlyCurrencies = ['PAB', 'ECU'];
+    localOnlyCurrencies.forEach((c) => {
+      if (!providedOptions.find((opt) => opt.value === c)) {
+        providedOptions.push({
+          label: currencyLabelMap[c] || c,
+          value: c,
+          icon: currencyIconMap[c] || undefined,
+        });
+      }
+    });
+
+    return providedOptions;
+  }, [allSupportedCurrencies]);
 
   const filteredSolutionList = useMemo(() => {
     if (!solutionList || !selectedCurrency) return solutionList;
+    const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency;
 
-    return solutionList.filter(
-      (solution) =>
-        solution.supported_currencies?.includes(selectedCurrency) &&
-        !solution?.name?.toLowerCase().includes('monetix - payout')
-    );
+    if (['USD', 'ECU', 'PAB', 'BRL'].includes(selectedCurrency)) {
+      const filtered = solutionList.filter((solution) => {
+        const supportsCurrency =
+          solution.supported_currencies?.includes(effectiveCurrency) || solution.dynamic_currency_supported === 1;
+
+        if (!supportsCurrency) return false;
+        const name = (solution?.name || '')?.toLowerCase() || '';
+        if (selectedCurrency === 'ECU') {
+          return name.includes('globalprocessing') || name.includes('global') || name.includes('ecu');
+        }
+
+        return name.includes('globalprocessing') || name.includes('global');
+      });
+      if (selectedCurrency === 'PAB') {
+        const usdCurrency = currencyPayloadMap.PAB || 'USD';
+        const bankTransferOption = {
+          id: 'bank-transfer-pab',
+          name: 'Bank Transfer',
+          logo: bankingTransferIcon,
+          supported_currencies: [usdCurrency],
+          redirectUrl: 'https://yopmail.com/en/wm',
+        };
+        if (!filtered.find((s) => s.id === bankTransferOption.id)) filtered.push(bankTransferOption);
+      }
+
+      return filtered;
+    }
+
+    return solutionList.filter((solution) => {
+      if (!solution.supported_currencies?.includes(effectiveCurrency)) return false;
+      const name = (solution?.name || '').toLowerCase();
+      return !name.includes('monetix');
+    });
   }, [solutionList, selectedCurrency]);
   useEffect(() => {
     if (currencyOptions.length > 0 && !currencyOptions.find((option) => option.value === selectedCurrency)) {
@@ -87,7 +144,15 @@ const useFiatDeposit = () => {
       navigate('/account/profile');
       return;
     }
-    dispatch(depositFiatStart(values));
+    const payloadCurrency = values?.currency || selectedCurrency;
+    const mappedCurrency = currencyPayloadMap[payloadCurrency] || payloadCurrency;
+
+    const payload = {
+      ...values,
+      currency: mappedCurrency,
+    };
+
+    dispatch(depositFiatStart(payload));
   };
 
   return {

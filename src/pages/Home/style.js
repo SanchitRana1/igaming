@@ -21,14 +21,14 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
                         '.text-box': {
                           padding: theme.spacing(0),
                           position: 'absolute',
-                          left: '7%',
-                          bottom: '14%',
+                          left: '15%',
+                          bottom: '17%',
 
                           button: {
                             backgroundColor: 'transparent !important',
-                            border: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.5) !important`,
+                            border: `3px solid rgba(${theme.palette.white.mainOpacity}, 1) !important`,
                             borderRadius: '999px !important',
-                            color: `${theme.palette.secondary.main} !important`,
+                            color: `rgba(${theme.palette.white.mainOpacity}, 1) !important`,
                             marginTop: theme.spacing(0),
 
                             '&:hover': {
@@ -68,6 +68,8 @@ const LandingWrapper = styled(Box)(({ theme }) => ({
                         '.landing-simple-banner-box': {
                           '.text-box': {
                             bottom: '10%',
+                            top: '65%',
+                            left: '8%',
 
                             button: {
                               minHeight: `${theme.spacing(2)} !important`,

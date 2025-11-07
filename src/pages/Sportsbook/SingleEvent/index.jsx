@@ -125,8 +125,12 @@ const SingleEvent = () => {
 
   if (!isPageFullyLoaded && isInitialLoad) {
     return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh" flexDirection="column">
-        <img src="/assets/images/gif/betski-loader.gif" alt="Loading..." style={{ width: '100px', height: '100px' }} />
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="100dvh" flexDirection="column">
+        <img
+          src="/assets/images/gif/betski-loader.gif"
+          alt="Loading..."
+          style={{ width: '6.25rem', height: '6.25rem' }}
+        />
       </Box>
     );
   }

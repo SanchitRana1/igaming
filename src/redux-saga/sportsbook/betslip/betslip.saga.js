@@ -1,4 +1,4 @@
-import { put, select, takeEvery } from 'redux-saga/effects';
+import { call, put, select, takeEvery } from 'redux-saga/effects';
 
 import {
   placeBetStart,
@@ -13,7 +13,7 @@ import {
 } from './betslip.redux';
 import { placeBetService } from '../../../network/services/sportsbook.service';
 import { formatPlaceBetData, validatePlaceBetData } from '../../../helpers/sportsbook-redux-saga-helper';
-import { notifyError } from '../../../helpers/helper';
+import { getClientIp, notifyError } from '../../../helpers/helper';
 import notify from '../../../helpers/notify.helpers';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBetInfoService } from '../../../network/services/sportsBets.service';
@@ -26,6 +26,7 @@ function* betslipWatcher() {
 
 function* betslipWorker() {
   try {
+    const ip = yield call(getClientIp);
     const currState = yield select((state) => state);
     const { bets, isCombo, comboStake, stakeError, limits, potentialWin } = currState.sportsbook.betslip;
     const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
@@ -55,7 +56,7 @@ function* betslipWorker() {
       yield put(placeBetFailure());
       return;
     }
-    const data = yield placeBetService({ ...formattedData, forLive });
+    const data = yield placeBetService({ ...formattedData, forLive, ipAddress: ip });
     if (data?.placed) {
       // notify('SUCCESS', 'Bet placed successfully', 'top-right');
       yield put(placeBetSuccess());

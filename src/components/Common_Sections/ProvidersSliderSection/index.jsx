@@ -21,7 +21,7 @@ const ProvidersSliderSection = ({
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
-      slidesToScroll: 'auto',
+      // slidesToScroll: 'auto',
       align: 'start',
       loop: false,
     },

@@ -54,8 +54,18 @@ const RewardDropdown = () => {
   };
 
   const isBonusClaimable = (bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0;
-  const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
+  // const isCurrentlyClaimingBonus = (bonusId) => claimLoading && claimingBonus === bonusId;
 
+  const isCurrentlyClaimingBonus = (bonusId) => {
+    if (!claimLoading || !Array.isArray(claimingBonus)) return false;
+    const bonusIds = String(bonusId)
+      .split(',')
+      .map((id) => Number(id.trim()))
+      .filter((id) => !Number.isNaN(id));
+
+    // Return true if *any* of these IDs are currently being claimed
+    return bonusIds.some((id) => claimingBonus.includes(id));
+  };
   const handleViewAllRewards = () => {
     handleClose();
     navigate('/rewards');

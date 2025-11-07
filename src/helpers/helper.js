@@ -6,6 +6,7 @@ import i18next from 'i18next';
 import Decimal from 'decimal.js-light';
 import { PREVENT_SYMBOLS, oddsFormats } from '@utils/constants';
 import dayjs from 'dayjs';
+import axios from 'axios';
 import notify from './notify.helpers';
 import { playAudio } from '../utils/audioUtils';
 // import { playAudio } from '../utils/audioUtils';
@@ -377,4 +378,7 @@ export function oddsConverter(value, oddType) {
     roundedValue = roundedValue > 0 ? `+${roundedValue}` : `${roundedValue}`;
   }
   return roundedValue;
+}
+export function getClientIp() {
+  return axios.get('https://api.ipify.org?format=json').then((res) => res.data.ip);
 }

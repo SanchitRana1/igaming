@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 // import useEmblaCarousel from 'embla-carousel-react';
 // import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
@@ -16,7 +16,7 @@ import OtherBonusesTooltip from './components/ClaimedBonusesTooltip';
 import ClaimedRewardsWrapper from './style';
 import { formatCurrencyWithComma } from '../../../../helpers/helper';
 
-const ClaimedRewards = ({ claimedRewards }) => {
+const ClaimedRewards = ({ claimedRewards, isClaimRewardsLoading }) => {
   const { t } = useTranslation();
 
   const bonusTypeMap = {
@@ -92,7 +92,13 @@ const ClaimedRewards = ({ claimedRewards }) => {
                         )}
                       </Typography>
                       <Typography variant="h6" className="amount-text">
-                        {amount > 0 ? formatCurrencyWithComma(Number(amount).toFixed(2)) : '$0.00'}
+                        {isClaimRewardsLoading ? (
+                          <CircularProgress size={20} color="secondary" />
+                        ) : amount > 0 ? (
+                          formatCurrencyWithComma(Number(amount).toFixed(2))
+                        ) : (
+                          '$0.00'
+                        )}
                       </Typography>
                     </Box>
                   </Box>

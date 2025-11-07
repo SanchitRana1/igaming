@@ -213,6 +213,25 @@ export const getFormattedOutcomes = (outcomes = [], is2Column = false, extraMark
         return aFirst - bFirst || aSecond - bSecond;
       }
 
+      const provider1 = ele1?.providerOutcomeId || '';
+      const provider2 = ele2?.providerOutcomeId || '';
+
+      const isPlayer1 = provider1.startsWith('sr:player:');
+      const isPlayer2 = provider2.startsWith('sr:player:');
+      const isExactGoals1 = provider1.startsWith('sr:exact_goals');
+      const isExactGoals2 = provider2.startsWith('sr:exact_goals');
+
+      if (isPlayer1 && isPlayer2) {
+        return (ele1?.odd ?? 0) - (ele2?.odd ?? 0);
+      }
+
+      if (isExactGoals1 && isExactGoals2) {
+        const num1 = parseFloat(oddName1);
+        const num2 = parseFloat(oddName2);
+
+        return num1 - num2;
+      }
+
       return +ele1.providerOutcomeId - +ele2.providerOutcomeId;
     });
     formattedOutcomes = [formattedOutcomes];
@@ -628,9 +647,10 @@ export const updateMatchMarket = (
       for (let oddCount = 0; oddCount < currentMarket?.outcome.length; oddCount += 1) {
         const outcome = currentMarket?.outcome[oddCount];
         if (
-          `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
-          (`${outcome?.outcomeId}` === `${newOutcome?.outcomeId}` && `${outcome?.specialBetValue}`) ===
-            `${newOutcome?.specialBetValue}`
+          // `${outcome?.providerOutcomeId}` === `${newOutcome?.providerOutcomeId}` &&
+          `${outcome?.outcomeId}` === `${newOutcome?.outcomeId}`
+          //  && `${outcome?.specialBetValue}`) ===
+          // `${newOutcome?.specialBetValue}`
         ) {
           if (Number(currentOutcomes?.[oddCount]?.messageNumber || 0) <= Number(newOutcome?.messageNumber || 0)) {
             currentOutcomes[oddCount] = {

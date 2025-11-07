@@ -96,22 +96,25 @@ const sportSlice = createSlice({
         };
       }
 
-      state.sportsEvents = state.sportsEvents.map((event) => {
-        const updatedTournaments = event.Tournaments.map((tournament) => {
-          if (tournament.tournamentId === id) {
-            return {
-              ...tournament,
-              loadMoreBtnLoading: true,
-            };
-          }
-          return tournament;
-        });
+      const updateTournaments = (events) =>
+        events.map((event) => {
+          const updatedTournaments = event.Tournaments.map((tournament) => {
+            if (tournament.tournamentId === id) {
+              return {
+                ...tournament,
+                loadMoreBtnLoading: true,
+              };
+            }
+            return tournament;
+          });
 
-        return {
-          ...event,
-          Tournaments: updatedTournaments,
-        };
-      });
+          return {
+            ...event,
+            Tournaments: updatedTournaments,
+          };
+        });
+      state.sportsEvents = updateTournaments(state.sportsEvents);
+      state.featuredSportsEvents = updateTournaments(state.featuredSportsEvents);
     },
     getSingleTournamentEventSuccess: (state, action) => {
       state.isSportEventLoading = false;
@@ -128,27 +131,31 @@ const sportSlice = createSlice({
         [payloadTournamentId]: false,
       };
 
-      state.sportsEvents = state.sportsEvents.map((event) => {
-        const updatedTournaments = event.Tournaments.map((tournament) => {
-          if (tournament.tournamentId === payloadTournamentId) {
-            return {
-              ...tournament,
-              matches: tournament.matches ? [...tournament.matches, ...payloadMatches] : payloadMatches,
-              // matchCount: String(payloadMatches.length),
-              currentPage: action?.payload?.currentPage,
-              totalPage: action?.payload?.totalPage,
-              matchCount: action?.payload?.count,
-              loadMoreBtnLoading: false,
-            };
-          }
-          return tournament;
-        });
+      const updateTournamentsWithMatches = (events) =>
+        events.map((event) => {
+          const updatedTournaments = event.Tournaments.map((tournament) => {
+            if (tournament.tournamentId === payloadTournamentId) {
+              return {
+                ...tournament,
+                matches: tournament.matches ? [...tournament.matches, ...payloadMatches] : payloadMatches,
+                // matchCount: String(payloadMatches.length),
+                currentPage: action?.payload?.currentPage,
+                totalPage: action?.payload?.totalPage,
+                matchCount: action?.payload?.count,
+                loadMoreBtnLoading: false,
+              };
+            }
+            return tournament;
+          });
+          console.log('🚀 ~ updateTournamentsWithMatches ~ updatedTournaments:', updatedTournaments);
 
-        return {
-          ...event,
-          Tournaments: updatedTournaments,
-        };
-      });
+          return {
+            ...event,
+            Tournaments: updatedTournaments,
+          };
+        });
+      state.sportsEvents = updateTournamentsWithMatches(state.sportsEvents);
+      state.featuredSportsEvents = updateTournamentsWithMatches(state.featuredSportsEvents);
     },
     getTournamentEventFailure: (state, action) => {
       const id = action.payload?.tournamentId;

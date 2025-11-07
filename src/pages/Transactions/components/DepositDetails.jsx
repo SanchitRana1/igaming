@@ -186,7 +186,12 @@ const DepositDetails = ({
                           </Typography>
                         ) : (
                           <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
-                            {transaction?.amount && Number(transaction?.amount)?.toFixed(5)}
+                            {['FIAT_WITHDRAW', 'FIAT_DEPOSIT'].includes(transaction?.type) &&
+                            transaction?.fiatEquivalent
+                              ? Number(transaction?.fiatEquivalent)?.toFixed(5)
+                              : transaction?.amount
+                                ? Number(transaction?.amount)?.toFixed(5)
+                                : ''}
                           </Typography>
                         )}
                         <img

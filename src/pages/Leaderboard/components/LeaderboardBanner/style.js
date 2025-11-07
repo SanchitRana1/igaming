@@ -86,7 +86,6 @@ const LeaderboardBannerWrapper = styled(Box)(({ theme }) => ({
     '.leaderboard-banner-section': {
       '.leaderboard-banner-wrap': {
         '.leaderboard-banner-box': {
-          aspectRatio: 'unset',
           gap: theme.spacing(1),
           padding: theme.spacing(0, 3),
 
@@ -113,6 +112,7 @@ const LeaderboardBannerWrapper = styled(Box)(({ theme }) => ({
     '.leaderboard-banner-section': {
       '.leaderboard-banner-wrap': {
         '.leaderboard-banner-box': {
+          aspectRatio: '288/191',
           gap: theme.spacing(1),
           padding: theme.spacing(0, 1.5),
 

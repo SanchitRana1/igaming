@@ -206,6 +206,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('xl')]: {
+    boxShadow: 'none',
     right: '-100%',
 
     '&.bet-slip-open': {

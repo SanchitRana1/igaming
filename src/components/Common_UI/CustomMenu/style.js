@@ -315,6 +315,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             borderRadius: theme.spacing(0),
             padding: theme.spacing(0.5, 0.625),
             marginBottom: theme.spacing(0),
+            transition: '200ms all ease-in-out',
 
             '&.currency-item': {
               width: '100%',
@@ -322,6 +323,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               justifyContent: 'flex-start',
               alignItems: 'center',
               gap: theme.spacing(0.75),
+              transition: '200ms all ease-in-out',
 
               '.icon-box': {
                 width: theme.spacing(1),
@@ -361,6 +363,10 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
                   fontWeight: 600,
                 },
               },
+            },
+
+            '&:hover': {
+              backgroundColor: theme.palette.liberty.main,
             },
           },
         },
@@ -402,6 +408,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             gap: theme.spacing(0.75),
             padding: theme.spacing(0.5, 0.625),
             marginBottom: theme.spacing(0),
+            transition: '200ms all ease-in-out',
 
             '.icon-box': {
               width: theme.spacing(1),
@@ -439,6 +446,10 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               '&.label-text': {
                 fontWeight: 600,
               },
+            },
+
+            '&:hover': {
+              backgroundColor: theme.palette.liberty.main,
             },
           },
 

@@ -14,7 +14,7 @@ const useReward = () => {
   const dispatch = useDispatch();
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { allVipRanks, vipUser, allVipSubcategories, vipUserLoading } = useSelector((state) => state.vip);
-  const { claimedRewards } = useSelector((state) => state?.rewards);
+  const { claimedRewards, isClaimRewardsLoading } = useSelector((state) => state?.rewards);
   const claimedRewardsRef = useRef(false);
 
   useEffect(() => {
@@ -30,6 +30,7 @@ const useReward = () => {
     vipUserLoading,
     allVipSubcategories,
     claimedRewards,
+    isClaimRewardsLoading,
   };
 };
 

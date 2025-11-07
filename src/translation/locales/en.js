@@ -238,7 +238,7 @@ const en = {
   invalidPass: '"Password should be at least 8 characters, 1 lowercase, 1 uppercase, 1 number, 1 special character"',
   youMustSelectCheckbox: 'You must select the checkbox',
   loggedinSuccessfully: 'Logged in successfully',
-  verficationMailSuccessFully: 'Verfication Mail send successfully',
+  verficationMailSuccessFully: 'Verfication Mail sent successfully',
 
   loginFail: 'Username or password is incorrect',
   newPasswordSameAsOld: 'New password should not same as old password',
@@ -1118,6 +1118,10 @@ const en = {
   TokenAirdrop: 'Token Airdrop',
   BoostRewards: 'Boost your rewards by referring your friends',
   BigAirdrop: 'Earlier Signup = Bigger Airdrop',
+  SessionExpired: 'Session Expired !',
+
+  InvalidCurrency: 'Selected currency is invalid, please select another currency !',
+  BonusClaim: 'Bonus claimed successfully !',
 };
 
 export default en;

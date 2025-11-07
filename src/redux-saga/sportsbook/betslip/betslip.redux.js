@@ -54,7 +54,7 @@ const betslipSlice = createSlice({
       const tempBets = current(state).bets;
       const minBet = Number(state?.limits?.minBet || 0);
       state.bets = tempBets.filter(
-        (item) => !item?.matchMarketIds?.includes(bet.matchMarketId) && item.matchId !== bet.matchId
+        (item) => !(item?.matchMarketId === bet.matchMarketId) && item.matchId !== bet.matchId
       );
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
         [{ ...bet, stake: minBet.toFixed(1), error: '' }, ...state.bets],

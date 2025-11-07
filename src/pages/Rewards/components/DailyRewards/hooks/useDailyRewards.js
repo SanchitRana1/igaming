@@ -18,7 +18,7 @@ const useDailyRewards = () => {
   // Find the daily calendar bonus from the state
   const dailyCalendarBonus = useMemo(() => {
     const bonuses = userBonusesFromState || [];
-    return bonuses.find((bonus) => bonus.type?.toLowerCase() === 'daily_calender_bonus');
+    return bonuses?.find((bonus) => bonus.type?.toLowerCase() === 'daily_calender_bonus');
   }, [userBonusesFromState]);
 
   const fetchBonuses = () => {
@@ -31,7 +31,7 @@ const useDailyRewards = () => {
     if (dailyCalendarBonus && dailyCalendarBonus.amount > 0) {
       dispatch(
         claimBonusStart({
-          bonusId: dailyCalendarBonus.id,
+          bonusId: [dailyCalendarBonus.id],
           amount: dailyCalendarBonus.amount,
           bonusType: dailyCalendarBonus.type,
         })
@@ -44,7 +44,22 @@ const useDailyRewards = () => {
 
   const isDailyRewardClaimed = () => dailyCalendarBonus && dailyCalendarBonus.status === 'claimed';
 
-  const isCurrentlyClaimingDailyReward = () => claimLoading && claimingBonus === dailyCalendarBonus?.id;
+  // const isCurrentlyClaimingDailyReward = () => {
+  //     console.log({claimLoading, claimingBonus, dailyCalendarBonus})
+  //   return claimLoading && claimingBonus === dailyCalendarBonus?.id;
+  // }
+
+  const isCurrentlyClaimingDailyReward = () => {
+    // console.log({ claimLoading, claimingBonus, dailyCalendarBonus });
+    if (!claimLoading || !Array.isArray(claimingBonus)) return false;
+    const bonusIds = String(dailyCalendarBonus?.id || '')
+      .split(',')
+      .map((id) => id.trim())
+      .filter(Boolean);
+    const claimingBonusIds = claimingBonus?.map((id) => String(id).trim());
+
+    return bonusIds?.some((id) => claimingBonusIds?.includes(id));
+  };
 
   const getDailyRewardAmount = () => dailyCalendarBonus?.amount || 0;
 
@@ -62,6 +77,7 @@ const useDailyRewards = () => {
     // Actions
     fetchBonuses,
     handleClaimDailyReward,
+    claimLoading,
 
     // Computed values
     isDailyRewardClaimable: isDailyRewardClaimable(),

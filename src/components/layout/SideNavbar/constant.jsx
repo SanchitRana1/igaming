@@ -2,6 +2,8 @@ import React from 'react';
 import FlagUSA from '@stock-images/flag-usa.webp';
 import FlagBrazil from '@stock-images/flag-brazil.webp';
 import HomeIcon from '@assets/icons/Home';
+import PrematchIcon from '@assets/icons/PrematchIcon';
+import LiveIcons from '@assets/icons/LiveIcons';
 import HeartStrokeIcon from '@assets/icons/Heart-Stroke';
 import RecentlyPlayedIcon from '@/assets/icons/Recently-Played';
 import AffiliateIcon from '@assets/icons/Affiliate';
@@ -52,6 +54,10 @@ const sideNavBarContent = {
     }
     return baseLinks;
   },
+  sportsLinkContent: [
+    { linkIcon: <LiveIcons />, linkText: 'Live', route: '/sportsbook/live' },
+    { linkIcon: <PrematchIcon />, linkText: 'Prematch', route: '/sportsbook/prematch' },
+  ],
 
   secondaryLinkContent: [
     // { linkIcon: <RaceIcon />, linkText: 'Weekly Races', route: '/weekly-races' },

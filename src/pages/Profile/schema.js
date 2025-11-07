@@ -117,9 +117,13 @@ export const emailSchema = (t) =>
 
 export const phoneNumberSchema = (t) =>
   yup.object().shape({
+    // phone: yup
+    //   .string()
+    //   .required(t('isRequired', { name: t('phoneNumber') }))
+    //   .matches(/^\d{10}$/, t('invalidPhoneNumber')),
     phone: yup
       .string()
       .required(t('isRequired', { name: t('phoneNumber') }))
-      .matches(/^\d{10}$/, t('invalidPhoneNumber')),
+      .matches(/^\+?[0-9\s\-().]{7,20}$/, t('invalidPhoneNumber')),
     countryCode: yup.string().required(t('isRequired', { name: t('countryCode') })),
   });

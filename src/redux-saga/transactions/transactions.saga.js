@@ -205,7 +205,7 @@ function* withDrawFiatWorker(action) {
   } catch (error) {
     // removeAuthToken();
     yield put(withDrawFiatFailure());
-    notifyError(error);
+    openErrorToaster({ message: error?.message });
   }
 }
 function* depositFiatWorker(action) {

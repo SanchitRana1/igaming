@@ -1,8 +1,8 @@
 import { Box, Collapse, InputAdornment, Typography } from '@mui/material';
-import React from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setComboStake } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
-import { validateBetAmountWithDecimal } from '../../../../utils/formValidation';
+// import { validateBetAmountWithDecimal } from '../../../../utils/formValidation';
 // import { ComboBetAmountField } from '../style';
 // import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
@@ -13,12 +13,31 @@ const StackField = () => {
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   // const comboStake = useSelector((state) => state.sportsbook.betslip.comboStake);
   const stakeError = useSelector((state) => state.sportsbook.betslip.stakeError);
+  const [localError, setLocalError] = useState('');
+  const [inputValue, setInputValue] = useState('');
 
   const handleOnChange = (e) => {
-    const value = e.target.value;
-    if (validateBetAmountWithDecimal(value) || value === '') {
-      dispatch(setComboStake({ stake: value }));
+    const raw = e.target.value;
+    const validNumberPattern = /^(\d*\.?\d*)$/;
+    if (!validNumberPattern.test(raw)) {
+      setLocalError('Only numbers and decimal point are allowed');
+      return;
     }
+    setLocalError('');
+    setInputValue(raw);
+    if (raw === '') {
+      dispatch(setComboStake({ stake: '' }));
+      return;
+    }
+    const numericValue = Number(raw);
+
+    if (Number.isNaN(numericValue) || numericValue <= 0) {
+      setLocalError('Stake must be greater than 0');
+      dispatch(setComboStake({ stake: raw }));
+      return;
+    }
+
+    dispatch(setComboStake({ stake: raw }));
   };
 
   return (
@@ -26,10 +45,10 @@ const StackField = () => {
       <Collapse orientation="vertical" in={isCombo} mountOnEnter unmountOnExit>
         <CustomTextField
           inputType="textField"
-          error={!!stakeError}
+          error={!!(stakeError || localError)}
           type="text"
           placeholder="Enter Stake"
-          // value={comboStake}
+          value={inputValue}
           onChange={handleOnChange}
           InputProps={{
             endAdornment: (
@@ -42,9 +61,9 @@ const StackField = () => {
             ),
           }}
         />
-        <Collapse in={!!stakeError} mountOnEnter unmountOnExit>
-          <Typography className="error-msg" variant="body2">
-            {stakeError}&nbsp;
+        <Collapse in={!!(stakeError || localError)} mountOnEnter unmountOnExit>
+          <Typography className="error-msg" variant="body2" sx={{ color: 'error.main' }}>
+            {localError || stakeError}&nbsp;
           </Typography>
         </Collapse>
       </Collapse>

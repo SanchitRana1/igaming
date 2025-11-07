@@ -60,6 +60,7 @@ const MarketAccordian = ({
               <>
                 <CustomButton
                   buttonType="textButton"
+                  className={gridView ? 'toggle-active' : 'toggle-inactive'}
                   onClick={(e) => {
                     e.stopPropagation();
                     setGridView(true);
@@ -69,6 +70,7 @@ const MarketAccordian = ({
                 </CustomButton>
                 <CustomButton
                   buttonType="textButton"
+                  className={!gridView ? 'toggle-active' : 'toggle-inactive'}
                   onClick={(e) => {
                     e.stopPropagation();
                     setGridView(false);

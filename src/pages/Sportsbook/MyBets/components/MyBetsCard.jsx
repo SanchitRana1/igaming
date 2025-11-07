@@ -26,7 +26,7 @@ const calculateCashoutAmount = (bet, stake) => {
 
   if (!currentOdds || !initialOdds || !stake) return 0;
 
-  const baseValue = (currentOdds * stake) / initialOdds;
+  const baseValue = (initialOdds * stake) / currentOdds;
   const fee = decimalPercentage * baseValue;
   const formattedPayoutValue = baseValue - fee;
 
@@ -135,9 +135,11 @@ const MyBetsCard = ({
                 </Typography>
 
                 <Box className="winner-team-box">
-                  <Box className="icon-box">
-                    <CircleCheckIcon />
-                  </Box>
+                  {!(transaction?.settlementStatus === 'in_game' || bet?.outcome?.isLive) && (
+                    <Box className="icon-box">
+                      <CircleCheckIcon />
+                    </Box>
+                  )}
                   <Typography variant="h5" className="winner-team-name">
                     {formatMarketName(
                       bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],

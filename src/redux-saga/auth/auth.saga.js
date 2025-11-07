@@ -50,6 +50,7 @@ import {
   getWaitlistStart,
   getWaitlistSuccess,
   getWaitlistFail,
+  setChangeWaitlistStatus,
 } from './auth.redux';
 import {
   codeVerificationLoginService,
@@ -87,17 +88,35 @@ import { resetUserData } from '../user/user.redux';
 
 function* loginWorker(action) {
   try {
+    const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
+
+    const { isWaitlist } = action.payload;
     const result = yield loginService(action.payload.data);
     const { isTwoFactor, accessToken, user, userId } = result;
     if (!isTwoFactor && accessToken && user) {
       signIn(accessToken);
+      if (user?.userName === waitListUserName) {
+        yield put(setChangeWaitlistStatus(false));
+      }
       yield put(loginSuccess(user));
-      openSuccessToaster({
-        message:
-          user && user?.emailVerified
-            ? translateLanguage('loggedinSuccessfully')
-            : translateLanguage('Verification Emai Sent'),
-      });
+      let message = '';
+
+      if (isWaitlist) {
+        if (user?.emailVerified) {
+          message = translateLanguage('loggedinSuccessfully');
+        } else {
+          message = translateLanguage('verficationMailSuccessFully');
+        }
+      } else {
+        message = translateLanguage('loggedinSuccessfully');
+      }
+      openSuccessToaster({ message });
+      // openSuccessToaster({
+      //   message:
+      //     user && user?.emailVerified && isWaitlist
+      //       ? translateLanguage('loggedinSuccessfully')
+      //       : translateLanguage('verficationMailSuccessFully'),
+      // });
     } else {
       yield put(
         setVerificationDetails({
@@ -161,7 +180,12 @@ function* signupWorker(action) {
       if (token) {
         signIn(token);
         yield put(loginSuccess(user));
-        openSuccessToaster({ message: 'Verification Emai Sent.' });
+        openSuccessToaster({
+          message:
+            isWaitlist === 'true'
+              ? translateLanguage('verficationMailSuccessFully')
+              : translateLanguage('loggedinSuccessfully'),
+        });
         // openSuccessToaster({ message: translateLanguage('loggedinSuccessfully') });
       }
       yield put(setOpenAuthPopup(isWaitlist === 'true'));
@@ -390,7 +414,6 @@ function* getWaitlistUserDetailsWorker(action) {
     // console.log("action.payload", action.payload)
     const { userId } = action.payload;
     const result = yield getWaitlistUserDetailsService(userId);
-    console.log('Result', result);
     if (result) {
       yield put(getWaitlistDetailsSuccess(result));
     }

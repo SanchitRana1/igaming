@@ -24,6 +24,7 @@ const DailyRewards = () => {
     isDailyRewardClaimed,
     isCurrentlyClaimingDailyReward,
     formattedDailyRewardAmount,
+    claimLoading,
   } = useDailyRewards();
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -53,16 +54,16 @@ const DailyRewards = () => {
   };
 
   const getButtonText = () => {
-    if (isCurrentlyClaimingDailyReward) return t('claiming');
+    if (isCurrentlyClaimingDailyReward && claimLoading) return t('claiming');
     if (isDailyRewardClaimed) return t('claimed');
     return t('claimNow');
   };
 
   const getButtonProps = () => ({
     buttonType: 'secondary',
-    disabled: !isDailyRewardClaimable || isCurrentlyClaimingDailyReward || isDailyRewardClaimed,
+    disabled: !isDailyRewardClaimable || (isCurrentlyClaimingDailyReward && claimLoading) || isDailyRewardClaimed,
     onClick: isDailyRewardClaimable ? handleClaimDailyReward : undefined,
-    endIcon: isCurrentlyClaimingDailyReward ? <CircularProgress size={16} /> : null,
+    endIcon: isCurrentlyClaimingDailyReward && claimLoading ? <CircularProgress size={16} /> : null,
   });
 
   return (
@@ -105,9 +106,19 @@ const DailyRewards = () => {
                           </Box>
                         </Box>
 
+                        {/* <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
+                          {i === 0 ? getButtonText() : t('claimNow')}
+                        </CustomButton> */}
                         <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
                           {i === 0 ? getButtonText() : t('claimNow')}
                         </CustomButton>
+                        {/* <CustomButton {...(i === 0 ? getButtonProps() : { buttonType: 'secondary', disabled: true })}>
+                          {i === 0 && isCurrentlyClaimingDailyReward ? (
+                            <CircularProgress size={16} color="inherit" />
+                          ) : (
+                            getButtonText()
+                          )}
+                        </CustomButton> */}
                       </Box>
                     </Box>
                   ))}

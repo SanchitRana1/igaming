@@ -34,7 +34,7 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
-      slidesToScroll: 'auto',
+      // slidesToScroll: 'auto',
       align: 'start',
       loop: false,
     },
