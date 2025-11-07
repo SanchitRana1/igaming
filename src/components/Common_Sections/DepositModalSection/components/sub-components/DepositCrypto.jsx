@@ -217,7 +217,7 @@ const DepositCrypto = ({ handleClose }) => {
                     <BonusDropdown
                       btnText={t('SelectBonus')}
                       menuItems={currencyOptions}
-                      defaultSelected={currencyOptions.find((c) => c.value === values.currencyCode)}
+                      defaultSelected={null}
                       onSelect={() => {
                         // Handle bonus selection - this should not call handleCurrency
                         // TODO: Implement proper bonus handling logic here
