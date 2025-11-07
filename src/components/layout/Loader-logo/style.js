@@ -1,7 +1,7 @@
 import { styled } from '@mui/material/styles';
 
 const LoaderContainer = styled('div')(({ theme }) => ({
-  height: '100vh',
+  height: '100dvh',
   width: '100%',
   left: 0,
   top: 0,

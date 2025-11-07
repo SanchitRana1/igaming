@@ -43,7 +43,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
-      slidesToScroll: 'auto',
+      // slidesToScroll: 'auto',
       align: 'start',
       loop: false,
     },

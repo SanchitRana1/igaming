@@ -235,9 +235,9 @@ const GameContainer = () => {
           setIframeHeigth(`${height}px`);
         }
         if (!isMobile && deviceHeight < 800) {
-          setIframeHeigth('100vh');
+          setIframeHeigth('100dvh');
         } else if (!isMobile && deviceHeight > 800) {
-          setIframeHeigth('calc(100vh - 90px)');
+          setIframeHeigth('calc(100dvh - 5.625rem)');
         }
       }
     };
@@ -245,7 +245,7 @@ const GameContainer = () => {
     if (provider === 'betskiOriginals' && !isFullScreen) {
       window.addEventListener('message', handleMessage);
     } else {
-      element.style.minHeight = 'calc(100vh - 130px)';
+      element.style.minHeight = 'calc(100dvh - 8.125rem)';
       setIframeHeigth('100%');
     }
 
