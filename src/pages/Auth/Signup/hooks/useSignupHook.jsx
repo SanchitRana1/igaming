@@ -90,6 +90,7 @@ const useSignupHook = () => {
       password: encodePassword(values?.password),
       ...basicFormData,
       isWaitlist: isWaitlist && 'true',
+      referralCode: values?.referralCode?.toLowerCase(),
     };
 
     delete payload.termsAndCondition;
