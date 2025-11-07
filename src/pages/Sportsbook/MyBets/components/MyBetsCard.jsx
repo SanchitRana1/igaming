@@ -26,7 +26,7 @@ const calculateCashoutAmount = (bet, stake) => {
 
   if (!currentOdds || !initialOdds || !stake) return 0;
 
-  const baseValue = (currentOdds * stake) / initialOdds;
+  const baseValue = (initialOdds * stake) / currentOdds;
   const fee = decimalPercentage * baseValue;
   const formattedPayoutValue = baseValue - fee;
 
