@@ -1119,6 +1119,9 @@ const en = {
   BoostRewards: 'Boost your rewards by referring your friends',
   BigAirdrop: 'Earlier Signup = Bigger Airdrop',
   SessionExpired: 'Session Expired !',
+
+  InvalidCurrency: 'Selected currency is invalid, please select another currency !',
+  BonusClaim: 'Bonus claimed successfully !',
 };
 
 export default en;

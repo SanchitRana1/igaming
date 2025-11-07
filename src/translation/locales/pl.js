@@ -1123,6 +1123,9 @@ const pl = {
   BoostRewards: 'Zwiększ swoje nagrody, polecając znajomym',
   BigAirdrop: 'Wcześniejsza rejestracja = większy airdrop',
   SessionExpired: 'Sesja wygasła!',
+
+  InvalidCurrency: 'Wybrana waluta jest nieprawidłowa, proszę wybrać inną walutę!',
+  BonusClaim: 'Bonus odebrany pomyślnie!',
 };
 
 export default pl;

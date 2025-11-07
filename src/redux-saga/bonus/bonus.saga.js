@@ -13,6 +13,8 @@ import { getUserWalletsStart } from '../user/user.redux';
 import notify from '../../helpers/notify.helpers';
 import { claimBonusService, getUserBonusService } from '../../network/services/bonus.service';
 import { getClaimedRewardsStart } from '../rewards/rewards.redux';
+import { openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
+import { translateLanguage } from '../../translation';
 
 function* bonusWatcher() {
   yield takeEvery(getBonusesStart.type, getListWorker);
@@ -49,6 +51,7 @@ function* claimWorker(action) {
       yield delay(1000);
       yield put(getBonusesStart());
       yield put(getClaimedRewardsStart());
+      openSuccessToaster({ message: translateLanguage('BonusClaim') });
     }
   } catch (error) {
     if (error && error[0]?.description) {

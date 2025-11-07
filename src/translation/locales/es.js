@@ -1127,6 +1127,9 @@ const es = {
   BoostRewards: 'Aumente sus recompensas recomendando a sus amigos',
   BigAirdrop: 'Registro anticipado = Airdrop más grande',
   SessionExpired: '¡Sesión expirada!',
+
+  InvalidCurrency: 'La moneda seleccionada no es válida, ¡por favor seleccione otra moneda!',
+  BonusClaim: '¡Bono reclamado con éxito!',
 };
 
 export default es;
