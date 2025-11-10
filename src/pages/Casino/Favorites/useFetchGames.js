@@ -23,6 +23,7 @@ const useFetchGames = (t) => {
   const [debouncedSearch, setDebouncedSearch] = useState(null);
   const [selectedProvider, setSelectedProvider] = useState(null);
   const page = useRef(0);
+  const { activeWallet } = useSelector((state) => state.user);
 
   const Providers = [
     { value: 'all', title: 'All' },
@@ -59,6 +60,10 @@ const useFetchGames = (t) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
+        if (game?.casinoGameId && ['BONUS', 'FREE_BET'].includes(activeWallet?.Currency?.code)) {
+          openErrorToaster({ message: t('InvalidCurrency') });
+          return;
+        }
         navigate(
           `/casino/play-game/${game?.CasinoGame?.GameAggregator?.name?.en}/${game?.CasinoGame?.gameSubCategoryId}/${game?.casinoGameId}`
         );
@@ -66,7 +71,7 @@ const useFetchGames = (t) => {
         openErrorToaster({ message: t('loginFirstPlay') });
       }
     },
-    [isLoggedIn, navigate, t]
+    [isLoggedIn, navigate, t, activeWallet]
   );
 
   // Fetch games based on filters and search

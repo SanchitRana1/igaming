@@ -29,7 +29,8 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const multiplierVal = winObj
     ? new Decimal(Number(winObj?.amount || 0)).dividedBy(Number(betObj?.amount || 1)).toFixed(2)
     : 0;
-  const { isLoggedIn } = useSelector((state) => state?.user);
+  const { activeWallet } = useSelector((state) => state.user);
+  const { isLoggedIn } = useSelector((state) => state.auth);
   const navigate = useNavigate();
 
   // Helper function to clean game name by removing underscores and hyphens
@@ -37,19 +38,22 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
     if (!gameName) return '';
     return gameName.replace(/[_-]/g, ' ');
   };
-  // console.log("bet",bet)
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
+        if (game?.casinogameid && ['BONUS', 'FREE_BET'].includes(activeWallet?.Currency?.code)) {
+          openErrorToaster({ message: t('InvalidCurrency') });
+          return;
+        }
         navigate(
-          `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gameSubCategoryId}/${game?.casinoGameId}`
+          `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gamesubcategoryid}/${game?.casinogameid}`
         );
         return; // Explicit return
       }
 
       openErrorToaster({ message: t('loginFirstPlay') });
     },
-    [isLoggedIn, navigate]
+    [isLoggedIn, navigate, activeWallet]
   );
   return (
     <CustomModalDialog

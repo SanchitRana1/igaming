@@ -164,6 +164,11 @@ const GameContainer = () => {
   }, [userInfo, activeWallet]);
 
   useEffect(() => {
+    if (gameId && ['BONUS', 'FREE_BET'].includes(activeWallet?.Currency?.code)) {
+      openErrorToaster({ message: t('InvalidCurrency') });
+      navigate(-1);
+      return;
+    }
     if (gameId && RESTRICTED_PROVIDERS.includes(provider)) {
       // allow minigames with 0 balance
       if (activeWallet?.totalAmount < 0 && activeWallet?.amount < 0) {
