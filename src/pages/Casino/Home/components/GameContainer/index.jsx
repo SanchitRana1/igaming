@@ -164,7 +164,7 @@ const GameContainer = () => {
   }, [userInfo, activeWallet]);
 
   useEffect(() => {
-    if (gameId && ['BONUS', 'FREE_BET'].includes(activeWallet?.Currency?.code)) {
+    if (gameId && ['FREE_BET'].includes(activeWallet?.Currency?.code)) {
       openErrorToaster({ message: t('InvalidCurrency') });
       navigate(-1);
       return;

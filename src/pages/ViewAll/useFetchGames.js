@@ -57,7 +57,7 @@ const useFetchGames = (t, langCode) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        if (game?.casinoGameId && ['BONUS', 'FREE_BET'].includes(activeWallet?.Currency?.code)) {
+        if (game?.casinoGameId && ['FREE_BET'].includes(activeWallet?.Currency?.code)) {
           openErrorToaster({ message: t('InvalidCurrency') });
           return;
         }

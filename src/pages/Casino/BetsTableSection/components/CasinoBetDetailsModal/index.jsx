@@ -41,7 +41,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        if (game?.casinogameid && ['BONUS', 'FREE_BET'].includes(activeWallet?.Currency?.code)) {
+        if (game?.casinogameid && ['FREE_BET'].includes(activeWallet?.Currency?.code)) {
           openErrorToaster({ message: t('InvalidCurrency') });
           return;
         }
