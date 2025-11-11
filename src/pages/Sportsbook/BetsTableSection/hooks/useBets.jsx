@@ -22,7 +22,7 @@ const useBets = ({ betData }) => {
       isMobile
         ? [
             { col: 'bets.match', alignment: 'left', mapTo: 'matchName' },
-            { col: 'bets.payout', alignment: 'left', mapTo: 'payout' },
+            { col: 'bets.stake', alignment: 'left', mapTo: 'stake' },
           ]
         : [
             { col: 'bets.match', alignment: 'left', mapTo: 'matchName' },

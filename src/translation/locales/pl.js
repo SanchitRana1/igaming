@@ -1032,6 +1032,8 @@ const pl = {
   Affiliate: 'Partner',
   LiveSupport: 'Wsparcie na żywo',
   Wallets: 'Portfele',
+  BonusBalance: 'Saldo bonusowe',
+  FreeBetBalance: 'Saldo darmowego zakładu',
 
   // Deposit Modal
   DepositCurrency: 'Waluta wpłaty',
