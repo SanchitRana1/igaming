@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CircularProgress } from '@mui/material';
+// import { CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { setModalContent, setOpenAuthPopup } from '@reduxSaga/auth/auth.redux';
@@ -169,13 +169,15 @@ const useWalletHooks = () => {
 
   const getDisplayAmount = (wallet) => {
     const rawAmount = parseFloat(wallet?.amount || '0');
-    if (displayInFiat) {
-      if (fiatCurrencyDataLoading) return <CircularProgress size={14} thickness={4} sx={{ ml: 1 }} />;
-      const code = (wallet?.Currency?.code || wallet?.currencyCode || '').toUpperCase();
-      const rate = formattedFiatCurrencyData?.[code] || 0;
-      const converted = rate ? rawAmount * rate : rawAmount;
-      return `$ ${Number(converted).toFixed(2)}`;
-    }
+
+    // if (displayInFiat) {
+    // if (fiatCurrencyDataLoading) return <CircularProgress size={14} thickness={4} sx={{ ml: 1 }} />;
+    // const code = (wallet?.Currency?.code || wallet?.currencyCode || '').toUpperCase();
+    // const rate = formattedFiatCurrencyData?.[code] || 0;
+    // const converted = rate ? rawAmount * rate : rawAmount;
+    // console.log({wallet,code, rate, converted, rawAmount})
+    // return `${Number(converted).toFixed(2)}`;
+    // }
     return formatCurrency(rawAmount);
   };
 

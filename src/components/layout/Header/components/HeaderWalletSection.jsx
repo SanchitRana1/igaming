@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { Box, CircularProgress, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import useWalletHooks from '../hooks/useHeaderWallet';
 import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField';
 import { formatCurrency } from '../../../../helpers/helper';
@@ -51,6 +52,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const [selectedTab, setSelectedTab] = useState(0);
+  const { t } = useTranslation();
 
   const handleClick = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
@@ -144,7 +146,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               }
             }}
           >
-            <Typography className="label-text">Bonus Balance</Typography>
+            <Typography className="label-text">{t('BonusBalance')}</Typography>
             <Typography ml="auto">$ {getDisplayAmount(bonusWallet)}</Typography>
           </Box>
           <Box
@@ -165,7 +167,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
               }
             }}
           >
-            <Typography className="label-text">Free Bet Balance </Typography>
+            <Typography className="label-text">{t('FreeBetBalance')}</Typography>
             <Typography ml="auto">$ {getDisplayAmount(freeBetWallet)}</Typography>
           </Box>
         </>

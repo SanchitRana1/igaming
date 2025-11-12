@@ -57,7 +57,7 @@ const DepositDetails = ({
         return t('weeklyBonus');
       case 'monthly':
         return t('monthlyBonus');
-      case 'daily_calender_bonus':
+      case 'daily_calendar_bonus':
         return t('dailyCalendarBonus');
       default:
         return t('dailyBonus');
