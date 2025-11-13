@@ -44,7 +44,7 @@ const useTransactions = () => {
         break;
       }
       case 1: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'highroller', limit: 20 }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'highroller', limit: 30 }));
         break;
       }
       case 2: {

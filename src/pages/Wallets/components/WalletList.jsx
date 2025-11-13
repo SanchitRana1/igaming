@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Avatar, Box, List, ListItem, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
+import { useSelector } from 'react-redux';
 import useWallets from '../hooks/useWallets';
 import WalletListWrapper from '../style';
 import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
@@ -9,6 +10,7 @@ import CustomTextField from '../../../components/Common_UI/CustomTextField/Custo
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import { TransactionWrapper } from '../../style';
 import CustomButton from '../../../components/Common_UI/CustomButton/CustomButton';
+import { formatCurrencyWithComma } from '../../../helpers/helper';
 
 const WalletList = ({ handleChange }) => {
   const { userWallets } = useWallets();
@@ -23,6 +25,7 @@ const WalletList = ({ handleChange }) => {
     return true;
   });
 
+  const { userData } = useSelector((state) => state?.profile);
   const cashWallets = filteredWallets?.filter((w) => w?.Currency?.type === 'fiat');
   const cryptoWallets = filteredWallets?.filter((w) => w?.Currency?.type === 'crypto');
 
@@ -79,7 +82,8 @@ const WalletList = ({ handleChange }) => {
               {t('TotalBalance')}
             </Typography>
             <Typography component="span" className="amount-text">
-              ${cashWallets?.[0]?.totalAmount || '0.00'}
+              {/* ${getWalletSum(cashWallets, 'totalAmount')} */}
+              {formatCurrencyWithComma(Number(userData?.totalBalanaceInUsd || 0).toFixed(2))}
             </Typography>
           </Box>
           <Box className="wallet-balance-card">
@@ -87,7 +91,9 @@ const WalletList = ({ handleChange }) => {
               {t('DepositsBalance')}
             </Typography>
             <Typography component="span" className="amount-text">
-              ${cashWallets?.[0]?.amount || '0.00'}
+              {/* ${cashWallets?.[0]?.amount || '0.00'} */}
+              {/* ${getWalletSum(cashWallets, 'amount')} */}
+              {formatCurrencyWithComma(Number(userData?.totalDeposit || 0).toFixed(2))}
             </Typography>
           </Box>
           <Box className="wallet-balance-card">
@@ -95,7 +101,8 @@ const WalletList = ({ handleChange }) => {
               {t('TotalBonus')}
             </Typography>
             <Typography component="span" className="amount-text">
-              ${cashWallets?.[0]?.nonCashAmount || '0.00'}
+              {/* ${getWalletSum(cashWallets, 'nonCashAmount')} */}
+              {formatCurrencyWithComma(Number(userData?.totalBonus || 0).toFixed(2))}
             </Typography>
           </Box>
         </Box>
