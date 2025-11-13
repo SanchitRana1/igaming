@@ -65,17 +65,18 @@ export const getSpecialBetValue = (specialBetValue = '') => {
 // eslint-disable-next-line default-param-last
 export const getOddName = (teams, name = '', specialBetValue = '', is2Column = false, gridView) => {
   let oddName = name;
-  const teamName = teams?.some((t) => t.type === 'home') ? [...teams].sort((a) => (a.type === 'home' ? -1 : 1)) : teams;
-
+  // const teamName = teams?.some((t) => t.type === 'home') ? [...teams].sort((a) => (a.type === 'home' ? -1 : 1)) : teams;
+  const homeTeam = teams?.find((t) => t.type === 'home');
+  const awayTeam = teams?.find((t) => t.type === 'away');
   const specialArr = getSpecialBetValue(specialBetValue);
   if (is2Column && specialArr.length === 0) {
     oddName = oddName.replaceAll(
       '{$competitor1}',
-      teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || '1'
+      homeTeam?.team?.teamName?.[i18next.language] || homeTeam?.team?.teamName?.en || '1'
     );
     oddName = oddName.replaceAll(
       '{$competitor2}',
-      teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || '2'
+      awayTeam?.team?.teamName?.[i18next.language] || awayTeam?.team?.teamName?.en || '2'
     );
     oddName = oddName.replaceAll('{', '');
     oddName = oddName.replaceAll('}', '');
@@ -127,13 +128,13 @@ export const getOddName = (teams, name = '', specialBetValue = '', is2Column = f
     ? oddName.replaceAll('{$competitor1}', '')
     : oddName.replaceAll(
         '{$competitor1}',
-        teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || '1'
+        homeTeam?.team?.teamName?.[i18next.language] || homeTeam?.team?.teamName?.en || '1'
       );
   oddName = gridView
     ? oddName.replaceAll('{$competitor2}', '')
     : oddName.replaceAll(
         '{$competitor2}',
-        teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || '2'
+        awayTeam?.team?.teamName?.[i18next.language] || awayTeam?.team?.teamName?.en || '2'
       );
   // oddName = gridView ? oddName.replaceAll('{draw}', '') : oddName
 

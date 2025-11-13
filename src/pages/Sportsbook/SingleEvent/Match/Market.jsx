@@ -1,19 +1,98 @@
 import React from 'react';
+import { Box, Typography } from '@mui/material';
 import MarketAccordian from './MarketAccordian';
-import { checkIs2Column, formatMarket, formatMarketName } from '../../../../helpers/sportsBookHelper';
+import Outcomes from './Outcomes';
+import { checkIs2Column, formatMarket, formatMarketName, getParsedJson } from '../../../../helpers/sportsBookHelper';
 
-const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails }) => {
+const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails, gridView, sliderView, selectView }) => {
   const formattedMarkets = formatMarket(market);
+
   return formattedMarkets.map((mrkt, index) => {
     const outcomeSpecifier = mrkt?.outcome?.[mrkt.outcome.length - 1]?.specialBetValue || '';
 
     const { is2Column, specifier } = checkIs2Column(mrkt?.matchMarket?.specifier, mrkt.outcome.length);
+
     const marketName = formatMarketName(
       mrkt?.matchMarket?.marketName?.en,
       specifier?.[0] || null,
       outcomeSpecifier,
       matchDetails?.teams
     );
+
+    const parsedSpecifier = getParsedJson(mrkt?.matchMarket?.specifier);
+    const isPlayerMarket = Array.isArray(parsedSpecifier)
+      ? parsedSpecifier.some((spec) => spec?.name === 'player' && spec?.type === 'string')
+      : false;
+
+    const formattedOutcomes = mrkt?.outcome || [];
+
+    if (isPlayerMarket) {
+      const playerMarketName = mrkt?.matchMarket?.marketName?.en.replace(`{%player}`, '');
+      return (
+        <Box
+          key={`${index + marketName}`}
+          mb={1}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            backgroundColor: 'rgba(255,255,255,0.05)',
+            borderRadius: '8px',
+            p: 1.2,
+            gap: 1,
+          }}
+        >
+          {/* Left Column - Market Name */}
+          <Box
+            sx={{
+              flex: '1 1 50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-start',
+            }}
+          >
+            <Typography
+              variant="subtitle2"
+              sx={{
+                fontWeight: 600,
+                fontSize: '14px',
+                color: '#fff',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >
+              {playerMarketName?.toLowerCase().replace(/\b\w/g, (char) => char?.toUpperCase())}
+            </Typography>
+          </Box>
+
+          {/* Right Column - Outcomes */}
+          <Box
+            sx={{
+              flex: '1 1 50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+            }}
+          >
+            <Outcomes
+              isMarketActive={mrkt?.status === 'active'}
+              market={mrkt}
+              outcomes={formattedOutcomes}
+              is2Column={is2Column}
+              marketName={marketName}
+              isLive={isLive}
+              betStatus={betStatus}
+              gridView={gridView}
+              sliderView={sliderView}
+              selectView={selectView}
+            />
+          </Box>
+        </Box>
+      );
+    }
+
+    // Regular markets use accordian
     return (
       <MarketAccordian
         key={`${index + marketName}`}

@@ -35,16 +35,18 @@ const Outcomes = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const flatOutcomes = outcomes?.flat() || [];
+  const homeTeamName = teams?.find((team) => team.type === 'home');
+  const awayTeamName = teams?.find((team) => team.type === 'away');
   // Replace placeholders in outcome names
   const flatOutcomesWithNames = flatOutcomes.map((outcome) => {
     let outcomeName = outcome?.marketOutcome?.outcomeName?.en || '';
     const firstWord = outcomeName.split(' ')[0];
 
     const competitor1 =
-      teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || firstWord;
+      homeTeamName.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en || firstWord;
 
     const competitor2 =
-      teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || firstWord;
+      awayTeamName?.team?.teamName?.[i18next.language] || awayTeamName?.team?.teamName?.en || firstWord;
 
     outcomeName = outcomeName.replaceAll('{$competitor1}', competitor1);
     outcomeName = outcomeName.replaceAll('{$competitor2}', competitor2);
@@ -76,15 +78,15 @@ const Outcomes = ({
       market.outcome.map((item) => {
         const name = item?.marketOutcome?.outcomeName?.en || getTypeEn(item?.type) || '';
         const c1 =
-          teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || name.split(' ')[0];
+          homeTeamName?.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en || name.split(' ')[0];
         const c2 =
-          teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || name.split(' ')[0];
+          awayTeamName?.team?.teamName?.[i18next.language] || awayTeamName?.team?.teamName?.en || name.split(' ')[0];
         return name.replaceAll('{$competitor1}', c1).replaceAll('{$competitor2}', c2);
       })
     ),
   ].sort((a, b) => {
-    const c1 = teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en;
-    const c2 = teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en;
+    const c1 = homeTeamName?.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en;
+    const c2 = awayTeamName?.team?.teamName?.[i18next.language] || awayTeamName?.team?.teamName?.en;
     return a.includes(c1) ? -1 : b.includes(c1) ? 1 : a.includes(c2) ? 1 : b.includes(c2) ? -1 : 0;
   });
 
@@ -141,9 +143,8 @@ const Outcomes = ({
           .filter((name) => name && name.includes(separator));
 
   // ✅ Team names (localized fallback)
-  const homeTeam = teamName?.[0]?.team?.teamName?.[i18next.language] || teamName?.[0]?.team?.teamName?.en || 'Home';
-  const awayTeam = teamName?.[1]?.team?.teamName?.[i18next.language] || teamName?.[1]?.team?.teamName?.en || 'Away';
-
+  const homeTeam = homeTeamName?.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en || 'Home';
+  const awayTeam = awayTeamName?.team?.teamName?.[i18next.language] || awayTeamName?.team?.teamName?.en || 'Away';
   // options for select
   const transformedOptions = selectOutcomes.map((val) => {
     // special case for draw 4+
