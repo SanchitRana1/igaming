@@ -33,6 +33,7 @@ const Home = () => {
   const token = queryParams.get('aff');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const { t } = useTranslation();
+  const { activeWallet } = useSelector((state) => state.user);
 
   // Debounce search input
   useEffect(() => {
@@ -78,6 +79,10 @@ const Home = () => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
+        if (game?.casinoGameId && ['FREE_BET'].includes(activeWallet?.Currency?.code)) {
+          openErrorToaster({ message: t('InvalidCurrency') });
+          return;
+        }
         navigate(
           `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gameSubCategoryId}/${game?.casinoGameId}`
         );
@@ -86,7 +91,7 @@ const Home = () => {
 
       openErrorToaster({ message: t('loginFirstPlay') });
     },
-    [isLoggedIn, navigate]
+    [isLoggedIn, navigate, activeWallet]
   );
 
   const formattedGames = useMemo(

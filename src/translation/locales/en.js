@@ -1027,6 +1027,8 @@ const en = {
   Affiliate: 'Affiliate',
   LiveSupport: 'Live Support',
   Wallets: 'Wallets',
+  BonusBalance: 'Bonus Balance',
+  FreeBetBalance: 'Free Bet Balance',
 
   // Deposit Modal
   DepositCurrency: 'Deposit Currency',

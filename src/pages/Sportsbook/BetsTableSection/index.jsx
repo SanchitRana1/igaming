@@ -6,13 +6,13 @@ import BetTabContent from './components/BetTabContent';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import useTransactions from './hooks/useTransactions';
 import LuckyBets from './components/LuckyBets';
-import MyBets from './components/MyBets';
+// import MyBets from './components/MyBets';
 
 const BetsTableSection = ({ preventAutoLoad = false }) => {
   const { activeTab, linkTabs, handleTabChange } = useTransactions(preventAutoLoad);
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { bets, highrollerBets } = useSelector((state) => state.sportsbook.sportsBets);
+  const { bets, highrollerBets, myBets } = useSelector((state) => state.sportsbook.sportsBets);
   const linkTabPanels = [
     {
       content: <BetTabContent type="latestBets" bets={bets} />,
@@ -27,7 +27,7 @@ const BetsTableSection = ({ preventAutoLoad = false }) => {
       value: 2,
     },
     {
-      content: <MyBets />,
+      content: <BetTabContent type="myBets" bets={myBets} />,
       value: 3,
     },
   ];

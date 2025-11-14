@@ -656,7 +656,12 @@ const getVipPageTextContent = () => {
         [t('monthlyBonus')]: [t('monthlyBonus'), t('monthlyBonuses'), t('increasedMonthlyBonuses')],
         [t('weeklyBonus')]: [t('weeklyBonus'), t('weeklyBonuses')],
         [t('dailyBonus')]: [t('dailyBonus'), t('dailyBonuses'), t('increasedDailyBonusReload')],
-        [t('levelUpBonus')]: [t('levelUpBonus'), t('levelUpBonuses'), t('increasedLevelUpBonuses')],
+        [t('levelUpBonus')]: [
+          t('levelUpBonus'),
+          t('levelUpBonuses'),
+          t('increasedLevelUpBonuses'),
+          t('levelUpBonusesText'),
+        ],
         [t('tierUpBonus')]: [t('tierUpBonus'), t('tierUpBonuses'), t('increasedTierUpBonuses')],
         [t('birthdayBonus')]: [t('birthdayBonus')],
         [t('vipHost')]: [t('vipHost'), t('dedicatedVipHost')],

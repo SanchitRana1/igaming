@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import { io } from 'socket.io-client';
 import Decimal from 'decimal.js-light';
 import { ODDS_FORMAT } from '@utils/constants';
-import { oddConvertor } from './sportsBookHelper';
+import { getParsedJson, oddConvertor } from './sportsBookHelper';
 // import { dashboardLiveMatchEvent, dashboardPreMatchEvent } from '../utils/socket.config';
 import { currencyConversion } from './helper';
 import { getAuthToken } from '../utils/tokenOps';
@@ -479,9 +479,16 @@ export const marketTransformer = (matchMarkets, page) => {
   // eslint-disable-next-line no-plusplus
   for (let i = 0; i < rows.length; i++) {
     const market = rows[i];
-    const { matchMarketId, marketId, outcome = [] } = market;
+    const { matchMarketId, marketId, outcome = [], matchMarket } = market;
+    let isPlayerMarket = false;
+    if (matchMarket?.specifier) {
+      const parsedMarketSpecifier = getParsedJson(matchMarket.specifier);
 
-    if (marketIdMap[marketId]) {
+      if (Array.isArray(parsedMarketSpecifier)) {
+        isPlayerMarket = parsedMarketSpecifier.some((spec) => spec?.name === 'player' && spec?.type === 'string');
+      }
+    }
+    if (marketIdMap[marketId] && !isPlayerMarket) {
       const existingKey = marketIdMap[marketId];
       // Merge outcomes
       tempMarket[existingKey].outcome = [...tempMarket[existingKey].outcome, ...outcome];
@@ -498,6 +505,7 @@ export const marketTransformer = (matchMarkets, page) => {
     }
   }
 
+  // eslint-disable-next-line consistent-return
   return {
     markets: {
       matchesData: tempMarket,

@@ -62,23 +62,6 @@ const Bonuses = () => {
     return bonusIds.some((id) => claimingBonus.includes(id));
   };
 
-  if (userBonusLoading) {
-    return (
-      <BonusesWrapper className="bonuses-wrapper">
-        <Box className="bonuses-section">
-          <Box className="bonuses-wrap">
-            <Box className="bonuses-box">
-              <CustomSectionHeading headingIcon={<GiftBoxIcon />} headingText={t('bonuses')} />
-              <Box display="flex" justifyContent="center" alignItems="center" minHeight="200px">
-                <CircularProgress />
-              </Box>
-            </Box>
-          </Box>
-        </Box>
-      </BonusesWrapper>
-    );
-  }
-
   if (userBonusError) {
     return (
       <BonusesWrapper className="bonuses-wrapper">
@@ -132,11 +115,24 @@ const Bonuses = () => {
                   <Box className="btn-box">
                     <CustomButton
                       buttonType="primary"
-                      endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={16} /> : <ArrowRightIcon />}
+                      endIcon={
+                        isCurrentlyClaimingBonus(bonus.id) ? (
+                          <CircularProgress size={16} color="tertiary" />
+                        ) : (
+                          <ArrowRightIcon />
+                        )
+                      }
                       disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
                       onClick={() => handleClaimBonus(bonus)}
                     >
-                      {isCurrentlyClaimingBonus(bonus.id) ? t('claiming') : getButtonText(bonus)}
+                      {userBonusLoading ? (
+                        <CircularProgress size={16} />
+                      ) : isCurrentlyClaimingBonus(bonus.id) ? (
+                        t('claiming')
+                      ) : (
+                        getButtonText(bonus)
+                      )}
+                      {/* {} */}
                     </CustomButton>
                   </Box>
                 </Box>

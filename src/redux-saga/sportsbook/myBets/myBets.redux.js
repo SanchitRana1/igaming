@@ -71,7 +71,6 @@ const myBetsSlice = createSlice({
     updateBets: (state, action) => {
       const newOutcome = action.payload?.data || null;
       const matchId = action.payload?.matchId || null;
-
       for (let betIndex = 0; betIndex < state.openBets.length; betIndex += 1) {
         const bet = { ...state.openBets[betIndex] };
         for (let betInd = 0; betInd < bet?.Bets?.length; betInd += 1) {
@@ -81,9 +80,9 @@ const myBetsSlice = createSlice({
             newOutcome.matchMarketId === bet?.Bets?.[betInd]?.matchMarketId &&
             // eslint-disable-next-line eqeqeq
             newOutcome.marketId == bet?.Bets?.[betInd]?.marketId &&
-            newOutcome.outcomeId === bet?.Bets?.[betInd]?.outcomeId &&
-            newOutcome.providerOutcomeId === bet?.Bets?.[betInd]?.providerOutcomeId &&
-            newOutcome.specialBetValue === bet?.Bets?.[betInd]?.specialBetValue
+            newOutcome.outcomeId === bet?.Bets?.[betInd]?.outcomeId
+            // newOutcome.providerOutcomeId === bet?.Bets?.[betInd]?.providerOutcomeId &&
+            // newOutcome.specialBetValue === bet?.Bets?.[betInd]?.specialBetValue
           ) {
             // bet.Bets[betInd].outcome.odd = newOutcome?.odd;
             bet.Bets[betInd].outcome.active = newOutcome?.active;

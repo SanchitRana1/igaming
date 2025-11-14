@@ -18,6 +18,8 @@ const useLandingHooks = (t) => {
   const dispatch = useDispatch();
   const { loginData: userInfo } = useSelector((state) => state.auth);
   const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const { activeWallet } = useSelector((state) => state.user);
+
   const toasterLock = useRef(false);
   const formattedGames = useMemo(
     () =>
@@ -78,6 +80,10 @@ const useLandingHooks = (t) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
+        if (game?.casinoGameId && ['FREE_BET'].includes(activeWallet?.Currency?.code)) {
+          openErrorToaster({ message: t('InvalidCurrency') });
+          return;
+        }
         navigate(
           `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gameSubCategoryId}/${game?.casinoGameId}`
         );
@@ -92,7 +98,7 @@ const useLandingHooks = (t) => {
         }, 2000);
       }
     },
-    [isLoggedIn, navigate, t]
+    [activeWallet, isLoggedIn, navigate, t]
   );
 
   return {

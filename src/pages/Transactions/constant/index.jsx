@@ -150,16 +150,44 @@ export const bonusOptionList = [
     label: 'All',
   },
   {
-    value: 'JOINING_BONUS',
+    value: 19,
     label: 'Joining Bonus',
   },
   {
-    value: 'DEPOSIT_BONUS_CLAIM',
+    value: 12,
     label: 'Deposit Bonus',
   },
   {
-    value: 'REFER_A_FRIEND_BONUS',
-    label: 'Referrel Bonus',
+    value: 20,
+    label: 'VIP Level-Up Bonus',
+  },
+  {
+    value: 21,
+    label: 'VIP Tier Up Bonus',
+  },
+  {
+    value: 23,
+    label: 'Commission Deposit',
+  },
+  {
+    value: 24,
+    label: 'Daily Bonus',
+  },
+  {
+    value: 25,
+    label: 'Weekly Bonus',
+  },
+  {
+    value: 26,
+    label: 'Monthly Bonus',
+  },
+  {
+    value: 27,
+    label: 'Daily Calendar Bonus',
+  },
+  {
+    value: 28,
+    label: 'Instant Bonus',
   },
 ];
 

@@ -22,7 +22,6 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   const [oddChanged, setOddChanged] = useState(false);
   const timer = useRef();
   const { matchId, isLive, providerMatchId } = outcome;
-
   useEffect(() => {
     if (timer.current) {
       clearTimeout(timer.current);
@@ -93,7 +92,11 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
               ? outcome.homeTeam || ''
               : `${outcome.outcomeType}` === '2'
                 ? outcome.awayTeam || ''
-                : outcome?.outcomeType || ''}{' '}
+                : outcome?.outcomeType?.includes('{$competitor1}') || outcome?.outcomeType?.includes('{$competitor2}')
+                  ? outcome?.outcomeType
+                      ?.replace('{$competitor1}', outcome.homeTeam || '')
+                      ?.replace('{$competitor2}', outcome.awayTeam || '')
+                  : outcome?.outcomeType || ''}
           </Typography>
           <Typography component="span" className="winner-team-odd-text">
             {outcome?.status && outcome?.marketStatus === 'active' ? (
