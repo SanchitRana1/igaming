@@ -48,6 +48,7 @@ const useFiatDeposit = () => {
   const { userData } = useSelector((state) => state.profile);
 
   const [selectedCurrency, setSelectedCurrency] = useState('USD');
+  const [bonusType, setBonusType] = useState('');
   const [selectedSolutionId, setSelectedSolutionId] = useState(null);
   const [allSupportedCurrencies, setAllSupportedCurrencies] = useState(new Set());
   useEffect(() => {
@@ -126,7 +127,7 @@ const useFiatDeposit = () => {
     if (currencyOptions.length > 0 && !currencyOptions.find((option) => option.value === selectedCurrency)) {
       setSelectedCurrency(currencyOptions[0].value);
     }
-  }, [currencyOptions, selectedCurrency]);
+  }, [currencyOptions, selectedCurrency, bonusType]);
 
   useEffect(
     () => () => {
@@ -146,7 +147,7 @@ const useFiatDeposit = () => {
     }
     const payloadCurrency = values?.currency || selectedCurrency;
     const mappedCurrency = currencyPayloadMap[payloadCurrency] || payloadCurrency;
-
+    console.log('Values', values);
     const payload = {
       ...values,
       currency: mappedCurrency,
@@ -161,6 +162,8 @@ const useFiatDeposit = () => {
     selectedCurrency,
     handleCurrencyChange,
     handleFiatDeposit,
+    bonusType,
+    setBonusType,
     paymentURL,
     solutionList: filteredSolutionList,
     isDepositSolutionListLoading,
