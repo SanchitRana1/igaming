@@ -44,7 +44,7 @@ const DepositFiat = () => {
   const showPromocode = referredCode == null;
   useEffect(() => {
     const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency || 'USD';
-    dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency }));
+    dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency, type: 'deposit' }));
   }, [dispatch, selectedCurrency]);
 
   const initialValues = {
