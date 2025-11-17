@@ -11,7 +11,9 @@ import {
 } from '@reduxSaga/notifications/notifications.redux';
 // import profileImg from '@stock-images/profile-img.webp';
 import profileImg from '@stock-images/profilePic.png'; // New default image
-import BetIcon from '@assets/icons/Bet';
+// commented_sports
+
+// import BetIcon from '@assets/icons/Bet';
 import BellIcon from '@assets/icons/Bell';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -27,7 +29,10 @@ import RewardDropdown from './RewardDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 
-const HeaderProfileSection = ({ onBetSlipToggle }) => {
+const HeaderProfileSection = () => {
+  // commented_sports
+  // onBetSlipToggle
+
   const theme = useTheme();
   const { t } = useTranslation();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -100,7 +105,6 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   return (
     <Box className="header-profile-wrap">
       <RewardDropdown />
-
       {isLoggedIn ? (
         <Box className="notification-dropdown-box">
           {isMobileScreen ? null : (
@@ -190,15 +194,14 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
           </CustomMenu>
         </Box>
       ) : null}
-
-      {isMobileScreen ? null : (
+      {/* commented_sports */}
+      {/* {isMobileScreen ? null : (
         <CustomTooltip placement="bottom" title={t('Betslip')}>
           <CustomButtonIcon onClick={onBetSlipToggle}>
             <BetIcon />
           </CustomButtonIcon>
         </CustomTooltip>
-      )}
-
+      )} */}
       <Box className="profile-dropdown-box">
         {showProfileAnimation && (
           <Box className="profile-dropdown-animation-box">

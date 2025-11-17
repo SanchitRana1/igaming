@@ -36,6 +36,9 @@ const DepositFiat = () => {
     // setBonusType,
   } = useFiatDeposit();
 
+  // Only show these two currencies in the deposit currency dropdown
+  const visibleCurrencyOptions = (currencyOptions || []).filter((cur) => ['USD', 'PAB'].includes(cur.value));
+
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
   const { isProfileComplete, emailVerified } = userData || {};
@@ -97,8 +100,12 @@ const DepositFiat = () => {
                       </Typography>
                       <CurrencyDropdown
                         btnText={t('SelectCurrency')}
-                        menuItems={currencyOptions}
-                        defaultSelected={currencyOptions.find((cur) => cur.value === values.currency)}
+                        // menuItems={currencyOptions}
+                        // defaultSelected={currencyOptions.find((cur) => cur.value === values.currency)}
+
+                        // only show USD and PAB as requested
+                        menuItems={visibleCurrencyOptions}
+                        defaultSelected={visibleCurrencyOptions.find((cur) => cur.value === values.currency)}
                         onSelect={(option) => {
                           setFieldValue('currency', option.value);
                           handleCurrencyChange(option.value);

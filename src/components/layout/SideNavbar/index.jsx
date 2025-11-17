@@ -31,7 +31,7 @@ const slideVariants = {
   visible: { opacity: 1, transition: { duration: 0.5, delay: 0.4 } },
 };
 
-const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' }) => {
+const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23' */ }) => {
   const theme = useTheme();
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -78,7 +78,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
     ],
     [casinoGames?.rows]
   );
-  const classNameCoinValue = coinValue < 0 ? 'minus-value' : 'plus-value';
+  // const classNameCoinValue = coinValue < 0 ? 'minus-value' : 'plus-value';
 
   return (
     <>
@@ -117,6 +117,8 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
                   // onClick={handleSportRedirection}
                   onClick={() => handleRouteClick('/sportsbook')}
+                  // commented_sports
+                  disabled
                   sx={{
                     backgroundImage: location.pathname.includes('/sportsbook')
                       ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
@@ -168,9 +170,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                   </Box>
 
                   <Box component="li" className="list-item">
-                    <NavLink to="/sportsbook" className="nav-link casino-sports-btn">
+                    <Box
+                      className="nav-link casino-sports-btn disabled"
+                      style={{ opacity: 0.5, cursor: 'not-allowed' }}
+                    >
                       {!isSideNavbarOpen ? (
-                        <CustomTooltip placement="right" title={t('sports')}>
+                        // commented_sports
+                        <CustomTooltip placement="right" title={t('comingSoon')}>
                           <Box component="span" className="icon-box">
                             <SportsIcon />
                           </Box>
@@ -181,17 +187,19 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                         </Box>
                       )}
                       {isSideNavbarOpen ? (
-                        <motion.span
-                          initial="hidden"
-                          animate="visible"
-                          exit="hidden"
-                          variants={slideVariants}
-                          className="text"
-                        >
-                          {t('sports')}
-                        </motion.span>
+                        <CustomTooltip placement="right" title={t('comingSoon')}>
+                          <motion.span
+                            initial="hidden"
+                            animate="visible"
+                            exit="hidden"
+                            variants={slideVariants}
+                            className="text"
+                          >
+                            {t('sports')}
+                          </motion.span>
+                        </CustomTooltip>
                       ) : null}
-                    </NavLink>
+                    </Box>
                   </Box>
                 </motion.div>
               )}
@@ -217,15 +225,15 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       {t('betskiToken')}
                     </Typography>
                     <Typography variant="h6" className="subtitle-text">
-                      $0.1000{' '}
-                      <Typography component="span" className={classNameCoinValue}>
+                      Coming Soon{' '}
+                      {/* <Typography component="span" className={classNameCoinValue}>
                         {coinValue}%
-                      </Typography>
+                      </Typography> */}
                     </Typography>
                   </Box>
                 </Box>
 
-                {isSideNavbarOpen ? (
+                {/* {isSideNavbarOpen ? (
                   <motion.div
                     initial="hidden"
                     animate="visible"
@@ -236,7 +244,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                     <CustomButton>{t('buySell')}</CustomButton>
                     <CustomButton>{t('dashboard')}</CustomButton>
                   </motion.div>
-                ) : null}
+                ) : null} */}
 
                 {isSideNavbarOpen ? null : (
                   <motion.div
@@ -284,7 +292,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen, coinValue = '1.23' 
                       // onClick={() => handleRouteClick('/monthly-races')}
                       className="disabled race-wrap"
                     >
-                      <RaceSection title={t('monthlyRace')} customText="$20,000" />
+                      <RaceSection title={t('comingSoon')} customText={t('monthlyRaces')} />
                     </motion.div>
                   </CustomTooltip>
                 </>
