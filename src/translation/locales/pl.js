@@ -1128,6 +1128,7 @@ const pl = {
 
   InvalidCurrency: 'Wybrana waluta jest nieprawidłowa, proszę wybrać inną walutę!',
   BonusClaim: 'Bonus odebrany pomyślnie!',
+  VipTransferBonus: 'Bonus za transfer VIP',
 };
 
 export default pl;

@@ -1132,6 +1132,7 @@ const es = {
 
   InvalidCurrency: 'La moneda seleccionada no es válida, ¡por favor seleccione otra moneda!',
   BonusClaim: '¡Bono reclamado con éxito!',
+  VipTransferBonus: 'Bono de transferencia VIP',
 };
 
 export default es;

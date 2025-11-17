@@ -139,8 +139,7 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
           ...formattedDates,
           limit: numberOfRecords,
           page,
-          // status: transactionType !== 'all' ? transactionType : '',
-          transactionType: activeTab,
+          transactionType: transactionType !== 'all' ? transactionType : '',
         })
       );
     } else {
