@@ -679,6 +679,12 @@ const es = {
   whoCanJoinProgram: '¿Quién puede unirse al Programa de Afiliados de Betski?',
   howToJoinProgram: '¿Cómo me uno al Programa de Afiliados de Betski?',
   whatAreBenefits: '¿Cuáles son los beneficios de unirse al Programa de Afiliados de Betski?',
+  // original placeholder English descriptions removed; translations follow below
+  whatIsBetskiAffiliateProgramDescription:
+    'El Programa de Afiliados de Betski te permite ganar recompensas reales al referir nuevos jugadores a Betski.com. Cuando alguien se registra y juega en Betski.com usando tu enlace de afiliado único, recibirás una comisión basada en su actividad de juego. Es una forma sencilla de monetizar tu audiencia mientras promocionas una de las principales marcas de casino social y juego en línea.',
+  whoCanJoinProgramDescription: `Cualquier persona con una audiencia o comunidad que disfrute del juego en casinos sociales puede unirse. Ya seas creador de contenido, streamer, influencer, bloguero u organizador de comunidades, puedes convertirte en afiliado y empezar a ganar con tus referencias.\n\nSi tienes un gran número de seguidores o una audiencia de nicho, el equipo de Partners de Betski incluso puede negociar un acuerdo personalizado adaptado a tu alcance y rendimiento.`,
+  howToJoinProgramDescription: `Unirse es sencillo:\n\n1. Regístrate en el programa de afiliados en Betski.com.\n\n2. Crea una campaña en tu panel de afiliado — esto generará tu enlace de referencia único.\n\n3. Comparte tu enlace donde quieras (redes sociales, correo, sitio web, etc.).\n\nGana comisiones cada vez que los jugadores que refieras se registren y jueguen usando tu enlace.\nPuedes gestionar múltiples campañas, hacer seguimiento de la actividad de tus referidos y reclamar tus ganancias de afiliado directamente desde tu panel.`,
+  whatAreBenefitsDescription: `Los afiliados disfrutan de una amplia gama de beneficios, que incluyen:\n\n• Altas tasas de comisión: Gana por defecto un 10% del margen de la casa sobre todo el juego generado por tus referidos.\n\n• Ganancias de por vida: Sigue ganando comisiones mientras tus referidos permanezcan activos.\n\n• Pagos instantáneos: Reclama tus comisiones al instante—sin periodos de espera ni requisitos de apuesta.\n\n• Seguimiento del rendimiento: Accede a analíticas detalladas sobre registros, depósitos, apuestas y comisiones.\n\n• Materiales de marketing: Utiliza banners creativos, herramientas y recursos de incorporación para promover tus campañas.\n\n• Acuerdos personalizados: Obtén oportunidades de asociación a medida si tienes una audiencia grande o muy comprometida.\n\n• Referidos comprometidos: Tus jugadores disfrutan de promociones personalizadas, desafíos y bonos para mantenerlos activos.`,
 
   // Earnings Content
   totalClaimed: 'Total reclamado',
@@ -1132,6 +1138,7 @@ const es = {
 
   InvalidCurrency: 'La moneda seleccionada no es válida, ¡por favor seleccione otra moneda!',
   BonusClaim: '¡Bono reclamado con éxito!',
+  VipTransferBonus: 'Bono de transferencia VIP',
 };
 
 export default es;

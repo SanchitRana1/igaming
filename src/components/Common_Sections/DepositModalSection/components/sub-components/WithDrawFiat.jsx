@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,12 +28,17 @@ const WithDrawFiat = () => {
     paymentURL,
   } = useFiatWithdraw();
 
+  const visibleCurrencyOptions = useMemo(
+    () => (currencyOptions || []).filter((cur) => ['USD', 'PAB'].includes(cur.value)),
+    [currencyOptions]
+  );
+
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
   const { isProfileComplete, emailVerified } = userData || {};
 
   useEffect(() => {
-    dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD' }));
+    dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD', type: 'withdraw' }));
   }, [dispatch, selectedCurrency]);
 
   const initialValues = {
@@ -85,8 +90,8 @@ const WithDrawFiat = () => {
                       </Typography>
                       <CurrencyDropdown
                         btnText={t('SelectCurrency')}
-                        menuItems={currencyOptions}
-                        defaultSelected={currencyOptions.find((cur) => cur.value === values.currency)}
+                        menuItems={visibleCurrencyOptions}
+                        defaultSelected={visibleCurrencyOptions.find((cur) => cur.value === values.currency)}
                         onSelect={(option) => {
                           setFieldValue('currency', option.value);
                           handleCurrencyChange(option.value);

@@ -1,9 +1,10 @@
 import React from 'react';
 import UploadIcon from '../../../assets/icons/Upload';
 import UploadCircleIcon from '../../../assets/icons/Upload-Circle';
+import { translateLanguage } from '../../../translation';
 
 const imgPath = '/assets/images/stock-images/';
-
+const t = translateLanguage;
 const transactionsPageTabsTextContent = {
   transactionsTableContent: {
     depositContent: [
@@ -147,47 +148,47 @@ export default transactionsPageTabsTextContent;
 export const bonusOptionList = [
   {
     value: 'all',
-    label: 'All',
+    label: t('all'),
   },
-  {
-    value: 19,
-    label: 'Joining Bonus',
-  },
-  {
-    value: 12,
-    label: 'Deposit Bonus',
-  },
+  // {
+  //   value: 19,
+  //   label: 'Joining Bonus',
+  // },
+  // {
+  //   value: 12,
+  //   label: 'Deposit Bonus',
+  // },
   {
     value: 20,
-    label: 'VIP Level-Up Bonus',
+    label: t('levelUpBonus'),
   },
   {
     value: 21,
-    label: 'VIP Tier Up Bonus',
+    label: t('tierUpBonus'),
   },
   {
-    value: 23,
-    label: 'Commission Deposit',
+    value: 22,
+    label: t('VipTransferBonus'),
   },
   {
     value: 24,
-    label: 'Daily Bonus',
+    label: t('dailyBonus'),
   },
   {
     value: 25,
-    label: 'Weekly Bonus',
+    label: t('weeklyBonus'),
   },
   {
     value: 26,
-    label: 'Monthly Bonus',
+    label: t('monthlyBonus'),
   },
   {
     value: 27,
-    label: 'Daily Calendar Bonus',
+    label: t('dailyCalendarBonus'),
   },
   {
     value: 28,
-    label: 'Instant Bonus',
+    label: t('instantRakeback'),
   },
 ];
 
@@ -219,10 +220,10 @@ export const depositOptionList = [
     value: 'all',
     label: 'All',
   },
-  {
-    value: 'waiting',
-    label: 'Waiting',
-  },
+  // {
+  //   value: 'waiting',
+  //   label: 'Waiting',
+  // },
   {
     value: 'success',
     label: 'Success',

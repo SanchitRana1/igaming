@@ -1,5 +1,7 @@
 import { call, put, select, takeEvery } from 'redux-saga/effects';
 
+import { isMobile } from 'react-device-detect';
+import i18next from 'i18next';
 import {
   placeBetStart,
   placeBetSuccess,
@@ -56,7 +58,13 @@ function* betslipWorker() {
       yield put(placeBetFailure());
       return;
     }
-    const data = yield placeBetService({ ...formattedData, forLive, ipAddress: ip });
+    const data = yield placeBetService({
+      ...formattedData,
+      forLive,
+      ipAddress: ip,
+      deviceType: isMobile ? 'mobile' : 'desktop',
+      lang: i18next?.language,
+    });
     if (data?.placed) {
       // notify('SUCCESS', 'Bet placed successfully', 'top-right');
       yield put(placeBetSuccess());

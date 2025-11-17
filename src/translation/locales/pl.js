@@ -677,6 +677,11 @@ const pl = {
   whoCanJoinProgram: 'Kto może dołączyć do Programu Partnerskiego Betski?',
   howToJoinProgram: 'Jak dołączyć do Programu Partnerskiego Betski?',
   whatAreBenefits: 'Jakie są korzyści z dołączenia do Programu Partnerskiego Betski?',
+  whatIsBetskiAffiliateProgramDescription:
+    'Program partnerski Betski pozwala zarabiać rzeczywiste nagrody, polecając nowych graczy na Betski.com. Gdy ktoś zarejestruje się i będzie grał na Betski.com korzystając z twojego unikalnego linku partnerskiego, otrzymasz prowizję opartą na jego aktywności w grach. To prosty sposób na monetyzację twojej publiczności, promując jedną z wiodących marek kasyn społecznościowych i gier online.',
+  whoCanJoinProgramDescription: `Każdy, kto ma publiczność lub społeczność zainteresowaną grami w kasynie społecznościowym, może dołączyć. Niezależnie od tego, czy jesteś twórcą treści, streamerem, influencerem, blogerem czy organizatorem społeczności, możesz zostać partnerem i zacząć zarabiać na swoich poleceniach.\n\nJeśli masz dużą liczbę obserwujących lub niszową publiczność, zespół partnerski Betski może nawet ustalić spersonalizowaną umowę dostosowaną do twojego zasięgu i wyników.`,
+  howToJoinProgramDescription: `Dołączenie jest proste:\n\n1. Zarejestruj się w programie partnerskim na Betski.com.\n\n2. Utwórz kampanię w panelu partnerskim — to wygeneruje twój unikalny link polecający.\n\n3. Udostępnij swój link gdzie chcesz (media społecznościowe, e-mail, strona internetowa itp.).\n\nZarabiaj prowizje za każdym razem, gdy poleceni przez ciebie gracze zarejestrują się i będą grać korzystając z twojego linku.\nMożesz zarządzać wieloma kampaniami, śledzić aktywność poleconych i wypłacać swoje zarobki partnerskie bezpośrednio z panelu.`,
+  whatAreBenefitsDescription: `Partnerzy korzystają z szerokiego wachlarza korzyści, w tym:\n\n• Wysokie stawki prowizji: Zarabiaj domyślnie 10% przewagi kasyna od wszystkich gier generowanych przez twoich poleconych.\n\n• Dochody na całe życie: Kontynuuj zarabianie prowizji tak długo, jak twoi poleceni pozostaną aktywni.\n\n• Natychmiastowe wypłaty: Wypłacaj swoje prowizje natychmiast — bez okresów oczekiwania ani wymagań obrotu.\n\n• Śledzenie wyników: Uzyskaj szczegółowe analizy rejestracji, depozytów, zakładów i prowizji.\n\n• Materiały marketingowe: Korzystaj z kreatywnych banerów, narzędzi i materiałów onboardingowych do promowania kampanii.\n\n• Spersonalizowane umowy: Uzyskaj dostosowane możliwości partnerstwa, jeśli masz dużą lub zaangażowaną publiczność.\n\n• Zaangażowani poleceni: Twoi gracze otrzymują spersonalizowane promocje, wyzwania i bonusy, które utrzymują ich aktywność.`,
 
   // Earnings Content
   totalClaimed: 'Łącznie odebrano',
@@ -1128,6 +1133,7 @@ const pl = {
 
   InvalidCurrency: 'Wybrana waluta jest nieprawidłowa, proszę wybrać inną walutę!',
   BonusClaim: 'Bonus odebrany pomyślnie!',
+  VipTransferBonus: 'Bonus za transfer VIP',
 };
 
 export default pl;

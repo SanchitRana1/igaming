@@ -10,6 +10,7 @@ import clpIcon from '../../../../../public/assets/images/svg-images/CLP.svg';
 import mxnIcon from '../../../../../public/assets/images/svg-images/MXN.svg';
 import penIcon from '../../../../../public/assets/images/svg-images/PERU.svg';
 import pabIcon from '../../../../../public/assets/images/stock-images/PAB.webp';
+import bankingTransferIcon from '../../../../../public/assets/images/stock-images/bank-transfer.webp';
 import ecuIcon from '../../../../../public/assets/images/stock-images/ECU.webp';
 import internationalPaymentsIcon from '../../../../../public/assets/images/stock-images/international-payments.webp';
 
@@ -96,17 +97,32 @@ const useFiatWithdraw = () => {
 
         if (!supportsCurrency) return false;
         const name = (solution?.name || '')?.toLowerCase() || '';
+        const id = solution?.id || '';
+        // return !name.includes('monetix') || id === "c52309d4-6039-4144-af11-671a73e3f31d";
 
         if (selectedCurrency === 'ECU') {
           const isGlobal = name.includes('globalprocessing') || name.includes('global');
           const isSfpEcuCrd = name.includes('sfp-ecu-crd');
           if (isGlobal || isSfpEcuCrd) return false;
 
-          return name.includes('monetix') || name.includes('ecu');
+          return name.includes('monetix') || id === 'c52309d4-6039-4144-af11-671a73e3f31d' || name.includes('ecu');
         }
 
-        return name.includes('monetix');
+        return name.includes('monetix') || id === 'c52309d4-6039-4144-af11-671a73e3f31d';
       });
+      if (selectedCurrency === 'PAB') {
+        const usdCurrency = currencyPayloadMap.PAB || 'USD';
+        const bankTransferOption = {
+          id: 'bank-transfer-pab',
+          name: 'Bank Transfer',
+          logo: bankingTransferIcon,
+          supported_currencies: [usdCurrency],
+          // no redirectUrl: CurrencyAccordion click handler will intercept this id and open support chat
+        };
+        // If backend didn't include it, append so UI shows the option
+        if (!filtered.find((s) => s.id === bankTransferOption.id)) filtered.push(bankTransferOption);
+      }
+
       return filtered;
     }
 

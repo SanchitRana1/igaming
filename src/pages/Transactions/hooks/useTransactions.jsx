@@ -21,7 +21,8 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
   const linkTabs = [
     { label: 'Deposit', value: 3 },
     { label: 'Withdraw', value: 4 },
-    { label: 'SportsBook', value: 0 },
+    // commented_sports
+    // { label: 'SportsBook', value: 0 },
     { label: 'Casino', value: 'casino' },
     { label: 'Bonus', value: 23 },
   ];
@@ -139,8 +140,7 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
           ...formattedDates,
           limit: numberOfRecords,
           page,
-          // status: transactionType !== 'all' ? transactionType : '',
-          transactionType: activeTab,
+          transactionType: transactionType !== 'all' ? transactionType : '',
         })
       );
     } else {

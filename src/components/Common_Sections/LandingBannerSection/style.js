@@ -59,6 +59,20 @@ const LandingBannerWrapper = styled(Box)(({ theme }) => ({
             cursor: 'pointer',
             transition: '200ms all ease-in-out',
             animation: 'float 4000ms ease-in-out infinite',
+            // commented_sports
+            '&.disabled': {
+              // keep pointer events enabled so tooltip hover still works,
+              // but we remove the onClick handler in the component to prevent navigation
+              cursor: 'default',
+              opacity: 0.55,
+              pointerEvents: 'auto',
+              animation: 'none',
+              transform: 'none',
+
+              '&:hover': {
+                transform: 'none',
+              },
+            },
 
             '&:nth-child(odd)': {
               background: `linear-gradient(${theme.palette.primary.main}, transparent)`,

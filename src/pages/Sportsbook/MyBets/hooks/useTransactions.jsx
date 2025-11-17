@@ -20,7 +20,8 @@ const useTransactions = () => {
 
   const linkTabs = [
     { label: t('casino'), value: 1 },
-    { label: t('sports'), value: 2 },
+    // commented_sports
+    // { label: t('sports'), value: 2 },
   ];
   const filterOption = [
     { title: t('active'), value: BET_FILTER.IN_GAME },

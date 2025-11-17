@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-import BonusDropdown from '../child-components/BonusDropdown';
+// import BonusDropdown from '../child-components/BonusDropdown';
 import CustomChip from '../../../../Common_UI/CustomChip/CustomChip';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CopyIcon from '../../../../../assets/icons/Copy';
@@ -35,13 +35,13 @@ const DepositCrypto = ({ handleClose }) => {
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
-    generateDepositAddress,
-    userData,
+    // generateDepositAddress,
+    // userData,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
 
-  const isNewUser = !!userData?.newUser;
-  const referredCode = userData?.referId;
-  const showPromocode = referredCode == null;
+  // const isNewUser = !!userData?.newUser;
+  // const referredCode = userData?.referId;
+  // const showPromocode = referredCode == null;
   const depositInitialValues = {
     // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',
@@ -205,37 +205,39 @@ const DepositCrypto = ({ handleClose }) => {
                   </Grid>
                 )}
 
-                <Grid item us={12}>
-                  <Box className="bonus-dropdown-box">
-                    <Typography component="label" className="label-text">
-                      {t('ChooseYourBonus')}
-                      <Typography component="span" className="input-sub-label-text">
-                        {t('MinDeposit')}: 10.00 USDT
+                {/* {isNewUser && (
+                  <Grid item us={12}>
+                    <Box className="bonus-dropdown-box">
+                      <Typography component="label" className="label-text">
+                        {t('ChooseYourBonus')}
+                        <Typography component="span" className="input-sub-label-text">
+                          {t('MinDeposit')}: 10.00 USDT
+                        </Typography>
                       </Typography>
-                    </Typography>
 
-                    <BonusDropdown
-                      btnText={t('SelectBonus')}
-                      menuItems={currencyOptions}
-                      defaultSelected={null}
-                      onSelect={() => {
-                        // Handle bonus selection - this should not call handleCurrency
-                        // TODO: Implement proper bonus handling logic here
-                        // For now, we'll just prevent the duplicate currency API call
-                      }}
-                      isNewUser={isNewUser}
-                      showPromocode={showPromocode}
-                      onApplyBonus={(bonusType, code) =>
-                        generateDepositAddress({
-                          mainCurrency: values?.currencyCode,
-                          currencyCode: values?.networkCode || values?.currencyCode,
-                          bonusType,
-                          code,
-                        })
-                      }
-                    />
-                  </Box>
-                </Grid>
+                      <BonusDropdown
+                        btnText={t('SelectBonus')}
+                        menuItems={currencyOptions}
+                        defaultSelected={null}
+                        onSelect={() => {
+                          // Handle bonus selection - this should not call handleCurrency
+                          // TODO: Implement proper bonus handling logic here
+                          // For now, we'll just prevent the duplicate currency API call
+                        }}
+                        isNewUser={isNewUser}
+                        showPromocode={showPromocode}
+                        onApplyBonus={(bonusType, code) =>
+                          generateDepositAddress({
+                            mainCurrency: values?.currencyCode,
+                            currencyCode: values?.networkCode || values?.currencyCode,
+                            bonusType,
+                            code,
+                          })
+                        }
+                      />
+                    </Box>
+                  </Grid>
+                )} */}
 
                 {/* <Grid item us={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
