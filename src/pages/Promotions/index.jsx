@@ -36,7 +36,8 @@ const PromotionsSection = () => {
   const tabs = [
     { label: 'All', value: 0 },
     { label: 'Casino', value: 1 },
-    { label: 'Sports', value: 2 },
+    // commented_sports
+    // { label: 'Sports', value: 2 },
   ];
 
   const tabPanels = [

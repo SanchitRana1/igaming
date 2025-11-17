@@ -62,22 +62,69 @@ const Footer = () => {
                     {section.category}
                   </Typography>
                   <Box className="footer-nav-link-box">
-                    {section.items.map((link, index) => (
-                      <NavLink
-                        key={`footer-navigation-${link.id}-${index}`}
-                        to={`/cms/${link.slug}`}
-                        className="link-text"
-                        target={link.external ? '_blank' : '_self'}
-                        rel={link.external ? 'noopener noreferrer' : ''}
-                      >
-                        {link.footerDisplay && link.title}
-                        {link.externalIcon && (
-                          <Box component="span" className="icon-box">
-                            {link.externalIcon}
+                    {section.items.map((link, index) => {
+                      // If this is the Live Support CMS entry, open Intercom instead of navigating
+                      const slug = link?.slug?.toString?.() || '';
+                      const title = link?.title || '';
+                      const isLiveSupport = slug === 'live-support' || title.toLowerCase().includes('live support');
+
+                      if (isLiveSupport) {
+                        return (
+                          <Box
+                            key={`footer-navigation-${link.id}-${index}`}
+                            component="span"
+                            className="link-text"
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => {
+                              try {
+                                if (typeof window !== 'undefined' && typeof window.Intercom === 'function') {
+                                  window.Intercom('show');
+                                }
+                              } catch (err) {
+                                // swallow
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                try {
+                                  if (typeof window !== 'undefined' && typeof window.Intercom === 'function') {
+                                    window.Intercom('show');
+                                  }
+                                } catch (err) {
+                                  // swallow
+                                }
+                              }
+                            }}
+                          >
+                            {link.footerDisplay && link.title}
+                            {link.externalIcon && (
+                              <Box component="span" className="icon-box">
+                                {link.externalIcon}
+                              </Box>
+                            )}
                           </Box>
-                        )}
-                      </NavLink>
-                    ))}
+                        );
+                      }
+
+                      return (
+                        <NavLink
+                          key={`footer-navigation-${link.id}-${index}`}
+                          to={link.contentType === 'link' ? link.content : `/cms/${link.slug}`}
+                          className="link-text"
+                          target={link.external ? '_blank' : '_self'}
+                          rel={link.external ? 'noopener noreferrer' : ''}
+                        >
+                          {link.footerDisplay && link.title}
+                          {link.externalIcon && (
+                            <Box component="span" className="icon-box">
+                              {link.externalIcon}
+                            </Box>
+                          )}
+                        </NavLink>
+                      );
+                    })}
                   </Box>
                 </Box>
               ))}

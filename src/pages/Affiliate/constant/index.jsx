@@ -116,13 +116,26 @@ const getAffiliatePageTextContent = (affiliateDetails = null, earnings = null) =
     faqTextContent: {
       headingText: t('faqAffiliate'),
       faqAccordionData: [
-        { id: 'panel1', title: t('whatIsBetskiAffiliateProgram'), content: 'Content for Accordion 1' },
-        { id: 'panel2', title: t('whoCanJoinProgram'), content: 'Content for Accordion 2' },
-        { id: 'panel3', title: t('howToJoinProgram'), content: 'Content for Accordion 3' },
+        {
+          id: 'panel1',
+          title: t('whatIsBetskiAffiliateProgram'),
+          content: t('whatIsBetskiAffiliateProgramDescription'),
+        },
+        {
+          id: 'panel2',
+          title: t('whoCanJoinProgram'),
+          content: t('whoCanJoinProgramDescription'),
+        },
+
+        {
+          id: 'panel3',
+          title: t('howToJoinProgram'),
+          content: t('howToJoinProgramDescription'),
+        },
         {
           id: 'panel4',
           title: t('whatAreBenefits'),
-          content: 'Content for Accordion 4',
+          content: t('whatAreBenefitsDescription'),
         },
       ],
     },

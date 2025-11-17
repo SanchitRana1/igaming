@@ -102,21 +102,22 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
           transition: '200ms all ease-in-out',
         },
 
-        // '&:hover': {
-        //   '.icon-box': {
-        //     svg: {
-        //       fill: theme.palette.secondary.main,
-        //     },
+        '&:hover': {
+          '.icon-box': {
+            svg: {
+              fill: theme.palette.secondary.main,
+            },
 
-        //     img: {
-        //       filter: 'brightness(0) saturate(100%) invert(96%) sepia(6%) saturate(2756%) hue-rotate(66deg) brightness(97%) contrast(81%)',
-        //     },
-        //   },
+            img: {
+              filter:
+                'brightness(0) saturate(100%) invert(96%) sepia(6%) saturate(2756%) hue-rotate(66deg) brightness(97%) contrast(81%)',
+            },
+          },
 
-        //   '.heading-text': {
-        //     color: theme.palette.secondary.main,
-        //   },
-        // },
+          '.heading-text': {
+            color: theme.palette.secondary.main,
+          },
+        },
       },
 
       '.heading-btn-box': {
