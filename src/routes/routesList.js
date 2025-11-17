@@ -212,12 +212,12 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  // {
-  //   path: SPORT_ROUTES.SPORTSBOOK_HOME,
-  //   component: SportBookHome,
-  //   showHeader: true,
-  //   showFooter: true,
-  // },
+  {
+    path: SPORT_ROUTES.SPORTSBOOK_HOME,
+    component: SportBookHome,
+    showHeader: true,
+    showFooter: true,
+  },
   {
     // path: SPORT_ROUTES.SPORTSBOOK_MARKETS,
     // component: SportsbookMarkets,

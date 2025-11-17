@@ -22,7 +22,7 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
     { label: 'Deposit', value: 3 },
     { label: 'Withdraw', value: 4 },
     // commented_sports
-    // { label: 'SportsBook', value: 0 },
+    { label: 'SportsBook', value: 0 },
     { label: 'Casino', value: 'casino' },
     { label: 'Bonus', value: 23 },
   ];

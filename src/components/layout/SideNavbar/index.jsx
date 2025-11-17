@@ -118,7 +118,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                   // onClick={handleSportRedirection}
                   onClick={() => handleRouteClick('/sportsbook')}
                   // commented_sports
-                  disabled
+                  // disabled
                   sx={{
                     backgroundImage: location.pathname.includes('/sportsbook')
                       ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'

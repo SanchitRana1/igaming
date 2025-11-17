@@ -1,7 +1,12 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { Box, Typography, useTheme, Tooltip } from '@mui/material';
+import {
+  Box,
+  Typography,
+  useTheme,
+  // Tooltip
+} from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -36,7 +41,7 @@ const LandingBannerSection = (props) => {
     sportsIcon,
     sportsText,
     // commented_sports
-    sportsDisabled = true,
+    // sportsDisabled = true,
   } = props;
 
   return (
@@ -100,7 +105,7 @@ const LandingBannerSection = (props) => {
                 </Box>
               </Box>
 
-              {/* Sports Card */}
+              {/* Sports Card
               {sportsDisabled ? (
                 <Tooltip title="Coming Soon" arrow>
                   <span>
@@ -117,19 +122,19 @@ const LandingBannerSection = (props) => {
                     </Box>
                   </span>
                 </Tooltip>
-              ) : (
-                <Box className="card" onClick={() => navigate('/sportsbook')}>
-                  <Box className="img-box">
-                    <img src={imgSrcSports} alt="Sports" />
-                  </Box>
-                  <Box className="card-text-box">
-                    {sportsIcon}
-                    <Typography component="span" className="text">
-                      {sportsText}
-                    </Typography>
-                  </Box>
+              ) : ( */}
+              <Box className="card" onClick={() => navigate('/sportsbook')}>
+                <Box className="img-box">
+                  <img src={imgSrcSports} alt="Sports" />
                 </Box>
-              )}
+                <Box className="card-text-box">
+                  {sportsIcon}
+                  <Typography component="span" className="text">
+                    {sportsText}
+                  </Typography>
+                </Box>
+              </Box>
+              {/* )} */}
             </Box>
           </Box>
         </Box>

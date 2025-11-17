@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-// import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import LandingBannerSection from '@component/Common_Sections/LandingBannerSection';
 // import VIPSection from '@component/Common_Sections/VIPSection';
@@ -19,24 +19,21 @@ import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
 import { getQueryParam } from '../../helpers/helper';
 import { getCasinoGamesStart } from '../../redux-saga/casino/allGames/allGames.redux';
 import GamesSliderSection from '../../components/Common_Sections/GamesSliderSection';
-// import SportsbookGamesSliderSection from '../Sportsbook/Home/components/GamesSliderSection';
+import SportsbookGamesSliderSection from '../Sportsbook/Home/components/GamesSliderSection';
 // import SportsSliderSection from '../../components/Common_Sections/SportsSliderSection';
 // import LiveIcon from '../../assets/icons/Live';
 import LandingWrapper from './style';
 // import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
 import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
-import {
-  // setSelectedSport,
-  getSportsStart,
-} from '../../redux-saga/sportsbook/sport/sport.redux';
-// import sportsbookPageTabsTextContent from '../Sportsbook/Home/components/GamesTabContent/constant';
-// import CustomGameCard from '../../components/Common_UI/CustomGameCard';
-// import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
+import { setSelectedSport, getSportsStart } from '../../redux-saga/sportsbook/sport/sport.redux';
+import sportsbookPageTabsTextContent from '../Sportsbook/Home/components/GamesTabContent/constant';
+import CustomGameCard from '../../components/Common_UI/CustomGameCard';
+import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
 
 const Landing = () => {
   const { t } = useTranslation();
-  // const navigate = useNavigate();
-  // const location = useLocation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const landingPageContent = landingPageTextContent(t);
   const {
     landingBannerContent,
@@ -63,31 +60,31 @@ const Landing = () => {
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   // commented_sports
 
-  // const { sports, loading: sportsLoading } = useSelector((state) => state.sportsbook.sport);
-  // const onSelectedSports = (info) => {
-  //   if (location.pathname !== '/sportsbook') {
-  //     location.pathname = '/sportsbook';
-  //   }
-  //   const selectedSport = sports?.find((sport) => sport.sportId === info?.sportId);
+  const { sports, loading: sportsLoading } = useSelector((state) => state.sportsbook.sport);
+  const onSelectedSports = (info) => {
+    if (location.pathname !== '/sportsbook') {
+      location.pathname = '/sportsbook';
+    }
+    const selectedSport = sports?.find((sport) => sport.sportId === info?.sportId);
 
-  //   if (selectedSport) {
-  //     dispatch(setSelectedSport({ selectedSport: selectedSport.sportId }));
-  //     navigate(`/sportsbook/${selectedSport.sportId}`);
-  //   }
-  // };
+    if (selectedSport) {
+      dispatch(setSelectedSport({ selectedSport: selectedSport.sportId }));
+      navigate(`/sportsbook/${selectedSport.sportId}`);
+    }
+  };
 
-  // const topSport =
-  //   sports?.map((sport, index) => ({
-  //     id: sport.sportId,
-  //     gameCardContent: (
-  //       <CustomGameCard
-  //         gameImgSrc={sport?.imageUrl || '../../../public/assets/images/stock-images/default-game-img.webp'}
-  //         gameRankNumber={index + 1}
-  //         game={sport}
-  //         onGamePlayRedirect={onSelectedSports}
-  //       />
-  //     ),
-  //   })) || [];
+  const topSport =
+    sports?.map((sport, index) => ({
+      id: sport.sportId,
+      gameCardContent: (
+        <CustomGameCard
+          gameImgSrc={sport?.imageUrl || '../../../public/assets/images/stock-images/default-game-img.webp'}
+          gameRankNumber={index + 1}
+          game={sport}
+          onGamePlayRedirect={onSelectedSports}
+        />
+      ),
+    })) || [];
   useEffect(() => {
     if ((btag || cxd) && !isLoggedIn) openSignUpPopup();
     if (isLoggedIn) {
@@ -201,14 +198,14 @@ const Landing = () => {
               sports={landingPageTextContent.sportsMockData}
             /> */}
 
-            {/* {!sportsLoading ? (
+            {!sportsLoading ? (
               <SportsbookGamesSliderSection
                 {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
                 gamesSlider={topSport}
               />
             ) : (
               <ThreeDotLoader />
-            )} */}
+            )}
 
             <TransferVIPStatusSection />
 
