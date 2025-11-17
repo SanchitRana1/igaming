@@ -7,7 +7,7 @@ import TwitterXIcon from '@assets/icons/Twitter-X';
 import TelegramIcon from '@assets/icons/Telegram';
 import DiscordIcon from '@assets/icons/Discord';
 // import brandLogo from '@stock-images/brand-logo.webp';
-import brandLogo from '@stock-images/brand-logo-white.webp';
+import brandLogo from '@stock-images/brand-logo-white-1.webp';
 
 const footerTextContent = {
   footerLinksContent: [
@@ -77,7 +77,7 @@ const footerTextContent = {
     // { socialIcon: <FacebookIcon />, href: '#', external: true },
     // { socialIcon: <LinkedinIcon />, href: '#', external: true },
     { socialIcon: <InstagramIcon />, href: 'http://www.instagram.com/betski', external: true },
-    { socialIcon: <TwitterXIcon />, href: 'https://x.com/betskicom', external: true },
+    { socialIcon: <TwitterXIcon />, href: 'https://x.com/Betski', external: true },
     { socialIcon: <TelegramIcon />, href: 'https://t.me/betski', external: true },
     { socialIcon: <DiscordIcon />, href: 'https://discord.gg/bm4xtMEzBV', external: true },
   ],
