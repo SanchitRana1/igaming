@@ -7,10 +7,8 @@ import Market from './Market';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
-import { getParsedJson } from '../../../../helpers/sportsBookHelper';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
-
-// const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
+import { getParsedJson } from '../../../../helpers/sportsBookHelper';
 
 const Markets = ({
   betStatus,
@@ -27,8 +25,11 @@ const Markets = ({
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
 
-  /** ✅ Separate player markets and normal markets */
-  const playerMarketsMap = {};
+  /** ------------------------------------------------------
+   *  TEAM → PLAYER → MARKETS (TEAM FROM OUTCOME)
+   * ------------------------------------------------------ */
+
+  const teamMap = {}; // teamName → playerMap
   const normalMarkets = [];
 
   marketIds?.forEach((marketId) => {
@@ -36,61 +37,85 @@ const Markets = ({
     if (!market) return;
 
     const specifier = getParsedJson(market?.matchMarket?.specifier);
-    const isPlayerMarket = Array.isArray(specifier)
-      ? specifier.some((s) => s.name === 'player' && s.type === 'string')
-      : false;
 
-    if (isPlayerMarket) {
-      // get player ID from specialBetValue
-      const firstOutcome = market?.outcome?.[0];
-      if (!firstOutcome?.specialBetValue) return;
+    const isPlayerMarket =
+      Array.isArray(specifier) && specifier.some((s) => s.name === 'player' && s.type === 'string');
 
-      const playerPart = firstOutcome?.specialBetValue?.split('|').find((v) => v.includes('player='));
-      if (!playerPart) return;
+    const firstOutcome = market?.outcome?.[0];
 
-      const playerId = playerPart?.split('=')[1];
+    if (isPlayerMarket && firstOutcome) {
+      /** TEAM — NOW EXTRACTED FROM OUTCOME */
+      const teamName = firstOutcome.team || 'Unknown Team';
 
-      if (!playerMarketsMap[playerId]) {
-        playerMarketsMap[playerId] = [];
+      /** PLAYER NAME FROM specialBetValue */
+      let playerName = 'Unknown Player';
+      if (firstOutcome.specialBetValue) {
+        const values = Object.fromEntries(firstOutcome.specialBetValue.split('|').map((v) => v.split('=')));
+        playerName = values.player || 'Unknown Player';
       }
-      playerMarketsMap[playerId].push(market);
+
+      if (!teamMap[teamName]) teamMap[teamName] = {};
+      if (!teamMap[teamName][playerName]) teamMap[teamName][playerName] = [];
+
+      const clonedMarket = {
+        ...market,
+        outcome: market.outcome.map((o) => ({ ...o })),
+      };
+
+      teamMap[teamName][playerName].push(clonedMarket);
     } else {
-      normalMarkets.push(market);
+      normalMarkets.push({
+        ...market,
+        outcome: market.outcome?.map((o) => ({ ...o })) || [],
+      });
     }
   });
 
-  /** ✅ Render one Market component */
+  /** ------------------------------------------------------
+   *  Market Renderer
+   * ------------------------------------------------------ */
   const renderMarkets = (marketsArr) =>
     marketsArr
-      .filter((m) => m?.outcome?.length > 0)
-      .map((market) => {
-        const isMarketActive = market?.status === 'active';
-        return (
-          <Market
-            key={market.matchMarketId}
-            market={market}
-            isMarketActive={isMarketActive}
-            isLive={isLive}
-            betStatus={betStatus}
-            providerMatchId={providerMatchId}
-            matchDetails={matchDetails}
-          />
-        );
-      });
+      ?.filter((m) => m?.outcome?.length)
+      .map((market) => (
+        <Market
+          key={market.matchMarketId}
+          market={market}
+          isMarketActive={market?.status === 'active'}
+          isLive={isLive}
+          betStatus={betStatus}
+          providerMatchId={providerMatchId}
+          matchDetails={matchDetails}
+        />
+      ));
 
-  /** ✅ Render player accordions */
-  const renderPlayerAccordions = () => {
-    const playerIds = Object.keys(playerMarketsMap);
-    if (!playerIds.length) return null;
+  /** ------------------------------------------------------
+   *  TEAM → PLAYER ACCORDIONS
+   * ------------------------------------------------------ */
+  const renderTeamAccordions = () => {
+    const teams = Object.keys(teamMap);
+    if (!teams.length) return null;
 
-    return playerIds.map((playerId) => (
-      <CustomAccordion
-        key={playerId}
-        panelId={playerId}
-        titleText={playerId}
-        accordionContent={renderMarkets(playerMarketsMap[playerId])}
-      />
-    ));
+    return teams.map((teamName) => {
+      const playerMap = teamMap[teamName];
+      const players = Object.keys(playerMap);
+
+      return (
+        <CustomAccordion
+          key={teamName}
+          panelId={`team-${teamName}`}
+          titleText={teamName}
+          accordionContent={players.map((playerName) => (
+            <CustomAccordion
+              key={playerName}
+              panelId={`player-${playerName}`}
+              titleText={playerName}
+              accordionContent={renderMarkets(playerMap[playerName])}
+            />
+          ))}
+        />
+      );
+    });
   };
 
   if (marketLoading) {
@@ -105,17 +130,18 @@ const Markets = ({
     return <DataNotFound label={t('comingSoon')} />;
   }
 
-  const playerAccordions = renderPlayerAccordions();
+  const teamAccordions = renderTeamAccordions();
   const normalMarketComponents = renderMarkets(normalMarkets);
 
-  if (!playerAccordions && normalMarketComponents.length === 0) {
+  if (!teamAccordions && !normalMarketComponents.length) {
     return <DataNotFound label={t('noMarketFound')} />;
   }
 
   return (
     <>
-      {playerAccordions}
+      {teamAccordions}
       {normalMarketComponents}
+
       {showLoadMore && (
         <Box display="flex" justifyContent="center" mt={2}>
           <CustomButton buttonType="tertiary" onClick={onLoadMore} disabled={isLoadingMoreMarkets}>

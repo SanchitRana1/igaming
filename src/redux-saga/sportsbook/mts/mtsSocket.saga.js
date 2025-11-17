@@ -8,8 +8,9 @@ import notify from '../../../helpers/notify.helpers';
 import { notifyMtsMsg } from '../../../helpers/sportsbook-redux-saga-helper';
 
 export function connect() {
-  const manager = socketOps.getSocketPrivateManager(config.SOCKET_URL);
+  const manager = socketOps.getSocketPrivateManager(config.SOCKET.BACKEND_SOCKET_URL);
   const socket = manager.socket('/private');
+  console.log('MTS SOCKET CONNECTED', socket?.connected);
   return socket;
 }
 
@@ -18,9 +19,13 @@ function subscribe(socket, userId) {
     const handler = (data) => {
       try {
         if (data) {
+          // eslint-disable-next-line no-debugger
+          console.log('MTS STATUS DATA', data);
           notifyMtsMsg(data);
         }
       } catch (err) {
+        console.log('MTS STATUS DATA', data);
+
         // console.log(err, 'errorrrr');
       }
     };
@@ -29,20 +34,23 @@ function subscribe(socket, userId) {
         if (data) {
           const { betSlipId, mtsStatus } = data;
           if (mtsStatus === 'rejected') {
-            notify('ERROR', `Cashout not successful, BetslipId - ${ betSlipId }`, 'top-center', { toastId: betSlipId });
+            notify('ERROR', `Cashout not successful, BetslipId - ${betSlipId}`, 'top-center', { toastId: betSlipId });
           } else {
-            notify('SUCCESS', `Cashout successful, BetslipId - ${ betSlipId }`, 'top-center', { toastId: betSlipId });
+            notify('SUCCESS', `Cashout successful, BetslipId - ${betSlipId}`, 'top-center', { toastId: betSlipId });
           }
         }
       } catch (err) {
         // console.log(err, 'errorrrr');
       }
     };
-    // socket.on(`/mtsStatus:${ userId }`, handler);
-    socket.emit(`mts_status:${ userId }`, {}, () => {});
+    console.log('MTS SUBSCRIBE SOCKET', socket);
+    socket.on(`/mtsStatus:${userId}`, handler);
+    socket.emit(`mts_status:${userId}`, {}, () => {
+      console.log('MTS ');
+    });
     socket.on(`mts_status`, handler);
 
-    socket.emit(`mts_cashout_msg:${ userId }`, {}, () => {});
+    socket.emit(`mts_cashout_msg:${userId}`, {}, () => {});
     socket.on(`mts_cashout_msg`, cashouthandler);
 
     return () => {
