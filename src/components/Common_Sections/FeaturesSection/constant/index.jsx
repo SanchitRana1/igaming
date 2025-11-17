@@ -20,25 +20,25 @@ const featuresContent = (t) => [
   {
     titleText: t('promotions'),
     btnText: t('playNow'),
-    cardImg: `${imgPath}feature-promotions.webp`,
+    cardImg: `${imgPath}new-feature-promotions.webp`,
     link: '/promotions',
   },
   {
     titleText: t('bonuses'),
     btnText: t('claimNow'),
-    cardImg: `${imgPath}feature-bonuses.webp`,
+    cardImg: `${imgPath}new-feature-bonuses.webp`,
     link: '/rewards',
   },
   {
     titleText: t('betskiLeaderboard'),
     btnText: t('earnXP'),
-    cardImg: `${imgPath}feature-races.webp`,
+    cardImg: `${imgPath}new-feature-leaderboard.webp`,
     link: '/leaderboard',
   },
   {
     titleText: t('token'),
     btnText: t('buyNow'),
-    cardImg: `${imgPath}feature-tokens.webp`,
+    cardImg: `${imgPath}new-feature-tokens.webp`,
     link: 'https://invest.betski.com',
   },
 ];

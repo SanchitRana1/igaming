@@ -3,17 +3,6 @@ const imgPath = '/assets/images/stock-images/';
 const promoBannerTextContent = {
   casinoPromoBannerContent: {
     cardContent: [
-      {
-        // labelText: 'Promo',
-        // titleText: 'Weekly Race',
-        // paraText: 'Compete in our weekly race and win big! Win a share in $50,000 Every week',
-        // textBtnText: 'Read More',
-        // btnText: 'Play Now',
-        // cardContentImg: `${imgPath}promo-casino-img-01.webp`,
-        // bannerImg: `${imgPath}casino-promo-banner-img-01.webp`,
-        bannerImg: `${imgPath}casino-promo-banner-img-003.webp`,
-        redirectUrl: '/casino/view-all/56',
-      },
       // {
       //   // labelText: 'Promo',
       //   // titleText: 'Deposit Bonus',
@@ -39,6 +28,29 @@ const promoBannerTextContent = {
         // bannerImg: `${imgPath}casino-promo-banner-img-04.webp`,
         bannerImg: `${imgPath}casino-promo-banner-img-002.webp`,
         redirectUrl: '/leaderboard',
+      },
+      {
+        // labelText: 'Promo',
+        // titleText: 'Weekly Race',
+        // paraText: 'Compete in our weekly race and win big! Win a share in $50,000 Every week',
+        // textBtnText: 'Read More',
+        // btnText: 'Play Now',
+        // cardContentImg: `${imgPath}promo-casino-img-01.webp`,
+        // bannerImg: `${imgPath}casino-promo-banner-img-01.webp`,
+        bannerImg: `${imgPath}casino-promo-banner-img-003.webp`,
+        redirectUrl: '/casino/view-all/56',
+      },
+      {
+        bannerImg: `${imgPath}casino-promo-banner-img-004.webp`,
+        redirectUrl: '/casino',
+      },
+      {
+        bannerImg: `${imgPath}casino-promo-banner-img-005.webp`,
+        redirectUrl: '/vip',
+      },
+      {
+        bannerImg: `${imgPath}casino-promo-banner-img-006.webp`,
+        redirectUrl: '/vip',
       },
     ],
   },
