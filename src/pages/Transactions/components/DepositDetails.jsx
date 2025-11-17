@@ -59,6 +59,12 @@ const DepositDetails = ({
         return t('monthlyBonus');
       case 'daily_calendar_bonus':
         return t('dailyCalendarBonus');
+      case 'level_up':
+        return t('levelUpBonus');
+      case 'tier_up':
+        return t('tierUpBonus');
+      case 'vip_transfer':
+        return t('VipTransferBonus');
       default:
         return t('dailyBonus');
     }
@@ -182,15 +188,15 @@ const DepositDetails = ({
                         {/* for tips */}
                         {transaction?.type === '7' ? (
                           <Typography color={type?.value === 3 ? 'success.light' : 'error.main'}>
-                            {Number(transaction?.amount)?.toFixed(5)}
+                            {Number(transaction?.amount)?.toFixed(8)}
                           </Typography>
                         ) : (
                           <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
                             {['FIAT_WITHDRAW', 'FIAT_DEPOSIT'].includes(transaction?.type) &&
                             transaction?.fiatEquivalent
-                              ? Number(transaction?.fiatEquivalent)?.toFixed(5)
+                              ? Number(transaction?.fiatEquivalent)?.toFixed(8)
                               : transaction?.amount
-                                ? Number(transaction?.amount)?.toFixed(5)
+                                ? Number(transaction?.amount)?.toFixed(8)
                                 : ''}
                           </Typography>
                         )}

@@ -1124,6 +1124,7 @@ const en = {
 
   InvalidCurrency: 'Selected currency is invalid, please select another currency !',
   BonusClaim: 'Bonus claimed successfully !',
+  VipTransferBonus: 'VIP Transfer Bonus',
 };
 
 export default en;
