@@ -16,6 +16,7 @@ const ClaimedBonusesTooltip = () => {
         <Typography className="list-text">{t('races')}</Typography>
         <Typography className="list-text">{t('challenges')}</Typography>
         <Typography className="list-text">{t('raffles')}</Typography>
+        <Typography className="list-text">{t('dailyCalendarBonus')}</Typography>
         {/* <Typography className="list-text">Keys</Typography> */}
       </Box>
     </ClaimedBonusesTooltipWrapper>

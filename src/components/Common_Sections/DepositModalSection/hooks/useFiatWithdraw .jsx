@@ -96,16 +96,18 @@ const useFiatWithdraw = () => {
 
         if (!supportsCurrency) return false;
         const name = (solution?.name || '')?.toLowerCase() || '';
+        const id = solution?.id || '';
+        // return !name.includes('monetix') || id === "c52309d4-6039-4144-af11-671a73e3f31d";
 
         if (selectedCurrency === 'ECU') {
           const isGlobal = name.includes('globalprocessing') || name.includes('global');
           const isSfpEcuCrd = name.includes('sfp-ecu-crd');
           if (isGlobal || isSfpEcuCrd) return false;
 
-          return name.includes('monetix') || name.includes('ecu');
+          return name.includes('monetix') || id === 'c52309d4-6039-4144-af11-671a73e3f31d' || name.includes('ecu');
         }
 
-        return name.includes('monetix');
+        return name.includes('monetix') || id === 'c52309d4-6039-4144-af11-671a73e3f31d';
       });
       return filtered;
     }

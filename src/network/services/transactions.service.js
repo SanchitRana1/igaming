@@ -56,7 +56,7 @@ export const getAvailableAmountConvetedService = (payload) =>
 export const getDepositFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    `payment/getUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}`,
+    `payment/getUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}&bonusType=${payload?.bonusType}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,
@@ -88,8 +88,9 @@ export const getwithdrawFiatService = (payload) =>
   );
 
 export const getDepositSolutionListFiatService = (payload) =>
-  axiosInstanceService(METHOD_TYPES.get, `payment/getSolutions?currencyCode=${payload?.currencyCode}`, payload, {
+  axiosInstanceService(METHOD_TYPES.get, `payment/getSolutions`, payload, {
     server: microServices.SERVICE_URL_1,
+    params: payload,
     cacheConfigs: {
       cache: true,
     },

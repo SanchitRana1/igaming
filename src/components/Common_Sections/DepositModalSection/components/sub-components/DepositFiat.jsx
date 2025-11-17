@@ -12,6 +12,7 @@ import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextFie
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import Verification from './Verification';
+import BonusDropdown from '../child-components/BonusDropdown';
 
 const currencyPayloadMap = {
   ECU: 'USD',
@@ -31,15 +32,19 @@ const DepositFiat = () => {
     setSelectedSolutionId,
     isDepositFiatLoading,
     paymentURL,
+    bonusType,
+    setBonusType,
   } = useFiatDeposit();
 
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
   const { isProfileComplete, emailVerified } = userData || {};
-
+  const isNewUser = !!userData?.newUser;
+  const referredCode = userData?.referId;
+  const showPromocode = referredCode == null;
   useEffect(() => {
     const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency || 'USD';
-    dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency }));
+    dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency, type: 'deposit' }));
   }, [dispatch, selectedCurrency]);
 
   const initialValues = {
@@ -53,6 +58,7 @@ const DepositFiat = () => {
       currencyCode: values.currency,
       amount: values.amount,
       solutionId: selectedSolutionId,
+      bonusType,
     };
     handleFiatDeposit(payload);
   };
@@ -104,6 +110,34 @@ const DepositFiat = () => {
                       )}
                     </Box>
                   </Grid>
+                  {isNewUser && (
+                    <Grid item us={12}>
+                      <Box className="bonus-dropdown-box">
+                        <Typography component="label" className="label-text">
+                          {t('ChooseYourBonus')}
+                          <Typography component="span" className="input-sub-label-text">
+                            {t('MinDeposit')}: 10.00 USDT
+                          </Typography>
+                        </Typography>
+
+                        <BonusDropdown
+                          btnText={t('SelectBonus')}
+                          menuItems={currencyOptions}
+                          defaultSelected={null}
+                          onSelect={() => {
+                            // Handle bonus selection - this should not call handleCurrency
+                            // TODO: Implement proper bonus handling logic here
+                            // For now, we'll just prevent the duplicate currency API call
+                          }}
+                          isNewUser={isNewUser}
+                          showPromocode={showPromocode}
+                          onApplyBonus={(bt) => {
+                            setBonusType(bt);
+                          }}
+                        />
+                      </Box>
+                    </Grid>
+                  )}
 
                   {/* <Grid item us={12}>
                     <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>

@@ -33,7 +33,7 @@ const WithDrawFiat = () => {
   const { isProfileComplete, emailVerified } = userData || {};
 
   useEffect(() => {
-    dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD' }));
+    dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD', type: 'withdraw' }));
   }, [dispatch, selectedCurrency]);
 
   const initialValues = {
