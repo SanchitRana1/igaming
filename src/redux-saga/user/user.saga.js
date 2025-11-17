@@ -34,6 +34,7 @@ import {
   fetchFiatCurrencyDataFail,
 } from './user.redux';
 import { getUserData, getUserUpdatedInfo, isUserIsAllowedToChat } from '../../network/services/auth.service';
+import { setVerifyEmailOpen } from '../auth/auth.redux';
 import { getDefaultWallet, notifyError } from '../../helpers/helper';
 import {
   saveUsersMetaMaskId,
@@ -85,6 +86,9 @@ function* userWorker(action) {
           activeWallet,
         })
       );
+      if (data?.user?.emailVerified) {
+        yield put(setVerifyEmailOpen(false));
+      }
       yield put(setChatNotification({ chatNotification: data?.user?.chatNotification }));
     }
     if (data?.errors) {
