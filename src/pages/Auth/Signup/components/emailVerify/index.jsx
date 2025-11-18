@@ -3,12 +3,15 @@ import { Box, Typography } from '@mui/material';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import useEmailVerifyHook from '../../hooks/useEmailVerifyHook';
 import AuthFormWrapper from '../../../style';
 import { setVerifyEmailOpen } from '../../../../../redux-saga/auth/auth.redux';
 
 const Index = () => {
+  const { userData } = useSelector((state) => state.profile);
+  const navigate = useNavigate();
   const {
     t,
     isLoggedIn,
@@ -24,8 +27,15 @@ const Index = () => {
 
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(setVerifyEmailOpen(true));
-  }, []);
+    if (userData) {
+      if (userData?.emailVerified) {
+        dispatch(setVerifyEmailOpen(false));
+        navigate('/');
+      } else {
+        dispatch(setVerifyEmailOpen(true));
+      }
+    }
+  }, [userData?.emailVerified]);
 
   return (
     <CustomModalDialog
