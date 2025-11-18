@@ -13,7 +13,7 @@ import {
 import profileImg from '@stock-images/profilePic.png'; // New default image
 // commented_sports
 
-// import BetIcon from '@assets/icons/Bet';
+import BetIcon from '@assets/icons/Bet';
 import BellIcon from '@assets/icons/Bell';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -29,10 +29,8 @@ import RewardDropdown from './RewardDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 
-const HeaderProfileSection = () => {
+const HeaderProfileSection = ({ onBetSlipToggle }) => {
   // commented_sports
-  // onBetSlipToggle
-
   const theme = useTheme();
   const { t } = useTranslation();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -48,6 +46,7 @@ const HeaderProfileSection = () => {
   const notiArray = notificationData?.data || [];
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
+  const environment = process.env.NODE_ENV;
 
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;
@@ -195,13 +194,13 @@ const HeaderProfileSection = () => {
         </Box>
       ) : null}
       {/* commented_sports */}
-      {/* {isMobileScreen ? null : (
+      {environment === 'production' ? null : isMobileScreen ? null : (
         <CustomTooltip placement="bottom" title={t('Betslip')}>
           <CustomButtonIcon onClick={onBetSlipToggle}>
             <BetIcon />
           </CustomButtonIcon>
         </CustomTooltip>
-      )} */}
+      )}
       <Box className="profile-dropdown-box">
         {showProfileAnimation && (
           <Box className="profile-dropdown-animation-box">

@@ -90,7 +90,7 @@ const footerTextContent = {
   footerContactContent: [
     { labelText: 'Support:', linkText: 'support@Betski.com', href: '#' },
     { labelText: 'Partners:', linkText: 'partners@Betski.com', href: '#' },
-    { labelText: 'Media:', linkText: 'media@Betski.com', href: '#' },
+    { labelText: 'Media:', linkText: 'marketing@betski.com', href: '#' },
   ],
 };
 

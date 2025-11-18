@@ -166,7 +166,7 @@ const CustomTabs = ({
                     )
                   }
                   value={tab.value || index}
-                  disabled={disabled}
+                  disabled={disabled || tab.disabled}
                   iconPosition={iconPosition}
                   {...tab.props}
                 />

@@ -40,6 +40,8 @@ const useFiatDeposit = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const globalProcessingId = import.meta.env.VITE_PM_GLOBALPROCESSING_ID;
+  const monetixId = import.meta.env.VITE_PM_MONETIX_ID;
 
   const { isDepositFiatLoading, paymentURL, solutionList, isDepositSolutionListLoading } = useSelector(
     (state) => state.transaction
@@ -101,12 +103,10 @@ const useFiatDeposit = () => {
         //   return name.includes('globalprocessing') || name.includes('global') || name.includes('ecu');
         // }
         if (selectedCurrency === 'ECU') {
-          return id === '471e1e4d-9598-47c2-8161-6580f6a0235d' || name.includes('global') || name.includes('ecu');
+          return id === globalProcessingId || name.includes('global') || name.includes('ecu');
         }
 
-        return (
-          name.includes('globalprocessing') || name.includes('global') || id === '471e1e4d-9598-47c2-8161-6580f6a0235d'
-        );
+        return name.includes('globalprocessing') || name.includes('global') || id === globalProcessingId;
       });
       if (selectedCurrency === 'PAB') {
         const usdCurrency = currencyPayloadMap.PAB || 'USD';
@@ -127,7 +127,7 @@ const useFiatDeposit = () => {
       if (!solution.supported_currencies?.includes(effectiveCurrency)) return false;
       const name = (solution?.name || '').toLowerCase();
       const id = solution?.id || '';
-      return !name.includes('monetix') || id === 'c52309d4-6039-4144-af11-671a73e3f31d';
+      return !name.includes('monetix') || id === monetixId;
     });
   }, [solutionList, selectedCurrency]);
   useEffect(() => {
@@ -154,7 +154,6 @@ const useFiatDeposit = () => {
     }
     const payloadCurrency = values?.currency || selectedCurrency;
     const mappedCurrency = currencyPayloadMap[payloadCurrency] || payloadCurrency;
-    console.log('Values', values);
     const payload = {
       ...values,
       currency: mappedCurrency,

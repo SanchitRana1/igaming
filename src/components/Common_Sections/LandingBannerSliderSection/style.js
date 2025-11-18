@@ -12,6 +12,7 @@ const LandingBannerSliderWrapper = styled(Box)(({ theme }) => ({
         '.landing-simple-banner-wrapper': {
           height: '100%',
           margin: `${theme.spacing(0)}`,
+          cursor: 'pointer',
 
           '.landing-simple-banner-section': {
             height: '100%',

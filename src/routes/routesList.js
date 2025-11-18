@@ -36,6 +36,7 @@ const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
 const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
 const Leaderboard = lazy(() => import('@page/Leaderboard'));
+const environment = process.env.NODE_ENV;
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
@@ -212,12 +213,17 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  // {
-  //   path: SPORT_ROUTES.SPORTSBOOK_HOME,
-  //   component: SportBookHome,
-  //   showHeader: true,
-  //   showFooter: true,
-  // },
+  // commented_sports
+  ...(environment !== 'production'
+    ? [
+        {
+          path: SPORT_ROUTES.SPORTSBOOK_HOME,
+          component: SportBookHome,
+          showHeader: true,
+          showFooter: true,
+        },
+      ]
+    : []),
   {
     // path: SPORT_ROUTES.SPORTSBOOK_MARKETS,
     // component: SportsbookMarkets,

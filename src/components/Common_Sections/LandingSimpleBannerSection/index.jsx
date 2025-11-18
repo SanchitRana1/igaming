@@ -21,9 +21,14 @@ const LandingSimpleBannerSection = (props) => {
     buttonType = 'primary',
     sx,
     loading = false,
+    homepage,
   } = props;
   return (
-    <LandingSimpleBannerWrapper className="landing-simple-banner-wrapper" sx={sx}>
+    <LandingSimpleBannerWrapper
+      className="landing-simple-banner-wrapper"
+      sx={sx}
+      onClick={homepage ? onClick : undefined}
+    >
       <Box className="landing-simple-banner-section">
         <Box className="landing-simple-banner-wrap">
           <Box className="landing-simple-banner-box">

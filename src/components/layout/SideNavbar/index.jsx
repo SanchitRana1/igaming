@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme, Tooltip } from '@mui/material';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import MenuRightIcon from '@assets/icons/Menu-Right';
@@ -35,6 +35,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
   const theme = useTheme();
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const environment = process.env.NODE_ENV;
 
   // const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
   const { casinoGames } = useSelector((state) => state.casino.allGames);
@@ -113,20 +114,36 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                 >
                   {t('casino')}
                 </CustomButton>
-                <CustomButton
-                  buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
-                  // onClick={handleSportRedirection}
-                  onClick={() => handleRouteClick('/sportsbook')}
-                  // commented_sports
-                  disabled
-                  sx={{
-                    backgroundImage: location.pathname.includes('/sportsbook')
-                      ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
-                      : 'none',
-                  }}
-                >
-                  {t('sports')}
-                </CustomButton>
+                {environment === 'production' ? (
+                  <Tooltip title={t('comingSoon')} arrow>
+                    <span>
+                      <CustomButton
+                        buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
+                        disabled
+                        sx={{
+                          backgroundImage: location.pathname.includes('/sportsbook')
+                            ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
+                            : 'none',
+                        }}
+                      >
+                        {t('sports')}
+                      </CustomButton>
+                    </span>
+                  </Tooltip>
+                ) : (
+                  <CustomButton
+                    buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
+                    // onClick={handleSportRedirection}
+                    onClick={() => handleRouteClick('/sportsbook')}
+                    sx={{
+                      backgroundImage: location.pathname.includes('/sportsbook')
+                        ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
+                        : 'none',
+                    }}
+                  >
+                    {t('sports')}
+                  </CustomButton>
+                )}
               </motion.div>
             ) : null}
           </Box>
@@ -170,24 +187,50 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                   </Box>
 
                   <Box component="li" className="list-item">
-                    <Box
-                      className="nav-link casino-sports-btn disabled"
-                      style={{ opacity: 0.5, cursor: 'not-allowed' }}
-                    >
-                      {!isSideNavbarOpen ? (
-                        // commented_sports
-                        <CustomTooltip placement="right" title={t('comingSoon')}>
+                    {environment === 'production' ? (
+                      <Box
+                        className="nav-link casino-sports-btn disabled"
+                        style={{ opacity: 0.5, cursor: 'not-allowed' }}
+                      >
+                        {!isSideNavbarOpen ? (
+                          <CustomTooltip placement="right" title={t('comingSoon')}>
+                            <Box component="span" className="icon-box">
+                              <SportsIcon />
+                            </Box>
+                          </CustomTooltip>
+                        ) : (
                           <Box component="span" className="icon-box">
                             <SportsIcon />
                           </Box>
-                        </CustomTooltip>
-                      ) : (
-                        <Box component="span" className="icon-box">
-                          <SportsIcon />
-                        </Box>
-                      )}
-                      {isSideNavbarOpen ? (
-                        <CustomTooltip placement="right" title={t('comingSoon')}>
+                        )}
+                        {isSideNavbarOpen ? (
+                          <CustomTooltip placement="right" title={t('comingSoon')}>
+                            <motion.span
+                              initial="hidden"
+                              animate="visible"
+                              exit="hidden"
+                              variants={slideVariants}
+                              className="text"
+                            >
+                              {t('sports')}
+                            </motion.span>
+                          </CustomTooltip>
+                        ) : null}
+                      </Box>
+                    ) : (
+                      <NavLink to="/sportsbook" className="nav-link casino-sports-btn">
+                        {!isSideNavbarOpen ? (
+                          <CustomTooltip placement="right" title={t('sports')}>
+                            <Box component="span" className="icon-box">
+                              <SportsIcon />
+                            </Box>
+                          </CustomTooltip>
+                        ) : (
+                          <Box component="span" className="icon-box">
+                            <SportsIcon />
+                          </Box>
+                        )}
+                        {isSideNavbarOpen ? (
                           <motion.span
                             initial="hidden"
                             animate="visible"
@@ -197,9 +240,9 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                           >
                             {t('sports')}
                           </motion.span>
-                        </CustomTooltip>
-                      ) : null}
-                    </Box>
+                        ) : null}
+                      </NavLink>
+                    )}
                   </Box>
                 </motion.div>
               )}

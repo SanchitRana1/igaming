@@ -55,7 +55,7 @@ const LandingBannerSliderSection = (props) => {
                             //   bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
                             // }
                             homepage
-                            btnText={bannerCard?.btn_text}
+                            // btnText={bannerCard?.btn_text}
                             bgCircle="var(--secondaryMain-1000)"
                             onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
                             // isButtonVisible={true}

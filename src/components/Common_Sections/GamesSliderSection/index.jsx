@@ -46,6 +46,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
       // slidesToScroll: 'auto',
       align: 'start',
       loop: false,
+      dragFree: true,
     },
     [wheelGesturePlugin]
   );

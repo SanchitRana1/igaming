@@ -172,15 +172,23 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   }, [dispatch]);
 
   useWebSocket(
-    `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance`,
-    (event, data) => handlePrivateSocketData(event, data),
+    authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/mts_status:${userData.id}` : null,
+    handlePaymentStatus,
     authToken
   );
+
   useWebSocket(
-    `${config.SOCKET.BACKEND_SOCKET_URL}/paymentStatus`,
-    (event, data) => handlePaymentStatus(event, data),
+    authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/getBalance` : null,
+    handlePrivateSocketData,
     authToken
   );
+
+  useWebSocket(
+    authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/paymentStatus` : null,
+    handlePaymentStatus,
+    authToken
+  );
+
   return (
     <>
       <HeaderWrapper theme={theme} className={`header-section ${className}`}>

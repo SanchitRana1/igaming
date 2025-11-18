@@ -72,7 +72,7 @@ const DepositCrypto = ({ handleClose }) => {
       hasInitialized.current = true;
       const mockSetFieldValue = async () => {};
       const mockValues = { currencyCode: 'SOL', networkCode: '' };
-      handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue, { skipGenerate: true });
+      handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue, { skipGenerate: false });
     }
   }, [currencyOptions, depositCurrency]);
 

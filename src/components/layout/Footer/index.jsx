@@ -10,6 +10,7 @@ import useLanguageSelectorHooks from '../SideNavbar/hooks/useLanguageSelectorHoo
 import { defaultLanguage } from '../LanguageSelector/constant';
 import FooterWrapper from './style';
 import useOddFormatorSelectorHooks from '../SideNavbar/hooks/useOddFormatorSelectorHooks ';
+import footerIcon from '../../../../public/assets/images/svg-images/footer18+.svg';
 
 const Footer = () => {
   const theme = useTheme();
@@ -169,12 +170,15 @@ const Footer = () => {
               <CurrenciesSection />
 
               <Box className="footer-text-box">
-                <Box
-                  id="anj-0d7a736b-bcd0-4316-8728-256936808686"
-                  data-anj-seal-id="0d7a736b-bcd0-4316-8728-256936808686"
-                  data-anj-image-size="60"
-                  data-anj-image-type="basic-small"
-                />
+                <Box className="footer-icons">
+                  <Box
+                    id="anj-0d7a736b-bcd0-4316-8728-256936808686"
+                    data-anj-seal-id="0d7a736b-bcd0-4316-8728-256936808686"
+                    data-anj-image-size="60"
+                    data-anj-image-type="basic-small"
+                  />
+                  <img className="footer-img" src={footerIcon} alt="18+" />
+                </Box>
                 <Typography variant="p" className="footer-text">
                   <Box dangerouslySetInnerHTML={{ __html: footerContent?.content }} />
                 </Typography>

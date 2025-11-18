@@ -14,7 +14,10 @@ const promoBannerTextContent = {
       //   redirectUrl: '/vip',
       // },
       {
-        // bannerImg: `${imgPath}casino-promo-banner-img-03.webp`,
+        bannerImg: `${imgPath}casino-promo-banner-img-001.webp`,
+        redirectUrl: '/casino',
+      },
+      {
         bannerImg: `${imgPath}casino-sports-promo-banner-img-001.webp`,
         redirectUrl: '/affiliate',
       },
@@ -42,11 +45,11 @@ const promoBannerTextContent = {
       },
       {
         bannerImg: `${imgPath}casino-promo-banner-img-004.webp`,
-        redirectUrl: '/casino',
+        redirectUrl: '/vip',
       },
       {
         bannerImg: `${imgPath}casino-promo-banner-img-005.webp`,
-        redirectUrl: '/vip',
+        redirectUrl: '/promotions/transfer-promotion',
       },
       {
         bannerImg: `${imgPath}casino-promo-banner-img-006.webp`,
