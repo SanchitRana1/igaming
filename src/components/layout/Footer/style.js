@@ -151,6 +151,16 @@ const FooterWrapper = styled(Box)(({ theme }) => ({
             padding: theme.spacing(2, 0),
             margin: `${theme.spacing(0)} auto`,
 
+            '.footer-icons': {
+              display: 'flex',
+              gap: theme.spacing(1),
+              justifyContent: 'center',
+              alignItems: 'center',
+            },
+            '.footer-img': {
+              width: theme.spacing(3),
+            },
+
             '.footer-text': {
               color: theme.palette.spanishGray.main,
               fontSize: theme.spacing(0.813),
