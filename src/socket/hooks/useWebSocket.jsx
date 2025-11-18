@@ -79,6 +79,17 @@ const useWebSocket = (url, handleData, token) => {
     //   }, [url, retry]);
   }, [url, token]); // Reconnect when the URL changes
 
+  useEffect(() => {
+    if (!url || !token) {
+      disconnectSocket();
+      return disconnectSocket;
+    }
+
+    startConnection();
+
+    return disconnectSocket;
+  }, [url, token]);
+
   // Function to send a message through the socket
   const sendMessage = (message) => {
     if (isConnected) {
