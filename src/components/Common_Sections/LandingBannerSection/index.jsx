@@ -1,12 +1,7 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import {
-  Box,
-  Typography,
-  useTheme,
-  // Tooltip
-} from '@mui/material';
+import { Box, Typography, useTheme, Tooltip } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -40,9 +35,20 @@ const LandingBannerSection = (props) => {
     imgSrcSports,
     sportsIcon,
     sportsText,
-    // commented_sports
-    // sportsDisabled = true,
   } = props;
+  const environment = process.env.NODE_ENV;
+  const [comingOpen, setComingOpen] = useState(false);
+  const timerRef = useRef(null);
+
+  const handleComingClick = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setComingOpen(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setComingOpen(false), 2000);
+  };
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   return (
     <LandingBannerWrapper theme={theme} className="landing-banner-wrapper">
@@ -105,11 +111,22 @@ const LandingBannerSection = (props) => {
                 </Box>
               </Box>
 
-              {/* Sports Card
-              {sportsDisabled ? (
-                <Tooltip title="Coming Soon" arrow>
-                  <span>
-                    <Box className="card disabled" aria-disabled="true">
+              {/* Sports Card */}
+              {/* // commented_sports */}
+              {environment === 'production' ? (
+                <Tooltip title="Coming Soon" arrow open={comingOpen} onClose={() => setComingOpen(false)}>
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    onClick={handleComingClick}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleComingClick(e);
+                      }
+                    }}
+                  >
+                    <Box className="card" aria-disabled="true">
                       <Box className="img-box">
                         <img src={imgSrcSports} alt="Sports" />
                       </Box>
@@ -122,19 +139,19 @@ const LandingBannerSection = (props) => {
                     </Box>
                   </span>
                 </Tooltip>
-              ) : ( */}
-              <Box className="card" onClick={() => navigate('/sportsbook')}>
-                <Box className="img-box">
-                  <img src={imgSrcSports} alt="Sports" />
+              ) : (
+                <Box className="card" onClick={() => navigate('/sportsbook')}>
+                  <Box className="img-box">
+                    <img src={imgSrcSports} alt="Sports" />
+                  </Box>
+                  <Box className="card-text-box">
+                    {sportsIcon}
+                    <Typography component="span" className="text">
+                      {sportsText}
+                    </Typography>
+                  </Box>
                 </Box>
-                <Box className="card-text-box">
-                  {sportsIcon}
-                  <Typography component="span" className="text">
-                    {sportsText}
-                  </Typography>
-                </Box>
-              </Box>
-              {/* )} */}
+              )}
             </Box>
           </Box>
         </Box>

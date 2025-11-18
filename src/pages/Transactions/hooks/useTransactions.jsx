@@ -15,14 +15,14 @@ import { bonusOptionList, casinoOptionList, depositOptionList, sportsbookOptionL
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
 dayjs.extend(timezone);
-
+const environment = process.env.NODE_ENV;
 // const useTransactions = () => {
 const useTransactions = (activeTab, setActiveTab, page, setPage) => {
   const linkTabs = [
     { label: 'Deposit', value: 3 },
     { label: 'Withdraw', value: 4 },
     // commented_sports
-    { label: 'SportsBook', value: 0 },
+    ...(environment !== 'production' ? [{ label: 'SportsBook', value: 0 }] : []),
     { label: 'Casino', value: 'casino' },
     { label: 'Bonus', value: 23 },
   ];

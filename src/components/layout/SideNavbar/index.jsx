@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme, Tooltip } from '@mui/material';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import MenuRightIcon from '@assets/icons/Menu-Right';
@@ -35,6 +35,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
   const theme = useTheme();
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const environment = process.env.NODE_ENV;
 
   // const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
   const { casinoGames } = useSelector((state) => state.casino.allGames);
@@ -113,20 +114,36 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                 >
                   {t('casino')}
                 </CustomButton>
-                <CustomButton
-                  buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
-                  // onClick={handleSportRedirection}
-                  onClick={() => handleRouteClick('/sportsbook')}
-                  // commented_sports
-                  // disabled
-                  sx={{
-                    backgroundImage: location.pathname.includes('/sportsbook')
-                      ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
-                      : 'none',
-                  }}
-                >
-                  {t('sports')}
-                </CustomButton>
+                {environment === 'production' ? (
+                  <Tooltip title={t('comingSoon')} arrow>
+                    <span>
+                      <CustomButton
+                        buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
+                        disabled
+                        sx={{
+                          backgroundImage: location.pathname.includes('/sportsbook')
+                            ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
+                            : 'none',
+                        }}
+                      >
+                        {t('sports')}
+                      </CustomButton>
+                    </span>
+                  </Tooltip>
+                ) : (
+                  <CustomButton
+                    buttonType={location.pathname.includes('/sportsbook') ? 'primary' : 'tertiary'}
+                    // onClick={handleSportRedirection}
+                    onClick={() => handleRouteClick('/sportsbook')}
+                    sx={{
+                      backgroundImage: location.pathname.includes('/sportsbook')
+                        ? 'url("/assets/images/svg-images/btn-bg-img.svg") !important'
+                        : 'none',
+                    }}
+                  >
+                    {t('sports')}
+                  </CustomButton>
+                )}
               </motion.div>
             ) : null}
           </Box>

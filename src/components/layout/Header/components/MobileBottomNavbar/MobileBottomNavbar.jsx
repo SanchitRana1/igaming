@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { Badge, Box, Typography } from '@mui/material';
+import { Badge, Box, Typography, Tooltip } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import MenuRightIcon from '@assets/icons/Menu-Right';
 import MenuLeftIcon from '@assets/icons/Menu-Left';
@@ -20,6 +20,21 @@ const MobileBottomNavbar = ({
   console.log();
 
   const { bets } = useSelector((state) => state.sportsbook.betslip);
+  const environment = process.env.NODE_ENV;
+  const [comingSoonOpen, setComingSoonOpen] = useState(false);
+  const timerRef = useRef(null);
+
+  const handleSportsClick = (e) => {
+    if (environment === 'development') {
+      e.preventDefault();
+      e.stopPropagation();
+      setComingSoonOpen(true);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setComingSoonOpen(false), 2000);
+    }
+  };
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   return (
     <MobileBottomNavbarWrapper className="mobile-bottom-navbar-wrapper">
@@ -62,14 +77,45 @@ const MobileBottomNavbar = ({
             </Typography>
           </NavLink>
 
-          <NavLink to="/sportsbook" className="mobile-nav-link">
-            <Box component="span" className="icon-box">
-              <SportsIcon />
-            </Box>
-            <Typography component="span" className="text">
-              Sports
-            </Typography>
-          </NavLink>
+          {environment === 'production' ? (
+            <Tooltip
+              title="Coming Soon"
+              placement="top"
+              arrow
+              open={comingSoonOpen}
+              onClose={() => setComingSoonOpen(false)}
+              disableHoverListener
+              disableFocusListener
+              disableTouchListener
+              PopperProps={{
+                disablePortal: true,
+              }}
+            >
+              <Box
+                component="span"
+                className="mobile-nav-link"
+                onClick={handleSportsClick}
+                onTouchEnd={handleSportsClick}
+                style={{ cursor: 'pointer' }}
+              >
+                <Box component="span" className="icon-box">
+                  <SportsIcon />
+                </Box>
+                <Typography component="span" className="text">
+                  Sports
+                </Typography>
+              </Box>
+            </Tooltip>
+          ) : (
+            <NavLink to="/sportsbook" className="mobile-nav-link">
+              <Box component="span" className="icon-box">
+                <SportsIcon />
+              </Box>
+              <Typography component="span" className="text">
+                Sports
+              </Typography>
+            </NavLink>
+          )}
 
           {/* <Box className="mobile-nav-link" onClick={onWalletClick}>
             <Box component="span" className="icon-box">

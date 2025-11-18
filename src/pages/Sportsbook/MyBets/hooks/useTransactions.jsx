@@ -17,11 +17,12 @@ dayjs.extend(timezone);
 
 const useTransactions = () => {
   const { t } = useTranslation();
+  const environment = process.env.NODE_ENV;
 
   const linkTabs = [
     { label: t('casino'), value: 1 },
     // commented_sports
-    { label: t('sports'), value: 2 },
+    ...(environment !== 'production' ? [{ label: t('sports'), value: 2 }] : []),
   ];
   const filterOption = [
     { title: t('active'), value: BET_FILTER.IN_GAME },

@@ -72,6 +72,7 @@ const Landing = () => {
       navigate(`/sportsbook/${selectedSport.sportId}`);
     }
   };
+  const environment = process.env.NODE_ENV;
 
   const topSport =
     sports?.map((sport, index) => ({
@@ -198,14 +199,16 @@ const Landing = () => {
               sports={landingPageTextContent.sportsMockData}
             /> */}
 
-            {!sportsLoading ? (
-              <SportsbookGamesSliderSection
-                {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
-                gamesSlider={topSport}
-              />
-            ) : (
-              <ThreeDotLoader />
-            )}
+            {environment !== 'production' ? (
+              !sportsLoading ? (
+                <SportsbookGamesSliderSection
+                  {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
+                  gamesSlider={topSport}
+                />
+              ) : (
+                <ThreeDotLoader />
+              )
+            ) : null}
 
             <TransferVIPStatusSection />
 
