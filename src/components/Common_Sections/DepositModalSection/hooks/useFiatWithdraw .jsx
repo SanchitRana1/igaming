@@ -42,7 +42,7 @@ const useFiatWithdraw = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const globalProcessingId = import.meta.env.VITE_PM_GLOBALPROCESSING;
+  const globalProcessingId = import.meta.env.VITE_PM_GLOBALPROCESSING_ID;
   const monetixId = import.meta.env.VITE_PM_MONETIX_ID;
 
   const { isWithDrawFiatLoading, paymentURL, solutionList, isDepositSolutionListLoading } = useSelector(
