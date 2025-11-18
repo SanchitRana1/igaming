@@ -20,7 +20,7 @@ const PromotionsSection = () => {
     loading,
     handleCategory,
   } = usePromotionsList();
-  const environment = process.env.NODE_ENV;
+  // const environment = process.env.NODE_ENV;
 
   const handleChange = (event, newValue) => {
     // console.log('Selected Tab:', newValue);
@@ -38,7 +38,11 @@ const PromotionsSection = () => {
     { label: 'All', value: 0 },
     { label: 'Casino', value: 1 },
     // commented_sports
-    { label: 'Sports', value: 2, ...(environment === 'production' ? { disabled: true } : {}) },
+    {
+      label: 'Sports',
+      value: 2,
+      // ...(environment === 'production' ? { disabled: true } : {})
+    },
   ];
 
   const tabPanels = [
