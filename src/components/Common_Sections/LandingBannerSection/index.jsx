@@ -1,16 +1,7 @@
-import React, {
-  //  useState,
-  useRef,
-  useEffect,
-} from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import {
-  Box,
-  Typography,
-  useTheme,
-  // Tooltip
-} from '@mui/material';
+import { Box, Typography, useTheme, Tooltip } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -45,17 +36,18 @@ const LandingBannerSection = (props) => {
     sportsIcon,
     sportsText,
   } = props;
-  // const environment = process.env.NODE_ENV;
-  // const [comingOpen, setComingOpen] = useState(false);
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // || process.env.NODE_ENV;
+  const [comingOpen, setComingOpen] = useState(false);
   const timerRef = useRef(null);
 
-  // const handleComingClick = (e) => {
-  //   e.stopPropagation();
-  //   e.preventDefault();
-  //   setComingOpen(true);
-  //   if (timerRef.current) clearTimeout(timerRef.current);
-  //   timerRef.current = setTimeout(() => setComingOpen(false), 2000);
-  // };
+  const handleComingClick = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setComingOpen(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setComingOpen(false), 2000);
+  };
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
@@ -122,7 +114,7 @@ const LandingBannerSection = (props) => {
 
               {/* Sports Card */}
               {/* // commented_sports */}
-              {/* {environment === 'production' ? (
+              {environment === 'production' ? (
                 <Tooltip title="Coming Soon" arrow open={comingOpen} onClose={() => setComingOpen(false)}>
                   <span
                     role="button"
@@ -148,19 +140,19 @@ const LandingBannerSection = (props) => {
                     </Box>
                   </span>
                 </Tooltip>
-              ) : ( */}
-              <Box className="card" onClick={() => navigate('/sportsbook')}>
-                <Box className="img-box">
-                  <img src={imgSrcSports} alt="Sports" />
+              ) : (
+                <Box className="card" onClick={() => navigate('/sportsbook')}>
+                  <Box className="img-box">
+                    <img src={imgSrcSports} alt="Sports" />
+                  </Box>
+                  <Box className="card-text-box">
+                    {sportsIcon}
+                    <Typography component="span" className="text">
+                      {sportsText}
+                    </Typography>
+                  </Box>
                 </Box>
-                <Box className="card-text-box">
-                  {sportsIcon}
-                  <Typography component="span" className="text">
-                    {sportsText}
-                  </Typography>
-                </Box>
-              </Box>
-              {/* )} */}
+              )}
             </Box>
           </Box>
         </Box>

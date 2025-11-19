@@ -72,7 +72,8 @@ const Landing = () => {
       navigate(`/sportsbook/${selectedSport.sportId}`);
     }
   };
-  // const environment = process.env.NODE_ENV;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // ||process.env.NODE_ENV;
 
   const topSport =
     sports?.map((sport, index) => ({
@@ -199,8 +200,7 @@ const Landing = () => {
               sports={landingPageTextContent.sportsMockData}
             /> */}
 
-            {
-              // environment !== 'production' ? (
+            {environment !== 'production' ? (
               !sportsLoading ? (
                 <SportsbookGamesSliderSection
                   {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
@@ -209,8 +209,7 @@ const Landing = () => {
               ) : (
                 <ThreeDotLoader />
               )
-              // ) : null
-            }
+            ) : null}
 
             <TransferVIPStatusSection />
 

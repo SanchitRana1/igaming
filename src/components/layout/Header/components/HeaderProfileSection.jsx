@@ -46,7 +46,8 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const notiArray = notificationData?.data || [];
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
-  // const environment = process.env.NODE_ENV;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // || process.env.NODE_ENV;
 
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;
@@ -194,14 +195,13 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
         </Box>
       ) : null}
       {/* commented_sports */}
-      {/* {environment === 'production' ? null : isMobileScreen ? null : */}
-      {/* ( */}
-      <CustomTooltip placement="bottom" title={t('Betslip')}>
-        <CustomButtonIcon onClick={onBetSlipToggle}>
-          <BetIcon />
-        </CustomButtonIcon>
-      </CustomTooltip>
-      {/* )} */}
+      {environment === 'production' ? null : isMobileScreen ? null : (
+        <CustomTooltip placement="bottom" title={t('Betslip')}>
+          <CustomButtonIcon onClick={onBetSlipToggle}>
+            <BetIcon />
+          </CustomButtonIcon>
+        </CustomTooltip>
+      )}
       <Box className="profile-dropdown-box">
         {showProfileAnimation && (
           <Box className="profile-dropdown-animation-box">
