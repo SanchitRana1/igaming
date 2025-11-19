@@ -20,7 +20,8 @@ const MobileBottomNavbar = ({
   console.log();
 
   const { bets } = useSelector((state) => state.sportsbook.betslip);
-  const environment = process.env.NODE_ENV;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // || process.env.NODE_ENV;
   const [comingSoonOpen, setComingSoonOpen] = useState(false);
   const timerRef = useRef(null);
 

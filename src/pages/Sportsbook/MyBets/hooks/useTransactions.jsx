@@ -17,7 +17,8 @@ dayjs.extend(timezone);
 
 const useTransactions = () => {
   const { t } = useTranslation();
-  const environment = process.env.NODE_ENV;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // || process.env.NODE_ENV;
 
   const linkTabs = [
     { label: t('casino'), value: 1 },

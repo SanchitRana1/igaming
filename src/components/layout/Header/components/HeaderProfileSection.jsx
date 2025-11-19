@@ -46,7 +46,8 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const notiArray = notificationData?.data || [];
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
-  const environment = process.env.NODE_ENV;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // || process.env.NODE_ENV;
 
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;

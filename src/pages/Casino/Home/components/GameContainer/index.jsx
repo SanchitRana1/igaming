@@ -224,6 +224,24 @@ const GameContainer = () => {
   //     }
   //   });
   // }, []);
+  useEffect(() => {
+    let timer;
+    if (provider !== 'betskiOriginals' && gameData?.launch_url) {
+      const initLauncher = () => {
+        if (!gameData?.launch_url) return;
+        if (!window.GameLauncher) return;
+
+        const element = document.getElementById('game-container-id');
+        if (!element) return;
+
+        const launcher = new window.GameLauncher('game-container-id');
+        launcher.run(gameData);
+      };
+      timer = setTimeout(initLauncher, 50);
+    }
+
+    return () => clearTimeout(timer);
+  }, [gameData?.launch_url, provider]);
 
   useEffect(() => {
     const element = document.getElementById('game-container');
@@ -285,23 +303,26 @@ const GameContainer = () => {
               <SBLoader />
             </Box>
           ))}
-        <Box className="iframe-container" ref={iframeRef}>
+        <Box key={`softSwiss-${gameId}`} className="iframe-container" id="game-container-id" ref={iframeRef}>
           {!gameData?.launch_url && error ? (
             <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
               {error || t('thisGameUnavailable')}
             </Typography>
           ) : (
-            <iframe
-              src={gameData?.launch_url}
-              title={t('casino')}
-              width="100%"
-              style={{
-                display: iframeLoaded ? 'block' : 'none',
-                border: 'none',
-                height: provider === 'betskiOriginals' && !isFullScreen ? iframeHeigth : '100%',
-              }}
-              onLoad={() => setIframeLoaded(true)}
-            />
+            provider === 'betskiOriginals' && (
+              <iframe
+                key={`betskiOriginals-${gameId}`}
+                src={gameData?.launch_url}
+                title={t('casino')}
+                width="100%"
+                style={{
+                  display: iframeLoaded ? 'block' : 'none',
+                  border: 'none',
+                  height: provider === 'betskiOriginals' && !isFullScreen ? iframeHeigth : '100%',
+                }}
+                onLoad={() => setIframeLoaded(true)}
+              />
+            )
           )}
         </Box>
         {!error && (

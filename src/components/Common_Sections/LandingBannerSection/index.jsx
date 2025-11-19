@@ -36,7 +36,8 @@ const LandingBannerSection = (props) => {
     sportsIcon,
     sportsText,
   } = props;
-  const environment = process.env.NODE_ENV;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // || process.env.NODE_ENV;
   const [comingOpen, setComingOpen] = useState(false);
   const timerRef = useRef(null);
 

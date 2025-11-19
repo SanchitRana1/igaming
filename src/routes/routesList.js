@@ -36,7 +36,8 @@ const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
 const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
 const Leaderboard = lazy(() => import('@page/Leaderboard'));
-const environment = process.env.NODE_ENV;
+const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+// || process.env.NODE_ENV;
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
 // const PromotionsPage = lazy(
