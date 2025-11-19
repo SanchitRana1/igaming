@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, Tooltip } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import GameCardWrapper from './style';
@@ -16,6 +16,7 @@ const CustomGameCard = ({
   game,
   onGamePlayRedirect,
   isLoggedIn,
+  isComingSoon = false,
   // noPlayBtn,
 }) => {
   const [isFavourite, setIsFavourite] = useState(
@@ -34,13 +35,26 @@ const CustomGameCard = ({
     return null;
   };
 
-  return (
+  const handleClick = (e) => {
+    if (isComingSoon) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    if (onGamePlayRedirect) {
+      onGamePlayRedirect(game);
+    }
+  };
+
+  const cardContent = (
     <GameCardWrapper
-      className="game-card"
-      onClick={() => onGamePlayRedirect(game)}
-      // sx={{
-      //   pointerEvents: noPlayBtn ? 'none' : 'auto',
-      // }}
+      className={`game-card ${isComingSoon ? 'coming-soon' : ''}`}
+      onClick={handleClick}
+      sx={{
+        opacity: isComingSoon ? 0.5 : 1,
+        cursor: isComingSoon ? 'not-allowed' : 'pointer',
+        filter: isComingSoon ? 'brightness(0.6)' : 'none',
+      }}
     >
       <Box className="game-img-box">
         <img src={gameImgSrc || '../../../../public/assets/images/stock-images/default-game-img.webp'} alt="Game" />
@@ -55,7 +69,7 @@ const CustomGameCard = ({
       </Box>
 
       <Box className="game-card-overlay">
-        {!addToFavGamesLoading && handleFavouriteGame && (
+        {!addToFavGamesLoading && handleFavouriteGame && !isComingSoon && (
           <CustomButtonIcon
             className={`favourite-btn ${isFavourite ? 'is-favourite' : ''}`}
             onClick={(e) => !addToFavGamesLoading && toggleFavourite(e)}
@@ -78,6 +92,16 @@ const CustomGameCard = ({
       </Box>
     </GameCardWrapper>
   );
+
+  if (isComingSoon) {
+    return (
+      <Tooltip title="Coming Soon" arrow placement="top">
+        {cardContent}
+      </Tooltip>
+    );
+  }
+
+  return cardContent;
 };
 
 export default CustomGameCard;

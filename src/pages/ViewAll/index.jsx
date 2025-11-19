@@ -12,6 +12,8 @@ import { formatName } from '@helpers/helper';
 // import BetsTableSection from '../Casino/BetsTableSection';
 import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
+// Static_live_casino_cards
+import { liveGamesSliderCards } from '../Casino/Home/components/GamesTabContent/constant';
 import ViewAllWrapper from './style';
 import BetsTableSection from '../Casino/BetsTableSection';
 import i18n from '../../translation';
@@ -51,6 +53,11 @@ const ViewAll = () => {
     setSelectedProvider,
   } = useFetchGames(t, i18n.language);
 
+  const isLiveCasino = categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56;
+  const staticCardsCount = isLiveCasino ? liveGamesSliderCards?.length || 0 : 0;
+  const displayCount = (count || 0) + staticCardsCount;
+  const displayTotalCount = (totalCount || 0) + staticCardsCount;
+
   return (
     <ViewAllWrapper className="view-all-wrapper">
       <Box className="view-all-page-wrap">
@@ -74,47 +81,63 @@ const ViewAll = () => {
 
             <Box className="games-grid-wrap">
               <Box className="games-grid-box">
-                {loading
-                  ? null
-                  : // gamesLoader
-                    categoriesGames?.CasinoGames?.length
-                    ? categoriesGames?.CasinoGames?.map((game, index) => (
+                {loading ? null : // gamesLoader
+                categoriesGames?.CasinoGames?.length ? (
+                  <>
+                    {categoriesGames?.CasinoGames?.map((game, index) => (
+                      <motion.div
+                        key={game.casinoGameId || `game-${index}`}
+                        initial="initial"
+                        animate="animate"
+                        variants={cardAnimation}
+                        transition={{
+                          duration: 0.5,
+                          ease: 'easeOut',
+                          // delay: index * 0.1,
+                          delay: (index % 24) * 0.15,
+                        }}
+                      >
+                        <CustomGameCard
+                          gameImgSrc={
+                            game?.thumbnailUrl?.s1 ||
+                            game?.thumbnailUrl?.s2 ||
+                            game?.thumbnailUrl?.s3 ||
+                            game?.thumbnailUrl?.s4 ||
+                            game?.thumbnailUrl ||
+                            (game?.casinoGameId === 192
+                              ? '../../../public/assets/images/stock-images/wheelImage.png'
+                              : null)
+                          }
+                          game={game}
+                          handleFavouriteGame={handleFavouriteGame}
+                          onGamePlayRedirect={onGamePlayRedirect}
+                          isLoggedIn={isLoggedIn}
+                        />
+                      </motion.div>
+                    ))}
+                    {(categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56) &&
+                      liveGamesSliderCards.map((staticCard, sIndex) => (
                         <motion.div
-                          key={game.casinoGameId || `game-${index}`}
+                          key={`coming-${staticCard.id}-${sIndex}`}
                           initial="initial"
                           animate="animate"
                           variants={cardAnimation}
                           transition={{
                             duration: 0.5,
                             ease: 'easeOut',
-                            // delay: index * 0.1,
-                            delay: (index % 24) * 0.15,
+                            delay: (((categoriesGames?.CasinoGames?.length || 0) + sIndex) % 24) * 0.15,
                           }}
                         >
-                          <CustomGameCard
-                            gameImgSrc={
-                              game?.thumbnailUrl?.s1 ||
-                              game?.thumbnailUrl?.s2 ||
-                              game?.thumbnailUrl?.s3 ||
-                              game?.thumbnailUrl?.s4 ||
-                              game?.thumbnailUrl ||
-                              (game?.casinoGameId === 192
-                                ? '../../../public/assets/images/stock-images/wheelImage.png'
-                                : null)
-                            }
-                            game={game}
-                            handleFavouriteGame={handleFavouriteGame}
-                            onGamePlayRedirect={onGamePlayRedirect}
-                            isLoggedIn={isLoggedIn}
-                          />
+                          {staticCard.gameCardContent}
                         </motion.div>
-                      ))
-                    : null}
+                      ))}
+                  </>
+                ) : null}
               </Box>
 
               <Box className="load-more-btn-box">
                 <Typography component="span" className="display-text">
-                  {t('displayingGames', { count, totalCount })}
+                  {t('displayingGames', { count: displayCount, totalCount: displayTotalCount })}
                 </Typography>
                 {/* disable load more if no more data to load */}
                 {count < totalCount && (
