@@ -303,7 +303,7 @@ const GameContainer = () => {
               <SBLoader />
             </Box>
           ))}
-        <Box className="iframe-container" id="game-container-id" ref={iframeRef}>
+        <Box key={`softSwiss-${gameId}`} className="iframe-container" id="game-container-id" ref={iframeRef}>
           {!gameData?.launch_url && error ? (
             <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
               {error || t('thisGameUnavailable')}
@@ -311,6 +311,7 @@ const GameContainer = () => {
           ) : (
             provider === 'betskiOriginals' && (
               <iframe
+                key={`betskiOriginals-${gameId}`}
                 src={gameData?.launch_url}
                 title={t('casino')}
                 width="100%"
