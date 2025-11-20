@@ -116,7 +116,7 @@ const useBets = ({ betData }) => {
                     src={bet?.currencySymbol || winObj?.currencySymbol}
                     alt="currebetObj?.[el?.mapTo], betObj?.[el?.mapTo]ncy"
                   />
-                  <CustomTooltip title={Number(betObj?.usdAmount || 0).toFixed(2)} placement="top" bold>
+                  <CustomTooltip title={`$ ${Number(betObj?.usdAmount || 0).toFixed(2)}`} placement="top" bold>
                     <Typography component="span">{formatCurrency(formatedAmount, formatedAmount ? 5 : 2)}</Typography>
                   </CustomTooltip>
                 </Box>

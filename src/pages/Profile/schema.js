@@ -93,6 +93,7 @@ export const addressSchema = (t) =>
     // 	.required(t('isRequired', { name: t('signupCounty') })),
     city: yup
       .string()
+      .max(100, t('maxCharactersAllow', { number: 100 }))
       .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('city') }))
       .required(t('isRequired', { name: t('city') })),
     zipCode: yup
