@@ -9,7 +9,7 @@ import DepositWithdraw from '@page/DepositWithdrawModal';
 import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
 // import BrandLogo from '@stock-images/brand-logo.webp';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
-import BILogo from '@stock-images/bi-logo.webp';
+// import BILogo from '@stock-images/bi-logo.webp';
 import useAuthHooks from '../hooks/useAuthHooks';
 import FiatCurrencyModal from './FiatCurrencyModal';
 
@@ -39,27 +39,28 @@ const AuthModel = () => {
           </Box>
         )
       }
-      dialogAuthBgImage={
-        modalContent === 'Login' ? (
-          <>
-            <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
-            <img src={BILogo} className="bi-logo" alt="BI Logo" />
-            <Typography className="auth-img-text">
-              {t('enjoy200PercentDepositBonus')}
-              <br /> {t('matchUpto25000')}
-            </Typography>
-          </>
-        ) : modalContent === 'Register' ? (
-          <>
-            <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
-            <img src={BILogo} className="bi-logo" alt="BI Logo" />
-            <Typography className="auth-img-text">
-              {t('enjoy200PercentDepositBonus')}
-              <br /> {t('matchUpto25000')}
-            </Typography>
-          </>
-        ) : null
-      }
+      // dialogAuthBgImage={
+      //   modalContent === 'Login' ? (
+      //     <>
+      //       <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
+      //       <img src={BILogo} className="bi-logo" alt="BI Logo" />
+      //       <Typography className="auth-img-text">
+      //         {t('enjoy200PercentDepositBonus')}
+      //         <br /> {t('matchUpto25000')}
+      //       </Typography>
+      //     </>
+      //   ) : modalContent === 'Register' ? (
+      //     <>
+      //       <img src={BrandLogo} className="brand-logo" alt="Brand Logo" />
+      //       <img src={BILogo} className="bi-logo" alt="BI Logo" />
+      //       <Typography className="auth-img-text">
+      //         {t('enjoy200PercentDepositBonus')}
+      //         <br /> {t('matchUpto25000')}
+      //       </Typography>
+      //     </>
+      //   ) : null
+      // }
+      dialogAuthBgImage={modalContent === 'Login' || modalContent === 'Register' ? true : null}
     >
       {modalContent === 'Login' && <Login />}
       {modalContent === 'Register' && <Signup />}
