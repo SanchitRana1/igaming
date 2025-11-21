@@ -7,7 +7,7 @@ import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialo
 import InfoIcon from '../../../../assets/icons/Info';
 import LeaderboardBannerWrapper from './style';
 
-const bgImgSrc = '/assets/images/stock-images/leaderboard-banner-bg-img-02.webp';
+const bgImgSrc = '/assets/images/stock-images/leaderboard-banner-bg-img-01.webp';
 const bgImgSrcMobile = '/assets/images/stock-images/mobile-leaderboard-banner-bg-img-02.webp';
 // const brandLogoImg = '/assets/images/stock-images/brand-logo-white.webp';
 
