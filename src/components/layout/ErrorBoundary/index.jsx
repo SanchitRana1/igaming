@@ -1,5 +1,7 @@
 import React, { Component } from 'react';
-import { Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
+import { Link } from 'react-router-dom';
+import ErrorBoundaryWrapper from './style';
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -25,7 +27,33 @@ class ErrorBoundary extends Component {
     // };
 
     if (hasError) {
-      return <Typography variant="h3">Something went Wrong</Typography>;
+      return (
+        <ErrorBoundaryWrapper>
+          <Box className="card">
+            <Typography className="error-code">500</Typography>
+            <Typography className="title">Something Went Wrong</Typography>
+            <Typography className="desc">
+              An unexpected error occurred. You can reload the page or contact support and we will help you recover your
+              session.
+            </Typography>
+
+            <Box className="actions">
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={() => window.location.reload()}
+                className="btn-primary"
+              >
+                Reload Page
+              </Button>
+
+              <Button component={Link} to="/support" variant="outlined" color="primary" className="btn-secondary">
+                Contact Support
+              </Button>
+            </Box>
+          </Box>
+        </ErrorBoundaryWrapper>
+      );
     }
 
     return children;
