@@ -48,6 +48,8 @@ export class SocketOps {
         // parser: customParser,
         reconnectionAttempts: 10,
         reconnectionDelay: 5000,
+        transports: ['websocket'], // <-- FIX
+        upgrade: false,
       });
     }
     return this.manager;

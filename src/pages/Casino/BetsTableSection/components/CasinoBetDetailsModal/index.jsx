@@ -90,7 +90,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
                   {startCase(cleanGameName(bet?.gameName?.[i18n?.language] || bet?.gameName?.en))}
                 </Typography>
                 <Typography variant="h6" className="game-provider-text">
-                  {startCase(bet?.gameName?.[i18n?.language] || bet?.subCategoryName?.en)}
+                  {startCase(bet?.subCategoryName?.en) || bet?.gameName?.[i18n?.language]}
                 </Typography>
               </Box>
 
