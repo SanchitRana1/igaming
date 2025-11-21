@@ -347,12 +347,13 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             },
 
             '.subtitle-text': {
-              color: theme.palette.white.main,
+              color: theme.palette.grey[500],
               fontSize: theme.spacing(0.75),
               fontWeight: 400,
               lineHeight: 1.4,
               textAlign: 'center',
               margin: theme.spacing(0),
+              fontStyle: 'italic',
 
               span: {
                 fontSize: theme.spacing(0.625),
