@@ -27,7 +27,7 @@ const getVipPageTextContent = () => {
       titleText: t('theUnrivalledVipExperience'),
       // paraText: t('vipProgramDescription'),
       btnText: t('signUp'),
-      characterImgSrc: `${imgPath}vip-banner-character-img-01.webp`,
+      characterImgSrc: `${imgPath}vip-banner-character-img-02.webp`,
       bgImgSrc: `${imgPath}vip-banner-bg-img-01.webp`,
 
       customContent: <UserRankingCard />,
