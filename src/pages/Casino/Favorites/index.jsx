@@ -13,6 +13,7 @@ import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 // import BetsTableSection from '../BetsTableSection';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import ViewAllWrapper from './style';
+import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 
 const cardAnimation = {
   initial: {
@@ -63,7 +64,11 @@ const Favorites = () => {
             />
 
             <Box className="games-grid-wrap">
-              {loading ? null : favGames?.length > 0 ? (
+              {loading ? (
+                <Box className="game-loader">
+                  <ThreeDotLoader />
+                </Box>
+              ) : favGames?.length > 0 ? (
                 <Box className="games-grid-box">
                   {favGames?.map((game, index) => (
                     <motion.div
