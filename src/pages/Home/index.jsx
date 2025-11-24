@@ -23,7 +23,7 @@ import SportsbookGamesSliderSection from '../Sportsbook/Home/components/GamesSli
 // import LiveIcon from '../../assets/icons/Live';
 import LandingWrapper from './style';
 // import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
-import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
+// import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
 import { setSelectedSport, getSportsStart } from '../../redux-saga/sportsbook/sport/sport.redux';
 import sportsbookPageTabsTextContent from '../Sportsbook/Home/components/GamesTabContent/constant';
 import CustomGameCard from '../../components/Common_UI/CustomGameCard';
@@ -105,15 +105,17 @@ const Landing = () => {
         })
       );
     }
-    dispatch(getSportsStart());
+    if (!sports?.length) {
+      dispatch(getSportsStart());
+    }
 
-    // if(to){
-    dispatch(
-      getTopLiveMatchesStart({
-        page: 1,
-        limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
-      })
-    );
+    // get top live matches for home page
+    // dispatch(
+    //   getTopLiveMatchesStart({
+    //     page: 1,
+    //     limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
+    //   })
+    // );
     // }
   }, [userInfo?.id, dispatch, casinoGames?.count]);
 
