@@ -14,8 +14,7 @@ import FeaturesSection from '../../components/Common_Sections/FeaturesSection';
 import PayOptionsSection from '../../components/Common_Sections/PayOptionsSection';
 import TransferVIPStatusSection from '../../components/Common_Sections/TransferVIPStatusSection';
 // import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
-import BetsTableSection from '../Casino/BetsTableSection';
-import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
+// import BetsTableSection from '../Casino/BetsTableSection';
 import { getQueryParam } from '../../helpers/helper';
 import { getCasinoGamesStart } from '../../redux-saga/casino/allGames/allGames.redux';
 import GamesSliderSection from '../../components/Common_Sections/GamesSliderSection';
@@ -89,9 +88,11 @@ const Landing = () => {
     })) || [];
   useEffect(() => {
     if ((btag || cxd) && !isLoggedIn) openSignUpPopup();
-    if (isLoggedIn) {
-      dispatch(fetchVipUserStart());
-    }
+    // if (isLoggedIn) {
+    //         console.log('Fetching VIP user data from Header component');
+
+    //   dispatch(fetchVipUserStart());
+    // }
   }, [btag, cxd, isLoggedIn, vipUser?.progress]);
 
   useEffect(() => {
@@ -252,7 +253,7 @@ const Landing = () => {
               cardContent={vipContent.content[1].cardContent}
             /> */}
 
-            <BetsTableSection />
+            {/* <BetsTableSection /> */}
           </Box>
         </Box>
       </Box>

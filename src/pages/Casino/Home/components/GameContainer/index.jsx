@@ -22,7 +22,7 @@ import GameDetailsSection from '../../../../../components/Common_Sections/GameDe
 import useLandingHooks from '../../../../Home/hooks/useLandingHooks';
 import GamesSliderSection from '../../../../../components/Common_Sections/GamesSliderSection';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../../../utils/constants';
-import BetsTableSection from '../../../BetsTableSection';
+// import BetsTableSection from '../../../BetsTableSection';
 import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
 import CurrencyDropdown from '../../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
 import { GameContainerWrapper, GamePlayModalWrapper } from './style';
@@ -412,7 +412,7 @@ const GameContainer = () => {
         isLoggedIn={isLoggedIn}
       />
 
-      <BetsTableSection />
+      {/* <BetsTableSection /> */}
     </GameContainerWrapper>
   );
 };

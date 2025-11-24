@@ -11,11 +11,7 @@ import VIPPerks from './components/VIPPerks';
 import FAQSection from '../../components/Common_Sections/FAQSection';
 import CrownVIPIcon from '../../assets/icons/Crown-VIP';
 import getVipPageTextContent from './constant';
-import {
-  fetchAllVipRanksStart,
-  fetchAllVipSubcategoriesStart,
-  fetchVipUserStart,
-} from '../../redux-saga/vip/vip.redux';
+import { fetchAllVipRanksStart, fetchAllVipSubcategoriesStart } from '../../redux-saga/vip/vip.redux';
 import VIPWrapper from './style';
 
 const VIPPage = () => {
@@ -26,8 +22,7 @@ const VIPPage = () => {
   const dispatch = useDispatch();
   // const { handleOpen } = useAuthHooks();
 
-  const { isLoggedIn } = useSelector((state) => state.auth);
-  const { allVipRanks, vipUser, allVipSubcategories } = useSelector((state) => state.vip);
+  const { allVipRanks, allVipSubcategories } = useSelector((state) => state.vip);
   useEffect(() => {
     if (!allVipRanks) {
       dispatch(fetchAllVipRanksStart());
@@ -40,15 +35,15 @@ const VIPPage = () => {
     }
   }, [allVipSubcategories, dispatch]);
 
-  // Fetch vip user when logged in OR when vipUser changes
-  useEffect(() => {
-    if (isLoggedIn) {
-      // if (!prevVipUserRef.current || !isEqual(prevVipUserRef.current, vipUser)) {
-      dispatch(fetchVipUserStart());
-      // prevVipUserRef.current = vipUser;
-      // }
-    }
-  }, [isLoggedIn, vipUser?.progress, dispatch]);
+  // // Fetch vip user when logged in OR when vipUser changes
+  // useEffect(() => {
+  //   if (isLoggedIn) {
+  //     // if (!prevVipUserRef.current || !isEqual(prevVipUserRef.current, vipUser)) {
+  //     dispatch(fetchVipUserStart());
+  //     // prevVipUserRef.current = vipUser;
+  //     // }
+  //   }
+  // }, [isLoggedIn, vipUser?.progress, dispatch]);
 
   return (
     <VIPWrapper className="vip-wrapper">

@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import SportsbookOddsWrapper from '../../../components/Common_Sections/SportsbookOddsSection/style';
 import LiveMatches from '../Home/LiveMatches';
-import BetsTableSection from '../../Casino/BetsTableSection';
+// import BetsTableSection from '../../Casino/BetsTableSection';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 import SportsbookHomeWrapper from '../SportsEvent/style';
 
@@ -30,7 +30,7 @@ const LiveEventPage = () => {
                   </Box>
                 </Box>
               </Box>
-              <BetsTableSection />
+              {/* <BetsTableSection /> */}
             </SportsbookOddsWrapper>
           </Box>
         </Box>

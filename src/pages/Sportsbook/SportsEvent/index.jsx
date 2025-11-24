@@ -18,7 +18,7 @@ import GridThreeIcon from '../../../assets/icons/Grid-Three';
 import PopularFilter from '../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 import { setGridView, setSelectMarketView } from '../../../redux-saga/sportsbook/setting/setting.redux';
 import Tournament from './Tournament';
-import BetsTableSection from '../../Casino/BetsTableSection';
+// import BetsTableSection from '../../Casino/BetsTableSection';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
 import { BackButtonWrapper } from '../../../style';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
@@ -269,7 +269,7 @@ const SportEvent = () => {
           </Box>
         </Box>
       </Box>
-      <BetsTableSection />
+      {/* <BetsTableSection /> */}
     </SportsbookOddsWrapper>
   );
 };

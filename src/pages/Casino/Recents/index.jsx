@@ -10,7 +10,7 @@ import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSe
 import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import useFetchGames from './useFetchGames';
 import RecentlyPlayedIcon from '../../../assets/icons/Recently-Played';
-import BetsTableSection from '../BetsTableSection';
+// import BetsTableSection from '../BetsTableSection';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import ViewAllWrapper from './style';
 
@@ -113,7 +113,7 @@ const Recents = () => {
 
             <ProvidersSliderSection />
 
-            <BetsTableSection />
+            {/* <BetsTableSection /> */}
           </Box>
         </Box>
       </Box>
