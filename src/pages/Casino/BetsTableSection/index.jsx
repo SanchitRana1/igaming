@@ -26,7 +26,7 @@ const BetsTableSection = () => {
       value: 2,
     },
     {
-      content: <MyBets />,
+      content: <MyBets isClickable />,
       value: 3,
     },
   ];

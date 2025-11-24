@@ -3,7 +3,7 @@ import { Box } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import SportsbookOddsWrapper from '../../../components/Common_Sections/SportsbookOddsSection/style';
-import BetsTableSection from '../../Casino/BetsTableSection';
+// import BetsTableSection from '../../Casino/BetsTableSection';
 import Prematches from '../Home/Prematches';
 import SportsbookHomeWrapper from '../SportsEvent/style';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
@@ -23,7 +23,7 @@ const Index = () => {
           <Box className="sportsbook-home-wrap">
             <SportsbookOddsWrapper className="sportsbook-odds-wrapper">
               <Prematches />
-              <BetsTableSection />
+              {/* <BetsTableSection /> */}
             </SportsbookOddsWrapper>
           </Box>
         </Box>

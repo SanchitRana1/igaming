@@ -14,8 +14,7 @@ import FeaturesSection from '../../components/Common_Sections/FeaturesSection';
 import PayOptionsSection from '../../components/Common_Sections/PayOptionsSection';
 import TransferVIPStatusSection from '../../components/Common_Sections/TransferVIPStatusSection';
 // import LandingBannerSliderTextContent from '../../components/Common_Sections/LandingBannerSliderSection/constant';
-import BetsTableSection from '../Casino/BetsTableSection';
-import { fetchVipUserStart } from '../../redux-saga/vip/vip.redux';
+// import BetsTableSection from '../Casino/BetsTableSection';
 import { getQueryParam } from '../../helpers/helper';
 import { getCasinoGamesStart } from '../../redux-saga/casino/allGames/allGames.redux';
 import GamesSliderSection from '../../components/Common_Sections/GamesSliderSection';
@@ -24,7 +23,7 @@ import SportsbookGamesSliderSection from '../Sportsbook/Home/components/GamesSli
 // import LiveIcon from '../../assets/icons/Live';
 import LandingWrapper from './style';
 // import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
-import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
+// import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
 import { setSelectedSport, getSportsStart } from '../../redux-saga/sportsbook/sport/sport.redux';
 import sportsbookPageTabsTextContent from '../Sportsbook/Home/components/GamesTabContent/constant';
 import CustomGameCard from '../../components/Common_UI/CustomGameCard';
@@ -89,9 +88,11 @@ const Landing = () => {
     })) || [];
   useEffect(() => {
     if ((btag || cxd) && !isLoggedIn) openSignUpPopup();
-    if (isLoggedIn) {
-      dispatch(fetchVipUserStart());
-    }
+    // if (isLoggedIn) {
+    //         console.log('Fetching VIP user data from Header component');
+
+    //   dispatch(fetchVipUserStart());
+    // }
   }, [btag, cxd, isLoggedIn, vipUser?.progress]);
 
   useEffect(() => {
@@ -104,15 +105,17 @@ const Landing = () => {
         })
       );
     }
-    dispatch(getSportsStart());
+    if (!sports?.length) {
+      dispatch(getSportsStart());
+    }
 
-    // if(to){
-    dispatch(
-      getTopLiveMatchesStart({
-        page: 1,
-        limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
-      })
-    );
+    // get top live matches for home page
+    // dispatch(
+    //   getTopLiveMatchesStart({
+    //     page: 1,
+    //     limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
+    //   })
+    // );
     // }
   }, [userInfo?.id, dispatch, casinoGames?.count]);
 
@@ -252,7 +255,7 @@ const Landing = () => {
               cardContent={vipContent.content[1].cardContent}
             /> */}
 
-            <BetsTableSection />
+            {/* <BetsTableSection /> */}
           </Box>
         </Box>
       </Box>

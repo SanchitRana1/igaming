@@ -19,7 +19,7 @@ import { BackButtonWrapper, TrackerHolderWrapper } from '../../../style';
 import CustomButtonIcon from '../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../assets/icons/Arrow-Left';
 import CustomBreadcrumbs from '../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
-import BetsTableSection from '../BetsTableSection';
+// import BetsTableSection from '../BetsTableSection';
 import { liveTrackerSports } from '../shared/sportsConfig';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 
@@ -202,7 +202,7 @@ const SingleEvent = () => {
         </SingleEventWrapper>
       </TrackerHolderWrapper>
 
-      <BetsTableSection preventAutoLoad loading={sportsBetsLoading} isInitialLoad={isInitialLoad} />
+      {/* <BetsTableSection preventAutoLoad loading={sportsBetsLoading} isInitialLoad={isInitialLoad} /> */}
     </>
   );
 };

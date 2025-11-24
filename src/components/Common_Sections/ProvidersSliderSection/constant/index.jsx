@@ -10,7 +10,7 @@ const providersSliderCards = Array.from({ length: 28 }, (_, i) => {
   return {
     id: i + 1,
     providerCardContent: (
-      <CustomProviderCard providerImgSrc={`${imgPath}new-providers-logo-${logoNum}.svg`} betskiLogo={logoNum === 1} />
+      <CustomProviderCard providerImgSrc={`${imgPath}new-providers-logo-${logoNum}.svg`} logo={logoNum} />
     ),
   };
 });

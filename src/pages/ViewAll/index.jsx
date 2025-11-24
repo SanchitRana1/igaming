@@ -15,8 +15,9 @@ import categoryIcons from './constant';
 // Static_live_casino_cards
 import { liveGamesSliderCards } from '../Casino/Home/components/GamesTabContent/constant';
 import ViewAllWrapper from './style';
-import BetsTableSection from '../Casino/BetsTableSection';
+// import BetsTableSection from '../Casino/BetsTableSection';
 import i18n from '../../translation';
+import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
 
 const cardAnimation = {
   initial: {
@@ -81,8 +82,11 @@ const ViewAll = () => {
 
             <Box className="games-grid-wrap">
               <Box className="games-grid-box">
-                {loading ? null : // gamesLoader
-                categoriesGames?.CasinoGames?.length ? (
+                {loading ? (
+                  <Box className="game-loader">
+                    <ThreeDotLoader />
+                  </Box>
+                ) : categoriesGames?.CasinoGames?.length ? (
                   <>
                     {categoriesGames?.CasinoGames?.map((game, index) => (
                       <motion.div
@@ -150,7 +154,7 @@ const ViewAll = () => {
 
             <ProvidersSliderSection />
 
-            <BetsTableSection />
+            {/* <BetsTableSection /> */}
           </Box>
         </Box>
       </Box>

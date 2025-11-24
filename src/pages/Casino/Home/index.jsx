@@ -17,7 +17,7 @@ import { formatName } from '@helpers/helper';
 import GameShowsTabContent from './components/GamesTabContent/GameShowsTabContent';
 import CasinoHomeWrapper from './style';
 import promoBannerTextContent from '../../../components/Common_Sections/PromoBannerSection/constant';
-import BetsTableSection from '../BetsTableSection';
+// import BetsTableSection from '../BetsTableSection';
 import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFound';
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import i18n from '../../../translation';
@@ -204,7 +204,7 @@ const Home = () => {
 
             {/* <ProvidersSliderSection /> */}
 
-            <BetsTableSection />
+            {/* <BetsTableSection /> */}
             {/* <LiveCasinoBets/> */}
           </Box>
         </Box>

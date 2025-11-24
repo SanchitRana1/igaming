@@ -19,6 +19,13 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
             gap: 'var(--games-grid-gap)',
             margin: `${theme.spacing(2)} auto`,
           },
+          '.game-loader': {
+            gridColumn: '1 / -1',
+            display: 'grid',
+            placeItems: 'center',
+            // minHeight: '200px',
+            width: '100%',
+          },
 
           '.load-more-btn-box': {
             display: 'flex',
@@ -56,11 +63,11 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
             '.games-grid-box': {
               '--games-grid-number': 8,
               '--games-grid-gap': theme.spacing(0.75),
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    },
   },
 
   [theme.breakpoints.down('xl')]: {
@@ -71,11 +78,11 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
             '.games-grid-box': {
               '--games-grid-number': 7,
               '--games-grid-gap': theme.spacing(0.75),
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    },
   },
 
   [theme.breakpoints.down('lg')]: {
@@ -86,11 +93,11 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
             '.games-grid-box': {
               '--games-grid-number': 6,
               '--games-grid-gap': theme.spacing(0.5),
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    },
   },
 
   [theme.breakpoints.down('md')]: {
@@ -101,11 +108,11 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
             '.games-grid-box': {
               '--games-grid-number': 5,
               '--games-grid-gap': theme.spacing(0.5),
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    },
   },
 
   [theme.breakpoints.down('sm')]: {
@@ -116,11 +123,11 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
             '.games-grid-box': {
               '--games-grid-number': 4,
               '--games-grid-gap': theme.spacing(0.5),
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    },
   },
 
   [theme.breakpoints.down('xs')]: {
@@ -131,11 +138,11 @@ const ViewAllWrapper = styled(Box)(({ theme }) => ({
             '.games-grid-box': {
               '--games-grid-number': 3,
               '--games-grid-gap': theme.spacing(0.375),
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    },
   },
 }));
 

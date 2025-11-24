@@ -5,7 +5,7 @@ import CustomMenuDropdown from '../../../Common_UI/CustomMenuDropdown/CustomMenu
 import FilterIcon from '../../../../assets/icons/Filter';
 
 const ProvidersFilter = ({ providerFilter, selectedProvider, setSelectedProvider }) => {
-  console.log('filterOption', providerFilter);
+  // console.log('filterOption', providerFilter);
   const { t } = useTranslation();
   return (
     <Box className="filter-box">

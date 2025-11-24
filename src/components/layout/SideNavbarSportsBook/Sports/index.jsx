@@ -37,7 +37,9 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen, handleOtherClick }) => 
   const [isAllESportsExpanded, setIsAllESportsExpanded] = useState(false);
 
   useEffect(() => {
-    dispatch(getSportsStart());
+    if (!sports?.length) {
+      dispatch(getSportsStart());
+    }
   }, [dispatch]);
 
   const handleAllSportsToggle = () => {

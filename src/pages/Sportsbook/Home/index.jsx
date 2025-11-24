@@ -14,7 +14,7 @@ import StartingSoonIcon from '../../../assets/icons/Starting-Soon';
 import promoBannerTextContent from '../../../components/Common_Sections/PromoBannerSection/constant';
 import Prematches from './Prematches';
 import { getAuthToken } from '../../../utils/tokenOps';
-import BetsTableSection from '../BetsTableSection';
+// import BetsTableSection from '../BetsTableSection';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 
 const Home = () => {
@@ -71,7 +71,7 @@ const Home = () => {
 
             <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
-            <BetsTableSection />
+            {/* <BetsTableSection /> */}
           </Box>
         </Box>
       </Box>
