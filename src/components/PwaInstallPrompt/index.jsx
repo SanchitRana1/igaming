@@ -11,6 +11,7 @@ const PwaInstallPrompt = () => {
   // if (!iosInstallPrompt && !webInstallPrompt) {
   //   return null
   // }
+  //
   if (!iosInstallPrompt) {
     return null;
   }
