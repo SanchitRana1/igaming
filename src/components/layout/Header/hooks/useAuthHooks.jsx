@@ -31,7 +31,12 @@ const useAuthHooks = () => {
   };
 
   const handleClose = () => {
-    dispatch(setOpenAuthPopup(!!isWaitlist && !!isVerifyEmailOpen));
+    if (modalContent === 'PinForm' || modalContent === 'confirmPinForm') {
+      dispatch(setModalContent(''));
+    }
+    const shouldOpen =
+      !!isWaitlist && !!isVerifyEmailOpen && modalContent !== 'PinForm' && modalContent !== 'confirmPinForm';
+    dispatch(setOpenAuthPopup(shouldOpen));
     dispatch(resetSignUp());
     dispatch(setForgotPasswordData(null));
   };

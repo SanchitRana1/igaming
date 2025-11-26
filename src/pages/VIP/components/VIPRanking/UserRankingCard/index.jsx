@@ -29,7 +29,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
       ) : (
         <>
           <Box className="card-img-box">
-            <img src={vipUser?.categoryImage || vipUser?.currentVipTier?.imageUrl} alt="User" />
+            <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="User" />
           </Box>
           <Box className="card-text-box">
             <Typography variant="h5" className="welcome-text">
@@ -69,7 +69,6 @@ const UserRankingCard = ({ vipUserLoading }) => {
               {t('currentRank')} -{' '}
               <Typography component="span" className="text">
                 {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
-                {/* <img src={vipUser?.nextVipTier?.imageUrl} alt="User" /> */}
                 {vipUser?.currentVipTier?.name}
               </Typography>
             </Typography>
@@ -78,7 +77,6 @@ const UserRankingCard = ({ vipUserLoading }) => {
               {t('nextRank')} -{' '}
               <Typography component="span" className="text">
                 {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
-                {/* <img src={vipUser?.nextVipTier?.imageUrl} alt="User" /> */}
                 {vipUser?.nextVipTier?.name}
               </Typography>
             </Typography>
