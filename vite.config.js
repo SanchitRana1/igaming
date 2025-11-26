@@ -6,6 +6,7 @@ import eslint from 'vite-plugin-eslint';
 import svgr from '@svgr/rollup';
 import path from 'path';
 import viteImagemin from 'vite-plugin-imagemin';
+// import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -13,6 +14,36 @@ export default defineConfig({
     react(),
     eslint(),
     svgr(),
+    //  PWA Plugin Added
+    // VitePWA({
+    //   registerType: 'autoUpdate',
+    //   manifest: {
+    //     name: 'Betski',
+    //     short_name: 'Betski',
+    //     start_url: '/',
+    //     display: 'standalone',
+    //     theme_color: '#000000',
+    //     background_color: '#000000',
+    //     orientation: 'portrait',
+    //     icons: [
+    //       {
+    //         src: '/icons/icon-192x192.png',
+    //         sizes: '192x192',
+    //         type: 'image/png'
+    //       },
+    //       {
+    //         src: '/icons/icon-512x512.png',
+    //         sizes: '512x512',
+    //         type: 'image/png'
+    //       }
+    //     ]
+    //   },
+    //   includeAssets: [
+    //     'LogoSign.webp',
+    //     'icons/icon-192x192.png',
+    //     'icons/icon-512x512.png'
+    //   ]
+    // }),
     viteImagemin({
       gifsicle: { optimizationLevel: 3 },
       mozjpeg: { quality: 75 },

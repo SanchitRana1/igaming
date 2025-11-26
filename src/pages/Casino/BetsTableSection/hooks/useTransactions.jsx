@@ -38,6 +38,12 @@ const useTransactions = () => {
   };
 
   useEffect(() => {
+    dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 20 }));
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === 0) return; // already fetched
+
     switch (activeTab) {
       case 0: {
         dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 20 }));
