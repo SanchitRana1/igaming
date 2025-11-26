@@ -17,23 +17,36 @@ import theme from '@theme';
 import BrandLogoLoaderSection from './components/Common_Sections/BrandLogoLoaderSection';
 import './App.scss';
 
-const App = () => (
-  <ThemeProvider theme={theme}>
-    <Notifications position="top-right" />
-    <CssBaseline />
-    <GoogleOAuthProvider clientId={config.googleKey}>
-      <I18nextProvider i18n={i18n}>
-        <ErrorBoundary>
-          <Provider store={globalStore}>
-            <Suspense fallback={<BrandLogoLoaderSection />}>
-              <Routes />
-            </Suspense>
-          </Provider>
-          <ToastWrapper />
-        </ErrorBoundary>
-      </I18nextProvider>
-    </GoogleOAuthProvider>
-  </ThemeProvider>
-);
+function App() {
+  // Service worker for PWA
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker
+      .register('/service-worker.js')
+      .then((registration) => {
+        console.log('Service Worker registered with scope:', registration.scope);
+      })
+      .catch((error) => {
+        console.error('Error registering Service Worker:', error);
+      });
+  }
+  return (
+    <ThemeProvider theme={theme}>
+      <Notifications position="top-right" />
+      <CssBaseline />
+      <GoogleOAuthProvider clientId={config.googleKey}>
+        <I18nextProvider i18n={i18n}>
+          <ErrorBoundary>
+            <Provider store={globalStore}>
+              <Suspense fallback={<BrandLogoLoaderSection />}>
+                <Routes />
+              </Suspense>
+            </Provider>
+            <ToastWrapper />
+          </ErrorBoundary>
+        </I18nextProvider>
+      </GoogleOAuthProvider>
+    </ThemeProvider>
+  );
+}
 
 export default App;
