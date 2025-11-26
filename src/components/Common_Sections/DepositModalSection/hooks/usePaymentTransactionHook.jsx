@@ -369,22 +369,25 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
     const filteredNetworks = getNetworkOptionsByCurrencyCode(currencyCode);
     setNetworkOptions(filteredNetworks);
 
-    await setFieldValue('networkCode', filteredNetworks?.[0]?.value || '', false);
+    const preferredNetwork =
+      filteredNetworks?.find((n) => n.value === values?.networkCode) ||
+      filteredNetworks?.find((n) => n.label?.toLowerCase().includes('sol')) ||
+      filteredNetworks?.[0] ||
+      null;
+    await setFieldValue('networkCode', preferredNetwork?.value || '', false);
     await setFieldValue('currencyCode', currencyCode, false);
 
     dispatch(setSelectedCurrencyStart(currencyCode));
 
     dispatch(
       getTransactionLimitStart({
-        currencyCode: filteredNetworks?.[0]?.value || currencyCode,
+        currencyCode: preferredNetwork?.value || currencyCode,
         type: 'deposit',
         mainCurrency: currencyCode,
       })
     );
     if (!skipGenerate) {
-      dispatch(
-        depositStart({ mainCurrency: currencyCode, currencyCode: filteredNetworks?.[0]?.value || currencyCode })
-      );
+      dispatch(depositStart({ mainCurrency: currencyCode, currencyCode: preferredNetwork?.value || currencyCode }));
     }
 
     lastProcessedCurrency.current.deposit = cacheKey;
