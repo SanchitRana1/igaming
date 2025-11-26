@@ -12,6 +12,8 @@ import {
   setModalContent,
   setOpenAuthPopup,
   registrationCountStart,
+  setVerificationDetails,
+  resetAuthSuccess,
 } from '@reduxSaga/auth/auth.redux';
 import { profileMenuList } from '../constant';
 
@@ -37,6 +39,10 @@ const useAuthHooks = () => {
     const shouldOpen =
       !!isWaitlist && !!isVerifyEmailOpen && modalContent !== 'PinForm' && modalContent !== 'confirmPinForm';
     dispatch(setOpenAuthPopup(shouldOpen));
+    dispatch(setOpenAuthPopup(!!isWaitlist && !!isVerifyEmailOpen));
+    dispatch(setModalContent(''));
+    dispatch(setVerificationDetails({ message: null, verificationDetails: null }));
+    dispatch(resetAuthSuccess());
     dispatch(resetSignUp());
     dispatch(setForgotPasswordData(null));
   };
