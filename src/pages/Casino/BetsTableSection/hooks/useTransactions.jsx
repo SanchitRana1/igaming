@@ -37,20 +37,20 @@ const useTransactions = () => {
     setPage(newPage);
   };
 
-  useEffect(() => {
-    dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 20 }));
-  }, []);
+  // useEffect(() => {
+  //   dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 20 }));
+  // }, []);
 
   useEffect(() => {
-    if (activeTab === 0) return; // already fetched
+    // if (activeTab === 0) return; // already fetched
 
     switch (activeTab) {
       case 0: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 20 }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'bets', limit: 10 }));
         break;
       }
       case 1: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'highroller', limit: 30 }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'highroller', limit: 10 }));
         break;
       }
       case 2: {
@@ -58,7 +58,7 @@ const useTransactions = () => {
         break;
       }
       case 3: {
-        dispatch(getAllCasinoBetsStart({ isPage: 'mybet', limit: 20 }));
+        dispatch(getAllCasinoBetsStart({ isPage: 'mybet', limit: 10 }));
         break;
       }
       default: {
@@ -66,7 +66,7 @@ const useTransactions = () => {
         break;
       }
     }
-  }, [activeTab, dispatch, userData]);
+  }, [activeTab, dispatch]);
   return {
     activeTab,
     page,

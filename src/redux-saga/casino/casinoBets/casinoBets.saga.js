@@ -1,5 +1,5 @@
 import { put, takeEvery } from 'redux-saga/effects';
-import getAllCasinoBetsService from '../../../network/services/casinoBets.service';
+import getAllCasinoBetsService, { getMyCasinoBetsService } from '../../../network/services/casinoBets.service';
 import { getAllCasinoBetsFailure, getAllCasinoBetsStart, getAllCasinoBetsSuccess } from './casinoBets.redux';
 
 function* casinoBetsWatcher() {
@@ -8,7 +8,12 @@ function* casinoBetsWatcher() {
 
 function* getCasinoBetsWorker(action) {
   try {
-    const data = yield getAllCasinoBetsService(action?.payload);
+    let data;
+    if (action?.payload?.isPage === 'mybet') {
+      data = yield getMyCasinoBetsService(action?.payload);
+    } else {
+      data = yield getAllCasinoBetsService(action?.payload);
+    }
     if (data) {
       yield put(
         getAllCasinoBetsSuccess({
