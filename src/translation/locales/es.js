@@ -725,6 +725,9 @@ const es = {
   // Generic Messages
   updatedSuccessfully: 'Actualizado con éxito',
 
+  MakePrivateProfile: 'Haz que tu perfil sea privado',
+  privateProfileDescription: 'Cuando esté activado, solo tú podrás ver los detalles y la actividad de tu perfil.',
+
   // Contact Information
   supportEmail: 'support@Betski.com',
   partnersEmail: 'partners@Betski.com',

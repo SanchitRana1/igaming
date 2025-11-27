@@ -95,7 +95,19 @@ const useBets = ({ betData, myBetTab }) => {
               break;
             }
             case 'user':
-              val = bet?.username || '';
+              if (bet?.isPrivate) {
+                val = (
+                  <CustomTooltip title="Hidden" placement="top">
+                    <Box sx={{ display: 'inline-block' }}>
+                      <Typography component="span" style={{ userSelect: 'none', cursor: 'default' }}>
+                        Hidden
+                      </Typography>
+                    </Box>
+                  </CustomTooltip>
+                );
+              } else {
+                val = bet?.username || '';
+              }
               break;
             case 'amount': {
               const formatedAmount = betObj?.[el.mapTo] ?? 0;
@@ -181,10 +193,15 @@ const useBets = ({ betData, myBetTab }) => {
           obj[el?.col?.toLowerCase()] =
             el?.mapTo === 'gameName' || el?.mapTo === 'user' ? (
               // || el?.mapTo === 'user'
-              <Box className="game-cell" display="flex" gap={1}>
+              <Box
+                className="game-cell"
+                display="flex"
+                gap={1}
+                onClick={el?.mapTo === 'user' && bet?.isPrivate ? (e) => e.stopPropagation() : undefined}
+              >
                 <Box className="img-box">
                   {el?.mapTo === 'user' && !bet?.profileImage ? (
-                    bet?.vipImageUrl ? (
+                    bet?.vipImageUrl && !bet?.isPrivate ? (
                       <img
                         src={el?.mapTo === 'user' && bet?.vipImageUrl}
                         alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
