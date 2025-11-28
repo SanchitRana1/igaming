@@ -12,7 +12,7 @@ const SocialAuthButtons = ({ login = false }) => {
     handleMetaMaskLogin,
     handlePhantomLogin,
     handleGoogleLogin,
-    handleTwitchLogin,
+    // handleTwitchLogin,
     metamaskLoading,
     phantomLoading,
   } = useSocialHooks(login);
@@ -25,12 +25,12 @@ const SocialAuthButtons = ({ login = false }) => {
       onClick: () => handleGoogleLogin(),
       src: '../../../../assets/images/stock-images/gmail-logo.webp',
     },
-    {
-      disabled: false,
-      buttonTitle: t('twitch'),
-      onClick: () => handleTwitchLogin(),
-      src: '../../../../assets/images/stock-images/twitch-logo.webp',
-    },
+    // {
+    //   disabled: false,
+    //   buttonTitle: t('twitch'),
+    //   onClick: () => handleTwitchLogin(),
+    //   src: '../../../../assets/images/stock-images/twitch-logo.webp',
+    // },
     {
       disabled: metamaskLoading,
       buttonTitle: t('metamask'),
