@@ -22,6 +22,8 @@ const initialState = {
   casinoGameEdge: null,
   casinoGameEdgeSuccess: false,
   casinoGameEdgeLoading: false,
+  providerList: [],
+  providerListLoading: false,
 };
 
 const allGamesSlice = createSlice({
@@ -174,6 +176,88 @@ const allGamesSlice = createSlice({
       state.casinoGameEdgeSuccess = false;
       state.casinoGameEdgeLoading = false;
     },
+    getProviderListStart: (state) => {
+      state.providerList = null;
+      state.providerListLoading = true;
+    },
+    getProviderListSuccess: (state, action) => {
+      state.providerList = action?.payload;
+      state.providerListLoading = false;
+    },
+    getProviderListFailure: (state) => {
+      state.providerList = null;
+      state.providerListLoading = false;
+    },
+    getProvidersGamesListStart: (state, action) => {
+      if (action.payload.loadMoreGames) {
+        state.loadMoreLoading = action.payload.loadMoreGames;
+      } else {
+        state.loading = true;
+      }
+    },
+    // getProvidersGamesListSuccess: (state, action) => {
+    //   state.loading = false;
+    //   state.success = true;
+    //   state.loadMoreLoading = false;
+
+    //   console.log('action.payload', action?.payload)
+    //   if (action.payload?.categoriesGames) {
+    //     if (action.payload?.loadMoreGames) {
+    //       state.categoriesGames.CasinoGames = [
+    //         ...state.categoriesGames.CasinoGames,
+    //         ...action.payload.games,
+    //       ];
+    //     } else {
+    //       // state.categoriesGames = action.payload?.games;
+    //       state.categoriesGames = {
+    //         ...state.categoriesGames,
+    //         CasinoGames: action.payload.games,
+    //       };
+    //     }
+    //   }
+    //   if (!action.payload?.categoriesGames) {
+    //     state.games = action.payload?.games;
+    //   }
+    //   if (action.payload.count) {
+    //     state.count += action.payload.count || 0;
+    //   }
+    //   state.totalCount = action.payload.totalCount;
+    //   state.error = false;
+    //   state.success = true;
+
+    //   // state.providersGamesList = action?.payload;
+    //   // state.providersGamesListLoading = false;
+    // },
+    getProvidersGamesListSuccess: (state, action) => {
+      state.loading = false;
+      state.success = true;
+      state.loadMoreLoading = false;
+
+      const isCategories = action.payload?.categoriesGames;
+
+      if (isCategories) {
+        const oldList = state.categoriesGames?.CasinoGames || [];
+        const newList = action.payload.games;
+
+        state.categoriesGames = {
+          ...state.categoriesGames,
+          CasinoGames: action.payload.loadMoreGames ? [...oldList, ...newList] : newList,
+        };
+      } else {
+        state.games = action.payload.games;
+      }
+
+      state.count = action.payload.loadMoreGames ? state.count + action.payload.count : action.payload.count;
+
+      state.totalCount = action.payload.totalCount;
+      state.error = false;
+    },
+    getProvidersGamesListFailure: (state) => {
+      state.loading = false;
+      state.loadMoreLoading = false;
+      state.error = 'API_FAIL';
+      state.success = false;
+    },
   },
 });
 
@@ -191,6 +275,12 @@ export const {
   getMiniGamesEdgeStart,
   getMiniGamesEdgeSuccess,
   getMiniGamesEdgeFailure,
+  getProviderListStart,
+  getProviderListSuccess,
+  getProviderListFailure,
+  getProvidersGamesListStart,
+  getProvidersGamesListSuccess,
+  getProvidersGamesListFailure,
 } = allGamesSlice.actions;
 
 export default allGamesSlice.reducer;

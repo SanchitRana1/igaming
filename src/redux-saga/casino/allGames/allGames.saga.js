@@ -13,11 +13,19 @@ import {
   getMiniGamesEdgeStart,
   getMiniGamesEdgeSuccess,
   getMiniGamesEdgeFailure,
+  getProviderListStart,
+  getProviderListSuccess,
+  getProviderListFailure,
+  getProvidersGamesListStart,
+  getProvidersGamesListSuccess,
+  getProvidersGamesListFailure,
 } from './allGames.redux';
 import {
   addOrRemoveFavoriteService,
   getAllGamesGamesService,
+  getAllProvidersService,
   getCasinoGamesEdgeService,
+  getProvidersGamesService,
   getSubcategoryGamesService,
 } from '../../../network/services/casino.service';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -27,6 +35,8 @@ function* allGamesWatcher() {
   yield takeLatest(getCasinoGamesStart.type, getCasinoGamesWorker);
   yield takeLatest(addToFavGamesStart.type, addToFavGamesWorker);
   yield takeLatest(getMiniGamesEdgeStart.type, getCasinoGamesEdgeWorker);
+  yield takeLatest(getProviderListStart.type, getProvidersListWorker);
+  yield takeLatest(getProvidersGamesListStart.type, getProvidersGamesListWorker);
 }
 
 function* allGamesWorker(action) {
@@ -106,6 +116,37 @@ function* getCasinoGamesEdgeWorker(action) {
     }
   } catch (error) {
     yield put(getMiniGamesEdgeFailure());
+  }
+}
+
+function* getProvidersListWorker() {
+  try {
+    const data = yield getAllProvidersService();
+    if (data?.provider) {
+      yield put(getProviderListSuccess(data?.provider));
+    }
+  } catch (error) {
+    yield put(getProviderListFailure());
+  }
+}
+
+function* getProvidersGamesListWorker(action) {
+  try {
+    const data = yield getProvidersGamesService(action?.payload);
+    if (data) {
+      yield put(
+        getProvidersGamesListSuccess({
+          count: data.categoryGames?.rows.length > 0 ? data?.categoryGames?.rows.length : 0,
+          games: data.categoryGames?.rows.length > 0 ? data.categoryGames?.rows : [],
+          totalCount: data.categoryGames?.count,
+          categoriesGames: !!action.payload?.categoriesGames,
+          initialLoading: !!action.payload?.initialLoading,
+          loadMoreGames: !!action.payload?.loadMoreGames,
+        })
+      );
+    }
+  } catch (error) {
+    yield put(getProvidersGamesListFailure());
   }
 }
 export default allGamesWatcher;
