@@ -92,7 +92,7 @@ const useFetchGames = (t) => {
       categoriesGames: true,
       initialLoading: page.current === 1,
       // category: categoryId ? [parseInt(categoryId, 10)] : [],
-      provider: selectedProvider?.value === 'all' ? '' : [selectedProvider?.value],
+      providerId: selectedProvider?.value === 'all' ? '' : selectedProvider?.value,
       limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
       pageNo: page.current,
       loadMoreGames: page.current !== 1,
