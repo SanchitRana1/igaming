@@ -125,7 +125,7 @@ const useFetchGames = (t) => {
     } else if (debouncedSearch !== null) {
       loadMoreGames(true);
     } else if (selectedProvider?.value) {
-      loadMoreGames(false);
+      loadMoreGames(true);
     }
   }, [dispatch, debouncedSearch, selectedProvider]);
 
@@ -133,7 +133,8 @@ const useFetchGames = (t) => {
   useEffect(() => {
     dispatch(resetRecentGames());
     page.current = 0;
-    loadMoreGames(false);
+    loadMoreGames(true);
+    setSelectedProvider(null);
 
     return () => {
       dispatch(resetRecentGames());

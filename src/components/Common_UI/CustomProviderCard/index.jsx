@@ -34,7 +34,7 @@ const CustomProviderCard = (props) => {
         break;
       case 'inOut':
         if (environment === 'production') {
-          providerId = '37'; // Temporary ID for InOut in production
+          providerId = '38';
         } else {
           providerId = '6';
         }
