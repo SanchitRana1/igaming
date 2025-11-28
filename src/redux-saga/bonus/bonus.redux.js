@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { logoutSuccess } from '../auth/auth.redux';
 
 const initialState = {
   loading: false,
@@ -52,6 +53,9 @@ const bonuses = createSlice({
       state.claimError = false;
       state.claimingBonus = null;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(logoutSuccess, () => initialState);
   },
 });
 

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Box, MenuItem, Typography, CircularProgress } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import { Box, MenuItem, Typography, CircularProgress, Badge } from '@mui/material';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
@@ -22,6 +23,11 @@ const RewardDropdown = () => {
 
   const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, fetchBonuses, handleClaimBonus } =
     useRewardDropdown();
+
+  const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
+  useEffect(() => {
+    if (isLoggedIn) fetchBonuses();
+  }, [isLoggedIn]);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -74,13 +80,19 @@ const RewardDropdown = () => {
     handleClose();
     navigate('/leaderboard');
   };
+  const claimableCount =
+    userBonuses && Array.isArray(userBonuses)
+      ? userBonuses.filter((bonus) => bonus.isFromAPI && bonus.status === 'active' && bonus.amount > 0).length
+      : 0;
 
   return (
     <Box className="rewards-dropdown-box">
       <CustomTooltip placement="bottom" title={t('rewards')}>
-        <CustomButtonIcon onClick={handleClick}>
-          <GiftBoxIcon />
-        </CustomButtonIcon>
+        <Badge badgeContent={claimableCount} color="error" invisible={!claimableCount} max={10}>
+          <CustomButtonIcon onClick={handleClick}>
+            <GiftBoxIcon />
+          </CustomButtonIcon>
+        </Badge>
       </CustomTooltip>
 
       <CustomMenu

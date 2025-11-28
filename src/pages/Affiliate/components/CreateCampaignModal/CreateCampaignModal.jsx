@@ -14,6 +14,7 @@ const CreateCampaignModal = () => {
 
   const dispatch = useDispatch();
   const { createCampaignLoading, createCampaignSuccess } = useSelector((state) => state.affiliate);
+  const { isLoggedIn } = useSelector((state) => state.auth || {});
 
   const generateCampaignCode = () => {
     const timestamp = Date.now().toString().slice(-6);
@@ -53,7 +54,7 @@ const CreateCampaignModal = () => {
   return (
     <CreateCampaignModalWrapper className="create-campaign-modal-wrapper">
       <Box className="modal-btn-box">
-        <CustomButton buttonType="primary" onClick={handleOpen}>
+        <CustomButton buttonType="primary" onClick={handleOpen} disabled={!isLoggedIn}>
           Create Campaign
         </CustomButton>
       </Box>

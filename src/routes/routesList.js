@@ -28,6 +28,7 @@ const SportBookHome = lazy(() => import('../components/layout/SportsBookLayout')
 const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'));
 const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetForgetPassword'));
 const ViewAll = lazy(() => import('@page/ViewAll'));
+const ViewAllProviderGames = lazy(() => import('@page/ViewAllProviderGames'));
 const Referral = lazy(() => import('@page/Referrals'));
 const ResponsibleGambling = lazy(() => import('@page/ResponsibleGambling/index'));
 const SingleEvent = lazy(() => import('../pages/Sportsbook/SingleEvent'));
@@ -133,6 +134,14 @@ const routesList = [
   {
     path: ROUTE_PATHS.VIEW_ALL_PAGE,
     component: ViewAll,
+    isPrivate: false,
+    showHeader: false,
+    showFooter: false,
+  },
+
+  {
+    path: ROUTE_PATHS.VIEW_ALL_PROVIDER_GAMES,
+    component: ViewAllProviderGames,
     isPrivate: false,
     showHeader: false,
     showFooter: false,

@@ -3,7 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
-import { getAllGamesStart, resetGames, addToFavGamesStart } from '@reduxSaga/casino/allGames/allGames.redux';
+import {
+  getAllGamesStart,
+  resetGames,
+  addToFavGamesStart,
+  getProviderListStart,
+} from '@reduxSaga/casino/allGames/allGames.redux';
 import notify from '@helpers/notify.helpers';
 import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
@@ -12,7 +17,7 @@ const useFetchGames = (t, langCode) => {
   const { categoryId = '', subCategoryId = '' } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { loading, categoriesGames, loadMoreLoading, totalCount, count } = useSelector(
+  const { loading, categoriesGames, loadMoreLoading, totalCount, count, providerList } = useSelector(
     (state) => state.casino.allGames
   );
   const { loginData: userInfo, isLoggedIn, userData, walletAmount } = useSelector((state) => state.auth);
@@ -26,10 +31,10 @@ const useFetchGames = (t, langCode) => {
   const Providers = [
     { value: 'all', title: t('all') }, // Default "All" option
     ...Object.values(
-      categoriesGames?.CasinoGames?.reduce((acc, item) => {
+      providerList?.reduce((acc, item) => {
         acc[item.casinoProviderId] = {
           value: item.casinoProviderId,
-          title: item.CasinoProvider?.name?.en || item.CasinoProvider?.name?.[langCode],
+          title: item?.name?.[langCode] || item?.name?.en,
         };
         return acc;
       }, {}) || []
@@ -90,13 +95,15 @@ const useFetchGames = (t, langCode) => {
       categoriesGames: true,
       initialLoading: page.current === 1,
       subCategory: categoryId ? [parseInt(categoryId, 10)] : [],
-      provider: selectedProvider?.value === 'all' ? '' : [selectedProvider?.value],
+      providerId: selectedProvider?.value === 'all' ? '' : selectedProvider?.value,
       limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
       pageNo: page.current,
       loadMoreGames: page.current !== 1,
       search: debouncedSearch,
     };
-
+    if (providerList?.length === 0) {
+      dispatch(getProviderListStart());
+    }
     dispatch(getAllGamesStart(resObject));
   };
 
@@ -121,7 +128,7 @@ const useFetchGames = (t, langCode) => {
     } else if (debouncedSearch !== null) {
       loadMoreGames(true);
     } else if (selectedProvider?.value) {
-      loadMoreGames(false);
+      loadMoreGames(true);
     }
   }, [dispatch, debouncedSearch, selectedProvider]);
 
@@ -130,6 +137,7 @@ const useFetchGames = (t, langCode) => {
     dispatch(resetGames());
     page.current = 0;
     loadMoreGames(true);
+    setSelectedProvider(null);
 
     return () => {
       dispatch(resetGames());
