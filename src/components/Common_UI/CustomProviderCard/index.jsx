@@ -32,6 +32,14 @@ const CustomProviderCard = (props) => {
         }
         navigate(`/casino/providers/${providerName}/${providerId}`);
         break;
+      case 'inOut':
+        if (environment === 'production') {
+          providerId = '37'; // Temporary ID for InOut in production
+        } else {
+          providerId = '6';
+        }
+        navigate(`/casino/providers/${providerName}/${providerId}`);
+        break;
       default:
         break;
     }
