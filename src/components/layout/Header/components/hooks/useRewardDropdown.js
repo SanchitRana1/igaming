@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { useCallback } from 'react';
 import { getBonusesStart, claimBonusStart } from '../../../../../redux-saga/bonus/bonus.redux';
 
 const useRewardDropdown = () => {
@@ -14,11 +15,11 @@ const useRewardDropdown = () => {
 
   const { isLoggedIn = false } = useSelector((state) => state.auth || {});
 
-  const fetchBonuses = () => {
+  const fetchBonuses = useCallback(() => {
     if (isLoggedIn && !userBonusLoading && !claimLoading) {
       dispatch(getBonusesStart());
     }
-  };
+  }, [isLoggedIn, userBonusLoading, claimLoading, dispatch]);
 
   const getIconByType = (type) => {
     switch (type?.toLowerCase()) {

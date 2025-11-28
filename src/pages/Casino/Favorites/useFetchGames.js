@@ -11,12 +11,15 @@ import {
   getFavGamesStart,
   resetFavGames,
 } from '../../../redux-saga/casino/favorite/favorite.redux';
+import i18n from '../../../translation';
 
 const useFetchGames = (t) => {
   const { categoryId = '', subCategoryId = '' } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { loading, favGames, loadMoreLoading, count, totalCount } = useSelector((state) => state.casino.favorite);
+  const { providerList } = useSelector((state) => state.casino.allGames);
+  const langCode = i18n.language || 'en';
 
   const { loginData: userInfo, isLoggedIn, userData, walletAmount } = useSelector((state) => state.auth);
   const [searchVal, setSearchVal] = useState(null);
@@ -25,21 +28,35 @@ const useFetchGames = (t) => {
   const page = useRef(0);
   const { activeWallet } = useSelector((state) => state.user);
 
+  // const Providers = [
+  //   { value: 'all', title: 'All' },
+  //   ...Object.values(
+  //     favGames?.reduce((acc, item) => {
+  //       const id = item?.CasinoGame?.casinoProviderId;
+  //       if (!acc[id]) {
+  //         acc[id] = {
+  //           value: id,
+  //           title: item?.CasinoGame?.CasinoProvider?.name?.en,
+  //         };
+  //       }
+  //       return acc;
+  //     }, {})
+  //   ),
+  // ];
+
   const Providers = [
-    { value: 'all', title: 'All' },
+    { value: 'all', title: t('all') }, // Default "All" option
     ...Object.values(
-      favGames?.reduce((acc, item) => {
-        const id = item?.CasinoGame?.casinoProviderId;
-        if (!acc[id]) {
-          acc[id] = {
-            value: id,
-            title: item?.CasinoGame?.CasinoProvider?.name?.en,
-          };
-        }
+      providerList?.reduce((acc, item) => {
+        acc[item.casinoProviderId] = {
+          value: item.casinoProviderId,
+          title: item?.name?.[langCode] || item?.name?.en,
+        };
         return acc;
-      }, {})
+      }, {}) || []
     ),
   ];
+
   const handleFavouriteGame = useCallback(
     (game) => {
       if (!isLoggedIn) {

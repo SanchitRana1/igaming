@@ -4,16 +4,41 @@ import { Box } from '@mui/material';
 import ProviderCardWrapper from './style';
 
 const CustomProviderCard = (props) => {
-  const { providerImgSrc, logo } = props;
+  const { providerImgSrc, providerName } = props;
   const navigate = useNavigate();
 
   const onClickLogo = () => {
-    switch (logo) {
-      case 1:
+    const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+    let providerId = '';
+
+    switch (providerName) {
+      case 'betski':
         navigate(`/casino/view-all/53`);
+        // navigate(`/casino/providers/${providerName}/2`);
         break;
-      case 14:
-        navigate(`/casino/view-all/78`);
+      case 'bg-gaming':
+        if (environment === 'production') {
+          providerId = '4';
+        } else {
+          providerId = '1';
+        }
+        navigate(`/casino/providers/${providerName}/${providerId}`);
+        break;
+      case 'thunderkick':
+        if (environment === 'production') {
+          providerId = '37';
+        } else {
+          providerId = '5';
+        }
+        navigate(`/casino/providers/${providerName}/${providerId}`);
+        break;
+      case 'inOut':
+        if (environment === 'production') {
+          providerId = '38';
+        } else {
+          providerId = '6';
+        }
+        navigate(`/casino/providers/${providerName}/${providerId}`);
         break;
       default:
         break;

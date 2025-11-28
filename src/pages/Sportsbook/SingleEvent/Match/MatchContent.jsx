@@ -32,6 +32,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   const currentPage = useSelector((s) => s.sportsbook.singleEvent.singleMarketCurrentPage);
   const totalPage = useSelector((s) => s.sportsbook.singleEvent.singleMarketTotalPage);
   const selectedMarketCategory = useSelector((s) => s.sportsbook.singleEvent.selectedMarketCategory);
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 
   const [matchDetails, setMatchDetails] = useState(null);
   const [matchMarket, setMatchMarket] = useState({
@@ -77,22 +78,34 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   }, [singleEventMarket, marketIds, singleEvent]);
 
   // // Initial fetch for all markets
-  // useEffect(() => {
-  //   if (singleEvent?.matchId && !preventAutoMarketLoad) {
-  //     dispatch(
-  //       getSingleEventMarketStart({
-  //         matchId: singleEvent.matchId,
-  //         sportId: singleEvent.sportId,
-  //         tournamentId: singleEvent.tournamentId,
-  //         isLive,
-  //         categoryId: 'All',
-  //         page: 1,
-  //         pageSize: 4,
-  //       })
-  //     );
-  //     dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
-  //   }
-  // }, [singleEvent?.matchId, preventAutoMarketLoad, dispatch, isLive, singleEvent?.sportId, singleEvent?.tournamentId]);
+  useEffect(() => {
+    if (
+      singleEvent?.matchId &&
+      environment === 'staging'
+      // &&
+      // !preventAutoMarketLoad
+    ) {
+      dispatch(
+        getSingleEventMarketStart({
+          matchId: singleEvent.matchId,
+          sportId: singleEvent.sportId,
+          tournamentId: singleEvent.tournamentId,
+          isLive,
+          categoryId: 'All',
+          page: 1,
+          pageSize: 4,
+        })
+      );
+      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+    }
+  }, [
+    singleEvent?.matchId,
+    // preventAutoMarketLoad,
+    dispatch,
+    isLive,
+    singleEvent?.sportId,
+    singleEvent?.tournamentId,
+  ]);
 
   // Load more markets on pagination
   const handleLoadMoreMarkets = useCallback(() => {
@@ -257,21 +270,21 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     dispatch(marketTabChangeLoadingStart());
     setMatchMarket((current) => ({ ...current, markets: {}, marketIds: [] }));
 
-    // if (value === 'All') {
-    //   dispatch(
-    //     getSingleEventMarketStart({
-    //       matchId: matchDetails.matchId,
-    //       sportId: matchDetails.sportId,
-    //       tournamentId: matchDetails.tournamentId,
-    //       isLive,
-    //       categoryId: 'All',
-    //       page: 1,
-    //       pageSize: 4,
-    //     })
-    //   );
-    //   dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
-    //   return;
-    // }
+    if (value === 'All' && environment === 'staging') {
+      dispatch(
+        getSingleEventMarketStart({
+          matchId: matchDetails.matchId,
+          sportId: matchDetails.sportId,
+          tournamentId: matchDetails.tournamentId,
+          isLive,
+          categoryId: 'All',
+          page: 1,
+          pageSize: 4,
+        })
+      );
+      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+      return;
+    }
 
     const selectedCategory = marketCategories.find((cat) => cat.marketCategoryId === value);
     if (selectedCategory) {
@@ -291,10 +304,10 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   };
 
   const linkGamesTab = [
-    // {
-    //   label: t('ALL'),
-    //   value: 'All',
-    // },
+    environment === 'staging' && {
+      label: t('ALL'),
+      value: 'All',
+    },
     ...marketCategories.map((cat) => ({
       label: cat.name[i18n.language] || cat.name.en,
       value: cat.marketCategoryId,
@@ -302,22 +315,22 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
   ];
 
   const linkGamesTabPanel = [
-    // {
-    //   content: (
-    //     <Markets
-    //       singleEventMarket={matchMarket?.markets}
-    //       marketIds={matchMarket?.marketIds}
-    //       isLive={isLive}
-    //       betStatus={betStatus}
-    //       onLoadMore={handleLoadMoreMarkets}
-    //       showLoadMore={false}
-    //       providerMatchId={singleEvent?.providerMatchId}
-    //       matchDetails={matchDetails}
-    //       categoryName={cat.name.en}
-    //     />
-    //   ),
-    //   value: 'All',
-    // },
+    environment === 'staging' && {
+      content: (
+        <Markets
+          singleEventMarket={matchMarket?.markets}
+          marketIds={matchMarket?.marketIds}
+          isLive={isLive}
+          betStatus={betStatus}
+          onLoadMore={handleLoadMoreMarkets}
+          showLoadMore={currentPage < totalPage}
+          providerMatchId={singleEvent?.providerMatchId}
+          matchDetails={matchDetails}
+          categoryName="All"
+        />
+      ),
+      value: 'All',
+    },
     ...marketCategories.map((cat) => ({
       content: (
         <Markets

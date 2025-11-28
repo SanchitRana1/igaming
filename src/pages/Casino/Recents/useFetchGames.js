@@ -8,12 +8,16 @@ import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
 import { addOrRemoveGameStart } from '../../../redux-saga/casino/favorite/favorite.redux';
 import { getRecentGamesStart, resetRecentGames } from '../../../redux-saga/casino/recentGames/recentGames.redux';
+import i18n from '../../../translation';
+import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 
 const useFetchGames = (t) => {
   const { categoryId = '', subCategoryId = '' } = useParams();
+  const langCode = i18n.language || 'en';
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { loading, games, loadMoreLoading, count, totalCount } = useSelector((state) => state.casino.recentGames);
+  const { providerList } = useSelector((state) => state.casino.allGames);
 
   const { loginData: userInfo, isLoggedIn, userData, walletAmount } = useSelector((state) => state.user);
   const [searchVal, setSearchVal] = useState(null);
@@ -23,15 +27,15 @@ const useFetchGames = (t) => {
   const { activeWallet } = useSelector((state) => state.user);
 
   const Providers = [
-    { value: 'all', title: 'All' },
+    { value: 'all', title: t('all') }, // Default "All" option
     ...Object.values(
-      games.reduce((acc, item) => {
-        acc[item?.CasinoGame?.casicasinoProviderId] = {
-          value: item?.CasinoGame?.casinoProviderId,
-          title: item?.CasinoGame?.CasinoProvider?.name.en,
+      providerList?.reduce((acc, item) => {
+        acc[item.casinoProviderId] = {
+          value: item.casinoProviderId,
+          title: item?.name?.[langCode] || item?.name?.en,
         };
         return acc;
-      }, {})
+      }, {}) || []
     ),
   ];
 
@@ -95,6 +99,10 @@ const useFetchGames = (t) => {
       search: debouncedSearch,
     };
 
+    if (providerList?.length === 0) {
+      dispatch(getProviderListStart());
+    }
+
     dispatch(getRecentGamesStart(resObject));
   };
 
@@ -117,7 +125,7 @@ const useFetchGames = (t) => {
     } else if (debouncedSearch !== null) {
       loadMoreGames(true);
     } else if (selectedProvider?.value) {
-      loadMoreGames(false);
+      loadMoreGames(true);
     }
   }, [dispatch, debouncedSearch, selectedProvider]);
 
@@ -125,7 +133,8 @@ const useFetchGames = (t) => {
   useEffect(() => {
     dispatch(resetRecentGames());
     page.current = 0;
-    loadMoreGames(false);
+    loadMoreGames(true);
+    setSelectedProvider(null);
 
     return () => {
       dispatch(resetRecentGames());

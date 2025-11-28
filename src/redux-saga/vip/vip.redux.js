@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { logoutSuccess } from '../auth/auth.redux';
 
 const initialState = {
   // allCurrencyTypes: [],
@@ -225,6 +226,9 @@ const vipSlice = createSlice({
     fetchVipUserFail: (state) => {
       state.vipUserLoading = false;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(logoutSuccess, () => initialState);
   },
 });
 export const {

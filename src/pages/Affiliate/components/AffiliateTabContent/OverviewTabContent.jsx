@@ -10,14 +10,15 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import { getAffiliatePageTextContent } from '../../constant';
 import AffiliateTabContentWrapper from './style';
 
-  const OverviewTabContent = ({ setActiveTab }) => {
+const OverviewTabContent = ({ setActiveTab }) => {
   const { t } = useTranslation();
   const userDataFromUser = useSelector((state) => state.user?.userData);
   const userDataFromProfile = useSelector((state) => state.profile?.userData);
   const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
+  const authLoginData = useSelector((state) => state.auth?.loginData);
   const affiliateDetails = useSelector((state) => state.affiliate?.affiliateDetails);
 
-  const userData = userDataFromUser || userDataFromProfile;
+  const userData = userDataFromUser || userDataFromProfile || authLoginData;
   const currentContent = getAffiliatePageTextContent(affiliateDetails);
   const { headingText, faqAccordionData } = currentContent.faqTextContent;
   const { titleText, paraText, characterImgSrc, bgImgSrc, btnText, bgCircle } = currentContent.affiliateStepsContent;
