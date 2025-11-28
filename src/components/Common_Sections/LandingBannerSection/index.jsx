@@ -20,7 +20,7 @@ const LandingBannerSection = (props) => {
     handleMetaMaskLogin,
     handlePhantomLogin,
     handleGoogleLogin,
-    handleTwitchLogin,
+    // handleTwitchLogin,
     metamaskLoading,
     phantomLoading,
   } = useSocialHooks({ login: false });
@@ -78,9 +78,9 @@ const LandingBannerSection = (props) => {
                         <img src={`${imgPath}gmail-logo.webp`} alt="Google" />
                       </CustomButtonIcon>
 
-                      <CustomButtonIcon buttonType="tertiary" onClick={handleTwitchLogin}>
+                      {/* <CustomButtonIcon buttonType="tertiary" onClick={handleTwitchLogin}>
                         <img src={`${imgPath}twitch-logo.webp`} alt="Twitch" />
-                      </CustomButtonIcon>
+                      </CustomButtonIcon> */}
 
                       <CustomButtonIcon buttonType="tertiary" disabled={metamaskLoading} onClick={handleMetaMaskLogin}>
                         <img src={`${imgPath}metamask-logo.webp`} alt="MetaMask" />
