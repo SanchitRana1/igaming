@@ -31,7 +31,7 @@ import {
 import sportsbookPageTabsTextContent from '../Sportsbook/Home/components/GamesTabContent/constant';
 import CustomGameCard from '../../components/Common_UI/CustomGameCard';
 import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
-import PwaInstallPrompt from '../../components/PwaInstallPrompt';
+// import PwaInstallPrompt from '../../components/PwaInstallPrompt';
 
 const Landing = () => {
   const { t } = useTranslation();
@@ -124,7 +124,7 @@ const Landing = () => {
 
   return (
     <LandingWrapper className="landing-wrapper">
-      <PwaInstallPrompt />
+      {/* <PwaInstallPrompt /> */}
       <Box className="landing-page-wrap">
         <Box className="landing-section">
           <Box className="landing-wrap">

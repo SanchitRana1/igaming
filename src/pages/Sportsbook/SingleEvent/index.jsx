@@ -30,6 +30,7 @@ const SingleEvent = () => {
   const { t, i18n } = useTranslation();
   const urlParams = new URLSearchParams(window.location.search);
   const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 
   const matchId = urlParams.get('matchId');
   const isLive = urlParams.get('isLive');
@@ -82,23 +83,23 @@ const SingleEvent = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
-  // useEffect(() => {
-  //   if (singleEvent?.matchId && !marketLoading) {
-  //     const isLiveMatch = singleEvent.status === '1';
-  //     dispatch(
-  //       getSingleEventMarketStart({
-  //         matchId: singleEvent.matchId,
-  //         sportId: singleEvent.sportId,
-  //         tournamentId: singleEvent.tournamentId,
-  //         isLive: isLiveMatch,
-  //         categoryId: null,
-  //         page: 1,
-  //         pageSize: 1000,
-  //       })
-  //     );
-  //     dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
-  //   }
-  // }, [singleEvent]);
+  useEffect(() => {
+    if (singleEvent?.matchId && !marketLoading && environment === 'staging') {
+      const isLiveMatch = singleEvent.status === '1';
+      dispatch(
+        getSingleEventMarketStart({
+          matchId: singleEvent.matchId,
+          sportId: singleEvent.sportId,
+          tournamentId: singleEvent.tournamentId,
+          isLive: isLiveMatch,
+          categoryId: null,
+          page: 1,
+          pageSize: 1000,
+        })
+      );
+      dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
+    }
+  }, [singleEvent]);
   useEffect(() => {
     if (singleEvent?.matchId && !marketLoading && marketCategories.length > 0) {
       const isLiveMatch = singleEvent.status === '1';
