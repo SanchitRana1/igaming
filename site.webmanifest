@@ -9,17 +9,17 @@
     "theme_color": "#000000",
     "icons": [
         {
-            "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/favicon-16.webp",
+            "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/betski-favicon-16.webp",
             "sizes": "16x16",
             "type": "image/webp"
         },
         {
-            "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/favicon-32.webp",
+            "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/betski-favicon-32.webp",
             "sizes": "32x32",
             "type": "image/webp"
         },
         {
-            "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/favicon-144.webp",
+            "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/betski-favicon-144.webp",
             "sizes": "144x144",
             "type": "image/webp"
         }
