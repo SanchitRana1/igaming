@@ -903,6 +903,7 @@ const es = {
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Recompensas y Bonos',
   rewardsBannerDescription: '¡Gana recompensas a través de bonos diarios, subiendo de nivel y más!',
+  depositNow: 'Depositar ahora',
 
   // Daily Rewards
   dailyRewards: 'Recompensas diarias',

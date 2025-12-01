@@ -900,6 +900,7 @@ const pl = {
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Nagrody i bonusy',
   rewardsBannerDescription: 'Zdobywaj nagrody dzięki codziennym bonusom, awansowaniu i nie tylko!',
+  depositNow: 'Wpłać teraz',
 
   // Daily Rewards
   dailyRewards: 'Codzienne nagrody',

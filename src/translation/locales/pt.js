@@ -870,6 +870,7 @@ const pt = {
   // Chaves Adicionais da Página de Recompensas
   rewardsAndBonuses: 'Recompensas e Bônus',
   rewardsBannerDescription: 'Ganhe recompensas através de bônus diários, subindo de nível e muito mais!',
+  depositNow: 'Depositar Agora',
 
   // Recompensas Diárias
   dailyRewards: 'Recompensas Diárias',
