@@ -8,7 +8,7 @@ import TipTabContent from './components/TipTabContent';
 
 const tabs = [
   { value: 0, label: 'Crypto' },
-  { value: 1, label: 'Fiat' },
+  { value: 1, label: '$ - Fiat' },
   { value: 2, label: 'Tip' },
 ];
 

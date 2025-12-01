@@ -163,9 +163,11 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               backgroundPosition: 'center !important',
             },
 
-            '&:hover': {
-              '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
-              '--nav-link-color': 'var(--list-text-color-hover)',
+            '@media (hover: hover)': {
+              '&:hover': {
+                '--list-item-box-bg-color': 'var(--list-bg-color-hover)',
+                '--nav-link-color': 'var(--list-text-color-hover)',
+              },
             },
 
             '&.active': {
@@ -278,9 +280,11 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
                   '.nav-link': {
                     backgroundColor: theme.palette.cetaceanBlue.main,
 
-                    '&:hover': {
-                      backgroundColor: 'var(--list-bg-color-hover)',
-                      color: 'var(--list-text-color-hover)',
+                    '@media (hover: hover)': {
+                      '&:hover': {
+                        backgroundColor: 'var(--list-bg-color-hover)',
+                        color: 'var(--list-text-color-hover)',
+                      },
                     },
 
                     '&.active': {
@@ -384,8 +388,10 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
             backgroundColor: `${theme.palette.indigoRainbow.main} !important`,
             padding: `${theme.spacing(0.5, 0.875)} !important`,
 
-            '&:hover': {
-              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+            '@media (hover: hover)': {
+              '&:hover': {
+                backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+              },
             },
           },
         },
@@ -410,8 +416,10 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
               transform: 'scale(1.35)',
             },
 
-            '&:hover': {
-              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+            '@media (hover: hover)': {
+              '&:hover': {
+                backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+              },
             },
           },
         },
@@ -431,8 +439,10 @@ const SideNavbarWrapper = styled(Box)(({ theme }) => ({
           backgroundColor: `${theme.palette.indigoRainbow.main} !important`,
           borderRadius: `${theme.spacing(1.375)} !important`,
 
-          '&:hover': {
-            backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+          '@media (hover: hover)': {
+            '&:hover': {
+              backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.2) !important`,
+            },
           },
         },
       },

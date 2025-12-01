@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
+import DepositModal from '../../../../components/Common_Sections/DepositModalSection';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
+import { setOpenAuthPopup, setModalContent } from '../../../../redux-saga/auth/auth.redux';
 import RewardsBannerWrapper from './style';
 
 const RewardsBanner = () => {
@@ -9,6 +12,18 @@ const RewardsBanner = () => {
   const bgImgSrc = '/assets/images/stock-images/rewards-banner-img.webp';
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
+  const [openDepositModal, setOpenDepositModal] = useState(false);
+  const dispatch = useDispatch();
+
+  const handleButtonClick = () => {
+    if (isLoggedIn) {
+      setOpenDepositModal(true);
+    } else {
+      dispatch(setModalContent('Login'));
+      dispatch(setOpenAuthPopup(true));
+    }
+  };
 
   return (
     <RewardsBannerWrapper className="rewards-banner-wrapper">
@@ -25,7 +40,10 @@ const RewardsBanner = () => {
                   {t('rewardsBannerDescription')}
                 </Typography>
               )}
-              <CustomButton buttonType="primary">{t('joinNow')}</CustomButton>
+              <CustomButton buttonType="primary" onClick={handleButtonClick}>
+                {isLoggedIn ? t('depositNow') : t('joinNow')}
+              </CustomButton>
+              <DepositModal open={openDepositModal} onClose={() => setOpenDepositModal(false)} />
             </Box>
           </Box>
         </Box>

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { Badge, Box, Typography, Tooltip } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import MenuRightIcon from '@assets/icons/Menu-Right';
@@ -17,7 +18,7 @@ const MobileBottomNavbar = ({
   // onWalletClick,
   onBetSlipToggle,
 }) => {
-  console.log();
+  const { t } = useTranslation();
 
   const { bets } = useSelector((state) => state.sportsbook.betslip);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
@@ -46,7 +47,7 @@ const MobileBottomNavbar = ({
               {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
             </Box>
             <Typography component="span" className="text">
-              {isSideNavbarOpen ? 'Close' : 'Menu'}
+              {isSideNavbarOpen ? t('close') : t('menu')}
             </Typography>
           </Box>
 
@@ -55,7 +56,7 @@ const MobileBottomNavbar = ({
               <CasinoIcon />
             </Box>
             <Typography component="span" className="text">
-              Casino
+              {t('casino')}
             </Typography>
           </NavLink>
 
@@ -74,13 +75,13 @@ const MobileBottomNavbar = ({
               <TrophyIcon />
             </Box>
             <Typography component="span" className="text">
-              Rewards
+              {t('rewards')}
             </Typography>
           </NavLink>
 
           {environment === 'production' ? (
             <Tooltip
-              title="Coming Soon"
+              title={t('comingSoon')}
               placement="top"
               arrow
               open={comingSoonOpen}
@@ -103,7 +104,7 @@ const MobileBottomNavbar = ({
                   <SportsIcon />
                 </Box>
                 <Typography component="span" className="text">
-                  Sports
+                  {t('sports')}
                 </Typography>
               </Box>
             </Tooltip>
@@ -113,7 +114,7 @@ const MobileBottomNavbar = ({
                 <SportsIcon />
               </Box>
               <Typography component="span" className="text">
-                Sports
+                {t('sports')}
               </Typography>
             </NavLink>
           )}
@@ -153,7 +154,7 @@ const MobileBottomNavbar = ({
               </Box>
             </Badge>
             <Typography component="span" className="text">
-              Bets
+              {t('betsLabel')}
             </Typography>
           </Box>
         </Box>

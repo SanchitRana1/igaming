@@ -81,8 +81,10 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           margin: `${theme.spacing(0)} !important`,
         },
 
-        '&:hover:not([aria-current="page"], [aria-selected=true])': {
-          backgroundColor: theme.palette.primary.main,
+        '@media (hover: hover)': {
+          '&:hover:not([aria-current="page"], [aria-selected=true])': {
+            backgroundColor: theme.palette.primary.main,
+          },
         },
       },
 
@@ -153,8 +155,10 @@ const TabsWrapper = styled(Box)(({ theme }) => ({
           justifyContent: 'flex-start',
           padding: theme.spacing(0.5, 1.25),
 
-          '&:hover:not([aria-current=page], [aria-selected=true])': {
-            backgroundColor: theme.palette.primary.main,
+          '@media (hover: hover)': {
+            '&:hover:not([aria-current=page], [aria-selected=true])': {
+              backgroundColor: theme.palette.primary.main,
+            },
           },
         },
 

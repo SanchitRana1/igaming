@@ -43,6 +43,9 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
+      cursor: 'pointer',
+      touchAction: 'manipulation',
+      WebkitTapHighlightColor: 'transparent',
 
       img: {
         width: '100%',
