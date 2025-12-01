@@ -897,6 +897,7 @@ const en = {
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Rewards & Bonuses',
   rewardsBannerDescription: 'Earn rewards through daily bonuses, leveling up, and more!',
+  depositNow: 'Deposit Now',
 
   // Daily Rewards
   dailyRewards: 'Daily Rewards',
