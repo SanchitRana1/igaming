@@ -13,6 +13,7 @@ const pl = {
   add: 'Dodaj',
   remove: 'Usuń',
   close: 'Zamknij',
+  menu: 'Menu',
   open: 'Otwórz',
   view: 'Zobacz',
   viewAll: 'Zobacz wszystko',
@@ -199,6 +200,7 @@ const pl = {
   good: 'Dobry',
   bad: 'Zły',
   great: 'Świetny',
+  betsLabel: 'Zakłady',
   poor: 'Słaby',
   excellent: 'Doskonały',
   terrible: 'Okropny',
@@ -898,6 +900,7 @@ const pl = {
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Nagrody i bonusy',
   rewardsBannerDescription: 'Zdobywaj nagrody dzięki codziennym bonusom, awansowaniu i nie tylko!',
+  depositNow: 'Wpłać teraz',
 
   // Daily Rewards
   dailyRewards: 'Codzienne nagrody',

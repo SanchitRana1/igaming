@@ -13,6 +13,7 @@ const pt = {
   add: 'Adicionar',
   remove: 'Remover',
   close: 'Fechar',
+  menu: 'Menu',
   open: 'Abrir',
   view: 'Ver',
   viewAll: 'Ver Todos',
@@ -20,6 +21,7 @@ const pt = {
 
   // VIP e Recompensas
   rewards: 'Recompensas',
+  betsLabel: 'Apostas',
   vipClub: 'Clube VIP',
   promotions: 'Promoções',
   bonuses: 'Bônus',
@@ -792,7 +794,7 @@ const pt = {
     betExists: 'Esta aposta já está no seu talão',
     addBetButton: 'Adicionar 1 aposta ao meu Talão',
   },
-  bets: {
+  betsDetails: {
     multiple: 'Múltipla',
     vs: 'vs',
     match: 'Jogo',
@@ -868,6 +870,7 @@ const pt = {
   // Chaves Adicionais da Página de Recompensas
   rewardsAndBonuses: 'Recompensas e Bônus',
   rewardsBannerDescription: 'Ganhe recompensas através de bônus diários, subindo de nível e muito mais!',
+  depositNow: 'Depositar Agora',
 
   // Recompensas Diárias
   dailyRewards: 'Recompensas Diárias',

@@ -1,5 +1,7 @@
 const imgPath = '/assets/images/stock-images/';
 
+const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+
 const promoBannerTextContent = {
   casinoPromoBannerContent: {
     cardContent: [
@@ -15,7 +17,7 @@ const promoBannerTextContent = {
       // },
       {
         bannerImg: `${imgPath}casino-promo-banner-img-001.webp`,
-        redirectUrl: '/casino',
+        redirectUrl: environment === 'production' ? 'view-all/73' : 'view-all/56',
       },
       {
         bannerImg: `${imgPath}casino-sports-promo-banner-img-001.webp`,

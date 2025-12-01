@@ -13,6 +13,7 @@ const en = {
   add: 'Add',
   remove: 'Remove',
   close: 'Close',
+  menu: 'Menu',
   open: 'Open',
   view: 'View',
   viewAll: 'View All',
@@ -199,6 +200,7 @@ const en = {
   good: 'Good',
   bad: 'Bad',
   great: 'Great',
+  betsLabel: 'Bets',
   poor: 'Poor',
   excellent: 'Excellent',
   terrible: 'Terrible',
@@ -800,7 +802,7 @@ const en = {
     addBetButton: 'Add 1 bet to my Bet Slip',
     viewMore: 'View More',
   },
-  bets: {
+  betsDetails: {
     multiple: 'Multiple',
     vs: 'vs',
     match: 'Match',
@@ -895,6 +897,7 @@ const en = {
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Rewards & Bonuses',
   rewardsBannerDescription: 'Earn rewards through daily bonuses, leveling up, and more!',
+  depositNow: 'Deposit Now',
 
   // Daily Rewards
   dailyRewards: 'Daily Rewards',
