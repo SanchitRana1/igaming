@@ -95,13 +95,12 @@ const Bonuses = () => {
                   className={`bonus-card ${!bonus.isFromAPI ? 'disabled' : ''}`}
                   sx={{
                     opacity: !bonus.isFromAPI ? 0.6 : 1,
-                    pointerEvents: !bonus.isFromAPI ? 'none' : 'auto',
                   }}
                 >
                   <Box className="text-box">
                     <Typography variant="h6" className="title-text">
                       {bonus.titleText}
-                      <CustomTooltip title={!bonus.isFromAPI ? t('bonusNotAvailable') : bonus.paraText}>
+                      <CustomTooltip title={bonus.paraText || t('bonusNotAvailable')}>
                         <Box className="info-icon-box">
                           <InfoIcon className="info-icon" />
                         </Box>

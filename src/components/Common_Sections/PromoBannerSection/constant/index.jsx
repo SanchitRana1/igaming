@@ -15,7 +15,7 @@ const promoBannerTextContent = {
       // },
       {
         bannerImg: `${imgPath}casino-promo-banner-img-001.webp`,
-        redirectUrl: '/casino',
+        redirectUrl: '/casino/view-all/73',
       },
       {
         bannerImg: `${imgPath}casino-sports-promo-banner-img-001.webp`,

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +42,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
   const { gameId } = useParams();
+  const navigate = useNavigate();
   const gameIdRef = useRef(gameId);
   const authToken = getAuthToken();
   const token = !!authToken;
@@ -54,6 +55,19 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const handleOpenDepositModal = () => setOpenDepositModal(true);
   const handleCloseDepositModal = () => setOpenDepositModal(false);
+
+  const handleBrandLogoClick = useCallback(
+    (event) => {
+      event.preventDefault();
+
+      if (isMobileScreen && isSideNavbarOpen) {
+        handleClickSideNavbarOpen();
+      }
+
+      navigate('/');
+    },
+    [handleClickSideNavbarOpen, isMobileScreen, isSideNavbarOpen, navigate]
+  );
 
   useEffect(() => {
     if (token && userData?.id) {
@@ -193,15 +207,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     <>
       <HeaderWrapper theme={theme} className={`header-section ${className}`}>
         <Box className="header-wrap">
-          <NavLink
-            to="/"
-            className="brand-logo-box"
-            onClick={() => {
-              if (isMobileScreen && isSideNavbarOpen) {
-                handleClickSideNavbarOpen();
-              }
-            }}
-          >
+          <NavLink to="/" className="brand-logo-box" onClick={handleBrandLogoClick}>
             <img src={brandLogoImg} alt="Brand Logo" />
           </NavLink>
           {isLoggedIn ? (

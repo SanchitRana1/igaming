@@ -15,6 +15,7 @@ const CMSWrapper = styled(Box)(({ theme }) => ({
         padding: theme.spacing(1),
         margin: `${theme.spacing(0)} auto`,
         position: 'relative',
+        marginBottom: theme.spacing(0.75),
 
         '.heading-text-box': {
           width: '100%',
