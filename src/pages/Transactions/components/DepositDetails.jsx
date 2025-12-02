@@ -9,6 +9,8 @@ import {
   Typography,
   Grid,
   Divider,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { LocalizationProvider } from '@mui/x-date-pickers';
@@ -46,6 +48,8 @@ const DepositDetails = ({
   isClearDisabled,
 }) => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const getTitleByType = (bonusType) => {
     switch (bonusType?.toLowerCase()) {
@@ -194,9 +198,9 @@ const DepositDetails = ({
                           <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
                             {['FIAT_WITHDRAW', 'FIAT_DEPOSIT'].includes(transaction?.type) &&
                             transaction?.fiatEquivalent
-                              ? Number(transaction?.fiatEquivalent)?.toFixed(8)
+                              ? Number(transaction?.fiatEquivalent)?.toFixed(isMobile ? 6 : 8)
                               : transaction?.amount
-                                ? Number(transaction?.amount)?.toFixed(8)
+                                ? Number(transaction?.amount)?.toFixed(isMobile ? 6 : 8)
                                 : ''}
                           </Typography>
                         )}

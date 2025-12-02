@@ -238,6 +238,38 @@ const TransactionWrapper = styled(Box)(({ theme }) => ({
       '.MuiListItem-root': {
         padding: theme.spacing(0.5),
 
+        '.status-badge-box': {
+          width: 'fit-content',
+          display: 'flex',
+
+          '.status-badge': {
+            width: 'fit-content',
+            minHeight: theme.spacing(0.25),
+            borderRadius: theme.spacing(1.25),
+            fontSize: theme.spacing(0.425),
+            fontWeight: 500,
+            lineHeight: 1.2,
+            textAlign: 'center',
+            padding: theme.spacing(0.25, 0.25),
+
+            '&.success-badge': {
+              backgroundColor: theme.palette.success.main,
+              color: theme.palette.white.main,
+            },
+
+            '&.error-badge': {
+              backgroundColor: theme.palette.danger.main,
+              color: theme.palette.white.main,
+            },
+          },
+
+          '.MuiDivider-root': {
+            height: 'auto',
+            borderColor: `rgba(${theme.palette.brightGray.mainOpacity}, 0.5)`,
+            margin: theme.spacing(0, 0, 0, 0.2),
+          },
+        },
+
         '.MuiListItemIcon-root': {
           width: theme.spacing(1.25),
           minWidth: theme.spacing(1.25),
@@ -246,18 +278,18 @@ const TransactionWrapper = styled(Box)(({ theme }) => ({
 
         '.MuiListItemText-root': {
           '.MuiListItemText-primary': {
-            fontSize: theme.spacing(0.75),
+            fontSize: theme.spacing(0.55),
 
             '.MuiTypography-root': {
-              fontSize: theme.spacing(0.75),
+              fontSize: theme.spacing(0.55),
             },
           },
 
           '.MuiListItemText-secondary': {
-            fontSize: theme.spacing(0.75),
+            fontSize: theme.spacing(0.555),
 
             '.MuiTypography-root': {
-              fontSize: theme.spacing(0.75),
+              fontSize: theme.spacing(0.55),
             },
           },
         },
