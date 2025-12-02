@@ -94,6 +94,7 @@ const useProfileHooks = () => {
       'TZ',
       'VE',
       'VN',
+      'US',
     ];
     const result = countryData
       ?.filter((country) => !excludedCountryCodes.includes(country?.code))

@@ -24,6 +24,7 @@ const ProvidersSliderSection = ({
       // slidesToScroll: 'auto',
       align: 'start',
       loop: false,
+      dragFree: true,
     },
     [wheelGesturePlugin]
   );
