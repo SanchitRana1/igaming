@@ -36,6 +36,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const isSportsDisabled = environment === 'production';
   // || process.env.NODE_ENV;
 
   // const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
@@ -188,44 +189,32 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                   </Box>
 
                   <Box component="li" className="list-item">
-                    {/* {environment === 'production' ? (
-                      <Box
-                        className="nav-link casino-sports-btn disabled"
-                        style={{ opacity: 0.5, cursor: 'not-allowed' }}
-                      >
-                        {!isSideNavbarOpen ? (
+                    <NavLink
+                      to="/sportsbook"
+                      className={`nav-link casino-sports-btn${isSportsDisabled ? ' disabled' : ''}`}
+                      aria-disabled={isSportsDisabled}
+                      onClick={(event) => {
+                        if (isSportsDisabled) {
+                          event.preventDefault();
+                          event.stopPropagation();
+                        }
+                      }}
+                      style={isSportsDisabled ? { cursor: 'not-allowed' } : undefined}
+                    >
+                      {!isSideNavbarOpen ? (
+                        isSportsDisabled ? (
                           <CustomTooltip placement="right" title={t('comingSoon')}>
-                            <Box component="span" className="icon-box">
+                            <Box component="span" className="icon-box" disabled>
                               <SportsIcon />
                             </Box>
                           </CustomTooltip>
                         ) : (
-                          <Box component="span" className="icon-box">
-                            <SportsIcon />
-                          </Box>
-                        )}
-                        {isSideNavbarOpen ? (
-                          <CustomTooltip placement="right" title={t('comingSoon')}>
-                            <motion.span
-                              initial="hidden"
-                              animate="visible"
-                              exit="hidden"
-                              variants={slideVariants}
-                              className="text"
-                            >
-                              {t('sports')}
-                            </motion.span>
+                          <CustomTooltip placement="right" title={t('sports')}>
+                            <Box component="span" className="icon-box">
+                              <SportsIcon />
+                            </Box>
                           </CustomTooltip>
-                        ) : null}
-                      </Box>
-                    ) : ( */}
-                    <NavLink to="/sportsbook" className="nav-link casino-sports-btn">
-                      {!isSideNavbarOpen ? (
-                        <CustomTooltip placement="right" title={t('sports')}>
-                          <Box component="span" className="icon-box">
-                            <SportsIcon />
-                          </Box>
-                        </CustomTooltip>
+                        )
                       ) : (
                         <Box component="span" className="icon-box">
                           <SportsIcon />
@@ -243,7 +232,6 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                         </motion.span>
                       ) : null}
                     </NavLink>
-                    {/* )} */}
                   </Box>
                 </motion.div>
               )}

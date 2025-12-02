@@ -15,7 +15,7 @@ import DownIcon from '../../../../../public/assets/images/stock-images/Down.webp
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 import i18n from '../../../../translation';
 
-const useBets = ({ betData }) => {
+const useBets = ({ betData, myBetTab }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
@@ -31,7 +31,7 @@ const useBets = ({ betData }) => {
           ]
         : [
             { col: t('game'), alignment: 'left', mapTo: 'gameName' },
-            { col: t('player'), alignment: 'left', mapTo: 'user' },
+            ...(!myBetTab ? [{ col: t('player'), alignment: 'left', mapTo: 'user' }] : []),
             // { col: 'Time', alignment: 'left', mapTo: 'createdAt' },
             { col: t('wager'), alignment: 'left', mapTo: 'amount' },
             { col: t('multiplier'), alignment: 'left', mapTo: 'multiplier' },

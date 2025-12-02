@@ -38,7 +38,7 @@ const MyBetsSection = () => {
       linkTabs.map((tab) => ({
         content:
           tab.value === 1 ? (
-            <MyBets page={page} handlePageChange={handlePageChange} />
+            <MyBets page={page} handlePageChange={handlePageChange} myBetTab />
           ) : (
             <TransactionRow
               type={tab.label}

@@ -1133,6 +1133,11 @@ const en = {
   InvalidCurrency: 'Selected currency is invalid, please select another currency !',
   BonusClaim: 'Bonus claimed successfully !',
   VipTransferBonus: 'VIP Transfer Bonus',
+
+  MakePrivateProfile: 'Make Your Profile Private',
+  privateProfileDescription: 'When enabled, only you can see your profile details and activity.',
+
+  commissionRate: 'Commission Rate',
 };
 
 export default en;
