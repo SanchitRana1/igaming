@@ -44,12 +44,19 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
     }));
 
     if ((!tournament?.matches || tournament?.matches?.length === 0) && shouldFetch) {
-      dispatch(getTournamentEventStart({ tournamentId }));
+      const payload = { tournamentId };
+      if (tab === 2) payload.isMatch = false;
+      dispatch(getTournamentEventStart(payload));
     }
   };
 
   const handleLoadMoreMatchesClick = (tournament) => {
-    dispatch(getTournamentEventStart({ tournamentId: tournament.tournamentId, page: tournament.currentPage + 1 }));
+    const payload = {
+      tournamentId: tournament.tournamentId,
+      page: tournament.currentPage + 1,
+    };
+    if (tab === 2) payload.isMatch = false;
+    dispatch(getTournamentEventStart(payload));
   };
 
   const countryPanelId = `panel_country_${matches?.countryId}`;
