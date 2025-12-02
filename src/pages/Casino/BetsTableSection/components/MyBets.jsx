@@ -9,9 +9,9 @@ import CasinoDetDetailsModal from './CasinoBetDetailsModal';
 
 const transformSimpleBets = (betslipList) => betslipList;
 
-const MyBets = ({ page, handlePageChange, isClickable = false }) => {
+const MyBets = ({ page, handlePageChange, isClickable = false, myBetTab = true }) => {
   const { myBets, loading, myBetsTotalPages } = useSelector((state) => state?.casino?.casinoBets);
-  const { columns, data } = useBets({ betData: myBets });
+  const { columns, data } = useBets({ betData: myBets, myBetTab });
   const [selectedBet, setSelectedBet] = useState(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));

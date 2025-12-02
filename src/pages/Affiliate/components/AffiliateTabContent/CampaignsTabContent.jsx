@@ -108,7 +108,7 @@ const CampaignsTabContent = () => {
                 <Box className="campaigns-content-box">
                   <Box className="text-box">
                     <Typography className="label-text">{t('commissionRate')}</Typography>
-                    <Typography className="text">{commissionRate ? `${commissionRate}%` : '33%'}</Typography>
+                    <Typography className="text">{commissionRate ? `${commissionRate}%` : '10%'}</Typography>
                   </Box>
                 </Box>
 

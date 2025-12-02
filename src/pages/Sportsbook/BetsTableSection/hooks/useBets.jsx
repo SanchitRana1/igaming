@@ -21,15 +21,15 @@ const useBets = ({ betData }) => {
     () =>
       isMobile
         ? [
-            { col: 'bets.match', alignment: 'left', mapTo: 'matchName' },
-            { col: 'bets.stake', alignment: 'left', mapTo: 'stake' },
+            { col: 'betsDetails.match', alignment: 'left', mapTo: 'matchName' },
+            { col: 'betsDetails.stake', alignment: 'left', mapTo: 'stake' },
           ]
         : [
-            { col: 'bets.match', alignment: 'left', mapTo: 'matchName' },
-            { col: 'bets.player', alignment: 'left', mapTo: 'username' },
-            { col: 'bets.stake', alignment: 'left', mapTo: 'stake' },
-            { col: 'bets.odds', alignment: 'right', mapTo: 'price' },
-            { col: 'bets.time', alignment: 'right', mapTo: 'createdAt' },
+            { col: 'betsDetails.match', alignment: 'left', mapTo: 'matchName' },
+            { col: 'betsDetails.player', alignment: 'left', mapTo: 'username' },
+            { col: 'betsDetails.stake', alignment: 'left', mapTo: 'stake' },
+            { col: 'betsDetails.odds', alignment: 'right', mapTo: 'price' },
+            { col: 'betsDetails.time', alignment: 'right', mapTo: 'createdAt' },
           ],
     [isMobile]
   );

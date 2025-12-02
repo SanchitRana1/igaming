@@ -304,6 +304,7 @@ const en = {
   profileUpdatedSuccessfully: 'Profile updated successfully',
   address: 'Address',
   zipCode: 'Zip Code',
+  country: 'Country',
   countryCode: 'Country Code',
   confirmEmail: 'Confirm Email',
   phoneNumber: 'Phone Number',
@@ -588,7 +589,7 @@ const en = {
   dailyReloadDescription:
     "This bonus type is based on your previous day's wagering and is available daily at 12:30 am GMT. This bonus expires exactly 24 hours after it is released.",
   dailyBonusDescription:
-    "Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.",
+    'Daily bonuses are based on your previous 24hrs wagering and released every day at 12:30 am GMT. Daily bonuses expire exactly 7 days after they are released and cannot be returned.',
   weeklyBonusDescription:
     "Weekly bonuses are based on your previous week's wagering and released every Thursday at 12:30 am GMT. Weekly bonuses expire exactly 7 days after they are released and cannot be returned.",
   monthlyBonusDescription:
@@ -1133,6 +1134,11 @@ const en = {
   InvalidCurrency: 'Selected currency is invalid, please select another currency !',
   BonusClaim: 'Bonus claimed successfully !',
   VipTransferBonus: 'VIP Transfer Bonus',
+
+  MakePrivateProfile: 'Make Your Profile Private',
+  privateProfileDescription: 'When enabled, only you can see your profile details and activity.',
+
+  commissionRate: 'Commission Rate',
 };
 
 export default en;

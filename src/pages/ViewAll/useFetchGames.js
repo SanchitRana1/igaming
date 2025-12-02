@@ -133,16 +133,16 @@ const useFetchGames = (t, langCode) => {
   }, [dispatch, debouncedSearch, selectedProvider]);
 
   // Handle initial fetch when category/subcategory changes
-  useEffect(() => {
-    dispatch(resetGames());
-    page.current = 0;
-    loadMoreGames(true);
-    setSelectedProvider(null);
+  // useEffect(() => {
+  //   dispatch(resetGames());
+  //   page.current = 0;
+  //   loadMoreGames(true);
+  //   setSelectedProvider(null);
 
-    return () => {
-      dispatch(resetGames());
-    };
-  }, [dispatch, categoryId, subCategoryId, userData]);
+  //   return () => {
+  //     dispatch(resetGames());
+  //   };
+  // }, [dispatch, categoryId, subCategoryId, userData]);
 
   // Game navigation handler
   const navigateToGame = (gameId, isDemo) => {
@@ -156,6 +156,20 @@ const useFetchGames = (t, langCode) => {
     }
     navigate(`/game/${isDemo ? 'demo' : 'play'}/${gameId}`);
   };
+
+  // reset provider when category/subcategory changes
+  useEffect(() => {
+    setSelectedProvider(null);
+  }, [categoryId, subCategoryId]);
+
+  // Handle initial fetch when category/subcategory changes
+  useEffect(() => {
+    if (selectedProvider === null) {
+      dispatch(resetGames());
+      page.current = 0;
+      loadMoreGames(true);
+    }
+  }, [dispatch, categoryId, subCategoryId, selectedProvider]);
 
   return {
     categoriesGames,

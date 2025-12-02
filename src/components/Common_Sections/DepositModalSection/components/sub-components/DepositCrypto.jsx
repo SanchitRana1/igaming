@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { Box, Grid, Typography } from '@mui/material';
+import { Box, Grid, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { QRCodeSVG } from 'qrcode.react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,9 @@ import { copyToClipboard, formatCurrency } from '../../../../../helpers/helper';
 
 const DepositCrypto = ({ handleClose }) => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const visibleCurrencyCount = isMobile ? 2 : 3;
   const getCountry = false;
 
   const {
@@ -96,7 +99,7 @@ const DepositCrypto = ({ handleClose }) => {
           {({ values, setFieldValue, setFieldTouched, validateForm, touched, errors }) => (
             <Form autoComplete="off">
               <Box className="multi-currencies-box">
-                {currencyOptions.slice(0, 3).map((currency) => (
+                {currencyOptions.slice(0, visibleCurrencyCount).map((currency) => (
                   <CustomChip
                     key={currency.value}
                     chipType={currency.value === values.currencyCode ? 'secondary' : 'primary'}
@@ -115,12 +118,12 @@ const DepositCrypto = ({ handleClose }) => {
                   />
                 ))}
 
-                {currencyOptions?.length > 4 && (
+                {currencyOptions?.length > visibleCurrencyCount && (
                   <CustomChip
                     chipType="primary"
                     avatar={
                       <Box className="img-box">
-                        {currencyOptions?.slice(0, 3).map((c, idx) => (
+                        {currencyOptions?.slice(0, visibleCurrencyCount).map((c, idx) => (
                           <img key={idx} src={c.icon} alt={c.label} />
                         ))}
                       </Box>

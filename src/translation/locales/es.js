@@ -307,6 +307,7 @@ const es = {
   profileUpdatedSuccessfully: 'Perfil actualizado con éxito',
   address: 'Dirección',
   zipCode: 'Código postal',
+  country: 'País',
   countryCode: 'Código de país',
   confirmEmail: 'Confirmar correo electrónico',
   phoneNumber: 'Número de teléfono',
@@ -591,7 +592,7 @@ const es = {
   dailyReloadDescription:
     'Este tipo de bono se basa en tus apuestas del día anterior y está disponible todos los días a las 12:30 am GMT. Este bono caduca exactamente 24 horas después de su liberación.',
   dailyBonusDescription:
-    'Los bonos semanales se basan en tus apuestas de la semana anterior y se liberan todos los jueves a las 12:30 am GMT. Los bonos semanales caducan exactamente 7 días después de su liberación y no se pueden devolver.',
+    'Los bonos diarios se basan en tus apuestas de las últimas 24 horas y se liberan todos los días a las 00:30 GMT. Vencen exactamente 7 días después de su liberación y no se pueden devolver.',
   weeklyBonusDescription:
     'Los bonos semanales se basan en tus apuestas de la semana anterior y se liberan todos los jueves a las 12:30 am GMT. Los bonos semanales caducan exactamente 7 días después de su liberación y no se pueden devolver.',
   monthlyBonusDescription:
@@ -1142,6 +1143,8 @@ const es = {
   InvalidCurrency: 'La moneda seleccionada no es válida, ¡por favor seleccione otra moneda!',
   BonusClaim: '¡Bono reclamado con éxito!',
   VipTransferBonus: 'Bono de transferencia VIP',
+
+  commissionRate: 'Tasa de comisión',
 };
 
 export default es;

@@ -171,6 +171,22 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
+
+    '@media (pointer: coarse)': {
+      /* All touch devices: iPhone, iPad, Android */
+      '.game-card-overlay': {
+        opacity: '1 !important',
+      },
+
+      '.play-btn': {
+        opacity: '1 !important',
+        transform: 'translate(-50%, -50%) scale(1) !important',
+      },
+      '&:hover': {
+        /* Disable hover animation on touch devices */
+        transform: 'none !important;',
+      },
+    },
   },
 }));
 

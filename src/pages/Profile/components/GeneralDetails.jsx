@@ -190,7 +190,7 @@ const GeneralDetails = () => {
                     onChange={handleChange}
                     name="countryCode"
                     options={renderCountryData}
-                    inputLabel="Country"
+                    inputLabel={t('country')}
                     required
                   />
                 </Grid>
