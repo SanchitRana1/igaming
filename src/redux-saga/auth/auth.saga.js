@@ -92,8 +92,8 @@ function* loginWorker(action) {
 
     const { isWaitlist } = action.payload;
     const result = yield loginService(action.payload.data);
-    const { accessToken, user } = result;
-    if (!user?.isTwoFactor && accessToken && user) {
+    const { accessToken, user, isTwoFactor, userId } = result || {};
+    if (!isTwoFactor && user && accessToken) {
       signIn(accessToken);
       if (user?.userName === waitListUserName) {
         yield put(setChangeWaitlistStatus(false));
@@ -121,7 +121,7 @@ function* loginWorker(action) {
       yield put(
         setVerificationDetails({
           message: 'OTP Sent Successfully',
-          verificationDetails: user?.id,
+          verificationDetails: userId,
         })
       );
       yield put(setModalContent('PinForm'));
