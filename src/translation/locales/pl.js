@@ -305,6 +305,7 @@ const pl = {
   profileUpdatedSuccessfully: 'Profil zaktualizowany pomyślnie',
   address: 'Adres',
   zipCode: 'Kod pocztowy',
+  country: 'Kraj',
   countryCode: 'Kod kraju',
   confirmEmail: 'Potwierdź e-mail',
   phoneNumber: 'Numer telefonu',
@@ -589,7 +590,7 @@ const pl = {
   dailyReloadDescription:
     'Ten typ bonusu opiera się na Twoich zakładach z poprzedniego dnia i jest dostępny codziennie o 12:30 GMT. Ten bonus wygasa dokładnie 24 godziny po jego udostępnieniu.',
   dailyBonusDescription:
-    'Tygodniowe bonusy opierają się na Twoich zakładach z poprzedniego tygodnia i są udostępniane w każdy czwartek o 12:30 GMT. Tygodniowe bonusy wygasają dokładnie 7 dni po ich udostępnieniu i nie można ich zwrócić.',
+    'Codzienne bonusy są obliczane na podstawie Twoich zakładów z ostatnich 24 godzin i wypłacane codziennie o godzinie 00:30 GMT. Codzienne bonusy wygasają dokładnie 7 dni po ich wypłaceniu i nie podlegają zwrotowi.',
   weeklyBonusDescription:
     'Tygodniowe bonusy opierają się na Twoich zakładach z poprzedniego tygodnia i są udostępniane w każdy czwartek o 12:30 GMT. Tygodniowe bonusy wygasają dokładnie 7 dni po ich udostępnieniu i nie można ich zwrócić.',
   monthlyBonusDescription:
