@@ -20,7 +20,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
         <Box className="odds-market-name-box">
           <Divider />
           <Typography variant="h6" className="odds-market-name">
-            {market?.matchMarket?.marketName?.[i18n?.language] || market?.matchMarket?.marketName?.en}
+            {market?.marketName?.[i18n?.language] || market?.matchMarket?.marketName?.en}
           </Typography>
           <Divider />
         </Box>

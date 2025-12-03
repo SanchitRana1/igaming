@@ -7,7 +7,7 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
       '.notifications-box': {
         width: '100%',
         maxWidth: theme.layoutComponent.containerWidth,
-        margin: `${theme.spacing(0)} auto`,
+        margin: `${theme.spacing(1)} auto`,
 
         '.MuiAccordion-root.accordion': {
           '.accordion-header': {

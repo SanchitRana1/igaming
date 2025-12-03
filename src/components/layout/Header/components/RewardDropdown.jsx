@@ -88,8 +88,25 @@ const RewardDropdown = () => {
   return (
     <Box className="rewards-dropdown-box">
       <CustomTooltip placement="bottom" title={t('rewards')}>
-        <Badge badgeContent={claimableCount} color="error" invisible={!claimableCount} max={10}>
-          <CustomButtonIcon onClick={handleClick}>
+        <Badge
+          badgeContent={claimableCount}
+          color="error"
+          invisible={!claimableCount}
+          max={10}
+          overlap="circular"
+          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+          sx={{
+            '& .MuiBadge-badge': {
+              transform: 'translate(8px, -6px)',
+              minWidth: 18,
+              height: 18,
+              fontSize: '10px',
+              lineHeight: 1,
+              padding: '0 6px',
+            },
+          }}
+        >
+          <CustomButtonIcon onClick={handleClick} sx={{ minWidth: 'auto', padding: '6px' }}>
             <GiftBoxIcon />
           </CustomButtonIcon>
         </Badge>
