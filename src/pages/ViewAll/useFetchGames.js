@@ -27,18 +27,19 @@ const useFetchGames = (t, langCode) => {
   const page = useRef(0);
   const { activeWallet } = useSelector((state) => state.user);
 
-  // Generate unique providers list
+  const betskiOriginalsCategory = categoriesGames?.name?.en?.replace(/\s+/g, '')?.toLowerCase().includes('betski');
+
+  const filteredProviders = providerList?.filter((p) => {
+    const name = p?.name?.en?.toLowerCase() ?? '';
+    return betskiOriginalsCategory ? name.includes('betski') : !name.includes('betski');
+  });
+
   const Providers = [
-    { value: 'all', title: t('all') }, // Default "All" option
-    ...Object.values(
-      providerList?.reduce((acc, item) => {
-        acc[item.casinoProviderId] = {
-          value: item.casinoProviderId,
-          title: item?.name?.[langCode] || item?.name?.en,
-        };
-        return acc;
-      }, {}) || []
-    ),
+    { value: 'all', title: t('all') },
+    ...(filteredProviders?.map((item) => ({
+      value: item.casinoProviderId,
+      title: item?.name?.[langCode] || item?.name?.en,
+    })) || []),
   ];
 
   // Handle adding to favorites
