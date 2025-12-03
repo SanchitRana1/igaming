@@ -88,6 +88,14 @@ const routesList = [
     showFooter: true,
   },
   {
+    path: ROUTE_PATHS.ACCOUNT_DEPOSIT,
+    component: Home,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true,
+  },
+
+  {
     path: ROUTE_PATHS.PROMOTION,
     component: Promotions,
     isPrivate: false,

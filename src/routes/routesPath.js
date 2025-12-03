@@ -66,6 +66,7 @@ export const ROUTE_PATHS = Object.freeze({
   RESPONSIBLE_GAMBLING: '/responsible-gambling',
   LEADERBOARD: '/leaderboard',
   VIEW_ALL_PROVIDER_GAMES: '/casino/providers/:providerName/:providerId',
+  ACCOUNT_DEPOSIT: 'accountdeposits',
 });
 
 export const SPORT_ROUTES = Object.freeze({
