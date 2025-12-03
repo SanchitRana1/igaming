@@ -147,8 +147,6 @@ const sportSlice = createSlice({
             }
             return tournament;
           });
-          console.log('🚀 ~ updateTournamentsWithMatches ~ updatedTournaments:', updatedTournaments);
-
           return {
             ...event,
             Tournaments: updatedTournaments,
