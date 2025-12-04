@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 // import { ArrowDotRightIcon } from '../../../../../assets/icons';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { getEventTeams } from '../../../../helpers/sportsBookHelper';
@@ -47,6 +47,9 @@ const MatchDetail = ({
   const min = matchTime ? matchTime.split(':')[0] : '';
   const parsedScore = typeof matchScore === 'string' ? JSON.parse(matchScore) : matchScore;
   const navigate = useNavigate();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const fromTab = params.get('tab') || params.get('fromTab');
   return (
     <Box
       className="sportsbook-odds-grid"
@@ -58,6 +61,7 @@ const MatchDetail = ({
             matchId,
             isLive,
             providerMatchId,
+            ...(fromTab ? { fromTab } : {}),
           },
           navigate
         )
@@ -186,6 +190,7 @@ const MatchDetail = ({
                 // sportId,
                 isLive,
                 providerMatchId,
+                ...(fromTab ? { fromTab } : {}),
               },
               navigate
             );

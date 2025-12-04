@@ -266,7 +266,11 @@ const GeneralDetails = () => {
               title={t('phoneNumber')}
               subheader={t('weServiceAvailableCountryCodeList')}
               cardActions={
-                <CustomButton buttonType="primary" type="submit" disabled={!dirty || isUpdateProfileLoader}>
+                <CustomButton
+                  buttonType="primary"
+                  type="submit"
+                  disabled={!dirty || isUpdateProfileLoader || !values?.phone}
+                >
                   {updateProfileLoader?.[formsTypes?.phoneNumber] ? <ThreeDotLoader /> : t('submit')}
                 </CustomButton>
               }
