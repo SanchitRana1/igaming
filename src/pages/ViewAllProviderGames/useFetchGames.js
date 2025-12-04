@@ -12,10 +12,9 @@ import {
 import notify from '@helpers/notify.helpers';
 import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
 import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
-import { PROVIDERS_LIST } from '../../components/Common_Sections/ProvidersSliderSection/constant';
+// import { PROVIDERS_LIST } from '../../components/Common_Sections/ProvidersSliderSection/constant';
 
 const useFetchGames = (t, langCode) => {
-  // const { categoryId = '', subCategoryId = '' } = useParams();
   const { providerId = '', providerName = '' } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -28,8 +27,8 @@ const useFetchGames = (t, langCode) => {
   const [selectedProvider, setSelectedProvider] = useState(null);
   const page = useRef(0);
   const { activeWallet } = useSelector((state) => state.user);
-
-  const currentProvider = PROVIDERS_LIST.find((item) => item.providerName === providerName) || '';
+  const { providerList } = useSelector((state) => state.casino.allGames);
+  const currentProvider = providerList?.find((item) => item.casinoProviderId === Number(providerId)) || '';
   // Generate unique providers list
   const Providers = [
     { value: 'all', title: t('all') }, // Default "All" option
