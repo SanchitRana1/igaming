@@ -32,6 +32,7 @@ import {
   getWaitlistStart,
   setChangeWaitlistStatus,
 } from '../../../redux-saga/auth/auth.redux';
+import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
@@ -50,6 +51,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { userWallets } = useSelector((state) => state.user);
   const { isWaitlist } = useSelector((state) => state.auth);
   const userWalletsRef = useRef(userWallets);
+  const { providerList } = useSelector((state) => state.casino.allGames);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
 
   const [openDepositModal, setOpenDepositModal] = useState(false);
@@ -87,6 +89,12 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   useEffect(() => {
     gameIdRef.current = gameId;
   }, [gameId]);
+
+  useEffect(() => {
+    if (providerList?.length === 0) {
+      dispatch(getProviderListStart());
+    }
+  }, []);
 
   useEffect(() => {
     if (isLoggedIn) {
