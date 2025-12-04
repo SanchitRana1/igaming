@@ -43,7 +43,7 @@ const Outcomes = ({
     const firstWord = outcomeName.split(' ')[0];
 
     const competitor1 =
-      homeTeamName.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en || firstWord;
+      homeTeamName?.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en || firstWord;
 
     const competitor2 =
       awayTeamName?.team?.teamName?.[i18next.language] || awayTeamName?.team?.teamName?.en || firstWord;
@@ -75,7 +75,7 @@ const Outcomes = ({
 
   const uniqueNames = [
     ...new Set(
-      market.outcome.map((item) => {
+      market?.outcome?.map((item) => {
         const name = item?.marketOutcome?.outcomeName?.en || getTypeEn(item?.type) || '';
         const c1 =
           homeTeamName?.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en || name.split(' ')[0];

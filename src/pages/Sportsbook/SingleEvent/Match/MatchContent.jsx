@@ -77,35 +77,35 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     });
   }, [singleEventMarket, marketIds, singleEvent]);
 
-  // // Initial fetch for all markets
-  useEffect(() => {
-    if (
-      singleEvent?.matchId &&
-      environment === 'staging'
-      // &&
-      // !preventAutoMarketLoad
-    ) {
-      dispatch(
-        getSingleEventMarketStart({
-          matchId: singleEvent.matchId,
-          sportId: singleEvent.sportId,
-          tournamentId: singleEvent.tournamentId,
-          isLive,
-          categoryId: 'All',
-          page: 1,
-          pageSize: 4,
-        })
-      );
-      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
-    }
-  }, [
-    singleEvent?.matchId,
-    // preventAutoMarketLoad,
-    dispatch,
-    isLive,
-    singleEvent?.sportId,
-    singleEvent?.tournamentId,
-  ]);
+  // // // Initial fetch for all markets
+  // useEffect(() => {
+  //   if (
+  //     singleEvent?.matchId &&
+  //     environment === 'staging'
+  //     // &&
+  //     // !preventAutoMarketLoad
+  //   ) {
+  //     dispatch(
+  //       getSingleEventMarketStart({
+  //         matchId: singleEvent.matchId,
+  //         sportId: singleEvent.sportId,
+  //         tournamentId: singleEvent.tournamentId,
+  //         isLive,
+  //         categoryId: 'All',
+  //         page: 1,
+  //         pageSize: 1000,
+  //       })
+  //     );
+  //     dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+  //   }
+  // }, [
+  //   singleEvent?.matchId,
+  //   // preventAutoMarketLoad,
+  //   dispatch,
+  //   isLive,
+  //   singleEvent?.sportId,
+  //   singleEvent?.tournamentId,
+  // ]);
 
   // Load more markets on pagination
   const handleLoadMoreMarkets = useCallback(() => {

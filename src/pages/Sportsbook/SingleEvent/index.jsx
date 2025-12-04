@@ -29,7 +29,7 @@ const SingleEvent = () => {
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const { t, i18n } = useTranslation();
   const urlParams = new URLSearchParams(window.location.search);
-  const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
+  // const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 
   const matchId = urlParams.get('matchId');
@@ -92,7 +92,7 @@ const SingleEvent = () => {
           sportId: singleEvent.sportId,
           tournamentId: singleEvent.tournamentId,
           isLive: isLiveMatch,
-          categoryId: null,
+          categoryId: 'All',
           page: 1,
           pageSize: 1000,
         })
@@ -100,23 +100,24 @@ const SingleEvent = () => {
       dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
     }
   }, [singleEvent]);
-  useEffect(() => {
-    if (singleEvent?.matchId && !marketLoading && marketCategories.length > 0) {
-      const isLiveMatch = singleEvent.status === '1';
-      dispatch(
-        getSingleEventMarketStart({
-          matchId: singleEvent.matchId,
-          sportId: singleEvent.sportId,
-          tournamentId: singleEvent.tournamentId,
-          isLive: isLiveMatch,
-          categoryId: marketCategories?.[0]?.marketCategoryId,
-          page: 1,
-          pageSize: 1000,
-        })
-      );
-      dispatch(selectMarketCategory({ categoryId: marketCategories?.[0]?.marketCategoryId, isLive: isLiveMatch }));
-    }
-  }, [singleEvent, marketCategories]);
+
+  // useEffect(() => {
+  //   if (singleEvent?.matchId && !marketLoading && marketCategories.length > 0) {
+  //     const isLiveMatch = singleEvent.status === '1';
+  //     dispatch(
+  //       getSingleEventMarketStart({
+  //         matchId: singleEvent.matchId,
+  //         sportId: singleEvent.sportId,
+  //         tournamentId: singleEvent.tournamentId,
+  //         isLive: isLiveMatch,
+  //         categoryId: marketCategories?.[0]?.marketCategoryId,
+  //         page: 1,
+  //         pageSize: 1000,
+  //       })
+  //     );
+  //     dispatch(selectMarketCategory({ categoryId: marketCategories?.[0]?.marketCategoryId, isLive: isLiveMatch }));
+  //   }
+  // }, [singleEvent, marketCategories]);
 
   useEffect(() => {
     if (isPageFullyLoaded && isInitialLoad) {
