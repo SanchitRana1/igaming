@@ -6,7 +6,7 @@ import MatchContent from './MatchContent';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 
-const Match = ({ navigate, hideLoader = false, preventAutoMarketLoad = false }) => {
+const Match = ({ navigate, hideLoader = false, preventAutoMarketLoad = false, fromTab = null }) => {
   const { t } = useTranslation();
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
@@ -26,6 +26,7 @@ const Match = ({ navigate, hideLoader = false, preventAutoMarketLoad = false }) 
             marketIds={marketIds}
             navigate={navigate}
             preventAutoMarketLoad={preventAutoMarketLoad}
+            fromTab={fromTab}
           />
         ) : (
           <DataNotFound label={t('MATCH_NOT_FOUND')} />

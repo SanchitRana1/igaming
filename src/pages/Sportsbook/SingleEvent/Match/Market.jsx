@@ -13,7 +13,7 @@ const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails, grid
     const { is2Column, specifier } = checkIs2Column(mrkt?.matchMarket?.specifier, mrkt.outcome.length);
 
     const marketName = formatMarketName(
-      mrkt?.matchMarket?.marketName?.en,
+      mrkt?.marketName?.en,
       specifier?.[0] || null,
       outcomeSpecifier,
       matchDetails?.teams

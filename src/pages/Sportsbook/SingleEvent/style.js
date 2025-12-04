@@ -4,6 +4,9 @@ const SingleEventWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
   maxWidth: theme.layoutComponent.containerWidth,
   margin: `${theme.spacing(0)} auto`,
+  '.outright-markets-wrapper': {
+    margin: `${theme.spacing(1.75)} auto`,
+  },
 
   '.tabs-wrapper': {
     width: '100%',

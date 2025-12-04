@@ -33,6 +33,7 @@ const SingleEvent = () => {
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 
   const matchId = urlParams.get('matchId');
+  const fromTab = urlParams.get('fromTab');
   const isLive = urlParams.get('isLive');
   const singleEventLoading = useSelector((state) => state?.sportsbook?.singleEvent?.loading);
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
@@ -196,6 +197,7 @@ const SingleEvent = () => {
                     preventAutoMarketLoad
                     loading={singleEventLoading || marketLoading}
                     isInitialLoad={isInitialLoad}
+                    fromTab={fromTab}
                   />
                 </Box>
               </Box>
