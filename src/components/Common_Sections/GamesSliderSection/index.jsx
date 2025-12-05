@@ -13,7 +13,10 @@ import { formatName } from '../../../helpers/helper';
 import GamesSliderWrapper from './style';
 import i18n from '../../../translation';
 // Static_live_casino_cards
-import { liveGamesSliderCards } from '../../../pages/Casino/Home/components/GamesTabContent/constant';
+import {
+  liveGamesSliderCards,
+  BetskiOriginalCards,
+} from '../../../pages/Casino/Home/components/GamesTabContent/constant';
 
 const cardAnimation = {
   initial: {
@@ -119,17 +122,28 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                         </motion.div>
                       ))}
 
-                      {/* Append static coming-soon live casino cards (non-clickable) only for Live Casino section */}
                       {games?.name?.en === 'Live Casino' &&
                         liveGamesSliderCards.map((staticCard, sIndex) => (
                           <motion.div
-                            key={`coming-${staticCard.id}-${sIndex}`}
+                            key={`coming-live-${staticCard.id}-${sIndex}`}
                             className="embla__slide"
                             initial={cardAnimation.initial}
                             animate={cardAnimation.animate}
                             transition={cardAnimation.transition((games?.CasinoGames?.length || 0) + sIndex)}
                           >
-                            {/* staticCard.gameCardContent is already a CustomGameCard with isComingSoon prop */}
+                            {staticCard.gameCardContent}
+                          </motion.div>
+                        ))}
+
+                      {games?.name?.en === 'Betski Originals' &&
+                        BetskiOriginalCards.map((staticCard, sIndex) => (
+                          <motion.div
+                            key={`coming-betski-${staticCard.id}-${sIndex}`}
+                            className="embla__slide"
+                            initial={cardAnimation.initial}
+                            animate={cardAnimation.animate}
+                            transition={cardAnimation.transition((games?.CasinoGames?.length || 0) + sIndex)}
+                          >
                             {staticCard.gameCardContent}
                           </motion.div>
                         ))}

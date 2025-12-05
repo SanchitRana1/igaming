@@ -112,6 +112,33 @@ export const liveGamesSliderCards = [
   },
 ];
 
+export const BetskiOriginalCards = [
+  {
+    id: 1,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}Dice.webp`} isComingSoon />,
+  },
+  {
+    id: 2,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}Limbo.webp`} isComingSoon />,
+  },
+  {
+    id: 3,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}Hilo.webp`} isComingSoon />,
+  },
+  {
+    id: 4,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}Wheel.webp`} isComingSoon />,
+  },
+  {
+    id: 5,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}Poker.webp`} isComingSoon />,
+  },
+  {
+    id: 6,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}MultiCrash.webp`} isComingSoon />,
+  },
+];
+
 const casinoPageTabsTextContent = {
   casinoLobbyGamesContent: [
     {
@@ -119,7 +146,7 @@ const casinoPageTabsTextContent = {
       headingText: 'Betski Originals',
       viewAllBtnText: 'View All',
       playingText: '304',
-      gamesSlider: betskiOriginalsGamesSliderCards,
+      gamesSlider: BetskiOriginalCards,
     },
     {
       headingIcon: <LiveIcon />,
