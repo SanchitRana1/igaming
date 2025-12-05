@@ -232,12 +232,14 @@ const Withdraw = ({ handleClose }) => {
                               label === 'Min'
                                 ? transactionLimit && typeof transactionLimit.min_amount === 'number'
                                   ? transactionLimit.min_amount
-                                  : 0.00000001 // Minimum valid amount instead of 0
+                                  : 0.00000001
                                 : availableAmount * percent;
-                            const finalAmount = Math.max(amount, 0.00000001); // Ensure minimum valid amount
-                            setFieldValue('withdrawalAmount', Number(finalAmount).toFixed(8));
-                            // Only call API if amount is greater than 0
-                            if (finalAmount > 0) {
+                            const finalAmount = amount > 0 ? Math.max(amount, 0.00000001) : 0;
+                            const formattedAmount = finalAmount > 0 ? parseFloat(finalAmount.toFixed(8)) : 0;
+
+                            setFieldValue('withdrawalAmount', formattedAmount);
+
+                            if (formattedAmount > 0) {
                               getActualAmount('', values);
                             }
                           }}

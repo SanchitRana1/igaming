@@ -806,7 +806,7 @@ const pl = {
     addBetButton: 'Dodaj 1 zakład do mojego kuponu',
     viewMore: 'Zobacz więcej',
   },
-  bets: {
+  betsDetails: {
     multiple: 'Wielokrotny',
     vs: 'vs',
     match: 'Mecz',

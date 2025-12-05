@@ -6,13 +6,15 @@ import { useTranslation } from 'react-i18next';
 import ProvidersSliderWrapper from './style';
 // import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
-import providersSliderTextContent from './constant';
+// import providersSliderTextContent from './constant';
+import ProviderIcon from '../../../assets/icons/Provider';
+import useFetchProviders from './hooks/useFetchProviders';
 
 const ProvidersSliderSection = ({
-  headingIcon = providersSliderTextContent.headingIcon,
-  heading = providersSliderTextContent.headingText,
+  headingIcon = <ProviderIcon />,
+  heading = 'provider',
   // viewAllBtnText = providersSliderTextContent.viewAllBtnText,
-  providersSlider = providersSliderTextContent.providersSlider,
+  // providersSlider = providersSliderTextContent.providersSlider,
 }) => {
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -29,7 +31,7 @@ const ProvidersSliderSection = ({
     [wheelGesturePlugin]
   );
   const headingText = t(heading) || '';
-
+  const { providersSlider } = useFetchProviders();
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
 
   return (

@@ -809,7 +809,7 @@ const es = {
     addBetButton: 'Añadir 1 apuesta a mi Boleto de Apuesta',
     viewMore: 'Ver más',
   },
-  bets: {
+  betsDetails: {
     multiple: 'Múltiple',
     vs: 'vs',
     match: 'Partido',

@@ -25,10 +25,10 @@ const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
 
     return {
       matchName: isMultiple
-        ? t('bets.multiple')
+        ? t('betsDetails.multiple')
         : isMobile
-          ? `${getInitials(homeName)} ${t('bets.vs')} ${getInitials(awayName)}`
-          : `${homeName} ${t('bets.vs')} ${awayName}`,
+          ? `${getInitials(homeName)} ${t('betsDetails.vs')} ${getInitials(awayName)}`
+          : `${homeName} ${t('betsDetails.vs')} ${awayName}`,
       username: User?.userName || '',
       stake,
       Currency,

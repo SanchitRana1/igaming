@@ -7,7 +7,7 @@ import {
   getAllGamesStart,
   resetGames,
   addToFavGamesStart,
-  getProviderListStart,
+  // getProviderListStart,
 } from '@reduxSaga/casino/allGames/allGames.redux';
 import notify from '@helpers/notify.helpers';
 import { toggleLoginModal } from '@reduxSaga/UI/UI.redux';
@@ -102,9 +102,9 @@ const useFetchGames = (t, langCode) => {
       loadMoreGames: page.current !== 1,
       search: debouncedSearch,
     };
-    if (providerList?.length === 0) {
-      dispatch(getProviderListStart());
-    }
+    // if (providerList?.length === 0) {
+    //   dispatch(getProviderListStart());
+    // }
     dispatch(getAllGamesStart(resObject));
   };
 

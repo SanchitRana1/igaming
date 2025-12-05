@@ -9,7 +9,7 @@ import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers
 import { addOrRemoveGameStart } from '../../../redux-saga/casino/favorite/favorite.redux';
 import { getRecentGamesStart, resetRecentGames } from '../../../redux-saga/casino/recentGames/recentGames.redux';
 import i18n from '../../../translation';
-import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
+// import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 
 const useFetchGames = (t) => {
   const { categoryId = '', subCategoryId = '' } = useParams();
@@ -99,9 +99,9 @@ const useFetchGames = (t) => {
       search: debouncedSearch,
     };
 
-    if (providerList?.length === 0) {
-      dispatch(getProviderListStart());
-    }
+    // if (providerList?.length === 0) {
+    //   dispatch(getProviderListStart());
+    // }
 
     dispatch(getRecentGamesStart(resObject));
   };

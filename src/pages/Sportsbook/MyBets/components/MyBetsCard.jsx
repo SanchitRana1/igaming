@@ -112,10 +112,20 @@ const MyBetsCard = ({
                   <Box className="icon-box">
                     <DotCircleIcon />
                   </Box>
-                  <Typography variant="h5" className="team-name">
-                    {bet?.homeTeam?.teamName?.[i18n?.language] || bet?.homeTeam?.teamName?.en}-{' '}
-                    {bet?.awayTeam?.teamName?.[i18n?.language] || bet?.awayTeam?.teamName?.en || ''}
-                  </Typography>
+                  {(() => {
+                    const homeTeamName = bet?.homeTeam?.teamName?.[i18n?.language] || bet?.homeTeam?.teamName?.en || '';
+                    const awayTeamName = bet?.awayTeam?.teamName?.[i18n?.language] || bet?.awayTeam?.teamName?.en || '';
+                    const hasTeamNames = Boolean(homeTeamName || awayTeamName);
+                    const marketFallback =
+                      bet?.matchMarket?.marketName?.[i18n?.language] || bet?.matchMarket?.marketName?.en || '';
+                    return (
+                      <Typography variant="h5" className="team-name">
+                        {hasTeamNames
+                          ? `${homeTeamName}${homeTeamName && awayTeamName ? ' - ' : ''}${awayTeamName}`.trim()
+                          : marketFallback}
+                      </Typography>
+                    );
+                  })()}
                 </Box>
 
                 <Typography variant="h6" className="date-time-text">
@@ -170,7 +180,7 @@ const MyBetsCard = ({
         <Box className="cashout-list-text-wrap">
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              {t('bets.odds')}
+              {t('betsDetails.odds')}
             </Typography>
             <Typography component="span" className="text-right odds-text">
               {oddsConverter(transaction?.multiPrice, selectedOddFormate)}
@@ -179,7 +189,7 @@ const MyBetsCard = ({
 
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              {t('bets.stake')}
+              {t('betsDetails.stake')}
             </Typography>
             <Typography component="span" className="text-right">
               {transaction?.stake}
@@ -192,7 +202,7 @@ const MyBetsCard = ({
 
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              {t('bets.payout')}
+              {t('betsDetails.payout')}
             </Typography>
             <Typography component="span" className="text-right text-highlight">
               {/* {transaction.possibleWinAmount} */}

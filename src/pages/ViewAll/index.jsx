@@ -13,7 +13,7 @@ import { formatName } from '@helpers/helper';
 import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
 // Static_live_casino_cards
-import { liveGamesSliderCards } from '../Casino/Home/components/GamesTabContent/constant';
+import { liveGamesSliderCards, BetskiOriginalCards } from '../Casino/Home/components/GamesTabContent/constant';
 import ViewAllWrapper from './style';
 // import BetsTableSection from '../Casino/BetsTableSection';
 import i18n from '../../translation';
@@ -55,7 +55,13 @@ const ViewAll = () => {
   } = useFetchGames(t, i18n.language);
 
   const isLiveCasino = categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56;
-  const staticCardsCount = isLiveCasino ? liveGamesSliderCards?.length || 0 : 0;
+  const isBetskiOriginals = categoriesGames?.name?.en === 'Betski Originals' || Number(categoryId) === 57;
+  const staticCardsCount = isLiveCasino
+    ? liveGamesSliderCards?.length || 0
+    : isBetskiOriginals
+      ? BetskiOriginalCards?.length || 0
+      : 0;
+
   const displayCount = (count || 0) + staticCardsCount;
   const displayTotalCount = (totalCount || 0) + staticCardsCount;
 
@@ -121,6 +127,22 @@ const ViewAll = () => {
                     ))}
                     {(categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56) &&
                       liveGamesSliderCards.map((staticCard, sIndex) => (
+                        <motion.div
+                          key={`coming-${staticCard.id}-${sIndex}`}
+                          initial="initial"
+                          animate="animate"
+                          variants={cardAnimation}
+                          transition={{
+                            duration: 0.5,
+                            ease: 'easeOut',
+                            delay: (((categoriesGames?.CasinoGames?.length || 0) + sIndex) % 24) * 0.15,
+                          }}
+                        >
+                          {staticCard.gameCardContent}
+                        </motion.div>
+                      ))}
+                    {(categoriesGames?.name?.en === 'Betski Originals' || Number(categoryId) === 57) &&
+                      BetskiOriginalCards.map((staticCard, sIndex) => (
                         <motion.div
                           key={`coming-${staticCard.id}-${sIndex}`}
                           initial="initial"

@@ -82,9 +82,6 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     ),
     isLive: betInfo?.outcome?.isLive ?? null,
   }));
-  console.log('🚀 ~ BetDetailModal ~ currentBetInfo:', currentBetInfo);
-
-  const { Bets = [] } = fullData || {};
 
   const handleClick = async () => {
     try {
@@ -102,7 +99,6 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     }
   }, [betSlipId]);
 
-  console.log('🚀 ~ BetDetailModal ~ Bets:', Bets);
   return (
     <CustomModalDialog
       open

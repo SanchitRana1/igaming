@@ -20,7 +20,7 @@ import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import ScoreCard from '../../../../components/Common_Sections/ScoreCardSection';
 import { liveTrackerSports } from '../../shared/sportsConfig';
 
-const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
+const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -77,35 +77,35 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     });
   }, [singleEventMarket, marketIds, singleEvent]);
 
-  // // Initial fetch for all markets
-  useEffect(() => {
-    if (
-      singleEvent?.matchId &&
-      environment === 'staging'
-      // &&
-      // !preventAutoMarketLoad
-    ) {
-      dispatch(
-        getSingleEventMarketStart({
-          matchId: singleEvent.matchId,
-          sportId: singleEvent.sportId,
-          tournamentId: singleEvent.tournamentId,
-          isLive,
-          categoryId: 'All',
-          page: 1,
-          pageSize: 4,
-        })
-      );
-      dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
-    }
-  }, [
-    singleEvent?.matchId,
-    // preventAutoMarketLoad,
-    dispatch,
-    isLive,
-    singleEvent?.sportId,
-    singleEvent?.tournamentId,
-  ]);
+  // // // Initial fetch for all markets
+  // useEffect(() => {
+  //   if (
+  //     singleEvent?.matchId &&
+  //     environment === 'staging'
+  //     // &&
+  //     // !preventAutoMarketLoad
+  //   ) {
+  //     dispatch(
+  //       getSingleEventMarketStart({
+  //         matchId: singleEvent.matchId,
+  //         sportId: singleEvent.sportId,
+  //         tournamentId: singleEvent.tournamentId,
+  //         isLive,
+  //         categoryId: 'All',
+  //         page: 1,
+  //         pageSize: 1000,
+  //       })
+  //     );
+  //     dispatch(selectMarketCategory({ categoryId: 'All', isLive }));
+  //   }
+  // }, [
+  //   singleEvent?.matchId,
+  //   // preventAutoMarketLoad,
+  //   dispatch,
+  //   isLive,
+  //   singleEvent?.sportId,
+  //   singleEvent?.tournamentId,
+  // ]);
 
   // Load more markets on pagination
   const handleLoadMoreMarkets = useCallback(() => {
@@ -303,65 +303,108 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds }) => {
     }
   };
 
-  const linkGamesTab = [
-    environment === 'staging' && {
-      label: t('ALL'),
-      value: 'All',
-    },
-    ...marketCategories.map((cat) => ({
-      label: cat.name[i18n.language] || cat.name.en,
-      value: cat.marketCategoryId,
-    })),
-  ];
+  const showOnlyAllTab = String(fromTab) === '2';
 
-  const linkGamesTabPanel = [
-    environment === 'staging' && {
-      content: (
-        <Markets
-          singleEventMarket={matchMarket?.markets}
-          marketIds={matchMarket?.marketIds}
-          isLive={isLive}
-          betStatus={betStatus}
-          onLoadMore={handleLoadMoreMarkets}
-          showLoadMore={currentPage < totalPage}
-          providerMatchId={singleEvent?.providerMatchId}
-          matchDetails={matchDetails}
-          categoryName="All"
-        />
-      ),
-      value: 'All',
-    },
-    ...marketCategories.map((cat) => ({
-      content: (
-        <Markets
-          singleEventMarket={matchMarket?.markets}
-          marketIds={matchMarket?.marketIds}
-          isLive={isLive}
-          betStatus={betStatus}
-          onLoadMore={handleLoadMoreMarkets}
-          showLoadMore={false}
-          providerMatchId={singleEvent?.providerMatchId}
-          matchDetails={matchDetails}
-          categoryName={cat.name.en}
-        />
-      ),
-      value: cat.marketCategoryId,
-    })),
-  ];
+  const linkGamesTab =
+    // showOnlyAllTab
+    //   ? [environment === 'staging' && { label: t('ALL'), value: 'All' }].filter(Boolean)
+    //   :
+    [
+      environment === 'staging' && {
+        label: t('ALL'),
+        value: 'All',
+      },
+      ...marketCategories.map((cat) => ({
+        label: cat.name[i18n.language] || cat.name.en,
+        value: cat.marketCategoryId,
+      })),
+    ].filter(Boolean);
+
+  const linkGamesTabPanel =
+    // showOnlyAllTab
+    // ? [
+    //     environment === 'staging' && {
+    //       content: (
+    //         <Markets
+    //           singleEventMarket={matchMarket?.markets}
+    //           marketIds={matchMarket?.marketIds}
+    //           isLive={isLive}
+    //           betStatus={betStatus}
+    //           onLoadMore={handleLoadMoreMarkets}
+    //           showLoadMore={currentPage < totalPage}
+    //           providerMatchId={singleEvent?.providerMatchId}
+    //           matchDetails={matchDetails}
+    //           categoryName="All"
+    //         />
+    //       ),
+    //       value: 'All',
+    //     },
+    //   ].filter(Boolean)
+    // :
+    [
+      environment === 'staging' && {
+        content: (
+          <Markets
+            singleEventMarket={matchMarket?.markets}
+            marketIds={matchMarket?.marketIds}
+            isLive={isLive}
+            betStatus={betStatus}
+            onLoadMore={handleLoadMoreMarkets}
+            showLoadMore={currentPage < totalPage}
+            providerMatchId={singleEvent?.providerMatchId}
+            matchDetails={matchDetails}
+            categoryName="All"
+          />
+        ),
+        value: 'All',
+      },
+      ...marketCategories.map((cat) => ({
+        content: (
+          <Markets
+            singleEventMarket={matchMarket?.markets}
+            marketIds={matchMarket?.marketIds}
+            isLive={isLive}
+            betStatus={betStatus}
+            onLoadMore={handleLoadMoreMarkets}
+            showLoadMore={false}
+            providerMatchId={singleEvent?.providerMatchId}
+            matchDetails={matchDetails}
+            categoryName={cat.name.en}
+          />
+        ),
+        value: cat.marketCategoryId,
+      })),
+    ].filter(Boolean);
   return matchDetails?.currentState !== 'ended' ? (
     <>
       {!isMobile && <ScoreCard matchDetails={matchDetails} />}
       {isMobile && !liveTrackerSports.includes(singleEvent?.sportId) && <ScoreCard matchDetails={matchDetails} />}
 
-      <CustomTabs
-        tabs={linkGamesTab}
-        tabPanels={linkGamesTabPanel}
-        defaultValue="All"
-        value={selectedMarketCategory || 'All'}
-        onChange={handleCategoryChange}
-        useButtonTabs
-        loading={marketLoading}
-      />
+      {showOnlyAllTab ? (
+        <div className="outright-markets-wrapper">
+          <Markets
+            singleEventMarket={matchMarket?.markets}
+            marketIds={matchMarket?.marketIds}
+            isLive={isLive}
+            betStatus={betStatus}
+            onLoadMore={handleLoadMoreMarkets}
+            showLoadMore={currentPage < totalPage}
+            providerMatchId={singleEvent?.providerMatchId}
+            matchDetails={matchDetails}
+            categoryName="All"
+          />
+        </div>
+      ) : (
+        <CustomTabs
+          tabs={linkGamesTab}
+          tabPanels={linkGamesTabPanel}
+          defaultValue="All"
+          value={selectedMarketCategory || 'All'}
+          onChange={handleCategoryChange}
+          useButtonTabs
+          loading={marketLoading}
+        />
+      )}
     </>
   ) : (
     <Typography textAlign="center" variant="h6">
