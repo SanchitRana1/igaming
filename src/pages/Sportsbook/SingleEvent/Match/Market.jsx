@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 import MarketAccordian from './MarketAccordian';
 import Outcomes from './Outcomes';
 import { checkIs2Column, formatMarket, formatMarketName, getParsedJson } from '../../../../helpers/sportsBookHelper';
+import i18n from '../../../../translation';
 
 const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails, gridView, sliderView, selectView }) => {
   const formattedMarkets = formatMarket(market);
@@ -13,7 +14,7 @@ const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails, grid
     const { is2Column, specifier } = checkIs2Column(mrkt?.matchMarket?.specifier, mrkt.outcome.length);
 
     const marketName = formatMarketName(
-      mrkt?.marketName?.en,
+      mrkt?.marketName?.en || mrkt?.matchMarket?.marketName?.[i18n.language],
       specifier?.[0] || null,
       outcomeSpecifier,
       matchDetails?.teams

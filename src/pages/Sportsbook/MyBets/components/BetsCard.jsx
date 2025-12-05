@@ -69,14 +69,14 @@ const BetsCard = ({
           <Box className="status-box">
             {transaction?.Bets[0]?.Match?.isLive && (
               <Typography component="span" className="live-label">
-                {t('bets.live')}
+                {t('betsDetails.live')}
               </Typography>
             )}
             <Typography component="span" className="live-status">
-              {t('bets.firstSet')}
+              {t('betsDetails.firstSet')}
             </Typography>
             <Typography component="span" className="result-text">
-              {transaction?.Bets.length <= 1 ? t('bets.single') : t('bets.multi')}
+              {transaction?.Bets.length <= 1 ? t('betsDetails.single') : t('betsDetails.multi')}
             </Typography>
           </Box>
         </Box>
@@ -87,7 +87,11 @@ const BetsCard = ({
               <Divider className="heading-text">{getMarketName(bet?.Market)}</Divider>
 
               <Box className="icon">
-                {bet?.Sport?.iconUrl ? <img src={bet?.Sport?.iconUrl} alt={t('bets.sportIcon')} /> : <DiamondIcon />}
+                {bet?.Sport?.iconUrl ? (
+                  <img src={bet?.Sport?.iconUrl} alt={t('betsDetails.sportIcon')} />
+                ) : (
+                  <DiamondIcon />
+                )}
                 <Typography variant="h5" className="heading-text">
                   {getSportName(bet?.Sport)}
                 </Typography>
@@ -156,7 +160,7 @@ const BetsCard = ({
         <Box className="cashout-list-text-wrap">
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              {t('bets.odds')}
+              {t('betsDetails.odds')}
             </Typography>
             <Typography component="span" className="text-right text-highlight">
               {transaction?.multiPrice}
@@ -165,7 +169,7 @@ const BetsCard = ({
 
           <Box className="text-box">
             <Typography component="span" className="text-left">
-              {t('bets.stake')}
+              {t('betsDetails.stake')}
             </Typography>
             <Typography component="span" className="text-right">
               {transaction?.stake}
