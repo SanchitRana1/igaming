@@ -5,7 +5,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
-// import brandLogoImg from '@stock-images/brand-logo.webp';
 import brandLogoImg from '@stock-images/brand-logo-white-2.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
@@ -17,7 +16,7 @@ import HeaderProfileSection from './components/HeaderProfileSection';
 import AuthModel from './components/AuthModel';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './components/MobileBottomNavbar/MobileBottomNavbar';
-import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
+import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 import { customGameId } from './constant';
@@ -28,8 +27,8 @@ import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
 import HeaderWrapper from './style';
 import {
-  // getWaitlistDetailsStart,
   getWaitlistStart,
+  // getWaitlistDetailsStart,
   setChangeWaitlistStatus,
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
@@ -113,7 +112,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     }
   }, [dispatch, userData, isLoggedIn]);
 
-  // Fetch vip user when logged in OR when vipUser changes
   useEffect(() => {
     if (isLoggedIn) {
       dispatch(fetchVipUserStart());
@@ -161,8 +159,9 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     },
     [dispatch, t]
   );
-  const handlePaymentStatus = useCallback((event, data) => {
-    if (data?.message !== null) {
+
+  const handlePaymentStatus = useCallback((data) => {
+    if (data.message !== null) {
       openErrorToaster({ message: data?.message });
     }
   }, []);
@@ -193,9 +192,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     dispatch(startLiveSportsBetsPoll());
   }, [dispatch]);
 
-  useWebSocket(
-    authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/mts_status:${userData.id}` : null,
-    handlePaymentStatus,
+  // ---------------- SUBSCRIPTIONS ----------------
+  const { socket: privateSocket } = useWebSocket(
+    authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/private` : null,
+    () => {},
     authToken
   );
 
@@ -210,6 +210,45 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     handlePaymentStatus,
     authToken
   );
+
+  const cashouthandler = (data) => {
+    try {
+      if (data) {
+        const { betSlipId, mtsStatus } = data;
+        if (mtsStatus === 'rejected') {
+          openErrorToaster({ message: `Cashout not successful, BetslipId - ${betSlipId}` });
+        } else {
+          openSuccessToaster({ message: `Cashout successful, BetslipId - ${betSlipId}` });
+        }
+      }
+    } catch (err) {
+      // console.log(err, 'errorrrr');
+    }
+  };
+  // ---------------- JOIN MTS ROOM ----------------
+  // eslint-disable-next-line consistent-return
+  useEffect(() => {
+    if (privateSocket && userData?.id) {
+      const room = `mts_status:${userData.id}`;
+      privateSocket.current.emit('joinroom', room);
+      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => {});
+      privateSocket.current.on(`mts_cashout_msg`, cashouthandler);
+      privateSocket.current.on('mts_status', (data) => {
+        if (data.mtsStatus === 'accepted') {
+          openSuccessToaster({ message: t('BET_PLACED_SUCCESS') });
+        } else {
+          openErrorToaster({ message: data?.message });
+        }
+      });
+
+      return () => {
+        privateSocket.current.emit('leaveroom', room);
+        privateSocket.current.off(room);
+        privateSocket.current.emit('leaveroom', `mts_cashout_msg:${userData.id}`);
+        privateSocket.current.off(`mts_cashout_msg:${userData.id}`);
+      };
+    }
+  }, [privateSocket, userData]);
 
   return (
     <>
