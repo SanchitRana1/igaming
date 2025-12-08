@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 // import MatchDetail from '../../../../pages/Sportsbook/Home/Matches/MatchDetail';
 import { motion } from 'framer-motion';
-import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
 import CustomSportCard from '../../../Common_UI/CustomSportCard';
+import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 
 const LiveMatchContent = ({ match, index, matchTitle, sportInfo }) => {
   const [matchDetails, setMatchDetails] = useState(match);
