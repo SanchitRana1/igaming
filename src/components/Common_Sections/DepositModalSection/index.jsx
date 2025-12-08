@@ -1,10 +1,12 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import DepositModalWrapper from './style';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomTabs from '../../Common_UI/CustomTabs/CustomTabs';
 import CryptoTabContent from './components/CryptoTabContent';
 import FiatTabContent from './components/FiatTabContent';
 import TipTabContent from './components/TipTabContent';
+import TabDisabled from './components/TabDisabled';
 
 const tabs = [
   { value: 0, label: 'Crypto' },
@@ -13,9 +15,26 @@ const tabs = [
 ];
 
 const DepositModal = ({ open, onClose }) => {
+  const { userData } = useSelector((state) => state?.profile);
   const tabPanels = [
-    { value: 0, content: <CryptoTabContent handleClose={onClose} /> },
-    { value: 1, content: <FiatTabContent handleClose={onClose} /> },
+    {
+      value: 0,
+      content:
+        userData && userData?.playerAccountRestrictionData?.payment?.crypto ? (
+          <TabDisabled />
+        ) : (
+          <CryptoTabContent handleClose={onClose} restrictions={userData?.playerAccountRestrictionData} />
+        ),
+    },
+    {
+      value: 1,
+      content:
+        userData && userData?.playerAccountRestrictionData?.payment?.fiat ? (
+          <TabDisabled />
+        ) : (
+          <FiatTabContent handleClose={onClose} restrictions={userData?.playerAccountRestrictionData} />
+        ),
+    },
     { value: 2, content: <TipTabContent handleClose={onClose} /> },
   ];
 
