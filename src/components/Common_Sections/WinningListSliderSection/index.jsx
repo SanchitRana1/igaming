@@ -195,6 +195,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                                     }
                                     loading={loading}
                                     userNameText={wins?.username}
+                                    isPrivate={wins?.isPrivate}
                                     amountText={winObj?.amount}
                                     currency={winObj?.currencySymbol}
                                     onClick={() => {

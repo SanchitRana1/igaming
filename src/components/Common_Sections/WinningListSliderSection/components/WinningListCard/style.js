@@ -41,6 +41,11 @@ const WinningListCardWrapper = styled(Box)(({ theme }) => ({
         whiteSpace: 'nowrap',
         textOverflow: 'ellipsis',
         overflow: 'hidden',
+
+        '.hidden': {
+          color: theme.palette.coolGrey.main,
+          fontSize: theme.spacing(0.75),
+        },
       },
 
       '.amount-text': {
