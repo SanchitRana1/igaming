@@ -6,7 +6,6 @@ import Markets from './Markets';
 import { compareInString, logData } from '../../../../helpers/helper';
 import { decodeSocketData } from '../../../../helpers/decompressSocketData';
 import { updateSingleMatchMarket } from '../../../../helpers/sportsBookHelper';
-import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 import logging from '../../../../utils/Logging';
 import {
   getSingleEventStart,
@@ -19,6 +18,7 @@ import { singleEventdisableMarketAndOutcomes } from '../../../../helpers/dashboa
 import CustomTabs from '../../../../components/Common_UI/CustomTabs/CustomTabs';
 import ScoreCard from '../../../../components/Common_Sections/ScoreCardSection';
 import { liveTrackerSports } from '../../shared/sportsConfig';
+import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 
 const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) => {
   const { t, i18n } = useTranslation();
@@ -310,10 +310,10 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) =>
     //   ? [environment === 'staging' && { label: t('ALL'), value: 'All' }].filter(Boolean)
     //   :
     [
-      environment === 'staging' && {
-        label: t('ALL'),
-        value: 'All',
-      },
+      // environment === 'staging' && {
+      //   label: t('ALL'),
+      //   value: 'All',
+      // },
       ...marketCategories.map((cat) => ({
         label: cat.name[i18n.language] || cat.name.en,
         value: cat.marketCategoryId,
@@ -342,22 +342,22 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) =>
     //   ].filter(Boolean)
     // :
     [
-      environment === 'staging' && {
-        content: (
-          <Markets
-            singleEventMarket={matchMarket?.markets}
-            marketIds={matchMarket?.marketIds}
-            isLive={isLive}
-            betStatus={betStatus}
-            onLoadMore={handleLoadMoreMarkets}
-            showLoadMore={currentPage < totalPage}
-            providerMatchId={singleEvent?.providerMatchId}
-            matchDetails={matchDetails}
-            categoryName="All"
-          />
-        ),
-        value: 'All',
-      },
+      // environment === 'staging' && {
+      //   content: (
+      //     <Markets
+      //       singleEventMarket={matchMarket?.markets}
+      //       marketIds={matchMarket?.marketIds}
+      //       isLive={isLive}
+      //       betStatus={betStatus}
+      //       onLoadMore={handleLoadMoreMarkets}
+      //       showLoadMore={currentPage < totalPage}
+      //       providerMatchId={singleEvent?.providerMatchId}
+      //       matchDetails={matchDetails}
+      //       categoryName="All"
+      //     />
+      //   ),
+      //   value: 'All',
+      // },
       ...marketCategories.map((cat) => ({
         content: (
           <Markets
@@ -388,7 +388,7 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) =>
             isLive={isLive}
             betStatus={betStatus}
             onLoadMore={handleLoadMoreMarkets}
-            showLoadMore={currentPage < totalPage}
+            showLoadMore={false}
             providerMatchId={singleEvent?.providerMatchId}
             matchDetails={matchDetails}
             categoryName="All"
