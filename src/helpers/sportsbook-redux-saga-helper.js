@@ -164,9 +164,9 @@ export const validateLimits = (
     return error;
   }
   if (oddValue !== null && Number(oddValue) > Number(limits?.maxOdd)) {
-    const maxOdd = oddConvertor(oddFormat, Number(limits?.maxOdd));
-    error = `Acceptable Maximum Odd  ${maxOdd}`;
-    return error;
+    // const maxOdd = oddConvertor(oddFormat, Number(limits?.maxOdd));
+    // error = `Acceptable Maximum Odd  ${maxOdd}`;
+    // return error;
   }
 
   if (betStake !== null && Number(betStake) > Number(limits?.maxBet)) {
