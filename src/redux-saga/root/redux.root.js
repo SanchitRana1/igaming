@@ -22,6 +22,7 @@ import bonuses from '../bonus/bonus.redux';
 import transactionReport from '../transactionReport/transactionReport.redux';
 import depositBonus from '../depositBonus/depositBonus.redux';
 import twoFactorAuthSetting from '../twoFactorSetting/setting.redux';
+import privateProfileSetting from '../privateProfile/private.redux';
 import notifications from '../notifications/notifications.redux';
 import transaction from '../transactions/transactions.redux';
 import vip from '../vip/vip.redux';
@@ -51,6 +52,7 @@ const rootReducer = combineReducers({
   transactionReport,
   depositBonus,
   twoFactorAuthSetting,
+  privateProfileSetting,
   notifications,
   transaction,
   vip,

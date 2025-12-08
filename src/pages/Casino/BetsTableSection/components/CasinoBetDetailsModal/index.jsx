@@ -108,8 +108,14 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
                 <Typography variant="h6" className="bet-text">
                   {t('placedBy')}:
                   <Typography className="level-chip">
-                    <img src={bet?.vipImageUrl} alt="Level" />
-                    {bet?.username || 'Rank999'}
+                    {bet?.isPrivate ? (
+                      <>Hidden</>
+                    ) : (
+                      <>
+                        <img src={bet?.vipImageUrl} alt="Level" />
+                        {bet?.username || 'Rank999'}
+                      </>
+                    )}
                   </Typography>
                   on
                   <Typography className="date-time-text">

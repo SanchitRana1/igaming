@@ -23,6 +23,7 @@ import bonusWatcher from '../bonus/bonus.saga';
 import transactionReportWatcher from '../transactionReport/transactionReport.saga';
 import depositBonusWatcher from '../depositBonus/depositBonus.saga';
 import twoFactorAuthWatcher from '../twoFactorSetting/setting.saga';
+import privateProfileWatcher from '../privateProfile/private.saga';
 import notificationWatcher from '../notifications/notifications.saga';
 import transactionwatcher from '../transactions/transactions.saga';
 import promotionsWatcher from '../promotions/promotions.saga';
@@ -58,6 +59,7 @@ export default function* rootSaga() {
     transactionReportWatcher(),
     depositBonusWatcher(),
     twoFactorAuthWatcher(),
+    privateProfileWatcher(),
     notificationWatcher(),
     transactionwatcher(),
     promotionsWatcher(),

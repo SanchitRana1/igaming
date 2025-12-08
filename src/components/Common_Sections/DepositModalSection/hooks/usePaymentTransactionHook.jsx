@@ -29,8 +29,9 @@ import Withdraw from '../components/sub-components/Withdraw';
 import DepositCrypto from '../components/sub-components/DepositCrypto';
 
 import comingSoon from '../../../../../public/assets/images/stock-images/coming-soon.webp';
+import TabDisabled from '../components/TabDisabled';
 
-const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
+const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -109,8 +110,8 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef }) => {
   ];
 
   const linkTabPanels = [
-    { value: 0, content: <DepositCrypto handleClose={handleClose} /> },
-    { value: 1, content: <Withdraw handleClose={handleClose} /> },
+    { value: 0, content: restrictions?.deposit ? <TabDisabled /> : <DepositCrypto handleClose={handleClose} /> },
+    { value: 1, content: restrictions?.withdraw ? <TabDisabled /> : <Withdraw handleClose={handleClose} /> },
     // { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
     // To be completed
     {
