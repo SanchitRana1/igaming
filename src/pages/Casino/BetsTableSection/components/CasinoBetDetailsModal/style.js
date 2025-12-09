@@ -113,6 +113,12 @@ const CasinoBetDetailsModalWrapper = styled(Box)(({ theme }) => ({
             justifyContent: 'center',
             gap: theme.spacing(0.375),
             padding: theme.spacing(0.125, 0.375),
+            '.hidden': {
+              display: 'flex',
+              gap: theme.spacing(0.375),
+              color: theme.palette.coolGrey.main,
+              fontStyle: 'italic',
+            },
 
             img: {
               width: theme.spacing(1.125),
