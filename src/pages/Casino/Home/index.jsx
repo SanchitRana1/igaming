@@ -22,6 +22,8 @@ import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFoun
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import i18n from '../../../translation';
 
+const SUBCATEGORY_GAMES_LIMIT = 24;
+
 const Home = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -32,6 +34,8 @@ const Home = () => {
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get('aff');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
+  const [subCategoryTabs, setSubCategoryTabs] = useState([]);
   const { t } = useTranslation();
   const { activeWallet } = useSelector((state) => state.user);
 
@@ -43,16 +47,66 @@ const Home = () => {
     return () => clearTimeout(handler);
   }, [searchVal]);
 
+  const lobbyTabs = useMemo(
+    () =>
+      casinoGames?.rows?.reduce((acc, game) => {
+        const { gameSubCategoryId, name, imageUrl, gameCategoryId } = game || {};
+        if (!gameSubCategoryId || acc.some((item) => item.categoryId === gameSubCategoryId)) {
+          return acc;
+        }
+
+        acc.push({
+          categoryId: gameSubCategoryId,
+          name,
+          imageUrl,
+          gameCategoryId,
+        });
+
+        return acc;
+      }, []) || [],
+    [casinoGames?.rows]
+  );
   useEffect(() => {
-    dispatch(
-      getCasinoGamesStart({
-        userId: userInfo?.id,
-        pageNo: 1,
-        limit: VIEW_ALL_DISPLAY_GAME_LIMIT,
-        search: searchVal,
-      })
-    );
-  }, [userInfo?.id, dispatch, debouncedSearch]);
+    if (!lobbyTabs?.length) return;
+    setSubCategoryTabs((prevTabs) => {
+      if (!prevTabs?.length) {
+        return lobbyTabs;
+      }
+      const existingIds = new Set(prevTabs.map((tab) => tab.categoryId));
+      const newTabs = lobbyTabs.filter((tab) => !existingIds.has(tab.categoryId));
+      if (!newTabs.length) {
+        return prevTabs;
+      }
+      return [...prevTabs, ...newTabs];
+    });
+  }, [lobbyTabs]);
+  const resolvedTabsData = useMemo(() => {
+    if (activeTabIndex === 0) {
+      return lobbyTabs;
+    }
+    return subCategoryTabs.length ? subCategoryTabs : lobbyTabs;
+  }, [activeTabIndex, lobbyTabs, subCategoryTabs]);
+
+  const selectedTabCategoryId = activeTabIndex === 0 ? null : resolvedTabsData?.[activeTabIndex - 1]?.categoryId;
+
+  useEffect(() => {
+    if (activeTabIndex !== 0 && !selectedTabCategoryId) {
+      return;
+    }
+
+    const payload = {
+      userId: userInfo?.id,
+      pageNo: 1,
+      limit: activeTabIndex === 0 ? VIEW_ALL_DISPLAY_GAME_LIMIT : SUBCATEGORY_GAMES_LIMIT,
+    };
+    if (debouncedSearch) {
+      payload.search = debouncedSearch;
+    }
+    if (activeTabIndex !== 0 && selectedTabCategoryId) {
+      payload.subCategory = [selectedTabCategoryId];
+    }
+    dispatch(getCasinoGamesStart(payload));
+  }, [activeTabIndex, selectedTabCategoryId, debouncedSearch, userInfo?.id, dispatch]);
 
   useEffect(() => {
     if (isLoggedIn) navigate('/casino');
@@ -130,65 +184,56 @@ const Home = () => {
   //   [formattedGames, handleFavouriteGame, onGamePlayRedirect]
   // );
 
-  const allGamesTabContent = useMemo(() => {
-    if (casinoGamesLoading) {
-      return <ThreeDotLoader />;
-    }
+  const renderGameSections = useCallback(
+    (withSlider = false) => {
+      if (casinoGamesLoading) {
+        return <ThreeDotLoader />;
+      }
 
-    if (!casinoGames?.rows?.length) {
-      return <DataNotFound label={t('No Games Available')} />;
-    }
+      if (!casinoGames?.rows?.length) {
+        return <DataNotFound label={t('No Games Available')} />;
+      }
 
-    return formattedGames.map((games, index) => (
-      <React.Fragment key={index}>
-        <GameShowsTabContent
-          games={games}
-          categoryId={Number(games?.gameCategoryId)}
-          handleFavouriteGame={handleFavouriteGame}
-          onGamePlayRedirect={onGamePlayRedirect}
-          isLoggedIn={isLoggedIn}
-        />
-        {(games?.gameSubCategoryId === 56 || games?.name?.en === 'Live Casino') && <ProvidersSliderSection />}
-      </React.Fragment>
-    ));
-  }, [casinoGamesLoading, casinoGames?.rows, formattedGames, handleFavouriteGame, onGamePlayRedirect, isLoggedIn, t]);
-
-  const linkGamesTab = useMemo(
-    () => [
-      { label: t('lobby'), icon: <HomeIcon />, categoryId: 0 },
-      ...(casinoGames?.rows?.reduce((acc, game) => {
-        const { gameSubCategoryId, name, imageUrl } = game || {};
-        if (!gameSubCategoryId || acc.some((item) => item.gameSubCategoryId === gameSubCategoryId)) return acc;
-
-        acc.push({
-          label: formatName(name?.[i18n.language] || name?.en) || 'Unknown',
-          icon: imageUrl ? <img src={imageUrl} alt="img" /> : categoryIcons[gameSubCategoryId],
-          categoryId: gameSubCategoryId,
-        });
-
-        return acc;
-      }, []) || []),
-    ],
-    [casinoGames?.rows, categoryIcons]
-  );
-
-  const linkGamesTabPanel = useMemo(
-    () => [
-      { content: allGamesTabContent },
-      ...(formattedGames.map((games, index) => ({
-        content: (
+      return formattedGames.map((games, index) => (
+        <React.Fragment key={games?.gameSubCategoryId || index}>
           <GameShowsTabContent
-            key={index}
             games={games}
-            categoryId={Number(games?.gameCategoryId ?? 0)}
+            categoryId={Number(games?.gameCategoryId)}
             handleFavouriteGame={handleFavouriteGame}
             onGamePlayRedirect={onGamePlayRedirect}
             isLoggedIn={isLoggedIn}
           />
-        ),
-      })) ?? []),
+          {withSlider && (games?.gameSubCategoryId === 56 || games?.name?.en === 'Live Casino') && (
+            <ProvidersSliderSection />
+          )}
+        </React.Fragment>
+      ));
+    },
+    [casinoGamesLoading, casinoGames?.rows, formattedGames, handleFavouriteGame, onGamePlayRedirect, isLoggedIn, t]
+  );
+
+  const allGamesTabContent = useMemo(() => renderGameSections(true), [renderGameSections]);
+  const categoryTabContent = useMemo(() => renderGameSections(false), [renderGameSections]);
+
+  const handleTabChange = useCallback((event, newValue) => {
+    setActiveTabIndex(newValue);
+  }, []);
+
+  const linkGamesTab = useMemo(
+    () => [
+      { label: t('lobby'), icon: <HomeIcon />, categoryId: 0 },
+      ...(resolvedTabsData?.map((tab) => ({
+        label: formatName(tab?.name?.[i18n.language] || tab?.name?.en) || 'Unknown',
+        icon: tab?.imageUrl ? <img src={tab.imageUrl} alt="img" /> : categoryIcons[tab?.categoryId],
+        categoryId: tab?.categoryId,
+      })) || []),
     ],
-    [formattedGames, allGamesTabContent, handleFavouriteGame, onGamePlayRedirect]
+    [resolvedTabsData, categoryIcons, t, i18n.language]
+  );
+
+  const linkGamesTabPanel = useMemo(
+    () => linkGamesTab.map((_, index) => ({ content: index === 0 ? allGamesTabContent : categoryTabContent })),
+    [linkGamesTab, allGamesTabContent, categoryTabContent]
   );
 
   return (
@@ -200,7 +245,14 @@ const Home = () => {
 
             <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
 
-            <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
+            <CustomTabs
+              tabs={linkGamesTab}
+              tabPanels={linkGamesTabPanel}
+              defaultValue={0}
+              useButtonTabs={false}
+              onChange={handleTabChange}
+              value={activeTabIndex}
+            />
 
             {/* <ProvidersSliderSection /> */}
 
