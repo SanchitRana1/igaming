@@ -15,7 +15,8 @@ const payOptionsContent = (t) => ({
     `${imgPath}currency-solana-img.webp`,
     `${imgPath}currency-tether-img.webp`,
     `${imgPath}currency-usd-coin-img.webp`,
-    `${imgPath}currency-xrp-img.webp`,
+    // removed xrp wallet display
+    // `${imgPath}currency-xrp-img.webp`,
     `${imgPath}currency-avalanche-img.webp`,
   ],
 });
