@@ -1016,6 +1016,9 @@ const pt = {
   Affiliate: 'Afiliado',
   LiveSupport: 'Suporte ao Vivo',
   Wallets: 'Carteiras',
+  BonusBalance: 'Saldo de Bônus',
+  FreeBetBalance: 'Saldo de Aposta Grátis',
+  freeBetActivationRequired: 'Faça um depósito mínimo para usar o seu saldo de Aposta Grátis.',
 
   // Deposit Modal
   DepositCurrency: 'Moeda de Depósito',

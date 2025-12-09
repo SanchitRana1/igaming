@@ -1050,6 +1050,7 @@ const es = {
   Wallets: 'Monederos',
   BonusBalance: 'Saldo de bonificación',
   FreeBetBalance: 'Saldo de apuesta gratuita',
+  freeBetActivationRequired: 'Haz un depósito mínimo para usar tu saldo de Apuesta Gratis.',
 
   // Deposit Modal
   DepositCurrency: 'Moneda de depósito',

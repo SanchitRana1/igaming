@@ -1038,6 +1038,7 @@ const en = {
   Wallets: 'Wallets',
   BonusBalance: 'Bonus Balance',
   FreeBetBalance: 'Free Bet Balance',
+  freeBetActivationRequired: 'Please make a minimum deposit to use your Free Bet balance.',
 
   // Deposit Modal
   DepositCurrency: 'Deposit Currency',

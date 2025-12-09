@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Box, InputAdornment, Typography } from '@mui/material';
 import Decimal from 'decimal.js-light';
+import { useTranslation } from 'react-i18next';
 // import CustomTextField  from '@components/Common_UI/CustomTextField';
 // import CurrencyIcon from '../../../../UI-kit/CurrencyIcon';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
@@ -11,6 +12,15 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
   const displayInFiat = useSelector((state) => state.user.displayInFiat);
   const [inputValue, setInputValue] = useState(bet?.stake ?? '');
   const [inputError, setInputError] = useState('');
+  const { activeWallet } = useSelector((state) => state.user);
+  const { t } = useTranslation();
+
+  const freeBetRestrictionMessage = useMemo(() => {
+    if (activeWallet?.Currency?.code === 'FREE_BET' && activeWallet?.isActive === false) {
+      return t('freeBetActivationRequired');
+    }
+    return '';
+  }, [activeWallet, t]);
 
   useEffect(() => {
     setInputValue(bet?.stake ?? '');
@@ -55,9 +65,13 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
           inputType="textField"
           placeholder="Enter Stake"
           value={inputValue}
-          error={!!inputError}
-          helperText={inputError || ''}
+          error={!!(inputError || freeBetRestrictionMessage)}
+          helperText={inputError || freeBetRestrictionMessage || ''}
+          disabled={!!freeBetRestrictionMessage}
           onChange={(e) => {
+            if (freeBetRestrictionMessage) {
+              return;
+            }
             const raw = e.target.value;
             const validNumberPattern = /^(\d*\.?\d*)$/;
 
