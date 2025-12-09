@@ -19,7 +19,7 @@ const useBets = ({ betData, myBetTab }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // or your preferred breakpoint
-
+  const anonymous = '/assets/images/svg-images/anonymous.svg';
   // cloumns and their mappings (common for all)
   const col = useMemo(
     () =>
@@ -99,7 +99,15 @@ const useBets = ({ betData, myBetTab }) => {
                 val = (
                   <CustomTooltip title="Hidden" placement="top">
                     <Box sx={{ display: 'inline-block' }}>
-                      <Typography component="span" style={{ userSelect: 'none', cursor: 'default' }}>
+                      <Typography
+                        component="span"
+                        style={{
+                          userSelect: 'none',
+                          cursor: 'not-allowed',
+                          fontStyle: 'italic',
+                          color: theme.palette.coolGrey.main,
+                        }}
+                      >
                         Hidden
                       </Typography>
                     </Box>
@@ -206,6 +214,8 @@ const useBets = ({ betData, myBetTab }) => {
                         src={el?.mapTo === 'user' && bet?.vipImageUrl}
                         alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                       />
+                    ) : bet?.isPrivate ? (
+                      <img src={anonymous} alt="anonymous" />
                     ) : (
                       <UserIcon />
                     )

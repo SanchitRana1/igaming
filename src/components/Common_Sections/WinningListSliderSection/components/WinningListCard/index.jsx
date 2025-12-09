@@ -5,7 +5,7 @@ import CustomSkeleton from '../../../../Common_UI/CustomSkeleton';
 
 const WinningListCard = (props) => {
   const { winningListImgSrc, userNameText, amountText, currency, loading, onClick, isPrivate } = props;
-
+  const anonymous = '/assets/images/svg-images/anonymous.svg';
   return (
     <WinningListCardWrapper className="winning-list-card" onClick={onClick}>
       {loading ? (
@@ -26,6 +26,7 @@ const WinningListCard = (props) => {
             <Typography variant="h6" className="user-name-text">
               {isPrivate ? (
                 <Typography variant="h6" className="hidden">
+                  <img src={anonymous} alt="anonymous" />
                   Hidden
                 </Typography>
               ) : (

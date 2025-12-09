@@ -31,8 +31,9 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
     : 0;
   const { activeWallet } = useSelector((state) => state.user);
   const { isLoggedIn } = useSelector((state) => state.auth);
-  const navigate = useNavigate();
+  const anonymous = '/assets/images/svg-images/anonymous.svg';
 
+  const navigate = useNavigate();
   // Helper function to clean game name by removing underscores and hyphens
   const cleanGameName = (gameName) => {
     if (!gameName) return '';
@@ -109,7 +110,10 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
                   {t('placedBy')}:
                   <Typography className="level-chip">
                     {bet?.isPrivate ? (
-                      <>Hidden</>
+                      <p className="hidden">
+                        <img src={anonymous} alt="anonymous" />
+                        Hidden
+                      </p>
                     ) : (
                       <>
                         <img src={bet?.vipImageUrl} alt="Level" />
