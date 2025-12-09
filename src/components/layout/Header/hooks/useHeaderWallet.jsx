@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 // import { CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
@@ -32,6 +32,15 @@ const useWalletHooks = () => {
     fiatCurrencyData,
     fiatCurrencyDataLoading,
   } = useSelector((state) => state.user);
+  // removed xrp wallet display
+
+  const blockedCurrencyCodes = ['XRP'];
+  const isBlockedWallet = (wallet) =>
+    blockedCurrencyCodes.includes((wallet?.Currency?.code || wallet?.currencyCode || '').toUpperCase());
+  const sanitizedWallets = useMemo(
+    () => (userWallets || []).filter((wallet) => !isBlockedWallet(wallet)),
+    [userWallets]
+  );
 
   const symbolMap = {
     bitcoin: 'BTC',
@@ -39,7 +48,7 @@ const useWalletHooks = () => {
     tether: 'USDT',
     'usd-coin': 'USDC',
     binancecoin: 'BNB',
-    ripple: 'XRP',
+    // ripple: 'XRP',
     cardano: 'ADA',
     dogecoin: 'DOGE',
     solana: 'SOL',
@@ -47,14 +56,20 @@ const useWalletHooks = () => {
     litecoin: 'LTC',
     'the-open-network': 'TON',
   };
-  const [filteredWallets, setFilteredWallets] = useState(userWallets || []);
+  const [filteredWallets, setFilteredWallets] = useState(sanitizedWallets || []);
   const [nonZeroDisplay, setNonZeroDisplay] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   useEffect(() => {
-    setFilteredWallets(userWallets);
-  }, [userWallets, activeWallet]);
+    setFilteredWallets(sanitizedWallets);
+
+    if (isBlockedWallet(activeWallet) && sanitizedWallets?.length) {
+      const fallbackWallet = sanitizedWallets[0];
+      setLocalStorage('currency', fallbackWallet);
+      dispatch(updateActiveWallet(fallbackWallet));
+    }
+  }, [sanitizedWallets, activeWallet, dispatch]);
 
   const handleCurrencyItem = (selectedOption) => {
     const walletData = filteredWallets?.filter(
@@ -84,12 +99,12 @@ const useWalletHooks = () => {
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
     if (e.target.value) {
-      const wallets = userWallets
+      const wallets = sanitizedWallets
         ?.filter((wallet) => !nonZeroDisplay || wallet?.amount > 0)
         ?.filter((wallet) => wallet.Currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
       setFilteredWallets(wallets);
     } else {
-      setFilteredWallets(userWallets);
+      setFilteredWallets(sanitizedWallets);
     }
   };
 
@@ -111,7 +126,7 @@ const useWalletHooks = () => {
   }, [displayInFiat, dispatch]);
 
   const handleNonZeroDisplay = (e) => {
-    const wallets = userWallets
+    const wallets = sanitizedWallets
       ?.filter((wallet) => !e?.target?.checked || wallet?.amount > 0)
       ?.filter((wallet) => wallet.Currency.code.toLowerCase().includes(searchTerm.toLowerCase()));
     setFilteredWallets(wallets);
@@ -152,7 +167,8 @@ const useWalletHooks = () => {
 
   const formattedFiatCurrencyData = Object.entries(fiatCurrencyData || {}).reduce((acc, [key, value]) => {
     const code = symbolMap[key];
-    if (code && value?.usd) {
+    if (!code || blockedCurrencyCodes.includes(code)) return acc;
+    if (value?.usd) {
       acc[code] = value.usd;
     }
     return acc;

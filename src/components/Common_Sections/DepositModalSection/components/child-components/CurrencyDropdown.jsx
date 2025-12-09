@@ -1,4 +1,4 @@
-import React, { useState, useEffect, forwardRef, useImperativeHandle } from 'react';
+import React, { useState, useEffect, forwardRef, useImperativeHandle, useMemo } from 'react';
 import { Box, InputAdornment, MenuItem, Typography } from '@mui/material';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CustomMenu from '../../../../Common_UI/CustomMenu/CustomMenu';
@@ -24,21 +24,27 @@ const CurrencyDropdown = forwardRef(
     },
     ref
   ) => {
+    const blockedCurrencyCodes = ['XRP'];
+    const isBlockedCurrency = (item) => blockedCurrencyCodes.includes((item?.value || '').toUpperCase());
+    const sanitizedMenuItems = useMemo(() => menuItems.filter((item) => !isBlockedCurrency(item)), [menuItems]);
+
     const [anchorEl, setAnchorEl] = useState(null);
     const [selectedItem, setSelectedItem] = useState(defaultSelected);
     const open = Boolean(anchorEl);
     const [searchTerm, setSearchTerm] = useState('');
-    const [filteredItems, setFilteredItems] = useState(menuItems);
+    const [filteredItems, setFilteredItems] = useState(sanitizedMenuItems);
 
     useEffect(() => {
-      setFilteredItems(menuItems);
-    }, [menuItems]);
+      setFilteredItems(sanitizedMenuItems);
+    }, [sanitizedMenuItems]);
 
     useEffect(() => {
-      if (defaultSelected) {
+      if (defaultSelected && !isBlockedCurrency(defaultSelected)) {
         setSelectedItem(defaultSelected);
+      } else if (!defaultSelected && sanitizedMenuItems?.length) {
+        setSelectedItem(sanitizedMenuItems[0]);
       }
-    }, [defaultSelected]);
+    }, [defaultSelected, sanitizedMenuItems]);
 
     // Expose method to parent via ref
     useImperativeHandle(ref, () => ({
@@ -69,10 +75,10 @@ const CurrencyDropdown = forwardRef(
       const value = e.target.value;
       setSearchTerm(value);
       if (value) {
-        const filtered = menuItems.filter((item) => item.label.toLowerCase().includes(value.toLowerCase()));
+        const filtered = sanitizedMenuItems.filter((item) => item.label.toLowerCase().includes(value.toLowerCase()));
         setFilteredItems(filtered);
       } else {
-        setFilteredItems(menuItems);
+        setFilteredItems(sanitizedMenuItems);
       }
     };
 
