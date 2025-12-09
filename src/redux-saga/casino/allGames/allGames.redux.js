@@ -14,6 +14,8 @@ const initialState = {
   casinoGamesLoading: false,
   casinoGamesSuccess: false,
   casinoGames: null,
+  filteredCasinoGames: null,
+  filteredCasinoGamesLoading: false,
   addToFavGamesError: true,
   addToFavGamesSuccess: false,
   addToFavGamesLoading: false,
@@ -63,34 +65,46 @@ const allGamesSlice = createSlice({
       state.error = false;
       state.success = true;
     },
-    getCasinoGamesStart: (state) => ({
-      ...state,
-      casinoGamesError: false,
-      casinoGamesSuccess: false,
-      casinoGamesLoading: true,
-    }),
-    getCasinoGamesSuccess: (state, action) => {
-      const { data, isLoadMoreClicked } = action && action.payload;
-      return {
-        ...state,
-        casinoGamesError: false,
-        casinoGamesLoading: false,
-        casinoGames: isLoadMoreClicked
-          ? {
-              ...state.casinoGames,
-              rows: [...(state.casinoGames?.rows || []), ...(data?.rows || [])],
-            }
-          : data,
-        casinoGamesSuccess: true,
-      };
+    getCasinoGamesStart: (state, action) => {
+      const isFilteredRequest = action?.payload?.isFilteredRequest;
+      state.casinoGamesError = false;
+      state.casinoGamesSuccess = false;
+      if (isFilteredRequest) {
+        state.filteredCasinoGamesLoading = true;
+      } else {
+        state.casinoGamesLoading = true;
+      }
     },
-    getCasinoGamesFailure: (state) => ({
-      ...state,
-      casinoGames: null,
-      casinoGamesLoading: false,
-      casinoGamesSuccess: false,
-      casinoGamesError: true,
-    }),
+    getCasinoGamesSuccess: (state, action) => {
+      const { data, isLoadMoreClicked, isFilteredRequest } = action && action.payload;
+      const targetKey = isFilteredRequest ? 'filteredCasinoGames' : 'casinoGames';
+      const loadingKey = isFilteredRequest ? 'filteredCasinoGamesLoading' : 'casinoGamesLoading';
+
+      const existingRows = state[targetKey]?.rows || [];
+      state.casinoGamesError = false;
+      state[loadingKey] = false;
+      state[targetKey] = isLoadMoreClicked
+        ? {
+            ...state[targetKey],
+            rows: [...existingRows, ...(data?.rows || [])],
+          }
+        : data;
+      if (!isFilteredRequest) {
+        state.casinoGamesSuccess = true;
+      }
+    },
+    getCasinoGamesFailure: (state, action) => {
+      const isFilteredRequest = action?.payload?.isFilteredRequest;
+      if (isFilteredRequest) {
+        state.filteredCasinoGames = null;
+        state.filteredCasinoGamesLoading = false;
+      } else {
+        state.casinoGames = null;
+        state.casinoGamesLoading = false;
+        state.casinoGamesSuccess = false;
+      }
+      state.casinoGamesError = true;
+    },
 
     addToFavGamesStart: (state) => ({
       ...state,
