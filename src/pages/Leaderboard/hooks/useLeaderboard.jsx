@@ -107,7 +107,25 @@ const useLeaderboard = ({ leaderboardData }) => {
             // val = rankIcons[player?.rank] || player?.rank || '';
             break;
           case 'user':
-            val = player?.user_name || '';
+            if (player?.isprivate) {
+              val = (
+                <Box sx={{ display: 'inline-block' }}>
+                  <Typography
+                    component="span"
+                    style={{
+                      userSelect: 'none',
+                      cursor: 'not-allowed',
+                      fontStyle: 'italic',
+                      color: theme.palette.coolGrey.main,
+                    }}
+                  >
+                    Hidden
+                  </Typography>
+                </Box>
+              );
+            } else {
+              val = player?.user_name || '';
+            }
             break;
           case 'wagered': {
             // const formatedAmount = betObj?.[el.mapTo] ?? 0;
