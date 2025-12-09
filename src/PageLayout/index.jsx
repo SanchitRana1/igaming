@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Box, useTheme, useMediaQuery } from '@mui/material';
 import { Outlet, useLocation, useParams } from 'react-router-dom';
 // import BetSlip from '../components/layout/BetSlip';
+import { useSelector } from 'react-redux';
 import Chatbox from '../components/layout/Chatbox';
 import SideNavbar from '../components/layout/SideNavbar';
 import Header from '../components/layout/Header';
@@ -21,6 +22,17 @@ const PageLayout = ({ className }) => {
 
   const { isChatBoxOpen, handleChatboxClose, handleChatboxOpen } = useHandleChatbox();
   const [isSideNavbarOpen, setIsSideNavbarOpen] = useState(!isSmallScreen);
+  const { currentPage } = useSelector((state) => state.sportsbook.myBets || {});
+  const lowerPath = useMemo(() => location.pathname.toLowerCase(), [location.pathname]);
+  const isSportsbookMyBets = useMemo(() => lowerPath.includes('/sportsbook/mybets'), [lowerPath]);
+  const isSportsbookPath = useMemo(() => lowerPath.includes('/sportsbook'), [lowerPath]);
+  const tableToShow = useMemo(() => {
+    if (isSportsbookMyBets) {
+      if (currentPage === 1) return <BetsTableSection />;
+      if (currentPage === 2) return <BetsTableSSportSection />;
+    }
+    return isSportsbookPath ? <BetsTableSSportSection /> : <BetsTableSection />;
+  }, [currentPage, isSportsbookMyBets, isSportsbookPath]);
 
   return (
     <PageLayoutWrapper className="page-layout">
@@ -41,7 +53,8 @@ const PageLayout = ({ className }) => {
         <Box className={`page-wrapper-inner ${isMobileScreen && gameId === '179' ? '' : ''}`}>
           <Box className="page-container">
             <Outlet />
-            {location.pathname.includes('/sportsbook') ? <BetsTableSSportSection /> : <BetsTableSection />}
+
+            {tableToShow}
           </Box>
         </Box>
 

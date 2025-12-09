@@ -20,6 +20,7 @@ const initialState = {
   openBetsCount: -1,
   loadMoreLoading: false,
   clearedOpenBets: false,
+  currentPage: 1,
 };
 
 const myBetsSlice = createSlice({
@@ -146,6 +147,9 @@ const myBetsSlice = createSlice({
       state.loadMoreLoading = initialState.loadMoreLoading;
       state.clearedOpenBets = true;
     },
+    updatePage: (state, action) => {
+      state.currentPage = action.payload;
+    },
     // startPoll: () => { },
   },
 });
@@ -164,6 +168,7 @@ export const {
   getCashoutFailure,
   updateBets,
   clearMyBets,
+  updatePage,
 } = myBetsSlice.actions;
 
 export default myBetsSlice.reducer;
