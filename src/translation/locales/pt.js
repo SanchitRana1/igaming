@@ -18,7 +18,7 @@ const pt = {
   view: 'Ver',
   viewAll: 'Ver Todos',
   show: 'Mostrar',
-
+  CashoutNotAvailable: 'Saque Indisponível',
   // VIP e Recompensas
   rewards: 'Recompensas',
   betsLabel: 'Apostas',

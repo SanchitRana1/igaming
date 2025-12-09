@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import DiamondIcon from '@assets/icons/Diamond';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
@@ -15,11 +16,10 @@ const calculateCashoutAmount = (bet, stake) => {
   const currentOdds = bet?.outcome?.odd;
   const initialOdds = bet?.price;
   const decimalPercentage = 0.1;
-
   if (!currentOdds || !initialOdds || !stake) return 0;
-
   const baseValue = (currentOdds * stake) / initialOdds;
   const fee = decimalPercentage * baseValue;
+
   return Number((baseValue - fee).toFixed(9));
 };
 
@@ -35,6 +35,7 @@ const BetsCard = ({
   confirmCashoutSlipId,
 }) => {
   const { t, i18n } = useTranslation();
+  const { getCashoutLoading, cashoutData } = useSelector((state) => state.sportsbook.myBets);
 
   const getTeamName = (team) => team?.teamName?.[i18n.language] || team?.teamName?.en || '';
 
@@ -202,20 +203,29 @@ const BetsCard = ({
               onClick={() => {
                 handleCashout(
                   transaction?.betslipId,
-                  Number(
-                    transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-                  ).toFixed(9),
+                  cashoutData?.payoutValue
+                    ? Number(cashoutData?.payoutValue).toFixed(9)
+                    : Number(calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(9),
                   slipId,
                   confirmCashoutSlipId
                 );
               }}
             >
               {transaction?.betslipId === confirmCashoutSlipId ? (
-                `Confirm cashout: ${Number(transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(9)} ${transaction.currency}`
+                getCashoutLoading === confirmCashoutSlipId ? (
+                  <CircularProgress size={16} />
+                ) : (
+                  `Confirm cashout: ${
+                    cashoutData
+                      ? Number(cashoutData?.payoutValue).toFixed(9)
+                      : Number(calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake).toFixed(9))
+                  } 
+                    ${transaction.currency}`
+                )
               ) : transaction?.betslipId === slipId && cashoutLoading ? (
                 <CircularProgress size={16} />
               ) : (
-                `${Number(transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(9)} ${transaction.currency}`
+                `${Number(calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(9)} ${transaction.currency}`
               )}
             </CustomButton>
           </Box>
