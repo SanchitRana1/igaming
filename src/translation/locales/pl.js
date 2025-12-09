@@ -28,7 +28,7 @@ const pl = {
   paste: 'Wklej',
   download: 'Pobierz',
   upload: 'Prześlij',
-
+  CashoutNotAvailable: 'Wypłata niedostępna',
   vipHostServicesDescription:
     'Twój Host VIP jest tutaj, aby podnieść poziom Twojej gry, doceniając Twoją aktywność za pomocą spersonalizowanych nagród. Od spersonalizowanych bonusów i wskazówek dotyczących awansu, po przegląd limitów zakładów sportowych, odblokowywanie dodatkowych korzyści i pomoc w rozwiązywaniu wszelkich problemów na platformie – mają Cię pod opieką na każdym kroku.',
 

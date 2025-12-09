@@ -9,7 +9,7 @@ import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import PageLayoutWrapper from './style';
 import useHandleChatbox from '../components/layout/Chatbox/hooks/useHandleChatbox';
-import CashoutModel from '../pages/Sportsbook/MyBets/CashoutModel';
+// import CashoutModel from '../pages/Sportsbook/MyBets/CashoutModel';
 import BetsTableSection from '../pages/Casino/BetsTableSection';
 import BetsTableSSportSection from '../pages/Sportsbook/BetsTableSection';
 
@@ -61,7 +61,7 @@ const PageLayout = ({ className }) => {
         <Footer />
       </Box>
       <Chatbox isChatBoxOpen={isChatBoxOpen} handleChatboxClose={handleChatboxClose} />
-      <CashoutModel />
+      {/* <CashoutModel /> */}
     </PageLayoutWrapper>
   );
 };

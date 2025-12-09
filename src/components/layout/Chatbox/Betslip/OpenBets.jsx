@@ -4,6 +4,7 @@ import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import {
   cashoutStart,
+  getCashoutStart,
   // getCashoutStart,
   getMyBetsStart,
   startPoll,
@@ -34,6 +35,7 @@ const OpenMyBets = ({ tabValue }) => {
         dispatch(cashoutStart({ betslipId, cashOutAmount, feedProvider: '1' }));
         setConfirmCashoutSlipId(null);
       } else {
+        dispatch(getCashoutStart({ betslipId }));
         setSlipId(betslipId);
         setConfirmCashoutSlipId(betslipId);
       }

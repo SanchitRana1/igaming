@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
   cashoutStart,
+  getCashoutStart,
   startPoll,
   // getCashoutStart
 } from '../../../redux-saga/sportsbook/myBets/myBets.redux';
@@ -36,6 +37,7 @@ const TransactionRow = ({
         dispatch(cashoutStart({ betslipId, cashOutAmount, feedProvider: '1' }));
         setConfirmCashoutSlipId(null);
       } else {
+        dispatch(getCashoutStart({ betslipId }));
         setSlipId(betslipId);
         setConfirmCashoutSlipId(betslipId);
       }

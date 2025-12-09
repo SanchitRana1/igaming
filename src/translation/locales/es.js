@@ -28,7 +28,7 @@ const es = {
   paste: 'Pegar',
   download: 'Descargar',
   upload: 'Subir',
-
+  CashoutNotAvailable: 'Retiro no disponible',
   vipHostServicesDescription:
     'Tu Anfitrión VIP está aquí para mejorar tu experiencia de juego reconociendo tu actividad con recompensas personalizadas. Desde bonos personalizados y orientación para subir de nivel hasta la revisión de tus límites de apuestas deportivas, el desbloqueo de ventajas adicionales y la asistencia con cualquier problema en la plataforma, te tienen cubierto en cada paso del camino.',
 

@@ -123,6 +123,7 @@ const myBetsSlice = createSlice({
     },
     getCashoutStart: (state, action) => {
       state.getCashoutLoading = action.payload?.betslipId;
+      state.cashoutData = initialState.cashoutData;
     },
     getCashoutSuccess: (state, action) => {
       state.getCashoutLoading = initialState.getCashoutLoading;
