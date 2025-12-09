@@ -94,15 +94,23 @@ function* addToFavGamesWorker(action) {
 
 function* getCasinoGamesWorker(action) {
   try {
-    const data = yield getSubcategoryGamesService(action.payload);
+    const { isFilteredRequest, ...requestPayload } = action.payload || {};
+    const data = yield getSubcategoryGamesService(requestPayload);
+    const pageNo = requestPayload?.pageNo || 1;
     // const data = yield getAllGamesGamesService(action.payload);
 
     if (data) {
-      yield put(getCasinoGamesSuccess({ data: data?.subCategoryList, isLoadMoreClicked: action.payload.pageNo > 1 }));
+      yield put(
+        getCasinoGamesSuccess({
+          data: data?.subCategoryList,
+          isLoadMoreClicked: pageNo > 1,
+          isFilteredRequest,
+        })
+      );
       // yield put(getCasinoGamesSuccess({ data: data?.categoryGames, isLoadMoreClicked: action.payload.pageNo > 1 }));
     }
   } catch (error) {
-    yield put(getCasinoGamesFailure());
+    yield put(getCasinoGamesFailure({ isFilteredRequest: action?.payload?.isFilteredRequest }));
   }
 }
 

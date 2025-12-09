@@ -30,7 +30,9 @@ const Home = () => {
   const dispatch = useDispatch();
   const [searchVal, setSearchVal] = useState('');
   const { loginData: userInfo, isLoggedIn } = useSelector((state) => state.auth);
-  const { casinoGames, casinoGamesLoading } = useSelector((state) => state.casino.allGames);
+  const { casinoGames, casinoGamesLoading, filteredCasinoGames, filteredCasinoGamesLoading } = useSelector(
+    (state) => state.casino.allGames
+  );
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get('aff');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -93,16 +95,20 @@ const Home = () => {
     if (activeTabIndex !== 0 && !selectedTabCategoryId) {
       return;
     }
+    const isFilteredRequest = activeTabIndex !== 0 && !!selectedTabCategoryId;
 
     const payload = {
       userId: userInfo?.id,
       pageNo: 1,
       limit: activeTabIndex === 0 ? VIEW_ALL_DISPLAY_GAME_LIMIT : SUBCATEGORY_GAMES_LIMIT,
+      isFilteredRequest,
     };
+
     if (debouncedSearch) {
       payload.search = debouncedSearch;
     }
-    if (activeTabIndex !== 0 && selectedTabCategoryId) {
+
+    if (isFilteredRequest) {
       payload.subCategory = [selectedTabCategoryId];
     }
     dispatch(getCasinoGamesStart(payload));
@@ -148,9 +154,9 @@ const Home = () => {
     [isLoggedIn, navigate, activeWallet]
   );
 
-  const formattedGames = useMemo(
-    () =>
-      casinoGames?.rows?.map((game) => ({
+  const formatGamesData = useCallback(
+    (gamesData) =>
+      gamesData?.rows?.map((game) => ({
         ...game,
         subCategory: game?.name,
         icon: game?.imageUrl ? (
@@ -159,7 +165,7 @@ const Home = () => {
           categoryIcons[game?.gameCategoryId]
         ),
       })) || [],
-    [casinoGames?.rows, categoryIcons]
+    [categoryIcons]
   );
 
   // const allGamesTabContent = useMemo(
@@ -185,12 +191,13 @@ const Home = () => {
   // );
 
   const renderGameSections = useCallback(
-    (withSlider = false) => {
-      if (casinoGamesLoading) {
+    (gamesData, loadingState, withSlider = false) => {
+      if (loadingState) {
         return <ThreeDotLoader />;
       }
 
-      if (!casinoGames?.rows?.length) {
+      const formattedGames = formatGamesData(gamesData);
+      if (!formattedGames?.length) {
         return <DataNotFound label={t('No Games Available')} />;
       }
 
@@ -209,11 +216,22 @@ const Home = () => {
         </React.Fragment>
       ));
     },
-    [casinoGamesLoading, casinoGames?.rows, formattedGames, handleFavouriteGame, onGamePlayRedirect, isLoggedIn, t]
+    [formatGamesData, handleFavouriteGame, onGamePlayRedirect, isLoggedIn, t]
   );
 
-  const allGamesTabContent = useMemo(() => renderGameSections(true), [renderGameSections]);
-  const categoryTabContent = useMemo(() => renderGameSections(false), [renderGameSections]);
+  const isFilteredTabActive = activeTabIndex !== 0;
+  const activeTabGames = isFilteredTabActive ? filteredCasinoGames : casinoGames;
+  const activeTabLoading = isFilteredTabActive ? filteredCasinoGamesLoading : casinoGamesLoading;
+
+  const allGamesTabContent = useMemo(
+    () => renderGameSections(casinoGames, casinoGamesLoading, true),
+    [casinoGames, casinoGamesLoading, renderGameSections]
+  );
+
+  const categoryTabContent = useMemo(
+    () => renderGameSections(activeTabGames, activeTabLoading, false),
+    [activeTabGames, activeTabLoading, renderGameSections]
+  );
 
   const handleTabChange = useCallback((event, newValue) => {
     setActiveTabIndex(newValue);
