@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Typography } from '@mui/material';
@@ -14,9 +14,20 @@ const useWallets = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(1);
   const dispatch = useDispatch();
-  const handleTabChange = (currencyCode, newValue) => {
+  const { userWallets, getWalletsLoading, activeWallet } = useSelector((state) => state.user);
+  const fallbackCurrencyCode = useMemo(() => {
+    if (activeWallet?.Currency?.code) return activeWallet.Currency.code;
+    return userWallets?.[0]?.Currency?.code || null;
+  }, [activeWallet?.Currency?.code, userWallets]);
+
+  const handleTabChange = (eventOrCurrency, newValue) => {
     if (newValue === activeTab) return;
-    dispatch(setSelectedCurrencyStart(currencyCode));
+    const currencyCode =
+      typeof eventOrCurrency === 'string' && eventOrCurrency ? eventOrCurrency : fallbackCurrencyCode;
+
+    if (currencyCode) {
+      dispatch(setSelectedCurrencyStart(currencyCode));
+    }
 
     setActiveTab(newValue);
   };
@@ -48,7 +59,7 @@ const useWallets = () => {
       ),
     },
   ];
-  const { userWallets, getWalletsLoading } = useSelector((state) => state.user);
+  // const { userWallets, getWalletsLoading } = useSelector((state) => state.user);
 
   return {
     activeTab,

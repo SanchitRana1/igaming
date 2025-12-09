@@ -28,6 +28,7 @@ const en = {
   paste: 'Paste',
   download: 'Download',
   upload: 'Upload',
+  CashoutNotAvailable: 'Cashout Not Available',
 
   vipHostServicesDescription:
     "Your VIP Host is here to elevate your gameplay by recognizing your activity with tailored rewards. From personalized bonuses and level-up guidance to reviewing your sports betting limits, unlocking extra perks, and assisting with any issues on the platform they've got you covered every step of the way.",
@@ -1038,6 +1039,7 @@ const en = {
   Wallets: 'Wallets',
   BonusBalance: 'Bonus Balance',
   FreeBetBalance: 'Free Bet Balance',
+  freeBetActivationRequired: 'Please make a minimum deposit to use your Free Bet balance.',
 
   // Deposit Modal
   DepositCurrency: 'Deposit Currency',

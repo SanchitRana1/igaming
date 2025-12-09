@@ -38,6 +38,8 @@ const WalletList = ({ handleChange }) => {
       <TransactionWrapper>
         <List className="transactions-list">
           {wallets.map((wallet) => {
+            // removed xrp wallet display
+            if (wallet?.Currency?.code === 'XRP') return null;
             const code = wallet?.Currency?.code;
             const amount = Number(wallet?.totalAmount || 0);
             const iconSrc = wallet?.Currency?.symbol;

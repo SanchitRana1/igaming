@@ -28,7 +28,7 @@ const es = {
   paste: 'Pegar',
   download: 'Descargar',
   upload: 'Subir',
-
+  CashoutNotAvailable: 'Retiro no disponible',
   vipHostServicesDescription:
     'Tu Anfitrión VIP está aquí para mejorar tu experiencia de juego reconociendo tu actividad con recompensas personalizadas. Desde bonos personalizados y orientación para subir de nivel hasta la revisión de tus límites de apuestas deportivas, el desbloqueo de ventajas adicionales y la asistencia con cualquier problema en la plataforma, te tienen cubierto en cada paso del camino.',
 
@@ -1050,6 +1050,7 @@ const es = {
   Wallets: 'Monederos',
   BonusBalance: 'Saldo de bonificación',
   FreeBetBalance: 'Saldo de apuesta gratuita',
+  freeBetActivationRequired: 'Haz un depósito mínimo para usar tu saldo de Apuesta Gratis.',
 
   // Deposit Modal
   DepositCurrency: 'Moneda de depósito',
