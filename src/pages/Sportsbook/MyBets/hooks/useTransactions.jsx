@@ -7,7 +7,7 @@ import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 // import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
 import { BET_FILTER, DATE_FILTER } from '../../../../utils/constants';
-import { getCashoutStart, getMyBetsStart } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
+import { getCashoutStart, getMyBetsStart, updatePage } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 import notify from '../../../../helpers/notify.helpers';
 import { getAllCasinoBetsStart } from '../../../../redux-saga/casino/casinoBets/casinoBets.redux';
 
@@ -55,7 +55,7 @@ const useTransactions = () => {
   const handleTabChange = (_, newValue) => {
     setActiveTab(newValue);
     setPage(1);
-
+    dispatch(updatePage(newValue));
     if (!validateDate(date.fromDate) || !validateDate(date.toDate) || dayjs(date.fromDate).isAfter(date.toDate)) {
       setDate({ fromDate: initialStartDate, toDate: initialEndDate });
     }
