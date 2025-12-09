@@ -1046,6 +1046,7 @@ const pl = {
   Wallets: 'Portfele',
   BonusBalance: 'Saldo bonusowe',
   FreeBetBalance: 'Saldo darmowego zakładu',
+  freeBetActivationRequired: 'Wpłać minimalny depozyt, aby użyć salda darmowego zakładu.',
 
   // Deposit Modal
   DepositCurrency: 'Waluta wpłaty',

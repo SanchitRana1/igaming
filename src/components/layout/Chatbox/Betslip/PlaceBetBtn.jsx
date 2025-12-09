@@ -8,6 +8,7 @@ import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import useAuthHooks from '../../Header/hooks/useAuthHooks';
 import { setModalContent, setOpenAuthPopup } from '../../../../redux-saga/auth/auth.redux';
 import { fetchVipUserStart } from '../../../../redux-saga/vip/vip.redux';
+import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
 const PlaceBetBtn = () => {
   const dispatch = useDispatch();
@@ -15,11 +16,16 @@ const PlaceBetBtn = () => {
   const loading = useSelector((state) => state.sportsbook.betslip.loading);
   const { isLoggedIn } = useAuthHooks();
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
+  const activeWallet = useSelector((state) => state.user.activeWallet);
 
   const handlePlaceBet = () => {
     if (!isLoggedIn) {
       dispatch(setModalContent('Login'));
       dispatch(setOpenAuthPopup(true));
+      return;
+    }
+    if (activeWallet?.Currency?.code === 'FREE_BET' && activeWallet?.isActive === false) {
+      openErrorToaster({ message: t('freeBetActivationRequired') });
       return;
     }
     dispatch(placeBetStart());
