@@ -68,6 +68,11 @@ const GameContainer = () => {
     };
   }, []);
 
+  const demoProvider = useMemo(() => {
+    const providerName = nowPlayingGame?.[0]?.CasinoProvider?.name?.en?.toLowerCase();
+    return providerName !== 'pgsoft';
+  }, [nowPlayingGame]);
+
   useEffect(() => {
     if (filteredWallets?.length) {
       const currencies = filteredWallets.map((item) => ({
@@ -384,13 +389,15 @@ const GameContainer = () => {
                 </Box>
               </Grid>
 
-              <Grid item us={6}>
-                <CustomButton buttonType="primary" fullWidth onClick={() => handleGamePlay(true)}>
-                  {t('demo')}
-                </CustomButton>
-              </Grid>
+              {demoProvider && (
+                <Grid item us={6}>
+                  <CustomButton buttonType="primary" fullWidth onClick={() => handleGamePlay(true)}>
+                    {t('demo')}
+                  </CustomButton>
+                </Grid>
+              )}
 
-              <Grid item us={6}>
+              <Grid item us={demoProvider ? 6 : 12}>
                 <CustomButton buttonType="secondary" fullWidth onClick={() => handleGamePlay(false)}>
                   {t('real')}
                 </CustomButton>
