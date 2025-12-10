@@ -12,7 +12,7 @@ import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextFie
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import Verification from './Verification';
-// import BonusDropdown from '../child-components/BonusDropdown';
+import BonusDropdown from '../child-components/BonusDropdown';
 
 const currencyPayloadMap = {
   ECU: 'USD',
@@ -33,7 +33,7 @@ const DepositFiat = () => {
     isDepositFiatLoading,
     paymentURL,
     bonusType,
-    // setBonusType,
+    setBonusType,
   } = useFiatDeposit();
 
   // Only show these two currencies in the deposit currency dropdown
@@ -41,10 +41,11 @@ const DepositFiat = () => {
 
   const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const { isProfileComplete, emailVerified } = userData || {};
-  // const isNewUser = !!userData?.newUser;
-  // const referredCode = userData?.referId;
-  // const showPromocode = referredCode == null;
+  const isNewUser = !!userData?.newUser;
+  const referredCode = userData?.referId;
+  const showPromocode = referredCode == null;
   useEffect(() => {
     const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency || 'USD';
     dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency, type: 'deposit' }));
@@ -117,7 +118,7 @@ const DepositFiat = () => {
                       )}
                     </Box>
                   </Grid>
-                  {/* {isNewUser && (
+                  {environment !== 'production' && isNewUser && (
                     <Grid item us={12}>
                       <Box className="bonus-dropdown-box">
                         <Typography component="label" className="label-text">
@@ -144,7 +145,7 @@ const DepositFiat = () => {
                         />
                       </Box>
                     </Grid>
-                  )} */}
+                  )}
 
                   {/* <Grid item us={12}>
                     <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
