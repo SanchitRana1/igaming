@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-// import BonusDropdown from '../child-components/BonusDropdown';
+import BonusDropdown from '../child-components/BonusDropdown';
 import CustomChip from '../../../../Common_UI/CustomChip/CustomChip';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CopyIcon from '../../../../../assets/icons/Copy';
@@ -38,13 +38,13 @@ const DepositCrypto = ({ handleClose }) => {
     handleCopyCode,
     handleCurrency,
     handleNetworkCurrency,
-    // generateDepositAddress,
-    // userData,
+    generateDepositAddress,
+    userData,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
 
-  // const isNewUser = !!userData?.newUser;
-  // const referredCode = userData?.referId;
-  // const showPromocode = referredCode == null;
+  const isNewUser = !!userData?.newUser;
+  const referredCode = userData?.referId;
+  const showPromocode = referredCode == null;
   const depositInitialValues = {
     // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',
@@ -56,6 +56,7 @@ const DepositCrypto = ({ handleClose }) => {
     // networkCode: '',
   };
 
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   // This allows us to open the dropdown when the chip is clicked
   const currencyDropdownRef = useRef();
   const hasInitialized = useRef(false);
@@ -208,7 +209,7 @@ const DepositCrypto = ({ handleClose }) => {
                   </Grid>
                 )}
 
-                {/* {isNewUser && (
+                {environment !== 'production' && isNewUser && (
                   <Grid item us={12}>
                     <Box className="bonus-dropdown-box">
                       <Typography component="label" className="label-text">
@@ -240,7 +241,7 @@ const DepositCrypto = ({ handleClose }) => {
                       />
                     </Box>
                   </Grid>
-                )} */}
+                )}
 
                 {/* <Grid item us={12}>
                   <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
