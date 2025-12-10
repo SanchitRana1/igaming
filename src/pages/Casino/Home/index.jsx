@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box } from '@mui/material';
+import { useTheme, Box, useMediaQuery } from '@mui/material';
 import PromoBannerSection from '@component/Common_Sections/PromoBannerSection';
 import CustomSearchField from '@component/Common_UI/CustomSearchField';
 import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
@@ -22,8 +22,6 @@ import DataNotFound from '../../../components/Common_UI/DataNotFound/DataNotFoun
 import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import i18n from '../../../translation';
 
-const SUBCATEGORY_GAMES_LIMIT = 24;
-
 const Home = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -40,7 +38,10 @@ const Home = () => {
   const [subCategoryTabs, setSubCategoryTabs] = useState([]);
   const { t } = useTranslation();
   const { activeWallet } = useSelector((state) => state.user);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
+  const SUBCATEGORY_GAMES_LIMIT = isMobile ? 12 : 24;
   // Debounce search input
   useEffect(() => {
     const handler = setTimeout(() => {
