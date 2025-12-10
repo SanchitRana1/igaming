@@ -1,65 +1,77 @@
+/* eslint-disable react/button-has-type */
 import React from 'react';
+import { Box, Typography } from '@mui/material';
+import CustomModalDialog from '@component/Common_UI/CustomModalDialog/CustomModalDialog';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import AuthFormWrapper from '../../pages/Auth/style';
 import useIosInstallPrompt from './useIosInstallPrompt';
-import ShareIcon from '../../assets/icons/Share';
-import CloseXIcon from '../../assets/icons/Close-X';
-// import useWebInstallPrompt from './useWebInstallPrompt'
 
 const PwaInstallPrompt = () => {
   const [iosInstallPrompt, handleIOSInstallDeclined] = useIosInstallPrompt();
-  // const [webInstallPrompt, handleWebInstallDeclined, handleWebInstallAccepted] = useWebInstallPrompt()
 
-  // if (!iosInstallPrompt && !webInstallPrompt) {
-  //   return null
-  // }
-  //
-  if (!iosInstallPrompt) {
-    return null;
-  }
+  if (!iosInstallPrompt) return null;
+
+  const handleClose = () => {
+    handleIOSInstallDeclined();
+  };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg p-2 relative m-2">
-        {iosInstallPrompt && (
-          <div className="flex mt-2 justify-between">
-            <div className="flex items-start justify-center text-black">
-              {/* <InfoBlueIcon className='mx-1 mt-1' /> */}
-            </div>
-            <div>
-              <div className="text-sm">Install this web app on your phone for a better experience.</div>
-              <div className="flex items-center text-sm">
-                Tap
-                <span>
-                  <ShareIcon className="mx-1" />
-                </span>{' '}
-                button below to &quot;Add to Home Screen&quot;
-              </div>
-            </div>
-            <div className="flex justify-center w-3 h-3">
-              <CloseXIcon onClick={handleIOSInstallDeclined} />
-            </div>
-          </div>
-        )}
-        {/* {webInstallPrompt && (
-          <div className='mt-2'>
-            <h2>Install Spinpals</h2>
-            <div className='flex items-center justify-between'>
-              <button
-                onClick={handleWebInstallAccepted}
-                className='px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 focus:outline-none'
-              >
-                Install
-              </button>
-              <button
-                onClick={handleWebInstallDeclined}
-                className='px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 focus:outline-none'
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        )} */}
-      </div>
-    </div>
+    <CustomModalDialog
+      open
+      onClose={handleClose}
+      fullWidth
+      dialogTitleContent={
+        <Typography variant="h1" className="dialog-title-text">
+          iOS Setup Guide
+        </Typography>
+      }
+    >
+      <AuthFormWrapper>
+        <Box className="auth-form-box pwa-install-box">
+          {/* Step 1 */}
+          <Box className="text-box">
+            <Typography variant="h6" className="title-text">
+              1. Open the website in Safari.
+            </Typography>
+            <Typography variant="body1" className="para-text">
+              Launch Safari on your iPhone and open our website.
+            </Typography>
+          </Box>
+
+          {/* Step 2 */}
+          <Box className="text-box">
+            <Typography variant="h6" className="title-text">
+              2. Tap the Share icon.
+            </Typography>
+            <Typography variant="body1" className="para-text">
+              Tap the Share button in Safari.
+            </Typography>
+          </Box>
+
+          {/* Step 3 */}
+          <Box className="text-box">
+            <Typography variant="h6" className="title-text">
+              3. Select “Add to Home Screen.”
+            </Typography>
+            <Typography variant="body1" className="para-text">
+              Choose Add to Home Screen from the menu.
+            </Typography>
+          </Box>
+
+          {/* Media section */}
+          <Box className="pwa-media-box">
+            <button className="play-btn">▶</button>
+          </Box>
+
+          {/* Close Button */}
+          <Box className="btn-box">
+            <CustomButton buttonType="primary" fullWidth onClick={handleClose}>
+              OK
+            </CustomButton>
+          </Box>
+        </Box>
+      </AuthFormWrapper>
+    </CustomModalDialog>
   );
 };
 

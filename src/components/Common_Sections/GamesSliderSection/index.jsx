@@ -5,38 +5,29 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import { useTranslation } from 'react-i18next';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
-// import greenDotImage from '@stock-images/green-dot-img.webp';
 import { useNavigate } from 'react-router-dom';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import { formatName } from '../../../helpers/helper';
 import GamesSliderWrapper from './style';
 import i18n from '../../../translation';
-// Static_live_casino_cards
 import {
   liveGamesSliderCards,
   BetskiOriginalCards,
 } from '../../../pages/Casino/Home/components/GamesTabContent/constant';
 
 const cardAnimation = {
-  initial: {
-    opacity: 0,
-    x: '-100vw',
-    y: '100%',
-    scale: 0,
-  },
-  animate: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    scale: 1,
-  },
+  initial: { opacity: 0, x: '-100vw', y: '100%', scale: 0 },
+  animate: { opacity: 1, x: 0, y: 0, scale: 1 },
   transition: (index) => ({
     duration: 0.5,
     ease: 'easeOut',
     delay: index * 0.1,
   }),
 };
+
+// Detect if running on iOS device
+const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
 
 const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, isLoggedIn }) => {
   const { t } = useTranslation();
@@ -48,7 +39,6 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
-      // slidesToScroll: 'auto',
       align: 'start',
       loop: false,
       dragFree: true,
@@ -62,6 +52,9 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
     navigate(`/casino/view-all/${games?.gameSubCategoryId || 1}`);
   };
 
+  // Select wrapper: iOS = <div>, non-iOS = <motion.div>
+  const SlideWrapper = isIOS ? 'div' : motion.div;
+
   return (
     <GamesSliderWrapper className="games-slider-wrapper">
       <Box className="games-slider-section">
@@ -69,6 +62,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
           <Box className="games-slider-box">
             {games?.CasinoGames?.length > 0 && (
               <>
+                {/* Header */}
                 <Box className="heading-wrap">
                   {games && (
                     <Box className="heading-text-box" onClick={handleViewAll}>
@@ -91,16 +85,20 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                   </Box>
                 </Box>
 
+                {/* Slider */}
                 <Box className="embla">
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
+                      {/* Casino Games */}
                       {games?.CasinoGames?.map((gameCard, index) => (
-                        <motion.div
+                        <SlideWrapper
                           key={gameCard.id || index}
                           className="embla__slide"
-                          initial={cardAnimation.initial}
-                          animate={cardAnimation.animate}
-                          transition={cardAnimation.transition(index)}
+                          {...(!isIOS && {
+                            initial: cardAnimation.initial,
+                            animate: cardAnimation.animate,
+                            transition: cardAnimation.transition(index),
+                          })}
                         >
                           <CustomGameCard
                             gameImgSrc={
@@ -117,48 +115,44 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                             handleFavouriteGame={handleFavouriteGame}
                             onGamePlayRedirect={onGamePlayRedirect}
                             isLoggedIn={isLoggedIn}
-                            // noPlayBtn
                           />
-                        </motion.div>
+                        </SlideWrapper>
                       ))}
 
+                      {/* Live Casino Static Cards */}
                       {games?.name?.en === 'Live Casino' &&
                         liveGamesSliderCards.map((staticCard, sIndex) => (
-                          <motion.div
+                          <SlideWrapper
                             key={`coming-live-${staticCard.id}-${sIndex}`}
                             className="embla__slide"
-                            initial={cardAnimation.initial}
-                            animate={cardAnimation.animate}
-                            transition={cardAnimation.transition((games?.CasinoGames?.length || 0) + sIndex)}
+                            {...(!isIOS && {
+                              initial: cardAnimation.initial,
+                              animate: cardAnimation.animate,
+                              transition: cardAnimation.transition((games?.CasinoGames?.length || 0) + sIndex),
+                            })}
                           >
                             {staticCard.gameCardContent}
-                          </motion.div>
+                          </SlideWrapper>
                         ))}
 
+                      {/* Betski Originals Static Cards */}
                       {games?.name?.en === 'Betski Originals' &&
                         BetskiOriginalCards.map((staticCard, sIndex) => (
-                          <motion.div
+                          <SlideWrapper
                             key={`coming-betski-${staticCard.id}-${sIndex}`}
                             className="embla__slide"
-                            initial={cardAnimation.initial}
-                            animate={cardAnimation.animate}
-                            transition={cardAnimation.transition((games?.CasinoGames?.length || 0) + sIndex)}
+                            {...(!isIOS && {
+                              initial: cardAnimation.initial,
+                              animate: cardAnimation.animate,
+                              transition: cardAnimation.transition((games?.CasinoGames?.length || 0) + sIndex),
+                            })}
                           >
                             {staticCard.gameCardContent}
-                          </motion.div>
+                          </SlideWrapper>
                         ))}
                     </Box>
                   </Box>
                 </Box>
-
-                {/* 
-                <Box className="playing-text-box">
-                  <img src={greenDotImage} alt="Icon" />
-                  <Typography variant="h2" className="playing-text">
-                    {playingText} Playing
-                  </Typography>
-                </Box>
-                */}
               </>
             )}
           </Box>
