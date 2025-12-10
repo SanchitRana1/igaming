@@ -74,7 +74,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     formatMarketName: formatMarketName(
       betInfo?.Market?.marketName?.[i18n?.language] || betInfo?.Market?.marketName?.en,
       betInfo?.Market?.specifier || '',
-      null,
+      betInfo?.outcome?.specialBetValue,
       [
         { type: 'home', team: { ...betInfo?.homeTeam, teamId: Number(betInfo?.homeTeamId) } },
         { type: 'away', team: { ...betInfo?.awayTeam, teamId: Number(betInfo?.awayTeamId) } },
@@ -194,7 +194,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                             {formatMarketName(
                               subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
                               subBet?.Market?.specifier,
-                              null,
+                              subBet?.outcome?.specialBetValue,
                               [
                                 { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
                                 { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
@@ -209,11 +209,20 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
                         <Box className="winner-team-box">
                           <Typography variant="h6" className="winner-team-name">
-                            {subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor1}'
+                            {/* {subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor1}'
                               ? subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en
                               : subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor2}'
                                 ? subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en
-                                : subBet?.outcome?.marketOutcome?.outcomeName?.en}
+                                : subBet?.outcome?.marketOutcome?.outcomeName?.en} */}
+                            {formatMarketName(
+                              subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+                              subBet?.Market?.specifier?.[0],
+                              subBet?.outcome?.specialBetValue,
+                              [
+                                { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
+                                { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
+                              ]
+                            )}
                           </Typography>
                           <Typography component="span" className="winner-team-odd-text">
                             {subBet?.price?.toFixed(2)}

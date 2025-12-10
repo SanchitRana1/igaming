@@ -103,7 +103,7 @@ const Outcome = ({ t, outcome, is2Column, index, match, market, betStatus, isLiv
             formatMarketName(
               market?.matchMarket?.marketName?.en,
               market?.matchMarket?.specifier || '',
-              null,
+              market?.outcome?.specialBetValue,
               match?.teams
             ),
             isMobileScreen,

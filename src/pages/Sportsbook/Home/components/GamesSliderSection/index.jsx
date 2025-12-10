@@ -27,6 +27,9 @@ const cardAnimation = {
   }),
 };
 
+// Detect iOS
+const isIOS = typeof navigator !== 'undefined' && /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
 const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider = [] }) => {
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -34,14 +37,17 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
-      // slidesToScroll: 'auto',
       align: 'start',
       loop: false,
+      dragFree: true,
     },
     [wheelGesturePlugin]
   );
 
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = usePrevNextButtons(emblaApi);
+
+  // Wrapper: iOS = div, Others = motion.div
+  const SlideWrapper = isIOS ? 'div' : motion.div;
 
   return (
     <GamesSliderWrapper className="games-slider-wrapper">
@@ -61,8 +67,6 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
                   )}
 
                   <Box className="heading-btn-box">
-                    {/* {viewAllBtnText && <CustomButton buttonType="textButton">{viewAllBtnText}</CustomButton>} */}
-
                     <Box className="slider-btn-box">
                       <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
                       <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
@@ -70,19 +74,22 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
                   </Box>
                 </Box>
 
+                {/* Slider */}
                 <Box className="embla">
                   <Box className="embla__viewport" ref={emblaRef}>
                     <Box className="embla__container">
                       {gamesSlider.map((gameCard, index) => (
-                        <motion.div
+                        <SlideWrapper
                           key={gameCard.id || index}
                           className="embla__slide"
-                          initial={cardAnimation.initial}
-                          animate={cardAnimation.animate}
-                          transition={cardAnimation.transition(index)}
+                          {...(!isIOS && {
+                            initial: cardAnimation.initial,
+                            animate: cardAnimation.animate,
+                            transition: cardAnimation.transition(index),
+                          })}
                         >
                           {gameCard.gameCardContent}
-                        </motion.div>
+                        </SlideWrapper>
                       ))}
                     </Box>
                   </Box>

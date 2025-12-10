@@ -305,6 +305,31 @@ const AuthFormWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
+    '.pwa-media-box': {
+      width: '100%',
+      height: '180px',
+      background: '#000',
+      borderRadius: theme.spacing(2),
+      border: '1px solid rgba(255,255,255,0.1)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      margin: `${theme.spacing(3.125)} 0`, // 25px
+    },
+
+    '.play-btn': {
+      width: '48px',
+      height: '48px',
+      borderRadius: '50%',
+      background: 'rgba(255,255,255,0.15)',
+      border: 'none',
+      fontSize: '20px',
+      color: '#fff',
+      cursor: 'pointer',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
   },
 
   '.waiting-list-register-form-box': {
