@@ -374,6 +374,8 @@ const pt = {
   AmountUSD: 'Valor em USD',
   ActualAmount: 'Valor Real em USD',
   withdrawalAddress: 'Endereço',
+  YouWillReceive: 'Você receberá',
+  claimBonus: 'Resgatar bônus',
 
   // Mensagens de validação de formulário
   chooseACountry: 'Escolha um país',

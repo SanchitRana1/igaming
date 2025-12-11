@@ -322,6 +322,8 @@ const pl = {
   AmountUSD: 'Kwota w USD',
   ActualAmount: 'Rzeczywista kwota w USD',
   withdrawalAddress: 'Adres',
+  YouWillReceive: 'Otrzymasz',
+  claimBonus: 'Odbierz bonus',
 
   // Form validation messages
   chooseACountry: 'Wybierz kraj',

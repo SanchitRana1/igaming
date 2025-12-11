@@ -324,6 +324,8 @@ const es = {
   AmountUSD: 'Monto en USD',
   ActualAmount: 'Monto real en USD',
   withdrawalAddress: 'Dirección',
+  YouWillReceive: 'Recibirás',
+  claimBonus: 'Reclamar bono',
 
   // Form validation messages
   chooseACountry: 'Elige un país',
