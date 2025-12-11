@@ -36,9 +36,17 @@ const Matches = ({ matches = [], filterType, isLive }) => {
     const tournament = matches.find((match) => match.tournamentId === tournamentId);
     const matchPage = tournament?.matchPage ? Number(tournament?.matchPage) + 1 : 2;
     if (isLive) {
-      dispatch(getLiveTournamentMatchesStart({ isLive: true, tournamentId, matchPage }));
+      dispatch(getLiveTournamentMatchesStart({ isLive: true, tournamentId, sportId: tournament?.sportId, matchPage }));
     } else {
-      dispatch(getTournamentMatchesStart({ isLive: false, tournamentId, matchPage, marketId: selectedMarketView }));
+      dispatch(
+        getTournamentMatchesStart({
+          isLive: false,
+          tournamentId,
+          matchPage,
+          sportId: tournament?.sportId,
+          marketId: selectedMarketView,
+        })
+      );
     }
   };
   return (
