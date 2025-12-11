@@ -11,6 +11,7 @@ import { defaultLanguage } from '../LanguageSelector/constant';
 import FooterWrapper from './style';
 import useOddFormatorSelectorHooks from '../SideNavbar/hooks/useOddFormatorSelectorHooks ';
 import footerIcon from '../../../../public/assets/images/svg-images/footer18+.svg';
+import SetupGuideModal from '../../Common_Sections/SetupGuideModal';
 
 const Footer = () => {
   const theme = useTheme();
@@ -201,6 +202,8 @@ const Footer = () => {
           </Box>
         </Box>
       </Box>
+
+      <SetupGuideModal />
     </FooterWrapper>
   );
 };
