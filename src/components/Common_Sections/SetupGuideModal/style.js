@@ -27,7 +27,7 @@ const SetupGuideModalWrapper = styled(Box)(({ theme }) => ({
 
   '.video-guide-box': {
     width: '100%',
-    backgroundColor: theme.palette.cetaceanBlue.main,
+    backgroundColor: theme.palette.tertiary.main,
     borderRadius: theme.spacing(0.875),
     aspectRatio: '16/9',
     marginTop: theme.spacing(1.75),

@@ -37,6 +37,7 @@ const ModalDialog = styled(Dialog)(({ theme, isWaitlist }) => ({
           width: `${theme.spacing(0.625)} !important`,
           height: `${theme.spacing(0.625)} !important`,
         },
+
         '@media (hover: hover) and (pointer: fine)': {
           '&:hover': {
             transform: 'rotate(90deg) !important',
