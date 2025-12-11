@@ -9,30 +9,21 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import ProvidersSliderSection from '@component/Common_Sections/ProvidersSliderSection';
 import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import { formatName } from '@helpers/helper';
-// import BetsTableSection from '../Casino/BetsTableSection';
 import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
-// Static_live_casino_cards
 import { liveGamesSliderCards, BetskiOriginalCards } from '../Casino/Home/components/GamesTabContent/constant';
 import ViewAllWrapper from './style';
-// import BetsTableSection from '../Casino/BetsTableSection';
 import i18n from '../../translation';
 import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
 
+// animation config
 const cardAnimation = {
-  initial: {
-    opacity: 0,
-    x: '-100vw',
-    y: '100%',
-    scale: 0,
-  },
-  animate: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    scale: 1,
-  },
+  initial: { opacity: 0, x: '-100vw', y: '100%', scale: 0 },
+  animate: { opacity: 1, x: 0, y: 0, scale: 1 },
 };
+
+// detect iOS
+const isIOS = typeof navigator !== 'undefined' && /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 const ViewAll = () => {
   const { t } = useTranslation();
@@ -56,14 +47,18 @@ const ViewAll = () => {
 
   const isLiveCasino = categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56;
   const isBetskiOriginals = categoriesGames?.name?.en === 'Betski Originals' || Number(categoryId) === 57;
+
   const staticCardsCount = isLiveCasino
-    ? liveGamesSliderCards?.length || 0
+    ? liveGamesSliderCards?.length
     : isBetskiOriginals
-      ? BetskiOriginalCards?.length || 0
+      ? BetskiOriginalCards?.length
       : 0;
 
   const displayCount = (count || 0) + staticCardsCount;
   const displayTotalCount = (totalCount || 0) + staticCardsCount;
+
+  // Decide wrapper based on platform
+  const Wrapper = isIOS ? 'div' : motion.div;
 
   return (
     <ViewAllWrapper className="view-all-wrapper">
@@ -80,6 +75,7 @@ const ViewAll = () => {
         <Box className="view-all-section">
           <Box className="view-all-wrap">
             <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
+
             <GamesFilterSection
               providerFilter={Providers}
               selectedProvider={selectedProvider}
@@ -94,18 +90,21 @@ const ViewAll = () => {
                   </Box>
                 ) : categoriesGames?.CasinoGames?.length ? (
                   <>
+                    {/* Dynamic games */}
                     {categoriesGames?.CasinoGames?.map((game, index) => (
-                      <motion.div
+                      <Wrapper
                         key={game.casinoGameId || `game-${index}`}
-                        initial="initial"
-                        animate="animate"
-                        variants={cardAnimation}
-                        transition={{
-                          duration: 0.5,
-                          ease: 'easeOut',
-                          // delay: index * 0.1,
-                          delay: (index % 24) * 0.15,
-                        }}
+                        className="grid-card"
+                        {...(!isIOS && {
+                          initial: 'initial',
+                          animate: 'animate',
+                          variants: cardAnimation,
+                          transition: {
+                            duration: 0.5,
+                            ease: 'easeOut',
+                            delay: (index % 24) * 0.15,
+                          },
+                        })}
                       >
                         <CustomGameCard
                           gameImgSrc={
@@ -123,49 +122,63 @@ const ViewAll = () => {
                           onGamePlayRedirect={onGamePlayRedirect}
                           isLoggedIn={isLoggedIn}
                         />
-                      </motion.div>
+                      </Wrapper>
                     ))}
-                    {(categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56) &&
+
+                    {/* Static Live Casino Cards */}
+                    {isLiveCasino &&
                       liveGamesSliderCards.map((staticCard, sIndex) => (
-                        <motion.div
-                          key={`coming-${staticCard.id}-${sIndex}`}
-                          initial="initial"
-                          animate="animate"
-                          variants={cardAnimation}
-                          transition={{
-                            duration: 0.5,
-                            ease: 'easeOut',
-                            delay: (((categoriesGames?.CasinoGames?.length || 0) + sIndex) % 24) * 0.15,
-                          }}
+                        <Wrapper
+                          key={`live-static-${sIndex}`}
+                          className="grid-card"
+                          {...(!isIOS && {
+                            initial: 'initial',
+                            animate: 'animate',
+                            variants: cardAnimation,
+                            transition: {
+                              duration: 0.5,
+                              ease: 'easeOut',
+                              delay: (((categoriesGames?.CasinoGames?.length || 0) + sIndex) % 24) * 0.15,
+                            },
+                          })}
                         >
                           {staticCard.gameCardContent}
-                        </motion.div>
+                        </Wrapper>
                       ))}
-                    {(categoriesGames?.name?.en === 'Betski Originals' || Number(categoryId) === 57) &&
+
+                    {/* Static Betski Originals Cards */}
+                    {isBetskiOriginals &&
                       BetskiOriginalCards.map((staticCard, sIndex) => (
-                        <motion.div
-                          key={`coming-${staticCard.id}-${sIndex}`}
-                          initial="initial"
-                          animate="animate"
-                          variants={cardAnimation}
-                          transition={{
-                            duration: 0.5,
-                            ease: 'easeOut',
-                            delay: (((categoriesGames?.CasinoGames?.length || 0) + sIndex) % 24) * 0.15,
-                          }}
+                        <Wrapper
+                          key={`betski-static-${sIndex}`}
+                          className="grid-card"
+                          {...(!isIOS && {
+                            initial: 'initial',
+                            animate: 'animate',
+                            variants: cardAnimation,
+                            transition: {
+                              duration: 0.5,
+                              ease: 'easeOut',
+                              delay: (((categoriesGames?.CasinoGames?.length || 0) + sIndex) % 24) * 0.15,
+                            },
+                          })}
                         >
                           {staticCard.gameCardContent}
-                        </motion.div>
+                        </Wrapper>
                       ))}
                   </>
                 ) : null}
               </Box>
 
+              {/* Load more section */}
               <Box className="load-more-btn-box">
                 <Typography component="span" className="display-text">
-                  {t('displayingGames', { count: displayCount, totalCount: displayTotalCount })}
+                  {t('displayingGames', {
+                    count: displayCount,
+                    totalCount: displayTotalCount,
+                  })}
                 </Typography>
-                {/* disable load more if no more data to load */}
+
                 {count < totalCount && (
                   <CustomButton buttonType="tertiary" onClick={handleLoadMore} disabled={loadMoreLoading}>
                     {t('loadMore')}
@@ -175,8 +188,6 @@ const ViewAll = () => {
             </Box>
 
             <ProvidersSliderSection />
-
-            {/* <BetsTableSection /> */}
           </Box>
         </Box>
       </Box>

@@ -29,8 +29,8 @@ const SingleEvent = () => {
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const { t, i18n } = useTranslation();
   const urlParams = new URLSearchParams(window.location.search);
-  // const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
-  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const marketCategories = useSelector((state) => state.sportsbook.singleEvent.marketCategories);
+  // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 
   const matchId = urlParams.get('matchId');
   const fromTab = urlParams.get('fromTab');
@@ -84,26 +84,8 @@ const SingleEvent = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
-  useEffect(() => {
-    if (singleEvent?.matchId && !marketLoading && environment === 'staging') {
-      const isLiveMatch = singleEvent.status === '1';
-      dispatch(
-        getSingleEventMarketStart({
-          matchId: singleEvent.matchId,
-          sportId: singleEvent.sportId,
-          tournamentId: singleEvent.tournamentId,
-          isLive: isLiveMatch,
-          categoryId: 'All',
-          page: 1,
-          pageSize: 1000,
-        })
-      );
-      dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
-    }
-  }, [singleEvent]);
-
   // useEffect(() => {
-  //   if (singleEvent?.matchId && !marketLoading && marketCategories.length > 0) {
+  //   if (singleEvent?.matchId && !marketLoading && environment === 'staging') {
   //     const isLiveMatch = singleEvent.status === '1';
   //     dispatch(
   //       getSingleEventMarketStart({
@@ -111,14 +93,42 @@ const SingleEvent = () => {
   //         sportId: singleEvent.sportId,
   //         tournamentId: singleEvent.tournamentId,
   //         isLive: isLiveMatch,
-  //         categoryId: marketCategories?.[0]?.marketCategoryId,
+  //         categoryId: 'All',
   //         page: 1,
   //         pageSize: 1000,
   //       })
   //     );
-  //     dispatch(selectMarketCategory({ categoryId: marketCategories?.[0]?.marketCategoryId, isLive: isLiveMatch }));
+  //     dispatch(selectMarketCategory({ categoryId: 'All', isLive: isLiveMatch }));
   //   }
-  // }, [singleEvent, marketCategories]);
+  // }, [singleEvent]);
+  useEffect(() => {
+    if (singleEvent?.matchId && !marketLoading && marketCategories.length > 0) {
+      const isLiveMatch = singleEvent.status === '1';
+      const selectedCategoryId = fromTab === '2' ? 'All' : (marketCategories?.[0]?.marketCategoryId ?? null);
+
+      dispatch(
+        getSingleEventMarketStart({
+          matchId: singleEvent.matchId,
+          sportId: singleEvent.sportId,
+          tournamentId: singleEvent.tournamentId,
+          isLive: isLiveMatch,
+          categoryId: selectedCategoryId,
+          page: 1,
+          pageSize: 1000,
+        })
+      );
+
+      // Only select category if not "All"
+      if (fromTab !== 2) {
+        dispatch(
+          selectMarketCategory({
+            categoryId: selectedCategoryId,
+            isLive: isLiveMatch,
+          })
+        );
+      }
+    }
+  }, [singleEvent, marketCategories, fromTab]);
 
   useEffect(() => {
     if (isPageFullyLoaded && isInitialLoad) {

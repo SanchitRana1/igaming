@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { FiatTabContentWrapper } from './style';
 import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import DepositFiat from './sub-components/DepositFiat';
 import WithDrawFiat from './sub-components/WithDrawFiat';
 import Verification from './sub-components/Verification';
+import TabDisabled from './TabDisabled';
 
 const tabs = [
   {
@@ -16,20 +17,21 @@ const tabs = [
     label: 'Withdraw',
   },
 ];
+const FiatTabContent = ({ restrictions }) => {
+  const tabPanels = useMemo(
+    () => [
+      {
+        value: 0,
+        content: restrictions?.deposit ? <TabDisabled /> : <DepositFiat />,
+      },
+      {
+        value: 1,
+        content: restrictions?.withdraw ? <TabDisabled /> : <WithDrawFiat />,
+      },
+    ],
+    [restrictions?.deposit, restrictions?.withdraw]
+  );
 
-const tabPanels = [
-  {
-    value: 0,
-    content: <DepositFiat />,
-  },
-  {
-    value: 1,
-    content: <WithDrawFiat />,
-  },
-];
-
-const FiatTabContent = () => {
-  console.log();
   const { userData } = useSelector((state) => state.profile);
   const { isProfileComplete, emailVerified } = userData || {};
 

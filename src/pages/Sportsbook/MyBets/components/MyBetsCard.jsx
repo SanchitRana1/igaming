@@ -22,16 +22,14 @@ dayjs.extend(localizedFormat);
 const calculateCashoutAmount = (bet, stake) => {
   const currentOdds = bet?.outcome?.odd;
   const initialOdds = bet?.price;
-  const decimalPercentage = 10 / 100;
-
+  const decimalPercentage = 0.1;
   if (!currentOdds || !initialOdds || !stake) return 0;
 
-  const baseValue = (initialOdds * stake) / currentOdds;
+  const baseValue = (currentOdds * stake) / initialOdds;
   const fee = decimalPercentage * baseValue;
-  const formattedPayoutValue = baseValue - fee;
-
-  return Number(formattedPayoutValue.toFixed(9));
+  return Number((baseValue - fee).toFixed(9));
 };
+
 // const copyBetslipId = async (id, isBet) => {
 //   if (window.isSecureContext && navigator?.clipboard) {
 //     await navigator.clipboard
@@ -59,11 +57,11 @@ const MyBetsCard = ({
   const { t } = useTranslation();
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const navigate = useNavigate();
+  const { getCashoutLoading, cashoutData } = useSelector((state) => state.sportsbook.myBets);
   const handleMatchRedirect = (bet) => {
     const matchId = bet?.Match?.matchId;
     const providerMatchId = bet?.Match?.providerMatchId;
     const isLive = bet?.Match?.isLive || false;
-
     if (matchId && providerMatchId) {
       navigate(`/sportsbook/event?matchId=${matchId}&isLive=${isLive}&providerMatchId=${providerMatchId}`);
     }
@@ -228,9 +226,9 @@ const MyBetsCard = ({
               onClick={() => {
                 handleCashout(
                   transaction?.betslipId,
-                  Number(
-                    transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-                  ).toFixed(9)
+                  cashoutData
+                    ? Number(cashoutData?.payoutValue).toFixed(9)
+                    : Number(calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(9)
                 );
               }}
             >
@@ -240,15 +238,23 @@ const MyBetsCard = ({
               ).toFixed(9)}{' '}
               {transaction.currency} */}
               {transaction?.betslipId === confirmCashoutSlipId ? (
-                `Confirm cashout: ${Number(
-                  transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-                ).toFixed(9)} ${transaction.currency}`
+                getCashoutLoading === confirmCashoutSlipId ? (
+                  <CircularProgress size={16} />
+                ) : (
+                  `Confirm cashout: 
+                ${
+                  cashoutData
+                    ? Number(cashoutData?.payoutValue).toFixed(9)
+                    : Number(calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake).toFixed(9))
+                }   
+                 ${transaction.currency}`
+                )
               ) : transaction?.betslipId === slipId && cashoutLoading ? (
                 <CircularProgress size={16} />
               ) : (
-                `${Number(
-                  transaction?.cashoutAmount ?? calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)
-                ).toFixed(9)} ${transaction.currency}`
+                `${Number(calculateCashoutAmount(transaction?.Bets?.[0], transaction?.stake)).toFixed(
+                  9
+                )} ${transaction.currency}`
               )}
             </CustomButton>
           </Box>

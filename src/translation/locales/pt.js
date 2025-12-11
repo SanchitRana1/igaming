@@ -18,7 +18,7 @@ const pt = {
   view: 'Ver',
   viewAll: 'Ver Todos',
   show: 'Mostrar',
-
+  CashoutNotAvailable: 'Saque Indisponível',
   // VIP e Recompensas
   rewards: 'Recompensas',
   betsLabel: 'Apostas',
@@ -715,6 +715,9 @@ const pt = {
   // Generic Messages
   updatedSuccessfully: 'Atualizado com Sucesso',
 
+  MakePrivateProfile: 'Torne seu perfil privado',
+  privateProfileDescription: 'Quando ativado, somente você pode ver os detalhes e a atividade do seu perfil.',
+
   // Contact Information
   supportEmail: 'support@Betski.com',
   partnersEmail: 'partners@Betski.com',
@@ -1013,6 +1016,9 @@ const pt = {
   Affiliate: 'Afiliado',
   LiveSupport: 'Suporte ao Vivo',
   Wallets: 'Carteiras',
+  BonusBalance: 'Saldo de Bônus',
+  FreeBetBalance: 'Saldo de Aposta Grátis',
+  freeBetActivationRequired: 'Faça um depósito mínimo para usar o seu saldo de Aposta Grátis.',
 
   // Deposit Modal
   DepositCurrency: 'Moeda de Depósito',

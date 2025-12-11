@@ -28,7 +28,7 @@ const pl = {
   paste: 'Wklej',
   download: 'Pobierz',
   upload: 'Prześlij',
-
+  CashoutNotAvailable: 'Wypłata niedostępna',
   vipHostServicesDescription:
     'Twój Host VIP jest tutaj, aby podnieść poziom Twojej gry, doceniając Twoją aktywność za pomocą spersonalizowanych nagród. Od spersonalizowanych bonusów i wskazówek dotyczących awansu, po przegląd limitów zakładów sportowych, odblokowywanie dodatkowych korzyści i pomoc w rozwiązywaniu wszelkich problemów na platformie – mają Cię pod opieką na każdym kroku.',
 
@@ -722,6 +722,9 @@ const pl = {
   // Generic Messages
   updatedSuccessfully: 'Zaktualizowano pomyślnie',
 
+  MakePrivateProfile: 'Ustaw swój profil jako prywatny',
+  privateProfileDescription: 'Po włączeniu tylko Ty będziesz widzieć szczegóły i aktywność swojego profilu.',
+
   // Contact Information
   supportEmail: 'support@Betski.com',
   partnersEmail: 'partners@Betski.com',
@@ -1043,6 +1046,7 @@ const pl = {
   Wallets: 'Portfele',
   BonusBalance: 'Saldo bonusowe',
   FreeBetBalance: 'Saldo darmowego zakładu',
+  freeBetActivationRequired: 'Wpłać minimalny depozyt, aby użyć salda darmowego zakładu.',
 
   // Deposit Modal
   DepositCurrency: 'Waluta wpłaty',

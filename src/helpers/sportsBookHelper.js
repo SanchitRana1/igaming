@@ -263,7 +263,7 @@ const getNameValuePairs = (data) => {
 };
 
 // eslint-disable-next-line no-unused-vars, default-param-last
-export const formatMarketName = (marketName = '', marketSpecifier = null, outcomeSpecifier = null, teams) => {
+export const formatMarketName = (marketName = '', parsedMarketSpecifier = null, outcomeSpecifier = null, teams) => {
   if (!marketName) {
     return '';
   }
@@ -278,6 +278,8 @@ export const formatMarketName = (marketName = '', marketSpecifier = null, outcom
       teams?.[1]?.team?.teamName?.[i18next.language] || teams?.[1]?.team?.teamName?.en || '2'
     );
   }
+  const marketSpecifier = getParsedJson(parsedMarketSpecifier) || null;
+
   if (marketSpecifier && marketSpecifier?.name === 'hcp' && marketSpecifier?.type === 'string') {
     tempMarketName = tempMarketName.replaceAll('{hcp}', 'line');
   } else if (marketSpecifier && marketSpecifier?.name === 'variant' && marketSpecifier?.type === 'variable_text') {

@@ -8,6 +8,7 @@ import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import { changePasswordInitialValues, changePasswordSchema } from '../schema';
 import useChangePasswordHooks from '../hooks/useChangePasswordHooks';
 import MultiFactorAuth from './MultiFactorAuth';
+import PrivateProfile from './PrivateProfile';
 
 const SecurityDetails = () => {
   const { handleChangePasswordSubmit, t, changePasswordError, changePasswordLoader } = useChangePasswordHooks();
@@ -78,6 +79,7 @@ const SecurityDetails = () => {
       </Formik>
 
       <MultiFactorAuth />
+      <PrivateProfile />
     </Stack>
   );
 };

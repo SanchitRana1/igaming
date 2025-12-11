@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import MatchDetail from './MatchDetail';
-import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 import { dashboardSocketHandler, disableMarketAndOutcomes } from '../../../../helpers/dashboardSocketHandler';
+import sportsbookSocketInstance from '../../../../helpers/socketInstance';
 
 const MatchContent = ({ match, filterType }) => {
   const [matchDetails, setMatchDetails] = useState(match);

@@ -3,11 +3,12 @@ import { CryptoTabContentWrapper } from './style';
 import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import usePaymentTransactionsHooks from '../hooks/usePaymentTransactionHook';
 
-const CryptoTabContent = ({ handleClose }) => {
+const CryptoTabContent = ({ handleClose, restrictions }) => {
   const getCoutry = true;
   const { linkTabs, linkTabPanels, activeTab, handleTabChange } = usePaymentTransactionsHooks({
     handleClose,
     getCoutry,
+    restrictions,
   });
 
   return (

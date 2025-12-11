@@ -26,7 +26,11 @@ const BetTabContent = () => {
 
   const handleOpenProfile = (user) => {
     setSelectedProfileUser(transformed[user]);
-    setProfileOpen(true);
+    if (transformed[user]?.isPrivate) {
+      setProfileOpen(false);
+    } else {
+      setProfileOpen(true);
+    }
   };
 
   return (
