@@ -1,22 +1,24 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, Typography } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomDrawer from '../../Common_UI/CustomDrawer/CustomDrawer';
 import SetupGuideDrawerWrapper from './style';
+import useIosInstallPrompt from '../../PwaInstallPrompt/useIosInstallPrompt';
 
 const SetupGuideDrawer = () => {
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [iosInstallPrompt, handleIOSInstallDeclined] = useIosInstallPrompt();
+
+  if (!iosInstallPrompt) return null;
+
+  const handleClose = () => {
+    handleIOSInstallDeclined();
+  };
 
   return (
     <>
-      <CustomButton onClick={() => setDrawerOpen(true)}>Open iOS Setup Guide</CustomButton>
+      <CustomButton>Open iOS Setup Guide</CustomButton>
 
-      <CustomDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        drawerTitleContent="iOS Setup Guide"
-        className="setup-guide-drawer"
-      >
+      <CustomDrawer open onClose={handleClose} drawerTitleContent="iOS Setup Guide" className="setup-guide-drawer">
         <SetupGuideDrawerWrapper>
           <Box component="ol">
             <Box component="li">
