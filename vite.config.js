@@ -78,7 +78,7 @@ export default defineConfig({
   },
   server: {
     hmr: {
-      overlay: 'true',
+      overlay: false,
     },
     watch: {
       usePolling: true,
