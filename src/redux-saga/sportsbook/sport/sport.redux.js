@@ -135,9 +135,17 @@ const sportSlice = createSlice({
         events.map((event) => {
           const updatedTournaments = event.Tournaments.map((tournament) => {
             if (tournament.tournamentId === payloadTournamentId) {
+              const shouldReplace =
+                action?.payload?.shouldReplace ?? (!action?.payload?.currentPage || action?.payload?.currentPage <= 1);
+              const existingMatches = tournament.matches || [];
+              const nextMatches = shouldReplace
+                ? payloadMatches
+                : existingMatches.length
+                  ? [...existingMatches, ...payloadMatches]
+                  : payloadMatches;
               return {
                 ...tournament,
-                matches: tournament.matches ? [...tournament.matches, ...payloadMatches] : payloadMatches,
+                matches: nextMatches,
                 // matchCount: String(payloadMatches.length),
                 currentPage: action?.payload?.currentPage,
                 totalPage: action?.payload?.totalPage,
