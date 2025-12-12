@@ -109,9 +109,10 @@ function* faeturedSportEventWorker(action) {
 
 function* getTournamentEventWorker(action) {
   try {
-    const data = yield getTournamentEventService(action.payload);
+    const { shouldReplace, ...params } = action.payload || {};
+    const data = yield getTournamentEventService(params);
     if (data?.rows?.length) {
-      yield put(getTournamentEventSuccess(data));
+      yield put(getTournamentEventSuccess({ ...data, shouldReplace }));
     } else {
       // yield put(showErrorMessage({ msg: error.message }));
       yield put(getTournamentEventFailure(action.payload));

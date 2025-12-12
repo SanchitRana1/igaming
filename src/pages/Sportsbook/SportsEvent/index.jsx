@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
@@ -30,6 +30,9 @@ const SportEvent = () => {
   const dispatch = useDispatch();
   const { sportId, tournamentId, countryId } = useParams();
   const { sportsEvents, isSportEventLoading, allSports } = useSelector((state) => state.sportsbook.sport || {});
+  const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
+  const prevMarketViewRef = useRef();
+  const prevTournamentIdRef = useRef();
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -80,19 +83,48 @@ const SportEvent = () => {
 
   const handleTournaments = useCallback(
     (id) => {
-      dispatch(getTournamentEventStart({ tournamentId: id }));
+      const payload = { tournamentId: id };
+      if (selectedCategory === 2) {
+        payload.isMatch = false;
+      }
+      if (selectedMarketView) {
+        payload.marketId = selectedMarketView;
+      }
+      dispatch(getTournamentEventStart(payload));
     },
-    [dispatch]
+    [dispatch, selectedCategory, selectedMarketView]
   );
+
+  useEffect(() => {
+    if (!tournamentId) return;
+
+    const prevMarketId = prevMarketViewRef.current;
+    const prevTournamentId = prevTournamentIdRef.current;
+
+    prevMarketViewRef.current = selectedMarketView;
+    prevTournamentIdRef.current = tournamentId;
+
+    const sameTournament = prevTournamentId === tournamentId;
+    const marketChanged = prevMarketId !== undefined && prevMarketId !== selectedMarketView;
+
+    if (sameTournament && marketChanged) {
+      return;
+    }
+
+    const payload = { tournamentId };
+    if (selectedCategory === 2) {
+      payload.isMatch = false;
+    }
+    if (selectedMarketView) {
+      payload.marketId = selectedMarketView;
+    }
+    dispatch(getTournamentEventStart(payload));
+  }, [dispatch, tournamentId, selectedCategory, selectedMarketView]);
 
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
 
   const handleGridView = (viewType) => {
     dispatch(setGridView(viewType));
-  };
-
-  const handleSelectMarketView = (marketId) => {
-    dispatch(setSelectMarketView(marketId));
   };
 
   const filteredEvents = useMemo(() => {
@@ -135,6 +167,10 @@ const SportEvent = () => {
 
     return [{ value: null, title: 'All' }, ...Array.from(uniqueMarketMap.values())];
   }, [filteredEvents, i18n.language]);
+
+  const handleSelectMarketView = (marketId) => {
+    dispatch(setSelectMarketView(marketId));
+  };
 
   const handleCategoryChange = (_, value) => {
     setSelectedCategory(value);

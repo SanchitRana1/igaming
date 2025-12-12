@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Box, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
@@ -30,34 +30,76 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
   });
 
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
+  const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
+  const tournamentFilterRef = useRef({});
 
   const handleViewAllPage = (countryId, tournament) => {
     navigate(`/sportsbook/${sportId}/${countryId}/${tournament?.tournamentId}`);
   };
 
+  const fetchTournamentData = useCallback(
+    (tournamentId, options = {}) => {
+      if (!tournamentId) return;
+      const { page, replaceExisting } = options;
+      const isInitialRequest = !page;
+      if (isInitialRequest && tournamentLoading?.[tournamentId]) {
+        return;
+      }
+      const payload = { tournamentId };
+      if (tab === 2) payload.isMatch = false;
+      if (selectedMarketView) payload.marketId = selectedMarketView;
+      if (page) payload.page = page;
+      const shouldReplace = replaceExisting ?? isInitialRequest;
+      if (shouldReplace) {
+        payload.shouldReplace = true;
+      }
+      dispatch(getTournamentEventStart(payload));
+
+      if (shouldReplace) {
+        tournamentFilterRef.current[tournamentId] = selectedMarketView ?? '__ALL__';
+      }
+    },
+    [dispatch, tab, selectedMarketView, tournamentLoading]
+  );
+
   const handleToggle = (panelId, tournament, shouldFetch) => {
     const tournamentId = tournament?.tournamentId;
+    const isExpanding = !expandedPanels[panelId];
 
     setExpandedPanels((prev) => ({
       ...prev,
       [panelId]: !prev[panelId],
     }));
 
-    if ((!tournament?.matches || tournament?.matches?.length === 0) && shouldFetch) {
-      const payload = { tournamentId };
-      if (tab === 2) payload.isMatch = false;
-      dispatch(getTournamentEventStart(payload));
+    if (!shouldFetch || !isExpanding) return;
+
+    const currentFilterKey = selectedMarketView ?? '__ALL__';
+    const hasMatches = Array.isArray(tournament?.matches) && tournament.matches.length > 0;
+    const alreadyFetchedForFilter = tournamentFilterRef.current[tournamentId] === currentFilterKey;
+
+    if (!hasMatches || !alreadyFetchedForFilter) {
+      fetchTournamentData(tournamentId, { replaceExisting: true });
     }
   };
 
   const handleLoadMoreMatchesClick = (tournament) => {
-    const payload = {
-      tournamentId: tournament.tournamentId,
-      page: tournament.currentPage + 1,
-    };
-    if (tab === 2) payload.isMatch = false;
-    dispatch(getTournamentEventStart(payload));
+    fetchTournamentData(tournament.tournamentId, { page: tournament.currentPage + 1 });
   };
+
+  useEffect(() => {
+    const currentFilterKey = selectedMarketView ?? '__ALL__';
+    const openTournaments = matches?.Tournaments?.filter((tournament) => {
+      const panelId = `panel_${tournament?.tournamentId}`;
+      return expandedPanels[panelId];
+    });
+
+    if (!openTournaments || openTournaments.length === 0) return;
+
+    openTournaments.forEach((tournament) => {
+      if (tournamentFilterRef.current[tournament.tournamentId] === currentFilterKey) return;
+      fetchTournamentData(tournament.tournamentId, { replaceExisting: true });
+    });
+  }, [selectedMarketView, matches?.Tournaments, expandedPanels, fetchTournamentData]);
 
   const countryPanelId = `panel_country_${matches?.countryId}`;
 
