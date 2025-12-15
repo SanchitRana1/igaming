@@ -26,6 +26,7 @@ const initialState = {
   casinoGameEdgeLoading: false,
   providerList: [],
   providerListLoading: false,
+  providersGamesList: [],
 };
 
 const allGamesSlice = createSlice({
@@ -242,27 +243,63 @@ const allGamesSlice = createSlice({
     //   // state.providersGamesList = action?.payload;
     //   // state.providersGamesListLoading = false;
     // },
+
+    // getProvidersGamesListSuccess: (state, action) => {
+    //   state.loading = false;
+    //   state.success = true;
+    //   state.loadMoreLoading = false;
+
+    //   const isCategories = action.payload?.categoriesGames;
+
+    //   if (isCategories) {
+    //     const oldList = state.categoriesGames?.CasinoGames || [];
+    //    const newList = action.payload.games.CasinoGames;
+
+    //     state.categoriesGames = {
+    //       ...state.categoriesGames,
+    //       CasinoGames: action.payload.loadMoreGames ? [...oldList, ...newList] : newList,
+    //     };
+    //   } else {
+    //     state.games = action.payload.games;
+    //   }
+
+    //   state.providersGamesList = action?.payload;
+
+    //   state.count = action.payload.loadMoreGames ? state.count + action.payload.count : action.payload.count;
+
+    //   state.totalCount = action.payload.totalCount;
+    //   state.error = false;
+    //   // state.success = true;
+    // },
+
     getProvidersGamesListSuccess: (state, action) => {
       state.loading = false;
       state.success = true;
       state.loadMoreLoading = false;
 
       const isCategories = action.payload?.categoriesGames;
+      const newGames = action.payload.games.CasinoGames; // FIXED
 
       if (isCategories) {
         const oldList = state.categoriesGames?.CasinoGames || [];
-        const newList = action.payload.games;
 
         state.categoriesGames = {
           ...state.categoriesGames,
-          CasinoGames: action.payload.loadMoreGames ? [...oldList, ...newList] : newList,
+          ...action.payload.games,
+          CasinoGames: action.payload.loadMoreGames ? [...oldList, ...newGames] : newGames,
         };
       } else {
-        state.games = action.payload.games;
+        state.games = {
+          ...action.payload.games,
+          CasinoGames: newGames,
+        };
       }
 
+      // state.providersGamesList =
+      // state.count = action.payload.loadMoreGames
+      //   ? state.count + action.payload.count
+      //   : action.payload.count;
       state.count = action.payload.loadMoreGames ? state.count + action.payload.count : action.payload.count;
-
       state.totalCount = action.payload.totalCount;
       state.error = false;
     },
