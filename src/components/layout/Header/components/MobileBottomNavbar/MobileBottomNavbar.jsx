@@ -11,7 +11,6 @@ import SportsIcon from '@assets/icons/Sports';
 // import WalletIcon from '@assets/icons/Wallet';
 import MobileBottomNavbarWrapper from './style';
 import TrophyIcon from '../../../../../assets/icons/Trophy';
-import SetupGuideDrawer from '../../../../Common_Sections/SetupGuideDrawer';
 
 const MobileBottomNavbar = ({
   handleClickSideNavbarOpen,
@@ -40,31 +39,28 @@ const MobileBottomNavbar = ({
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   return (
-    <>
-      <SetupGuideDrawer />
-
-      <MobileBottomNavbarWrapper className="mobile-bottom-navbar-wrapper">
-        <Box className="mobile-bottom-navbar-section">
-          <Box className="mobile-bottom-navbar-wrap">
-            <Box className="mobile-nav-link" onClick={handleClickSideNavbarOpen}>
-              <Box component="span" className="icon-box">
-                {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
-              </Box>
-              <Typography component="span" className="text">
-                {isSideNavbarOpen ? t('close') : t('menu')}
-              </Typography>
+    <MobileBottomNavbarWrapper className="mobile-bottom-navbar-wrapper">
+      <Box className="mobile-bottom-navbar-section">
+        <Box className="mobile-bottom-navbar-wrap">
+          <Box className="mobile-nav-link" onClick={handleClickSideNavbarOpen}>
+            <Box component="span" className="icon-box">
+              {isSideNavbarOpen ? <MenuLeftIcon /> : <MenuRightIcon />}
             </Box>
+            <Typography component="span" className="text">
+              {isSideNavbarOpen ? t('close') : t('menu')}
+            </Typography>
+          </Box>
 
-            <NavLink to="/casino" className="mobile-nav-link">
-              <Box component="span" className="icon-box">
-                <CasinoIcon />
-              </Box>
-              <Typography component="span" className="text">
-                {t('casino')}
-              </Typography>
-            </NavLink>
+          <NavLink to="/casino" className="mobile-nav-link">
+            <Box component="span" className="icon-box">
+              <CasinoIcon />
+            </Box>
+            <Typography component="span" className="text">
+              {t('casino')}
+            </Typography>
+          </NavLink>
 
-            {/* <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
+          {/* <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
             <Box component="span" className="icon-box">
               <BetIcon />
             </Box>
@@ -73,57 +69,57 @@ const MobileBottomNavbar = ({
             </Typography>
           </Box> */}
 
-            {/* <NavLink to="/rewards" className="mobile-nav-link"> */}
-            <NavLink to="/rewards" className="mobile-nav-link highlighted-link">
-              <Box component="span" className="icon-box">
-                <TrophyIcon />
-              </Box>
-              <Typography component="span" className="text">
-                {t('rewards')}
-              </Typography>
-            </NavLink>
+          {/* <NavLink to="/rewards" className="mobile-nav-link"> */}
+          <NavLink to="/rewards" className="mobile-nav-link highlighted-link">
+            <Box component="span" className="icon-box">
+              <TrophyIcon />
+            </Box>
+            <Typography component="span" className="text">
+              {t('rewards')}
+            </Typography>
+          </NavLink>
 
-            {environment === 'production' ? (
-              <Tooltip
-                title={t('comingSoon')}
-                placement="top"
-                arrow
-                open={comingSoonOpen}
-                onClose={() => setComingSoonOpen(false)}
-                disableHoverListener
-                disableFocusListener
-                disableTouchListener
-                PopperProps={{
-                  disablePortal: true,
-                }}
+          {environment === 'production' ? (
+            <Tooltip
+              title={t('comingSoon')}
+              placement="top"
+              arrow
+              open={comingSoonOpen}
+              onClose={() => setComingSoonOpen(false)}
+              disableHoverListener
+              disableFocusListener
+              disableTouchListener
+              PopperProps={{
+                disablePortal: true,
+              }}
+            >
+              <Box
+                component="span"
+                className="mobile-nav-link"
+                onClick={handleSportsClick}
+                onTouchEnd={handleSportsClick}
+                style={{ cursor: 'pointer' }}
               >
-                <Box
-                  component="span"
-                  className="mobile-nav-link"
-                  onClick={handleSportsClick}
-                  onTouchEnd={handleSportsClick}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <Box component="span" className="icon-box">
-                    <SportsIcon />
-                  </Box>
-                  <Typography component="span" className="text">
-                    {t('sports')}
-                  </Typography>
-                </Box>
-              </Tooltip>
-            ) : (
-              <NavLink to="/sportsbook" className="mobile-nav-link">
                 <Box component="span" className="icon-box">
                   <SportsIcon />
                 </Box>
                 <Typography component="span" className="text">
                   {t('sports')}
                 </Typography>
-              </NavLink>
-            )}
+              </Box>
+            </Tooltip>
+          ) : (
+            <NavLink to="/sportsbook" className="mobile-nav-link">
+              <Box component="span" className="icon-box">
+                <SportsIcon />
+              </Box>
+              <Typography component="span" className="text">
+                {t('sports')}
+              </Typography>
+            </NavLink>
+          )}
 
-            {/* <Box className="mobile-nav-link" onClick={onWalletClick}>
+          {/* <Box className="mobile-nav-link" onClick={onWalletClick}>
             <Box component="span" className="icon-box">
               <WalletIcon />
             </Box>
@@ -132,39 +128,38 @@ const MobileBottomNavbar = ({
             </Typography>
           </Box> */}
 
-            <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
-              <Badge
-                badgeContent={bets?.length || 0}
-                overlap="circular"
-                anchorOrigin={{
-                  vertical: 'top',
-                  horizontal: 'right',
-                }}
-                sx={{
-                  '& .MuiBadge-badge': {
-                    backgroundColor: 'rgb(50, 92, 232)',
-                    fontSize: '0.7rem',
-                    // fontWeight: 800,
-                    minHeight: 17,
-                    minWidth: 14,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  },
-                }}
-              >
-                <Box component="span" className="icon-box">
-                  <BetIcon />
-                </Box>
-              </Badge>
-              <Typography component="span" className="text">
-                {t('betsLabel')}
-              </Typography>
-            </Box>
+          <Box className="mobile-nav-link" onClick={onBetSlipToggle}>
+            <Badge
+              badgeContent={bets?.length || 0}
+              overlap="circular"
+              anchorOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
+              sx={{
+                '& .MuiBadge-badge': {
+                  backgroundColor: 'rgb(50, 92, 232)',
+                  fontSize: '0.7rem',
+                  // fontWeight: 800,
+                  minHeight: 17,
+                  minWidth: 14,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                },
+              }}
+            >
+              <Box component="span" className="icon-box">
+                <BetIcon />
+              </Box>
+            </Badge>
+            <Typography component="span" className="text">
+              {t('betsLabel')}
+            </Typography>
           </Box>
         </Box>
-      </MobileBottomNavbarWrapper>
-    </>
+      </Box>
+    </MobileBottomNavbarWrapper>
   );
 };
 

@@ -5,40 +5,50 @@ import CustomDrawer from '../../Common_UI/CustomDrawer/CustomDrawer';
 import CloseXIcon from '../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import { SetupGuideDrawerWrapper, OpenDrawerWrapper } from './style';
+import useIosInstallPrompt from '../../PwaInstallPrompt/useIosInstallPrompt';
 
 const SetupGuideDrawer = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [iosInstallPrompt, handleIOSInstallDeclined] = useIosInstallPrompt();
 
+  if (!iosInstallPrompt) return null;
+
+  const handleClose = () => {
+    setDrawerOpen(true);
+    handleIOSInstallDeclined();
+  };
   return (
     <>
-      <OpenDrawerWrapper className="open-drawer-wrapper">
-        <CustomButtonIcon className="close-btn">
-          <CloseXIcon />
-        </CustomButtonIcon>
+      {!drawerOpen && (
+        <OpenDrawerWrapper className="open-drawer-wrapper">
+          <CustomButtonIcon className="close-btn" onClick={handleClose}>
+            <CloseXIcon />
+          </CustomButtonIcon>
 
-        <Box className="text-wrap">
-          <Box className="icon-box">
-            <img src="/betski-favicon-144.png" alt="Logo" />
+          <Box className="text-wrap">
+            <Box className="icon-box">
+              <img src="/betski-favicon-144.png" alt="Logo" />
+            </Box>
+
+            <Box className="text-box">
+              <Typography variant="h6" className="title-text">
+                Betski Application
+              </Typography>
+              <Typography variant="body1" className="subtitle-text">
+                Unlock Fun with Exclusive Features
+              </Typography>
+            </Box>
           </Box>
 
-          <Box className="text-box">
-            <Typography variant="h6" className="title-text">
-              Betski Application
-            </Typography>
-            <Typography variant="body1" className="subtitle-text">
-              Unlock Fun with Exclusive Features
-            </Typography>
-          </Box>
-        </Box>
-
-        <CustomButton buttonType="secondary" onClick={() => setDrawerOpen(true)}>
-          Download
-        </CustomButton>
-      </OpenDrawerWrapper>
+          <CustomButton buttonType="secondary" onClick={() => setDrawerOpen(true)}>
+            Download
+          </CustomButton>
+        </OpenDrawerWrapper>
+      )}
 
       <CustomDrawer
         open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
+        onClose={handleClose}
         drawerTitleContent="iOS Setup Guide"
         className="setup-guide-drawer"
       >
