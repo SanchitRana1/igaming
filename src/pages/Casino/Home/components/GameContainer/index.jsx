@@ -14,6 +14,7 @@ import SBLoader from '../../../../../components/layout/Loader-logo/SBLoader';
 import {
   getCasinoGamesStart,
   getMiniGamesEdgeStart,
+  getProvidersGamesListStart,
   resetGames,
 } from '../../../../../redux-saga/casino/allGames/allGames.redux';
 // import { getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
@@ -54,7 +55,7 @@ const GameContainer = () => {
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeHeigth, setIframeHeigth] = useState('calc(90vh)');
 
-  const { casinoGames, casinoGameEdge } = useSelector((state) => state.casino.allGames);
+  const { casinoGames, categoriesGames, casinoGameEdge } = useSelector((state) => state.casino.allGames);
   const [nowPlayingGame, setNowPlayingGame] = useState(null);
   const { filteredWallets, handleCurrencyItem } = useWalletHooks();
   const [currencyOptions, setCurrencyOptions] = useState();
@@ -95,6 +96,10 @@ const GameContainer = () => {
         })
       );
     }
+    // console.log({categoriesGames?.length})
+    if (categoriesGames?.length === 0) {
+      dispatch(getProvidersGamesListStart({ gameId: Number(gameId) }));
+    }
     if (nowPlayingGame && nowPlayingGame?.[0]?.CasinoProvider?.name?.en === 'betskiOriginals') {
       dispatch(
         getMiniGamesEdgeStart({
@@ -102,7 +107,8 @@ const GameContainer = () => {
         })
       );
     }
-  }, [userInfo?.id, dispatch, casinoGames?.count]);
+  }, [userInfo?.id, dispatch, casinoGames?.count, gameId]);
+
   const BetskiOriginalGames = useMemo(
     () =>
       casinoGames?.rows
@@ -118,7 +124,10 @@ const GameContainer = () => {
           ) : (
             categoryIcons[subcategory?.gameCategoryId]
           );
-          setNowPlayingGame(subcategory?.CasinoGames.filter((game) => game?.casinoGameId === Number(gameId)));
+          let currentGame = subcategory?.CasinoGames.filter((game) => game?.casinoGameId === Number(gameId));
+          if (currentGame?.length === 0)
+            currentGame = categoriesGames?.CasinoGames?.filter((game) => game?.casinoGameId === Number(gameId));
+          setNowPlayingGame(currentGame);
           return {
             ...subcategory,
             name: {
@@ -134,6 +143,39 @@ const GameContainer = () => {
         }) || [],
     [casinoGames?.rows, categoryIcons, gameId]
   );
+
+  // const BetskiOriginalGames = useMemo(
+  //   () =>
+  //     [categoriesGames]
+  //       // ?.filter((item) => Number(subCategoryId) === item?.gameSubCategoryId)
+  //       ?.map((subcategory) => {
+  //         const icon = subcategory?.imageUrl ? (
+  //           <Box
+  //             component="img"
+  //             src={subcategory?.imageUrl}
+  //             alt="subcategory-icon"
+  //             sx={{ maxWidth: '100%', height: 'auto' }}
+  //           />
+  //         ) : (
+  //           categoryIcons[subcategory?.gameCategoryId]
+  //         );
+  //         // console.log('subcategory', subcategory);
+  //         setNowPlayingGame(subcategory?.CasinoGames?.filter((game) => game?.casinoGameId === Number(gameId)));
+  //         return {
+  //           ...subcategory,
+  //           name: {
+  //             en:
+  //               provider === 'betskiOriginals'
+  //                 ? t('moreFrom', { subcategory: subcategory?.name?.[i18n?.language] || subcategory?.name?.en })
+  //                 : t('recommended'),
+  //           },
+  //           subCategory: subcategory?.name,
+  //           icon,
+  //           CasinoGames: (subcategory?.CasinoGames || []).filter((game) => game?.casinoGameId !== Number(gameId)),
+  //         };
+  //       }) || [],
+  //   [categoriesGames?.casinoGames, categoryIcons, gameId]
+  // );
 
   const initGame = (mode) => {
     setShowConfirm(false);
@@ -160,7 +202,7 @@ const GameContainer = () => {
         );
     }
   };
-
+  console.log({ BetskiOriginalGames, nowPlayingGame, demoProvider, categoriesGames });
   useEffect(() => {
     if (userInfo?.Wallet?.limit?.daily_bet_limit > userInfo?.Wallet?.limit?.total_todays_place_bet) {
       openErrorToaster({ message: t('todaysBetLimitExceeded') });
