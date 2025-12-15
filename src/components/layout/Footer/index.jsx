@@ -10,7 +10,6 @@ import useLanguageSelectorHooks from '../SideNavbar/hooks/useLanguageSelectorHoo
 import { defaultLanguage } from '../LanguageSelector/constant';
 import useOddFormatorSelectorHooks from '../SideNavbar/hooks/useOddFormatorSelectorHooks ';
 import footerIcon from '../../../../public/assets/images/svg-images/footer18+.svg';
-
 import FooterWrapper from './style';
 
 const Footer = () => {
