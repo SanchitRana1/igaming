@@ -138,21 +138,50 @@ function* getProvidersListWorker() {
   }
 }
 
+// function* getProvidersGamesListWorker(action) {
+//   try {
+//     const data = yield getProvidersGamesService(action?.payload);
+//     if (data) {
+//       yield put(
+//         getProvidersGamesListSuccess({
+//           count: data.categoryGames?.rows.length > 0 ? data?.categoryGames?.rows.length : 0,
+//           games: data.categoryGames?.rows.length > 0 ? data.categoryGames?.rows : [],
+//           totalCount: data.categoryGames?.count,
+//           categoriesGames: !!action.payload?.categoriesGames,
+//           initialLoading: !!action.payload?.initialLoading,
+//           loadMoreGames: !!action.payload?.loadMoreGames,
+//         })
+//       );
+//     }
+//   } catch (error) {
+//     yield put(getProvidersGamesListFailure());
+//   }
+// }
 function* getProvidersGamesListWorker(action) {
   try {
     const data = yield getProvidersGamesService(action?.payload);
-    if (data) {
-      yield put(
-        getProvidersGamesListSuccess({
-          count: data.categoryGames?.rows.length > 0 ? data?.categoryGames?.rows.length : 0,
-          games: data.categoryGames?.rows.length > 0 ? data.categoryGames?.rows : [],
-          totalCount: data.categoryGames?.count,
-          categoriesGames: !!action.payload?.categoriesGames,
-          initialLoading: !!action.payload?.initialLoading,
-          loadMoreGames: !!action.payload?.loadMoreGames,
-        })
-      );
+
+    if (!data?.categoryGames) {
+      yield put(getProvidersGamesListFailure());
+      return;
     }
+
+    // Normalize exactly like subCategory API
+    const normalized = {
+      ...data.categoryGames,
+      CasinoGames: data.categoryGames.rows || [],
+    };
+
+    yield put(
+      getProvidersGamesListSuccess({
+        count: normalized.CasinoGames.length,
+        games: normalized, // same as subCategory.rows[0]
+        totalCount: data.categoryGames.count,
+        categoriesGames: !!action.payload?.categoriesGames,
+        initialLoading: !!action.payload?.initialLoading,
+        loadMoreGames: !!action.payload?.loadMoreGames,
+      })
+    );
   } catch (error) {
     yield put(getProvidersGamesListFailure());
   }
