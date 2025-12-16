@@ -104,9 +104,12 @@ const Home = () => {
       limit: activeTabIndex === 0 ? VIEW_ALL_DISPLAY_GAME_LIMIT : SUBCATEGORY_GAMES_LIMIT,
       isFilteredRequest,
     };
-
-    if (debouncedSearch) {
-      payload.search = debouncedSearch;
+    const trimmedSearch = debouncedSearch?.trim();
+    if (trimmedSearch) {
+      payload.search = trimmedSearch;
+    }
+    if (debouncedSearch && trimmedSearch === '') {
+      return;
     }
 
     if (isFilteredRequest) {

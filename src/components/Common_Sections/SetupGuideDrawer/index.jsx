@@ -1,24 +1,57 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomDrawer from '../../Common_UI/CustomDrawer/CustomDrawer';
-import SetupGuideDrawerWrapper from './style';
+import CloseXIcon from '../../../assets/icons/Close-X';
+import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
+import { SetupGuideDrawerWrapper, OpenDrawerWrapper } from './style';
 import useIosInstallPrompt from '../../PwaInstallPrompt/useIosInstallPrompt';
 
 const SetupGuideDrawer = () => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [iosInstallPrompt, handleIOSInstallDeclined] = useIosInstallPrompt();
 
   if (!iosInstallPrompt) return null;
 
   const handleClose = () => {
+    setDrawerOpen(true);
     handleIOSInstallDeclined();
   };
-
   return (
     <>
-      <CustomButton>Open iOS Setup Guide</CustomButton>
+      {!drawerOpen && (
+        <OpenDrawerWrapper className="open-drawer-wrapper">
+          <CustomButtonIcon className="close-btn" onClick={handleClose}>
+            <CloseXIcon />
+          </CustomButtonIcon>
 
-      <CustomDrawer open onClose={handleClose} drawerTitleContent="iOS Setup Guide" className="setup-guide-drawer">
+          <Box className="text-wrap">
+            <Box className="icon-box">
+              <img src="/betski-favicon-144.png" alt="Logo" />
+            </Box>
+
+            <Box className="text-box">
+              <Typography variant="h6" className="title-text">
+                Betski Application
+              </Typography>
+              <Typography variant="body1" className="subtitle-text">
+                Unlock Fun with Exclusive Features
+              </Typography>
+            </Box>
+          </Box>
+
+          <CustomButton buttonType="secondary" onClick={() => setDrawerOpen(true)}>
+            Download
+          </CustomButton>
+        </OpenDrawerWrapper>
+      )}
+
+      <CustomDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        drawerTitleContent="iOS Setup Guide"
+        className="setup-guide-drawer"
+      >
         <SetupGuideDrawerWrapper>
           <Box component="ol">
             <Box component="li">
@@ -31,7 +64,7 @@ const SetupGuideDrawer = () => {
             <Box component="li">
               Tap the Share icon.
               <Typography component="span" className="sub-text">
-                In Safari, navigate to BC.GAME, then tap the Share button.
+                In Safari, navigate to Betski.com , then tap the Share button.
               </Typography>
             </Box>
 

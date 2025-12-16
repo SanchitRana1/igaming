@@ -88,19 +88,26 @@ export const getOddName = (teams, name = '', specialBetValue = '', is2Column = f
       // eslint-disable-next-line prefer-const
       let { name: specialName, value } = specialArr[specialCount];
       if (specialName === 'hcp') {
-        if (Number(value) < 0) {
-          value = Number(value) * -1;
-        }
-        const oddNameIndex = oddName.indexOf(specialName);
-        if (oddNameIndex !== -1) {
-          const symbol = oddName?.[oddNameIndex - 1];
-          const replaceSymbol = symbol === '+' ? '+' : symbol === '-' ? '-' : '';
-          if (replaceSymbol) {
-            oddName = gridView
-              ? `${replaceSymbol}${value}`
-              : oddName.replace(`{${replaceSymbol}hcp}`, `${`${value}` === '0' ? '' : replaceSymbol}${value}`);
-          } else {
-            oddName = gridView ? `${value}` : oddName.replace(`{hcp}`, `${value}`);
+        // if (Number(value) < 0) {
+        //   value = Number(value) * -1;
+        // }
+        oddName = oddName.replaceAll('{+hcp}', `${value}`).replaceAll('{-hcp}', `${-1 * value}`);
+        // const oddNameIndex = oddName.indexOf(specialName);
+        // if (oddNameIndex !== -1) {
+        //   const symbol = oddName?.[oddNameIndex - 1];
+        //   const replaceSymbol = symbol === '+' ? '+' : symbol === '-' ? '-' : '';
+        //   if (replaceSymbol) {
+        //     oddName = gridView
+        //       ? `${replaceSymbol}${value}`
+        //       : oddName.replace(`{${replaceSymbol}hcp}`, `${`${value}` === '0' ? '' : replaceSymbol}${value}`);
+        //   } else {
+        //     oddName = gridView ? `${value}` : oddName.replace(`{hcp}`, `${value}`);
+        //   }
+        // }
+        if (gridView) {
+          const match = oddName.match(/\(([-+]?\d*\.?\d+)\)/);
+          if (match) {
+            oddName = `(${match[1]})`;
           }
         }
       }
@@ -293,6 +300,13 @@ export const formatMarketName = (marketName = '', parsedMarketSpecifier = null, 
         tempMarketName = tempMarketName.replaceAll(`{${item.name}}`, item.value);
         tempMarketName = tempMarketName.replaceAll(`{!${item.name}}`, item.value);
         tempMarketName = tempMarketName.replaceAll(`{%${item.name}}`, item.value);
+        if (item.name === 'hcp') {
+          const numericValue = Number(item.value);
+          if (!Number.isNaN(numericValue)) {
+            tempMarketName = tempMarketName.replaceAll('{+hcp}', `${numericValue}`);
+            tempMarketName = tempMarketName.replaceAll('{-hcp}', `${-1 * numericValue}`);
+          }
+        }
       });
     }
   }
