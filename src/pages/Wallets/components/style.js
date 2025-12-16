@@ -49,7 +49,8 @@ const InnerTabsWrapper = styled(Box)(({ theme }) => ({
           '.MuiTabs-indicator': {
             width: '100%',
             height: '100%',
-            background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+            // background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+            background: `conic-gradient(from 180deg, ${theme.palette.indigo.main})`,
             borderBottom: `${theme.spacing(0)} !important`,
             borderRadius: theme.spacing(1.25),
             zIndex: -1,

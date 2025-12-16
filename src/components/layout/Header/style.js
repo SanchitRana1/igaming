@@ -132,7 +132,8 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
                 '.MuiCircularProgress-svg': {
                   width: '100% !important',
                   height: '100% !important',
-                  color: `${theme.palette.caribbeanGreen.main} !important`,
+                  // color: `${theme.palette.caribbeanGreen.main} !important`,
+                  color: `${theme.palette.secondary.main} !important`,
 
                   '.MuiCircularProgress-circle': {
                     strokeWidth: '4px',

@@ -63,9 +63,13 @@ const GamesSliderWrapper = styled(Box)(({ theme }) => ({
                   fill: theme.palette.secondary.main,
                 },
 
+                // img: {
+                //   // filter:
+                //   //   'brightness(0) saturate(100%) invert(96%) sepia(6%) saturate(2756%) hue-rotate(66deg) brightness(97%) contrast(81%)',
+                // },
                 img: {
                   filter:
-                    'brightness(0) saturate(100%) invert(96%) sepia(6%) saturate(2756%) hue-rotate(66deg) brightness(97%) contrast(81%)',
+                    'brightness(0) saturate(100%) invert(79%) sepia(83%) saturate(586%) hue-rotate(131deg) brightness(97%) contrast(96%)',
                 },
               },
 
