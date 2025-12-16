@@ -12,13 +12,22 @@ const theme = createTheme({
       dark: 'rgb(35, 64, 162)',
       darkOpacity: '35, 64, 162',
     },
+    // secondary: {
+    //   main: 'rgb(141, 225, 165)',
+    //   mainOpacity: '141, 225, 165',
+    //   light: 'rgb(163, 231, 183)',
+    //   lightOpacity: '163, 231, 183',
+    //   dark: 'rgb(98, 157, 115)',
+    //   darkOpacity: '98, 157, 115',
+    // },
+
     secondary: {
-      main: 'rgb(141, 225, 165)',
-      mainOpacity: '141, 225, 165',
-      light: 'rgb(163, 231, 183)',
-      lightOpacity: '163, 231, 183',
-      dark: 'rgb(98, 157, 115)',
-      darkOpacity: '98, 157, 115',
+      main: 'rgb(0, 231, 219)',
+      mainOpacity: '0, 231, 219',
+      light: 'rgb(51, 237, 226)', // lighter variant
+      lightOpacity: '51, 237, 226',
+      dark: 'rgb(0, 189, 178)', // darker variant
+      darkOpacity: '0, 189, 178',
     },
     tertiary: {
       main: 'rgb(29, 55, 98)',
@@ -183,6 +192,10 @@ const theme = createTheme({
     royal: {
       main: 'rgb(255, 183, 98)',
       mainOpacity: '255, 183, 98',
+    },
+    indigo: {
+      main: 'rgb(99, 66, 249)',
+      mainOpacity: '99, 66, 249',
     },
     gradient: {
       sidebarBg: '',

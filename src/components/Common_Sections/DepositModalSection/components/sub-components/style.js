@@ -595,7 +595,8 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
 
     '.card-label': {
       maxWidth: '100%',
-      background: `linear-gradient(to bottom left, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+      // background: `linear-gradient(to bottom left, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+      background: `linear-gradient(to bottom left, ${theme.palette.indigo.main})`,
       borderRadius: theme.spacing(0.5, 0, 0.5, 0),
       color: theme.palette.white.main,
       fontSize: theme.spacing(0.75),

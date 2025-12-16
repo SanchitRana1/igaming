@@ -65,7 +65,8 @@ const DepositModalWrapper = styled(Box)(({ theme }) => ({
             '.MuiTabs-scroller': {
               '.MuiTabs-indicator': {
                 height: '100%',
-                background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+                // background: `conic-gradient(from 180deg, ${theme.palette.frenchSkyBlue.main}, ${theme.palette.liberty.main})`,
+                background: `conic-gradient(from 180deg, ${theme.palette.indigo.main})`,
                 backgroundColor: 'none',
                 borderBottom: 'none',
                 borderRadius: theme.spacing(1.25),
