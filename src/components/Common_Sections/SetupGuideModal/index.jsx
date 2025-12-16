@@ -30,7 +30,7 @@ const SetupGuideModal = () => {
             <Box component="li">
               Tap the Share icon.
               <Typography component="span" className="sub-text">
-                In Safari, navigate to BC.GAME, then tap the Share button.
+                In Safari, navigate to Betski.com , then tap the Share button.
               </Typography>
             </Box>
             <Box component="li">

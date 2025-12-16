@@ -26,7 +26,7 @@ export const addOrRemoveToBetslip = (
     countryId: match?.countryId || match?.country?.countryId,
     sportId: match?.sportId,
     feedProvider: 1,
-    outcomeType: getTypeEn(odd?.type) || oddName,
+    outcomeType: oddName || getTypeEn(odd?.type),
     specialBetValue: odd?.specialBetValue,
     tournamentId: match?.tournamentId,
     odds: odd?.odd,
