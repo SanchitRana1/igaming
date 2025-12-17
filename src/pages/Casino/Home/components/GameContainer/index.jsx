@@ -27,6 +27,7 @@ import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '../../../../../utils/constants';
 import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
 import CurrencyDropdown from '../../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
 import { GameContainerWrapper, GamePlayModalWrapper } from './style';
+import SoftswissControlBar from './SoftswissControlBar';
 import useWalletHooks from '../../../../../components/layout/Header/hooks/useHeaderWallet';
 import i18n from '../../../../../translation';
 // const currencyOptions = [
@@ -41,13 +42,13 @@ const GameContainer = () => {
   const navigate = useNavigate();
   //   const location = useLocation();
   // const theme = useTheme();
-  const { handleFavouriteGame, onGamePlayRedirect, isLoggedIn } = useLandingHooks();
+  const { t } = useTranslation();
+  const { handleFavouriteGame, onGamePlayRedirect, isLoggedIn } = useLandingHooks(t);
   const { gameId, subCategoryId, provider } = useParams();
   const [showConfirm, setShowConfirm] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   // const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
 
-  const { t } = useTranslation();
   const { loading, error, gameData } = useSelector((state) => state.casino.launchGame);
   const { userData: userInfo, activeWallet } = useSelector((state) => state.user);
 
@@ -55,10 +56,19 @@ const GameContainer = () => {
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeHeigth, setIframeHeigth] = useState('calc(90vh)');
 
-  const { casinoGames, categoriesGames, casinoGameEdge } = useSelector((state) => state.casino.allGames);
+  const { casinoGames, categoriesGames, casinoGameEdge, addToFavGamesLoading } = useSelector(
+    (state) => state.casino.allGames
+  );
   const [nowPlayingGame, setNowPlayingGame] = useState(null);
   const { filteredWallets, handleCurrencyItem } = useWalletHooks();
   const [currencyOptions, setCurrencyOptions] = useState();
+  const [isDemoMode, setIsDemoMode] = useState(false);
+  const [isFavouriteGame, setIsFavouriteGame] = useState(false);
+  const [favouriteTogglePending, setFavouriteTogglePending] = useState(false);
+  const [modeSwitchPending, setModeSwitchPending] = useState(false);
+  const [hasGameLaunched, setHasGameLaunched] = useState(false);
+  const isSoftswissProvider = provider === 'softswiss';
+  const modeSwitchDisabled = modeSwitchPending || loading;
 
   useEffect(() => {
     const element = document.getElementById('game-container');
@@ -177,30 +187,46 @@ const GameContainer = () => {
   //   [categoriesGames?.casinoGames, categoryIcons, gameId]
   // );
 
+  const resolveLaunchWallet = () => {
+    if (activeWallet?.Currency?.code) {
+      return activeWallet;
+    }
+    if (filteredWallets?.length) {
+      return filteredWallets[0];
+    }
+    return null;
+  };
+
   const initGame = (mode) => {
     setShowConfirm(false);
-    if (activeWallet?.Currency?.code) {
-      setIframeLoaded(false);
-      if (provider === 'betskiOriginals') {
-        dispatch(
-          launchGameStart({
-            currencyId: activeWallet?.Currency?.id || '1',
-            currencyCode: activeWallet?.Currency?.code,
-            isDemo: mode || false,
-            gameId: Number(gameId),
-          })
-        );
-      } else
-        dispatch(
-          launchGameStart({
-            currencyId: activeWallet?.Currency?.id || '1',
-            currencyCode: 'USD',
-            isDemo: mode || false,
-            gameId: Number(gameId),
-            selectedWalletCode: activeWallet?.Currency?.code,
-          })
-        );
+    setIsDemoMode(Boolean(mode));
+    const launchWallet = resolveLaunchWallet();
+    if (!launchWallet?.Currency?.code) {
+      openErrorToaster({ message: t('selectCurrencyFirst', { defaultValue: 'Please select a currency' }) });
+      return false;
     }
+    setIframeLoaded(false);
+    if (provider === 'betskiOriginals') {
+      dispatch(
+        launchGameStart({
+          currencyId: launchWallet?.Currency?.id || '1',
+          currencyCode: launchWallet?.Currency?.code,
+          isDemo: mode || false,
+          gameId: Number(gameId),
+        })
+      );
+    } else {
+      dispatch(
+        launchGameStart({
+          currencyId: launchWallet?.Currency?.id || '1',
+          currencyCode: 'USD',
+          isDemo: mode || false,
+          gameId: Number(gameId),
+          selectedWalletCode: launchWallet?.Currency?.code,
+        })
+      );
+    }
+    return true;
   };
   console.log({ BetskiOriginalGames, nowPlayingGame, demoProvider, categoriesGames });
   useEffect(() => {
@@ -230,13 +256,41 @@ const GameContainer = () => {
     // return () => dispatch(resetLaunchUrlData())
   }, [activeWallet?.Currency?.code, gameId, provider]);
 
+  const hasSufficientBalance = () => {
+    const wallet = activeWallet || filteredWallets?.[0];
+    if (!wallet) return false;
+    return (wallet?.totalAmount ?? wallet?.amount ?? 0) > 0;
+  };
+
   const handleGamePlay = (mode) => {
-    if (gameId && activeWallet?.totalAmount <= 0 && activeWallet?.amount <= 0 && !mode) {
+    if (gameId && !mode && !hasSufficientBalance()) {
       openErrorToaster({ message: t('insufficientBalance') });
       setShowConfirm(true);
       return;
     }
-    initGame(mode);
+    const didInit = initGame(mode);
+    if (didInit) {
+      setModeSwitchPending(true);
+    }
+  };
+
+  const handleFavouriteToggle = () => {
+    if (!nowPlayingGame?.[0] || addToFavGamesLoading) return;
+    if (!isLoggedIn) {
+      openErrorToaster({ message: t('loginFirstFavourite') });
+      return;
+    }
+    handleFavouriteGame(nowPlayingGame?.[0]);
+    setIsFavouriteGame((prev) => !prev);
+    setFavouriteTogglePending(true);
+  };
+
+  const handleModeToggle = (mode) => {
+    if (modeSwitchDisabled && hasGameLaunched) return;
+    const isDemoSelected = mode === 'demo';
+    if (isDemoSelected && !demoProvider) return;
+    if (isDemoMode === isDemoSelected && hasGameLaunched) return;
+    handleGamePlay(isDemoSelected);
   };
 
   //   useEffect(() => () => dispatch(resetInitGameData()), [location?.state]);
@@ -272,6 +326,35 @@ const GameContainer = () => {
   //   });
   // }, []);
   useEffect(() => {
+    if (nowPlayingGame?.[0]) {
+      const favouriteFlag = nowPlayingGame?.[0]?.favorite?.some((favItem) => favItem?.favStatus) || false;
+      if (!favouriteTogglePending) {
+        setIsFavouriteGame(Boolean(favouriteFlag));
+      }
+    } else {
+      setIsFavouriteGame(false);
+    }
+  }, [nowPlayingGame, favouriteTogglePending]);
+
+  useEffect(() => {
+    if (!loading) {
+      setModeSwitchPending(false);
+    }
+  }, [loading]);
+
+  useEffect(() => {
+    if (!addToFavGamesLoading && favouriteTogglePending) {
+      setFavouriteTogglePending(false);
+    }
+  }, [addToFavGamesLoading, favouriteTogglePending]);
+
+  useEffect(() => {
+    if (gameData?.launch_url) {
+      setHasGameLaunched(true);
+    }
+  }, [gameData?.launch_url]);
+
+  useEffect(() => {
     let timer;
     if (provider !== 'betskiOriginals' && gameData?.launch_url) {
       const initLauncher = () => {
@@ -280,9 +363,11 @@ const GameContainer = () => {
 
         const element = document.getElementById('game-container-id');
         if (!element) return;
+        element.innerHTML = '';
 
         const launcher = new window.GameLauncher('game-container-id');
-        launcher.run(gameData);
+        const cacheBustedUrl = `${gameData?.launch_url}${gameData?.launch_url.includes('?') ? '&' : '?'}ts=${Date.now()}`;
+        launcher.run({ ...gameData, launch_url: cacheBustedUrl });
       };
       timer = setTimeout(initLauncher, 50);
     }
@@ -350,7 +435,12 @@ const GameContainer = () => {
               <SBLoader />
             </Box>
           ))}
-        <Box key={`softSwiss-${gameId}`} className="iframe-container" id="game-container-id" ref={iframeRef}>
+        <Box
+          key={`softSwiss-${gameId}-${isDemoMode ? 'demo' : 'real'}`}
+          className="iframe-container"
+          id="game-container-id"
+          ref={iframeRef}
+        >
           {!gameData?.launch_url && error ? (
             <Typography style={{ textAlign: 'center', color: 'primary', fontWeight: '700' }}>
               {error || t('thisGameUnavailable')}
@@ -358,7 +448,7 @@ const GameContainer = () => {
           ) : (
             provider === 'betskiOriginals' && (
               <iframe
-                key={`betskiOriginals-${gameId}`}
+                key={`betskiOriginals-${gameId}-${isDemoMode ? 'demo' : 'real'}`}
                 src={gameData?.launch_url}
                 title={t('casino')}
                 width="100%"
@@ -448,6 +538,21 @@ const GameContainer = () => {
           </GamePlayModalWrapper>
         </CustomModalDialog>
       </Box>
+
+      {isSoftswissProvider && (
+        <SoftswissControlBar
+          t={t}
+          isFavouriteGame={isFavouriteGame}
+          onFavouriteToggle={handleFavouriteToggle}
+          addToFavGamesLoading={addToFavGamesLoading}
+          onModeToggle={handleModeToggle}
+          isDemoMode={isDemoMode}
+          demoProvider={demoProvider}
+          onFullscreen={fullScreenHandler}
+          hasGame={Boolean(nowPlayingGame?.[0])}
+          modeToggleDisabled={modeSwitchDisabled}
+        />
+      )}
 
       <GameDetailsSection nowPlayingGame={nowPlayingGame?.[0]} casinoGameEdge={casinoGameEdge} />
 
