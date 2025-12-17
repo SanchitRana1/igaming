@@ -107,7 +107,7 @@ export const getOddName = (teams, name = '', specialBetValue = '', is2Column = f
         if (gridView) {
           const match = oddName.match(/\(([-+]?\d*\.?\d+)\)/);
           if (match) {
-            oddName = `(${match[1]})`;
+            oddName = match[1]; // removed ()
           }
         }
       }
