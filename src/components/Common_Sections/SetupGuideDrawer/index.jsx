@@ -27,7 +27,7 @@ const SetupGuideDrawer = () => {
 
           <Box className="text-wrap">
             <Box className="icon-box">
-              <img src="/favicon-144.png" alt="Logo" />
+              <img src="/betski-favicon-144.png" alt="Logo" />
             </Box>
 
             <Box className="text-box">
