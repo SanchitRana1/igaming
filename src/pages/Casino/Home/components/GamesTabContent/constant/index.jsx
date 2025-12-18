@@ -74,42 +74,42 @@ export const liveGamesSliderCards = [
       <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION GAME SHOWS_0000s_0027_CRAZY TIME.webp`} isComingSoon />
     ),
   },
-  {
-    id: 6,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0000_TREASURE ISLAND.webp`} isComingSoon />
-    ),
-  },
-  {
-    id: 7,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0001_ONE BLACKJACK.webp`} isComingSoon />
-    ),
-  },
-  {
-    id: 8,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0003_POWERUP ROULETTE.webp`} isComingSoon />
-    ),
-  },
-  {
-    id: 9,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0008_ROULETTE.webp`} isComingSoon />
-    ),
-  },
-  {
-    id: 10,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0009_BACCARAT.webp`} isComingSoon />
-    ),
-  },
-  {
-    id: 11,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0010_BLACKJACK.webp`} isComingSoon />
-    ),
-  },
+  // {
+  //   id: 6,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0000_TREASURE ISLAND.webp`} isComingSoon />
+  //   ),
+  // },
+  // {
+  //   id: 7,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0001_ONE BLACKJACK.webp`} isComingSoon />
+  //   ),
+  // },
+  // {
+  //   id: 8,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0003_POWERUP ROULETTE.webp`} isComingSoon />
+  //   ),
+  // },
+  // {
+  //   id: 9,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0008_ROULETTE.webp`} isComingSoon />
+  //   ),
+  // },
+  // {
+  //   id: 10,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0009_BACCARAT.webp`} isComingSoon />
+  //   ),
+  // },
+  // {
+  //   id: 11,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}PRAGMATIC LIVE CASINO_0000s_0010_BLACKJACK.webp`} isComingSoon />
+  //   ),
+  // },
 ];
 
 export const BetskiOriginalCards = [
