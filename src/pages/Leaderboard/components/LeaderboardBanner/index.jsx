@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import useLeaderboardService from '../../hooks/useLeaderboardService';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import InfoIcon from '../../../../assets/icons/Info';
 import LeaderboardBannerWrapper from './style';
+import CustomMenuDropdown from '../../../../components/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 
 const bgImgSrc = '/assets/images/stock-images/leaderboard-banner-bg-img-01.webp';
 const bgImgSrcMobile = '/assets/images/stock-images/mobile-leaderboard-banner-bg-img-01.webp';
@@ -15,12 +17,36 @@ const LeaderboardBanner = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [open, setOpen] = useState(false);
+  const [selectedRange, setSelectedRange] = useState(null);
+  const { fetchLeaderboard } = useLeaderboardService();
   const handleOpen = () => setOpen(true);
   const handleClose = (value) => {
     console.log('Modal closed with value:', value);
     setOpen(false);
   };
   const { t } = useTranslation();
+
+  const timeRangeOptions = useMemo(
+    () => [
+      { value: '24hours', title: '24 Hours' },
+      { value: '30days', title: '30 Days' },
+      { value: 'lifetime', title: 'Lifetime' },
+    ],
+    []
+  );
+
+  useEffect(() => {
+    if (!selectedRange && timeRangeOptions.length) {
+      const defaultRange = timeRangeOptions.find((item) => item.value === '30days') || timeRangeOptions[0];
+      setSelectedRange(defaultRange);
+      fetchLeaderboard({ filterValue: defaultRange?.value });
+    }
+  }, [selectedRange, timeRangeOptions, fetchLeaderboard]);
+
+  const handleRangeSelect = (item) => {
+    setSelectedRange(item);
+    fetchLeaderboard({ filterValue: item?.value });
+  };
   return (
     <>
       <LeaderboardBannerWrapper className="leaderboard-banner-wrapper">
@@ -52,6 +78,17 @@ const LeaderboardBanner = () => {
                     {t('howItWorks')}
                   </CustomButton>
                 )}
+              </Box>
+              <Box className="time-filter">
+                <CustomMenuDropdown
+                  buttonType="quaternary"
+                  buttonContent={selectedRange?.title || 'Select timeframe'}
+                  menuItems={timeRangeOptions}
+                  selectedItem={selectedRange}
+                  setSelectedItem={setSelectedRange}
+                  onMenuItemClick={handleRangeSelect}
+                  classCustomMenuDropdownBox="leaderboard-time-filter"
+                />
               </Box>
             </Box>
           </Box>
