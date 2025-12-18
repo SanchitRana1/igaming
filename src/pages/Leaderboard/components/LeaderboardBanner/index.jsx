@@ -37,7 +37,7 @@ const LeaderboardBanner = () => {
 
   useEffect(() => {
     if (!selectedRange && timeRangeOptions.length) {
-      const defaultRange = timeRangeOptions.find((item) => item.value === '30days') || timeRangeOptions[0];
+      const defaultRange = timeRangeOptions.find((item) => item.value === 'lifetime') || timeRangeOptions[0];
       setSelectedRange(defaultRange);
       fetchLeaderboard({ filterValue: defaultRange?.value });
     }
