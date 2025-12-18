@@ -773,7 +773,7 @@ const en = {
   ignore: 'Ignore',
   joinDate: 'Join date',
   totalBets: 'Total bets',
-  // totalWagered: 'Total wagered',
+  totalWagered: 'Total wagered',
 
   // casino game container
   thisGameUnavailable: 'This game is currently unavailable',
