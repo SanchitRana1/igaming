@@ -20,6 +20,7 @@ const CustomMenuDropdown = ({
   classCustomMenuDropdownBox = '',
   classCustomMenuDropdown = '',
   disabled,
+  showCheckbox = false,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -89,21 +90,23 @@ const CustomMenuDropdown = ({
         anchorOrigin={anchorOrigin}
         className={`custom-menu-dropdown ${classCustomMenuDropdown}`}
       >
-        {menuItems?.map((menuItem, index) => (
-          <MenuItem
-            key={menuItem?.value || index}
-            onClick={() => handleSelect(menuItem)}
-            selected={selectedItem?.value === menuItem.value}
-          >
-            {menuItem?.img && (
-              <Box className="icon-box">
-                <img src={menuItem.img || ''} alt="Currency" />
-              </Box>
-            )}
-            {menuItem?.icon && <Box className="icon-box">{menuItem.icon || ''}</Box>}
-            <Typography component="span">{menuItem?.title || `Item ${index + 1}`}</Typography> {/* Fallback title */}
-          </MenuItem>
-        ))}
+        {menuItems?.map((menuItem, index) => {
+          const isSelected = selectedItem?.value === menuItem.value;
+          return (
+            <MenuItem key={menuItem?.value || index} onClick={() => handleSelect(menuItem)} selected={isSelected}>
+              {showCheckbox && (
+                <Box className={`checkbox-indicator ${isSelected ? 'checked' : ''}`} aria-hidden="true" />
+              )}
+              {menuItem?.img && (
+                <Box className="icon-box">
+                  <img src={menuItem.img || ''} alt="Currency" />
+                </Box>
+              )}
+              {menuItem?.icon && <Box className="icon-box">{menuItem.icon || ''}</Box>}
+              <Typography component="span">{menuItem?.title || `Item ${index + 1}`}</Typography> {/* Fallback title */}
+            </MenuItem>
+          );
+        })}
       </MenuDropdownWrapper>
     </DropdownWrapper>
   );
@@ -116,6 +119,7 @@ CustomMenuDropdown.defaultProps = {
   anchorOrigin: { horizontal: 'left', vertical: 'bottom' },
   classCustomMenuDropdown: '',
   menuItems: [],
+  showCheckbox: false,
 };
 
 export default CustomMenuDropdown;

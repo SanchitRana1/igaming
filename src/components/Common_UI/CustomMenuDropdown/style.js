@@ -12,6 +12,12 @@ const DropdownWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
+  '&.providers-menu .MuiMenu-paper': {
+    width: theme.spacing(15),
+    maxHeight: theme.spacing(35),
+    overflowY: 'auto',
+  },
+
   '.MuiMenu-paper': {
     backgroundColor: theme.palette.oxfordBlue.main,
     backgroundImage: 'none',
@@ -42,6 +48,34 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
         padding: theme.spacing(0.5, 0.75),
         position: 'relative',
         transition: '200ms all ease-in-out',
+
+        '.checkbox-indicator': {
+          width: theme.spacing(1.25),
+          height: theme.spacing(1.25),
+          border: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.6)`,
+          borderRadius: theme.spacing(0.25),
+          flexShrink: 0,
+          transition: '200ms all ease-in-out',
+          position: 'relative',
+
+          '&.checked': {
+            backgroundColor: theme.palette.secondary.main,
+            borderColor: theme.palette.secondary.main,
+
+            '&::after': {
+              content: "''",
+              position: 'absolute',
+              // top: theme.spacing(0.15),
+              left: theme.spacing(0.375),
+              width: theme.spacing(0.5),
+              height: theme.spacing(0.85),
+              border: `3px solid ${theme.palette.white.main}`,
+              borderTop: 0,
+              borderLeft: 0,
+              transform: 'rotate(45deg)',
+            },
+          },
+        },
 
         '.icon-box': {
           width: theme.spacing(1),
@@ -75,6 +109,7 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
         },
 
         '&:not(:last-child)': {
+          height: theme.spacing(3),
           marginBottom: theme.spacing(0.125),
         },
 
