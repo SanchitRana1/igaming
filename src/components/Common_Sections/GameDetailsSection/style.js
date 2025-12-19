@@ -2,6 +2,8 @@ import { Box, styled } from '@mui/material';
 
 const GameDetailsWrapper = styled(Box)(({ theme }) => ({
   margin: theme.spacing(3.75, 0, 0),
+  width: 'calc(100% - var(--game-action-width))',
+  marginLeft: 0,
   transition: '200ms all ease-in-out',
 
   '.game-details-section': {
@@ -9,8 +11,8 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
 
     '.game-details-wrap': {
       width: '100%',
-      maxWidth: theme.layoutComponent.containerWidth,
-      margin: `${theme.spacing(0)} auto`,
+      maxWidth: 'none',
+      margin: 0,
       transition: '200ms all ease-in-out',
 
       '.game-details-box': {
@@ -23,6 +25,13 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
         gap: theme.spacing(1),
         padding: theme.spacing(1.25),
         transition: '200ms all ease-in-out',
+
+        '.game-card-box': {
+          opacity: 1,
+          width: '9.5rem',
+          minWidth: '9.5rem',
+          height: 'auto',
+        },
 
         '.text-content-wrap': {
           width: '100%',
@@ -137,6 +146,8 @@ const GameDetailsWrapper = styled(Box)(({ theme }) => ({
 
   [theme.breakpoints.down('md')]: {
     margin: theme.spacing(2, 0, 0),
+    width: `calc(100% + ${theme.spacing(2)})`,
+    marginLeft: theme.spacing(-1),
 
     '.game-details-section': {
       '.game-details-wrap': {

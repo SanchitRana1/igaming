@@ -781,7 +781,7 @@ const es = {
   ignore: 'Ignorar',
   joinDate: 'Fecha de registro',
   totalBets: 'Total de apuestas',
-  // totalWagered: 'Total apostado',
+  totalWagered: 'Total apostado',
 
   // casino game container
   thisGameUnavailable: 'Este juego no está disponible actualmente',

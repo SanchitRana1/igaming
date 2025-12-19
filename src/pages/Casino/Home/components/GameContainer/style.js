@@ -1,6 +1,7 @@
 import { Box, styled } from '@mui/material';
 
 const GameContainerWrapper = styled(Box)(({ theme }) => ({
+  '--game-action-width': theme.spacing(2),
   '.game-loader': {
     width: '100%',
     height: '100%',
@@ -32,6 +33,7 @@ const GameContainerWrapper = styled(Box)(({ theme }) => ({
       display: 'flex',
       alignItems: 'flex-start',
       flexDirection: 'column',
+      width: 'var(--game-action-width)',
 
       button: {
         width: theme.spacing(1.5),
@@ -59,6 +61,7 @@ const GameContainerWrapper = styled(Box)(({ theme }) => ({
   },
 
   [theme.breakpoints.down('md')]: {
+    '--game-action-width': '0px',
     '.game-container': {
       width: `calc(100% + ${theme.spacing(2)})`,
       minHeight: `calc(100dvh - ${theme.layoutComponent.mobileNavbarHeight} - ${theme.layoutComponent.headerHeightSmall} - ${theme.spacing(2)})`,

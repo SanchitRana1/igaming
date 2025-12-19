@@ -1,8 +1,9 @@
-import { put, takeEvery } from 'redux-saga/effects';
+import { call, put, takeEvery } from 'redux-saga/effects';
 
 import { launchGameStart, launchGameSuccess, launchGameFailure } from './launchGame.redux';
 import { launchGameService } from '../../../network/services/casino.service';
 import notify from '../../../helpers/notify.helpers';
+import { getClientIp } from '../../../helpers/helper';
 
 function* launchGameWatcher() {
   yield takeEvery(launchGameStart.type, launchGameWorker);
@@ -11,7 +12,9 @@ function* launchGameWatcher() {
 function* launchGameWorker(action) {
   try {
     // const currencyId = yield select((state) => state.user?.activeWallet?.currency?.id);
-    const data = yield launchGameService(action.payload);
+    const ip = yield call(getClientIp);
+
+    const data = yield launchGameService({ ...action.payload, ipAddress: ip });
     if (!data?.errors?.length) {
       yield put(launchGameSuccess(data));
     }
