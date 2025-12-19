@@ -48,32 +48,32 @@ const betskiOriginalsGamesSliderCards = [
 ];
 
 export const liveGamesSliderCards = [
-  {
-    id: 1,
-    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION_0000s_0004_VIP ROULETTE.webp`} isComingSoon />,
-  },
-  {
-    id: 2,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION_0000s_0024_ULTIMATE TEXAS HOLDEM.webp`} isComingSoon />
-    ),
-  },
-  {
-    id: 3,
-    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION_0000s_0028_CRAPS.webp`} isComingSoon />,
-  },
-  {
-    id: 4,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION GAME SHOWS_0000s_0024_MONOPOLY.webp`} isComingSoon />
-    ),
-  },
-  {
-    id: 5,
-    gameCardContent: (
-      <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION GAME SHOWS_0000s_0027_CRAZY TIME.webp`} isComingSoon />
-    ),
-  },
+  // {
+  //   id: 1,
+  //   gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION_0000s_0004_VIP ROULETTE.webp`} isComingSoon />,
+  // },
+  // {
+  //   id: 2,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION_0000s_0024_ULTIMATE TEXAS HOLDEM.webp`} isComingSoon />
+  //   ),
+  // },
+  // {
+  //   id: 3,
+  //   gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION_0000s_0028_CRAPS.webp`} isComingSoon />,
+  // },
+  // {
+  //   id: 4,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION GAME SHOWS_0000s_0024_MONOPOLY.webp`} isComingSoon />
+  //   ),
+  // },
+  // {
+  //   id: 5,
+  //   gameCardContent: (
+  //     <CustomGameCard gameImgSrc={`${imgPath}EVOLUTION GAME SHOWS_0000s_0027_CRAZY TIME.webp`} isComingSoon />
+  //   ),
+  // },
   // {
   //   id: 6,
   //   gameCardContent: (

@@ -12,7 +12,7 @@ import { formatName } from '../../../helpers/helper';
 import GamesSliderWrapper from './style';
 import i18n from '../../../translation';
 import {
-  liveGamesSliderCards,
+  // liveGamesSliderCards,
   BetskiOriginalCards,
 } from '../../../pages/Casino/Home/components/GamesTabContent/constant';
 
@@ -120,7 +120,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                       ))}
 
                       {/* Live Casino Static Cards */}
-                      {games?.name?.en === 'Live Casino' &&
+                      {/* {games?.name?.en === 'Live Casino' &&
                         liveGamesSliderCards.map((staticCard, sIndex) => (
                           <SlideWrapper
                             key={`coming-live-${staticCard.id}-${sIndex}`}
@@ -133,7 +133,7 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                           >
                             {staticCard.gameCardContent}
                           </SlideWrapper>
-                        ))}
+                        ))} */}
 
                       {/* Betski Originals Static Cards */}
                       {games?.name?.en === 'Betski Originals' &&
