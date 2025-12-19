@@ -30,6 +30,8 @@ const ProvidersFilter = ({ providerFilter, selectedProvider, setSelectedProvider
         menuItems={transformedProviders}
         selectedItem={selectedProvider}
         setSelectedItem={setSelectedProvider}
+        classCustomMenuDropdown="providers-menu"
+        showCheckbox
         // onMenuItemClick={(item) =>{
         //   setSelectedProvider(item)}}
         transformOrigin={{ horizontal: 'center', vertical: 'top' }}
