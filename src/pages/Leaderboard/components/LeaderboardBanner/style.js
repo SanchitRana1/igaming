@@ -76,6 +76,11 @@ const LeaderboardBannerWrapper = styled(Box)(({ theme }) => ({
           top: theme.spacing(1),
           right: theme.spacing(1),
         },
+        '.time-filter': {
+          position: 'absolute',
+          top: theme.spacing(1),
+          left: theme.spacing(1),
+        },
       },
     },
   },

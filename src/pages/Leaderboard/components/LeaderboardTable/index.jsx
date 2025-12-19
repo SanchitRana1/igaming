@@ -2,12 +2,21 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CustomTable from '../../../../components/Common_UI/CustomTable';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import LeaderboardTableWrapper from './style';
 
 const LeaderboardTable = ({ columns, data, loading, leaderboardData, formatCurrencyWithComma }) => {
   const currencyIcon = '/assets/images/stock-images/dollar-yellow.svg';
   // '/assets/images/stock-images/b-coin.webp',
   const { t } = useTranslation();
+
+  if (!data?.length) {
+    return (
+      <LeaderboardTableWrapper className="leaderboard-table-wrapper">
+        <DataNotFound label={t('noDataAvailable')} />
+      </LeaderboardTableWrapper>
+    );
+  }
 
   return (
     <LeaderboardTableWrapper className="leaderboard-table-wrapper">

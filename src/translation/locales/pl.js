@@ -778,7 +778,7 @@ const pl = {
   ignore: 'Ignoruj',
   joinDate: 'Data dołączenia',
   totalBets: 'Łączna liczba zakładów',
-  // totalWagered: 'Łączna stawka',
+  totalWagered: 'Łączna stawka',
 
   // casino game container
   thisGameUnavailable: 'Ta gra jest obecnie niedostępna',

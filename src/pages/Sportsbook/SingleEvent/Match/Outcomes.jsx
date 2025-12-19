@@ -61,18 +61,18 @@ const Outcomes = ({
     //     },
     //   },
     // };
+    // eslint-disable-next-line no-debugger
     return {
       ...outcome,
       marketOutcome: {
         ...outcome?.marketOutcome,
-        outcomeName: {
-          ...(outcome?.marketOutcome?.outcomeName || outcome?.providerOutcomeId),
-          en: outcomeName,
-        },
+        outcomeName:
+          outcome?.marketOutcome?.outcomeName && typeof outcome.marketOutcome.outcomeName === 'object'
+            ? { ...outcome.marketOutcome.outcomeName, en: outcomeName }
+            : { en: outcome?.providerOutcomeId ?? '' },
       },
     };
   });
-
   const uniqueNames = [
     ...new Set(
       market?.outcome?.map((item) => {
