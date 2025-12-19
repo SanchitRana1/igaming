@@ -11,7 +11,10 @@ import GamesFilterSection from '@component/Common_Sections/GamesFilterSection';
 import { formatName } from '@helpers/helper';
 import useFetchGames from './useFetchGames';
 import categoryIcons from './constant';
-import { liveGamesSliderCards, BetskiOriginalCards } from '../Casino/Home/components/GamesTabContent/constant';
+import {
+  // liveGamesSliderCards,
+  BetskiOriginalCards,
+} from '../Casino/Home/components/GamesTabContent/constant';
 import ViewAllWrapper from './style';
 import i18n from '../../translation';
 import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
@@ -45,14 +48,14 @@ const ViewAll = () => {
     setSelectedProvider,
   } = useFetchGames(t, i18n.language);
 
-  const isLiveCasino = categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56;
-  const isBetskiOriginals = categoriesGames?.name?.en === 'Betski Originals' || Number(categoryId) === 57;
+  // const isLiveCasino = categoriesGames?.name?.en === 'Live Casino' || Number(categoryId) === 56;
+  // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const isBetskiOriginals = Number(categoryId) === 53;
 
-  const staticCardsCount = isLiveCasino
-    ? liveGamesSliderCards?.length
-    : isBetskiOriginals
-      ? BetskiOriginalCards?.length
-      : 0;
+  const staticCardsCount =
+    // ? liveGamesSliderCards?.length
+    // :
+    isBetskiOriginals ? BetskiOriginalCards?.length : 0;
 
   const displayCount = (count || 0) + staticCardsCount;
   const displayTotalCount = (totalCount || 0) + staticCardsCount;
@@ -126,7 +129,7 @@ const ViewAll = () => {
                     ))}
 
                     {/* Static Live Casino Cards */}
-                    {isLiveCasino &&
+                    {/* {isLiveCasino &&
                       liveGamesSliderCards.map((staticCard, sIndex) => (
                         <Wrapper
                           key={`live-static-${sIndex}`}
@@ -144,7 +147,7 @@ const ViewAll = () => {
                         >
                           {staticCard.gameCardContent}
                         </Wrapper>
-                      ))}
+                      ))} */}
 
                     {/* Static Betski Originals Cards */}
                     {isBetskiOriginals &&
