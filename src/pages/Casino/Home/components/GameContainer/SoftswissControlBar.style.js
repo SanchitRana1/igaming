@@ -95,7 +95,7 @@ const SoftswissControlBarWrapper = styled(Box)(({ theme }) => ({
     // marginLeft: 'auto',
 
     '.mode-label': {
-      fontSize: theme.spacing(1),
+      fontSize: theme.spacing(0.75),
       fontWeight: 600,
       color: `rgba(${theme.palette.white.mainOpacity}, 0.85)`,
     },
@@ -112,7 +112,7 @@ const SoftswissControlBarWrapper = styled(Box)(({ theme }) => ({
         border: 'none',
         background: 'transparent',
         color: theme.palette.coolGrey.main,
-        fontSize: theme.spacing(1),
+        fontSize: theme.spacing(0.75),
         fontWeight: 600,
         padding: theme.spacing(0.375, 0.875),
         borderRadius: theme.spacing(0.375),
