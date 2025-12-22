@@ -114,7 +114,7 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
         },
 
         '&:hover': {
-          backgroundColor: theme.palette.liberty.main,
+          backgroundColor: theme.palette.indigo.main,
         },
 
         '&.active, &.Mui-selected, &.Mui-focused': {
