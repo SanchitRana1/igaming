@@ -85,9 +85,11 @@ const GameContainer = () => {
     };
   }, []);
 
+  const liveGameProviders = ['pgsoft', 'evolution', 'pragmaticplaylive', 'bingo'];
+
   const demoProvider = useMemo(() => {
     const providerName = nowPlayingGame?.[0]?.CasinoProvider?.name?.en?.toLowerCase();
-    return providerName !== 'pgsoft';
+    return !liveGameProviders?.includes(providerName);
   }, [nowPlayingGame]);
   const showDemoButton = useMemo(() => demoProvider && !isDemoBlocked, [demoProvider, isDemoBlocked]);
 
