@@ -38,8 +38,8 @@
 
 .sr-bb .srt-base-1-win {
   background-color: transparent;
-  color: #8de1a5;
-  border-color: #8de1a5;
+  color: #00e7dbff;
+  border-color: #00e7dbff;
 }
 
 .sr-bb .srt-base-1-draw {
@@ -50,8 +50,8 @@
 
 .sr-bb .srt-base-1-lose {
   background-color: transparent;
-  color: #8a90ff;
-  border-color: #8a90ff;
+  color: #6342f9ff;
+  border-color: #6342f9ff;
 }
 
 .sr-bb .srt-base-1-is-active {
@@ -80,36 +80,36 @@
 
 .sr-bb .srt-base-1-home-1 {
   background-color: transparent;
-  color: #8de1a5;
-  border-color: #8de1a5;
+  color: #00e7dbff;
+  border-color: #00e7dbff;
 }
 
 .sr-bb .srt-base-1-away-1 {
   background-color: transparent;
-  color: #8a90ff;
-  border-color: #8a90ff;
+  color: #6342f9ff;
+  border-color: #6342f9ff;
 }
 
 .sr-bb .srt-base-1-home-2 {
   background-color: transparent;
-  color: #8de1a5;
+  color: #00e7dbff;
   border-color: #f5f4f3;
 }
 
 .sr-bb .srt-base-1-away-2 {
   background-color: transparent;
-  color: #8a90ff;
+  color: #6342f9ff;
   border-color: #f5f4f3;
 }
 
 .sr-bb .srt-base-1-home-3 {
   background-color: transparent;
-  color: #8de1a5;
+  color: #00e7dbff;
   border-color: rgba(241, 235, 235, 0.12);
 }
 .sr-bb .srt-base-1-away-3 {
   background-color: transparent;
-  color: #8a90ff;
+  color: #6342f9ff;
   border-color: rgba(241, 235, 235, 0.12);
 }
 
@@ -481,37 +481,37 @@
 
 .sr-bb .srt-base-1-is-active-home-1 {
   background-color: rgba(248, 251, 249, 0.12);
-  color: #8de1a5;
-  border-color: #8de1a5;
+  color: #00e7dbff;
+  border-color: #00e7dbff;
 }
 
 .sr-bb .srt-base-1-is-active-away-1 {
   background-color: rgba(248, 251, 249, 0.12);
-  color: #8a90ff;
-  border-color: #8a90ff;
+  color: #6342f9ff;
+  border-color: #6342f9ff;
 }
 
 .sr-bb .srt-base-1-is-active-home-2 {
   background-color: rgba(248, 251, 249, 0.12);
-  color: #8de1a5;
+  color: #00e7dbff;
   border-color: #f5f4f3;
 }
 
 .sr-bb .srt-base-1-is-active-away-2 {
   background-color: rgba(248, 251, 249, 0.12);
-  color: #8a90ff;
+  color: #6342f9ff;
   border-color: #f5f4f3;
 }
 
 .sr-bb .srt-base-1-is-active-home-3 {
   background-color: rgba(248, 251, 249, 0.12);
-  color: #8de1a5;
+  color: #00e7dbff;
   border-color: rgba(241, 235, 235, 0.12);
 }
 
 .sr-bb .srt-base-1-is-active-away-3 {
   background-color: rgba(248, 251, 249, 0.12);
-  color: #8a90ff;
+  color: #6342f9ff;
   border-color: rgba(241, 235, 235, 0.12);
 }
 
@@ -690,37 +690,37 @@
 }
 
 .sr-bb .srt-home-1 {
-  background-color: #8de1a5;
+  background-color: #00e7dbff;
   color: #000000;
-  border-color: #8de1a5;
+  border-color: #00e7dbff;
 }
 
 .sr-bb .srt-away-1 {
-  background-color: #8a90ff;
+  background-color: #6342f9ff;
   color: #000000;
-  border-color: #8a90ff;
+  border-color: #6342f9ff;
 }
 
 .sr-bb .srt-home-2 {
-  background-color: #8de1a5;
+  background-color: #00e7dbff;
   color: #000000;
   border-color: #f5f4f3;
 }
 
 .sr-bb .srt-away-2 {
-  background-color: #8a90ff;
+  background-color: #6342f9ff;
   color: #000000;
   border-color: #f5f4f3;
 }
 
 .sr-bb .srt-home-3 {
-  background-color: #8de1a5;
+  background-color: #00e7dbff;
   color: #000000;
   border-color: #000033;
 }
 
 .sr-bb .srt-away-3 {
-  background-color: #8a90ff;
+  background-color: #6342f9ff;
   color: #000000;
   border-color: #000033;
 }
@@ -858,7 +858,7 @@
 }
 
 .sr-bb .srt-win {
-  background-color: #8de1a5;
+  background-color: #00e7dbff;
   color: #000000;
   border-color: rgba(0, 0, 0, 0.16);
 }
@@ -870,7 +870,7 @@
 }
 
 .sr-bb .srt-lose {
-  background-color: #8a90ff;
+  background-color: #6342f9ff;
   color: #000000;
   border-color: rgba(0, 0, 0, 0.16);
 }
@@ -1388,19 +1388,19 @@
 }
 
 .sr-bb .srt-fill-change-increase {
-  fill: #8de1a5;
+  fill: #00e7dbff;
 }
 
 .sr-bb .srt-stroke-change-increase {
-  stroke: #8de1a5;
+  stroke: #00e7dbff;
 }
 
 .sr-bb .srt-fill-change-decrease {
-  fill: #8a90ff;
+  fill: #6342f9ff;
 }
 
 .sr-bb .srt-stroke-change-decrease {
-  stroke: #8a90ff;
+  stroke: #6342f9ff;
 }
 
 .sr-bb .srt-fill-text {
@@ -1628,27 +1628,27 @@
 }
 
 .sr-bb .srt-fill-home-1 {
-  fill: #8de1a5;
+  fill: #00e7dbff;
 }
 
 .sr-bb .srt-stroke-home-1 {
-  stroke: #8de1a5;
+  stroke: #00e7dbff;
 }
 
 .sr-bb .srt-fill-home-2 {
-  fill: #8de1a5;
+  fill: #00e7dbff;
 }
 
 .sr-bb .srt-stroke-home-2 {
-  stroke: #8de1a5;
+  stroke: #00e7dbff;
 }
 
 .sr-bb .srt-fill-home-3 {
-  fill: #8de1a5;
+  fill: #00e7dbff;
 }
 
 .sr-bb .srt-stroke-home-3 {
-  stroke: #8de1a5;
+  stroke: #00e7dbff;
 }
 
 .sr-bb .srt-fill-home-4 {
@@ -1668,27 +1668,27 @@
 }
 
 .sr-bb .srt-fill-away-1 {
-  fill: #8a90ff;
+  fill: #6342f9ff;
 }
 
 .sr-bb .srt-stroke-away-1 {
-  stroke: #8a90ff;
+  stroke: #6342f9ff;
 }
 
 .sr-bb .srt-fill-away-2 {
-  fill: #8a90ff;
+  fill: #6342f9ff;
 }
 
 .sr-bb .srt-stroke-away-2 {
-  stroke: #8a90ff;
+  stroke: #6342f9ff;
 }
 
 .sr-bb .srt-fill-away-3 {
-  fill: #8a90ff;
+  fill: #6342f9ff;
 }
 
 .sr-bb .srt-stroke-away-3 {
-  stroke: #8a90ff;
+  stroke: #6342f9ff;
 }
 
 .sr-bb .srt-fill-away-4 {
@@ -1812,11 +1812,11 @@
 }
 
 .sr-bb .srt-fill-win {
-  fill: #8de1a5;
+  fill: #00e7dbff;
 }
 
 .sr-bb .srt-stroke-win {
-  stroke: #8de1a5;
+  stroke: #00e7dbff;
 }
 
 .sr-bb .srt-fill-draw {
@@ -1828,11 +1828,11 @@
 }
 
 .sr-bb .srt-fill-lose {
-  fill: #8a90ff;
+  fill: #6342f9ff;
 }
 
 .sr-bb .srt-stroke-lose {
-  stroke: #8a90ff;
+  stroke: #6342f9ff;
 }
 
 .sr-bb .srt-stop-base-1 {
@@ -1888,11 +1888,11 @@
 }
 
 .sr-bb .srt-stop-home-1 {
-  stop-color: #8de1a5;
+  stop-color: #00e7dbff;
 }
 
 .sr-bb .srt-stop-away-1 {
-  stop-color: #8a90ff;
+  stop-color: #6342f9ff;
 }
 
 .sr-bb .srt-fill-neutral-14 {
