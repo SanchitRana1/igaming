@@ -1,4 +1,4 @@
-import { getAuthToken } from '../../../helpers/cookie.helpers';
+import { getAuthToken, getLocalLanguage } from '../../../helpers/cookie.helpers';
 
 const requestHandler = (request) => {
   // if (request?.handlerEnabled) {
@@ -9,6 +9,10 @@ const requestHandler = (request) => {
     request.headers['access-token'] = authToken;
     // request.headers.cookie = `AccessToken=${authToken}`;
     // request.headers.Cookie = `AccessToken=${authToken}`;
+  }
+  const localLanguage = getLocalLanguage();
+  if (localLanguage) {
+    request.headers['Accept-Language'] = localLanguage;
   }
   const { params } = request;
   const filteredParams = {};
