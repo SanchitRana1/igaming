@@ -28,7 +28,7 @@ const LeaderboardBanner = () => {
 
   const timeRangeOptions = useMemo(
     () => [
-      { value: '24hours', title: '24 Hours' },
+      { value: '7days', title: '7 Days' },
       { value: '30days', title: '30 Days' },
       { value: 'lifetime', title: 'Lifetime' },
     ],

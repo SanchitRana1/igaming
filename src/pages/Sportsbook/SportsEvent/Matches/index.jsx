@@ -11,6 +11,8 @@ import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotF
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 // import CustomSkeleton from '../../../../components/Common_UI/CustomSkeleton';
 
+const EARTH_FLAG_SRC = '/assets/images/stock-images/country-flags/earth-icon.svg';
+
 const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) => {
   const { i18n } = useTranslation();
   const dispatch = useDispatch();
@@ -32,6 +34,15 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
   const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
   const tournamentFilterRef = useRef({});
+
+  const countryFlagSrc =
+    matches?.flagUrl ||
+    matches?.countryFlagUrl ||
+    matches?.countryFlag ||
+    matches?.country?.flagUrl ||
+    matches?.Country?.flagUrl;
+  const countryDisplayName =
+    matches?.countryName?.[i18n?.language || 'en'] || matches?.countryName?.en || matches?.countryName;
 
   const handleViewAllPage = (countryId, tournament) => {
     navigate(`/sportsbook/${sportId}/${countryId}/${tournament?.tournamentId}`);
@@ -110,7 +121,27 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
           panelId={countryPanelId}
           expanded={!!expandedPanels[countryPanelId]}
           onChange={() => handleToggle(countryPanelId, null, false)}
-          titleText={matches?.countryName?.[i18n?.language || 'en']}
+          titleText={
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Box
+                component="span"
+                sx={{ width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <img
+                  src={countryFlagSrc || EARTH_FLAG_SRC}
+                  alt="flag"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    filter: 'none',
+                    border: countryFlagSrc ? '1px solid #fff' : 'none',
+                  }}
+                />
+              </Box>
+              <Box component="span">{countryDisplayName}</Box>
+            </Box>
+          }
           accordionContent={
             <Box className="child-accordion-box">
               {tab === 3 ? (

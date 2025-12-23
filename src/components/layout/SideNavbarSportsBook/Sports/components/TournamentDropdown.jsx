@@ -15,6 +15,7 @@ const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.3 } },
   visible: { opacity: 1, transition: { duration: 0.3 } },
 };
+const EARTH_FLAG_SRC = '/assets/images/stock-images/country-flags/earth-icon.svg';
 
 const TournamentDropdown = (props) => {
   const { sport, isSideNavbarOpen, expanded, onChange, titleText, tournaments, setIsSideNavbarOpen } = props;
@@ -136,12 +137,48 @@ const TournamentDropdown = (props) => {
                     title={tournament?.tournamentName?.[i18n.language] || tournament?.tournamentName?.en}
                   >
                     <Box component="span" className="icon-box">
-                      {tournament?.iconUrl}
+                      {tournament?.Country?.flagUrl ? (
+                        <img
+                          src={tournament?.Country?.flagUrl}
+                          alt="flag"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'contain',
+                            filter: 'none',
+                            border: '1px solid #fff',
+                          }}
+                        />
+                      ) : (
+                        <img
+                          src={EARTH_FLAG_SRC}
+                          alt="flag"
+                          style={{ width: '100%', height: '100%', filter: 'none', objectFit: 'contain' }}
+                        />
+                      )}
                     </Box>
                   </CustomTooltip>
                 ) : (
                   <Box component="span" className="icon-box">
-                    {tournament?.iconUrl}
+                    {tournament?.Country?.flagUrl ? (
+                      <img
+                        src={tournament?.Country?.flagUrl}
+                        alt="flag"
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'contain',
+                          filter: 'none',
+                          border: '1px solid #fff',
+                        }}
+                      />
+                    ) : (
+                      <img
+                        src={EARTH_FLAG_SRC}
+                        alt="flag"
+                        style={{ width: '100%', height: '100%', filter: 'none', objectFit: 'contain' }}
+                      />
+                    )}{' '}
                   </Box>
                 )}
                 {isSideNavbarOpen && (

@@ -60,6 +60,7 @@ const GameContainer = () => {
     (state) => state.casino.allGames
   );
   const [nowPlayingGame, setNowPlayingGame] = useState(null);
+  const gameSubCategoryId = useMemo(() => Number(nowPlayingGame?.[0]?.gameSubCategoryId), [nowPlayingGame]);
   const { filteredWallets, handleCurrencyItem } = useWalletHooks();
   const [currencyOptions, setCurrencyOptions] = useState();
   const [isDemoMode, setIsDemoMode] = useState(false);
@@ -69,6 +70,11 @@ const GameContainer = () => {
   const [hasGameLaunched, setHasGameLaunched] = useState(false);
   const isSoftswissProvider = provider === 'softswiss';
   const modeSwitchDisabled = modeSwitchPending || loading;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const isDemoBlocked = useMemo(() => {
+    const blockedIds = environment === 'production' ? [57, 73] : environment === 'staging' ? [57, 56] : [57];
+    return blockedIds.includes(gameSubCategoryId);
+  }, [environment, gameSubCategoryId]);
 
   useEffect(() => {
     const element = document.getElementById('game-container');
@@ -79,10 +85,13 @@ const GameContainer = () => {
     };
   }, []);
 
+  const liveGameProviders = ['pgsoft', 'evolution', 'pragmaticplaylive', 'bingo'];
+
   const demoProvider = useMemo(() => {
     const providerName = nowPlayingGame?.[0]?.CasinoProvider?.name?.en?.toLowerCase();
-    return providerName !== 'pgsoft';
+    return !liveGameProviders?.includes(providerName);
   }, [nowPlayingGame]);
+  const showDemoButton = useMemo(() => demoProvider && !isDemoBlocked, [demoProvider, isDemoBlocked]);
 
   useEffect(() => {
     if (filteredWallets?.length) {
@@ -521,7 +530,7 @@ const GameContainer = () => {
                 </Box>
               </Grid>
 
-              {demoProvider && (
+              {showDemoButton && (
                 <Grid item us={6}>
                   <CustomButton buttonType="primary" fullWidth onClick={() => handleGamePlay(true)}>
                     {t('demo')}
@@ -529,7 +538,7 @@ const GameContainer = () => {
                 </Grid>
               )}
 
-              <Grid item us={demoProvider ? 6 : 12}>
+              <Grid item us={showDemoButton ? 6 : 12}>
                 <CustomButton buttonType="secondary" fullWidth onClick={() => handleGamePlay(false)}>
                   {t('real')}
                 </CustomButton>

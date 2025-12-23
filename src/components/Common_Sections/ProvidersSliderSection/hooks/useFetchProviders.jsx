@@ -19,7 +19,7 @@ const useFetchProviders = () => {
   const providersSlider = useMemo(() => {
     if (!formattedProviders?.length) return [];
 
-    return Array.from({ length: formattedProviders.length * 2 }, (_, i) => {
+    return Array.from({ length: formattedProviders.length }, (_, i) => {
       const provider = formattedProviders?.[i % formattedProviders.length];
       return {
         id: i + 1,
