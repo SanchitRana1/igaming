@@ -26,13 +26,45 @@ const useFetchGames = (t, langCode) => {
   const [selectedProvider, setSelectedProvider] = useState(null);
   const page = useRef(0);
   const { activeWallet } = useSelector((state) => state.user);
+  const LIVE_ONLY_PROVIDERS = ['pragmaticplaylive', 'bingo', 'evolution'];
 
-  const betskiOriginalsCategory = categoriesGames?.name?.en?.replace(/\s+/g, '')?.toLowerCase().includes('betski');
+  // const betskiOriginalsCategory = categoriesGames?.name?.en?.replace(/\s+/g, '')?.toLowerCase().includes('betski');
+  const currentCategory = categoriesGames?.name?.en?.replace(/\s+/g, '')?.toLowerCase();
+  // const filteredProviders = providerList?.filter((p) => {
+  //   const name = p?.name?.en?.toLowerCase() ?? '';
+  //   return currentCategory?. ? name.includes('betski') : !name.includes('betski');
+  // });
 
-  const filteredProviders = providerList?.filter((p) => {
-    const name = p?.name?.en?.toLowerCase() ?? '';
-    return betskiOriginalsCategory ? name.includes('betski') : !name.includes('betski');
-  });
+  const providerFilterByCategory = (providerName, category) => {
+    const name = providerName.toLowerCase();
+
+    // Betski Originals → only Betski providers
+    if (category?.includes('betski')) {
+      return name.includes('betski');
+    }
+
+    // Slots → exclude live-only providers
+    if (category?.includes('slot')) {
+      return !LIVE_ONLY_PROVIDERS.some((p) => name.includes(p));
+    }
+
+    // Live Casino or Game Shows → ONLY live-only providers
+    if (category?.includes('live') || category?.includes('gameshow')) {
+      return LIVE_ONLY_PROVIDERS.some((p) => name.includes(p));
+    }
+
+    // Default → view all
+    return true;
+  };
+  // filtering sorted providers
+  const filteredProviders = providerList
+    ?.slice()
+    ?.sort((a, b) =>
+      (a?.name?.en ?? '').localeCompare(b?.name?.en ?? '', undefined, {
+        sensitivity: 'base',
+      })
+    )
+    ?.filter((p) => providerFilterByCategory(p?.name?.en ?? '', currentCategory));
 
   const Providers = [
     { value: 'all', title: t('all') },
