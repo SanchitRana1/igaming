@@ -12,7 +12,7 @@ const requestHandler = (request) => {
   }
   const localLanguage = getLocalLanguage();
   if (localLanguage) {
-    request.headers['Accept-Language'] = localLanguage;
+    request.headers.Language = localLanguage;
   }
   const { params } = request;
   const filteredParams = {};
