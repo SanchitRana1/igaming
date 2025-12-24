@@ -85,7 +85,7 @@ const GameContainer = () => {
     };
   }, []);
 
-  const liveGameProviders = ['pgsoft', 'evolution', 'pragmaticplaylive', 'bingo'];
+  const liveGameProviders = ['pgsoft', 'evolution', 'pragmaticplaylive', 'bingo', 'slotmill'];
 
   const demoProvider = useMemo(() => {
     const providerName = nowPlayingGame?.[0]?.CasinoProvider?.name?.en?.toLowerCase();
