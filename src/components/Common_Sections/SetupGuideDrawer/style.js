@@ -31,6 +31,12 @@ const SetupGuideDrawerWrapper = styled(Box)(({ theme }) => ({
     borderRadius: theme.spacing(0.875),
     aspectRatio: '16/9',
     marginTop: theme.spacing(1.75),
+    img: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover', // or 'contain' if you don’t want cropping
+      display: 'block',
+    },
   },
 }));
 

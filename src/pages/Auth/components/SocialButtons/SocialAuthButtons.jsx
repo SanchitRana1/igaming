@@ -7,7 +7,7 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import useSocialHooks from './hooks/useSocialHooks';
 import AuthFormWrapper from '../../style';
 
-const SocialAuthButtons = ({ login = false }) => {
+const SocialAuthButtons = ({ login = false, referralCode }) => {
   const {
     handleMetaMaskLogin,
     handlePhantomLogin,
@@ -15,7 +15,7 @@ const SocialAuthButtons = ({ login = false }) => {
     // handleTwitchLogin,
     metamaskLoading,
     phantomLoading,
-  } = useSocialHooks(login);
+  } = useSocialHooks({ login, referralCode });
 
   const { t } = useTranslation();
   const buttonsList = [
