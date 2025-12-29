@@ -50,7 +50,7 @@ const useFetchGames = (t) => {
       providerList?.reduce((acc, item) => {
         acc[item.casinoProviderId] = {
           value: item.casinoProviderId,
-          title: item?.name?.[langCode] || item?.name?.en,
+          title: item?.title || item?.name?.[langCode] || item?.name?.en,
         };
         return acc;
       }, {}) || []

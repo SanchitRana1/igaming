@@ -70,7 +70,7 @@ const useFetchGames = (t, langCode) => {
     { value: 'all', title: t('all') },
     ...(filteredProviders?.map((item) => ({
       value: item.casinoProviderId,
-      title: item?.name?.[langCode] || item?.name?.en,
+      title: item?.title || item?.name?.[langCode] || item?.name?.en,
     })) || []),
   ];
 
