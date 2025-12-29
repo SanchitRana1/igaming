@@ -76,7 +76,14 @@ const SetupGuideDrawer = () => {
             </Box>
           </Box>
 
-          <Box className="video-guide-box" />
+          {/* <Box className="video-guide-box" /> */}
+          <Box className="video-guide-box">
+            <img
+              src="https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/WhatsApp+Video+2025-12-21+at+21.20.51.gif"
+              alt="iOS install guide"
+              loading="lazy"
+            />
+          </Box>
         </SetupGuideDrawerWrapper>
       </CustomDrawer>
     </>
