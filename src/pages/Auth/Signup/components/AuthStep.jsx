@@ -144,7 +144,7 @@ const AuthStep = () => {
               </Typography>
               <Divider className="horizontal-line" />
             </Box>
-            <SocialAuthButtons />
+            <SocialAuthButtons referralCode={values?.referralCode} />
 
             {/* <Box className="auth-form-box">
               <Stack className="form-switch-box">

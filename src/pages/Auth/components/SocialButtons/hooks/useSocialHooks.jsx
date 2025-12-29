@@ -3,7 +3,7 @@ import { useGoogleLogin } from '@react-oauth/google';
 import config from '@config/app.config';
 import { googleLoginStart, metamaskLoginStart, phantomLoginStart } from '../../../../../redux-saga/auth/auth.redux';
 
-const useSocialHooks = ({ login }) => {
+const useSocialHooks = ({ login, referralCode }) => {
   const dispatch = useDispatch();
   const { metamaskLoading, phantomLoading } = useSelector((state) => state.auth);
   const handleMetaMaskLogin = () => {
@@ -18,7 +18,7 @@ const useSocialHooks = ({ login }) => {
         credential: tokenResponse.access_token,
         isSignup: !login,
         isTermsAccepted: true,
-        referralCode: '',
+        referralCode: referralCode || '',
       };
       dispatch(googleLoginStart(userData));
     },
