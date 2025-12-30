@@ -7,13 +7,16 @@ const initialState = {
   openForgotPasswordModal: false,
   openRightSidebar: true,
   isBetSlipOpen: false,
+  isChatboxOpen: false,
   navigatePath: '',
   oddFormat: ODDS_FORMAT.EU,
   openBetslipSettings: false,
+  openChatboxSettings: false,
   isWithdrawDepositModalOpen: false,
   isFiatModalOpen: false,
   isPinModalOpen: false,
-  isChatBoxOpen: false,
+  isBetslipSidebarOpen: false,
+  isChatboxSidebarOpen: false,
 };
 
 const UISlice = createSlice({
@@ -53,6 +56,9 @@ const UISlice = createSlice({
     toggleBetslipSettings: (state) => {
       state.openBetslipSettings = !state.openBetslipSettings;
     },
+    toggleChatboxSettings: (state) => {
+      state.openChatboxSettings = !state.openChatboxSettings;
+    },
     toggleWithdrawDepositModal: (state) => {
       state.isWithdrawDepositModalOpen = !state.isWithdrawDepositModalOpen;
     },
@@ -62,8 +68,11 @@ const UISlice = createSlice({
     togglePinModal: (state) => {
       state.isPinModalOpen = !state.isPinModalOpen;
     },
-    setIsChatBoxOpen: (state, action) => {
-      state.isChatBoxOpen = action.payload;
+    setIsBetslipSidebarOpen: (state, action) => {
+      state.isBetslipSidebarOpen = action.payload;
+    },
+    setIsChatboxSidebarOpen: (state, action) => {
+      state.isChatboxSidebarOpen = action.payload;
     },
   },
 });
@@ -77,10 +86,12 @@ export const {
   navigateTo,
   setOddFormat,
   toggleBetslipSettings,
+  toggleChatboxSettings,
   toggleWithdrawDepositModal,
   toggleFiatModal,
   togglePinModal,
-  setIsChatBoxOpen,
+  setIsBetslipSidebarOpen,
+  setIsChatboxSidebarOpen,
 } = UISlice.actions;
 
 export default UISlice.reducer;

@@ -10,9 +10,9 @@ import {
   updateUserProfilePictureStart,
   updateUserProfilePictureSuccess,
   updateUserProfilePictureFailure,
-  verifyIfUserIsAllowedToChatStart,
-  verifyIfUserIsAllowedToChatSuccess,
-  verifyIfUserIsAllowedToChatFailure,
+  verifyIfUserIsAllowedToBetslipStart,
+  verifyIfUserIsAllowedToBetslipSuccess,
+  verifyIfUserIsAllowedToBetslipFailure,
   saveUserMetaMaskIDFailure,
   saveUserMetaMaskIDSuccess,
   saveUserMetaMaskIDStart,
@@ -33,7 +33,7 @@ import {
   fetchFiatCurrencyDataSuccess,
   fetchFiatCurrencyDataFail,
 } from './user.redux';
-import { getUserData, getUserUpdatedInfo, isUserIsAllowedToChat } from '../../network/services/auth.service';
+import { getUserData, getUserUpdatedInfo, isUserIsAllowedToBetslip } from '../../network/services/auth.service';
 import { setVerifyEmailOpen } from '../auth/auth.redux';
 import { getDefaultWallet, notifyError } from '../../helpers/helper';
 import {
@@ -51,7 +51,7 @@ import { removeAuthToken } from '../../utils/tokenOps';
 import { toggleFiatModal } from '../UI/UI.redux';
 import { getCryptoAndFiatWallets } from '../../helpers/sportsbook-redux-saga-helper';
 import { setLocalStorage } from '../../utils/storage';
-import { setChatNotification } from '../chatbox/chatbox.redux';
+import { setBetslipNotification } from '../betslip/betslip.redux';
 import { openErrorToaster } from '../../network/interceptors/handlers/toaster.helpers';
 import { translateLanguage } from '../../translation';
 
@@ -59,7 +59,7 @@ function* userWatcher() {
   yield takeLatest(getUserDataStart.type, userWorker);
   // eslint-disable-next-line array-bracket-spacing
   yield takeEvery([updateUserDataStart.type, updateUserProfilePictureStart.type], updateUserWorker);
-  yield takeEvery(verifyIfUserIsAllowedToChatStart, checkIfUserCanChatWorker);
+  yield takeEvery(verifyIfUserIsAllowedToBetslipStart, checkIfUserCanBetslipWorker);
   yield takeEvery(saveUserMetaMaskIDStart, saveMetaMaskIDWorker);
   yield takeEvery(deleteUserMetaMaskIDStart, deleteMetaMaskIDWorker);
   yield takeEvery(getUserWalletsStart, getWalletWorker);
@@ -89,7 +89,7 @@ function* userWorker(action) {
       if (data?.user?.emailVerified) {
         yield put(setVerifyEmailOpen(false));
       }
-      yield put(setChatNotification({ chatNotification: data?.user?.chatNotification }));
+      yield put(setBetslipNotification({ betslipNotification: data?.user?.betslipNotification }));
     }
     if (data?.errors) {
       removeAuthToken();
@@ -166,18 +166,18 @@ function* updateUserWorker(action) {
   }
 }
 
-function* checkIfUserCanChatWorker() {
+function* checkIfUserCanBetslipWorker() {
   try {
-    const data = yield isUserIsAllowedToChat();
+    const data = yield isUserIsAllowedToBetslip();
     if (data) {
-      yield put(verifyIfUserIsAllowedToChatSuccess(data));
+      yield put(verifyIfUserIsAllowedToBetslipSuccess(data));
     }
     if (data?.errors) {
-      yield put(verifyIfUserIsAllowedToChatFailure());
+      yield put(verifyIfUserIsAllowedToBetslipFailure());
     }
   } catch (error) {
     // eslint-disable-next-line computed-property-spacing
-    yield put(verifyIfUserIsAllowedToChatFailure(error[0]?.description));
+    yield put(verifyIfUserIsAllowedToBetslipFailure(error[0]?.description));
     notifyError(error);
   }
 }

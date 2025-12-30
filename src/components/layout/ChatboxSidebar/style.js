@@ -1,6 +1,6 @@
 import { Box, styled } from '@mui/material';
 
-const BetSlipWrapper = styled(Box)(({ theme }) => ({
+const ChatboxWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
   maxWidth: theme.layoutComponent.betSlipWidth,
   height: '100dvh',
@@ -14,7 +14,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
   // right: theme.spacing(0),
   transition: '500ms all ease-in-out',
 
-  '.bet-slip-wrap': {
+  '.chatbox-wrap': {
     height: 'inherit',
     display: 'flex',
     justifyContent: 'flex-start',
@@ -22,7 +22,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
     flexDirection: 'column',
     overflow: 'hidden',
 
-    '.bet-slip-header': {
+    '.chatbox-header': {
       width: '100%',
       height: theme.layoutComponent.headerHeight,
       minHeight: theme.layoutComponent.headerHeight,
@@ -91,7 +91,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    '.bet-slip-sub-header': {
+    '.chatbox-sub-header': {
       width: '100%',
 
       '.btn-tabs-box': {
@@ -121,7 +121,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    '.bet-slip-body': {
+    '.chatbox-body': {
       width: '100%',
       height: `calc(100% - ${theme.layoutComponent.headerHeight})`,
       backgroundColor: theme.palette.oxfordBlue.main,
@@ -133,7 +133,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       position: 'relative',
       scrollbarWidth: 'none',
 
-      '.bet-slip-body-inner': {
+      '.chatbox-body-inner': {
         width: '100%',
         height: '100%',
         borderRadius: theme.spacing(0.5),
@@ -145,7 +145,7 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    '.bet-slip-footer': {
+    '.chatbox-footer': {
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
       borderTop: `1px solid ${theme.palette.policeBlue.main}`,
@@ -196,12 +196,12 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  '&.bet-slip-open': {
+  '&.chatbox-open': {
     right: theme.spacing(0),
     transition: '500ms all ease-in-out',
 
-    '.bet-slip-wrap': {
-      '.bet-slip-body': {},
+    '.chatbox-wrap': {
+      '.chatbox-body': {},
     },
   },
 
@@ -209,14 +209,14 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
     boxShadow: 'none',
     right: '-100%',
 
-    '&.bet-slip-open': {
+    '&.chatbox-open': {
       right: theme.spacing(0),
     },
   },
 
   [theme.breakpoints.down('lg')]: {
-    '.bet-slip-wrap': {
-      '.bet-slip-header': {
+    '.chatbox-wrap': {
+      '.chatbox-header': {
         height: theme.layoutComponent.headerHeightSmall,
         minHeight: theme.layoutComponent.headerHeightSmall,
       },
@@ -229,4 +229,4 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default BetSlipWrapper;
+export default ChatboxWrapper;

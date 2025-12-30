@@ -79,7 +79,7 @@ import { signIn } from '../../helpers/cookie.helpers';
 import Metamask from './metamask.utils';
 import Phantom from './phantom.utils';
 import { translateLanguage } from '../../translation';
-import { navigateTo, setIsChatBoxOpen } from '../UI/UI.redux';
+import { navigateTo, setIsBetslipSidebarOpen } from '../UI/UI.redux';
 import { clearOdds, setOpenBetSlip } from '../sportsbook/betslip/betslip.redux';
 import { resetAffiliateState } from '../affiliate/affiliate.redux';
 import { resetUserData } from '../user/user.redux';
@@ -160,7 +160,7 @@ function* logoutWorker(action) {
       if (!noMsg) {
         // openSuccessToaster({ message: translateLanguage('logoutSuccessfully') });
       }
-      yield put(setIsChatBoxOpen(false));
+      yield put(setIsBetslipSidebarOpen(false));
       yield put(setOpenBetSlip(false));
       yield put(clearOdds());
       yield put(resetAffiliateState());

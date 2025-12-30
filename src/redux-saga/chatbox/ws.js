@@ -2,11 +2,11 @@ import { call, fork, put, race, take, takeLatest } from 'redux-saga/effects';
 import { eventChannel } from 'redux-saga';
 import config from '../../config/app.config';
 import notify from '../../helpers/notify.helpers';
-import { setActivePlayers, setNewMessageByWS, setPlayerUnseenMessage, startChatPoll } from './chatbox.redux';
+import { setActivePlayers, setNewMessageByWS, setPlayerUnseenMessage, startChatboxPoll } from './chatbox.redux';
 import socketOps from '../../utils/SocketOps';
 
 function connect() {
-  const manager = socketOps.getSocketManager(config.CHAT_SOCKET_URL);
+  const manager = socketOps.getSocketManager(config.CHATBOX_SOCKET_URL);
   const socket = manager.socket('/public');
   return socket;
 }
@@ -14,7 +14,7 @@ function connect() {
 function subscribe(socket) {
   return eventChannel((emitter) => {
     // eslint-disable-next-line consistent-return
-    const updateChat = (data) => {
+    const updateChatbox = (data) => {
       if (data) {
         return emitter(setNewMessageByWS(data));
       }
@@ -31,7 +31,7 @@ function subscribe(socket) {
         return emitter(setActivePlayers(data?.activeUserCount));
       }
     };
-    socket.on('newChatMessage', updateChat);
+    socket.on('newChatboxMessage', updateChatbox);
     socket.on('playerUnSeenMentionCount', updateUnseenCount);
     socket.on('activeUsers', updateActivePlayersCount);
     return () => {};
@@ -60,12 +60,12 @@ function* socketWorker(action) {
     yield fork(read, socket, action.payload);
   } catch (error) {
     notify('ERROR', error.message);
-    yield put(startChatPoll());
+    yield put(startChatboxPoll());
   }
 }
 
-function* chatSocketWatcher() {
-  yield takeLatest(startChatPoll.type, socketWorker);
+function* chatboxSocketWatcher() {
+  yield takeLatest(startChatboxPoll.type, socketWorker);
 }
 
-export default chatSocketWatcher;
+export default chatboxSocketWatcher;

@@ -8,7 +8,7 @@ import kyc from '../kyc/kyc.redux';
 import user from '../user/user.redux';
 import resetPassword from '../resetPassword/resetPassword.redux';
 import countries from '../countries/countries.redux';
-import chatbox from '../chatbox/chatbox.redux';
+import betslip from '../betslip/betslip.redux';
 import sportsbookReducer from '../sportsbook/root/redux.root';
 import casinoReducer from '../casino/root/redux.root';
 import affiliate from '../affiliate/affiliate.redux';
@@ -40,7 +40,7 @@ const rootReducer = combineReducers({
   resetPassword,
   countries,
   promotions,
-  chatbox,
+  betslip,
   affiliate,
   banner,
   advertisements,

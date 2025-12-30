@@ -2,7 +2,7 @@
 /* eslint-disable array-bracket-spacing */
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateChatNotificationStatusStart } from '../../../../../redux-saga/chatbox/chatbox.redux';
+import { updateChatboxNotificationStatusStart } from '../../../../../redux-saga/chatbox/chatbox.redux';
 
 const useSettings = () => {
   const chatNotification = useSelector((state) => state.chatbox.chatNotification);
@@ -14,7 +14,7 @@ const useSettings = () => {
   const toggleNotifications = (event, value) => {
     if (!toggleNotificationStatusLoading) {
       dispatch(
-        updateChatNotificationStatusStart({
+        updateChatboxNotificationStatusStart({
           status: value,
         })
       );
