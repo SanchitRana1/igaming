@@ -5,7 +5,7 @@ const initialState = {
   loading: false,
   error: null,
   userList: [],
-  chatList: [],
+  chatboxList: [],
   unseenMsg: 0,
   socketInstance: null,
   newMessageByWS: {},
@@ -13,14 +13,14 @@ const initialState = {
   sendMessageSuccess: false,
   isMessageSendingInProgress: false,
   fileValidationSize: 5242880,
-  isChatBoxOpened: null,
-  chatRules: '',
-  isChatRulesLoading: false,
+  isChatboxSidebarOpened: null,
+  chatboxRules: '',
+  isChatboxRulesLoading: false,
   supportedMessageLength: 100,
   minWagerAmountToSendMessage: 50,
   toggleNotificationStatusLoading: false,
   toggleNotificationStatusSuccess: false,
-  chatNotification: false,
+  chatboxNotification: false,
   pinnedMsgLoading: false,
   pinnedMsgs: [],
 };
@@ -40,16 +40,16 @@ const chatboxSlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
-    getPreviousChatsStart: (state) => {
+    getPreviousChatboxStart: (state) => {
       state.loading = true;
     },
-    getPreviousChatsSuccess: (state, action) => ({
+    getPreviousChatboxSuccess: (state, action) => ({
       ...state,
       loading: false,
-      chatList: action.payload?.reversedRows,
+      chatboxList: action.payload?.reversedRows,
       // state.unseenMsg = action.payload.unSeenMentionedCount;
     }),
-    getPreviousChatsFailure: (state) => {
+    getPreviousChatboxFailure: (state) => {
       state.loading = false;
       state.error = true;
     },
@@ -57,12 +57,12 @@ const chatboxSlice = createSlice({
       state.socketInstance = action.payload;
     },
     setNewMessageByWS: (state, action) => {
-      const newChatList = state.chatList.filter((obj) => obj?.status !== 'Sending');
+      const newChatboxList = state.chatboxList.filter((obj) => obj?.status !== 'Sending');
       return {
         ...state,
         newMessageByWS: action.payload,
-        chatList: [
-          ...newChatList,
+        chatboxList: [
+          ...newChatboxList,
           {
             ...action.payload,
             user: { isPrivate: null, username: action.payload.username },
@@ -104,7 +104,7 @@ const chatboxSlice = createSlice({
       return {
         ...state,
         isMessageSendingInProgress: true,
-        chatList: [...state.chatList, obj],
+        chatboxList: [...state.chatboxList, obj],
         sendMessageSuccess: false,
       };
     },
@@ -113,62 +113,62 @@ const chatboxSlice = createSlice({
       state.sendMessageSuccess = true;
     },
     sendNewMessageFailure: (state, action) => {
-      const newChatList = state.chatList.map((obj) =>
+      const newChatboxList = state.chatboxList.map((obj) =>
         obj.status === 'Sending' && obj.ownerId === action?.payload?.ownerId ? { ...obj, status: 'Failed' } : obj
       );
       return {
         ...state,
         isMessageSendingInProgress: false,
         sendMessageSuccess: false,
-        chatList: [...newChatList],
+        chatboxList: [...newChatboxList],
       };
     },
-    getChatFileValidationStart: () => {},
+    getChatboxFileValidationStart: () => {},
     getFileValidationSuccess: (state, action) => {
       state.fileValidationSize = action.payload;
     },
     getFileValidationFailure: (state) => {
       state.fileValidationSize = initialState.fileValidationSize;
     },
-    getChatRulesStart: (state) => {
-      state.isChatRulesLoading = true;
+    getChatboxRulesStart: (state) => {
+      state.isChatboxRulesLoading = true;
     },
-    getChatRulesSuccess: (state, action) => {
-      state.chatRules = action.payload?.value?.text;
-      state.supportedMessageLength = action.payload?.value?.chatTextLength;
+    getChatboxRulesSuccess: (state, action) => {
+      state.chatboxRules = action.payload?.value?.text;
+      state.supportedMessageLength = action.payload?.value?.chatboxTextLength;
       state.minWagerAmountToSendMessage = action.payload?.value?.wager;
-      state.isChatRulesLoading = false;
+      state.isChatboxRulesLoading = false;
     },
-    getChatRulesFailure: (state) => {
-      state.chatRules = initialState.chatRules;
+    getChatboxRulesFailure: (state) => {
+      state.chatboxRules = initialState.chatboxRules;
       state.supportedMessageLength = initialState.supportedMessageLength;
       state.minWagerAmountToSendMessage = initialState.minWagerAmountToSendMessage;
-      state.isChatRulesLoading = false;
+      state.isChatboxRulesLoading = false;
     },
-    startChatPoll: () => {},
-    setIsChatBoxOpened: (state, action) => ({
+    startChatboxPoll: () => {},
+    setIsChatboxSidebarOpen: (state, action) => ({
       ...state,
       // unseenMsg: action?.payload === true ? initialState.unseenMsg : state.unseenMsg,
-      isChatBoxOpened: action.payload,
+      isChatboxSidebarOpen: action.payload,
     }),
-    updateChatNotificationStatusStart: (state) => ({
+    updateChatboxNotificationStatusStart: (state) => ({
       ...state,
       toggleNotificationStatusLoading: true,
       toggleNotificationStatusSuccess: false,
     }),
-    updateChatNotificationStatusSuccess: (state, action) => ({
+    updateChatboxNotificationStatusSuccess: (state, action) => ({
       ...state,
       toggleNotificationStatusLoading: false,
       toggleNotificationStatusSuccess: true,
-      chatNotification: action?.payload?.chatNotification,
+      chatboxNotification: action?.payload?.chatboxNotification,
     }),
-    updateChatNotificationStatusFailure: (state) => ({
+    updateChatboxNotificationStatusFailure: (state) => ({
       ...state,
       toggleNotificationStatusLoading: false,
       toggleNotificationStatusSuccess: false,
     }),
-    setChatNotification: (state, action) => {
-      state.chatNotification = action.payload.chatNotification;
+    setChatboxNotification: (state, action) => {
+      state.chatboxNotification = action.payload.chatboxNotification;
     },
     getPinnedMsgStart: (state) => {
       state.pinnedMsgLoading = true;
@@ -187,9 +187,9 @@ export const {
   getUserListStart,
   getUserListSuccess,
   getUserListFailure,
-  getPreviousChatsStart,
-  getPreviousChatsSuccess,
-  getPreviousChatsFailure,
+  getPreviousChatboxStart,
+  getPreviousChatboxSuccess,
+  getPreviousChatboxFailure,
   setSocketInstance,
   setNewMessageByWS,
   setPlayerUnseenMessage,
@@ -200,18 +200,18 @@ export const {
   sendNewMessageStart,
   sendNewMessageSuccess,
   sendNewMessageFailure,
-  startChatPoll,
-  getChatFileValidationStart,
+  startChatboxPoll,
+  getChatboxFileValidationStart,
   getFileValidationSuccess,
   getFileValidationFailure,
-  setIsChatBoxOpened,
-  getChatRulesStart,
-  getChatRulesSuccess,
-  getChatRulesFailure,
-  updateChatNotificationStatusStart,
-  updateChatNotificationStatusSuccess,
-  updateChatNotificationStatusFailure,
-  setChatNotification,
+  setIsChatboxSidebarOpen,
+  getChatboxRulesStart,
+  getChatboxRulesSuccess,
+  getChatboxRulesFailure,
+  updateChatboxNotificationStatusStart,
+  updateChatboxNotificationStatusSuccess,
+  updateChatboxNotificationStatusFailure,
+  setChatboxNotification,
   getPinnedMsgStart,
   getPinnedMsgSuccess,
   getPinnedMsgFailure,

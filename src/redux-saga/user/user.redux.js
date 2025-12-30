@@ -16,9 +16,12 @@ const initialState = {
   userData: null,
   walletAmount: '',
   updateUserPictureLoading: false,
-  canChatLoading: false,
-  canChat: false,
-  canChatErrorMessage: '',
+  canBetslipLoading: false,
+  canBetslip: false,
+  canBetslipErrorMessage: '',
+  canChatboxLoading: false,
+  canChatbox: false,
+  canChatboxErrorMessage: '',
   isLoggedIn: !!getAuthToken(),
   totalAmountWagered: 0,
   saveMetaMaskIDLoading: false,
@@ -141,7 +144,8 @@ const userSlice = createSlice({
       state.displayInFiat = initialState.displayInFiat;
       state.fiatWallets = initialState.fiatWallets;
       state.userWallets = initialState.userWallets;
-      state.canChat = initialState.canChat;
+      state.canBetslip = initialState.canBetslip;
+      state.canChatbox = initialState.canChatbox;
       state.isLoggedIn = false;
     },
     startPoll: () => {},
@@ -159,19 +163,33 @@ const userSlice = createSlice({
     updateUserProfilePictureFailure: (state) => {
       state.updateUserPictureLoading = false;
     },
-    verifyIfUserIsAllowedToChatStart: (state) => {
-      state.canChatLoading = true;
+    verifyIfUserIsAllowedToBetslipStart: (state) => {
+      state.canBetslipLoading = true;
     },
-    verifyIfUserIsAllowedToChatSuccess: (state, action) => {
-      state.canChatLoading = false;
-      state.canChat = action?.payload?.user?.isChat;
-      state.canChatErrorMessage = '';
+    verifyIfUserIsAllowedToBetslipSuccess: (state, action) => {
+      state.canBetslipLoading = false;
+      state.canBetslip = action?.payload?.user?.isBetslip;
+      state.canBetslipErrorMessage = '';
       state.totalAmountWagered = action?.payload?.totalBetAmount || 0;
     },
-    verifyIfUserIsAllowedToChatFailure: (state, action) => {
-      state.canChatLoading = false;
-      state.canChat = initialState.canChat;
-      state.canChatErrorMessage = action.payload;
+    verifyIfUserIsAllowedToBetslipFailure: (state, action) => {
+      state.canBetslipLoading = false;
+      state.canBetslip = initialState.canBetslip;
+      state.canBetslipErrorMessage = action.payload;
+    },
+    verifyIfUserIsAllowedToChatboxStart: (state) => {
+      state.canChatboxLoading = true;
+    },
+    verifyIfUserIsAllowedToChatboxSuccess: (state, action) => {
+      state.canChatboxLoading = false;
+      state.canChatbox = action?.payload?.user?.isChatbox;
+      state.canChatboxErrorMessage = '';
+      state.totalAmountWagered = action?.payload?.totalBetAmount || 0;
+    },
+    verifyIfUserIsAllowedToChatboxFailure: (state, action) => {
+      state.canChatboxLoading = false;
+      state.canChatbox = initialState.canChatbox;
+      state.canChatboxErrorMessage = action.payload;
     },
     saveUserMetaMaskIDStart: (state) => {
       state.saveMetaMaskIDLoading = true;
@@ -335,9 +353,12 @@ export const {
   updateUserProfilePictureStart,
   updateUserProfilePictureSuccess,
   updateUserProfilePictureFailure,
-  verifyIfUserIsAllowedToChatStart,
-  verifyIfUserIsAllowedToChatSuccess,
-  verifyIfUserIsAllowedToChatFailure,
+  verifyIfUserIsAllowedToBetslipStart,
+  verifyIfUserIsAllowedToBetslipSuccess,
+  verifyIfUserIsAllowedToBetslipFailure,
+  verifyIfUserIsAllowedToChatboxStart,
+  verifyIfUserIsAllowedToChatboxSuccess,
+  verifyIfUserIsAllowedToChatboxFailure,
   saveUserMetaMaskIDStart,
   saveUserMetaMaskIDSuccess,
   saveUserMetaMaskIDFailure,

@@ -8,7 +8,7 @@ import { microServices } from '../apis/microservice';
 export const postMessage = (data) =>
   axiosInstanceService(
     METHOD_TYPES.post,
-    'user/send-player-chat-message',
+    'user/send-player-chatbox-message',
     {
       server: microServices.SERVICE_URL_1,
       headers: { 'Content-Type': 'multipart/form-data' },
@@ -17,17 +17,17 @@ export const postMessage = (data) =>
   );
 
 /**
- * Service to get user previous chat
+ * Service to get user previous chatbox
  * @param {object} data - object contains username and password
  */
-export const getPrevousChatsList = (language) =>
-  axiosInstanceService(METHOD_TYPES.get, `/user/chat-previous-message`, {
+export const getPreviousChatboxList = (language) =>
+  axiosInstanceService(METHOD_TYPES.get, `/user/chatbox-previous-message`, {
     server: microServices.SERVICE_URL_1,
     params: { language },
   });
 
 /**
- * Service to get updated unseen count for chat
+ * Service to get updated unseen count for chatbox
  */
 export const updateUnseenCount = () =>
   axiosInstanceService(METHOD_TYPES.post, '/user/update-unseen-count', {
@@ -35,7 +35,7 @@ export const updateUnseenCount = () =>
   });
 
 /**
- * Service to get active user list for chat
+ * Service to get active user list for chatbox
  */
 export const getUsersList = (search) =>
   axiosInstanceService(METHOD_TYPES.get, `/user/mention-user-list`, {
@@ -47,7 +47,7 @@ export const getUsersList = (search) =>
  * Service to get file size validaton
  */
 export const getFileSizeValidation = () =>
-  axiosInstanceService(METHOD_TYPES.get, `/user/chat-file-validation`, {
+  axiosInstanceService(METHOD_TYPES.get, `/user/chatbox-file-validation`, {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
       cache: true,
@@ -55,20 +55,20 @@ export const getFileSizeValidation = () =>
   });
 
 /**
- * Service to get chat rules
+ * Service to get chatbox rules
  */
-export const getChatRules = () =>
-  axiosInstanceService(METHOD_TYPES.get, `/user/get-chat-rules`, {
+export const getChatboxRules = () =>
+  axiosInstanceService(METHOD_TYPES.get, `/user/get-chatbox-rules`, {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
       cache: true,
     },
   });
 
-export const updateChatNotificationStatus = (data) =>
+export const updateChatboxNotificationStatus = (data) =>
   axiosInstanceService(
     METHOD_TYPES.post,
-    'user/chat-notification-status',
+    'user/chatbox-notification-status',
     {
       server: microServices.SERVICE_URL_1,
     },

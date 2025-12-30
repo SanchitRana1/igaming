@@ -7,8 +7,8 @@ import kycWatcher from '../kyc/kyc.saga';
 import userWatcher from '../user/user.saga';
 import resetPasswordWatcher from '../resetPassword/resetPassword.saga';
 import countriesWatcher from '../countries/countries.saga';
-import chatboxWatcher from '../chatbox/chatbox.saga';
-import chatSocketWatcher from '../chatbox/ws';
+import betslipWatcher from '../betslip/betslip.saga';
+import betslipSocketWatcher from '../betslip/ws';
 import liveBetsSocketWatcher from '../casino/casinoBets/ws';
 import sportsbookWatchers from '../sportsbook/root/saga.root';
 import casinoWatchers from '../casino/root/saga.root';
@@ -45,8 +45,8 @@ export default function* rootSaga() {
     userWatcher(),
     resetPasswordWatcher(),
     countriesWatcher(),
-    chatboxWatcher(),
-    chatSocketWatcher(),
+    betslipWatcher(),
+    betslipSocketWatcher(),
     liveBetsSocketWatcher(),
     affiliateWatcher(),
     bannerWatcher(),
