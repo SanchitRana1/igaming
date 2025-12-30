@@ -39,7 +39,7 @@ import {
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
-const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
+const Header = ({ className, onBetSlipToggle, onChatboxToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
   const { t } = useTranslation();
   const theme = useTheme();
@@ -303,7 +303,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           {isLoggedIn ? (
             <>
               <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
-              <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} />
+              <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onChatboxToggle={onChatboxToggle} />
             </>
           ) : (
             <AuthSection />

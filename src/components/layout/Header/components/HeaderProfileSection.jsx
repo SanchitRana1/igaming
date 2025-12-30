@@ -15,6 +15,8 @@ import profileImg from '@stock-images/profilePic.png'; // New default image
 
 import BetIcon from '@assets/icons/Bet';
 import BellIcon from '@assets/icons/Bell';
+import ChatIcon from '@assets/icons/Chat';
+import EmailNotificationIcon from '@assets/icons/Email-Notification';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
@@ -23,14 +25,13 @@ import { useTranslation } from 'react-i18next';
 import Lottie from 'lottie-react';
 import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
-import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import RewardDropdown from './RewardDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 import { normalizeNotification } from '../../../../helpers/helper';
 
-const HeaderProfileSection = ({ onBetSlipToggle }) => {
+const HeaderProfileSection = ({ onBetSlipToggle, onChatboxToggle }) => {
   // commented_sports
   const theme = useTheme();
   const { t } = useTranslation();
@@ -213,6 +214,13 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
         <CustomTooltip placement="bottom" title={t('Betslip')}>
           <CustomButtonIcon onClick={onBetSlipToggle}>
             <BetIcon />
+          </CustomButtonIcon>
+        </CustomTooltip>
+      )}
+      {environment === 'production' ? null : isMobileScreen ? null : (
+        <CustomTooltip placement="bottom" title={t('Chatbox')}>
+          <CustomButtonIcon onClick={onChatboxToggle}>
+            <ChatIcon />
           </CustomButtonIcon>
         </CustomTooltip>
       )}

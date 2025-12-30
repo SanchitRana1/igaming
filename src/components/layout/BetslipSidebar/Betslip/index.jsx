@@ -17,10 +17,10 @@ import ReuseBtn from './ReuseBtn';
 import QuickBet from './QuickBet';
 // import Settings from './Settings';
 import OpenMyBets from './OpenBets';
-import { setIsChatBoxOpen, toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
+import { setIsBetslipSidebarOpen, toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import { navigateToPage } from '../../../../helpers/store-operations';
-import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 import EmptyBetSlip from './EmptyBetSlip';
+import { BetSlipCardWrapper } from './style';
 
 const Betslip = ({ selectedTab }) => {
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
@@ -121,7 +121,7 @@ const Betslip = ({ selectedTab }) => {
                   fullWidth
                   className="view-my-bets-btn"
                   onClick={() => {
-                    dispatch(setIsChatBoxOpen(false));
+                    dispatch(setIsBetslipSidebarOpen(false));
                     dispatch(setOpenBetSlip(false));
                     navigateToPage('/sportsbook/myBets');
                   }}

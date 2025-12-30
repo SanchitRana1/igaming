@@ -8,11 +8,11 @@ import { validateBetAmountWithDecimal } from '../../../../../utils/formValidatio
 import OutcomeValue from '../../../../../pages/Sportsbook/shared/OutcomeValue';
 import BetField from './BetField';
 import usePrevious from '../../../../../pages/Sportsbook/Home/hooks/usePrevious';
-import BetSlipCardWrapper from '../../../BetSlip/components/BetSlipCard/style';
 import CloseXIcon from '../../../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../../../Common_UI/CustomButton/CustomButtonIcon';
 // import LockIcon from '../../../../../assets/icons/Lock';
 import { navigateToPage } from '../../../../../helpers/store-operations';
+import { BetSlipCardWrapper } from '../style';
 // import { navigateToPage } from '../../../../../helpers/store-operations';
 
 const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {

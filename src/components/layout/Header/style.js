@@ -21,7 +21,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
     // transition: '500ms all ease-in-out',
   },
 
-  '&.bet-slip-open': {
+  '&.bet-slip-open, &.chatbox-open': {
     paddingRight: theme.layoutComponent.betSlipWidth,
   },
 
@@ -217,7 +217,7 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       paddingLeft: theme.layoutComponent.sideNavBarWidth,
     },
 
-    '&.bet-slip-open': {
+    '&.bet-slip-open, &.chatbox-open': {
       paddingRight: theme.spacing(0),
     },
   },

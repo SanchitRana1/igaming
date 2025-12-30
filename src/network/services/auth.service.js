@@ -109,8 +109,8 @@ export const getCountriesService = () =>
     server: microServices.SERVICE_URL_1,
   });
 
-export const isUserIsAllowedToChat = () =>
-  axiosInstanceService(METHOD_TYPES.get, '/user/allow-chat', {
+export const isUserIsAllowedToBetslip = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/allow-betslip', {
     server: microServices.SERVICE_URL_1,
     cacheConfigs: {
       cache: true,

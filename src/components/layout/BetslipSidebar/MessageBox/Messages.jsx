@@ -3,12 +3,12 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box } from '@mui/material';
 import Message from './Message';
-import { setIsChatBoxOpened } from '../../../../redux-saga/chatbox/chatbox.redux';
+import { setIsBetslipSidebarOpen } from '../../../../redux-saga/betslip/betslip.redux';
 import MessagesPin from './MessagesPin';
 
 const Messages = ({ isChatExpandToggled }) => {
-  const chatList = useSelector((state) => state.chatbox.chatList);
-  const isChatBoxOpened = useSelector((state) => state.chatbox.isChatBoxOpened);
+  const chatList = useSelector((state) => state.betslip.chatList);
+  const isBetslipSidebarOpen = useSelector((state) => state.betslip.isBetslipSidebarOpen);
   const messagesEndRef = useRef();
   const chatListLength = useRef(0);
   const initialLoad = useRef(true);
@@ -42,7 +42,7 @@ const Messages = ({ isChatExpandToggled }) => {
 
   useEffect(() => {
     if (initialLoad.current) {
-      if (isChatBoxOpened) {
+      if (isBetslipSidebarOpen) {
         scrollToLastMsg('instant');
       } else {
         // setTimeout(() => {
@@ -55,8 +55,8 @@ const Messages = ({ isChatExpandToggled }) => {
     }
 
     chatListLength.length = chatList?.length;
-    if (!isChatBoxOpened) {
-      dispatch(setIsChatBoxOpened(true));
+    if (!isBetslipSidebarOpen) {
+      dispatch(setIsBetslipSidebarOpen(true));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chatList, scrollToLastMsg, initialLoad]);

@@ -14,6 +14,7 @@ import { OpenBetsCardWrapper } from './style';
 import MyBetsCard from '../../../../pages/Sportsbook/MyBets/components/MyBetsCard';
 import BetsModalDialog from '../../../../pages/Sportsbook/MyBets/components/BetsModalDialog';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
+import { OpenBetsCardWrapper } from './style';
 
 const OpenMyBets = ({ tabValue }) => {
   const dispatch = useDispatch();

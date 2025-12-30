@@ -14,7 +14,7 @@ import { setQuickBet } from '../../../redux-saga/sportsbook/betslip/betslip.redu
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 import LighteningIcon from '../../../assets/icons/Lightening';
 
-const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
+const BetslipSidebar = ({ isBetslipSidebarOpen, handleBetslipSidebarClose }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -40,9 +40,9 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
     }
   }, [menuItems, selectedItem]);
 
-  // Apply/remove overflow hidden on body when mobile + chatbox open
+  // Apply/remove overflow hidden on body when mobile + BetslipSidebar open
   useEffect(() => {
-    if (isMobile && isChatBoxOpen) {
+    if (isMobile && isBetslipSidebarOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -51,7 +51,7 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isMobile, isChatBoxOpen]);
+  }, [isMobile, isBetslipSidebarOpen]);
 
   //   const toggleModal = () => {
   //   dispatch(toggleBetslipSettings());
@@ -68,7 +68,7 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
     }
   }, [bets?.length, t]);
   return (
-    <BetSlipWrapper theme={theme} className={`bet-slip-section ${isChatBoxOpen ? 'bet-slip-open' : ''}`}>
+    <BetSlipWrapper theme={theme} className={`bet-slip-section ${isBetslipSidebarOpen ? 'bet-slip-open' : ''}`}>
       <Box className="bet-slip-wrap">
         <Box className="bet-slip-header">
           {/* <Box className="header-text-box">
@@ -139,4 +139,4 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
   );
 };
 
-export default Chatbox;
+export default BetslipSidebar;

@@ -1,0 +1,475 @@
+import { createSlice, current } from '@reduxjs/toolkit';
+import Decimal from 'decimal.js-light';
+import { ODDS_FORMAT } from '@utils/constants';
+import {
+  getPossibleWinTotalOddsBetamount,
+  validateLimits,
+  updateChatboxDataWithCurrency,
+} from '../../../helpers/chatbox-sportsbook-redux-saga-helper';
+import isBetEqual from '../../../helpers/isBetEqual';
+
+const initialState = {
+  loading: false,
+  success: false,
+  error: false,
+  bets: [],
+  recentBets: [],
+  stake: 0,
+  comboStake: 0,
+  stakeError: '',
+  totalOdds: 0,
+  totalWageredAmount: 0,
+  potentialWin: 0,
+  isCombo: false,
+  // betsPresent: false,
+  betPlaced: false,
+  betPlacedSuccess: false,
+  openChatbox: false,
+  limits: {
+    maxBet: 1000,
+    minBet: 0,
+    maxWin: 10000,
+    minOdd: 0,
+    maxOdd: 100,
+  },
+  quickBet: false,
+  quickBetAmount: '10',
+  applyBet: false,
+  applyBetAmount: 10,
+  quickBetLoading: {},
+  oddFormat: ODDS_FORMAT.EU,
+  tabValue: 0,
+  currentBetInfo: [],
+  currentBetInfoLoading: false,
+  reuseClicked: false,
+};
+
+const chatboxSlice = createSlice({
+  name: 'chatbox',
+  initialState,
+  reducers: {
+    addOddToChatbox: (state, action) => {
+      state.betPlaced = false;
+      const bet = action.payload.betDetails;
+      const tempBets = current(state).bets;
+      const minBet = Number(state?.limits?.minBet || 0);
+      state.bets = tempBets.filter(
+        (item) => !(item?.matchMarketId === bet.matchMarketId) && item.matchId !== bet.matchId
+      );
+      const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
+        [{ ...bet, stake: minBet.toFixed(1), error: '' }, ...state.bets],
+        state.isCombo,
+        state.comboStake
+      );
+      state.potentialWin = winAmount;
+      state.totalWageredAmount = betAmount;
+      state.totalOdds = totalOdds;
+      const error = validateLimits(
+        {
+          betStake: minBet.toFixed(1),
+          oddValue: bet?.odds,
+          winAmount: new Decimal(minBet).times(Number(bet?.odds)).toFixed(9),
+        },
+        state.limits,
+        state.oddFormat
+      );
+      state.bets.push({ ...bet, stake: minBet.toFixed(1), error });
+      if (state.tabValue === 2) {
+        if (state.isCombo) {
+          state.tabValue = 1;
+        } else {
+          state.tabValue = 0;
+        }
+      }
+      if (state.bets.length === 2) {
+        state.tabValue = 1;
+        state.isCombo = true;
+      }
+      // commented for not opening chatbox on click on outcomes
+      if (!action?.payload?.isMobile) {
+        state.openChatbox = !!state.bets.length;
+      }
+    },
+    removeOddfromChatbox: (state, action) => {
+      // If payload indicates recent bet, remove from recentBets
+      if (action.payload?.isRecent) {
+        if (action.payload.index || action.payload.index === 0) {
+          state.recentBets.splice(action.payload.index, 1);
+        } else {
+          const recentIndex = state.recentBets.findIndex((item) => isBetEqual(item, action.payload.betDetails));
+          if (recentIndex !== -1) {
+            state.recentBets.splice(recentIndex, 1);
+          }
+        }
+      } else {
+        if (action.payload.index || action.payload.index === 0) {
+          state.bets.splice(action.payload.index, 1);
+        }
+        const betIndex = state.bets.findIndex((item) => isBetEqual(item, action.payload.betDetails));
+        if (betIndex !== -1) {
+          state.bets.splice(betIndex, 1);
+        }
+
+        // commented for not opening chatbox on click on outcomes
+        if (!action?.payload?.isMobile) {
+          state.openChatbox = !!state.bets.length;
+        }
+      }
+      const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
+        state.bets,
+        state.isCombo,
+        state.comboStake
+      );
+      if (state.tabValue === 2) {
+        if (state.isCombo) {
+          state.tabValue = 1;
+        } else {
+          state.tabValue = 0;
+        }
+      }
+      state.potentialWin = winAmount;
+      state.totalWageredAmount = betAmount;
+      state.totalOdds = totalOdds;
+    },
+    clearOdds: (state) => {
+      state.bets = initialState.bets;
+      state.potentialWin = initialState.potentialWin;
+      state.totalOdds = initialState.totalOdds;
+      state.comboStake = Number(state?.limits?.minBet || 0).toFixed(9);
+      state.totalWageredAmount = Number(state?.limits?.minBet || 0).toFixed(9);
+      state.error = initialState.error;
+      state.success = initialState.success;
+    },
+    clearRecentBets: (state) => {
+      state.recentBets = [];
+    },
+    setReuseClicked: (state, action) => {
+      state.reuseClicked = !!action.payload;
+    },
+    addStakeInBet: (state, action) => {
+      state.bets[action.payload.index].stake = action.payload?.stake;
+      // state.bets[ action.payload.index ].error = validateBetAmountStake(action.payload?.stake);
+      const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
+        state.bets,
+        state.isCombo,
+        state.comboStake
+      );
+      state.potentialWin = winAmount;
+      state.totalWageredAmount = betAmount;
+      state.totalOdds = totalOdds;
+      state.bets[action.payload.index].error = validateLimits(
+        {
+          betStake: action.payload?.stake,
+          oddValue: state.bets[action.payload.index]?.odds,
+          winAmount: new Decimal(Number(state.bets[action.payload.index]?.odds)).times(Number(action.payload?.stake)),
+        },
+        state.limits,
+        state.oddFormat
+      );
+    },
+    placeBetStart: (state) => {
+      state.loading = true;
+    },
+    placeBetSuccess: (state) => {
+      state.recentBets = state.bets;
+      state.bets = initialState.bets;
+      state.totalOdds = initialState.totalOdds;
+      state.potentialWin = initialState.potentialWin;
+      state.error = initialState.error;
+      state.stake = initialState.stake;
+      state.loading = false;
+      state.betPlacedSuccess = true;
+      state.betPlaced = true;
+      state.comboStake = Number(state?.limits?.minBet || 0).toFixed(9);
+      state.totalWageredAmount = Number(state?.limits?.minBet || 0).toFixed(9);
+    },
+    placeBetFailure: (state) => {
+      state.loading = false;
+    },
+    setBetType: (state, action) => {
+      state.isCombo = action.payload?.isCombo;
+      const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
+        state.bets,
+        state.isCombo,
+        state.comboStake
+      );
+      state.potentialWin = winAmount;
+      state.totalWageredAmount = betAmount;
+      state.totalOdds = totalOdds;
+      state.stakeError = validateLimits(
+        {
+          betStake: state.comboStake,
+          oddValue: null,
+          winAmount: state.potentialWin,
+        },
+        state.limits,
+        state.oddFormat
+      );
+      state.bets.forEach((bet) => {
+        const validationError = validateLimits(
+          {
+            betStake: null,
+            oddValue: bet?.odds,
+            winAmount: null,
+          },
+          state.limits,
+          state.oddFormat
+        );
+        if (validationError) {
+          state.stakeError = validationError;
+        }
+      });
+    },
+    setComboStake: (state, action) => {
+      state.comboStake = action.payload?.stake;
+      // state.stakeError = validateBetAmountStake(action.payload?.stake);
+      const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
+        state.bets,
+        state.isCombo,
+        state.comboStake
+      );
+      state.potentialWin = winAmount;
+      state.totalWageredAmount = betAmount || 0;
+      state.totalOdds = totalOdds;
+      state.stakeError = validateLimits(
+        {
+          betStake: action.payload?.stake,
+          oddValue: null,
+          winAmount: state.potentialWin,
+        },
+        state.limits,
+        state.oddFormat
+      );
+      state.bets.forEach((bet) => {
+        const validationError = validateLimits(
+          {
+            betStake: null,
+            oddValue: bet?.odds,
+            winAmount: null,
+          },
+          state.limits,
+          state.oddFormat
+        );
+        if (validationError) {
+          state.stakeError = validationError;
+        }
+      });
+    },
+    setBetPlaced: (state, action) => {
+      state.betPlaced = action.payload;
+    },
+    setOpenChatbox: (state, action) => {
+      state.openChatbox = action.payload;
+    },
+    setLimits: (state, action) => {
+      state.limits = action.payload?.limits;
+      state.comboStake = (Number(state.comboStake) || Number(state?.limits?.minBet || 0)).toFixed(9);
+      state.totalWageredAmount = (Number(state.comboStake) || Number(state?.limits?.minBet || 0)).toFixed(9);
+      state.stakeError = validateLimits(
+        {
+          betStake: state.comboStake,
+          oddValue: null,
+          winAmount: state.potentialWin,
+        },
+        state.limits,
+        state.oddFormat
+      );
+      state.bets = state.bets.map((bet) => {
+        const error = validateLimits(
+          {
+            betStake: bet.stake,
+            oddValue: bet?.odds,
+            winAmount: new Decimal(Number(bet?.odds)).times(Number(bet.stake)),
+          },
+          state.limits,
+          state.oddFormat
+        );
+        let stakeError = '';
+        stakeError = validateLimits(
+          {
+            betStake: null,
+            oddValue: bet?.odds,
+            winAmount: null,
+          },
+          state.limits,
+          state.oddFormat
+        );
+        if (stakeError) {
+          state.stakeError = stakeError;
+        }
+        return { ...bet, error };
+      });
+    },
+    updateBets: (state, action) => {
+      // try {
+      //   const { bets, betUpdated } = updateChatboxOdds(state.bets, action.payload.data);
+      //   if (betUpdated) {
+      //     state.bets = bets;
+      //   }
+      // } catch (error) {
+      //   console.log(error, 'error');
+      // }
+      const newOutcome = action.payload?.data || null;
+      const matchId = action.payload?.matchId || null;
+      for (let betIndex = 0; betIndex < state.bets.length; betIndex += 1) {
+        const bet = { ...state.bets[betIndex] };
+
+        if (matchId === bet?.matchId) {
+          bet.betStatus = action.payload?.betStatus;
+          bet.marketStatus = action.payload?.marketStatus;
+          state.bets[betIndex] = bet;
+          break;
+        }
+        if (
+          newOutcome &&
+          newOutcome.matchId === bet.matchId &&
+          // eslint-disable-next-line eqeqeq
+          newOutcome.matchMarketId == bet.matchMarketId &&
+          // eslint-disable-next-line eqeqeq
+          newOutcome.marketId == bet.marketId &&
+          Number(newOutcome.outcomeId) === Number(bet.outcomeId)
+          // newOutcome.providerOutcomeId === bet.providerOutcomeId &&
+          // newOutcome.specialBetValue === bet.specialBetValue
+        ) {
+          bet.odds = newOutcome?.odd;
+          bet.status = newOutcome?.active;
+          bet.betStatus = newOutcome?.betStatus;
+          bet.marketStatus = newOutcome?.marketStatus;
+          state.bets[betIndex] = bet;
+          const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
+            state.bets,
+            state.isCombo,
+            state.comboStake
+          );
+          state.potentialWin = winAmount;
+          state.totalWageredAmount = betAmount;
+          state.totalOdds = totalOdds;
+          break;
+        }
+      }
+    },
+    setQuickBet: (state, action) => {
+      state.quickBet = action.payload;
+      state.bets = initialState.bets;
+      state.potentialWin = initialState.potentialWin;
+      state.totalOdds = initialState.totalOdds;
+      state.totalWageredAmount = initialState.totalWageredAmount;
+      state.comboStake = initialState.comboStake;
+      state.error = initialState.error;
+      state.success = initialState.success;
+    },
+    setQuickBetAmount: (state, action) => {
+      if (state.quickBetAmount !== action.payload?.amount) {
+        state.quickBetAmount = action.payload?.amount;
+        state.applyBet = true;
+      }
+    },
+    setApplyBet: (state, action) => {
+      state.applyBetAmount = action.payload;
+      state.applyBet = initialState.applyBet;
+    },
+    placeQuickBetStart: (state, action) => {
+      const bet = action.payload.bet;
+      state.quickBetLoading = {
+        ...state.quickBetLoading,
+        [`${bet.sportId}^${bet.matchId}^${bet.matchMarketId}^${bet.outcomeId}`]: {
+          loading: true,
+          error: false,
+        },
+      };
+    },
+    placeQuickBetSuccess: (state, action) => {
+      const bet = action.payload.bet;
+      delete state.quickBetLoading[`${bet.sportId}^${bet.matchId}^${bet.matchMarketId}^${bet.outcomeId}`];
+    },
+    placeQuickBetFailure: (state, action) => {
+      const bet = action.payload?.bet;
+      state.quickBetLoading = {
+        ...state.quickBetLoading,
+        [`${bet.sportId}^${bet.matchId}^${bet.matchMarketId}^${bet.outcomeId}`]: {
+          loading: false,
+          error: true,
+        },
+      };
+    },
+    removeQuickBetLoadingState: (state, action) => {
+      delete state.quickBetLoading[action.payload?.loadingKey];
+    },
+    updateCurrencyAmount: (state, action) => {
+      const { displayInFiat, activeWallet, activeFiatWallet } = action.payload;
+      const { totalWageredAmount, potentialWin, comboStake, bets } = updateChatboxDataWithCurrency({
+        activeWallet,
+        activeFiatWallet,
+        displayInFiat,
+        totalWageredAmountState: state.totalWageredAmount,
+        potentialWinState: state.potentialWin,
+        comboStakeState: state.comboStake,
+        betsState: state.bets,
+        limitsState: state.limits,
+      });
+      state.totalWageredAmount = totalWageredAmount;
+      state.potentialWin = potentialWin;
+      state.comboStake = comboStake;
+      state.bets = bets;
+    },
+    setChatboxOddFormat: (state, action) => {
+      state.oddFormat = action.payload.oddFormat;
+    },
+    disableBets: (state) => {
+      state.bets = state.bets.map((bet) => ({ ...bet, status: false }));
+    },
+    setTabValue: (state, action) => {
+      state.tabValue = action.payload;
+    },
+    getBetInfoStart: (state) => {
+      state.currentBetInfoLoading = true;
+      state.currentBetInfo = [];
+    },
+    getBetInfoSuccess: (state, action) => {
+      state.currentBetInfoLoading = false;
+      state.currentBetInfo = action.payload?.betInfo || [];
+    },
+    getBetInfoFailure: (state) => {
+      state.currentBetInfoLoading = false;
+      state.currentBetInfo = [];
+    },
+    clearBetPlacedSuccess: (state, action) => {
+      state.betPlacedSuccess = action.payload;
+    },
+  },
+});
+
+export const {
+  addOddToChatbox,
+  removeOddfromChatbox,
+  clearOdds,
+  addStakeInBet,
+  placeBetStart,
+  placeBetSuccess,
+  placeBetFailure,
+  setBetType,
+  setComboStake,
+  setBetPlaced,
+  setOpenChatbox,
+  setLimits,
+  updateBets,
+  setQuickBet,
+  setQuickBetAmount,
+  setApplyBet,
+  placeQuickBetStart,
+  placeQuickBetSuccess,
+  placeQuickBetFailure,
+  removeQuickBetLoadingState,
+  updateCurrencyAmount,
+  setChatboxOddFormat,
+  disableBets,
+  setTabValue,
+  getBetInfoStart,
+  getBetInfoSuccess,
+  getBetInfoFailure,
+  clearBetPlacedSuccess,
+  clearRecentBets,
+  setReuseClicked,
+} = chatboxSlice.actions;
+
+export default chatboxSlice.reducer;

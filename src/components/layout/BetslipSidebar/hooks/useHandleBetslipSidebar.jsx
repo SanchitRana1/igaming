@@ -3,32 +3,32 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setPlayerUnseenMessage } from '../../../../redux-saga/chatbox/chatbox.redux';
+import { setPlayerUnseenMessage } from '../../../../redux-saga/betslip/betslip.redux';
 import useHelper from '../MessageBox/hooks/useHelper';
-import { verifyIfUserIsAllowedToChatStart } from '../../../../redux-saga/user/user.redux';
+import { verifyIfUserIsAllowedToBetslipStart } from '../../../../redux-saga/user/user.redux';
 import { setOpenBetSlip } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
-import { setIsChatBoxOpen, toggleBetslipSettings } from '../../../../redux-saga/UI/UI.redux';
+import { setIsBetslipSidebarOpen, toggleBetslipSettings } from '../../../../redux-saga/UI/UI.redux';
 
-const useHandleChatbox = () => {
+const useHandleBetslipSidebar = () => {
   const dispatch = useDispatch();
   const [value, setValue] = React.useState(0);
-  // const [isChatBoxOpen, setIsChatBoxOpened] = useState(false);
-  const isChatBoxOpen = useSelector((state) => state.UI.isChatBoxOpen);
-  const { newMessageByWS, unseenMsg } = useSelector((state) => state.chatbox);
+  // const [isBetslipSidebarOpen, setIsBetslipSidebarOpened] = useState(false);
+  const isBetslipSidebarOpen = useSelector((state) => state.UI.isBetslipSidebarOpen);
+  const { newMessageByWS, unseenMsg } = useSelector((state) => state.betslip);
   const { replaceMentionWithValue } = useHelper();
-  const { userData, canChat } = useSelector((state) => state.user);
+  const { userData, canBetslip } = useSelector((state) => state.user);
   const openBetslip = useSelector((state) => state.sportsbook.betslip.openBetslip);
   const prevMessageByWS = useRef(newMessageByWS);
 
   useEffect(() => {
     if (openBetslip) {
-      dispatch(setIsChatBoxOpen(true));
+      dispatch(setIsBetslipSidebarOpen(true));
       setValue(1);
     }
   }, [openBetslip]);
 
   useEffect(() => {
-    if (!isChatBoxOpen) {
+    if (!isBetslipSidebarOpen) {
       if (newMessageByWS?.message && prevMessageByWS.current !== newMessageByWS) {
         const isUserMentioned = replaceMentionWithValue(newMessageByWS?.message, true).includes(Number(userData?.id));
         if (isUserMentioned) {
@@ -40,19 +40,19 @@ const useHandleChatbox = () => {
   }, [newMessageByWS, dispatch, userData]);
 
   useEffect(() => {
-    if (isChatBoxOpen) {
+    if (isBetslipSidebarOpen) {
       dispatch(setPlayerUnseenMessage(0));
-      if (userData && (!canChat || !userData?.isChat)) {
-        dispatch(verifyIfUserIsAllowedToChatStart());
+      if (userData && (!canBetslip || !userData?.isBetslip)) {
+        dispatch(verifyIfUserIsAllowedToBetslipStart());
       }
     }
-  }, [isChatBoxOpen, dispatch]);
+  }, [isBetslipSidebarOpen, dispatch]);
 
-  const handleChatboxOpen = () => {
-    dispatch(setIsChatBoxOpen(!isChatBoxOpen));
+  const handleBetslipSidebarOpen = () => {
+    dispatch(setIsBetslipSidebarOpen(!isBetslipSidebarOpen));
   };
-  const handleChatboxClose = () => {
-    dispatch(setIsChatBoxOpen(false));
+  const handleBetslipSidebarClose = () => {
+    dispatch(setIsBetslipSidebarOpen(false));
     dispatch(setOpenBetSlip(false));
   };
 
@@ -65,14 +65,14 @@ const useHandleChatbox = () => {
   };
 
   return {
-    isChatBoxOpen,
+    isBetslipSidebarOpen,
     value,
-    handleChatboxOpen,
-    handleChatboxClose,
+    handleBetslipSidebarOpen,
+    handleBetslipSidebarClose,
     handleChange,
     handleSettingsModal,
     unseenMsg,
   };
 };
 
-export default useHandleChatbox;
+export default useHandleBetslipSidebar;
