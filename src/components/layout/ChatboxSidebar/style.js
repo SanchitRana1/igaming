@@ -128,8 +128,8 @@ const ChatboxWrapper = styled(Box)(({ theme }) => ({
       flexGrow: '1',
       overflowY: 'auto',
       zIndex: 0,
-      padding: theme.spacing(0, 0.75, 1, 0.75),
-      margin: `${theme.spacing(0)} auto`,
+      padding: theme.spacing(0, 0.75),
+      margin: `${theme.spacing(0.75)} auto`,
       position: 'relative',
       scrollbarWidth: 'none',
 
@@ -143,6 +143,128 @@ const ChatboxWrapper = styled(Box)(({ theme }) => ({
         flexDirection: 'column',
         gap: theme.spacing(0.75),
       },
+
+      '.chat-message-bubble': {
+        width: '100%',
+        backgroundColor: theme.palette.tertiary.main,
+        borderRadius: theme.spacing(0.5),
+        padding: theme.spacing(0.5, 0.625),
+
+        '.chat-message-box': {
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'flex-start',
+          flexDirection: 'column',
+          gap: theme.spacing(0.375),
+
+          '.user-box': {
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+
+            '.user-icon-box': {
+              width: theme.spacing(1.25),
+              minWidth: theme.spacing(1.25),
+              height: theme.spacing(1.25),
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+
+              img: {
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                objectPosition: 'center',
+              },
+            },
+
+            '.user-name-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 600,
+              lineHeight: 1.1,
+            },
+
+            '.reply-btn': {
+              width: `${theme.spacing(1.5)} !important`,
+              minWidth: `${theme.spacing(1.5)} !important`,
+              height: `${theme.spacing(1.5)} !important`,
+              opacity: 0,
+              pointerEvents: 'none',
+              padding: `${theme.spacing(0.25)} !important`,
+              marginLeft: 'auto !important',
+
+              svg: {
+                width: `${theme.spacing(0.875)} !important`,
+                height: `${theme.spacing(0.875)} !important`,
+              },
+            },
+          },
+
+          '.chat-message-text-box': {
+            width: '100%',
+
+            '.user-chat-message-box': {
+              width: '100%',
+              lineHeight: 1.1,
+
+              '.message-text, .mention-text': {
+                fontSize: theme.spacing(0.875),
+              },
+
+              '.message-text': {
+                color: theme.palette.brightGray.main,
+                fontWeight: 400,
+                display: 'inline',
+              },
+
+              '.mention-text': {
+                color: theme.palette.secondary.main,
+                fontWeight: 600,
+                display: 'inline',
+              },
+            },
+          },
+
+          '.reply-chat-message-box': {
+            width: '100%',
+            backgroundColor: theme.palette.oxfordBlue.main,
+            borderLeft: `2px solid ${theme.palette.primary.main}`,
+            borderRadius: theme.spacing(0.5),
+            padding: theme.spacing(0.5, 0.625),
+
+            '.reply-user-name-text, .reply-message-text': {
+              fontSize: theme.spacing(0.875),
+              lineHeight: 1.4,
+              display: 'block',
+            },
+
+            '.reply-user-name-text': {
+              color: theme.palette.spanishGray.main,
+              fontWeight: 600,
+            },
+
+            '.reply-message-text': {
+              color: theme.palette.platinum.main,
+              fontWeight: 400,
+            },
+          },
+        },
+
+        '&:hover': {
+          '.chat-message-box': {
+            '.user-box': {
+              '.reply-btn': {
+                opacity: 1,
+                pointerEvents: 'auto',
+              },
+            },
+          },
+        },
+      },
     },
 
     '.chatbox-footer': {
@@ -151,44 +273,29 @@ const ChatboxWrapper = styled(Box)(({ theme }) => ({
       borderTop: `1px solid ${theme.palette.policeBlue.main}`,
       padding: theme.spacing(1, 0.75),
 
-      '.bet-place-list-text-wrap': {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: theme.spacing(0.375),
-        marginBottom: theme.spacing(0.75),
+      '.custom-input-field-box': {
+        marginBottom: theme.spacing(0),
 
-        '.text-box': {
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: theme.spacing(0.375),
+        '.MuiFormControl-root.custom-text-field': {
+          '.MuiInputBase-root': {
+            alignItems: 'flex-end !important',
 
-          '.text-left': {
-            color: theme.palette.vistaBlue.main,
-            fontSize: theme.spacing(0.875),
-            fontWeight: 500,
-            lineHeight: 1.2,
-            textAlign: 'left',
-            display: 'block',
-          },
+            '.MuiInputBase-input': {
+              maxHeight: theme.spacing(6.25),
+            },
 
-          '.text-right': {
-            color: theme.palette.white.main,
-            fontSize: theme.spacing(0.875),
-            fontWeight: 600,
-            lineHeight: 1.2,
-            textAlign: 'right',
-            display: 'flex',
-            justifyContent: 'flex-end',
-            alignItems: 'center',
-            gap: theme.spacing(0.375),
+            '.MuiInputAdornment-root': {
+              paddingBottom: `${theme.spacing(0.5)} !important`,
+              paddingRight: `${theme.spacing(0.5)} !important`,
 
-            img: {
-              width: theme.spacing(1),
-              height: theme.spacing(1),
-              objectFit: 'contain',
-              objectPosition: 'center',
+              '.MuiButtonBase-root': {
+                borderRadius: `${theme.spacing(0.5)} !important`,
+                marginTop: 'auto !important',
+
+                svg: {
+                  fill: `${theme.palette.white.main} !important`,
+                },
+              },
             },
           },
         },

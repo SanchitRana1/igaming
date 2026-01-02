@@ -60,7 +60,6 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
         transition: '200ms all ease-in-out',
 
         '.MuiInputBase-input': {
-          height: 'unset !important',
           minHeight: theme.spacing(2.5),
           boxSizing: 'border-box',
           fontSize: 'inherit',
@@ -68,6 +67,10 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
           lineHeight: 'inherit',
           padding: theme.spacing(0.5, 0.75),
           transition: '200ms all ease-in-out',
+
+          '&:not(textarea)': {
+            height: 'unset !important',
+          },
 
           '&.MuiSelect-select': {
             display: 'flex',
