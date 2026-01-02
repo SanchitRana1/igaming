@@ -17,7 +17,7 @@ const FeatureCard = ({
     if (!link) return;
 
     if (link.startsWith('http')) {
-      window.open(link, '_blank'); // open new tab for external link
+      window.open(link, '_blank', 'nofollow noopener noreferrer'); // open new tab for external link
     } else {
       navigate(link);
     }

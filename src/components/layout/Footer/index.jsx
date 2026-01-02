@@ -49,7 +49,7 @@ const Footer = () => {
                       component="a"
                       href={social.href}
                       target={social.external ? '_blank' : '_self'}
-                      rel={social.external ? 'noopener noreferrer' : ''}
+                      rel={social.external ? 'nofollow noopener noreferrer' : ''}
                     >
                       {social.socialIcon}
                     </CustomButtonIcon>

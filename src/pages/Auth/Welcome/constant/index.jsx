@@ -39,7 +39,7 @@ const faqTextContent = {
       content: (
         <>
           $Betski is our platform token —{' '}
-          <a href="https://invest.betski.com" target="_blank" rel="noopener noreferrer">
+          <a href="https://invest.betski.com" target="_blank" rel="nofollow noopener noreferrer">
             buy it now here
           </a>
           , stake it to collect rewards and VIP perks, and remember: every wager you place boosts your slice of the next

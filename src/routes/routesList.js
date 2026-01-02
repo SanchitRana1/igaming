@@ -5,8 +5,8 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
 const VIP = lazy(() => import('@page/VIP'));
-const WeeklyRaces = lazy(() => import('@page/Races/WeeklyRaces'));
-const MonthlyRaces = lazy(() => import('@page/Races/MonthlyRaces'));
+// const WeeklyRaces = lazy(() => import('@page/Races/WeeklyRaces'));
+// const MonthlyRaces = lazy(() => import('@page/Races/MonthlyRaces'));
 
 const Profile = lazy(() => import('@page/Profile'));
 const Wallets = lazy(() => import('@page/Wallets'));
@@ -20,7 +20,7 @@ const PromotionsContent = lazy(() => import('@page/Promotions/components/Promoti
 
 // const Races = lazy(() => import('@page/Races'));
 const Notifications = lazy(() => import('@page/Notifications'));
-const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
+// const TwitchAuth = lazy(() => import('@page/TwitchAuth'));
 const Cms = lazy(() => import('@page/Cms'));
 // const SportBook = lazy(() => import('@page/Sportsbook/Home'));
 // const SportsbookMarkets = lazy(() => import('@page/Sportsbook/SportsbookMarkets'));
@@ -29,13 +29,13 @@ const VerifyEmail = lazy(() => import('@page/Auth/Signup/components/emailVerify'
 const ResetForgetPassword = lazy(() => import('@page/Auth/ForgetPassword/ResetForgetPassword'));
 const ViewAll = lazy(() => import('@page/ViewAll'));
 const ViewAllProviderGames = lazy(() => import('@page/ViewAllProviderGames'));
-const Referral = lazy(() => import('@page/Referrals'));
-const ResponsibleGambling = lazy(() => import('@page/ResponsibleGambling/index'));
+// const Referral = lazy(() => import('@page/Referrals'));
+// const ResponsibleGambling = lazy(() => import('@page/ResponsibleGambling/index'));
 const SingleEvent = lazy(() => import('../pages/Sportsbook/SingleEvent'));
 const SportsEvent = lazy(() => import('../pages/Sportsbook/SportsEvent'));
 const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
-const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
+// const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
 const Leaderboard = lazy(() => import('@page/Leaderboard'));
 const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 // || process.env.NODE_ENV;
@@ -44,7 +44,7 @@ const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 // const PromotionsPage = lazy(
 // 	() => import('pages/Promotions/components/PromotionsPage')
 // );
-const ComingSoonPage = lazy(() => import('@page/ComingSoon'));
+// const ComingSoonPage = lazy(() => import('@page/ComingSoon'));
 
 const routesList = [
   {
@@ -117,13 +117,13 @@ const routesList = [
     showHeader: true,
     showFooter: true,
   },
-  {
-    path: ROUTE_PATHS.COMINGSOON,
-    component: ComingSoonPage,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true,
-  },
+  // {
+  //   path: ROUTE_PATHS.COMINGSOON,
+  //   component: ComingSoonPage,
+  //   isPrivate: false,
+  //   showHeader: true,
+  //   showFooter: true,
+  // },
   {
     path: ROUTE_PATHS.CASINO_FAVOURITES,
     component: Favorites,
@@ -181,28 +181,28 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  {
-    path: ROUTE_PATHS.WEEKLYRACES,
-    component: WeeklyRaces,
-    // isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.MONTHLYRACE,
-    component: MonthlyRaces,
-    // isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: ROUTE_PATHS.WEEKLYRACES,
+  //   component: WeeklyRaces,
+  //   // isPrivate: true,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
+  // {
+  //   path: ROUTE_PATHS.MONTHLYRACE,
+  //   component: MonthlyRaces,
+  //   // isPrivate: true,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
 
-  {
-    path: ROUTE_PATHS.REGISTER,
-    component: CasinoHome,
-    // isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: ROUTE_PATHS.REGISTER,
+  //   component: CasinoHome,
+  //   // isPrivate: true,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
   {
     path: ROUTE_PATHS.VERIFY_EMAIL,
     component: VerifyEmail,
@@ -224,13 +224,13 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  {
-    path: ROUTE_PATHS.TWITCH,
-    component: TwitchAuth,
-    isPrivate: false,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: ROUTE_PATHS.TWITCH,
+  //   component: TwitchAuth,
+  //   isPrivate: false,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
   // commented_sports
   ...(environment !== 'production'
     ? [
@@ -284,13 +284,13 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  {
-    path: SPORT_ROUTES.MY_BETS,
-    component: MyBets,
-    isPrivate: false,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: SPORT_ROUTES.MY_BETS,
+  //   component: MyBets,
+  //   isPrivate: false,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
   {
     path: SPORT_ROUTES.LIVE,
     component: LiveEvent,
@@ -298,41 +298,41 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  {
-    path: SPORT_ROUTES.LIVE,
-    component: SportBookHome,
-    isPrivate: false,
-    showHeader: false,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.CASINO_VIEW_ALL,
-    component: ViewAll,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.CASINO_VIEW_ALL,
-    component: ViewAll,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: false,
-  },
-  {
-    path: ROUTE_PATHS.REFERRALS,
-    component: Referral,
-    isPrivate: true,
-    showHeader: true,
-    showFooter: true,
-  },
-  {
-    path: ROUTE_PATHS.RESPONSIBLE_GAMBLING,
-    component: ResponsibleGambling,
-    isPrivate: true,
-    showHeader: true,
-    showFooter: true,
-  },
+  // {
+  //   path: SPORT_ROUTES.LIVE,
+  //   component: SportBookHome,
+  //   isPrivate: false,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
+  // {
+  //   path: ROUTE_PATHS.CASINO_VIEW_ALL,
+  //   component: ViewAll,
+  //   isPrivate: false,
+  //   showHeader: true,
+  //   showFooter: false,
+  // },
+  // {
+  //   path: ROUTE_PATHS.CASINO_VIEW_ALL,
+  //   component: ViewAll,
+  //   isPrivate: false,
+  //   showHeader: true,
+  //   showFooter: false,
+  // },
+  // {
+  //   path: ROUTE_PATHS.REFERRALS,
+  //   component: Referral,
+  //   isPrivate: true,
+  //   showHeader: true,
+  //   showFooter: true,
+  // },
+  // {
+  //   path: ROUTE_PATHS.RESPONSIBLE_GAMBLING,
+  //   component: ResponsibleGambling,
+  //   isPrivate: true,
+  //   showHeader: true,
+  //   showFooter: true,
+  // },
   {
     path: ROUTE_PATHS.LEADERBOARD,
     component: Leaderboard,
@@ -365,12 +365,12 @@ export const accountRoutes = [
     showFooter: false,
   },
 
-  {
-    path: ROUTE_PATHS.SETTINGS,
-    isPrivate: true,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: ROUTE_PATHS.SETTINGS,
+  //   isPrivate: true,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
 ];
 
 export default routesList;
