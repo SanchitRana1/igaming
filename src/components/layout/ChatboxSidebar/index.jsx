@@ -2,10 +2,13 @@
 import React, { useEffect } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 // import { useTranslation } from 'react-i18next';
-import CloseXIcon from '../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
-import ChatboxWrapper from './style';
+import ChatMessageBubbles from './components/ChatMessageBubbles';
+import ChatInputField from './components/ChatInputField';
+import CloseXIcon from '../../../assets/icons/Close-X';
 import ChatIcon from '../../../assets/icons/Chat';
+import chatMessages from './constant';
+import ChatboxWrapper from './style';
 
 const ChatboxSidebar = ({ isChatboxSidebarOpen, handleChatboxSidebarClose }) => {
   // const { t } = useTranslation();
@@ -25,6 +28,16 @@ const ChatboxSidebar = ({ isChatboxSidebarOpen, handleChatboxSidebarClose }) => 
     };
   }, [isMobile, isChatboxSidebarOpen]);
 
+  const [message, setMessage] = React.useState('');
+  const handleSendMessage = (msg) => {
+    console.log('Message sent:', msg);
+    setMessage('');
+  };
+
+  const handleReplyClick = (messageReply) => {
+    console.log('Reply clicked for:', messageReply);
+  };
+
   return (
     <ChatboxWrapper theme={theme} className={`chatbox-section ${isChatboxSidebarOpen ? 'chatbox-open' : ''}`}>
       <Box className="chatbox-wrap">
@@ -32,7 +45,7 @@ const ChatboxSidebar = ({ isChatboxSidebarOpen, handleChatboxSidebarClose }) => 
           <Box className="header-text-box">
             <ChatIcon />
             <Typography variant="h6" className="header-text">
-              Chatbox
+              Chat
             </Typography>
           </Box>
 
@@ -44,10 +57,25 @@ const ChatboxSidebar = ({ isChatboxSidebarOpen, handleChatboxSidebarClose }) => 
         </Box>
 
         <Box className="chatbox-body">
-          <Box className="chatbox-body-inner">chatbox-body</Box>
+          <Box className="chatbox-body-inner">
+            {chatMessages.map((item, index) => (
+              <ChatMessageBubbles
+                key={index}
+                userNameText={item.userNameText}
+                userIcon={item.userIcon}
+                userMessageText={item.userMessageText}
+                mentionText={item.mention}
+                replyUserNameText={item.replyUserNameText}
+                replyMessageText={item.replyMessageText}
+                onReplyClick={() => handleReplyClick(item)}
+              />
+            ))}
+          </Box>
         </Box>
 
-        <Box className="chatbox-footer">chatbox-footer</Box>
+        <Box className="chatbox-footer">
+          <ChatInputField value={message} onChange={(e) => setMessage(e.target.value)} onSend={handleSendMessage} />
+        </Box>
       </Box>
     </ChatboxWrapper>
   );
