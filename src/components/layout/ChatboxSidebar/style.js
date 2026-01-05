@@ -129,7 +129,7 @@ const ChatboxWrapper = styled(Box)(({ theme }) => ({
       overflowY: 'auto',
       zIndex: 0,
       padding: theme.spacing(0, 0.75),
-      margin: `${theme.spacing(0.75)} auto`,
+      margin: `${theme.spacing(0)} auto ${theme.spacing(0.75)}`,
       position: 'relative',
       scrollbarWidth: 'none',
 
@@ -142,6 +142,7 @@ const ChatboxWrapper = styled(Box)(({ theme }) => ({
         alignItems: 'flex-start',
         flexDirection: 'column',
         gap: theme.spacing(0.75),
+        position: 'relative',
       },
 
       '.chat-message-bubble': {
@@ -231,7 +232,7 @@ const ChatboxWrapper = styled(Box)(({ theme }) => ({
 
           '.reply-chat-message-box': {
             width: '100%',
-            backgroundColor: theme.palette.oxfordBlue.main,
+            backgroundColor: theme.palette.cetaceanBlue.main,
             borderLeft: `2px solid ${theme.palette.primary.main}`,
             borderRadius: theme.spacing(0.5),
             padding: theme.spacing(0.5, 0.625),

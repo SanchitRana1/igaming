@@ -26,6 +26,7 @@ const ResetForgetPassword = () => {
       onClose={handleClose}
       open={openModel?.isResetForgetPassword}
       fullWidth
+      maxWidth="xs"
       dialogTitleContent={
         <Typography variant="h1" className="dialog-title-text">
           {t('resetPassword')}
