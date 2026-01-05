@@ -5,8 +5,11 @@ import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import ChatMessageBubbles from './components/ChatMessageBubbles';
 import ChatInputField from './components/ChatInputField';
+import LiveRain from './components/LiveRain/LiveRain';
 import CloseXIcon from '../../../assets/icons/Close-X';
 import ChatIcon from '../../../assets/icons/Chat';
+import TipInformation from './components/TipInformation/TipInformation';
+import TipDistribution from './components/TipDistribution/TipDistribution';
 import chatMessages from './constant';
 import ChatboxWrapper from './style';
 
@@ -56,6 +59,8 @@ const ChatboxSidebar = ({ isChatboxSidebarOpen, handleChatboxSidebarClose }) => 
           </Box>
         </Box>
 
+        <LiveRain />
+
         <Box className="chatbox-body">
           <Box className="chatbox-body-inner">
             {chatMessages.map((item, index) => (
@@ -70,6 +75,9 @@ const ChatboxSidebar = ({ isChatboxSidebarOpen, handleChatboxSidebarClose }) => 
                 onReplyClick={() => handleReplyClick(item)}
               />
             ))}
+
+            <TipDistribution />
+            <TipInformation />
           </Box>
         </Box>
 

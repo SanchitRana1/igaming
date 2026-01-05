@@ -115,10 +115,10 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
   },
 
-  // Danger BUTTON START
+  // DANGER BUTTON START
   '&.danger-btn': {
     '--danger-btn-text': `${theme.palette.white.main} !important`,
-    backgroundColor: `${theme.palette.error.dark} !important`,
+    backgroundColor: `${theme.palette.danger.dark} !important`,
     color: 'var(--danger-btn-text) !important',
 
     svg: {
@@ -126,7 +126,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
 
     '&:hover': {
-      backgroundColor: `${theme.palette.error.main} !important`,
+      backgroundColor: `${theme.palette.danger.main} !important`,
     },
   },
 
