@@ -3,6 +3,16 @@ import { Box, styled } from '@mui/material';
 const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
   margin: theme.spacing(3.75, 0),
 
+  '.vip-svg-img': {
+    width: 'var(--rank-icon-width)',
+    height: 'var(--rank-icon-width)',
+    objectFit: 'contain',
+    imageRendering: '-webkit-optimize-contrast',
+    transform: 'translateZ(0)',
+    backfaceVisibility: 'hidden',
+    touchAction: 'manipulation',
+  },
+
   '.currency-rank-box': {
     backgroundColor: theme.palette.tertiary.main,
     borderRadius: theme.spacing(0.5),

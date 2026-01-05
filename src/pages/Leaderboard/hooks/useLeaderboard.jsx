@@ -182,8 +182,9 @@ const useLeaderboard = ({ leaderboardData }) => {
             <Box className="game-cell" display="flex" gap={1}>
               <Box className="img-box">
                 {el?.mapTo === 'user' && !player?.profile_image ? (
-                  player?.profile_image || player?.vip_image_url ? (
+                  player?.vip_image_url ? (
                     <img
+                      className="vip-svg-img"
                       src={el?.mapTo === 'user' && player?.vip_image_url}
                       alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
                     />
