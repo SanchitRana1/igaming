@@ -1149,6 +1149,9 @@ const es = {
   VipTransferBonus: 'Bono de transferencia VIP',
 
   commissionRate: 'Tasa de comisión',
+  endedOn: 'Finalizó el {{date}}',
+  startsOn: 'Comienza el {{date}}',
+  endsOn: 'Finaliza el {{date}}',
 };
 
 export default es;

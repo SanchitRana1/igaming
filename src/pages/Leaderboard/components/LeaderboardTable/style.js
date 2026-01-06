@@ -8,7 +8,7 @@ const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
     height: 'var(--rank-icon-width)',
     objectFit: 'contain',
     imageRendering: '-webkit-optimize-contrast',
-    transform: 'translateZ(0)',
+    transform: 'none',
     backfaceVisibility: 'hidden',
     touchAction: 'manipulation',
   },
@@ -112,6 +112,16 @@ const LeaderboardTableWrapper = styled(Box)(({ theme }) => ({
                 height: 'var(--rank-icon-width)',
               },
             },
+            // '.img-box': {
+            //   backgroundColor: 'transparent',
+            //   display: 'flex',
+            //   alignItems: 'center',
+            //   justifyContent: 'center',
+
+            //   '& img, & svg, & object': {
+            //     backgroundColor: 'transparent !important',
+            //   },
+            // },
           },
         },
       },

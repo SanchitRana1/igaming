@@ -237,7 +237,7 @@ const GameContainer = () => {
     }
     return true;
   };
-  console.log({ BetskiOriginalGames, nowPlayingGame, demoProvider, categoriesGames });
+
   useEffect(() => {
     if (userInfo?.Wallet?.limit?.daily_bet_limit > userInfo?.Wallet?.limit?.total_todays_place_bet) {
       openErrorToaster({ message: t('todaysBetLimitExceeded') });
