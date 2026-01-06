@@ -56,7 +56,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
       if (isInitialRequest && tournamentLoading?.[tournamentId]) {
         return;
       }
-      const payload = { tournamentId };
+      const payload = { tournamentId, isMatch: true };
       if (tab === 2) payload.isMatch = false;
       if (selectedMarketView) payload.marketId = selectedMarketView;
       if (page) payload.page = page;

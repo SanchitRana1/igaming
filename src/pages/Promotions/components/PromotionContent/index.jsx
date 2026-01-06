@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 // import dayjs from 'dayjs';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
+import { useTranslation } from 'react-i18next';
 import usePromotionsContent from '../../hooks/usePromotionsContent';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import ArrowLeftIcon from '../../../../assets/icons/Arrow-Left';
@@ -28,6 +29,7 @@ const PromotionContent = () => {
     return groupContentByHeadings(contentBlocks);
   }, [promotionsContent?.content]);
 
+  const { t } = useTranslation();
   //   const formatTerms = (termsString) => {
   //   if (!termsString) return [];
   //   return termsString
@@ -39,8 +41,8 @@ const PromotionContent = () => {
   const terms = [
     {
       id: promotionsContent?.id,
-      title: 'Terms and Conditions',
-      content: promotionsContent?.termsAndConditions || 'Terms & Conditions',
+      title: t('termsAndConditions'),
+      content: promotionsContent?.termsAndConditions || t('termsAndConditions'),
     },
   ];
 
@@ -52,16 +54,25 @@ const PromotionContent = () => {
 
     if (now.isBefore(start)) {
       // Event not started yet
-      return `Starts on ${formattedDate(promotionsContent?.startDate)}`;
+      // return `Starts on ${formattedDate(promotionsContent?.startDate)}`;
+      return t('startsOn', {
+        date: formattedDate(promotionsContent?.startDate),
+      });
     }
 
     if (now.isAfter(end)) {
       // Event already ended
-      return `Ended on ${formattedDate(promotionsContent?.endDate)}`;
+      // return `Ended on ${formattedDate(promotionsContent?.endDate)}`;
+      return t('endedOn', {
+        date: formattedDate(promotionsContent?.endDate),
+      });
     }
 
     // Event ongoing
-    return `Ends ${formattedDate(promotionsContent?.endDate)}`;
+    // return `Ends ${formattedDate(promotionsContent?.endDate)}`;
+    return t('endsOn', {
+      date: formattedDate(promotionsContent?.endDate),
+    });
   };
 
   const renderDynamicContent = () => {
@@ -115,7 +126,7 @@ const PromotionContent = () => {
                   <CustomBreadcrumbs
                     maxItems={3}
                     items={[
-                      { label: 'Promotions', href: '/promotions' },
+                      { label: t('promotions'), href: '/promotions' },
                       { label: promotionsContent?.name, href: `/${promotionsContent?.slug}` },
                     ]}
                   />

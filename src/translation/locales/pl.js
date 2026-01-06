@@ -1144,6 +1144,9 @@ const pl = {
   VipTransferBonus: 'Bonus za transfer VIP',
 
   commissionRate: 'Stawka prowizji',
+  endedOn: 'Zakończono dnia {{date}}',
+  startsOn: 'Rozpoczyna się dnia {{date}}',
+  endsOn: 'Kończy się dnia {{date}}',
 };
 
 export default pl;

@@ -83,7 +83,7 @@ const SportEvent = () => {
 
   const handleTournaments = useCallback(
     (id) => {
-      const payload = { tournamentId: id };
+      const payload = { tournamentId: id, isMatch: true };
       if (selectedCategory === 2) {
         payload.isMatch = false;
       }
@@ -111,7 +111,7 @@ const SportEvent = () => {
       return;
     }
 
-    const payload = { tournamentId };
+    const payload = { tournamentId, isMatch: true };
     if (selectedCategory === 2) {
       payload.isMatch = false;
     }

@@ -1141,6 +1141,9 @@ const en = {
   privateProfileDescription: 'When enabled, only you can see your profile details and activity.',
 
   commissionRate: 'Commission Rate',
+  endedOn: 'Ended on {{date}}',
+  startsOn: 'Starts on {{date}}',
+  endsOn: 'Ends {{date}}',
 };
 
 export default en;
