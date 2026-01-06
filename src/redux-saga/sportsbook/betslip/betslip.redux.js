@@ -1,4 +1,7 @@
-import { createSlice, current } from '@reduxjs/toolkit';
+import {
+  createSlice,
+  // current
+} from '@reduxjs/toolkit';
 import Decimal from 'decimal.js-light';
 import { ODDS_FORMAT } from '@utils/constants';
 import {
@@ -51,11 +54,11 @@ const betslipSlice = createSlice({
     addOddToBetslip: (state, action) => {
       state.betPlaced = false;
       const bet = action.payload.betDetails;
-      const tempBets = current(state).bets;
+      // const tempBets = current(state).bets;
       const minBet = Number(state?.limits?.minBet || 0);
-      state.bets = tempBets.filter(
-        (item) => !(item?.matchMarketId === bet.matchMarketId) && item.matchId !== bet.matchId
-      );
+      // state.bets = tempBets.filter(
+      //   (item) => !(item?.matchMarketId === bet.matchMarketId) && item.matchId !== bet.matchId
+      // );
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
         [{ ...bet, stake: minBet.toFixed(1), error: '' }, ...state.bets],
         state.isCombo,

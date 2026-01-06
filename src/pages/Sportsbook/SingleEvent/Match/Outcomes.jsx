@@ -28,6 +28,11 @@ const Outcomes = ({
   hasScore,
   hasTotal,
   hasSelect,
+  isSameGameMulti,
+  sameGameSelections,
+  onSameGameToggle,
+  isCbOddsLoading,
+  availableSelectionMap,
 }) => {
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
@@ -330,6 +335,11 @@ const Outcomes = ({
                   outcomeslength={filteredOutcomes.length}
                   providerMatchId={providerMatchId}
                   gridView={gridView}
+                  isSameGameMulti={isSameGameMulti}
+                  sameGameSelections={sameGameSelections}
+                  onSameGameToggle={onSameGameToggle}
+                  isCbOddsLoading={isCbOddsLoading}
+                  availableSelectionMap={availableSelectionMap}
                 />
               ))
             : Array.from({ length: 2 }).map((_, i) => (
@@ -351,6 +361,11 @@ const Outcomes = ({
                   outcomeslength={filteredOutcomes.length}
                   providerMatchId={providerMatchId}
                   gridView={gridView}
+                  isSameGameMulti={isSameGameMulti}
+                  sameGameSelections={sameGameSelections}
+                  onSameGameToggle={onSameGameToggle}
+                  isCbOddsLoading={isCbOddsLoading}
+                  availableSelectionMap={availableSelectionMap}
                 />
               ))
             : Array.from({ length: 2 }).map((_, i) => (

@@ -817,6 +817,9 @@ const pl = {
     betExists: 'Ten zakład jest już na Twoim kuponie',
     addBetButton: 'Dodaj 1 zakład do mojego kuponu',
     viewMore: 'Zobacz więcej',
+    noSelections: 'Brak wybranych pozycji.',
+    clearAll: 'Wyczyść wszystko',
+    addBet: 'Dodaj zakład',
   },
   betsDetails: {
     multiple: 'Wielokrotny',

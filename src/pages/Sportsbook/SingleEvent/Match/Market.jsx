@@ -5,7 +5,21 @@ import Outcomes from './Outcomes';
 import { checkIs2Column, formatMarket, formatMarketName, getParsedJson } from '../../../../helpers/sportsBookHelper';
 import i18n from '../../../../translation';
 
-const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails, gridView, sliderView, selectView }) => {
+const Market = ({
+  market,
+  isLive,
+  betStatus,
+  providerMatchId,
+  matchDetails,
+  gridView,
+  sliderView,
+  selectView,
+  isSameGameMulti,
+  sameGameSelections,
+  onSameGameToggle,
+  isCbOddsLoading,
+  availableSelectionMap,
+}) => {
   const formattedMarkets = formatMarket(market);
 
   return formattedMarkets.map((mrkt, index) => {
@@ -87,6 +101,10 @@ const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails, grid
               gridView={gridView}
               sliderView={sliderView}
               selectView={selectView}
+              isSameGameMulti={isSameGameMulti}
+              sameGameSelections={sameGameSelections}
+              onSameGameToggle={onSameGameToggle}
+              isCbOddsLoading={isCbOddsLoading}
             />
           </Box>
         </Box>
@@ -106,6 +124,11 @@ const Market = ({ market, isLive, betStatus, providerMatchId, matchDetails, grid
         specifier={specifier}
         index={index}
         providerMatchId={providerMatchId}
+        isSameGameMulti={isSameGameMulti}
+        sameGameSelections={sameGameSelections}
+        onSameGameToggle={onSameGameToggle}
+        isCbOddsLoading={isCbOddsLoading}
+        availableSelectionMap={availableSelectionMap}
       />
     );
   });

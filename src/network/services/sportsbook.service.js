@@ -84,6 +84,14 @@ export const placeBetService = (data) =>
     },
   });
 
+export const getCbOddsService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/sport-book/cb-odds', data, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+
 export const singleEventService = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/sport-book/single-event', data, {
     server: microServices.SERVICE_URL_1,

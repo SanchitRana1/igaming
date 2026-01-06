@@ -9,8 +9,16 @@ import {
   getSingleEventMarketFailure,
   selectMarketCategory,
   loadMoreMarketsStart,
+  getCbOddsStart,
+  getCbOddsSuccess,
+  getCbOddsFailure,
 } from './singleEvent.redux';
-import { getEventMarketService, singleEventService } from '../../../network/services/sportsbook.service';
+import {
+  getCbOddsService,
+  getEventMarketService,
+  singleEventService,
+} from '../../../network/services/sportsbook.service';
+import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 // import { compareInString } from '../../../helpers/helper';
 import { marketTransformer } from '../../../helpers/sportsbook-redux-saga-helper';
 
@@ -18,6 +26,7 @@ function* singleEventWatcher() {
   yield takeLatest(getSingleEventStart.type, singleEventWorker);
   yield takeLatest(getSingleEventMarketStart.type, singleEventMarketWorker);
   yield takeLatest(loadMoreMarketsStart.type, singleEventMarketWorker);
+  yield takeLatest(getCbOddsStart.type, cbOddsWorker);
 }
 
 function* singleEventWorker(action) {
@@ -65,6 +74,16 @@ function* singleEventMarketWorker(action) {
     // console.log(error, 'error');
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(getSingleEventMarketFailure());
+  }
+}
+
+function* cbOddsWorker(action) {
+  try {
+    const resp = yield getCbOddsService(action.payload);
+    yield put(getCbOddsSuccess(resp?.data || resp || null));
+  } catch (error) {
+    openErrorToaster({ message: error?.errorMsg || error?.message || 'Unable to fetch custom bet odds.' });
+    yield put(getCbOddsFailure());
   }
 }
 

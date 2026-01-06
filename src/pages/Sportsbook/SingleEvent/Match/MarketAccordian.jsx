@@ -21,6 +21,11 @@ const MarketAccordian = ({
   specifier,
   index,
   providerMatchId,
+  isSameGameMulti,
+  sameGameSelections,
+  onSameGameToggle,
+  isCbOddsLoading,
+  availableSelectionMap,
 }) => {
   // const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
   const formattedOutcomes = getFormattedOutcomes(market.outcome, is2Column, true, specifier);
@@ -146,6 +151,11 @@ const MarketAccordian = ({
             hasScore={hasScore}
             hasTotal={hasTotal}
             hasSelect={hasSelect}
+            isSameGameMulti={isSameGameMulti}
+            sameGameSelections={sameGameSelections}
+            onSameGameToggle={onSameGameToggle}
+            isCbOddsLoading={isCbOddsLoading}
+            availableSelectionMap={availableSelectionMap}
           />
         }
       />
@@ -170,6 +180,11 @@ const MarketAccordian = ({
           gridView={gridView}
           sliderView={sliderView}
           selectView={selectView}
+          isSameGameMulti={isSameGameMulti}
+          sameGameSelections={sameGameSelections}
+          onSameGameToggle={onSameGameToggle}
+          isCbOddsLoading={isCbOddsLoading}
+          availableSelectionMap={availableSelectionMap}
         />
       }
     />

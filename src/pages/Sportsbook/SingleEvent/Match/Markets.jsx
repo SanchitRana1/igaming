@@ -1,14 +1,22 @@
 /* eslint-disable react-refresh/only-export-components */
-import React from 'react';
-import { Box, CircularProgress } from '@mui/material';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Box, CircularProgress, Divider, Typography } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Market from './Market';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
-import { getParsedJson } from '../../../../helpers/sportsBookHelper';
+import { getEventTeams, getParsedJson } from '../../../../helpers/sportsBookHelper';
+import {
+  addOddToBetslip,
+  clearOdds,
+  setBetType,
+  setOpenBetSlip,
+  setTabValue,
+} from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import { getCbOddsStart, resetCbOdds } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 
 const Markets = ({
   betStatus,
@@ -22,8 +30,12 @@ const Markets = ({
   categoryName,
 }) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
+  const betslipBets = useSelector((state) => state?.sportsbook?.betslip?.bets || []);
+  const cbOdds = useSelector((state) => state?.sportsbook?.singleEvent?.cbOdds);
+  const cbOddsLoading = useSelector((state) => state?.sportsbook?.singleEvent?.cbOddsLoading);
 
   /** ------------------------------------------------------
    *  TEAM → PLAYER → MARKETS (TEAM FROM OUTCOME)
@@ -74,6 +86,188 @@ const Markets = ({
   /** ------------------------------------------------------
    *  Market Renderer
    * ------------------------------------------------------ */
+  // Temporary feature flag until backend sends `customBet`; flip to false to disable locally
+  const customBetFeatureFlag = true;
+  const isSameGameMultiCategory = categoryName?.toLowerCase() === 'same game multi';
+  // Allow custom-bet multi-leg only inside the SGM category
+  const isCustomBetEnabled = (customBetFeatureFlag || Boolean(matchDetails?.customBet)) && isSameGameMultiCategory;
+  // Only the SGM category should use SGM interaction mode
+  const isSameGameMulti = isSameGameMultiCategory;
+
+  const [sameGameSelections, setSameGameSelections] = useState([]);
+  const [availableSelectionMap, setAvailableSelectionMap] = useState(null);
+
+  const buildAvailabilityMap = (availableSelectionMarkets = []) => {
+    if (!Array.isArray(availableSelectionMarkets) || !availableSelectionMarkets.length) return null;
+
+    const map = {};
+
+    availableSelectionMarkets.forEach((item) => {
+      const providerMarketId = item?.providerMarketId;
+      const specifiers = item?.specifiers || '';
+      if (!providerMarketId) return;
+
+      const key = `${providerMarketId}__${specifiers}`;
+      const outcomeIds = Array.isArray(item?.outcomes) ? item.outcomes : [];
+
+      outcomeIds.forEach((o) => {
+        const outId = o?.providerOutcomeId ?? o?.provier_outcome_id;
+        if (outId === undefined || outId === null) return;
+        if (!map[key]) map[key] = new Map();
+        map[key].set(String(outId), { conflict: Boolean(o?.conflict) });
+      });
+    });
+
+    return map;
+  };
+
+  const triggerCbOdds = (selections = []) => {
+    if (!selections.length) {
+      dispatch(resetCbOdds());
+      setAvailableSelectionMap(null);
+      return;
+    }
+
+    const bets = selections
+      .map((sel) => {
+        const matchId = sel?.matchId || matchDetails?.matchId;
+        if (!matchId || !sel?.matchMarketId || !sel?.outcomeId || !sel?.odd) return null;
+
+        return {
+          matchId: String(matchId),
+          matchMarketId: sel.matchMarketId,
+          outcomeId: sel.outcomeId,
+          odd: String(sel.odd),
+        };
+      })
+      .filter(Boolean);
+
+    if (!bets.length) {
+      dispatch(resetCbOdds());
+      setAvailableSelectionMap(null);
+      return;
+    }
+
+    dispatch(getCbOddsStart({ bets }));
+  };
+
+  useEffect(() => {
+    if (!cbOdds) {
+      setAvailableSelectionMap(null);
+      return;
+    }
+
+    const availability = cbOdds?.availableSelectionMarkets || cbOdds?.data?.availableSelectionMarkets;
+    setAvailableSelectionMap(buildAvailabilityMap(availability));
+  }, [cbOdds]);
+
+  const totalSgmOdds = useMemo(() => {
+    const oddsValue = cbOdds?.odds ?? cbOdds?.data?.odds;
+    if (oddsValue) return Number(oddsValue);
+    if (!sameGameSelections.length) return 0;
+    return sameGameSelections.reduce((acc, sel) => acc * Number(sel?.odd || 1), 1);
+  }, [cbOdds, sameGameSelections]);
+
+  const addCustomBetToBetslip = () => {
+    if (!sameGameSelections.length) return;
+
+    const { homeTeam, awayTeam, homeTeamName, awayTeamName } = getEventTeams(matchDetails?.teams);
+    const primarySel = sameGameSelections[0];
+    const combinedOdds = cbOdds?.odds ?? cbOdds?.data?.odds ?? totalSgmOdds ?? primarySel?.odd;
+    const combinedProbability =
+      cbOdds?.probablity ?? cbOdds?.probability ?? cbOdds?.data?.probablity ?? cbOdds?.data?.probability;
+
+    const sgmBets = betslipBets.filter((b) => b.isSameGameMulti);
+    const nonSgmBets = betslipBets.filter((b) => !b.isSameGameMulti);
+    dispatch(clearOdds());
+    sgmBets.forEach((bet) => dispatch(addOddToBetslip({ betDetails: bet })));
+    nonSgmBets.forEach((bet) => dispatch(addOddToBetslip({ betDetails: bet })));
+
+    const cbLegs = sameGameSelections.map((sel) => ({
+      matchMarketId: sel?.matchMarketId,
+      outcomeId: sel?.outcomeId,
+      marketName: sel?.marketName,
+      outcomeName: sel?.outcomeName,
+      odd: sel?.odd,
+    }));
+
+    dispatch(
+      addOddToBetslip({
+        betDetails: {
+          countryId: matchDetails?.countryId || matchDetails?.country?.countryId,
+          sportId: matchDetails?.sportId,
+          feedProvider: 1,
+          outcomeType: 'Custom Bet',
+          specialBetValue: primarySel?.outcome?.specialBetValue,
+          tournamentId: matchDetails?.tournamentId,
+          odds: combinedOdds,
+          cbProbability: combinedProbability,
+          providerOutcomeId: primarySel?.outcome?.providerOutcomeId,
+          marketId: primarySel?.market?.matchMarket?.marketId,
+          matchId: matchDetails?.matchId,
+          matchMarketId: primarySel?.matchMarketId,
+          matchMarketIds: sameGameSelections.map((s) => s.matchMarketId),
+          homeTeamId: homeTeam?.team?.teamId,
+          awayTeamId: awayTeam?.team?.teamId,
+          homeTeam: homeTeamName,
+          awayTeam: awayTeamName,
+          outcomeId: primarySel?.outcomeId,
+          marketName: primarySel?.marketName || 'Custom Bet',
+          isLive,
+          providerMatchId,
+          matchTime: matchDetails?.matchDate,
+          status: true,
+          betStatus,
+          marketStatus: primarySel?.market?.status,
+          messageNumber: primarySel?.outcome?.messageNumber,
+          providerMarketId: primarySel?.market?.matchMarket?.providerMarketId,
+          isSameGameMulti: true,
+          cbLegs,
+        },
+      })
+    );
+
+    dispatch(setBetType({ isCombo: false }));
+    dispatch(setTabValue(0));
+    dispatch(setOpenBetSlip(true));
+  };
+
+  const handleToggleSameGameSelection = (sel) => {
+    if (cbOddsLoading) return; // prevent multiple selections while CB odds request is in-flight
+    if (!isSameGameMultiCategory) return;
+    setSameGameSelections((prev) => {
+      const exists = prev.find((item) => item.matchMarketId === sel.matchMarketId && item.outcomeId === sel.outcomeId);
+      let nextSelections;
+
+      if (exists) {
+        nextSelections = prev.filter(
+          (item) => item.matchMarketId !== sel.matchMarketId || item.outcomeId !== sel.outcomeId
+        );
+      } else if (isCustomBetEnabled) {
+        nextSelections = [...prev, sel];
+      } else {
+        // ensure only one per market when custom bet is disabled
+        const withoutSameMarket = prev.filter((item) => item.matchMarketId !== sel.matchMarketId);
+        nextSelections = [...withoutSameMarket, sel];
+      }
+
+      triggerCbOdds(nextSelections);
+      return nextSelections;
+    });
+  };
+
+  const handleClearSameGameSelections = () => {
+    setSameGameSelections([]);
+    setAvailableSelectionMap(null);
+    dispatch(resetCbOdds());
+  };
+
+  const handleAddSameGameBet = () => {
+    if (!sameGameSelections.length) return;
+    addCustomBetToBetslip();
+    handleClearSameGameSelections();
+  };
+
   const renderMarkets = (marketsArr) =>
     marketsArr
       ?.filter((m) => m?.outcome?.length)
@@ -86,8 +280,22 @@ const Markets = ({
           betStatus={betStatus}
           providerMatchId={providerMatchId}
           matchDetails={matchDetails}
+          isSameGameMulti={isSameGameMulti}
+          sameGameSelections={sameGameSelections}
+          onSameGameToggle={handleToggleSameGameSelection}
+          isCbOddsLoading={cbOddsLoading}
+          availableSelectionMap={availableSelectionMap}
         />
       ));
+
+  // Auto-build betslip for non-SGM categories as soon as CB odds are available
+  useEffect(() => {
+    if (isSameGameMultiCategory) return;
+    if (!sameGameSelections.length) return;
+    const oddsValue = cbOdds?.odds ?? cbOdds?.data?.odds;
+    if (!oddsValue) return;
+    addCustomBetToBetslip();
+  }, [isSameGameMultiCategory, sameGameSelections, cbOdds]);
 
   /** ------------------------------------------------------
    *  TEAM → PLAYER ACCORDIONS
@@ -126,9 +334,9 @@ const Markets = ({
     );
   }
 
-  if (categoryName === 'Same Game Multi') {
-    return <DataNotFound label={t('comingSoon')} />;
-  }
+  // if (categoryName === 'Same Game Multi') {
+  //   return <DataNotFound label={t('comingSoon')} />;
+  // }
 
   const teamAccordions = renderTeamAccordions();
   const normalMarketComponents = renderMarkets(normalMarkets);
@@ -139,6 +347,67 @@ const Markets = ({
 
   return (
     <>
+      {isSameGameMultiCategory && (
+        <CustomAccordion
+          panelId="sgm-panel"
+          titleText={`${t('totalOdds') || 'Total Odds'}: ${totalSgmOdds.toFixed(2)}`}
+          defaultExpanded={!!sameGameSelections.length}
+          disabled={!sameGameSelections.length}
+          tableContent={
+            <Box display="flex" gap={1} justifyContent="flex-end" alignItems="center">
+              <CustomButton
+                buttonType="secondary"
+                onClick={handleAddSameGameBet}
+                disabled={!sameGameSelections.length}
+                sx={{ whiteSpace: 'nowrap' }}
+              >
+                {t('addBet') || 'Add Bet'}
+              </CustomButton>
+              <CustomButton
+                buttonType="quaternary"
+                onClick={handleClearSameGameSelections}
+                disabled={!sameGameSelections.length}
+                sx={{ whiteSpace: 'nowrap' }}
+              >
+                {t('clearAll') || 'Clear All'}
+              </CustomButton>
+            </Box>
+          }
+          accordionContent={
+            <Box display="flex" flexDirection="column" gap={1}>
+              <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+              {sameGameSelections.length ? (
+                sameGameSelections.map((sel) => (
+                  <Box
+                    key={`${sel.matchMarketId}-${sel.outcomeId}`}
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{
+                      backgroundColor: 'rgba(255,255,255,0.04)',
+                      borderRadius: '8px',
+                      p: 1,
+                    }}
+                  >
+                    <Box display="flex" flexDirection="column" gap={0.3}>
+                      <Typography variant="subtitle2">{sel.marketName}</Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {sel.outcomeName}
+                      </Typography>
+                    </Box>
+                    <Typography variant="subtitle1">{Number(sel.odd).toFixed(2)}</Typography>
+                  </Box>
+                ))
+              ) : (
+                <Typography variant="body2" color="text.secondary">
+                  {t('noSelections') || 'No selections yet.'}
+                </Typography>
+              )}
+            </Box>
+          }
+        />
+      )}
+
       {teamAccordions}
       {normalMarketComponents}
 

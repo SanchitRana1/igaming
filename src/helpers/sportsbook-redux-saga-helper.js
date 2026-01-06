@@ -49,13 +49,19 @@ export const formatPlaceBetData = (
   isCombo = false,
   comboStake = '',
   selectedCurrencyId = 0,
-  { activeWallet, activeFiatWallet, convertToCrypto } = null
+  { activeWallet, activeFiatWallet, convertToCrypto } = null,
+  totalOddsValue = null
 ) => {
   const payload = {
     selectedCurrencyId,
   };
+  const isSameGameMultiBet = bets?.some((b) => b?.isSameGameMulti);
+  const derivedTotalOdds = totalOddsValue || bets.reduce((acc, b) => acc * Number(b?.odds || 1), 1);
+  if (derivedTotalOdds) {
+    payload.totalOdds = Number(derivedTotalOdds);
+  }
   if (bets.length === 1) {
-    payload.betType = '1';
+    payload.betType = isSameGameMultiBet ? '3' : '1';
     payload.isFastBet = false; // for now until fastbet is implemented on backend
     if (convertToCrypto) {
       payload.stake = Number(
@@ -87,7 +93,7 @@ export const formatPlaceBetData = (
     return payload;
   }
   if (bets.length >= 2 && !isCombo) {
-    payload.betType = '1';
+    payload.betType = isSameGameMultiBet ? '3' : '1';
     payload.isFastBet = false;
     payload.bets = [...bets];
     for (let count = 0; count < bets.length; count += 1) {

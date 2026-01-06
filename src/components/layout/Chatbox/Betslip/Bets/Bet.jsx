@@ -22,6 +22,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   const [oddChanged, setOddChanged] = useState(false);
   const timer = useRef();
   const { matchId, isLive, providerMatchId } = outcome;
+  const isSameGameMultiBet = outcome?.isSameGameMulti && Array.isArray(outcome?.cbLegs) && outcome.cbLegs.length > 0;
   useEffect(() => {
     if (timer.current) {
       clearTimeout(timer.current);
@@ -82,38 +83,86 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
       </Box>
 
       <Box className="card-body">
-        <Typography component="span" className="label-text">
-          {outcome?.marketName || ''}
-        </Typography>
+        {!isSameGameMultiBet ? (
+          <Typography component="span" className="label-text">
+            {outcome?.marketName || ''}
+          </Typography>
+        ) : null}
 
         <Box className="winner-team-box">
           <Typography variant="h6" className="winner-team-name">
-            {`${outcome.outcomeType}` === '1'
-              ? outcome.homeTeam || ''
-              : `${outcome.outcomeType}` === '2'
-                ? outcome.awayTeam || ''
-                : outcome?.outcomeType?.includes('{$competitor1}') || outcome?.outcomeType?.includes('{$competitor2}')
-                  ? outcome?.outcomeType
-                      ?.replace('{$competitor1}', outcome.homeTeam || '')
-                      ?.replace('{$competitor2}', outcome.awayTeam || '')
-                  : outcome?.outcomeType || ''}
+            {isSameGameMultiBet
+              ? ''
+              : `${outcome.outcomeType}` === '1'
+                ? outcome.homeTeam || ''
+                : `${outcome.outcomeType}` === '2'
+                  ? outcome.awayTeam || ''
+                  : outcome?.outcomeType?.includes('{$competitor1}') || outcome?.outcomeType?.includes('{$competitor2}')
+                    ? outcome?.outcomeType
+                        ?.replace('{$competitor1}', outcome.homeTeam || '')
+                        ?.replace('{$competitor2}', outcome.awayTeam || '')
+                    : outcome?.outcomeType || ''}
           </Typography>
-          <Typography component="span" className="winner-team-odd-text">
-            {outcome?.status && outcome?.marketStatus === 'active' ? (
-              <OutcomeValue oddValue={outcome?.odds} />
-            ) : (
-              // <LockIcon fill="white" />
-              <Typography variant="subtitle2" className="suspended-text">
-                Suspended
+          {isSameGameMultiBet ? (
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                Total Odds
               </Typography>
-            )}{' '}
-          </Typography>
-          {oddChanged ? (
-            <Typography variant="subtitle2" className="odd-changed-msg">
-              Odd Changed
-            </Typography>
-          ) : null}
+              <Typography component="span" className="winner-team-odd-text">
+                <OutcomeValue oddValue={outcome?.odds} />
+              </Typography>
+            </Box>
+          ) : (
+            <>
+              <Typography component="span" className="winner-team-odd-text">
+                {outcome?.status && outcome?.marketStatus === 'active' ? (
+                  <OutcomeValue oddValue={outcome?.odds} />
+                ) : (
+                  // <LockIcon fill="white" />
+                  <Typography variant="subtitle2" className="suspended-text">
+                    Suspended
+                  </Typography>
+                )}{' '}
+              </Typography>
+              {oddChanged ? (
+                <Typography variant="subtitle2" className="odd-changed-msg">
+                  Odd Changed
+                </Typography>
+              ) : null}
+            </>
+          )}
         </Box>
+
+        {isSameGameMultiBet ? (
+          <Box
+            className="sgm-leg-list"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0.75,
+              mt: 1,
+              p: 1,
+              borderRadius: '8px',
+              backgroundColor: 'rgba(255,255,255,0.04)',
+            }}
+          >
+            {outcome.cbLegs.map((leg) => (
+              <Box
+                key={`${leg.matchMarketId}-${leg.outcomeId}`}
+                sx={{ display: 'flex', flexDirection: 'column', gap: 0.25 }}
+              >
+                <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                  {leg.marketName || 'Market'}
+                </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Typography variant="body2" color="text.secondary">
+                    {leg.outcomeName || 'Selection'}
+                  </Typography>
+                </Box>
+              </Box>
+            ))}
+          </Box>
+        ) : null}
       </Box>
 
       <Collapse orientation="vertical" in={tabValue === 0} unmountOnExit>
