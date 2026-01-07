@@ -57,7 +57,7 @@ export const formatPlaceBetData = (
   };
   const isSameGameMultiBet = bets?.some((b) => b?.isSameGameMulti);
   const derivedTotalOdds = totalOddsValue || bets.reduce((acc, b) => acc * Number(b?.odds || 1), 1);
-  if (derivedTotalOdds) {
+  if (derivedTotalOdds && isSameGameMultiBet) {
     payload.totalOdds = Number(derivedTotalOdds);
   }
   if (bets.length === 1) {
@@ -123,7 +123,7 @@ export const formatPlaceBetData = (
     return payload;
   }
   if (bets.length >= 2 && isCombo) {
-    payload.betType = '2';
+    payload.betType = isSameGameMultiBet ? '3' : '2';
     payload.isFastBet = false;
 
     if (convertToCrypto) {
@@ -247,8 +247,9 @@ export const validatePlaceBetData = (
         throw new Error(stakeError);
       }
     }
+    const isSGM = bets?.some((b) => b?.isSameGameMulti);
     bets.forEach((item) => {
-      if (LockStatus && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
+      if (LockStatus && !isSGM && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
         throw new Error('Selection include locked Bets');
       }
       const error = validateLimits(
