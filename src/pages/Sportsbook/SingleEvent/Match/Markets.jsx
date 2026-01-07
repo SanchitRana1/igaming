@@ -189,6 +189,9 @@ const Markets = ({
       marketName: sel?.marketName,
       outcomeName: sel?.outcomeName,
       odd: sel?.odd,
+      providerOutcomeId: sel?.outcome?.providerOutcomeId,
+      specialBetValue: sel?.outcome?.specialBetValue,
+      marketId: sel?.market?.marketId,
     }));
 
     dispatch(
