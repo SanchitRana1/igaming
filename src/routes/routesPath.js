@@ -77,7 +77,7 @@ export const SPORT_ROUTES = Object.freeze({
   EXTRA_MARKET: '/sportsbook/event',
   // TEMP_MATCHES: '/sportsbook/matches',
   // SPORTSBOOK_FAVORITES: '/sportsbook/favourites',
-  // MY_BETS: '/sportsbook/mybets',
+  MY_BETS: '/sportsbook/mybets',
   LIVE: '/sportsbook/live',
   PREMATCH: '/sportsbook/prematch',
   // SEARCH: '/sportsbook/search',

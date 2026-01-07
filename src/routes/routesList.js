@@ -35,7 +35,7 @@ const SingleEvent = lazy(() => import('../pages/Sportsbook/SingleEvent'));
 const SportsEvent = lazy(() => import('../pages/Sportsbook/SportsEvent'));
 const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
-// const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
+const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
 const Leaderboard = lazy(() => import('@page/Leaderboard'));
 const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 // || process.env.NODE_ENV;
@@ -284,13 +284,13 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  // {
-  //   path: SPORT_ROUTES.MY_BETS,
-  //   component: MyBets,
-  //   isPrivate: false,
-  //   showHeader: false,
-  //   showFooter: false,
-  // },
+  {
+    path: SPORT_ROUTES.MY_BETS,
+    component: MyBets,
+    isPrivate: false,
+    showHeader: false,
+    showFooter: false,
+  },
   {
     path: SPORT_ROUTES.LIVE,
     component: LiveEvent,
