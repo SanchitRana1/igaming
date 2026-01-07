@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Typography, CircularProgress } from '@mui/material';
+import { Box, Typography, CircularProgress, Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
-import CurrencyDropdown from '../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
+// import CurrencyDropdown from '../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
 import { fetchFiatCurrencyDataStart, getUserWalletsStart } from '../../../../redux-saga/user/user.redux';
 
 const fiatSymbolMap = {
@@ -84,27 +84,23 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
   //   return Number(amount).toFixed(2);
   // };
 
-  const formatConvertedAmount = (amount, currencyOption) => {
+  const formatConvertedAmount = (amount, currencyCode) => {
     if (amount === null || amount === undefined || Number.isNaN(amount)) return '--';
-    const decimals = currencyOption?.wallet?.Currency?.type === 'crypto' ? 6 : 2;
-    return `${Number(amount).toFixed(decimals)} ${currencyOption?.value || ''}`;
+    const code = (currencyCode || '').toUpperCase();
+    const decimals = code === 'USDT' ? 6 : 2;
+    return `${Number(amount).toFixed(decimals)} ${code || ''}`;
   };
 
   const calculateConvertedAmount = useCallback(
-    (bonusAmount, currencyOption) => {
-      if (!currencyOption) return null;
+    (bonusAmount, currencyCode) => {
+      if (!currencyCode) return null;
       const numericAmount = Number(bonusAmount);
       if (Number.isNaN(numericAmount)) return null;
-      const code = currencyOption.value?.toUpperCase();
+      const code = (currencyCode || '').toUpperCase();
       const usdRate = priceByCode[code];
 
       if (usdRate) {
         return numericAmount / usdRate;
-      }
-
-      const exchangeRate = Number(currencyOption?.wallet?.Currency?.exchangeRate);
-      if (!Number.isNaN(exchangeRate) && exchangeRate > 0) {
-        return exchangeRate >= 1 ? numericAmount / exchangeRate : numericAmount * exchangeRate;
       }
 
       return numericAmount;
@@ -118,7 +114,8 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
       setConvertedAmount(null);
       return;
     }
-    setSelectedCurrency((prev) => prev || defaultCurrencyOption);
+    // Default to USD when opening modal
+    setSelectedCurrency('USD');
   }, [defaultCurrencyOption, open]);
 
   useEffect(() => {
@@ -130,18 +127,21 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
     setConvertedAmount(amount);
   }, [bonus, calculateConvertedAmount, open, selectedCurrency]);
 
-  const handleCurrencyChange = (currencyOption) => {
-    setSelectedCurrency(currencyOption);
-    const amount = calculateConvertedAmount(bonus?.amount, currencyOption);
+  const handleCurrencyChange = (currencyCode) => {
+    setSelectedCurrency(currencyCode);
+    const amount = calculateConvertedAmount(bonus?.amount, currencyCode);
     setConvertedAmount(amount);
   };
 
   const handleConfirm = () => {
     if (!bonus || !selectedCurrency) return;
-    onConfirm({
-      amountOverride: convertedAmount ?? bonus.amount,
-      currencyCode: selectedCurrency.value,
-    });
+    const payload = {
+      bonusId: bonus?.id ? [bonus.id] : [],
+      amount: Number(convertedAmount ?? bonus.amount),
+      bonusType: bonus?.bonusType || bonus?.type || bonus?.bonus_type,
+      currencyCode: (selectedCurrency || '').toUpperCase(),
+    };
+    onConfirm(payload);
   };
 
   return (
@@ -170,13 +170,17 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
           <Typography color="text.secondary" fontSize={12} fontWeight={500} textTransform="uppercase">
             {t('SelectCurrency')}
           </Typography>
-          <CurrencyDropdown
-            btnText={t('SelectCurrency')}
-            menuItems={currencyOptions}
-            defaultSelected={selectedCurrency}
-            onSelect={handleCurrencyChange}
-            showSelectedText
-          />
+          <FormControl>
+            <RadioGroup
+              row
+              value={selectedCurrency || 'USD'}
+              onChange={(e) => handleCurrencyChange(e.target.value)}
+              name="claim-bonus-currency"
+            >
+              <FormControlLabel value="USD" control={<Radio />} label="USD" />
+              <FormControlLabel value="USDT" control={<Radio />} label="USDT" />
+            </RadioGroup>
+          </FormControl>
         </Box>
 
         <Box display="flex" flexDirection="column" gap={0.25}>
