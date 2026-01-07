@@ -1147,6 +1147,11 @@ const pl = {
   endedOn: 'Zakończono dnia {{date}}',
   startsOn: 'Rozpoczyna się dnia {{date}}',
   endsOn: 'Kończy się dnia {{date}}',
+
+  noBetsToPlace: 'Brak zakładów do obstawienia.',
+  betAmountGreaterThanZero: 'Kwota zakładu musi być większa niż 0',
+  oneOrMoreBetsAmountLessThanZero: 'Jedna lub więcej ofert ma kwotę zakładu mniejszą lub równą 0',
+  errorPlacingBet: 'Wystąpił błąd podczas składania zakładu.',
 };
 
 export default pl;

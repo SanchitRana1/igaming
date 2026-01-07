@@ -44,13 +44,17 @@ function* betslipWorker() {
     const betCount = formattedBets?.length;
     const errorMessage =
       betCount === 0
-        ? 'No bets to place.'
+        ? // ? 'No bets to place.'
+          i18next.t('noBetsToPlace')
         : betCount === 1 && stake <= 0
-          ? 'Bet amount should be greater than 0'
+          ? // ? 'Bet amount should be greater than 0'
+            i18next.t('betAmountGreaterThanZero')
           : betCount > 1 && betType === '1' && formattedBets?.some((b) => b.stake <= 0)
-            ? 'One or more bets have a bet amount less than to 0'
+            ? // ? 'One or more bets have a bet amount less than to 0'
+              i18next.t('oneOrMoreBetsAmountLessThanZero')
             : betCount > 1 && betType !== '1' && stake <= 0
-              ? 'Bet amount should be greater than 0'
+              ? // ? 'Bet amount should be greater than 0'
+                i18next.t('betAmountGreaterThanZero')
               : null;
 
     if (errorMessage) {
@@ -70,7 +74,7 @@ function* betslipWorker() {
       yield put(placeBetSuccess());
     }
   } catch (error) {
-    openErrorToaster({ message: error?.errorMsg || error?.message || 'An error occurred while placing the bet.' });
+    openErrorToaster({ message: error?.errorMsg || error?.message || i18next.t('errorPlacingBet') });
     yield put(placeBetFailure());
   }
 }
@@ -89,7 +93,7 @@ function* quickBetWorker(action) {
     });
     yield placeBetService(formattedData);
     yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
-    notify('SUCCESS', 'Bet Sent for Processing', 'bottom-left');
+    notify('SUCCESS', i18next.t('betSentForProcessing'), 'bottom-left');
   } catch (error) {
     notifyError(error, true);
     yield put(placeQuickBetFailure({ bet: action.payload?.bet }));

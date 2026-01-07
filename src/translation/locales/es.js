@@ -1152,6 +1152,11 @@ const es = {
   endedOn: 'Finalizó el {{date}}',
   startsOn: 'Comienza el {{date}}',
   endsOn: 'Finaliza el {{date}}',
+
+  noBetsToPlace: 'No hay apuestas para realizar.',
+  betAmountGreaterThanZero: 'El monto de la apuesta debe ser mayor que 0',
+  oneOrMoreBetsAmountLessThanZero: 'Una o más apuestas tienen un monto menor o igual a 0',
+  errorPlacingBet: 'Se produjo un error al realizar la apuesta.',
 };
 
 export default es;
