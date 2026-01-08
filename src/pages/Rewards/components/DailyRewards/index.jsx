@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Divider, Typography, CircularProgress } from '@mui/material';
+import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
@@ -13,19 +14,23 @@ import {
 } from '../../../../components/Common_Sections/GamesSliderSection/components/EmblaArrowButtons';
 import DailyRewardsWrapper from './style';
 import useDailyRewards from './hooks/useDailyRewards';
+import ClaimBonusModal from '../Bonuses/ClaimBonusModal';
+import { claimBonusStart } from '../../../../redux-saga/bonus/bonus.redux';
 
 const DailyRewards = () => {
   const { t } = useTranslation();
   const imgPath = '/assets/images/stock-images';
 
   const {
-    handleClaimDailyReward,
     isDailyRewardClaimable,
     isDailyRewardClaimed,
     isCurrentlyClaimingDailyReward,
     formattedDailyRewardAmount,
     claimLoading,
+    dailyCalendarBonus,
   } = useDailyRewards();
+  const dispatch = useDispatch();
+  const [claimModalOpen, setClaimModalOpen] = useState(false);
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -62,9 +67,14 @@ const DailyRewards = () => {
   const getButtonProps = () => ({
     buttonType: 'secondary',
     disabled: !isDailyRewardClaimable || (isCurrentlyClaimingDailyReward && claimLoading) || isDailyRewardClaimed,
-    onClick: isDailyRewardClaimable ? handleClaimDailyReward : undefined,
+    onClick: isDailyRewardClaimable ? () => setClaimModalOpen(true) : undefined,
     endIcon: isCurrentlyClaimingDailyReward && claimLoading ? <CircularProgress size={16} /> : null,
   });
+
+  const handleModalConfirm = (payload) => {
+    dispatch(claimBonusStart(payload));
+    setClaimModalOpen(false);
+  };
 
   return (
     <DailyRewardsWrapper className="daily-rewards-wrapper">
@@ -128,6 +138,16 @@ const DailyRewards = () => {
           </Box>
         </Box>
       </Box>
+
+      <ClaimBonusModal
+        open={claimModalOpen}
+        bonus={dailyCalendarBonus}
+        onClose={() => setClaimModalOpen(false)}
+        onConfirm={handleModalConfirm}
+        isSubmitting={claimLoading}
+        isBonusClaiming={isCurrentlyClaimingDailyReward}
+        t={t}
+      />
     </DailyRewardsWrapper>
   );
 };

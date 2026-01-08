@@ -507,6 +507,12 @@ const en = {
   // Landing Page
   theMostRewardingCasinoExperience: 'The Most Rewarding Casino Experience',
   claimWelcomeBonus: 'Claim Welcome Bonus',
+
+  // Bonus Wagering
+  amountToWager: 'Amount To Wager',
+  wageredAmount: 'Wagered Amount',
+  winAmount: 'Win Amount',
+  welcomeBonus: 'Welcome Bonus',
   watchAndBetOnBiggestEvents: 'Watch and bet on the biggest events across sports and beyond',
   thousandsOfThrillingGames: 'Thousands of thrilling games. Thousands of ways to win big.',
   enjoyBestOdds: 'Enjoy the best odds with up to 99.5% return-to-player games',

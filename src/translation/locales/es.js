@@ -508,6 +508,12 @@ const es = {
   // Landing Page
   theMostRewardingCasinoExperience: 'La experiencia de casino más gratificante',
   claimWelcomeBonus: 'Reclamar bono de bienvenida',
+
+  // Bonus Wagering
+  amountToWager: 'Cantidad a Apostar',
+  wageredAmount: 'Cantidad Apostada',
+  winAmount: 'Cantidad Ganada',
+  welcomeBonus: 'Bono de Bienvenida',
   watchAndBetOnBiggestEvents: 'Mira y apuesta en los eventos más grandes de deportes y más allá',
   thousandsOfThrillingGames: 'Miles de juegos emocionantes. Miles de formas de ganar a lo grande.',
   enjoyBestOdds: 'Disfruta de las mejores cuotas con juegos de hasta un 99.5% de retorno al jugador',

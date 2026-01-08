@@ -506,6 +506,13 @@ const pl = {
   // Landing Page
   theMostRewardingCasinoExperience: 'Najbardziej satysfakcjonujące doświadczenie w kasynie',
   claimWelcomeBonus: 'Odbierz bonus powitalny',
+
+  // Bonus Wagering
+  amountToWager: 'Kwota do Obstawienia',
+  wageredAmount: 'Obstawiona Kwota',
+  winAmount: 'Wygrana Kwota',
+  welcomeBonus: 'Bonus Powitalny',
+
   watchAndBetOnBiggestEvents: 'Oglądaj i obstawiaj największe wydarzenia sportowe i nie tylko',
   thousandsOfThrillingGames: 'Tysiące ekscytujących gier. Tysiące sposobów na wielką wygraną.',
   enjoyBestOdds: 'Ciesz się najlepszymi kursami w grach z zwrotem dla gracza do 99,5%',

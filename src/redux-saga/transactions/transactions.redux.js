@@ -250,6 +250,18 @@ const transactionSlice = createSlice({
       state.userTransactionLoading = false;
       state.userTransactionData = null;
     },
+    getBonusWageringTransactionStart: (state) => {
+      state.userTransactionLoading = true;
+      state.userTransactionData = null;
+    },
+    getBonusWageringTransactionSuccess: (state, action) => {
+      state.userTransactionLoading = false;
+      state.userTransactionData = action.payload;
+    },
+    getBonusWageringTransactionFailure: (state) => {
+      state.userTransactionLoading = false;
+      state.userTransactionData = null;
+    },
   },
 });
 export const {
@@ -309,6 +321,9 @@ export const {
   getBonusTransactionStart,
   getBonusTransactionSuccess,
   getBonusTransactionFailure,
+  getBonusWageringTransactionStart,
+  getBonusWageringTransactionSuccess,
+  getBonusWageringTransactionFailure,
 } = transactionSlice.actions;
 
 export default transactionSlice.reducer;

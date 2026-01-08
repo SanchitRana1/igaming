@@ -501,6 +501,12 @@ const pt = {
   enjoyBestOdds: 'Desfrute das melhores odds com jogos de até 99,5% de retorno ao jogador',
   bonusBoosts: 'Impulsos de Bônus',
 
+  // Bonus Wagering
+  amountToWager: 'Valor a Apostar',
+  wageredAmount: 'Valor Apostado',
+  winAmount: 'Valor Ganho',
+  welcomeBonus: 'Bônus de Boas-Vindas',
+
   // Landing Page Content
   wagerMoreAndSeeRewardsGrow: 'Aposte mais e veja suas recompensas crescerem como um Afiliado Betski',
   stepIntoWorldOfUniqueBenefits:

@@ -29,7 +29,7 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
     fiatCurrencyData,
     fiatCurrencyDataLoading,
   } = useSelector((state) => state.user || {});
-  const [selectedCurrency, setSelectedCurrency] = useState(null);
+  const [selectedCurrency, setSelectedCurrency] = useState('USD');
   const [convertedAmount, setConvertedAmount] = useState(null);
 
   useEffect(() => {
@@ -84,6 +84,11 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
   //   return Number(amount).toFixed(2);
   // };
 
+  const isDailyRewardBonus = useMemo(() => {
+    const bonusType = bonus?.type.toLowerCase();
+    return bonusType === 'daily_calender_bonus';
+  }, [bonus]);
+
   const formatConvertedAmount = (amount, currencyCode) => {
     if (amount === null || amount === undefined || Number.isNaN(amount)) return '--';
     const code = (currencyCode || '').toUpperCase();
@@ -114,8 +119,7 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
       setConvertedAmount(null);
       return;
     }
-    // Default to USD when opening modal
-    setSelectedCurrency('USD');
+    setSelectedCurrency((prev) => prev || 'USD');
   }, [defaultCurrencyOption, open]);
 
   useEffect(() => {
@@ -159,7 +163,7 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
             {t('bonus') || 'Bonus'}
           </Typography>
           <Typography color="white" fontSize={16} fontWeight={600}>
-            {bonus?.titleText || '--'}
+            {t(bonus?.titleText) || (isDailyRewardBonus ? t('dailyRewards') || 'Daily Reward' : '--')}
           </Typography>
           <Typography color="white" fontSize={22} fontWeight={700}>
             ${bonus?.amount || 0}
