@@ -3,6 +3,7 @@ import { Box, Typography, useTheme } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import CurrenciesSection from '@component/Common_Sections/CurrenciesSection';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
+import i18next from 'i18next';
 import footerTextContent from './constant/index';
 import useFooterContent from './hooks/useFooterContent';
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
@@ -66,8 +67,8 @@ const Footer = () => {
                     {section.items.map((link, index) => {
                       // If this is the Live Support CMS entry, open Intercom instead of navigating
                       const slug = link?.slug?.toString?.() || '';
-                      const title = link?.title || '';
-                      const isLiveSupport = slug === 'live-support' || title.toLowerCase().includes('live support');
+                      const title = link?.title?.[i18next?.language] || '';
+                      const isLiveSupport = slug === 'live-support' || title?.toLowerCase().includes('live support');
 
                       if (isLiveSupport) {
                         return (
@@ -99,7 +100,7 @@ const Footer = () => {
                               }
                             }}
                           >
-                            {link.footerDisplay && link.title}
+                            {link.footerDisplay && link?.title?.[i18next?.language]}
                             {link.externalIcon && (
                               <Box component="span" className="icon-box">
                                 {link.externalIcon}
@@ -112,12 +113,12 @@ const Footer = () => {
                       return (
                         <NavLink
                           key={`footer-navigation-${link.id}-${index}`}
-                          to={link.contentType === 'link' ? link.content : `/cms/${link.slug}`}
+                          to={link.contentType === 'link' ? link?.content?.[i18next?.language] : `/cms/${link.slug}`}
                           className="link-text"
                           target={link.external ? '_blank' : '_self'}
                           rel={link.external ? 'noopener noreferrer' : ''}
                         >
-                          {link.footerDisplay && link.title}
+                          {link.footerDisplay && link?.title?.[i18next?.language]}
                           {link.externalIcon && (
                             <Box component="span" className="icon-box">
                               {link.externalIcon}
@@ -180,7 +181,7 @@ const Footer = () => {
                   <img className="footer-img" src={footerIcon} alt="18+" />
                 </Box>
                 <Typography variant="p" className="footer-text">
-                  <Box dangerouslySetInnerHTML={{ __html: footerContent?.content }} />
+                  <Box dangerouslySetInnerHTML={{ __html: footerContent?.content?.[i18next?.language] }} />
                 </Typography>
 
                 <Box className="footer-text-link-box">

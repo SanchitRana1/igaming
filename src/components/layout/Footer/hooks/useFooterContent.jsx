@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import _ from 'lodash';
 import { getCmsListStart } from '@reduxSaga/cms/cms.redux';
 import config from '@config/app.config';
+import i18next from 'i18next';
 
 // Mapping for renaming pageType
 const pageTypeMap = {
@@ -18,7 +19,7 @@ const useFooterContent = () => {
 
   const { allCms } = useSelector((state) => state.cms);
 
-  const footerContent = allCms?.find((data) => data?.title === 'Footers');
+  const footerContent = allCms?.find((data) => data?.title?.[i18next?.language] === 'Footers');
 
   useEffect(() => {
     dispatch(getCmsListStart());
@@ -31,7 +32,7 @@ const useFooterContent = () => {
     script.type = 'text/javascript';
     document.body.appendChild(script);
     script.onload = () => {
-      if (window.config.licenseKey) {
+      if (window?.config?.licenseKey) {
         window.config.licenseKey.init();
       }
     };
