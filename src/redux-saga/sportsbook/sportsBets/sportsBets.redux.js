@@ -60,6 +60,11 @@ const sportsBets = createSlice({
       loading: false,
       error: true,
     }),
+    removeNewBetBtWS: (state, action) => {
+      const { betSlipId } = action.payload;
+      state.bets = state.bets.filter((bet) => String(bet.betslipId) !== String(betSlipId));
+    },
+
     // eslint-disable-next-line consistent-return
     addNewBetByWS: (state, action) => {
       const betItem = action.payload;
@@ -106,6 +111,7 @@ export const {
   getAllSportsBetsSuccess,
   getAllSportsBetsFailure,
   addNewBetByWS,
+  removeNewBetBtWS,
   addNewWSBetInMyBets,
   startLiveSportsBetsPoll,
 } = sportsBets.actions;
