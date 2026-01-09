@@ -822,6 +822,7 @@ const es = {
     estPayout: 'Pago est.',
     betExists: 'Esta apuesta ya está en tu boleto de apuesta',
     addBetButton: 'Añadir 1 apuesta a mi Boleto de Apuesta',
+    multiBetSameMatchError: 'No se permiten apuestas múltiples del mismo partido',
     viewMore: 'Ver más',
     noSelections: 'Sin selecciones aún.',
     clearAll: 'Borrar todo',

@@ -814,6 +814,7 @@ const en = {
     estPayout: 'Est. Payout',
     betExists: 'This bet is already in your bet slip',
     addBetButton: 'Add 1 bet to my Bet Slip',
+    multiBetSameMatchError: 'Multi bets from the same match are not allowed',
     viewMore: 'View More',
     noSelections: 'No selections yet.',
     clearAll: 'Clear All',

@@ -13,6 +13,20 @@ import notify from './notify.helpers';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
+/**
+ * Check if multiple bets are from the same match
+ * @param {Array} bets - Array of bet objects
+ * @returns {boolean} - Returns true if multiple bets are from the same match
+ */
+export const hasSameMatchBets = (bets = []) => {
+  if (bets.length < 2) return false;
+
+  const matchIds = bets.map((bet) => bet?.matchId);
+  const uniqueMatchIds = new Set(matchIds);
+
+  return uniqueMatchIds.size < matchIds.length;
+};
+
 export const formatMatchesData = (matches = []) => {
   if (!matches.length) return [];
   const tempMatches = [...matches];

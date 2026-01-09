@@ -806,6 +806,7 @@ const pt = {
     estPayout: 'Ganho Estimado',
     betExists: 'Esta aposta já está no seu talão',
     addBetButton: 'Adicionar 1 aposta ao meu Talão',
+    multiBetSameMatchError: 'Apostas múltiplas da mesma partida não são permitidas',
     noSelections: 'Nenhuma seleção ainda.',
     clearAll: 'Limpar tudo',
     addBet: 'Adicionar aposta',

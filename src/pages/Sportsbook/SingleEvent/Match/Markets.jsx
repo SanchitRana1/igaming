@@ -361,7 +361,7 @@ const Markets = ({
               <CustomButton
                 buttonType="secondary"
                 onClick={handleAddSameGameBet}
-                disabled={!sameGameSelections.length}
+                disabled={sameGameSelections.length < 2}
                 sx={{ whiteSpace: 'nowrap' }}
               >
                 {t('addBet') || 'Add Bet'}
