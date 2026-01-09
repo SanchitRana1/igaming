@@ -1,12 +1,13 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CMSWrapper from './style';
 import CMSPageTextContent from './constant';
 import useCmsContent from './hooks/useCmsContent';
 
 const Cms = () => {
   const { contentLoading, cmsContent } = useCmsContent();
-
+  const { i18n } = useTranslation();
   return (
     <CMSWrapper className="cms-wrapper">
       <Box className="cms-section">
@@ -17,11 +18,14 @@ const Cms = () => {
             <Box className="cms-box">
               <Box className="heading-text-box" sx={{ backgroundImage: `url(${CMSPageTextContent.bgImgSrc})` }}>
                 <Typography variant="h1" className="heading-text">
-                  {cmsContent?.[0]?.title}
+                  {cmsContent?.[0]?.title?.[i18n.language]}
                 </Typography>
               </Box>
 
-              <Box className="text-box" dangerouslySetInnerHTML={{ __html: cmsContent?.[0]?.content }} />
+              <Box
+                className="text-box"
+                dangerouslySetInnerHTML={{ __html: cmsContent?.[0]?.content?.[i18n.language] }}
+              />
             </Box>
           )}
         </Box>
