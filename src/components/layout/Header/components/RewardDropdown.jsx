@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Box, MenuItem, Typography, CircularProgress, Badge } from '@mui/material';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import CustomButtonIcon from '../../../Common_UI/CustomButton/CustomButtonIcon';
@@ -14,19 +14,14 @@ import RaceSection from '../../../Common_Sections/RaceSection';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import useRewardDropdown from './hooks/useRewardDropdown';
-import ClaimBonusModal from '../../../../pages/Rewards/components/Bonuses/ClaimBonusModal';
-import { claimBonusStart } from '../../../../redux-saga/bonus/bonus.redux';
 
 const RewardDropdown = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-  const [selectedBonus, setSelectedBonus] = useState(null);
-  const [claimModalOpen, setClaimModalOpen] = useState(false);
-  const dispatch = useDispatch();
 
-  const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, fetchBonuses } =
+  const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, fetchBonuses, handleClaimBonus } =
     useRewardDropdown();
 
   const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
@@ -218,8 +213,7 @@ const RewardDropdown = () => {
                     onClick={(e) => {
                       e.stopPropagation();
                       if (bonus.isFromAPI && isBonusClaimable(bonus)) {
-                        setSelectedBonus(bonus);
-                        setClaimModalOpen(true);
+                        handleClaimBonus(bonus);
                         handleClose();
                       }
                     }}
@@ -249,19 +243,6 @@ const RewardDropdown = () => {
           </CustomButton>
         </Box>
       </CustomMenu>
-
-      <ClaimBonusModal
-        open={claimModalOpen}
-        bonus={selectedBonus}
-        onClose={() => setClaimModalOpen(false)}
-        onConfirm={(payload) => {
-          dispatch(claimBonusStart(payload));
-          setClaimModalOpen(false);
-        }}
-        isSubmitting={claimLoading}
-        isBonusClaiming={claimLoading}
-        t={t}
-      />
     </Box>
   );
 };

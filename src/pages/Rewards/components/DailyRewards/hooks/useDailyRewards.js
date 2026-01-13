@@ -14,6 +14,8 @@ const useDailyRewards = () => {
   } = useSelector((state) => state.bonuses || {});
 
   const { isLoggedIn = false } = useSelector((state) => state.auth || {});
+  const { userData } = useSelector((state) => state.profile || {});
+  const userCurrencyCode = (userData?.currencyCode || 'USD').toUpperCase();
 
   // Find the daily calendar bonus from the state
   const dailyCalendarBonus = useMemo(() => {
@@ -34,6 +36,7 @@ const useDailyRewards = () => {
           bonusId: [dailyCalendarBonus.id],
           amount: dailyCalendarBonus.amount,
           bonusType: dailyCalendarBonus.type,
+          currencyCode: userCurrencyCode,
         })
       );
     }

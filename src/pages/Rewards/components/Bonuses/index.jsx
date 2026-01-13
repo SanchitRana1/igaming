@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { ArrowRightIcon } from '@mui/x-date-pickers';
@@ -14,14 +14,10 @@ import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 // import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import useBonuses from './hooks/useBonuses';
 import BonusesWrapper from './style';
-import ClaimBonusModal from './ClaimBonusModal';
 
 const Bonuses = () => {
   const { t } = useTranslation();
   const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, handleClaimBonus } = useBonuses();
-
-  const [isClaimModalOpen, setIsClaimModalOpen] = useState(false);
-  const [selectedBonus, setSelectedBonus] = useState(null);
 
   const getIconComponent = (iconType) => {
     switch (iconType) {
@@ -64,16 +60,6 @@ const Bonuses = () => {
       .map((id) => Number(id.trim()))
       .filter((id) => !Number.isNaN(id));
     return bonusIds.some((id) => claimingBonus.includes(id));
-  };
-
-  const handleOpenClaimModal = (bonus) => {
-    setSelectedBonus(bonus);
-    setIsClaimModalOpen(true);
-  };
-
-  const handleCloseClaimModal = () => {
-    setIsClaimModalOpen(false);
-    setSelectedBonus(null);
   };
 
   if (userBonusError) {
@@ -136,7 +122,7 @@ const Bonuses = () => {
                         )
                       }
                       disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
-                      onClick={() => handleOpenClaimModal(bonus)}
+                      onClick={() => handleClaimBonus({ bonus })}
                     >
                       {userBonusLoading ? (
                         <CircularProgress size={16} />
@@ -158,20 +144,6 @@ const Bonuses = () => {
           </Box>
         </Box>
       </Box>
-
-      <ClaimBonusModal
-        open={isClaimModalOpen}
-        bonus={selectedBonus}
-        onClose={handleCloseClaimModal}
-        onConfirm={({ amountOverride, currencyCode }) => {
-          if (!selectedBonus) return;
-          handleClaimBonus({ bonus: selectedBonus, amountOverride, currencyCode });
-          handleCloseClaimModal();
-        }}
-        isSubmitting={claimLoading}
-        isBonusClaiming={isCurrentlyClaimingBonus(selectedBonus?.id)}
-        t={t}
-      />
     </BonusesWrapper>
   );
 };

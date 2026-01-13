@@ -378,6 +378,8 @@ const pt = {
   withdrawalAddress: 'Endereço',
   YouWillReceive: 'Você receberá',
   claimBonus: 'Resgatar bônus',
+  claimBonusCurrencyTitle: 'Moeda para resgatar bônus',
+  claimBonusCurrencyDescription: 'Escolha qual moeda usar ao resgatar bônus.',
 
   // Mensagens de validação de formulário
   chooseACountry: 'Escolha um país',

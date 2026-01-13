@@ -14,6 +14,8 @@ const useRewardDropdown = () => {
   } = useSelector((state) => state.bonuses || {});
 
   const { isLoggedIn = false } = useSelector((state) => state.auth || {});
+  const { userData } = useSelector((state) => state.profile || {});
+  const userCurrencyCode = (userData?.currencyCode || 'USD').toUpperCase();
 
   const fetchBonuses = useCallback(() => {
     if (isLoggedIn && !userBonusLoading && !claimLoading) {
@@ -174,6 +176,7 @@ const useRewardDropdown = () => {
         bonusId: bonusIds,
         amount: bonus.amount,
         bonusType: bonus.type,
+        currencyCode: userCurrencyCode,
       })
     );
   };

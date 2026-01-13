@@ -17,6 +17,8 @@ const useBonuses = () => {
   } = useSelector((state) => state.bonuses || {});
 
   const { isLoggedIn = false } = useSelector((state) => state.auth || {});
+  const { userData } = useSelector((state) => state.profile || {});
+  const userCurrencyCode = (userData?.currencyCode || 'USD').toUpperCase();
 
   useEffect(() => {
     // Only call API once when component mounts and user is logged in
@@ -193,8 +195,10 @@ const useBonuses = () => {
       bonusType: bonus.type,
     };
 
-    if (currencyCode) {
-      payload.currencyCode = currencyCode;
+    const resolvedCurrencyCode = (currencyCode || userCurrencyCode || '').toUpperCase();
+
+    if (resolvedCurrencyCode) {
+      payload.currencyCode = resolvedCurrencyCode;
     }
 
     dispatch(claimBonusStart(payload));

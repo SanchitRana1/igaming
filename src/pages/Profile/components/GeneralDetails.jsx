@@ -1,5 +1,5 @@
-import React from 'react';
-import { Grid, Stack } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { Box, Grid, Stack, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import { Formik, Form } from 'formik';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
@@ -8,6 +8,7 @@ import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountC
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
 import ProfileImageUpload from './ProfileImageUpload/ProfileImageUpload';
 import useProfileHooks from '../hooks/useProfileHooks';
+import MultiFactorAuthWrapper from './style';
 
 const GeneralDetails = () => {
   const {
@@ -32,6 +33,20 @@ const GeneralDetails = () => {
     renderEmailSchema,
     sendVerifyEmailLoader,
   } = useProfileHooks();
+
+  const [bonusCurrency, setBonusCurrency] = useState((userData?.currencyCode || 'USD').toUpperCase());
+
+  useEffect(() => {
+    setBonusCurrency((userData?.currencyCode || 'USD').toUpperCase());
+  }, [userData?.currencyCode]);
+
+  const toggleBonusCurrency = () => {
+    const nextCurrency = bonusCurrency === 'USD' ? 'USDT' : 'USD';
+    setBonusCurrency(nextCurrency);
+    handleProfileSubmit({ currencyCode: nextCurrency }, formsTypes?.currencyCode);
+  };
+
+  const isCurrencyUpdating = updateProfileLoader?.[formsTypes?.currencyCode];
 
   return (
     <Stack spacing={{ us: 1, lg: 1.75, xl: 2.5 }}>
@@ -306,6 +321,27 @@ const GeneralDetails = () => {
           </Form>
         )}
       </Formik>
+
+      <AccountContentCard title="Claim Bonus currency" subheader="Choose which currency to use when claiming bonuses.">
+        <MultiFactorAuthWrapper>
+          <Box display="flex" alignItems="center" gap={1.25}>
+            <Typography variant="body2" fontWeight={600} color="text.secondary">
+              USD
+            </Typography>
+
+            <CustomTextField
+              inputType="switchField"
+              onChange={toggleBonusCurrency}
+              switchChecked={bonusCurrency === 'USDT'}
+              labelPlacement="end"
+              disabled={isCurrencyUpdating}
+            />
+            <Typography variant="body2" fontWeight={600} color="text.secondary">
+              USDT
+            </Typography>
+          </Box>
+        </MultiFactorAuthWrapper>
+      </AccountContentCard>
     </Stack>
   );
 };
