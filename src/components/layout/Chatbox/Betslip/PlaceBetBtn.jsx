@@ -19,6 +19,12 @@ const PlaceBetBtn = () => {
   const activeWallet = useSelector((state) => state.user.activeWallet);
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   const hasSameMatchBetsError = useSelector((state) => state.sportsbook.betslip.hasSameMatchBetsError);
+  const hasSgmMixError = useSelector((state) => {
+    const allBets = state.sportsbook.betslip.bets || [];
+    const hasSgm = allBets.some((b) => b?.isSameGameMulti);
+    const hasNonSgm = allBets.some((b) => !b?.isSameGameMulti);
+    return state.sportsbook.betslip.isCombo && hasSgm && hasNonSgm;
+  });
 
   const handlePlaceBet = () => {
     if (!isLoggedIn) {
@@ -44,7 +50,7 @@ const PlaceBetBtn = () => {
     <CustomButton
       buttonType="primary"
       fullWidth
-      disabled={!isLoggedIn ? false : loading || !bets.length || (isCombo && hasSameMatchBetsError)}
+      disabled={!isLoggedIn ? false : loading || !bets.length || (isCombo && hasSameMatchBetsError) || hasSgmMixError}
       onClick={handlePlaceBet}
     >
       {loading ? <CircularProgress /> : !isLoggedIn ? t('loginToBet') : t('placeBet')}

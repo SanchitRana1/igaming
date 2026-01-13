@@ -46,23 +46,15 @@ function* betslipWorker() {
       },
       totalOdds
     );
-    const { bets: formattedBets = [], betType, stake = 0 } = formattedData;
-    const forLive = formattedBets?.some((bet) => bet?.isLive === true) ?? false;
+    const { bets: formattedBets = [] } = formattedData;
+    const forLive = formattedBets?.some((bet) => bet?.selections?.some((selection) => selection?.isLive)) ?? false;
     const betCount = formattedBets?.length;
     const errorMessage =
       betCount === 0
-        ? // ? 'No bets to place.'
-          i18next.t('noBetsToPlace')
-        : betCount === 1 && stake <= 0
-          ? // ? 'Bet amount should be greater than 0'
-            i18next.t('betAmountGreaterThanZero')
-          : betCount > 1 && betType === '1' && formattedBets?.some((b) => b.stake <= 0)
-            ? // ? 'One or more bets have a bet amount less than to 0'
-              i18next.t('oneOrMoreBetsAmountLessThanZero')
-            : betCount > 1 && betType !== '1' && stake <= 0
-              ? // ? 'Bet amount should be greater than 0'
-                i18next.t('betAmountGreaterThanZero')
-              : null;
+        ? i18next.t('noBetsToPlace')
+        : formattedBets?.some((b) => Number(b?.stake) <= 0)
+          ? i18next.t('betAmountGreaterThanZero')
+          : null;
 
     if (errorMessage) {
       openErrorToaster({ message: errorMessage });
@@ -105,7 +97,16 @@ function* quickBetWorker(action) {
       },
       bets?.reduce((acc, b) => acc * Number(b?.odds || 1), 1)
     );
-    yield placeBetService(formattedData);
+    const ip = yield call(getClientIp);
+    const forLive =
+      formattedData?.bets?.some((bet) => bet?.selections?.some((selection) => selection?.isLive)) ?? false;
+    yield placeBetService({
+      ...formattedData,
+      forLive,
+      ipAddress: ip,
+      deviceType: isMobile ? 'mobile' : 'desktop',
+      lang: i18next?.language,
+    });
     yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
     notify('SUCCESS', i18next.t('betSentForProcessing'), 'bottom-left');
   } catch (error) {

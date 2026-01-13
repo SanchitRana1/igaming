@@ -336,10 +336,10 @@ const Markets = ({
       </Box>
     );
   }
-
-  // if (categoryName === 'Same Game Multi') {
-  //   return <DataNotFound label={t('comingSoon')} />;
-  // }
+  // commented SGM
+  if (categoryName === 'Same Game Multi') {
+    return <DataNotFound label={t('comingSoon')} />;
+  }
 
   const teamAccordions = renderTeamAccordions();
   const normalMarketComponents = renderMarkets(normalMarkets);

@@ -10,6 +10,12 @@ const BetslipAmount = () => {
   const { t } = useTranslation();
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   const hasSameMatchBetsError = useSelector((state) => state.sportsbook.betslip.hasSameMatchBetsError);
+  const hasSgmMixError = useSelector((state) => {
+    const allBets = state.sportsbook.betslip.bets || [];
+    const hasSgm = allBets.some((b) => b?.isSameGameMulti);
+    const hasNonSgm = allBets.some((b) => !b?.isSameGameMulti);
+    return state.sportsbook.betslip.isCombo && hasSgm && hasNonSgm;
+  });
 
   return (
     <>
@@ -20,6 +26,17 @@ const BetslipAmount = () => {
             sx={{ color: 'error.main', fontSize: '0.875rem', textAlign: 'center', width: '100%' }}
           >
             {t('betDetails.multiBetSameMatchError')}
+          </Typography>
+        </Box>
+      )}
+
+      {isCombo && hasSgmMixError && (
+        <Box className="text-box" sx={{ marginBottom: 1 }}>
+          <Typography
+            component="span"
+            sx={{ color: 'error.main', fontSize: '0.875rem', textAlign: 'center', width: '100%' }}
+          >
+            Same Game Multi cannot be combined with other markets
           </Typography>
         </Box>
       )}
