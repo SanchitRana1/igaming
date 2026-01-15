@@ -11,6 +11,7 @@ const en = {
   update: 'Update',
   create: 'Create',
   add: 'Add',
+  addBet: 'Add Bet',
   remove: 'Remove',
   close: 'Close',
   menu: 'Menu',
@@ -83,6 +84,7 @@ const en = {
   apply: 'Apply',
   reset: 'Reset',
   clear: 'Clear',
+  clearAll: 'Clear All',
   refresh: 'Refresh',
   reload: 'Reload',
   retry: 'Retry',
@@ -321,6 +323,10 @@ const en = {
   AmountUSD: 'Amount in USD',
   ActualAmount: 'Actual Amount in USD',
   withdrawalAddress: 'Address',
+  YouWillReceive: 'You will receive',
+  claimBonus: 'Claim Bonus',
+  claimBonusCurrencyTitle: 'Claim Bonus Currency',
+  claimBonusCurrencyDescription: 'Choose which currency to use when claiming bonuses.',
 
   // Form validation messages
   chooseACountry: 'Choose a country',
@@ -505,6 +511,12 @@ const en = {
   // Landing Page
   theMostRewardingCasinoExperience: 'The Most Rewarding Casino Experience',
   claimWelcomeBonus: 'Claim Welcome Bonus',
+
+  // Bonus Wagering
+  amountToWager: 'Amount To Wager',
+  wageredAmount: 'Wagered Amount',
+  winAmount: 'Win Amount',
+  welcomeBonus: 'Welcome Bonus',
   watchAndBetOnBiggestEvents: 'Watch and bet on the biggest events across sports and beyond',
   thousandsOfThrillingGames: 'Thousands of thrilling games. Thousands of ways to win big.',
   enjoyBestOdds: 'Enjoy the best odds with up to 99.5% return-to-player games',
@@ -790,6 +802,8 @@ const en = {
   noDescriptionAvailable: 'No description available.',
   edge: 'Edge',
   noDataAvailable: 'No Data Available',
+  noSelections: 'No selections yet.',
+  totalOdds: 'Total Odds',
   // sportsbook
   betDetails: {
     title: 'Bet Details',
@@ -802,7 +816,11 @@ const en = {
     estPayout: 'Est. Payout',
     betExists: 'This bet is already in your bet slip',
     addBetButton: 'Add 1 bet to my Bet Slip',
+    multiBetSameMatchError: 'Multi bets from the same match are not allowed',
     viewMore: 'View More',
+    noSelections: 'No selections yet.',
+    clearAll: 'Clear All',
+    addBet: 'Add Bet',
   },
   betsDetails: {
     multiple: 'Multiple',
@@ -1144,6 +1162,11 @@ const en = {
   endedOn: 'Ended on {{date}}',
   startsOn: 'Starts on {{date}}',
   endsOn: 'Ends {{date}}',
+
+  noBetsToPlace: 'No bets to place.',
+  betAmountGreaterThanZero: 'Bet amount should be greater than 0',
+  oneOrMoreBetsAmountLessThanZero: 'One or more bets have a bet amount less than to 0',
+  errorPlacingBet: 'An error occurred while placing the bet.',
 };
 
 export default en;

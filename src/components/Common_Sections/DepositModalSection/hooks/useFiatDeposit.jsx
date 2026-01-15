@@ -115,7 +115,7 @@ const useFiatDeposit = () => {
           name: 'Bank Transfer',
           logo: bankingTransferIcon,
           supported_currencies: [usdCurrency],
-          redirectUrl: 'https://yopmail.com/en/wm',
+          redirectUrl: 'https://wa.me/+50764260908',
         };
         if (!filtered.find((s) => s.id === bankTransferOption.id)) filtered.push(bankTransferOption);
       }

@@ -122,7 +122,7 @@ const Bonuses = () => {
                         )
                       }
                       disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
-                      onClick={() => handleClaimBonus(bonus)}
+                      onClick={() => handleClaimBonus({ bonus })}
                     >
                       {userBonusLoading ? (
                         <CircularProgress size={16} />

@@ -322,6 +322,10 @@ const pl = {
   AmountUSD: 'Kwota w USD',
   ActualAmount: 'Rzeczywista kwota w USD',
   withdrawalAddress: 'Adres',
+  YouWillReceive: 'Otrzymasz',
+  claimBonus: 'Odbierz bonus',
+  claimBonusCurrencyTitle: 'Waluta odbioru bonusu',
+  claimBonusCurrencyDescription: 'Wybierz walutę używaną przy odbiorze bonusów.',
 
   // Form validation messages
   chooseACountry: 'Wybierz kraj',
@@ -504,6 +508,13 @@ const pl = {
   // Landing Page
   theMostRewardingCasinoExperience: 'Najbardziej satysfakcjonujące doświadczenie w kasynie',
   claimWelcomeBonus: 'Odbierz bonus powitalny',
+
+  // Bonus Wagering
+  amountToWager: 'Kwota do Obstawienia',
+  wageredAmount: 'Obstawiona Kwota',
+  winAmount: 'Wygrana Kwota',
+  welcomeBonus: 'Bonus Powitalny',
+
   watchAndBetOnBiggestEvents: 'Oglądaj i obstawiaj największe wydarzenia sportowe i nie tylko',
   thousandsOfThrillingGames: 'Tysiące ekscytujących gier. Tysiące sposobów na wielką wygraną.',
   enjoyBestOdds: 'Ciesz się najlepszymi kursami w grach z zwrotem dla gracza do 99,5%',
@@ -807,7 +818,11 @@ const pl = {
     estPayout: 'Szac. wypłata',
     betExists: 'Ten zakład jest już na Twoim kuponie',
     addBetButton: 'Dodaj 1 zakład do mojego kuponu',
+    multiBetSameMatchError: 'Wielokrotne zakłady z tego samego meczu nie są dozwolone',
     viewMore: 'Zobacz więcej',
+    noSelections: 'Brak wybranych pozycji.',
+    clearAll: 'Wyczyść wszystko',
+    addBet: 'Dodaj zakład',
   },
   betsDetails: {
     multiple: 'Wielokrotny',
@@ -1147,6 +1162,11 @@ const pl = {
   endedOn: 'Zakończono dnia {{date}}',
   startsOn: 'Rozpoczyna się dnia {{date}}',
   endsOn: 'Kończy się dnia {{date}}',
+
+  noBetsToPlace: 'Brak zakładów do obstawienia.',
+  betAmountGreaterThanZero: 'Kwota zakładu musi być większa niż 0',
+  oneOrMoreBetsAmountLessThanZero: 'Jedna lub więcej ofert ma kwotę zakładu mniejszą lub równą 0',
+  errorPlacingBet: 'Wystąpił błąd podczas składania zakładu.',
 };
 
 export default pl;

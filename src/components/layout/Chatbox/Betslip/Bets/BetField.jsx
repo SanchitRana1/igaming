@@ -7,10 +7,12 @@ import { useTranslation } from 'react-i18next';
 // import CurrencyIcon from '../../../../UI-kit/CurrencyIcon';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CurrencyName from '../../../../UI-kit/CurrencyIcon';
+import { normalizeStake } from '../../../../../helpers/helper';
 
 const BetField = ({ addStake, index, bet, isRecent = false }) => {
   const displayInFiat = useSelector((state) => state.user.displayInFiat);
-  const [inputValue, setInputValue] = useState(bet?.stake ?? '');
+  // const [inputValue, setInputValue] = useState(bet?.stake ?? '');
+  const [inputValue, setInputValue] = useState(normalizeStake(bet?.stake));
   const [inputError, setInputError] = useState('');
   const { activeWallet } = useSelector((state) => state.user);
   const { t } = useTranslation();
@@ -23,7 +25,8 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
   }, [activeWallet, t]);
 
   useEffect(() => {
-    setInputValue(bet?.stake ?? '');
+    // setInputValue(bet?.stake ?? '');
+    setInputValue(normalizeStake(bet?.stake));
   }, [bet?.stake]);
 
   return (

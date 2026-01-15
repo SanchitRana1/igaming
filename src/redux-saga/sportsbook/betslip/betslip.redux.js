@@ -1,10 +1,14 @@
-import { createSlice, current } from '@reduxjs/toolkit';
+import {
+  createSlice,
+  // current
+} from '@reduxjs/toolkit';
 import Decimal from 'decimal.js-light';
 import { ODDS_FORMAT } from '@utils/constants';
 import {
   getPossibleWinTotalOddsBetamount,
   validateLimits,
   updateBetslipDataWithCurrency,
+  hasSameMatchBets,
 } from '../../../helpers/sportsbook-redux-saga-helper';
 import isBetEqual from '../../../helpers/isBetEqual';
 
@@ -42,6 +46,7 @@ const initialState = {
   currentBetInfo: [],
   currentBetInfoLoading: false,
   reuseClicked: false,
+  hasSameMatchBetsError: false,
 };
 
 const betslipSlice = createSlice({
@@ -51,11 +56,11 @@ const betslipSlice = createSlice({
     addOddToBetslip: (state, action) => {
       state.betPlaced = false;
       const bet = action.payload.betDetails;
-      const tempBets = current(state).bets;
+      // const tempBets = current(state).bets;
       const minBet = Number(state?.limits?.minBet || 0);
-      state.bets = tempBets.filter(
-        (item) => !(item?.matchMarketId === bet.matchMarketId) && item.matchId !== bet.matchId
-      );
+      // state.bets = tempBets.filter(
+      //   (item) => !(item?.matchMarketId === bet.matchMarketId) && item.matchId !== bet.matchId
+      // );
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
         [{ ...bet, stake: minBet.toFixed(1), error: '' }, ...state.bets],
         state.isCombo,
@@ -74,6 +79,9 @@ const betslipSlice = createSlice({
         state.oddFormat
       );
       state.bets.push({ ...bet, stake: minBet.toFixed(1), error });
+      if (state.isCombo) {
+        state.hasSameMatchBetsError = hasSameMatchBets(state.bets);
+      }
       if (state.tabValue === 2) {
         if (state.isCombo) {
           state.tabValue = 1;
@@ -84,6 +92,7 @@ const betslipSlice = createSlice({
       if (state.bets.length === 2) {
         state.tabValue = 1;
         state.isCombo = true;
+        state.hasSameMatchBetsError = hasSameMatchBets(state.bets);
       }
       // commented for not opening betslip on click on outcomes
       if (!action?.payload?.isMobile) {
@@ -127,6 +136,9 @@ const betslipSlice = createSlice({
           state.tabValue = 0;
         }
       }
+      if (state.isCombo) {
+        state.hasSameMatchBetsError = hasSameMatchBets(state.bets);
+      }
       state.potentialWin = winAmount;
       state.totalWageredAmount = betAmount;
       state.totalOdds = totalOdds;
@@ -139,6 +151,7 @@ const betslipSlice = createSlice({
       state.totalWageredAmount = Number(state?.limits?.minBet || 0).toFixed(9);
       state.error = initialState.error;
       state.success = initialState.success;
+      state.hasSameMatchBetsError = false;
     },
     clearRecentBets: (state) => {
       state.recentBets = [];
@@ -182,12 +195,18 @@ const betslipSlice = createSlice({
       state.betPlaced = true;
       state.comboStake = Number(state?.limits?.minBet || 0).toFixed(9);
       state.totalWageredAmount = Number(state?.limits?.minBet || 0).toFixed(9);
+      state.hasSameMatchBetsError = false;
     },
     placeBetFailure: (state) => {
       state.loading = false;
     },
     setBetType: (state, action) => {
       state.isCombo = action.payload?.isCombo;
+      if (state.isCombo) {
+        state.hasSameMatchBetsError = hasSameMatchBets(state.bets);
+      } else {
+        state.hasSameMatchBetsError = false;
+      }
       const { winAmount, betAmount, totalOdds } = getPossibleWinTotalOddsBetamount(
         state.bets,
         state.isCombo,

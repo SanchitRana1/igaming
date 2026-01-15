@@ -9,6 +9,7 @@ import brandLogoImg from '@stock-images/brand-logo-white-1.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import { debounce } from 'lodash';
+import i18next from 'i18next';
 import AuthSection from './components/AuthSection';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './components/HeaderWalletSection';
@@ -21,7 +22,7 @@ import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 import { customGameId } from './constant';
 import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
-import { startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
+import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
@@ -240,9 +241,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       privateSocket.current.on(`mts_cashout_msg`, cashouthandler);
       privateSocket.current.on('mts_status', (data) => {
         if (data.mtsStatus === 'accepted') {
-          openSuccessToaster({ message: t('BET_PLACED_SUCCESS') });
+          openSuccessToaster({ message: data?.message?.[i18next.language] });
         } else {
-          openErrorToaster({ message: data?.message });
+          openErrorToaster({ message: data?.message?.[i18next.language] });
+          dispatch(removeNewBetBtWS(data));
         }
       });
 

@@ -9,6 +9,7 @@ import {
   getUserTransactionStart,
   getSportsbookTransactionStart,
   getBonusTransactionStart,
+  getBonusWageringTransactionStart,
 } from '@reduxSaga/transactions/transactions.redux';
 import { bonusOptionList, casinoOptionList, depositOptionList, sportsbookOptionList } from '../constant';
 
@@ -26,6 +27,7 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
     ...(environment !== 'production' ? [{ label: 'SportsBook', value: 0 }] : []),
     { label: 'Casino', value: 'casino' },
     { label: 'Bonus', value: 23 },
+    { label: 'Bonus Wagering', value: 'bonuswagering' },
   ];
 
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
@@ -144,6 +146,8 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
           transactionType: transactionType !== 'all' ? transactionType : '',
         })
       );
+    } else if (activeTab === 'bonuswagering') {
+      dispatch(getBonusWageringTransactionStart());
     } else {
       const params = {
         ...formattedDates,

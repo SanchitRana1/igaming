@@ -30,28 +30,31 @@ function* betslipWorker() {
   try {
     const ip = yield call(getClientIp);
     const currState = yield select((state) => state);
-    const { bets, isCombo, comboStake, stakeError, limits, potentialWin } = currState.sportsbook.betslip;
+    const { bets, isCombo, comboStake, stakeError, limits, potentialWin, totalOdds } = currState.sportsbook.betslip;
     const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
     validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
     const currencyId = currState.user?.activeWallet?.Currency?.id;
-    const formattedData = formatPlaceBetData(bets, isCombo, comboStake, currencyId, {
-      activeWallet: currState.user.activeWallet,
-      activeFiatWallet: currState.user.activeFiatWallet,
-      convertToCrypto: currState.user.displayInFiat,
-    });
-    const { bets: formattedBets = [], betType, stake = 0 } = formattedData;
-    const forLive = formattedBets?.some((bet) => bet?.isLive === true) ?? false;
+    const formattedData = formatPlaceBetData(
+      bets,
+      isCombo,
+      comboStake,
+      currencyId,
+      {
+        activeWallet: currState.user.activeWallet,
+        activeFiatWallet: currState.user.activeFiatWallet,
+        convertToCrypto: currState.user.displayInFiat,
+      },
+      totalOdds
+    );
+    const { bets: formattedBets = [] } = formattedData;
+    const forLive = formattedBets?.some((bet) => bet?.selections?.some((selection) => selection?.isLive)) ?? false;
     const betCount = formattedBets?.length;
     const errorMessage =
       betCount === 0
-        ? 'No bets to place.'
-        : betCount === 1 && stake <= 0
-          ? 'Bet amount should be greater than 0'
-          : betCount > 1 && betType === '1' && formattedBets?.some((b) => b.stake <= 0)
-            ? 'One or more bets have a bet amount less than to 0'
-            : betCount > 1 && betType !== '1' && stake <= 0
-              ? 'Bet amount should be greater than 0'
-              : null;
+        ? i18next.t('noBetsToPlace')
+        : formattedBets?.some((b) => Number(b?.stake) <= 0)
+          ? i18next.t('betAmountGreaterThanZero')
+          : null;
 
     if (errorMessage) {
       openErrorToaster({ message: errorMessage });
@@ -70,7 +73,7 @@ function* betslipWorker() {
       yield put(placeBetSuccess());
     }
   } catch (error) {
-    openErrorToaster({ message: error?.errorMsg || error?.message || 'An error occurred while placing the bet.' });
+    openErrorToaster({ message: error?.errorMsg || error?.message || i18next.t('errorPlacingBet') });
     yield put(placeBetFailure());
   }
 }
@@ -82,14 +85,30 @@ function* quickBetWorker(action) {
     const { limits, potentialWin } = currState.sportsbook.betslip;
     const currencyId = currState.user?.activeWallet?.currency?.id;
     validatePlaceBetData(bets, false, 0, '', potentialWin, limits);
-    const formattedData = formatPlaceBetData(bets, false, '', currencyId, {
-      activeWallet: currState.user.activeWallet,
-      activeFiatWallet: currState.user.activeFiatWallet,
-      convertToCrypto: currState.user.displayInFiat,
+    const formattedData = formatPlaceBetData(
+      bets,
+      false,
+      '',
+      currencyId,
+      {
+        activeWallet: currState.user.activeWallet,
+        activeFiatWallet: currState.user.activeFiatWallet,
+        convertToCrypto: currState.user.displayInFiat,
+      },
+      bets?.reduce((acc, b) => acc * Number(b?.odds || 1), 1)
+    );
+    const ip = yield call(getClientIp);
+    const forLive =
+      formattedData?.bets?.some((bet) => bet?.selections?.some((selection) => selection?.isLive)) ?? false;
+    yield placeBetService({
+      ...formattedData,
+      forLive,
+      ipAddress: ip,
+      deviceType: isMobile ? 'mobile' : 'desktop',
+      lang: i18next?.language,
     });
-    yield placeBetService(formattedData);
     yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
-    notify('SUCCESS', 'Bet Sent for Processing', 'bottom-left');
+    notify('SUCCESS', i18next.t('betSentForProcessing'), 'bottom-left');
   } catch (error) {
     notifyError(error, true);
     yield put(placeQuickBetFailure({ bet: action.payload?.bet }));

@@ -19,12 +19,12 @@ const DailyRewards = () => {
   const imgPath = '/assets/images/stock-images';
 
   const {
-    handleClaimDailyReward,
     isDailyRewardClaimable,
     isDailyRewardClaimed,
     isCurrentlyClaimingDailyReward,
     formattedDailyRewardAmount,
     claimLoading,
+    handleClaimDailyReward,
   } = useDailyRewards();
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -62,7 +62,7 @@ const DailyRewards = () => {
   const getButtonProps = () => ({
     buttonType: 'secondary',
     disabled: !isDailyRewardClaimable || (isCurrentlyClaimingDailyReward && claimLoading) || isDailyRewardClaimed,
-    onClick: isDailyRewardClaimable ? handleClaimDailyReward : undefined,
+    onClick: isDailyRewardClaimable ? () => handleClaimDailyReward() : undefined,
     endIcon: isCurrentlyClaimingDailyReward && claimLoading ? <CircularProgress size={16} /> : null,
   });
 

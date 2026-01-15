@@ -382,3 +382,9 @@ export function oddsConverter(value, oddType) {
 export function getClientIp() {
   return axios.get('https://api.ipify.org?format=json').then((res) => res.data.ip);
 }
+
+export const normalizeStake = (stake) => {
+  if (!stake) return '';
+  const num = Number(stake);
+  return num === 0 ? '' : stake;
+};

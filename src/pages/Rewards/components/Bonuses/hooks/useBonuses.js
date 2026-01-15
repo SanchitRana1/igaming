@@ -17,6 +17,8 @@ const useBonuses = () => {
   } = useSelector((state) => state.bonuses || {});
 
   const { isLoggedIn = false } = useSelector((state) => state.auth || {});
+  const { userData } = useSelector((state) => state.profile || {});
+  const userCurrencyCode = (userData?.currencyCode || 'USD').toUpperCase();
 
   useEffect(() => {
     // Only call API once when component mounts and user is logged in
@@ -178,21 +180,28 @@ const useBonuses = () => {
     });
   };
 
-  const handleClaimBonus = (bonus) => {
+  const handleClaimBonus = ({ bonus, amountOverride, currencyCode } = {}) => {
     if (!bonus) return;
-    // Handle both single and multiple IDs (comma-separated)
     const bonusIds = bonus.id
       ?.toString()
       ?.split(',')
       ?.map((id) => Number(id.trim()))
-      ?.filter((id) => !Number.isNaN(id)); // ensure valid numbers only
-    dispatch(
-      claimBonusStart({
-        bonusId: bonusIds,
-        amount: bonus.amount,
-        bonusType: bonus.type,
-      })
-    );
+      ?.filter((id) => !Number.isNaN(id));
+
+    const normalizedAmount = amountOverride ?? bonus.amount;
+    const payload = {
+      bonusId: bonusIds,
+      amount: normalizedAmount,
+      bonusType: bonus.type,
+    };
+
+    const resolvedCurrencyCode = (currencyCode || userCurrencyCode || '').toUpperCase();
+
+    if (resolvedCurrencyCode) {
+      payload.currencyCode = resolvedCurrencyCode;
+    }
+
+    dispatch(claimBonusStart(payload));
   };
 
   const refetchBonuses = () => dispatch(getBonusesStart());

@@ -15,6 +15,9 @@ const initialState = {
   teams: null,
   singleMarketTotalPage: 1,
   singleMarketCurrentPage: 1,
+  cbOdds: null,
+  cbOddsLoading: false,
+  cbOddsError: false,
 };
 
 const singleEventSlice = createSlice({
@@ -40,6 +43,9 @@ const singleEventSlice = createSlice({
       state.singleEventMarket = {};
       state.marketIds = [];
       state.teams = null;
+      state.cbOdds = initialState.cbOdds;
+      state.cbOddsLoading = initialState.cbOddsLoading;
+      state.cbOddsError = initialState.cbOddsError;
     },
 
     getSingleEventMarketStart: (state) => {
@@ -48,6 +54,9 @@ const singleEventSlice = createSlice({
       state.marketIds = initialState.marketIds;
       state.singleEventMarket = initialState.singleEventMarket;
       state.teams = initialState.teams;
+      state.cbOdds = initialState.cbOdds;
+      state.cbOddsLoading = initialState.cbOddsLoading;
+      state.cbOddsError = initialState.cbOddsError;
     },
 
     loadMoreMarketsStart: (state) => {
@@ -87,6 +96,24 @@ const singleEventSlice = createSlice({
       state.marketTabChangeLoading = true;
       state.singleEventMarket = {};
     },
+    getCbOddsStart: (state) => {
+      state.cbOddsLoading = true;
+      state.cbOddsError = false;
+    },
+    getCbOddsSuccess: (state, action) => {
+      state.cbOddsLoading = false;
+      state.cbOdds = action.payload || null;
+    },
+    getCbOddsFailure: (state) => {
+      state.cbOddsLoading = false;
+      state.cbOdds = null;
+      state.cbOddsError = true;
+    },
+    resetCbOdds: (state) => {
+      state.cbOddsLoading = false;
+      state.cbOddsError = false;
+      state.cbOdds = null;
+    },
   },
 });
 
@@ -101,6 +128,10 @@ export const {
   loadMoreMarketsStart,
   selectMarketCategory,
   marketTabChangeLoadingStart,
+  getCbOddsStart,
+  getCbOddsSuccess,
+  getCbOddsFailure,
+  resetCbOdds,
 } = singleEventSlice.actions;
 
 export default singleEventSlice.reducer;

@@ -11,6 +11,7 @@ const es = {
   update: 'Actualizar',
   create: 'Crear',
   add: 'Añadir',
+  addBet: 'Agregar apuesta',
   remove: 'Quitar',
   close: 'Cerrar',
   menu: 'Menú',
@@ -82,6 +83,7 @@ const es = {
   apply: 'Aplicar',
   reset: 'Restablecer',
   clear: 'Limpiar',
+  clearAll: 'Borrar todo',
   refresh: 'Actualizar',
   reload: 'Recargar',
   retry: 'Reintentar',
@@ -324,6 +326,10 @@ const es = {
   AmountUSD: 'Monto en USD',
   ActualAmount: 'Monto real en USD',
   withdrawalAddress: 'Dirección',
+  YouWillReceive: 'Recibirás',
+  claimBonus: 'Reclamar bono',
+  claimBonusCurrencyTitle: 'Moneda para reclamar bono',
+  claimBonusCurrencyDescription: 'Elige qué moneda usar al reclamar bonos.',
 
   // Form validation messages
   chooseACountry: 'Elige un país',
@@ -506,6 +512,12 @@ const es = {
   // Landing Page
   theMostRewardingCasinoExperience: 'La experiencia de casino más gratificante',
   claimWelcomeBonus: 'Reclamar bono de bienvenida',
+
+  // Bonus Wagering
+  amountToWager: 'Cantidad a Apostar',
+  wageredAmount: 'Cantidad Apostada',
+  winAmount: 'Cantidad Ganada',
+  welcomeBonus: 'Bono de Bienvenida',
   watchAndBetOnBiggestEvents: 'Mira y apuesta en los eventos más grandes de deportes y más allá',
   thousandsOfThrillingGames: 'Miles de juegos emocionantes. Miles de formas de ganar a lo grande.',
   enjoyBestOdds: 'Disfruta de las mejores cuotas con juegos de hasta un 99.5% de retorno al jugador',
@@ -798,6 +810,8 @@ const es = {
   noDescriptionAvailable: 'No hay descripción disponible.',
   edge: 'Margen',
   noDataAvailable: 'No hay datos disponibles',
+  noSelections: 'Sin selecciones aún.',
+  totalOdds: 'Cuotas totales',
   // sportsbook
   betDetails: {
     title: 'Detalles de la apuesta',
@@ -810,7 +824,11 @@ const es = {
     estPayout: 'Pago est.',
     betExists: 'Esta apuesta ya está en tu boleto de apuesta',
     addBetButton: 'Añadir 1 apuesta a mi Boleto de Apuesta',
+    multiBetSameMatchError: 'No se permiten apuestas múltiples del mismo partido',
     viewMore: 'Ver más',
+    noSelections: 'Sin selecciones aún.',
+    clearAll: 'Borrar todo',
+    addBet: 'Agregar apuesta',
   },
   betsDetails: {
     multiple: 'Múltiple',
@@ -1152,6 +1170,11 @@ const es = {
   endedOn: 'Finalizó el {{date}}',
   startsOn: 'Comienza el {{date}}',
   endsOn: 'Finaliza el {{date}}',
+
+  noBetsToPlace: 'No hay apuestas para realizar.',
+  betAmountGreaterThanZero: 'El monto de la apuesta debe ser mayor que 0',
+  oneOrMoreBetsAmountLessThanZero: 'Una o más apuestas tienen un monto menor o igual a 0',
+  errorPlacingBet: 'Se produjo un error al realizar la apuesta.',
 };
 
 export default es;

@@ -11,6 +11,7 @@ const pt = {
   update: 'Atualizar',
   create: 'Criar',
   add: 'Adicionar',
+  addBet: 'Adicionar aposta',
   remove: 'Remover',
   close: 'Fechar',
   menu: 'Menu',
@@ -137,6 +138,7 @@ const pt = {
   apply: 'Aplicar',
   reset: 'Redefinir',
   clear: 'Limpar',
+  clearAll: 'Limpar tudo',
   refresh: 'Atualizar',
   reload: 'Recarregar',
   retry: 'Tentar novamente',
@@ -374,6 +376,10 @@ const pt = {
   AmountUSD: 'Valor em USD',
   ActualAmount: 'Valor Real em USD',
   withdrawalAddress: 'Endereço',
+  YouWillReceive: 'Você receberá',
+  claimBonus: 'Resgatar bônus',
+  claimBonusCurrencyTitle: 'Moeda para resgatar bônus',
+  claimBonusCurrencyDescription: 'Escolha qual moeda usar ao resgatar bônus.',
 
   // Mensagens de validação de formulário
   chooseACountry: 'Escolha um país',
@@ -498,6 +504,12 @@ const pt = {
   thousandsOfThrillingGames: 'Milhares de jogos emocionantes. Milhares de maneiras de ganhar muito.',
   enjoyBestOdds: 'Desfrute das melhores odds com jogos de até 99,5% de retorno ao jogador',
   bonusBoosts: 'Impulsos de Bônus',
+
+  // Bonus Wagering
+  amountToWager: 'Valor a Apostar',
+  wageredAmount: 'Valor Apostado',
+  winAmount: 'Valor Ganho',
+  welcomeBonus: 'Bônus de Boas-Vindas',
 
   // Landing Page Content
   wagerMoreAndSeeRewardsGrow: 'Aposte mais e veja suas recompensas crescerem como um Afiliado Betski',
@@ -796,6 +808,10 @@ const pt = {
     estPayout: 'Ganho Estimado',
     betExists: 'Esta aposta já está no seu talão',
     addBetButton: 'Adicionar 1 aposta ao meu Talão',
+    multiBetSameMatchError: 'Apostas múltiplas da mesma partida não são permitidas',
+    noSelections: 'Nenhuma seleção ainda.',
+    clearAll: 'Limpar tudo',
+    addBet: 'Adicionar aposta',
   },
   betsDetails: {
     multiple: 'Múltipla',

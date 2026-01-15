@@ -14,6 +14,7 @@ const initialState = {
     addressLoader: false,
     emailLoader: false,
     phoneNumberLoader: false,
+    currencyCodeLoader: false,
   },
 
   countryData: null,

@@ -212,8 +212,9 @@ const RewardDropdown = () => {
                     disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (bonus.isFromAPI) {
+                      if (bonus.isFromAPI && isBonusClaimable(bonus)) {
                         handleClaimBonus(bonus);
+                        handleClose();
                       }
                     }}
                     endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={14} /> : null}

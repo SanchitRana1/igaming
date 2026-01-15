@@ -75,52 +75,54 @@ const DepositDetails = ({
   };
   return (
     <AccountContentCard title={t(type.label)}>
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
-        <Grid container spacing={{ sm: 1, us: 0.5 }} sx={{ mb: 1.5 }}>
-          <Grid item md={3} xs={4} us={6}>
-            <CustomTextField
-              inputType="dateField"
-              id="start-date"
-              inputLabel={t('startDate')}
-              value={dayjs(date.startDate)}
-              maxDate={dayjs(date.endDate)}
-              onChange={(newDate) => setDate((prev) => ({ ...prev, startDate: new Date(newDate) }))}
-              disableFuture
-            />
-          </Grid>
+      {type.value !== 'bonuswagering' && (
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <Grid container spacing={{ sm: 1, us: 0.5 }} sx={{ mb: 1.5 }}>
+            <Grid item md={3} xs={4} us={6}>
+              <CustomTextField
+                inputType="dateField"
+                id="start-date"
+                inputLabel={t('startDate')}
+                value={dayjs(date.startDate)}
+                maxDate={dayjs(date.endDate)}
+                onChange={(newDate) => setDate((prev) => ({ ...prev, startDate: new Date(newDate) }))}
+                disableFuture
+              />
+            </Grid>
 
-          <Grid item md={3} xs={4} us={6}>
-            <CustomTextField
-              inputType="dateField"
-              id="end-date"
-              inputLabel={t('endDate')}
-              value={dayjs(date.endDate)}
-              minDate={dayjs(date.startDate)}
-              onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
-              disableFuture
-            />
-          </Grid>
+            <Grid item md={3} xs={4} us={6}>
+              <CustomTextField
+                inputType="dateField"
+                id="end-date"
+                inputLabel={t('endDate')}
+                value={dayjs(date.endDate)}
+                minDate={dayjs(date.startDate)}
+                onChange={(newDate) => setDate((prev) => ({ ...prev, endDate: new Date(newDate) }))}
+                disableFuture
+              />
+            </Grid>
 
-          <Grid item md={3} xs={4} us={6}>
-            <CustomTextField
-              inputType="selectField"
-              inputLabel={t('transactionType')}
-              name="transactionType"
-              value={transactionType}
-              onChange={(e) => {
-                setTransactionType(e.target.value);
-              }}
-              options={renderTransactionTypeList}
-            />
-          </Grid>
+            <Grid item md={3} xs={4} us={6}>
+              <CustomTextField
+                inputType="selectField"
+                inputLabel={t('transactionType')}
+                name="transactionType"
+                value={transactionType}
+                onChange={(e) => {
+                  setTransactionType(e.target.value);
+                }}
+                options={renderTransactionTypeList}
+              />
+            </Grid>
 
-          <Grid item md={3} xs={4} us={6} alignContent="end">
-            <CustomButton buttonType="quaternary" fullWidth onClick={handleFilterClear} disabled={isClearDisabled}>
-              Clear Filter
-            </CustomButton>
+            <Grid item md={3} xs={4} us={6} alignContent="end">
+              <CustomButton buttonType="quaternary" fullWidth onClick={handleFilterClear} disabled={isClearDisabled}>
+                Clear Filter
+              </CustomButton>
+            </Grid>
           </Grid>
-        </Grid>
-      </LocalizationProvider>
+        </LocalizationProvider>
+      )}
 
       {loading ? (
         <Box display="flex" justifyContent="center" alignItems="center" minHeight={150}>
@@ -143,7 +145,9 @@ const DepositDetails = ({
                     primary={capitalizeFirstLetter(
                       type.value === 'casino'
                         ? transaction?.gameName?.en
-                        : BET_STANDARD_SETTLEMENT_CODES[transaction?.status] || transaction?.status
+                        : type.value === 'bonuswagering'
+                          ? transaction?.status
+                          : BET_STANDARD_SETTLEMENT_CODES[transaction?.status] || transaction?.status
                     )}
                     secondary={
                       <>
@@ -165,7 +169,18 @@ const DepositDetails = ({
                             <Divider orientation="vertical" />
                           </Box>
                         )}
-                        {formattedDate}
+                        {type.value === 'bonuswagering' ? (
+                          <Box className="status-badge-box">
+                            <Box className="status-badge success-badge">
+                              {transaction?.bonusType === 'welcome' ? t('welcomeBonus') : t('welcome')}
+                            </Box>
+
+                            <Divider orientation="vertical" />
+                            {formattedDate}
+                          </Box>
+                        ) : (
+                          formattedDate
+                        )}
                       </>
                     }
                   />
@@ -186,39 +201,56 @@ const DepositDetails = ({
                     />
                   )}
 
-                  <ListItemText
-                    primary={
-                      <>
-                        {/* for tips */}
-                        {transaction?.type === '7' ? (
-                          <Typography color={type?.value === 3 ? 'success.light' : 'error.main'}>
-                            {Number(transaction?.amount)?.toFixed(8)}
-                          </Typography>
-                        ) : (
-                          <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
-                            {['FIAT_WITHDRAW', 'FIAT_DEPOSIT'].includes(transaction?.type) &&
-                            transaction?.fiatEquivalent
-                              ? Number(transaction?.fiatEquivalent)?.toFixed(isMobile ? 6 : 8)
-                              : transaction?.amount
-                                ? Number(transaction?.amount)?.toFixed(isMobile ? 6 : 8)
-                                : ''}
-                          </Typography>
-                        )}
-                        <img
-                          src={
-                            transaction?.currencySymbol ? transaction?.currencySymbol : `${imgPath}dollar-yellow.svg`
-                          }
-                          alt="Coin"
-                        />
-                      </>
-                    }
-                    secondary={
-                      <>
-                        <Typography>{transaction?.transactionId}</Typography>
-                        {transaction?.transactionId ? <CustomCopyButton data={transaction?.transactionId} /> : null}
-                      </>
-                    }
-                  />
+                  {type.value === 'bonuswagering' ? (
+                    <>
+                      <ListItemText primary={t('amountToWager')} secondary={transaction?.amountToWager || '-'} />
+                      <ListItemText primary={t('wageredAmount')} secondary={transaction?.wageredAmount || '-'} />
+                      <ListItemText primary={t('winAmount')} secondary={transaction?.winAmount || '-'} />
+                    </>
+                  ) : (
+                    <ListItemText
+                      primary={
+                        <>
+                          {/* for tips */}
+                          {transaction?.type === '7' ? (
+                            <Typography color={type?.value === 3 ? 'success.light' : 'error.main'}>
+                              {Number(transaction?.amount)?.toFixed(8)}
+                            </Typography>
+                          ) : (
+                            <Typography color={['bet', 'Debit'].includes(transaction?.actionType) ? 'error.main' : ''}>
+                              {['FIAT_WITHDRAW', 'FIAT_DEPOSIT'].includes(transaction?.type) &&
+                              transaction?.fiatEquivalent
+                                ? Number(transaction?.fiatEquivalent)?.toFixed(isMobile ? 6 : 8)
+                                : transaction?.amount
+                                  ? Number(transaction?.amount)?.toFixed(isMobile ? 6 : 8)
+                                  : ''}
+                            </Typography>
+                          )}
+                          {transaction?.primaryCurrencyCode === 'USD' ? (
+                            <img
+                              src={
+                                transaction?.currencySymbol
+                                  ? transaction?.currencySymbol
+                                  : `${imgPath}dollar-yellow.svg`
+                              }
+                              alt="Coin"
+                            />
+                          ) : (
+                            <img
+                              src={transaction?.currencySymbol ? transaction?.currencySymbol : `${imgPath}usdt.svg`}
+                              alt="Coin"
+                            />
+                          )}
+                        </>
+                      }
+                      secondary={
+                        <>
+                          <Typography>{transaction?.transactionId}</Typography>
+                          {transaction?.transactionId ? <CustomCopyButton data={transaction?.transactionId} /> : null}
+                        </>
+                      }
+                    />
+                  )}
                 </ListItem>
               );
             })}

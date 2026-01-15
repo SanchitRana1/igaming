@@ -33,7 +33,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
         },
 
         '&:hover': {
-          backgroundColor: theme.palette.liberty.main,
+          backgroundColor: theme.palette.indigo.main,
         },
 
         '&.active, &.Mui-selected, &.Mui-focused': {
@@ -366,7 +366,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             },
 
             '&:hover': {
-              backgroundColor: theme.palette.liberty.main,
+              backgroundColor: theme.palette.indigo.main,
             },
           },
         },
@@ -449,7 +449,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             },
 
             '&:hover': {
-              backgroundColor: theme.palette.liberty.main,
+              backgroundColor: theme.palette.indigo.main,
             },
           },
 
