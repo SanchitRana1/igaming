@@ -18,13 +18,15 @@ const Cms = () => {
             <Box className="cms-box">
               <Box className="heading-text-box" sx={{ backgroundImage: `url(${CMSPageTextContent.bgImgSrc})` }}>
                 <Typography variant="h1" className="heading-text">
-                  {cmsContent?.[0]?.title?.[i18n.language]}
+                  {cmsContent?.[0]?.title?.[i18n.language] || cmsContent?.[0]?.title}
                 </Typography>
               </Box>
 
               <Box
                 className="text-box"
-                dangerouslySetInnerHTML={{ __html: cmsContent?.[0]?.content?.[i18n.language] }}
+                dangerouslySetInnerHTML={{
+                  __html: cmsContent?.[0]?.content?.[i18n.language] || cmsContent?.[0]?.content,
+                }}
               />
             </Box>
           )}
