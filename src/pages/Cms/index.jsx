@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { isObject } from 'lodash';
 import CMSWrapper from './style';
 import CMSPageTextContent from './constant';
 import useCmsContent from './hooks/useCmsContent';
@@ -18,14 +19,16 @@ const Cms = () => {
             <Box className="cms-box">
               <Box className="heading-text-box" sx={{ backgroundImage: `url(${CMSPageTextContent.bgImgSrc})` }}>
                 <Typography variant="h1" className="heading-text">
-                  {cmsContent?.[0]?.title?.[i18n.language] || cmsContent?.[0]?.title}
+                  {isObject(cmsContent?.[0]?.title) ? cmsContent?.[0]?.title?.[i18n.language] : cmsContent?.[0]?.title}
                 </Typography>
               </Box>
 
               <Box
                 className="text-box"
                 dangerouslySetInnerHTML={{
-                  __html: cmsContent?.[0]?.content?.[i18n.language] || cmsContent?.[0]?.content,
+                  __html: isObject(cmsContent?.[0]?.content)
+                    ? cmsContent?.[0]?.content?.[i18n.language]
+                    : cmsContent?.[0]?.content,
                 }}
               />
             </Box>
