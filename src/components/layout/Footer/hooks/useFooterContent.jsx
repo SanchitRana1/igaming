@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import _ from 'lodash';
+import _, { isObject } from 'lodash';
 import { getCmsListStart } from '@reduxSaga/cms/cms.redux';
 import config from '@config/app.config';
 import i18next from 'i18next';
@@ -19,8 +19,8 @@ const useFooterContent = () => {
 
   const { allCms } = useSelector((state) => state.cms);
 
-  const footerContent = allCms?.find(
-    (data) => data?.title?.[i18next?.language] === 'Footers' || data?.title === 'Footers'
+  const footerContent = allCms?.find((data) =>
+    isObject(data?.title) ? data?.title?.[i18next?.language] === 'Footers' : data?.title === 'Footers'
   );
 
   useEffect(() => {
