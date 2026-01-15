@@ -328,6 +328,8 @@ const es = {
   withdrawalAddress: 'Dirección',
   YouWillReceive: 'Recibirás',
   claimBonus: 'Reclamar bono',
+  claimBonusCurrencyTitle: 'Moneda para reclamar bono',
+  claimBonusCurrencyDescription: 'Elige qué moneda usar al reclamar bonos.',
 
   // Form validation messages
   chooseACountry: 'Elige un país',

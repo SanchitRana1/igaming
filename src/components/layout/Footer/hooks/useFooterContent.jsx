@@ -19,7 +19,9 @@ const useFooterContent = () => {
 
   const { allCms } = useSelector((state) => state.cms);
 
-  const footerContent = allCms?.find((data) => data?.title?.[i18next?.language] === 'Footers');
+  const footerContent = allCms?.find(
+    (data) => data?.title?.[i18next?.language] === 'Footers' || data?.title === 'Footers'
+  );
 
   useEffect(() => {
     dispatch(getCmsListStart());

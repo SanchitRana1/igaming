@@ -3,6 +3,7 @@ const formsTypes = {
   address: 'addressLoader',
   email: 'emailLoade',
   phoneNumber: 'phoneNumberLoader',
+  currencyCode: 'currencyCodeLoader',
 };
 
 export default formsTypes;

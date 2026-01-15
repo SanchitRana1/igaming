@@ -325,6 +325,8 @@ const en = {
   withdrawalAddress: 'Address',
   YouWillReceive: 'You will receive',
   claimBonus: 'Claim Bonus',
+  claimBonusCurrencyTitle: 'Claim Bonus Currency',
+  claimBonusCurrencyDescription: 'Choose which currency to use when claiming bonuses.',
 
   // Form validation messages
   chooseACountry: 'Choose a country',
