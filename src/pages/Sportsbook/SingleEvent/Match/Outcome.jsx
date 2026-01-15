@@ -15,7 +15,21 @@ import { getOddName, getTypeEn } from '../../../../helpers/sportsBookHelper';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActive, providerMatchId, gridView }) => {
+const Outcome = ({
+  outcome,
+  is2Column,
+  market,
+  marketName,
+  isLive,
+  isMarketActive,
+  providerMatchId,
+  gridView,
+  isSameGameMulti,
+  sameGameSelections,
+  onSameGameToggle,
+  isCbOddsLoading,
+  availableSelectionMap,
+}) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
@@ -87,6 +101,55 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActiv
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [outcome?.odd]);
 
+  const isSameGameSelected = isSameGameMulti
+    ? sameGameSelections?.some(
+        (sel) => sel.matchMarketId === outcome?.matchMarketId && sel.outcomeId === outcome?.outcomeId
+      )
+    : false;
+
+  const normalizeOutcomeId = (id) => (id === undefined || id === null ? '' : String(id));
+  const providerMarketId = market?.matchMarket?.providerMarketId || '';
+  const specifierKey = market?.matchMarket?.specifier || '';
+  const marketKey = `${providerMarketId}__${specifierKey}`;
+
+  const outcomeProviderId = normalizeOutcomeId(outcome?.providerOutcomeId);
+
+  const allowedSet =
+    availableSelectionMap?.[marketKey] ||
+    availableSelectionMap?.[`${providerMarketId}__`] ||
+    availableSelectionMap?.[`${providerMarketId}__null`];
+  const outcomeConstraint =
+    allowedSet && typeof allowedSet.get === 'function'
+      ? allowedSet.get(outcomeProviderId)
+      : allowedSet?.[outcomeProviderId];
+
+  const isUnavailable =
+    isSameGameMulti &&
+    sameGameSelections.length &&
+    availableSelectionMap &&
+    (!outcomeConstraint || outcomeConstraint.conflict === true);
+
+  const handleSameGameClick = () => {
+    const outcomeName = getOddName(
+      teams,
+      outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
+      outcome?.specialBetValue,
+      is2Column,
+      false
+    );
+
+    onSameGameToggle({
+      marketName,
+      outcomeName,
+      odd: outcome?.odd,
+      matchMarketId: outcome?.matchMarketId,
+      outcomeId: outcome?.outcomeId,
+      matchId: singleEvent?.matchId,
+      outcome,
+      market,
+    });
+  };
+
   if (
     SPORT_ID_DRAW_OUTCOME.includes(singleEvent?.sport?.providerSportId) &&
     oddName === 'draw' &&
@@ -102,48 +165,57 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActiv
     <CustomButton
       buttonType="quaternary"
       fullWidth
-      disabled={quickBetError || isQuickBetLoading}
+      disabled={isSameGameMulti ? isUnavailable || isCbOddsLoading : quickBetError || isQuickBetLoading}
       ref={btnRef}
       onClick={() =>
         LockStatus
           ? outcome?.active &&
-            addOrRemoveToBetslip(
-              outcome,
-              singleEvent,
-              market,
-              getOddName(
-                teams,
-                outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
-                outcome?.specialBetValue,
-                is2Column,
-                false
-              ),
-              marketName,
-              isMobileScreen,
-              providerMatchId,
-              isActive,
-              isLive
-            )
-          : addOrRemoveToBetslip(
-              outcome,
-              singleEvent,
-              market,
-              getOddName(
-                teams,
-                outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
-                outcome?.specialBetValue,
-                is2Column,
-                false
-              ),
-              marketName,
-              isMobileScreen,
-              providerMatchId,
-              isActive,
-              isLive
-            )
+            (isSameGameMulti
+              ? handleSameGameClick()
+              : addOrRemoveToBetslip(
+                  outcome,
+                  singleEvent,
+                  market,
+                  getOddName(
+                    teams,
+                    outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
+                    outcome?.specialBetValue,
+                    is2Column,
+                    false
+                  ),
+                  marketName,
+                  isMobileScreen,
+                  providerMatchId,
+                  isActive,
+                  isLive,
+                  isSameGameMulti
+                ))
+          : isSameGameMulti
+            ? handleSameGameClick()
+            : addOrRemoveToBetslip(
+                outcome,
+
+                singleEvent,
+                market,
+                getOddName(
+                  teams,
+                  outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
+                  outcome?.specialBetValue,
+                  is2Column,
+                  false
+                ),
+                marketName,
+                isMobileScreen,
+                providerMatchId,
+                isActive,
+                isLive,
+                isSameGameMulti
+              )
       }
       key={outcome?.outcomeId}
-      className={`odds-btn ${isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''}`}
+      className={`odds-btn ${isSameGameMulti ? '' : isQuickBetLoading || isActive || quickBetError ? 'bet-place' : ''} ${
+        isSameGameSelected ? 'bet-place' : ''
+      } ${isUnavailable ? 'unavailable' : ''}`}
     >
       {!isQuickBetLoading ? (
         quickBetError ? (
@@ -152,7 +224,9 @@ const Outcome = ({ outcome, is2Column, market, marketName, isLive, isMarketActiv
           <>
             <Typography component="span">{oddName}</Typography>
             <Typography component="span" className="odds-value-text">
-              {LockStatus ? (
+              {isUnavailable ? (
+                'Unavailable'
+              ) : LockStatus ? (
                 outcome?.active && isMarketActive ? (
                   <OutcomeValue oddValue={outcome?.odd} />
                 ) : (

@@ -17,6 +17,14 @@ const PlaceBetBtn = () => {
   const { isLoggedIn } = useAuthHooks();
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
   const activeWallet = useSelector((state) => state.user.activeWallet);
+  const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
+  const hasSameMatchBetsError = useSelector((state) => state.sportsbook.betslip.hasSameMatchBetsError);
+  const hasSgmMixError = useSelector((state) => {
+    const allBets = state.sportsbook.betslip.bets || [];
+    const hasSgm = allBets.some((b) => b?.isSameGameMulti);
+    const hasNonSgm = allBets.some((b) => !b?.isSameGameMulti);
+    return state.sportsbook.betslip.isCombo && hasSgm && hasNonSgm;
+  });
 
   const handlePlaceBet = () => {
     if (!isLoggedIn) {
@@ -28,6 +36,12 @@ const PlaceBetBtn = () => {
       openErrorToaster({ message: t('freeBetActivationRequired') });
       return;
     }
+
+    if (isCombo && hasSameMatchBetsError) {
+      openErrorToaster({ message: t('betDetails.multiBetSameMatchError') });
+      return;
+    }
+
     dispatch(placeBetStart());
     dispatch(fetchVipUserStart());
   };
@@ -36,7 +50,7 @@ const PlaceBetBtn = () => {
     <CustomButton
       buttonType="primary"
       fullWidth
-      disabled={!isLoggedIn ? false : loading || !bets.length}
+      disabled={!isLoggedIn ? false : loading || !bets.length || (isCombo && hasSameMatchBetsError) || hasSgmMixError}
       onClick={handlePlaceBet}
     >
       {loading ? <CircularProgress /> : !isLoggedIn ? t('loginToBet') : t('placeBet')}

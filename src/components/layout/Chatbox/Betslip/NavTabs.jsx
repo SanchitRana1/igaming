@@ -10,12 +10,20 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
   const { openBetsLoading } = useSelector((state) => state.sportsbook.myBets);
   const isSingleBet = bets.length < 2;
 
+  // useEffect(() => {
+  //   if (selectedTab === 'betSlip') {
+  //     const desired = isSingleBet ? 0 : 1;
+  //     if (value !== desired) {
+  //       handleTabChange('_', desired);
+  //     }
+  //   }
+  // }, [bets.length, handleTabChange, isSingleBet, selectedTab, value]);
+
   useEffect(() => {
-    if (selectedTab === 'betSlip') {
-      const desired = isSingleBet ? 0 : 1;
-      if (value !== desired) {
-        handleTabChange('_', desired);
-      }
+    if (selectedTab !== 'betSlip') return;
+
+    if (isSingleBet && value !== 0) {
+      handleTabChange('_', 0);
     }
   }, [bets.length, handleTabChange, isSingleBet, selectedTab, value]);
   const tabs =

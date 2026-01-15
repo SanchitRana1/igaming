@@ -13,6 +13,20 @@ import notify from './notify.helpers';
 
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
+/**
+ * Check if multiple bets are from the same match
+ * @param {Array} bets - Array of bet objects
+ * @returns {boolean} - Returns true if multiple bets are from the same match
+ */
+export const hasSameMatchBets = (bets = []) => {
+  if (bets.length < 2) return false;
+
+  const matchIds = bets.map((bet) => bet?.matchId);
+  const uniqueMatchIds = new Set(matchIds);
+
+  return uniqueMatchIds.size < matchIds.length;
+};
+
 export const formatMatchesData = (matches = []) => {
   if (!matches.length) return [];
   const tempMatches = [...matches];
@@ -49,104 +63,115 @@ export const formatPlaceBetData = (
   isCombo = false,
   comboStake = '',
   selectedCurrencyId = 0,
-  { activeWallet, activeFiatWallet, convertToCrypto } = null
+  { activeWallet, activeFiatWallet, convertToCrypto } = {},
+  totalOddsValue = null
 ) => {
   const payload = {
     selectedCurrencyId,
+    bets: [],
   };
-  if (bets.length === 1) {
-    payload.betType = '1';
-    payload.isFastBet = false; // for now until fastbet is implemented on backend
-    if (convertToCrypto) {
-      payload.stake = Number(
-        currencyConversion({
-          amount: Number(bets[0].stake),
-          activeWallet,
-          activeFiatWallet,
-          convertToCrypto,
-        }) || 0
-      ).toFixed(9);
-    } else {
-      payload.stake = Number(bets[0].stake).toFixed(9);
-    }
 
-    payload.bets = [...bets];
-    for (let count = 0; count < bets.length; count += 1) {
-      const bet = { ...payload.bets[count] };
-      if (!bet.status && !bet.betStatus) {
-        throw new Error(i18next.t('SBhome.OUTCOME_LOCKED'));
-      }
-      delete bet.stake;
-      delete bet.awayTeam;
-      delete bet.homeTeam;
-      delete bet.marketName;
-      delete bet.error;
-      delete bet.betStatus;
-      payload.bets[count] = bet;
+  if (!bets.length) return payload;
+
+  const isSameGameMultiBet = bets?.some((b) => b?.isSameGameMulti);
+
+  const getBetOdds = (bet = {}) => {
+    if (bet?.odds || bet?.odd) return Number(bet?.odds ?? bet?.odd ?? 1);
+    if (Array.isArray(bet?.cbLegs) && bet.cbLegs.length) {
+      return bet.cbLegs.reduce((acc, leg) => acc * Number(leg?.odd ?? leg?.odds ?? 1), 1);
     }
-    return payload;
-  }
-  if (bets.length >= 2 && !isCombo) {
-    payload.betType = '1';
-    payload.isFastBet = false;
-    payload.bets = [...bets];
-    for (let count = 0; count < bets.length; count += 1) {
-      const bet = { ...payload.bets[count] };
-      if (!bet.status && !bet.betStatus) {
-        throw new Error(i18next.t('SBhome.OUTCOME_LOCKED'));
-      }
-      if (convertToCrypto) {
-        bet.stake =
+    return 1;
+  };
+
+  const derivedTotalOdds = totalOddsValue || bets.reduce((acc, b) => acc * getBetOdds(b), 1);
+
+  const formatStakeValue = (stakeAmount) => {
+    const stakeNumber = Number(stakeAmount || 0);
+    const convertedValue = convertToCrypto
+      ? Number(
           currencyConversion({
-            amount: Number(bet?.stake),
+            amount: stakeNumber,
             activeWallet,
             activeFiatWallet,
             convertToCrypto,
-          }).toFixed(9) || 0;
-      } else {
-        bet.stake = Number(bet?.stake);
-      }
+          }) || 0
+        )
+      : stakeNumber;
 
-      delete bet.awayTeam;
-      delete bet.homeTeam;
-      delete bet.marketName;
-      delete bet.error;
-      delete bet.betStatus;
-      payload.bets[count] = bet;
+    return Number(convertedValue.toFixed(9));
+  };
+
+  const formatSelection = (bet = {}) => ({
+    matchId: bet?.matchId,
+    matchMarketId: bet?.matchMarketId,
+    outcomeType: bet?.outcomeType,
+    specialBetValue: bet?.specialBetValue || '',
+    providerOutcomeId: `${bet?.providerOutcomeId ?? ''}`,
+    odd: Number(bet?.odds ?? bet?.odd ?? 0),
+    sportId: `${bet?.sportId ?? ''}`,
+    countryId: `${bet?.countryId ?? ''}`,
+    isLive: !!bet?.isLive,
+    feedProvider: `${bet?.feedProvider ?? '1'}`,
+    tournamentId: `${bet?.tournamentId ?? ''}`,
+    homeTeamId: `${bet?.homeTeamId ?? ''}`,
+    awayTeamId: `${bet?.awayTeamId ?? ''}`,
+    matchTime: bet?.matchTime,
+    matchScoreResult: bet?.matchScoreResult ?? '',
+    messageNumber: bet?.messageNumber,
+    providerMarketId: bet?.providerMarketId,
+  });
+
+  const buildSelections = (bet = {}) => {
+    if (!bet.status && !bet.betStatus) {
+      throw new Error(i18next.t('SBhome.OUTCOME_LOCKED'));
     }
+
+    if (bet?.isSameGameMulti && Array.isArray(bet?.cbLegs) && bet.cbLegs.length) {
+      return bet.cbLegs.map((leg) => ({
+        matchId: bet?.matchId,
+        matchMarketId: leg?.matchMarketId ?? bet?.matchMarketId,
+        outcomeType: leg?.outcomeName || bet?.outcomeType,
+        specialBetValue: leg?.specialBetValue || leg?.outcome?.specialBetValue || bet?.specialBetValue || '',
+        providerOutcomeId: `${leg?.providerOutcomeId ?? leg?.outcome?.providerOutcomeId ?? bet?.providerOutcomeId ?? ''}`,
+        odd: Number(leg?.odd ?? leg?.odds ?? bet?.odds ?? bet?.odd ?? 0),
+        sportId: `${bet?.sportId ?? ''}`,
+        countryId: `${bet?.countryId ?? ''}`,
+        isLive: !!bet?.isLive,
+        feedProvider: `${bet?.feedProvider ?? '1'}`,
+        tournamentId: `${bet?.tournamentId ?? ''}`,
+        homeTeamId: `${bet?.homeTeamId ?? ''}`,
+        awayTeamId: `${bet?.awayTeamId ?? ''}`,
+        matchTime: bet?.matchTime,
+        matchScoreResult: bet?.matchScoreResult ?? '',
+        messageNumber: leg?.messageNumber ?? bet?.messageNumber,
+        providerMarketId: leg?.providerMarketId ?? bet?.providerMarketId,
+      }));
+    }
+
+    return [formatSelection(bet)];
+  };
+
+  if (isCombo) {
+    payload.bets.push({
+      betType: isSameGameMultiBet ? 3 : 2,
+      stake: formatStakeValue(comboStake),
+      feedProvider: `${bets?.[0]?.feedProvider ?? '1'}`,
+      totalOdds: Number(derivedTotalOdds || 0),
+      selections: bets.flatMap((bet) => buildSelections(bet)),
+    });
     return payload;
   }
-  if (bets.length >= 2 && isCombo) {
-    payload.betType = '2';
-    payload.isFastBet = false;
 
-    if (convertToCrypto) {
-      payload.stake =
-        currencyConversion({
-          amount: Number(comboStake),
-          activeWallet,
-          activeFiatWallet,
-          convertToCrypto,
-        }).toFixed(9) || 0;
-    } else {
-      payload.stake = Number(comboStake);
-    }
-
-    payload.bets = [...bets];
-    for (let count = 0; count < bets.length; count += 1) {
-      const bet = { ...payload.bets[count] };
-      if (!bet.status && !bet.betStatus) {
-        throw new Error(i18next.t('SBhome.OUTCOME_LOCKED'));
-      }
-      delete bet.awayTeam;
-      delete bet.homeTeam;
-      delete bet.marketName;
-      delete bet.error;
-      delete bet.betStatus;
-      payload.bets[count] = bet;
-    }
-    return payload;
-  }
+  payload.bets = bets.map((bet) => ({
+    betType: bet?.isSameGameMulti ? 3 : 1,
+    stake: formatStakeValue(bet?.stake),
+    providerMarketId: bet?.providerMarketId,
+    feedProvider: `${bet?.feedProvider ?? '1'}`,
+    ...(bet?.isSameGameMulti
+      ? { totalOdds: Number(bet?.totalOdds ?? bet?.odds ?? bet?.odd ?? getBetOdds(bet) ?? derivedTotalOdds ?? 0) }
+      : {}),
+    selections: buildSelections(bet),
+  }));
 
   return payload;
 };
@@ -217,8 +242,9 @@ export const validatePlaceBetData = (
     }
   }
   if (bets.length >= 2 && !isCombo) {
+    const isSGM = bets?.some((b) => b?.isSameGameMulti);
     bets.forEach((item) => {
-      if (LockStatus && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
+      if (LockStatus && !isSGM && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
         throw new Error('Selection include locked Bets');
       }
       if (!item.stake || Number(item.stake) <= 0 || item.error) {
@@ -236,13 +262,20 @@ export const validatePlaceBetData = (
     });
   }
   if (bets.length >= 2 && isCombo) {
+    const hasSgm = bets?.some((b) => b?.isSameGameMulti);
+    const hasNonSgm = bets?.some((b) => !b?.isSameGameMulti);
+    if (hasSgm && hasNonSgm) {
+      throw new Error('Same Game Multi cannot be combined with other markets');
+    }
+
     if (!comboStake || Number(comboStake) <= 0 || stakeError) {
       if (stakeError) {
         throw new Error(stakeError);
       }
     }
+    const isSGM = hasSgm;
     bets.forEach((item) => {
-      if (LockStatus && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
+      if (LockStatus && !isSGM && (!item.status || `${item.betStatus}` !== '1' || item.marketStatus !== 'active')) {
         throw new Error('Selection include locked Bets');
       }
       const error = validateLimits(

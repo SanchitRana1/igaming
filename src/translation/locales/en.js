@@ -11,6 +11,7 @@ const en = {
   update: 'Update',
   create: 'Create',
   add: 'Add',
+  addBet: 'Add Bet',
   remove: 'Remove',
   close: 'Close',
   menu: 'Menu',
@@ -83,6 +84,7 @@ const en = {
   apply: 'Apply',
   reset: 'Reset',
   clear: 'Clear',
+  clearAll: 'Clear All',
   refresh: 'Refresh',
   reload: 'Reload',
   retry: 'Retry',
@@ -798,6 +800,8 @@ const en = {
   noDescriptionAvailable: 'No description available.',
   edge: 'Edge',
   noDataAvailable: 'No Data Available',
+  noSelections: 'No selections yet.',
+  totalOdds: 'Total Odds',
   // sportsbook
   betDetails: {
     title: 'Bet Details',
@@ -810,7 +814,11 @@ const en = {
     estPayout: 'Est. Payout',
     betExists: 'This bet is already in your bet slip',
     addBetButton: 'Add 1 bet to my Bet Slip',
+    multiBetSameMatchError: 'Multi bets from the same match are not allowed',
     viewMore: 'View More',
+    noSelections: 'No selections yet.',
+    clearAll: 'Clear All',
+    addBet: 'Add Bet',
   },
   betsDetails: {
     multiple: 'Multiple',

@@ -11,6 +11,7 @@ const es = {
   update: 'Actualizar',
   create: 'Crear',
   add: 'Añadir',
+  addBet: 'Agregar apuesta',
   remove: 'Quitar',
   close: 'Cerrar',
   menu: 'Menú',
@@ -82,6 +83,7 @@ const es = {
   apply: 'Aplicar',
   reset: 'Restablecer',
   clear: 'Limpiar',
+  clearAll: 'Borrar todo',
   refresh: 'Actualizar',
   reload: 'Recargar',
   retry: 'Reintentar',
@@ -806,6 +808,8 @@ const es = {
   noDescriptionAvailable: 'No hay descripción disponible.',
   edge: 'Margen',
   noDataAvailable: 'No hay datos disponibles',
+  noSelections: 'Sin selecciones aún.',
+  totalOdds: 'Cuotas totales',
   // sportsbook
   betDetails: {
     title: 'Detalles de la apuesta',
@@ -818,7 +822,11 @@ const es = {
     estPayout: 'Pago est.',
     betExists: 'Esta apuesta ya está en tu boleto de apuesta',
     addBetButton: 'Añadir 1 apuesta a mi Boleto de Apuesta',
+    multiBetSameMatchError: 'No se permiten apuestas múltiples del mismo partido',
     viewMore: 'Ver más',
+    noSelections: 'Sin selecciones aún.',
+    clearAll: 'Borrar todo',
+    addBet: 'Agregar apuesta',
   },
   betsDetails: {
     multiple: 'Múltiple',
