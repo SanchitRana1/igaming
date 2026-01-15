@@ -937,6 +937,18 @@ export const updateSingleMatchMarket = (
   }
   return { tempMarkets, isMarketUpdated, marketIds: tempMarketIds };
 };
+// sportsbook for specific user in production
+
+export const isSportsbookEnabledForUser = (environment, userData, allowedUsername) => {
+  const env = (environment || '').toLowerCase();
+  const username = (userData?.username || userData?.userName || '').trim().toLowerCase();
+  const allow = (allowedUsername || '').trim().toLowerCase();
+
+  if (!env || env !== 'production') return true;
+  if (!allow || !username) return false;
+
+  return username === allow;
+};
 
 export const isAllOutcomesLocked = (outcomes) => {
   let active = false;

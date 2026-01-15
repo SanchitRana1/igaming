@@ -12,6 +12,7 @@ import SportsIcon from '@assets/icons/Sports';
 import DiamondIcon from '@assets/icons/Diamond';
 import { useSelector } from 'react-redux';
 import categoryIcons from '@page/ViewAll/constant';
+// import { isSportsbookEnabledForUser } from '@utils/sportsbookAccess';
 import sideNavBarContent from './constant';
 import LanguageSelector from './components/LanguageSelector';
 // import useSideNavbar from './hooks/useSideNavbar';
@@ -25,6 +26,7 @@ import PromotionsDropdown from './components/PromotionsDropdown';
 // import CustomSearchField from '../../Common_UI/CustomSearchField';
 import { SideNavbarWrapper, ResponsiveMenuButtonWrapper } from './style';
 import OddFormator from './components/OddFormator';
+import { isSportsbookEnabledForUser } from '../../../helpers/sportsBookHelper';
 
 const slideVariants = {
   hidden: { opacity: 0, transition: { duration: 0.5, delay: 0.4 } },
@@ -36,12 +38,15 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
-  const isSportsDisabled = environment === 'production';
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
   // || process.env.NODE_ENV;
 
   // const { handleCasinoRedirection, handleSportRedirection } = useSideNavbar();
   const { casinoGames } = useSelector((state) => state.casino.allGames);
-  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { isLoggedIn, loginData } = useSelector((state) => state.auth);
+  const { userData } = useSelector((state) => state.profile);
+  const userInfo = userData || loginData;
+  const isSportsDisabled = !isSportsbookEnabledForUser(environment, userInfo, waitListUserName);
   const location = useLocation();
 
   const navigate = useNavigate();
@@ -116,7 +121,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                 >
                   {t('casino')}
                 </CustomButton>
-                {environment === 'production' ? (
+                {isSportsDisabled ? (
                   <Tooltip title={t('comingSoon')} arrow>
                     <span>
                       <CustomButton

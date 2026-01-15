@@ -6,10 +6,12 @@ import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 // import { bonusOptionList, casinoOptionList, depositOptionList } from '../constant';
+// import { isSportsbookEnabledForUser } from '@utils/sportsbookAccess';
 import { BET_FILTER, DATE_FILTER } from '../../../../utils/constants';
 import { getCashoutStart, getMyBetsStart, updatePage } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 import notify from '../../../../helpers/notify.helpers';
 import { getAllCasinoBetsStart } from '../../../../redux-saga/casino/casinoBets/casinoBets.redux';
+import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
@@ -18,13 +20,17 @@ dayjs.extend(timezone);
 const useTransactions = () => {
   const { t } = useTranslation();
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
   // || process.env.NODE_ENV;
 
-  const linkTabs = [
-    { label: t('casino'), value: 1 },
-    // commented_sports
-    ...(environment !== 'production' ? [{ label: t('sports'), value: 2 }] : []),
-  ];
+  const { userData } = useSelector((state) => state.profile);
+  const { loginData } = useSelector((state) => state.auth);
+  const sportsEnabled = isSportsbookEnabledForUser(environment, userData || loginData, waitListUserName);
+
+  const linkTabs = useMemo(
+    () => [{ label: t('casino'), value: 1 }, ...(sportsEnabled ? [{ label: t('sports'), value: 2 }] : [])],
+    [sportsEnabled, t]
+  );
   const filterOption = [
     { title: t('active'), value: BET_FILTER.IN_GAME },
     { title: t('settled'), value: BET_FILTER.SETTLED },

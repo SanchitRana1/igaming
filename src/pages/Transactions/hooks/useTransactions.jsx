@@ -11,24 +11,31 @@ import {
   getBonusTransactionStart,
   getBonusWageringTransactionStart,
 } from '@reduxSaga/transactions/transactions.redux';
+// import { isSportsbookEnabledForUser } from '@utils/sportsbookAccess';
 import { bonusOptionList, casinoOptionList, depositOptionList, sportsbookOptionList } from '../constant';
+import { isSportsbookEnabledForUser } from '../../../helpers/sportsBookHelper';
 
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
 dayjs.extend(timezone);
-const environment = import.meta.env.VITE_APP_ENVIRONMENT;
-// || process.env.NODE_ENV;
-// const useTransactions = () => {
 const useTransactions = (activeTab, setActiveTab, page, setPage) => {
-  const linkTabs = [
-    { label: 'Deposit', value: 3 },
-    { label: 'Withdraw', value: 4 },
-    // commented_sports
-    ...(environment !== 'production' ? [{ label: 'SportsBook', value: 0 }] : []),
-    { label: 'Casino', value: 'casino' },
-    { label: 'Bonus', value: 23 },
-    { label: 'Bonus Wagering', value: 'bonuswagering' },
-  ];
+  const { userData } = useSelector((state) => state.profile);
+  const { loginData } = useSelector((state) => state.auth);
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
+  const sportsEnabled = isSportsbookEnabledForUser(environment, userData || loginData, waitListUserName);
+
+  const linkTabs = useMemo(
+    () => [
+      { label: 'Deposit', value: 3 },
+      { label: 'Withdraw', value: 4 },
+      ...(sportsEnabled ? [{ label: 'SportsBook', value: 0 }] : []),
+      { label: 'Casino', value: 'casino' },
+      { label: 'Bonus', value: 23 },
+      { label: 'Bonus Wagering', value: 'bonuswagering' },
+    ],
+    [sportsEnabled]
+  );
 
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);
   const initialEndDate = useMemo(() => dayjs().endOf('day').toDate(), []);

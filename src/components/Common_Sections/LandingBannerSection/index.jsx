@@ -3,11 +3,13 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Box, Typography, useTheme, Tooltip } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+// import { isSportsbookEnabledForUser } from '@utils/sportsbookAccess';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import useSocialHooks from '../../../pages/Auth/components/SocialButtons/hooks/useSocialHooks';
 import RankingProgressCard from '../../Common_UI/RankingProgressCard';
 import LandingBannerWrapper from './style';
+import { isSportsbookEnabledForUser } from '../../../helpers/sportsBookHelper';
 
 const imgPath = '/assets/images/stock-images/';
 
@@ -37,11 +39,16 @@ const LandingBannerSection = (props) => {
     sportsText,
   } = props;
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
+  const { userData } = useSelector((state) => state.profile);
+  const { loginData } = useSelector((state) => state.auth);
   // || process.env.NODE_ENV;
   const [comingOpen, setComingOpen] = useState(false);
   const timerRef = useRef(null);
+  const sportsEnabled = isSportsbookEnabledForUser(environment, userData || loginData, waitListUserName);
 
   const handleComingClick = (e) => {
+    if (sportsEnabled) return;
     e.stopPropagation();
     e.preventDefault();
     setComingOpen(true);
@@ -114,7 +121,7 @@ const LandingBannerSection = (props) => {
 
               {/* Sports Card */}
               {/* // commented_sports */}
-              {environment === 'production' ? (
+              {!sportsEnabled ? (
                 <Tooltip title="Coming Soon" arrow open={comingOpen} onClose={() => setComingOpen(false)}>
                   <span
                     role="button"

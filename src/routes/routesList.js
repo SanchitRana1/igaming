@@ -37,7 +37,6 @@ const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
 const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
 const Leaderboard = lazy(() => import('@page/Leaderboard'));
-const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 // || process.env.NODE_ENV;
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
@@ -231,17 +230,13 @@ const routesList = [
   //   showHeader: false,
   //   showFooter: false,
   // },
-  // commented_sports
-  ...(environment !== 'production'
-    ? [
-        {
-          path: SPORT_ROUTES.SPORTSBOOK_HOME,
-          component: SportBookHome,
-          showHeader: true,
-          showFooter: true,
-        },
-      ]
-    : []),
+  {
+    path: SPORT_ROUTES.SPORTSBOOK_HOME,
+    component: SportBookHome,
+    showHeader: true,
+    showFooter: true,
+    requiresSportsbookAccess: true,
+  },
   {
     // path: SPORT_ROUTES.SPORTSBOOK_MARKETS,
     // component: SportsbookMarkets,
@@ -250,6 +245,7 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+    requiresSportsbookAccess: true,
   },
   {
     // path: SPORT_ROUTES.SPORTSBOOK_MARKETS,
@@ -259,6 +255,7 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+    requiresSportsbookAccess: true,
   },
 
   {
@@ -269,6 +266,7 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+    requiresSportsbookAccess: true,
   },
   {
     path: SPORT_ROUTES.SPORTSBOOK_COUNTRY,
@@ -276,6 +274,7 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+    requiresSportsbookAccess: true,
   },
   {
     path: SPORT_ROUTES.PREMATCH,
@@ -283,6 +282,7 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+    requiresSportsbookAccess: true,
   },
   {
     path: SPORT_ROUTES.MY_BETS,
@@ -290,6 +290,7 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+    // requiresSportsbookAccess: true,
   },
   {
     path: SPORT_ROUTES.LIVE,
@@ -297,6 +298,7 @@ const routesList = [
     isPrivate: false,
     showHeader: false,
     showFooter: false,
+    requiresSportsbookAccess: true,
   },
   // {
   //   path: SPORT_ROUTES.LIVE,

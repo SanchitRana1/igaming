@@ -9,8 +9,10 @@ import CasinoIcon from '@assets/icons/Casino';
 import BetIcon from '@assets/icons/Bet';
 import SportsIcon from '@assets/icons/Sports';
 // import WalletIcon from '@assets/icons/Wallet';
+// import { isSportsbookEnabledForUser } from '@utils/sportsbookAccess';
 import MobileBottomNavbarWrapper from './style';
 import TrophyIcon from '../../../../../assets/icons/Trophy';
+import { isSportsbookEnabledForUser } from '../../../../../helpers/sportsBookHelper';
 
 const MobileBottomNavbar = ({
   handleClickSideNavbarOpen,
@@ -22,18 +24,22 @@ const MobileBottomNavbar = ({
 
   const { bets } = useSelector((state) => state.sportsbook.betslip);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
+  const { userData } = useSelector((state) => state.profile);
+  const { loginData } = useSelector((state) => state.auth);
   // || process.env.NODE_ENV;
   const [comingSoonOpen, setComingSoonOpen] = useState(false);
   const timerRef = useRef(null);
+  const sportsEnabled = isSportsbookEnabledForUser(environment, userData || loginData, waitListUserName);
 
   const handleSportsClick = (e) => {
-    if (environment === 'development') {
-      e.preventDefault();
-      e.stopPropagation();
-      setComingSoonOpen(true);
-      if (timerRef.current) clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => setComingSoonOpen(false), 2000);
-    }
+    if (sportsEnabled) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    setComingSoonOpen(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setComingSoonOpen(false), 2000);
   };
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
@@ -79,7 +85,7 @@ const MobileBottomNavbar = ({
             </Typography>
           </NavLink>
 
-          {environment === 'production' ? (
+          {!sportsEnabled ? (
             <Tooltip
               title={t('comingSoon')}
               placement="top"
