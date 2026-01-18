@@ -1167,6 +1167,18 @@ const en = {
   betAmountGreaterThanZero: 'Bet amount should be greater than 0',
   oneOrMoreBetsAmountLessThanZero: 'One or more bets have a bet amount less than to 0',
   errorPlacingBet: 'An error occurred while placing the bet.',
+
+  //  Quick Bet
+  quickBetInfo:
+    'QuickBet mode is on! After single click on any selection, it will place your bet immediately. See all your bets on ',
+  applyBet: 'Apply Bet',
+  quickBetActiveWithAmount: 'Quick Bet is active with {{amount}} bet',
+  turnOffQuickBet: 'Turn off quick bet',
+  quickBet: 'Quick Bet',
+
+  tipSentSuccessfully: 'Tip sent successfully',
+  minimumBet: 'Minimum Bet {{amount}}',
+  maximumBet: 'Maximum Bet {{amount}}',
 };
 
 export default en;

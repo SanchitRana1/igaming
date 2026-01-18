@@ -1175,6 +1175,18 @@ const es = {
   betAmountGreaterThanZero: 'El monto de la apuesta debe ser mayor que 0',
   oneOrMoreBetsAmountLessThanZero: 'Una o más apuestas tienen un monto menor o igual a 0',
   errorPlacingBet: 'Se produjo un error al realizar la apuesta.',
+
+  //  Quick Bet
+  quickBetInfo:
+    '¡El modo Apuesta rápida está activado! Tras un solo clic en cualquier selección, tu apuesta se realizará de inmediato. Consulta todas tus apuestas en ',
+  applyBet: 'Aplicar apuesta',
+  quickBetActiveWithAmount: 'Apuesta rápida está activo con una apuesta de {{amount}}',
+  turnOffQuickBet: 'Desactivar Apuesta rápida',
+  quickBet: 'Apuesta Rápida',
+
+  tipSentSuccessfully: 'Propina enviada con éxito',
+  minimumBet: 'Apuesta mínima {{amount}}',
+  maximumBet: 'Apuesta máxima {{amount}}',
 };
 
 export default es;
