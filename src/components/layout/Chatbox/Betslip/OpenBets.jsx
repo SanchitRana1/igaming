@@ -10,7 +10,7 @@ import {
   startPoll,
 } from '../../../../redux-saga/sportsbook/myBets/myBets.redux';
 import OpenBetsLoader from './OpenBetLoader';
-import OpenBetsCardWrapper from './style';
+import { OpenBetsCardWrapper } from './style';
 import MyBetsCard from '../../../../pages/Sportsbook/MyBets/components/MyBetsCard';
 import BetsModalDialog from '../../../../pages/Sportsbook/MyBets/components/BetsModalDialog';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';

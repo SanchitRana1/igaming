@@ -388,3 +388,19 @@ export const normalizeStake = (stake) => {
   const num = Number(stake);
   return num === 0 ? '' : stake;
 };
+
+export const validateAmount = ({ amount, limits, t }) => {
+  const value = Number(amount);
+
+  if (!value || value < limits?.minBet) {
+    // return `Minimum Bet ${limits?.minBet}`;
+    return t('minimumBet', { amount: limits?.minBet });
+  }
+
+  if (value > limits?.maxBet) {
+    // return `Maximum Bet ${limits?.maxBet}`;
+    return t('maximumBet', { amount: limits?.maxBet });
+  }
+
+  return '';
+};
