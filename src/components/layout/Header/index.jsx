@@ -3,7 +3,11 @@ import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { pusherStart } from '@reduxSaga/notifications/notifications.redux';
+import {
+  pusherStart,
+  getUserNotificationStart,
+  prependNotification,
+} from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
 import brandLogoImg from '@stock-images/brand-logo-white-1.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
@@ -33,6 +37,7 @@ import {
   setChangeWaitlistStatus,
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
+// import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
   const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
@@ -69,6 +74,21 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       navigate('/');
     },
     [handleClickSideNavbarOpen, isMobileScreen, isSideNavbarOpen, navigate]
+  );
+
+  const handleNotificationSocket = useCallback(
+    (event, data) => {
+      if (event !== 'notification' || !data) return;
+      dispatch(prependNotification(data));
+      dispatch(
+        getUserNotificationStart({
+          page: 1,
+          limit: 10,
+          pusher: true,
+        })
+      );
+    },
+    [dispatch]
   );
 
   useEffect(() => {
@@ -216,6 +236,22 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     handlePaymentStatus,
     authToken
   );
+
+  useWebSocket(
+    authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/private-notification` : null,
+    handleNotificationSocket,
+    authToken
+  );
+  //   useWebSocket(
+  //   authToken && userData?.id
+  //     ? `${config.SOCKET.BACKEND_SOCKET_URL}/private-notification`
+  //     : null,
+  //   (event, data) => {
+  //     console.log('📩 Notification socket event:', event, data);
+  //     handleNotificationSocket(event, data);
+  //   },
+  //   authToken
+  // );
 
   const cashouthandler = (data) => {
     try {

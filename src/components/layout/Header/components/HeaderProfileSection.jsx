@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Badge, Box, CircularProgress, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import CustomMenuDropdown from '@component/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import CustomButtonIcon from '@component/Common_UI/CustomButton/CustomButtonIcon';
 import {
@@ -28,6 +28,7 @@ import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import RewardDropdown from './RewardDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
+import { normalizeNotification } from '../../../../helpers/helper';
 
 const HeaderProfileSection = ({ onBetSlipToggle }) => {
   // commented_sports
@@ -39,11 +40,15 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const { vipUser } = useSelector((state) => state?.vip);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [selectedItem, setSelectedItem] = useState();
+  // const [selectedItem, setSelectedItem] = useState();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const { notificationData } = useSelector((state) => state.notifications) || {};
-  const notiArray = notificationData?.data || [];
+  const location = useLocation();
+  const notiArray = (notificationData?.data || []).map(normalizeNotification);
+  // const notiArray = (notificationData?.data || []).map((raw, index) =>
+  // normalizeNotification(raw, index)
+  // );
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
@@ -77,12 +82,15 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const handleClose = (menuItem) => {
     setAnchorEl(null);
     if (menuItem) {
-      setSelectedItem?.(menuItem);
+      // setSelectedItem?.(menuItem);
       // onMenuItemClick?.(menuItem);
     }
   };
 
   const handleClick = (event) => {
+    if (location.pathname === '/notifications') {
+      return;
+    }
     setAnchorEl(event.currentTarget);
   };
 
@@ -110,7 +118,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
           {isMobileScreen ? null : (
             <CustomTooltip placement="bottom" title={t('Notifications')}>
               <CustomButtonIcon onClick={handleClick}>
-                <Badge variant="dot" invisible={!notiArray?.some((notification) => !notification.is_read)}>
+                <Badge variant="dot" invisible={!notiArray?.some((n) => !n.isRead)}>
                   <BellIcon />
                 </Badge>
               </CustomButtonIcon>
@@ -131,47 +139,43 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
           >
             {notiArray?.length > 0 ? (
               <>
-                {notiArray.map((menuItem, index) => (
+                {notiArray?.slice(0, 5)?.map((menuItem, index) => (
                   <MenuItem
-                    key={menuItem?.notification_id || index}
+                    key={menuItem.id || index}
                     onClick={() => {
-                      // menuItem?.onClick();
-                      // handleClose(menuItem);
-                      if (!menuItem.is_read) {
+                      if (!menuItem.isRead && menuItem.id) {
                         dispatch(
                           getUpdateNotificationStart({
-                            notificationId: menuItem?.notification_id,
+                            notificationId: menuItem.id,
                             isRead: true,
                           })
                         );
                       }
                       dispatch(
                         setNotificationId({
-                          notificationId: menuItem?.notification_id,
+                          notificationId: menuItem.id,
                         })
                       );
-                      navigate('/notifications');
+                      // navigate('/notifications');
                       handleClose();
                     }}
-                    selected={selectedItem?.value === menuItem.value}
                   >
-                    <Box
-                      key={menuItem?.notification_id || index}
-                      className={`notification-box ${!menuItem.is_read ? 'is-read' : ''}`}
-                    >
+                    <Box className={`notification-box ${!menuItem.isRead ? 'is-unread' : ''}`}>
                       <Box className="icon-box">
                         <EmailNotificationIcon />
                       </Box>
                       <Box className="text-box">
                         <Typography variant="h5" className="title-text">
-                          {menuItem.reference_type}
+                          {menuItem.title}
                         </Typography>
-                        <Typography variant="h6" className="subtitle-text">
-                          {menuItem.notification_message}
-                        </Typography>
+                        <Typography
+                          variant="h6"
+                          className="subtitle-text"
+                          dangerouslySetInnerHTML={{ __html: menuItem.description }}
+                        />
                         <Typography component="span" className="time-text">
-                          {menuItem.created_at
-                            ? dayjs.utc(menuItem.created_at).local().format('YYYY-MM-DD hh:mm A')
+                          {menuItem.createdAt
+                            ? dayjs.utc(menuItem.createdAt).local().format('YYYY-MM-DD hh:mm A')
                             : 'Invalid Date'}
                         </Typography>
                       </Box>

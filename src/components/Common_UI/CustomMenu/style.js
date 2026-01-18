@@ -238,6 +238,8 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             '.text-box': {
               width: '100%',
               display: 'flex',
+              flex: 1,
+              minWidth: 0,
               justifyContent: 'flex-start',
               alignItems: 'flex-start',
               flexDirection: 'column',
@@ -256,6 +258,20 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
                 fontSize: theme.spacing(0.75),
                 fontWeight: 400,
                 lineHeight: 1.4,
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'normal',
+              },
+
+              '.subtitle-text img': {
+                width: theme.spacing(1),
+                height: theme.spacing(1),
+                objectFit: 'contain',
+                verticalAlign: 'middle',
+                marginRight: theme.spacing(0.25),
               },
 
               '.time-text': {
