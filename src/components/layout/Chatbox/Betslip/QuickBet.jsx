@@ -181,7 +181,7 @@ const QuickBet = () => {
           ) : null}
         </Box>
         <Typography className="apply-bet-msg">
-          {t('quickBetActiveWithAmount', { amount: Number(applyBetAmount) })}
+          {t('quickBetActiveWithAmount', { amount: Number(applyBetAmount).toFixed(2) })}
         </Typography>
         <CustomButton buttonType="secondary" onClick={handleQuickBetTurnOff} className="quick-bet-off-btn">
           {t('turnOffQuickBet')}

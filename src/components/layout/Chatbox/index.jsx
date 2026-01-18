@@ -12,7 +12,7 @@ import BetSlipWrapper from '../BetSlip/style';
 // import { toggleBetslipSettings } from '../../../redux-saga/UI/UI.redux';
 import { setQuickBet } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
-// import LighteningIcon from '../../../assets/icons/Lightening';
+import LighteningIcon from '../../../assets/icons/Lightening';
 
 const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
   const { t } = useTranslation();
@@ -118,7 +118,7 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
                       color: quickBet ? theme.palette.secondary.main : theme.palette.white.main,
                     }}
                   >
-                    {/* <LighteningIcon /> */}
+                    <LighteningIcon />
                   </Box>
                 </Tooltip>
               }
