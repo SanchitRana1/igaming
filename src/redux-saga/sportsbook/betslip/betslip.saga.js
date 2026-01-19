@@ -16,7 +16,7 @@ import {
 import { placeBetService } from '../../../network/services/sportsbook.service';
 import { formatPlaceBetData, validatePlaceBetData } from '../../../helpers/sportsbook-redux-saga-helper';
 import { getClientIp, notifyError } from '../../../helpers/helper';
-import notify from '../../../helpers/notify.helpers';
+// import notify from '../../../helpers/notify.helpers';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBetInfoService } from '../../../network/services/sportsBets.service';
 
@@ -78,37 +78,141 @@ function* betslipWorker() {
   }
 }
 
+// function* quickBetWorker(action) {
+//   try {
+//     const bets = [action.payload?.bet];
+//     const currState = yield select((state) => state);
+//     const { limits, potentialWin } = currState.sportsbook.betslip;
+//     const currencyId = currState.user?.activeWallet?.currency?.id;
+//     validatePlaceBetData(bets, false, 0, '', potentialWin, limits);
+//     const formattedData = formatPlaceBetData(bets, false, '', currencyId, {
+//       activeWallet: currState.user.activeWallet,
+//       activeFiatWallet: currState.user.activeFiatWallet,
+//       convertToCrypto: currState.user.displayInFiat,
+//     });
+//     console.log(formattedData)
+//     yield placeBetService(formattedData);
+//     yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
+//     notify('SUCCESS', i18next.t('betSentForProcessing'), 'bottom-left');
+//   } catch (error) {
+//     notifyError(error, true);
+//     yield put(placeQuickBetFailure({ bet: action.payload?.bet }));
+//   }
+// }
+
+// function* quickBetWorker(action) {
+//   try {
+//     const ip = yield call(getClientIp);
+//     const currState = yield select((state) => state);
+
+//     const bets = [action.payload?.bet];
+//     const isCombo = false;
+//     const comboStake = 0;
+
+//     const { limits, potentialWin } = currState.sportsbook.betslip;
+//     const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
+
+//     validatePlaceBetData(
+//       bets,
+//       isCombo,
+//       comboStake,
+//       '',
+//       potentialWin,
+//       limits,
+//       isConnectionActive,
+//     );
+
+//     const currencyId = currState.user?.activeWallet?.Currency?.id;
+
+//     const formattedData = formatPlaceBetData(
+//       bets,
+//       isCombo,
+//       comboStake,
+//       currencyId,
+//       {
+//         activeWallet: currState.user.activeWallet,
+//         activeFiatWallet: currState.user.activeFiatWallet,
+//         convertToCrypto: currState.user.displayInFiat,
+//       },
+//       true
+//     );
+
+//     const { bets: formattedBets = [] } = formattedData;
+
+//     const forLive =
+//       formattedBets?.some((bet) => bet?.isLive === true) ?? false;
+
+//     const payload = {
+//       ...formattedData,
+//       forLive,
+//       ipAddress: ip,
+//       deviceType: isMobile ? 'mobile' : 'desktop',
+//       lang: i18next?.language,
+//     };
+
+//     const data = yield placeBetService(payload);
+
+//     if (data?.placed) {
+//       yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
+//       // notify('SUCCESS', i18next.t('betSentForProcessing'), 'bottom-left');
+//     } else {
+//       throw new Error(i18next.t('errorPlacingBet'));
+//     }
+//   } catch (error) {
+//     notifyError(error, true);
+//     yield put(placeQuickBetFailure({ bet: action.payload?.bet }));
+//   }
+// }
+
 function* quickBetWorker(action) {
   try {
-    const bets = [action.payload?.bet];
+    const ip = yield call(getClientIp);
     const currState = yield select((state) => state);
-    const { limits, potentialWin } = currState.sportsbook.betslip;
-    const currencyId = currState.user?.activeWallet?.currency?.id;
-    validatePlaceBetData(bets, false, 0, '', potentialWin, limits);
+
+    const bets = [action.payload?.bet];
+    const isCombo = false;
+    const comboStake = 0;
+
+    const { limits, potentialWin, totalOdds } = currState.sportsbook.betslip;
+
+    const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
+
+    validatePlaceBetData(bets, isCombo, comboStake, '', potentialWin, limits, isConnectionActive);
+
+    const currencyId = currState.user?.activeWallet?.Currency?.id;
+
     const formattedData = formatPlaceBetData(
       bets,
-      false,
-      '',
+      isCombo,
+      comboStake,
       currencyId,
       {
         activeWallet: currState.user.activeWallet,
         activeFiatWallet: currState.user.activeFiatWallet,
         convertToCrypto: currState.user.displayInFiat,
       },
-      bets?.reduce((acc, b) => acc * Number(b?.odds || 1), 1)
+      totalOdds
     );
-    const ip = yield call(getClientIp);
-    const forLive =
-      formattedData?.bets?.some((bet) => bet?.selections?.some((selection) => selection?.isLive)) ?? false;
-    yield placeBetService({
+
+    const { bets: formattedBets = [] } = formattedData;
+
+    const forLive = formattedBets?.some((bet) => bet?.selections?.some((selection) => selection?.isLive)) ?? false;
+
+    const payload = {
       ...formattedData,
       forLive,
       ipAddress: ip,
       deviceType: isMobile ? 'mobile' : 'desktop',
       lang: i18next?.language,
-    });
-    yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
-    notify('SUCCESS', i18next.t('betSentForProcessing'), 'bottom-left');
+    };
+
+    const data = yield placeBetService(payload);
+
+    if (data?.placed) {
+      yield put(placeQuickBetSuccess({ bet: action.payload?.bet }));
+    } else {
+      throw new Error(i18next.t('errorPlacingBet'));
+    }
   } catch (error) {
     notifyError(error, true);
     yield put(placeQuickBetFailure({ bet: action.payload?.bet }));

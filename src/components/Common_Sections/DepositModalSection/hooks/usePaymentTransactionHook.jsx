@@ -432,7 +432,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
       return;
     }
     dispatch(depositTipStart(values));
-    handleClose();
+    // handleClose();
   };
 
   const handleTipCurrency = async (currencyCode, setFieldValue) => {

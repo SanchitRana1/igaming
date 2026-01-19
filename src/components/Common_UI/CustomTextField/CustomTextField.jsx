@@ -80,6 +80,7 @@ const CustomTextField = ({
   classInputLabelText,
   classCustomSwitchField,
   classCustomSwitchInput,
+  noMargin,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -513,7 +514,7 @@ const CustomTextField = ({
 
     case 'switchField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper noMargin={noMargin} className={`custom-input-field-box ${classCustomInputFieldBox}`}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}

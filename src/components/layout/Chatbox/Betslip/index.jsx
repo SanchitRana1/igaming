@@ -15,7 +15,7 @@ import PlaceBetBtn from './PlaceBetBtn';
 import ClearBtn from './ClearBtn';
 import ReuseBtn from './ReuseBtn';
 import QuickBet from './QuickBet';
-import Settings from './Settings';
+// import Settings from './Settings';
 import OpenMyBets from './OpenBets';
 import { setIsChatBoxOpen, toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import { navigateToPage } from '../../../../helpers/store-operations';
@@ -32,6 +32,7 @@ const Betslip = ({ selectedTab }) => {
   const reuseClicked = useSelector((state) => state.sportsbook.betslip.reuseClicked);
   const betPlaced = useSelector((state) => state.sportsbook.betslip.betPlaced);
   const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
+  //  const openBetslipSettings = useSelector((state) => state.UI.openBetslipSettings);
   const value = isCombo ? 1 : 0;
   const dispatch = useDispatch();
   const handleTabChange = useCallback(
@@ -143,7 +144,8 @@ const Betslip = ({ selectedTab }) => {
       ) : (
         <QuickBet />
       )}
-      <Settings />
+      {/* {openBetslipSettings && <Settings />} */}
+      {/* <Settings /> */}
     </>
   );
 };

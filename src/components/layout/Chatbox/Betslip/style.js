@@ -260,5 +260,163 @@ const OpenBetsCardWrapper = styled(Box)(({ theme }) => ({
     },
   },
 }));
+// import { Box, styled } from '@mui/material';
 
-export default OpenBetsCardWrapper;
+const QuickBetWrapper = styled(Box)(({ theme }) => ({
+  '&.quick-bet-wrapper': {
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(1),
+    padding: theme.spacing(0.75),
+    backgroundColor: theme.palette.tertiary.main,
+    transition: '200ms all ease-in-out',
+
+    /* Info message */
+    '.quick-bet-msg': {
+      color: theme.palette.vistaBlue.main,
+      fontSize: theme.spacing(0.75),
+      fontWeight: 500,
+      lineHeight: 1.4,
+
+      a: {
+        color: theme.palette.secondary.main,
+        fontWeight: 600,
+        textDecoration: 'none',
+
+        '&:hover': {
+          textDecoration: 'underline',
+        },
+      },
+    },
+
+    /* Amount section */
+    '.quick-bet-amount': {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: theme.spacing(1),
+    },
+
+    /* Preset buttons */
+    '.quick-amount-btn-wrapper': {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(4, 1fr)',
+      gap: theme.spacing(0.5),
+    },
+
+    '.quick-amount-btn': {
+      minHeight: theme.spacing(2.25),
+      backgroundColor: theme.palette.cetaceanBlue.main,
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(0.75),
+      fontWeight: 600,
+      borderRadius: theme.spacing(0.25),
+      transition: '200ms all ease-in-out',
+
+      '&:hover': {
+        backgroundColor: theme.palette.secondary.main,
+        color: theme.palette.black.main,
+      },
+
+      '&.active': {
+        backgroundColor: theme.palette.secondary.main,
+        color: theme.palette.black.main,
+      },
+
+      '&:disabled': {
+        opacity: 0.5,
+        cursor: 'not-allowed',
+      },
+    },
+
+    /* Input + Apply button */
+    '.applybet-textfield-wrapper': {
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: theme.spacing(0.5),
+
+      '.MuiTextField-root': {
+        flex: 1,
+
+        input: {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          padding: theme.spacing(0.75),
+        },
+
+        '.MuiOutlinedInput-root': {
+          backgroundColor: theme.palette.cetaceanBlue.main,
+          borderRadius: theme.spacing(0.25),
+
+          fieldset: {
+            borderColor: theme.palette.darkElectricBlue.main,
+          },
+
+          '&:hover fieldset': {
+            borderColor: theme.palette.secondary.main,
+          },
+
+          '&.Mui-error fieldset': {
+            borderColor: theme.palette.error.main,
+          },
+        },
+
+        '.MuiFormHelperText-root': {
+          marginLeft: 0,
+          fontSize: theme.spacing(0.625),
+        },
+      },
+    },
+
+    /* Applied bet info */
+    '.apply-bet-msg': {
+      color: theme.palette.secondary.main,
+      fontSize: theme.spacing(0.75),
+      fontWeight: 600,
+      textAlign: 'center',
+    },
+
+    /* Turn off button */
+    '.quick-bet-off-btn': {
+      marginTop: theme.spacing(0.5),
+      backgroundColor: 'transparent',
+      color: theme.palette.error.main,
+      fontSize: theme.spacing(0.75),
+      fontWeight: 600,
+      border: `1px solid ${theme.palette.error.main}`,
+      borderRadius: theme.spacing(0.25),
+      transition: '200ms all ease-in-out',
+
+      '&:hover': {
+        backgroundColor: theme.palette.error.main,
+        color: theme.palette.white.main,
+      },
+    },
+    '.icon-box': {
+      width: theme.spacing(1.125),
+      minWidth: theme.spacing(1.125),
+      height: theme.spacing(1.125),
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+
+      'svg, img': {
+        width: '100%',
+        height: '100%',
+      },
+
+      svg: {
+        fill: theme.palette.secondary.main,
+      },
+
+      img: {
+        objectFit: 'contain',
+        objectPosition: 'center',
+      },
+    },
+  },
+}));
+
+// export default QuickBetWrapper;
+
+export { OpenBetsCardWrapper, QuickBetWrapper };

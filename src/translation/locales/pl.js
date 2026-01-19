@@ -1167,6 +1167,19 @@ const pl = {
   betAmountGreaterThanZero: 'Kwota zakładu musi być większa niż 0',
   oneOrMoreBetsAmountLessThanZero: 'Jedna lub więcej ofert ma kwotę zakładu mniejszą lub równą 0',
   errorPlacingBet: 'Wystąpił błąd podczas składania zakładu.',
+
+  //  Quick Bet
+  quickBetInfo:
+    'Tryb Szybki zakład jest włączony! Po pojedynczym kliknięciu dowolnego wyboru zakład zostanie natychmiast postawiony. Zobacz wszystkie swoje zakłady w ',
+  applyBet: 'Zastosuj zakład',
+  quickBetActiveWithAmount: 'Szybki zakład jest aktywny z kwotą zakładu {{amount}}',
+  turnOffQuickBet: 'Wyłącz Szybki zakład',
+  quickBet: 'Szybki Zakład',
+  clearAll: 'Wyczyść wszystko',
+
+  tipSentSuccessfully: 'Napiwek został wysłany pomyślnie',
+  minimumBet: 'Minimalny zakład {{amount}}',
+  maximumBet: 'Maksymalny zakład {{amount}}',
 };
 
 export default pl;
