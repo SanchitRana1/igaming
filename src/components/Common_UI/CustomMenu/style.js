@@ -246,11 +246,27 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               gap: theme.spacing(0.125),
               padding: theme.spacing(0.75, 1),
 
+              // '.title-text': {
+              //   // color: theme.palette.secondary.main,
+              //   fontSize: theme.spacing(0.875),
+              //   fontWeight: 500,
+              //   lineHeight: 1.4,
+              //   display: '-webkit-box',
+              //   WebkitLineClamp: 1,
+              // },
               '.title-text': {
-                // color: theme.palette.secondary.main,
                 fontSize: theme.spacing(0.875),
                 fontWeight: 500,
                 lineHeight: 1.4,
+
+                display: '-webkit-box',
+                WebkitLineClamp: 1,
+                WebkitBoxOrient: 'vertical',
+
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'normal',
+                minWidth: 0,
               },
 
               '.subtitle-text': {
