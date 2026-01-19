@@ -162,10 +162,20 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
                   >
                     <Box className={`notification-box ${!menuItem.isRead ? 'is-unread' : ''}`}>
                       <Box className="icon-box">
-                        <EmailNotificationIcon />
+                        <EmailNotificationIcon
+                          fill={menuItem?.isRead ? theme.palette.white.main : theme?.palette.secondary.main}
+                        />
                       </Box>
                       <Box className="text-box">
-                        <Typography variant="h5" className="title-text">
+                        <Typography
+                          variant="h5"
+                          className="title-text"
+                          sx={{
+                            color: menuItem?.isRead
+                              ? `${theme.palette.brightGray.mainOpacity} !important`
+                              : `${theme.palette.secondary.main} !important`,
+                          }}
+                        >
                           {menuItem.title}
                         </Typography>
                         <Typography

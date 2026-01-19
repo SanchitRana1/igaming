@@ -81,7 +81,7 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
                   svg: {
                     width: theme.spacing(2),
                     height: theme.spacing(2),
-                    fill: theme.palette.secondary.main,
+                    // fill: theme.palette.primary.main,
                   },
 
                   img: {
@@ -102,7 +102,7 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
                   padding: theme.spacing(0.75, 1),
 
                   '.title-text': {
-                    color: theme.palette.secondary.main,
+                    // color: theme.palette.secondary.main,
                     fontSize: theme.spacing(0.875),
                     fontWeight: 500,
                     lineHeight: 1.4,

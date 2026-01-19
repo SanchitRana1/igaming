@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -19,6 +19,7 @@ import { normalizeNotification } from '../../helpers/helper';
 const Notifications = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const theme = useTheme();
   const [page, setPage] = useState(1);
   const { notificationData, notificationLoading, notificationId, updateNotificationLoading, updatingNotificationId } =
     useSelector((state) => state.notifications) || {};
@@ -96,10 +97,20 @@ const Notifications = () => {
                     titleText={
                       <>
                         <Box className="icon-box">
-                          <EmailNotificationIcon />
+                          <EmailNotificationIcon
+                            fill={item?.isRead ? theme.palette.white.main : theme?.palette.secondary.main}
+                          />
                         </Box>
                         <Box className="text-box">
-                          <Typography variant="h5" className="title-text">
+                          <Typography
+                            variant="h5"
+                            className="title-text"
+                            sx={{
+                              color: item?.isRead
+                                ? `${theme.palette.brightGray.mainOpacity} !important`
+                                : `${theme.palette.secondary.main} !important`,
+                            }}
+                          >
                             {item?.title}
                             <Typography component="span" className="time-text">
                               {item?.createdAt
