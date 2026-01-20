@@ -478,12 +478,10 @@ export const normalizeNotification = (raw) => {
   const lang = i18next.language || 'en';
 
   const data = raw?.private_notification_message || raw;
-  const id =
-    raw?.notification_id ||
-    data?.notification_id ||
-    [data?.type || 'PRIVATE', raw?.created_at || data?.created_at, data?.payload?.currency, data?.payload?.amount]
-      .filter(Boolean)
-      .join('|');
+  const id = raw?.notification_id || data?.notification_id;
+  // || [data?.type || 'PRIVATE', raw?.created_at || data?.created_at, data?.payload?.currency, data?.payload?.amount]
+  //   .filter(Boolean)
+  //   .join('|');
   // const id = i;
 
   // 🔹 PRIVATE / SOCKET notification
@@ -494,7 +492,8 @@ export const normalizeNotification = (raw) => {
 
     const icon = data?.payload?.currency || null;
     const amount = data?.payload?.amount ?? null;
-
+    const tierLogo = data?.payload?.tierLogo || null;
+    const iconStyle = 'width:20px;height:20px;vertical-align:middle;margin:2px 0px;';
     // Replace [currency]
     if (description.includes('[currency]') && icon) {
       description = description.replace(
@@ -502,20 +501,30 @@ export const normalizeNotification = (raw) => {
         `<img 
           src="${icon}" 
           alt="currency" 
-          style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" 
+          style=${iconStyle}
+        />`
+      );
+    }
+    if (description.includes('[tierLogo]') && tierLogo) {
+      description = description.replace(
+        '[tierLogo]',
+        `<img 
+          src="${tierLogo}" 
+          alt="tierLogo" 
+          style=${iconStyle}
         />`
       );
     }
 
-    // Fallback
-    if (!description.includes('<img') && icon && amount) {
-      description = `${description}
-        <img 
-          src="${icon}" 
-          alt="currency" 
-          style="width:16px;height:16px;vertical-align:middle;margin-left:6px;" 
-        /> ${amount}`;
-    }
+    // // Fallback
+    // if (!description.includes('<img') && icon && amount) {
+    //   description = `${description}
+    //     <img
+    //       src="${icon}"
+    //       alt="currency"
+    //       style="width:16px;height:16px;vertical-align:middle;margin-left:6px;"
+    //     /> ${amount}`;
+    // }
 
     return {
       id,
