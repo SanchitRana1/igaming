@@ -93,7 +93,7 @@ const Notifications = () => {
                     key={item?.id || index}
                     expanded={expanded === item?.id}
                     onChange={handleChange(item?.id)}
-                    disabled={updatingNotificationId === item.id}
+                    disabled={updateNotificationLoading && updatingNotificationId !== item.id}
                     titleText={
                       <>
                         <Box className="icon-box">
