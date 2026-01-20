@@ -337,9 +337,9 @@ const Markets = ({
     );
   }
   // commented SGM
-  // if (categoryName === 'Same Game Multi') {
-  //   return <DataNotFound label={t('comingSoon')} />;
-  // }
+  if (categoryName === 'Same Game Multi' && matchDetails?.sportId !== '176') {
+    return <DataNotFound label={t('comingSoon')} />;
+  }
 
   const teamAccordions = renderTeamAccordions();
   const normalMarketComponents = renderMarkets(normalMarkets);
