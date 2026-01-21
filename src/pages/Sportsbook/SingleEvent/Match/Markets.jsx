@@ -337,7 +337,7 @@ const Markets = ({
     );
   }
   // commented SGM
-  if (categoryName === 'Same Game Multi') {
+  if (categoryName === 'Same Game Multi' && matchDetails?.sportId !== '176') {
     return <DataNotFound label={t('comingSoon')} />;
   }
 
