@@ -12,6 +12,7 @@ const pt = {
   create: 'Criar',
   add: 'Adicionar',
   addBet: 'Adicionar aposta',
+  disableQuickBetToAccessSGM: 'Desativar o QuickBet para acessar',
   remove: 'Remover',
   close: 'Fechar',
   menu: 'Menu',

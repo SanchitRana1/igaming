@@ -1183,6 +1183,7 @@ const es = {
   quickBetActiveWithAmount: 'Apuesta rápida está activo con una apuesta de {{amount}}',
   turnOffQuickBet: 'Desactivar Apuesta rápida',
   quickBet: 'Apuesta Rápida',
+  disableQuickBetToAccessSGM: 'Desactivar QuickBet para acceder',
 
   tipSentSuccessfully: 'Propina enviada con éxito',
   minimumBet: 'Apuesta mínima {{amount}}',

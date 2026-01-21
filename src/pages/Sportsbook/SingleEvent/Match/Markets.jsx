@@ -34,6 +34,7 @@ const Markets = ({
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
   const betslipBets = useSelector((state) => state?.sportsbook?.betslip?.bets || []);
+  const isQuickBetOn = useSelector((state) => state?.sportsbook?.betslip?.quickBet);
   const cbOdds = useSelector((state) => state?.sportsbook?.singleEvent?.cbOdds);
   const cbOddsLoading = useSelector((state) => state?.sportsbook?.singleEvent?.cbOddsLoading);
 
@@ -357,23 +358,30 @@ const Markets = ({
           defaultExpanded={!!sameGameSelections.length}
           disabled={!sameGameSelections.length}
           tableContent={
-            <Box display="flex" gap={1} justifyContent="flex-end" alignItems="center">
-              <CustomButton
-                buttonType="secondary"
-                onClick={handleAddSameGameBet}
-                disabled={sameGameSelections.length < 2}
-                sx={{ whiteSpace: 'nowrap' }}
-              >
-                {t('addBet') || 'Add Bet'}
-              </CustomButton>
-              <CustomButton
-                buttonType="quaternary"
-                onClick={handleClearSameGameSelections}
-                disabled={!sameGameSelections.length}
-                sx={{ whiteSpace: 'nowrap' }}
-              >
-                {t('clearAll') || 'Clear All'}
-              </CustomButton>
+            <Box display="flex" flexDirection="column" gap={1} alignItems="flex-end">
+              <Box display="flex" gap={1} justifyContent="flex-end" alignItems="center">
+                <CustomButton
+                  buttonType="secondary"
+                  onClick={handleAddSameGameBet}
+                  disabled={sameGameSelections.length < 2 || isQuickBetOn}
+                  sx={{ whiteSpace: 'nowrap' }}
+                >
+                  {t('addBet') || 'Add Bet'}
+                </CustomButton>
+                <CustomButton
+                  buttonType="quaternary"
+                  onClick={handleClearSameGameSelections}
+                  disabled={!sameGameSelections.length}
+                  sx={{ whiteSpace: 'nowrap' }}
+                >
+                  {t('clearAll') || 'Clear All'}
+                </CustomButton>
+              </Box>
+              {isQuickBetOn && (
+                <Typography variant="body2" color="warning.main" textAlign="right">
+                  {t('disableQuickBetToAccessSGM') || 'Disable QuickBet to access Same Game Multi.'}
+                </Typography>
+              )}
             </Box>
           }
           accordionContent={
