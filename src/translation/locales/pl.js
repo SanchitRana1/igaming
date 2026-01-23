@@ -1175,6 +1175,7 @@ const pl = {
   quickBetActiveWithAmount: 'Szybki zakład jest aktywny z kwotą zakładu {{amount}}',
   turnOffQuickBet: 'Wyłącz Szybki zakład',
   quickBet: 'Szybki Zakład',
+  disableQuickBetToAccessSGM: 'Wyłącz QuickBet, aby uzyskać dostęp',
   clearAll: 'Wyczyść wszystko',
 
   tipSentSuccessfully: 'Napiwek został wysłany pomyślnie',

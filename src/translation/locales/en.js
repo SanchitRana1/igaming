@@ -1175,6 +1175,7 @@ const en = {
   quickBetActiveWithAmount: 'Quick Bet is active with {{amount}} bet',
   turnOffQuickBet: 'Turn off quick bet',
   quickBet: 'Quick Bet',
+  disableQuickBetToAccessSGM: 'Disable QuickBet to access',
 
   tipSentSuccessfully: 'Tip sent successfully',
   minimumBet: 'Minimum Bet {{amount}}',
