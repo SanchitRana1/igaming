@@ -108,26 +108,43 @@ const Outcome = ({
     : false;
 
   const normalizeOutcomeId = (id) => (id === undefined || id === null ? '' : String(id));
+
+  // Step 1: Get providerMarketId from the market
   const providerMarketId = market?.matchMarket?.providerMarketId || '';
-  const specifierKey = market?.matchMarket?.specifier || '';
+
+  // Step 2: Get specifiers from the market
+  const specifierKey = market?.matchMarket?.specifier || null;
+
+  // Step 3: Build the market key (providerMarketId + specifiers)
   const marketKey = `${providerMarketId}__${specifierKey}`;
 
+  // Step 4: Get providerOutcomeId from the outcome
   const outcomeProviderId = normalizeOutcomeId(outcome?.providerOutcomeId);
 
+  // Step 5: Find the matching market in availableSelectionMap using the market key
   const allowedSet =
     availableSelectionMap?.[marketKey] ||
     availableSelectionMap?.[`${providerMarketId}__`] ||
     availableSelectionMap?.[`${providerMarketId}__null`];
+
+  // Step 6: Get the specific outcome from the allowedSet using providerOutcomeId
   const outcomeConstraint =
     allowedSet && typeof allowedSet.get === 'function'
       ? allowedSet.get(outcomeProviderId)
       : allowedSet?.[outcomeProviderId];
 
+  // Step 7: Determine if unavailable
+  // Mark as unavailable ONLY if ALL THREE match AND conflict is true:
+  // 1. providerMarketId matches (part of marketKey)
+  // 2. specifiers match (part of marketKey)
+  // 3. providerOutcomeId matches (outcomeProviderId lookup)
+  // AND outcomeConstraint.conflict === true
   const isUnavailable =
     isSameGameMulti &&
-    sameGameSelections.length &&
-    availableSelectionMap &&
-    (!outcomeConstraint || outcomeConstraint.conflict === true);
+    sameGameSelections.length > 0 &&
+    availableSelectionMap !== null &&
+    outcomeConstraint !== undefined &&
+    outcomeConstraint.conflict === true;
 
   const handleSameGameClick = () => {
     const outcomeName = getOddName(

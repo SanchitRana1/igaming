@@ -105,16 +105,20 @@ const Markets = ({
 
     availableSelectionMarkets.forEach((item) => {
       const providerMarketId = item?.providerMarketId;
-      const specifiers = item?.specifiers || '';
+      const specifiers = item?.specifiers;
       if (!providerMarketId) return;
 
       const key = `${providerMarketId}__${specifiers}`;
       const outcomeIds = Array.isArray(item?.outcomes) ? item.outcomes : [];
 
+      // Check if the market itself has conflict
+      // const marketConflict = Boolean(item?.conflict);
+
       outcomeIds.forEach((o) => {
-        const outId = o?.providerOutcomeId ?? o?.provier_outcome_id;
+        const outId = o?.providerOutcomeId;
         if (outId === undefined || outId === null) return;
         if (!map[key]) map[key] = new Map();
+        // Mark as conflict if either market or outcome has conflict
         map[key].set(String(outId), { conflict: Boolean(o?.conflict) });
       });
     });
