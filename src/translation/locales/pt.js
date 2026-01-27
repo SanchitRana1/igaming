@@ -431,6 +431,9 @@ const pt = {
 
   // sports
   sportsBook: 'Casa de Apostas',
+  sportsbook: {
+    sameGameMulti: 'Multi do Mesmo Jogo',
+  },
   topSports: 'Principais Esportes',
   live: 'Ao Vivo',
   loginToBet: 'Faça login para apostar',

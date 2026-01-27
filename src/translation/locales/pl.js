@@ -877,6 +877,9 @@ const pl = {
     subtitle: 'Nie przegap naszych najnowszych ofert!',
   },
   Sportsbook: 'Zakłady sportowe',
+  sportsbook: {
+    sameGameMulti: 'Multi Tej Samej Gry',
+  },
   Casino: 'Kasyno',
   'Live Casino': 'Kasyno na żywo',
   Esports: 'E-sport',

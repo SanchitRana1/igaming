@@ -10,6 +10,7 @@ import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/Cust
 import MenuDotIcon from '../../../../assets/icons/Menu-Dot';
 import DotCircleIcon from '../../../../assets/icons/DotCircleIcon';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
+import CircleCrossIcon from '../../../../assets/icons/CircleCrossIcon';
 import { MyBetsCardWrapper } from './style';
 import i18n from '../../../../translation';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
@@ -130,8 +131,9 @@ const MyBetsCard = ({
                         <Typography variant="h5" className="team-name">
                           {hasTeamNames
                             ? `${homeTeamName}${homeTeamName && awayTeamName ? ' - ' : ''}${awayTeamName}`.trim()
-                            : marketFallback}{' '}
-                          {t('sportsbook.sameGameMulti') ?? 'SGM'}
+                            : marketFallback}
+                          {/* <br />
+                          {t('sportsbook.sameGameMulti') ?? 'SGM'} */}
                         </Typography>
                       </Box>
 
@@ -159,7 +161,7 @@ const MyBetsCard = ({
                             <Box className="winner-team-box" sx={{ gap: 1 }}>
                               {!(transaction?.settlementStatus === 'in_game' || bet?.outcome?.isLive) && (
                                 <Box className="icon-box">
-                                  <CircleCheckIcon />
+                                  {bet?.settlementStatus === 0 ? <CircleCrossIcon /> : <CircleCheckIcon />}
                                 </Box>
                               )}
                               <Typography variant="h5" className="winner-team-name">
@@ -233,7 +235,7 @@ const MyBetsCard = ({
                     <Box className="winner-team-box">
                       {!(transaction?.settlementStatus === 'in_game' || bet?.outcome?.isLive) && (
                         <Box className="icon-box">
-                          <CircleCheckIcon />
+                          {bet?.settlementStatus === 0 ? <CircleCrossIcon /> : <CircleCheckIcon />}
                         </Box>
                       )}
                       <Typography variant="h5" className="winner-team-name">

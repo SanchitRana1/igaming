@@ -260,8 +260,9 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                                     ? `${homeTeamName} & ${awayTeamName}`
                                     : primaryBet?.matchMarket?.marketName?.[i18n?.language] ||
                                       primaryBet?.matchMarket?.marketName?.en ||
-                                      ''}{' '}
-                                  {t('sportsbook.sameGameMulti') ?? 'SGM'}
+                                      ''}
+                                  {/* <br />
+                                  {t('sportsbook.sameGameMulti') ?? 'SGM'} */}
                                 </Typography>
                               </Typography>
                             </Box>

@@ -883,6 +883,9 @@ const es = {
     subtitle: '¡No te pierdas nuestras últimas ofertas!',
   },
   Sportsbook: 'Casa de Apuestas',
+  sportsbook: {
+    sameGameMulti: 'Multi del Mismo Juego',
+  },
   Casino: 'Casino',
   'Live Casino': 'Casino en vivo',
   Esports: 'eSports',
