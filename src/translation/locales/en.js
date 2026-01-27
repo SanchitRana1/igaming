@@ -875,6 +875,9 @@ const en = {
     subtitle: "Don't miss out on our latest offers!",
   },
   Sportsbook: 'Sportsbook',
+  sportsbook: {
+    sameGameMulti: 'Same Game Multi',
+  },
   Casino: 'Casino',
   'Live Casino': 'Live Casino',
   Esports: 'Esports',
