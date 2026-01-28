@@ -235,6 +235,7 @@ const theme = createTheme({
     sideNavBarWidthExpand: '15rem',
     mobileNavbarHeight: '4rem',
     betSlipWidth: '20rem',
+    liveRainCardHeight: '8.125rem',
     containerWidth: '86.25rem',
   },
 });

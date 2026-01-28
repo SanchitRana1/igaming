@@ -34,8 +34,9 @@ const CustomTextField = ({
   readOnly,
   error,
   helperText,
-  rows = '4',
-  maxRows = '4',
+  // rows,
+  minRows = 1,
+  maxRows = 4,
   multiline,
   options = [],
   name,
@@ -144,7 +145,8 @@ const CustomTextField = ({
             readOnly={readOnly}
             error={error}
             helperText={helperText}
-            rows={rows}
+            // rows={rows}
+            minRows={minRows}
             maxRows={maxRows}
             multiline={multiline}
             name={name}
@@ -190,7 +192,8 @@ const CustomTextField = ({
             readOnly={readOnly}
             error={error}
             helperText={helperText}
-            rows={rows}
+            // rows={rows}
+            minRows={minRows}
             maxRows={maxRows}
             multiline={multiline}
             name={name}
@@ -255,7 +258,8 @@ const CustomTextField = ({
                 minDate={minDate}
                 error={error}
                 helperText={helperText}
-                rows={rows}
+                // rows={rows}
+                minRows={minRows}
                 maxRows={maxRows}
                 multiline={multiline}
                 className={`custom-text-field custom-date-field ${classCustomTextField}  ${classCustomDateField}`}
@@ -450,7 +454,8 @@ const CustomTextField = ({
                 readOnly={readOnly}
                 error={error}
                 helperText={helperText}
-                rows={rows}
+                // rows={rows}
+                minRows={minRows}
                 maxRows={maxRows}
                 multiline={multiline}
                 name={name}

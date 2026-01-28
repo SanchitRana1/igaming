@@ -1,0 +1,180 @@
+import { Box, Collapse, Typography } from '@mui/material';
+import React, { useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+// import { CloseXIcon, LockIcon } from '../../../../../assets/icons';
+import { addStakeInBet, removeOddfromBetslip } from '../../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import { validateBetAmountWithDecimal } from '../../../../../utils/formValidation';
+import OutcomeValue from '../../../../../pages/Sportsbook/shared/OutcomeValue';
+import BetField from './BetField';
+import usePrevious from '../../../../../pages/Sportsbook/Home/hooks/usePrevious';
+import CloseXIcon from '../../../../../assets/icons/Close-X';
+import CustomButtonIcon from '../../../../Common_UI/CustomButton/CustomButtonIcon';
+// import LockIcon from '../../../../../assets/icons/Lock';
+import { navigateToPage } from '../../../../../helpers/store-operations';
+import { BetSlipCardWrapper } from '../style';
+// import { navigateToPage } from '../../../../../helpers/store-operations';
+
+const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const prevOdd = usePrevious(Number(outcome?.odds));
+  const [oddChanged, setOddChanged] = useState(false);
+  const timer = useRef();
+  const { matchId, isLive, providerMatchId } = outcome;
+  const isSameGameMultiBet = outcome?.isSameGameMulti && Array.isArray(outcome?.cbLegs) && outcome.cbLegs.length > 0;
+  useEffect(() => {
+    if (timer.current) {
+      clearTimeout(timer.current);
+    }
+    if (prevOdd && prevOdd !== Number(outcome?.odds)) {
+      setOddChanged(true);
+      timer.current = setTimeout(() => {
+        setOddChanged(false);
+      }, 4000);
+    }
+    return () => {
+      if (timer.current) {
+        clearTimeout(timer.current);
+      }
+    };
+  }, [outcome?.odds]);
+
+  const addStake = (e, index, bet, displayInFiat) => {
+    const value = e.target.value;
+    if (validateBetAmountWithDecimal(value)) {
+      dispatch(addStakeInBet({ stake: value, index, odd: bet, displayInFiat }));
+    }
+  };
+  const removeOdd = (index, bet, isRecentFlag = false) => {
+    dispatch(removeOddfromBetslip({ index, betDetails: bet, isRecent: isRecentFlag }));
+  };
+
+  return (
+    <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
+      <Box className="card-header">
+        {outcome?.isLive ? (
+          <Typography component="span" className="live-label">
+            Live
+          </Typography>
+        ) : null}
+        <Typography
+          variant="h5"
+          className="heading-text"
+          onClick={(e) => {
+            e.stopPropagation();
+            navigateToPage(
+              '/sportsbook/event',
+              {
+                matchId,
+                // sportId,
+                isLive,
+                providerMatchId,
+              },
+              navigate
+            );
+          }}
+        >
+          {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
+        </Typography>
+        <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome, isRecent)} className="close-btn">
+          <CloseXIcon />
+        </CustomButtonIcon>
+      </Box>
+
+      <Box className="card-body">
+        {!isSameGameMultiBet ? (
+          <Typography component="span" className="label-text">
+            {outcome?.marketName || ''}
+          </Typography>
+        ) : null}
+
+        <Box className="winner-team-box">
+          <Typography variant="h6" className="winner-team-name">
+            {isSameGameMultiBet
+              ? ''
+              : `${outcome.outcomeType}` === '1'
+                ? outcome.homeTeam || ''
+                : `${outcome.outcomeType}` === '2'
+                  ? outcome.awayTeam || ''
+                  : outcome?.outcomeType?.includes('{$competitor1}') || outcome?.outcomeType?.includes('{$competitor2}')
+                    ? outcome?.outcomeType
+                        ?.replace('{$competitor1}', outcome.homeTeam || '')
+                        ?.replace('{$competitor2}', outcome.awayTeam || '')
+                    : outcome?.outcomeType || ''}
+          </Typography>
+          {isSameGameMultiBet ? (
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                Total Odds
+              </Typography>
+              <Typography component="span" className="winner-team-odd-text">
+                <OutcomeValue oddValue={outcome?.odds} />
+              </Typography>
+            </Box>
+          ) : (
+            <>
+              <Typography component="span" className="winner-team-odd-text">
+                {outcome?.status && outcome?.marketStatus === 'active' ? (
+                  <OutcomeValue oddValue={outcome?.odds} />
+                ) : (
+                  // <LockIcon fill="white" />
+                  <Typography variant="subtitle2" className="suspended-text">
+                    Suspended
+                  </Typography>
+                )}{' '}
+              </Typography>
+              {oddChanged ? (
+                <Typography variant="subtitle2" className="odd-changed-msg">
+                  Odd Changed
+                </Typography>
+              ) : null}
+            </>
+          )}
+        </Box>
+
+        {isSameGameMultiBet ? (
+          <Box
+            className="sgm-leg-list"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0.75,
+              mt: 1,
+              p: 1,
+              borderRadius: '8px',
+              backgroundColor: 'rgba(255,255,255,0.04)',
+            }}
+          >
+            {outcome.cbLegs.map((leg) => (
+              <Box
+                key={`${leg.matchMarketId}-${leg.outcomeId}`}
+                sx={{ display: 'flex', flexDirection: 'column', gap: 0.25 }}
+              >
+                <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                  {leg.marketName || 'Market'}
+                </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Typography variant="body2" color="text.secondary">
+                    {leg.outcomeName || 'Selection'}
+                  </Typography>
+                </Box>
+              </Box>
+            ))}
+          </Box>
+        ) : null}
+      </Box>
+
+      <Collapse orientation="vertical" in={tabValue === 0} unmountOnExit>
+        <BetField addStake={addStake} index={outcomeIndex} bet={outcome} isRecent={isRecent} />
+      </Collapse>
+      <Collapse in={isCombo ? false : !!outcome.error} unmountOnExit>
+        <Typography className="error-msg" variant="body2">
+          {outcome.error || ''}&nbsp;
+        </Typography>
+      </Collapse>
+    </BetSlipCardWrapper>
+  );
+};
+
+export default Bet;

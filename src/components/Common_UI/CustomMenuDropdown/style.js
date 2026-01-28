@@ -109,7 +109,7 @@ const MenuDropdownWrapper = styled(Menu)(({ theme }) => ({
         },
 
         '&:not(:last-child)': {
-          height: theme.spacing(3),
+          height: theme.spacing(2.5),
           marginBottom: theme.spacing(0.125),
         },
 

@@ -1,22 +1,22 @@
 import { put, takeLatest } from 'redux-saga/effects';
 import notify from '../../helpers/notify.helpers';
 import {
-  getChatRules,
+  getChatboxRules,
   getFileSizeValidation,
   getPinnedMsgsService,
-  getPrevousChatsList,
+  getPreviousChatboxList,
   getUsersList,
   postMessage,
-  updateChatNotificationStatus,
+  updateChatboxNotificationStatus,
   updateUnseenCount,
 } from '../../network/services/chatbox.service';
 import {
   getFileValidationFailure,
-  getChatFileValidationStart,
+  getChatboxFileValidationStart,
   getFileValidationSuccess,
-  getPreviousChatsFailure,
-  getPreviousChatsStart,
-  getPreviousChatsSuccess,
+  getPreviousChatboxFailure,
+  getPreviousChatboxStart,
+  getPreviousChatboxSuccess,
   getUserListFailure,
   getUserListStart,
   getUserListSuccess,
@@ -26,12 +26,12 @@ import {
   updateUnseenCountFailure,
   updateUnseenCountStart,
   updateUnseenCountSuccess,
-  getChatRulesStart,
-  getChatRulesSuccess,
-  getChatRulesFailure,
-  updateChatNotificationStatusSuccess,
-  updateChatNotificationStatusFailure,
-  updateChatNotificationStatusStart,
+  getChatboxRulesStart,
+  getChatboxRulesSuccess,
+  getChatboxRulesFailure,
+  updateChatboxNotificationStatusSuccess,
+  updateChatboxNotificationStatusFailure,
+  updateChatboxNotificationStatusStart,
   getPinnedMsgStart,
   getPinnedMsgSuccess,
   getPinnedMsgFailure,
@@ -41,11 +41,11 @@ import { objectToFormData } from '../../helpers/helper';
 function* chatboxWatcher() {
   yield takeLatest(sendNewMessageStart.type, sendNewMessageWorker);
   yield takeLatest(getUserListStart.type, getUserListWorker);
-  yield takeLatest(getPreviousChatsStart.type, getChatListWorker);
-  yield takeLatest(updateUnseenCountStart.type, updateUnseenCountWorkder);
-  yield takeLatest(getChatFileValidationStart.type, getSizeValidationWorker);
-  yield takeLatest(getChatRulesStart.type, getRulesWorker);
-  yield takeLatest(updateChatNotificationStatusStart.type, editChatNotificationStatusWorker);
+  yield takeLatest(getPreviousChatboxStart.type, getChatboxListWorker);
+  yield takeLatest(updateUnseenCountStart.type, updateUnseenCountWorker);
+  yield takeLatest(getChatboxFileValidationStart.type, getSizeValidationWorker);
+  yield takeLatest(getChatboxRulesStart.type, getRulesWorker);
+  yield takeLatest(updateChatboxNotificationStatusStart.type, editChatboxNotificationStatusWorker);
   yield takeLatest(getPinnedMsgStart.type, getPinnedMsgWorker);
 }
 
@@ -85,7 +85,7 @@ function* getUserListWorker(action) {
   }
 }
 
-function* updateUnseenCountWorkder() {
+function* updateUnseenCountWorker() {
   try {
     const { error } = yield updateUnseenCount();
     if (!error) yield put(updateUnseenCountSuccess());
@@ -97,33 +97,33 @@ function* updateUnseenCountWorkder() {
   }
 }
 
-function* getChatListWorker() {
+function* getChatboxListWorker() {
   try {
-    const resp = yield getPrevousChatsList({
+    const resp = yield getPreviousChatboxList({
       language: 'en',
     });
-    if (resp) yield put(getPreviousChatsSuccess(resp));
+    if (resp) yield put(getPreviousChatboxSuccess(resp));
   } catch (error) {
-    yield put(getPreviousChatsFailure());
+    yield put(getPreviousChatboxFailure());
   }
 }
 
 function* getRulesWorker() {
   try {
-    const data = yield getChatRules();
-    if (data) yield put(getChatRulesSuccess(data?.messageResult));
+    const data = yield getChatboxRules();
+    if (data) yield put(getChatboxRulesSuccess(data?.messageResult));
   } catch (error) {
-    yield put(getChatRulesFailure());
+    yield put(getChatboxRulesFailure());
   }
 }
 
-function* editChatNotificationStatusWorker(action) {
+function* editChatboxNotificationStatusWorker(action) {
   try {
-    const data = yield updateChatNotificationStatus(action.payload);
+    const data = yield updateChatboxNotificationStatus(action.payload);
     notify('SUCCESS', 'Notification Status Updated Successfully');
-    yield put(updateChatNotificationStatusSuccess({ chatNotification: !!data?.userDetail?.chatNotification }));
+    yield put(updateChatboxNotificationStatusSuccess({ chatboxNotification: !!data?.userDetail?.chatboxNotification }));
   } catch (e) {
-    yield put(updateChatNotificationStatusFailure());
+    yield put(updateChatboxNotificationStatusFailure());
     notify('ERROR', 'Error while updating notification status!');
   }
 }

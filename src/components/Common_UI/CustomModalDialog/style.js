@@ -198,6 +198,109 @@ const ModalDialog = styled(Dialog)(({ theme, isWaitlist }) => ({
     },
   },
 
+  '&.tip-rain-modal-dialog': {
+    '.MuiDialog-container': {
+      '.MuiDialog-paper': {
+        '.MuiDialogContent-root': {
+          '.para-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+            marginBottom: theme.spacing(1),
+          },
+
+          '.custom-input-field-box': {
+            '.MuiFormControl-root.custom-text-field': {
+              '.MuiInputBase-root': {
+                '.MuiInputAdornment-root': {
+                  '.custom-menu-dropdown-box': {
+                    '.base-btn': {
+                      padding: `${theme.spacing(0.5, 0.625)} !important`,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  '&.tip-information-modal-dialog': {
+    '.MuiDialog-container': {
+      '.MuiDialog-paper': {
+        '.MuiDialogContent-root': {
+          '.tip-information-box': {
+            width: '100%',
+            backgroundColor: theme.palette.tertiary.main,
+            borderRadius: theme.spacing(0.5),
+            display: 'flex',
+            flexDirection: 'column',
+
+            '.tip-information-list-item': {
+              width: '100%',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: theme.spacing(0.5),
+              padding: theme.spacing(0.75, 1),
+
+              '&:not(:last-child)': {
+                borderBottom: `1px solid ${theme.palette.policeBlue.main}`,
+              },
+
+              '.info-box': {
+                display: 'flex',
+                justifyContent: 'flex-start',
+                alignItems: 'center',
+                gap: theme.spacing(0.5),
+
+                '.info-icon-box': {
+                  width: theme.spacing(1.125),
+                  minWidth: theme.spacing(1.125),
+                  height: theme.spacing(1.125),
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+
+                  'svg, img': {
+                    width: '100%',
+                    height: '100%',
+                  },
+
+                  svg: {
+                    fill: theme.palette.white.main,
+                  },
+
+                  img: {
+                    objectFit: 'contain',
+                    objectPosition: 'center',
+                  },
+                },
+
+                '.info-text': {
+                  color: theme.palette.white.main,
+                  fontSize: theme.spacing(0.875),
+                  fontWeight: 600,
+                  lineHeight: 1.4,
+                },
+              },
+
+              '.label-text': {
+                color: theme.palette.coolGrey.main,
+                fontSize: theme.spacing(0.875),
+                fontWeight: 600,
+                lineHeight: 1.4,
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('md')]: {
     '.MuiDialog-container': {
       '.MuiDialog-paper': {
