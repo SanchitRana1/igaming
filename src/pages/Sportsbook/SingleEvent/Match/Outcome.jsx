@@ -113,7 +113,7 @@ const Outcome = ({
   const providerMarketId = market?.matchMarket?.providerMarketId || '';
 
   // Step 2: Get specifiers from the market
-  const specifierKey = market?.matchMarket?.specifier || null;
+  const specifierKey = market?.matchMarket?.matchMarketSpecifier || null;
 
   // Step 3: Build the market key (providerMarketId + specifiers)
   const marketKey = `${providerMarketId}__${specifierKey}`;
