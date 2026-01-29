@@ -1,12 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
-import { CircularProgress, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, CircularProgress, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { formatMarketName } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import OutcomeValue from '../../shared/OutcomeValue';
 import usePrevious from '../hooks/usePrevious';
 import useOutcome from '../hooks/useOutcome';
+import CloseXIcon from '../../../../assets/icons/Close-X';
 // import LockIcon from '../../../../assets/icons/Lock';
 const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
@@ -115,7 +116,10 @@ const Outcome = ({ t, outcome, is2Column, index, match, market, betStatus, isLiv
       >
         {!isQuickBetLoading ? (
           quickBetError ? (
-            <>dsfsdf</>
+            // <>X</>
+            <Box className="error-icon-box">
+              <CloseXIcon />
+            </Box>
           ) : (
             <>
               <Typography component="span">{oddName}</Typography>
@@ -172,7 +176,9 @@ const Outcome = ({ t, outcome, is2Column, index, match, market, betStatus, isLiv
     >
       {!isQuickBetLoading ? (
         quickBetError ? (
-          <>dsfsdf</>
+          <Box className="error-icon-box">
+            <CloseXIcon />
+          </Box>
         ) : (
           <>
             <Typography component="span">{oddName}</Typography>

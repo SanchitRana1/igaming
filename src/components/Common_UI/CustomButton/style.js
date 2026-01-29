@@ -264,7 +264,14 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
       },
     },
   },
+  '&.quick-amount-btn.active': {
+    backgroundColor: `${theme.palette.secondary.main} !important`,
+    color: `${theme.palette.black.main} !important`,
 
+    svg: {
+      fill: `${theme.palette.black.main} !important`,
+    },
+  },
   '&.animation-red': {
     overflow: 'hidden',
 

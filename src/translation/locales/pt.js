@@ -12,6 +12,7 @@ const pt = {
   create: 'Criar',
   add: 'Adicionar',
   addBet: 'Adicionar aposta',
+  disableQuickBetToAccessSGM: 'Desativar o QuickBet para acessar',
   remove: 'Remover',
   close: 'Fechar',
   menu: 'Menu',
@@ -430,6 +431,9 @@ const pt = {
 
   // sports
   sportsBook: 'Casa de Apostas',
+  sportsbook: {
+    sameGameMulti: 'Multi do Mesmo Jogo',
+  },
   topSports: 'Principais Esportes',
   live: 'Ao Vivo',
   loginToBet: 'Faça login para apostar',

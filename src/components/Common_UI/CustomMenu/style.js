@@ -224,7 +224,7 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               svg: {
                 width: theme.spacing(2),
                 height: theme.spacing(2),
-                fill: theme.palette.secondary.main,
+                // fill: theme.palette.secondary.main,
               },
 
               img: {
@@ -238,17 +238,35 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
             '.text-box': {
               width: '100%',
               display: 'flex',
+              flex: 1,
+              minWidth: 0,
               justifyContent: 'flex-start',
               alignItems: 'flex-start',
               flexDirection: 'column',
               gap: theme.spacing(0.125),
               padding: theme.spacing(0.75, 1),
 
+              // '.title-text': {
+              //   // color: theme.palette.secondary.main,
+              //   fontSize: theme.spacing(0.875),
+              //   fontWeight: 500,
+              //   lineHeight: 1.4,
+              //   display: '-webkit-box',
+              //   WebkitLineClamp: 1,
+              // },
               '.title-text': {
-                color: theme.palette.secondary.main,
                 fontSize: theme.spacing(0.875),
                 fontWeight: 500,
                 lineHeight: 1.4,
+
+                display: '-webkit-box',
+                WebkitLineClamp: 1,
+                WebkitBoxOrient: 'vertical',
+
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'normal',
+                minWidth: 0,
               },
 
               '.subtitle-text': {
@@ -256,6 +274,20 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
                 fontSize: theme.spacing(0.75),
                 fontWeight: 400,
                 lineHeight: 1.4,
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'normal',
+              },
+
+              '.subtitle-text img': {
+                width: theme.spacing(1),
+                height: theme.spacing(1),
+                objectFit: 'contain',
+                verticalAlign: 'middle',
+                marginRight: theme.spacing(0.25),
               },
 
               '.time-text': {

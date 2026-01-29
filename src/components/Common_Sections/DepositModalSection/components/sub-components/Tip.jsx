@@ -10,13 +10,13 @@ import usePaymentTransactionsHooks from '../../hooks/usePaymentTransactionHook';
 import { tipValidationSchema } from '../../schema';
 import ErrorComponent from '../../../../Common_UI/ErrorComponent/ErrorComponent';
 
-const Tip = () => {
+const Tip = ({ handleClose }) => {
   const { t } = useTranslation();
   const formikHelpersRef = useRef(null);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const getCountry = false;
   const { handleTipCurrency, tipCurrencyOptions, isDepositTipLoading, handleSendTip, userWallets, selectedCurrency } =
-    usePaymentTransactionsHooks({ getCoutry: getCountry });
+    usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose });
   const tipInitialValues = {
     currency: '',
     username: '',
@@ -31,7 +31,8 @@ const Tip = () => {
   // on sending tip
   const handleTip = async (values, helpers) => {
     formikHelpersRef.current = helpers;
-    const selectedWallet = userWallets.find((wallet) => wallet.Currency.code === values?.currency);
+    console.log({ userWallets, currency: values?.currency });
+    const selectedWallet = userWallets?.find((wallet) => wallet?.Currency?.code === values?.currency);
     if (!selectedWallet) return;
     const currencyId = selectedWallet.Currency.id;
     const payload = {

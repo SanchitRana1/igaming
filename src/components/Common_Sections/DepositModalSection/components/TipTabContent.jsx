@@ -5,7 +5,7 @@ import Tip from './sub-components/Tip';
 import Verification from './sub-components/Verification';
 import { TipTabContentWrapper } from './style';
 
-const TipTabContent = () => {
+const TipTabContent = ({ handleClose }) => {
   const { userData } = useSelector((state) => state.profile);
   const { isProfileComplete, emailVerified } = userData || {};
 
@@ -13,7 +13,7 @@ const TipTabContent = () => {
     <TipTabContentWrapper className="tip-tab-content-wrapper">
       {/* <Typography variant="h6" sx={{ textAlign: "center", padding: "1.5rem 0" }}>Coming Soon</Typography> */}
       {/* put changes here */}
-      {(userData && !isProfileComplete) || !emailVerified ? <Verification /> : <Tip />}
+      {(userData && !isProfileComplete) || !emailVerified ? <Verification /> : <Tip handleClose={handleClose} />}
     </TipTabContentWrapper>
   );
 };

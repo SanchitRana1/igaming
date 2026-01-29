@@ -15,7 +15,7 @@ import {
   openSuccessToaster,
 } from '../../../../network/interceptors/handlers/toaster.helpers';
 import BetIcon from '../../../../assets/icons/Bet';
-import { getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
+import { addOddToBetslip, getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { formattedDate } from '../../../../helpers/helper';
 import DividerLogo from '../../../../components/Common_UI/DividerLogo';
 import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
@@ -37,6 +37,66 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
 
   const { currentBetInfoLoading, currentBetInfo } = useSelector((state) => state.sportsbook.betslip);
   const dispatch = useDispatch();
+  const isSgm = currentBetInfo?.betType === 3;
+
+  const buildSgmBetDetails = () => {
+    const primaryBet = currentBetInfo?.Bets?.[0];
+    if (!primaryBet) return null;
+
+    const homeTeamName = primaryBet?.homeTeam?.teamName?.[i18n?.language] || primaryBet?.homeTeam?.teamName?.en || '';
+    const awayTeamName = primaryBet?.awayTeam?.teamName?.[i18n?.language] || primaryBet?.awayTeam?.teamName?.en || '';
+    const cbLegs = currentBetInfo?.Bets?.map((subBet) => ({
+      matchMarketId: subBet?.matchMarketId,
+      outcomeId: subBet?.outcomeId,
+      marketName: subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en || '',
+      outcomeName: formatMarketName(
+        subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language] ||
+          subBet?.outcome?.marketOutcome?.outcomeName?.en,
+        subBet?.Market?.specifier?.[0],
+        subBet?.outcome?.specialBetValue,
+        [
+          { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
+          { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
+        ]
+      ),
+      odd: subBet?.price,
+      providerOutcomeId: subBet?.outcome?.providerOutcomeId,
+      specialBetValue: subBet?.outcome?.specialBetValue,
+      marketId: subBet?.marketId,
+    }))?.filter((leg) => leg?.matchMarketId && leg?.outcomeId);
+
+    return {
+      countryId: primaryBet?.countryId || primaryBet?.Match?.countryId,
+      sportId: primaryBet?.sportId || primaryBet?.Match?.sportId,
+      feedProvider: 1,
+      outcomeType: 'Same Game Multi',
+      specialBetValue: primaryBet?.outcome?.specialBetValue,
+      tournamentId: primaryBet?.tournamentId || primaryBet?.Match?.tournamentId,
+      odds: price ?? primaryBet?.price,
+      providerOutcomeId: primaryBet?.outcome?.providerOutcomeId,
+      marketId: primaryBet?.Market?.marketId,
+      matchId: primaryBet?.matchId,
+      matchMarketId: primaryBet?.matchMarketId,
+      matchMarketIds: currentBetInfo?.Bets?.map((b) => b?.matchMarketId).filter(Boolean),
+      homeTeamId: Number(primaryBet?.homeTeamId),
+      awayTeamId: Number(primaryBet?.awayTeamId),
+      homeTeam: homeTeamName,
+      awayTeam: awayTeamName,
+      outcomeId: primaryBet?.outcomeId,
+      marketName:
+        primaryBet?.Market?.marketName?.[i18n?.language] || primaryBet?.Market?.marketName?.en || 'Same Game Multi',
+      isLive: primaryBet?.outcome?.isLive ?? primaryBet?.Match?.isLive,
+      providerMatchId: primaryBet?.Match?.providerMatchId,
+      matchTime: primaryBet?.Match?.matchDate,
+      status: true,
+      betStatus: primaryBet?.betStatus ?? primaryBet?.Match?.betStatus,
+      marketStatus: primaryBet?.matchMarket?.status || 'active',
+      messageNumber: primaryBet?.outcome?.messageNumber,
+      providerMarketId: primaryBet?.Market?.providerMarketId ?? primaryBet?.matchMarket?.providerMarketId,
+      isSameGameMulti: true,
+      cbLegs,
+    };
+  };
 
   const transformedBets = currentBetInfo?.Bets?.map((betInfo) => ({
     outcome: betInfo.outcome,
@@ -177,61 +237,148 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 </Typography>
               </Box>
               <Box className="card-body">
-                {currentBetInfo?.Bets?.length > 0 && (
-                  <>
-                    {currentBetInfo.Bets.map((subBet) => (
-                      <Box key={subBet.betId} className="card-body-inner">
-                        <Box className="teams-text-box">
-                          <Typography component="h6" className="teams-name-text">
-                            <DotIcon />
-                            <Typography component="span">
-                              {subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en} & <br />
-                              {subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en}
+                {currentBetInfo?.Bets?.length > 0 &&
+                  (isSgm
+                    ? (() => {
+                        const primaryBet = currentBetInfo.Bets[0];
+                        const homeTeamName =
+                          primaryBet?.homeTeam?.teamName?.[i18n?.language] || primaryBet?.homeTeam?.teamName?.en || '';
+                        const awayTeamName =
+                          primaryBet?.awayTeam?.teamName?.[i18n?.language] || primaryBet?.awayTeam?.teamName?.en || '';
+                        const hasTeamNames = Boolean(homeTeamName || awayTeamName);
+                        return (
+                          <Box key="sgm" className="card-body-inner sgm-wrap">
+                            <Box className="teams-text-box">
+                              <Typography component="h6" className="teams-name-text">
+                                {primaryBet?.Sport?.iconUrl ? (
+                                  <img src={primaryBet?.Sport?.iconUrl} alt="sport-icon" className="sport-icon" />
+                                ) : (
+                                  <DotIcon />
+                                )}
+                                <Typography component="span">
+                                  {hasTeamNames
+                                    ? `${homeTeamName} & ${awayTeamName}`
+                                    : primaryBet?.matchMarket?.marketName?.[i18n?.language] ||
+                                      primaryBet?.matchMarket?.marketName?.en ||
+                                      ''}
+                                  {/* <br />
+                                  {t('sportsbook.sameGameMulti') ?? 'SGM'} */}
+                                </Typography>
+                              </Typography>
+                            </Box>
+
+                            <Typography component="span" className="date-time-text">
+                              {formattedDate(primaryBet?.Match?.matchDate)}
                             </Typography>
+
+                            <Box
+                              className="winner-team-box"
+                              sx={{ flexDirection: 'column', alignItems: 'flex-start', gap: 1 }}
+                            >
+                              {currentBetInfo.Bets.map((subBet) => (
+                                <Box key={subBet.betId} className="sgm-selection" sx={{ width: '100%' }}>
+                                  <Typography component="span" className="label-text">
+                                    {formatMarketName(
+                                      subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
+                                      subBet?.Market?.specifier,
+                                      subBet?.outcome?.specialBetValue,
+                                      [
+                                        {
+                                          type: 'home',
+                                          team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) },
+                                        },
+                                        {
+                                          type: 'away',
+                                          team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) },
+                                        },
+                                      ]
+                                    )}
+                                  </Typography>
+                                  <Box className="winner-team-box" sx={{ gap: 1 }}>
+                                    <Typography variant="h6" className="winner-team-name">
+                                      {formatMarketName(
+                                        subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+                                        subBet?.Market?.specifier?.[0],
+                                        subBet?.outcome?.specialBetValue,
+                                        [
+                                          {
+                                            type: 'home',
+                                            team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) },
+                                          },
+                                          {
+                                            type: 'away',
+                                            team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) },
+                                          },
+                                        ]
+                                      )}
+                                    </Typography>
+                                    <Typography component="span" className="winner-team-odd-text">
+                                      {subBet?.price?.toFixed(2)}
+                                    </Typography>
+                                  </Box>
+                                </Box>
+                              ))}
+                            </Box>
+                          </Box>
+                        );
+                      })()
+                    : currentBetInfo.Bets.map((subBet) => (
+                        <Box key={subBet.betId} className="card-body-inner">
+                          <Box className="teams-text-box">
+                            <Typography component="h6" className="teams-name-text">
+                              {subBet?.Sport?.iconUrl ? (
+                                <img src={subBet?.Sport?.iconUrl} alt="sport-icon" className="sport-icon" />
+                              ) : (
+                                <DotIcon />
+                              )}
+
+                              <Typography component="span">
+                                {subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en} &{' '}
+                                <br />
+                                {subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en}
+                              </Typography>
+                            </Typography>
+
+                            <Typography component="span" className="label-text">
+                              {formatMarketName(
+                                subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
+                                subBet?.Market?.specifier,
+                                subBet?.outcome?.specialBetValue,
+                                [
+                                  { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
+                                  { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
+                                ]
+                              )}
+                            </Typography>
+                          </Box>
+
+                          <Typography component="span" className="date-time-text">
+                            {formattedDate(subBet?.Match?.matchDate)}
                           </Typography>
 
-                          <Typography component="span" className="label-text">
-                            {formatMarketName(
-                              subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
-                              subBet?.Market?.specifier,
-                              subBet?.outcome?.specialBetValue,
-                              [
-                                { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
-                                { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
-                              ]
-                            )}
-                          </Typography>
-                        </Box>
-
-                        <Typography component="span" className="date-time-text">
-                          {formattedDate(subBet?.Match?.matchDate)}
-                        </Typography>
-
-                        <Box className="winner-team-box">
-                          <Typography variant="h6" className="winner-team-name">
-                            {/* {subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor1}'
+                          <Box className="winner-team-box">
+                            <Typography variant="h6" className="winner-team-name">
+                              {/* {subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor1}'
                               ? subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en
                               : subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor2}'
                                 ? subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en
                                 : subBet?.outcome?.marketOutcome?.outcomeName?.en} */}
-                            {formatMarketName(
-                              subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
-                              subBet?.Market?.specifier?.[0],
-                              subBet?.outcome?.specialBetValue,
-                              [
-                                { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
-                                { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
-                              ]
-                            )}
-                          </Typography>
-                          <Typography component="span" className="winner-team-odd-text">
-                            {subBet?.price?.toFixed(2)}
-                          </Typography>
+                              {formatMarketName(
+                                subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+                                subBet?.Market?.specifier?.[0],
+                                subBet?.outcome?.specialBetValue,
+                                [
+                                  { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
+                                  { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
+                                ]
+                              )}
+                            </Typography>
+                            <Typography component="span" className="winner-team-odd-text">
+                              {subBet?.price?.toFixed(2)}
+                            </Typography>
+                          </Box>
                         </Box>
-                      </Box>
-                    ))}
-                  </>
-                )}
+                      )))}
               </Box>
 
               <Box className="cashout-list-text-wrap">
@@ -277,6 +424,15 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 buttonType="tertiary"
                 onClick={(e) => {
                   e.stopPropagation();
+
+                  if (isSgm) {
+                    const sgmBet = buildSgmBetDetails();
+                    if (sgmBet) {
+                      dispatch(addOddToBetslip({ betDetails: sgmBet }));
+                    }
+                    onClose();
+                    return;
+                  }
 
                   transformedBets?.forEach((betInfo) => {
                     const { outcome, match, market, oddName, formatMarketName: name } = betInfo;

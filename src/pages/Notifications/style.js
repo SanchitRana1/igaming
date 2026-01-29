@@ -9,6 +9,42 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
         maxWidth: theme.layoutComponent.containerWidth,
         margin: `${theme.spacing(1)} auto`,
 
+        '.MuiAccordionDetails-root': {
+          padding: theme.spacing(1.25, 1.5),
+
+          '.accordion-content': {
+            display: 'flex',
+            alignItems: 'flex-start',
+          },
+
+          '.notification-description': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.85),
+            lineHeight: 1.6,
+            fontWeight: 500,
+
+            // spacing between text & inline icon
+            img: {
+              width: theme.spacing(1.75),
+              height: theme.spacing(1.75),
+              objectFit: 'contain',
+              verticalAlign: 'middle',
+              margin: theme.spacing(0, 0.5),
+            },
+
+            // improve readability
+            '& strong': {
+              fontWeight: 600,
+              color: theme.palette.secondary.main,
+            },
+
+            '& span': {
+              display: 'inline-flex',
+              alignItems: 'center',
+            },
+          },
+        },
+
         '.MuiAccordion-root.accordion': {
           '.accordion-header': {
             // backgroundColor: `rgba(${theme.palette.primary.mainOpacity}, 0.5)`,
@@ -45,7 +81,7 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
                   svg: {
                     width: theme.spacing(2),
                     height: theme.spacing(2),
-                    fill: theme.palette.secondary.main,
+                    // fill: theme.palette.primary.main,
                   },
 
                   img: {
@@ -66,7 +102,7 @@ const NotificationsWrapper = styled(Box)(({ theme }) => ({
                   padding: theme.spacing(0.75, 1),
 
                   '.title-text': {
-                    color: theme.palette.secondary.main,
+                    // color: theme.palette.secondary.main,
                     fontSize: theme.spacing(0.875),
                     fontWeight: 500,
                     lineHeight: 1.4,

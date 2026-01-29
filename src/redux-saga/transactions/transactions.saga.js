@@ -424,14 +424,14 @@ function* depositTipWorker(action) {
     const res = yield getDepositTipService(action?.payload);
     if (!res || res?.error) {
       yield put(depositTipFailure());
-      openErrorToaster({ message: res?.error || 'Something went wrong' });
+      openErrorToaster({ message: res?.error || translateLanguage('somethingWentWrong') });
       return;
     }
     yield put(depositTipSuccess(res));
-    openSuccessToaster({ message: res.message || 'Tip sent successfully' });
+    openSuccessToaster({ message: res.message || translateLanguage('tipSentSuccessfully') });
   } catch (err) {
     yield put(depositTipFailure());
-    openErrorToaster({ message: err?.message || 'Something went wrong' });
+    openErrorToaster({ message: err?.message || translateLanguage('Something went wrong') });
   }
 }
 

@@ -80,7 +80,7 @@ const UserProfileModal = ({ open, onClose, userId }) => {
             {showTipTab ? (
               <>
                 <br />
-                <TipTabContent />
+                <TipTabContent handleClose={onClose} />
               </>
             ) : (
               <Box className="user-profile-statistics-box">

@@ -388,3 +388,167 @@ export const normalizeStake = (stake) => {
   const num = Number(stake);
   return num === 0 ? '' : stake;
 };
+
+export const validateAmount = ({ amount, limits, t }) => {
+  const value = Number(amount);
+
+  if (!value || value < limits?.minBet) {
+    // return `Minimum Bet ${limits?.minBet}`;
+    return t('minimumBet', { amount: limits?.minBet });
+  }
+
+  if (value > limits?.maxBet) {
+    // return `Maximum Bet ${limits?.maxBet}`;
+    return t('maximumBet', { amount: limits?.maxBet });
+  }
+
+  return '';
+};
+// export const normalizeNotification = (raw) => {
+//   const lang = i18next.language || 'en';
+
+//   // 🔹 PRIVATE / SOCKET notification
+//   if (raw?.private_notification_message || raw?.messages) {
+//     const data = raw.private_notification_message || raw;
+
+//     const message =
+//       data.messages?.[lang] ||
+//       data.messages?.en ||
+//       {};
+
+//     let description = message.description || '';
+
+//     const icon = data.payload?.currency || null;
+//     const amount = data.payload?.amount ?? null;
+
+//     /**
+//      * Replace [currency] placeholder with icon + amount
+//      * Example:
+//      * "Your withdrawal request of [currency] 0.73 is in progress."
+//      */
+//     if (description.includes('[currency]') && icon) {
+//       description = description.replace(
+//         '[currency]',
+//         `<img
+//            src="${icon}"
+//            alt="currency"
+//            style="width:16px;height:16px;vertical-align:middle;margin-right:4px;"
+//          />`
+//       );
+//     }
+
+//     /**
+//      * Fallback for badly formatted translations
+//      * (like URL + amount stuck together)
+//      */
+//     if (!description.includes('<img') && icon && amount) {
+//       description = `${description}
+//         <img
+//           src="${icon}"
+//           alt="currency"
+//           style="width:16px;height:16px;vertical-align:middle;margin-left:6px;"
+//         /> ${amount}`;
+//     }
+
+//     return {
+//       id: raw.notification_id || Date.now(),
+//       title: message.title || '',
+//       description, // ⚠️ contains HTML
+//       icon,
+//       amount,
+//       createdAt: raw.created_at || new Date().toISOString(),
+//       isRead: raw.is_read ?? false,
+//       type: data.type || 'PRIVATE',
+//     };
+//   }
+
+//   // 🔹 GLOBAL / API notification
+//   return {
+//     id: raw.notification_id,
+//     title: raw.reference_type || '',
+//     description: raw.notification_message || '',
+//     icon: null,
+//     amount: null,
+//     createdAt: raw.created_at,
+//     isRead: raw.is_read ?? false,
+//     type: 'GLOBAL',
+//   };
+// };
+export const normalizeNotification = (raw) => {
+  const lang = i18next.language || 'en';
+
+  const data = raw?.private_notification_message || raw;
+  const id = raw?.notification_id || data?.notification_id;
+  // || [data?.type || 'PRIVATE', raw?.created_at || data?.created_at, data?.payload?.currency, data?.payload?.amount]
+  //   .filter(Boolean)
+  //   .join('|');
+  // const id = i;
+
+  // 🔹 PRIVATE / SOCKET notification
+  if (raw?.private_notification_message || raw?.messages) {
+    const message = data.messages?.[lang] || data.messages?.en || {};
+
+    let description = message.description || '';
+
+    const icon = data?.payload?.currency || null;
+    const amount = data?.payload?.amount ?? null;
+    const tierLogo = data?.payload?.tierLogo || null;
+    const iconStyle = 'width:20px;height:20px;vertical-align:middle;margin:2px 0px;';
+    // Replace [currency]
+    if (description.includes('[currency]') && icon) {
+      description = description.replace(
+        '[currency]',
+        `<img 
+          src="${icon}" 
+          alt="currency" 
+          style=${iconStyle}
+        />`
+      );
+    }
+    if (description.includes('[tierLogo]') && tierLogo) {
+      description = description.replace(
+        '[tierLogo]',
+        `<img 
+          src="${tierLogo}" 
+          alt="tierLogo" 
+          style=${iconStyle}
+        />`
+      );
+    }
+
+    // // Fallback
+    // if (!description.includes('<img') && icon && amount) {
+    //   description = `${description}
+    //     <img
+    //       src="${icon}"
+    //       alt="currency"
+    //       style="width:16px;height:16px;vertical-align:middle;margin-left:6px;"
+    //     /> ${amount}`;
+    // }
+
+    return {
+      id,
+      title: message.title || '',
+      description,
+      icon,
+      amount,
+      createdAt: raw.created_at || data.created_at,
+      // isRead: raw.is_read ?? false,
+      isRead: Boolean(raw.is_read) ?? false,
+      type: data.type || 'PRIVATE',
+    };
+  }
+
+  // 🔹 GLOBAL / API notification
+  return {
+    id,
+    title: raw.reference_type || '',
+    description: raw.notification_message || '',
+    icon: null,
+    amount: null,
+    createdAt: raw.created_at,
+    // isRead: raw.is_read ?? false,
+    isRead: Boolean(raw.is_read) ?? false,
+    type: 'GLOBAL',
+  };
+};

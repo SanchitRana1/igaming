@@ -1,8 +1,9 @@
 import { Box, styled } from '@mui/material';
 
-const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
+const InputFieldBoxWrapper = styled(Box)(({ noMargin, theme }) => ({
   '&.custom-input-field-box': {
-    marginBottom: theme.spacing(1.5),
+    ...(noMargin ? { marginBottom: theme.spacing(0) } : { marginBottom: theme.spacing(1.5) }),
+    // marginBottom: theme.spacing(1.5),
 
     // LABEL STYLE
     '.input-label-text': {
@@ -429,9 +430,10 @@ const InputFieldBoxWrapper = styled(Box)(({ theme }) => ({
       display: 'flex',
 
       '.MuiFormControlLabel-label': {
-        color: theme.palette.white.main,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 400,
+        color: theme.palette.secondary.main,
+        // fontSize: theme.spacing(0.875),
+        fontSize: noMargin ? theme.spacing(0.675) : theme.spacing(0.875),
+        fontWeight: 500,
         lineHeight: 1.4,
       },
 

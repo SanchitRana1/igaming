@@ -1,4 +1,5 @@
 import { Box, styled } from '@mui/material';
+// import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 
 const BetSlipWrapper = styled(Box)(({ theme }) => ({
   width: '100%',
@@ -73,6 +74,12 @@ const BetSlipWrapper = styled(Box)(({ theme }) => ({
             transform: 'none !important',
           },
         },
+      },
+
+      '.switch': {
+        display: 'flex',
+        alignItems: 'center',
+        marginTop: theme.spacing(1),
       },
 
       '.close-btn-box': {
