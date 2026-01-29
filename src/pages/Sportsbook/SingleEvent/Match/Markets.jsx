@@ -45,6 +45,13 @@ const Markets = ({
   const teamMap = {}; // teamName → playerMap
   const normalMarkets = [];
 
+  const filterOutcomesByCustomBet = (outcomes) => {
+    if (categoryName?.toLowerCase() === 'same game multi') {
+      return outcomes?.filter((outcome) => outcome?.customBet === true) || [];
+    }
+    return outcomes || [];
+  };
+
   marketIds?.forEach((marketId) => {
     const market = singleEventMarket?.[marketId];
     if (!market) return;
@@ -54,7 +61,10 @@ const Markets = ({
     const isPlayerMarket =
       Array.isArray(specifier) && specifier.some((s) => s.name === 'player' && s.type === 'string');
 
-    const firstOutcome = market?.outcome?.[0];
+    const filteredOutcomes = filterOutcomesByCustomBet(market?.outcome);
+    if (!filteredOutcomes || filteredOutcomes.length === 0) return;
+
+    const firstOutcome = filteredOutcomes[0];
 
     if (isPlayerMarket && firstOutcome) {
       /** TEAM — NOW EXTRACTED FROM OUTCOME */
@@ -72,14 +82,14 @@ const Markets = ({
 
       const clonedMarket = {
         ...market,
-        outcome: market.outcome.map((o) => ({ ...o })),
+        outcome: filteredOutcomes.map((o) => ({ ...o })),
       };
 
       teamMap[teamName][playerName].push(clonedMarket);
     } else {
       normalMarkets.push({
         ...market,
-        outcome: market.outcome?.map((o) => ({ ...o })) || [],
+        outcome: filteredOutcomes.map((o) => ({ ...o })),
       });
     }
   });
@@ -105,7 +115,7 @@ const Markets = ({
 
     availableSelectionMarkets.forEach((item) => {
       const providerMarketId = item?.providerMarketId;
-      const specifiers = item?.specifiers;
+      const specifiers = item?.specifiers ?? '';
       if (!providerMarketId) return;
 
       const key = `${providerMarketId}__${specifiers}`;
