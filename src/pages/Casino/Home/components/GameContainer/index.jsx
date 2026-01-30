@@ -481,7 +481,6 @@ const GameContainer = () => {
               className="close-btn"
               onClick={() => {
                 // dispatch(getUserWalletsStart());
-                console.log('closing');
                 navigate(-1, { replace: true });
               }}
             >
@@ -493,7 +492,6 @@ const GameContainer = () => {
         <CustomModalDialog
           open={showConfirm}
           onClose={() => {
-            console.log('closing');
             navigate(-1, { replace: true });
           }}
           fullWidth

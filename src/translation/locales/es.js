@@ -545,7 +545,7 @@ const es = {
   takeControl: 'Toma el control',
   quizTime: 'Hora del quiz',
   explore: 'Explorar',
-  copyrightText: '© 2025 Betski | Todos los derechos reservados.',
+  copyrightText: '© 2026 Betski | Todos los derechos reservados.',
   neverLetAnyoneStealYourJoy:
     'Nunca dejes que nadie te robe la alegría. Ni siquiera nosotros. Llama al 1-800 GAMBLER (426-4537) si el juego te está robando la alegría.',
 

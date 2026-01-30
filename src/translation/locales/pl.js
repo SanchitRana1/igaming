@@ -542,7 +542,7 @@ const pl = {
   takeControl: 'Przejmij kontrolę',
   quizTime: 'Czas na quiz',
   explore: 'Odkrywaj',
-  copyrightText: '© 2025 Betski | Wszelkie prawa zastrzeżone.',
+  copyrightText: '© 2026 Betski | Wszelkie prawa zastrzeżone.',
   neverLetAnyoneStealYourJoy:
     'Nigdy nie pozwól nikomu ukraść Twojej radości. Nawet nam. Zadzwoń pod numer 1-800 GAMBLER (426-4537), jeśli hazard kradnie Twoją radość.',
 

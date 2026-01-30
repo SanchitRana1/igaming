@@ -82,7 +82,7 @@ const footerTextContent = {
     { socialIcon: <DiscordIcon />, href: 'https://discord.gg/bm4xtMEzBV', external: true },
   ],
   brandLogo,
-  copyrightText: '© 2025 Betski | All Rights Reserved.',
+  copyrightText: '© 2026 Betski | All Rights Reserved.',
   paraText_01:
     'Never let anyone steal your joy. Not even us. Call 1-800 GAMBLER (426-4537) if your gambling is stealing your joy.',
   paraText_02:
