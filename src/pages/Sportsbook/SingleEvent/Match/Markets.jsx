@@ -352,15 +352,23 @@ const Markets = ({
     );
   }
   // commented SGM
-  if (categoryName === 'Same Game Multi' && !['176', '14', '196'].includes(matchDetails?.sportId)) {
+  if (categoryName === 'Same Game Multi' && !['176', '14', '196', '105'].includes(matchDetails?.sportId)) {
     return <DataNotFound label={t('comingSoon')} />;
   }
 
   const teamAccordions = renderTeamAccordions();
   const normalMarketComponents = renderMarkets(normalMarkets);
 
-  if (!teamAccordions && !normalMarketComponents.length) {
+  if (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) {
     return <DataNotFound label={t('noMarketFound')} />;
+  }
+
+  if (!marketIds || marketIds.length === 0) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
+        <ThreeDotLoader />
+      </Box>
+    );
   }
 
   return (
@@ -369,6 +377,7 @@ const Markets = ({
         <CustomAccordion
           panelId="sgm-panel"
           titleText={`${t('totalOdds') || 'Total Odds'}: ${totalSgmOdds.toFixed(2)}`}
+          titleSx={{ alignContent: 'center' }}
           defaultExpanded={!!sameGameSelections.length}
           disabled={!sameGameSelections.length}
           tableContent={

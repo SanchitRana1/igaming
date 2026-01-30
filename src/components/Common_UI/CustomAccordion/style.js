@@ -32,6 +32,7 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
         fontSize: theme.spacing(0.875),
         fontWeight: 600,
         lineHeight: 1.4,
+        textTransform: 'capitalize',
       },
 
       '.count-chip': {
