@@ -19,6 +19,8 @@ const initialState = {
   luckyBetsValuesChanged: false,
   myBetsValuesChanged: false,
   myBetsTotalPages: 0,
+  recentCasinoWins: [],
+  recentCasinoWinsLoading: false,
 };
 
 const casinoBets = createSlice({
@@ -60,6 +62,19 @@ const casinoBets = createSlice({
     getAllCasinoBetsFailure: (state) => ({
       ...state,
       loading: false,
+      error: true,
+    }),
+    getRecentCasinoWinsStart: (state) => {
+      state.recentCasinoWinsLoading = true;
+    },
+    getRecentCasinoWinsSuccess: (state, action) => {
+      state.recentCasinoWinsLoading = false;
+      state.success = true;
+      state.recentCasinoWins = action.payload?.data || [];
+    },
+    getRecentCasinoWinsFailure: (state) => ({
+      ...state,
+      recentCasinoWinsLoading: false,
       error: true,
     }),
     addNewBetByWS: (state, action) => {
@@ -116,6 +131,9 @@ export const {
   addNewBetByWS,
   addNewWSBetInMyBets,
   startLiveBetsPoll,
+  getRecentCasinoWinsStart,
+  getRecentCasinoWinsSuccess,
+  getRecentCasinoWinsFailure,
 } = casinoBets.actions;
 
 export default casinoBets.reducer;
