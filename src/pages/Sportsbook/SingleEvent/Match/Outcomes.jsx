@@ -56,6 +56,10 @@ const Outcomes = ({
     outcomeName = outcomeName.replaceAll('{$competitor1}', competitor1);
     outcomeName = outcomeName.replaceAll('{$competitor2}', competitor2);
 
+    // Replace "Home" and "Away" keywords with actual team names
+    outcomeName = outcomeName.replace(/\bHome\b/g, competitor1);
+    outcomeName = outcomeName.replace(/\bAway\b/g, competitor2);
+
     // return {
     //   ...outcome,
     //   marketOutcome: {
@@ -86,7 +90,11 @@ const Outcomes = ({
           homeTeamName?.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en || name.split(' ')[0];
         const c2 =
           awayTeamName?.team?.teamName?.[i18next.language] || awayTeamName?.team?.teamName?.en || name.split(' ')[0];
-        return name.replaceAll('{$competitor1}', c1).replaceAll('{$competitor2}', c2);
+        let formattedName = name.replaceAll('{$competitor1}', c1).replaceAll('{$competitor2}', c2);
+        // Replace "Home" and "Away" keywords with actual team names
+        formattedName = formattedName.replace(/\bHome\b/g, c1);
+        formattedName = formattedName.replace(/\bAway\b/g, c2);
+        return formattedName;
       })
     ),
   ].sort((a, b) => {
@@ -184,7 +192,11 @@ const Outcomes = ({
     marketName === 'Halftime/fulltime'
       ? [...new Set(selectOutcomes.map((val) => val.split('/')[0]))].map((val) => ({
           value: val,
-          label: val,
+          label: (
+            <Box component="span" sx={{ fontWeight: 600 }}>
+              {val}
+            </Box>
+          ),
         }))
       : options;
 
@@ -193,7 +205,11 @@ const Outcomes = ({
     marketName === 'Halftime/fulltime'
       ? [...new Set(selectOutcomes.map((val) => val.split('/')[1]))].map((val) => ({
           value: val,
-          label: val,
+          label: (
+            <Box component="span" sx={{ fontWeight: 600 }}>
+              {val}
+            </Box>
+          ),
         }))
       : options;
 
