@@ -45,6 +45,13 @@ const Markets = ({
   const teamMap = {}; // teamName → playerMap
   const normalMarkets = [];
 
+  const filterOutcomesByCustomBet = (outcomes) => {
+    if (categoryName?.toLowerCase() === 'same game multi') {
+      return outcomes?.filter((outcome) => outcome?.customBet === true) || [];
+    }
+    return outcomes || [];
+  };
+
   marketIds?.forEach((marketId) => {
     const market = singleEventMarket?.[marketId];
     if (!market) return;
@@ -54,7 +61,10 @@ const Markets = ({
     const isPlayerMarket =
       Array.isArray(specifier) && specifier.some((s) => s.name === 'player' && s.type === 'string');
 
-    const firstOutcome = market?.outcome?.[0];
+    const filteredOutcomes = filterOutcomesByCustomBet(market?.outcome);
+    if (!filteredOutcomes || filteredOutcomes.length === 0) return;
+
+    const firstOutcome = filteredOutcomes[0];
 
     if (isPlayerMarket && firstOutcome) {
       /** TEAM — NOW EXTRACTED FROM OUTCOME */
@@ -72,14 +82,14 @@ const Markets = ({
 
       const clonedMarket = {
         ...market,
-        outcome: market.outcome.map((o) => ({ ...o })),
+        outcome: filteredOutcomes.map((o) => ({ ...o })),
       };
 
       teamMap[teamName][playerName].push(clonedMarket);
     } else {
       normalMarkets.push({
         ...market,
-        outcome: market.outcome?.map((o) => ({ ...o })) || [],
+        outcome: filteredOutcomes.map((o) => ({ ...o })),
       });
     }
   });
@@ -105,16 +115,20 @@ const Markets = ({
 
     availableSelectionMarkets.forEach((item) => {
       const providerMarketId = item?.providerMarketId;
-      const specifiers = item?.specifiers || '';
+      const specifiers = item?.specifiers ?? '';
       if (!providerMarketId) return;
 
       const key = `${providerMarketId}__${specifiers}`;
       const outcomeIds = Array.isArray(item?.outcomes) ? item.outcomes : [];
 
+      // Check if the market itself has conflict
+      // const marketConflict = Boolean(item?.conflict);
+
       outcomeIds.forEach((o) => {
-        const outId = o?.providerOutcomeId ?? o?.provier_outcome_id;
+        const outId = o?.providerOutcomeId;
         if (outId === undefined || outId === null) return;
         if (!map[key]) map[key] = new Map();
+        // Mark as conflict if either market or outcome has conflict
         map[key].set(String(outId), { conflict: Boolean(o?.conflict) });
       });
     });
@@ -338,15 +352,23 @@ const Markets = ({
     );
   }
   // commented SGM
-  if (categoryName === 'Same Game Multi' && !['176', '14', '196'].includes(matchDetails?.sportId)) {
+  if (categoryName === 'Same Game Multi' && !['176', '14', '196', '105'].includes(matchDetails?.sportId)) {
     return <DataNotFound label={t('comingSoon')} />;
   }
 
   const teamAccordions = renderTeamAccordions();
   const normalMarketComponents = renderMarkets(normalMarkets);
 
-  if (!teamAccordions && !normalMarketComponents.length) {
+  if (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) {
     return <DataNotFound label={t('noMarketFound')} />;
+  }
+
+  if (!marketIds || marketIds.length === 0) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
+        <ThreeDotLoader />
+      </Box>
+    );
   }
 
   return (
@@ -355,6 +377,7 @@ const Markets = ({
         <CustomAccordion
           panelId="sgm-panel"
           titleText={`${t('totalOdds') || 'Total Odds'}: ${totalSgmOdds.toFixed(2)}`}
+          titleSx={{ alignContent: 'center' }}
           defaultExpanded={!!sameGameSelections.length}
           disabled={!sameGameSelections.length}
           tableContent={

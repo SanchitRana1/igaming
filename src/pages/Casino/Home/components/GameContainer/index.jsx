@@ -481,7 +481,7 @@ const GameContainer = () => {
               className="close-btn"
               onClick={() => {
                 // dispatch(getUserWalletsStart());
-                navigate('/casino', { replace: true });
+                navigate(-1, { replace: true });
               }}
             >
               <CloseXIcon />

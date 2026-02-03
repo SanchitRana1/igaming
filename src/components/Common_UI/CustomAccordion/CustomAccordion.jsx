@@ -14,6 +14,7 @@ const CustomAccordion = ({
   expandIcon = <ChevronDownIcon />,
   tableContent,
   className,
+  titleSx,
 }) => (
   <AccordionWrapper
     expanded={expanded}
@@ -28,7 +29,7 @@ const CustomAccordion = ({
       id={`${panelId}-header`}
       className="accordion-header"
     >
-      <Typography variant="h6" className="title-text">
+      <Typography variant="h6" className="title-text" sx={titleSx}>
         {titleText}
       </Typography>
       {count && (

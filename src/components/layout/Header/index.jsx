@@ -25,7 +25,7 @@ import { openErrorToaster, openSuccessToaster } from '../../../network/intercept
 import { getBannerListStart } from '../../../redux-saga/banner/banner.redux';
 import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 import { customGameId } from './constant';
-import { startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
+import { getRecentCasinoWinsStart, startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
 import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
@@ -123,6 +123,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     }
     dispatch(getBannerListStart());
     dispatch(getWaitlistStart());
+    dispatch(getRecentCasinoWinsStart());
   }, [dispatch, isLoggedIn]);
 
   useEffect(() => {

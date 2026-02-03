@@ -47,7 +47,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
           return;
         }
         navigate(
-          `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gamesubcategoryid}/${game?.casinogameid}`
+          `/casino/play-game/${game?.GameAggregator?.name?.en}/${game?.gameSubCategoryId}/${game?.casinoGameId}`
         );
         return; // Explicit return
       }

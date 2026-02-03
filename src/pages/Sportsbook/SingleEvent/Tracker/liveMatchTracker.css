@@ -1,11 +1,13 @@
 .widgets {
-  max-width: 620px;
+  max-width: 100%;
   width: 100%;
 }
 
 .sr-widget {
   border: rgba(0, 0, 0, 0.12) solid 1px;
   margin-bottom: 24px;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 .sr-widget-title {

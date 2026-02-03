@@ -1,33 +1,11 @@
 import React from 'react';
 
 const ViewAllIcon = (props) => (
-  <svg width={24} height={24} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-    <g clipPath="url(#clip0_17213_18030)">
-      <mask
-        id="mask0_17213_18030"
-        style={{
-          maskType: 'luminance',
-        }}
-        maskUnits="userSpaceOnUse"
-        x={0}
-        y={0}
-        width={24}
-        height={24}
-      >
-        <path d="M0 0H24V24H0V0Z" fill="white" />
-      </mask>
-      <g mask="url(#mask0_17213_18030)">
-        <path
-          d="M3 21H20C20.55 21 21 20.55 21 20V19C21 18.45 20.55 18 20 18H3C2.45 18 2 18.45 2 19V20C2 20.55 2.45 21 3 21ZM20 8H3C2.45 8 2 8.45 2 9V15C2 15.55 2.45 16 3 16H20C20.55 16 21 15.55 21 15V9C21 8.45 20.55 8 20 8ZM2 4V5C2 5.55 2.45 6 3 6H20C20.55 6 21 5.55 21 5V4C21 3.45 20.55 3 20 3H3C2.45 3 2 3.45 2 4Z"
-          fill="white"
-        />
-      </g>
-    </g>
-    <defs>
-      <clipPath id="clip0_17213_18030">
-        <rect width={24} height={24} fill="white" />
-      </clipPath>
-    </defs>
+  <svg width={24} height={24} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <path
+      d="M3 21H20C20.55 21 21 20.55 21 20V19C21 18.45 20.55 18 20 18H3C2.45 18 2 18.45 2 19V20C2 20.55 2.45 21 3 21ZM20 8H3C2.45 8 2 8.45 2 9V15C2 15.55 2.45 16 3 16H20C20.55 16 21 15.55 21 15V9C21 8.45 20.55 8 20 8ZM2 4V5C2 5.55 2.45 6 3 6H20C20.55 6 21 5.55 21 5V4C21 3.45 20.55 3 20 3H3C2.45 3 2 3.45 2 4Z"
+      fill="white"
+    />
   </svg>
 );
 export default ViewAllIcon;

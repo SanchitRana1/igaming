@@ -16,6 +16,13 @@ const getAllCasinoBetsService = (data) =>
     }
   );
 
+const getRecentCasinoWinsService = (data) =>
+  // eslint-disable-next-line template-curly-spacing
+  axiosInstanceService(METHOD_TYPES.get, `/casino/v2/latest-casino-wins`, {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+  });
+
 const getMyCasinoBetsService = (data) =>
   // eslint-disable-next-line template-curly-spacing
   axiosInstanceService(
@@ -27,5 +34,5 @@ const getMyCasinoBetsService = (data) =>
     }
   );
 
-export { getMyCasinoBetsService };
+export { getMyCasinoBetsService, getRecentCasinoWinsService };
 export default getAllCasinoBetsService;

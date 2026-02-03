@@ -13,7 +13,7 @@ import CasinoBetDetailsModal from '../../../pages/Casino/BetsTableSection/compon
 
 const WinningListSliderSection = ({ winningListSlider = winningListSliderTextContent.winningListSlider }) => {
   const { t } = useTranslation();
-  const { bets, loading } = useSelector((state) => state.casino.casinoBets);
+  const { bets, recentCasinoWins, recentCasinoWinsLoading } = useSelector((state) => state.casino.casinoBets);
   const [selectedBet, setSelectedBet] = useState(null);
 
   // const transformed = useMemo(() => transformSimpleBets(bets), [bets]);
@@ -83,51 +83,69 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
   //     }
   //   }
   // }, [bets]);
+
   useEffect(() => {
-    if (bets && bets.length > 0) {
-      // If first load, populate with all wins
-      if (displayedBets.length === 0) {
-        const initial = bets
-          .map((b) => {
-            const winObj = b?.betInfo?.find(
-              (obj) => obj.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0
-            );
-            return winObj ? { ...b, winObj, isNew: false } : null;
-          })
-          .filter(Boolean);
+    if (!recentCasinoWins || recentCasinoWins.length === 0) return;
 
-        setDisplayedBets(initial);
-        return;
+    // checking for first load
+    if (displayedBets.length > 0) return;
+
+    const initial = recentCasinoWins
+      .map((b) => {
+        const winObj = b?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0);
+        return winObj ? { ...b, winObj, isNew: false } : null;
+      })
+      .filter(Boolean);
+
+    setDisplayedBets(initial);
+  }, [recentCasinoWins]);
+
+  useEffect(() => {
+    if (!bets || bets.length === 0) return;
+    if (displayedBets.length === 0) return;
+    // if (bets && bets.length > 0) {
+    // If first load, populate with all wins
+    // if (displayedBets.length === 0) {
+    //   const initial = bets
+    //     .map((b) => {
+    //       const winObj = b?.betInfo?.find(
+    //         (obj) => obj.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0
+    //       );
+    //       return winObj ? { ...b, winObj, isNew: false } : null;
+    //     })
+    //     .filter(Boolean);
+
+    //   setDisplayedBets(initial);
+    //   return;
+    // }
+
+    // Otherwise, enqueue ALL new wins not yet in displayedBets
+    const existingKeys = new Set([
+      ...displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`),
+      ...queueRef.current.map((b) => `${b.roundId}-${b.winObj?.createdAt}`),
+    ]);
+
+    const newWins = bets
+      .map((b) => {
+        const winObj = b?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0);
+        return winObj ? { ...b, winObj } : null;
+      })
+      .filter(Boolean)
+      .filter((b) => !existingKeys.has(`${b.roundId}-${b.winObj?.createdAt}`));
+
+    if (newWins.length > 0) {
+      // queueRef.current.push(...newWins);
+      const latest = newWins[0];
+      queueRef.current.push({ ...latest, isNew: true });
+
+      // Push the rest without animation
+      if (newWins.length > 1) {
+        queueRef.current.push(...newWins.slice(1).map((b) => ({ ...b, isNew: false })));
       }
-
-      // Otherwise, enqueue ALL new wins not yet in displayedBets
-      // const existingKeys = new Set(displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`));
-      const existingKeys = new Set([
-        ...displayedBets.map((b) => `${b.roundId}-${b.winObj?.createdAt}`),
-        ...queueRef.current.map((b) => `${b.roundId}-${b.winObj?.createdAt}`),
-      ]);
-
-      const newWins = bets
-        .map((b) => {
-          const winObj = b?.betInfo?.find((obj) => obj.actionType?.toLowerCase() === 'win' && Number(obj?.amount) > 0);
-          return winObj ? { ...b, winObj } : null;
-        })
-        .filter(Boolean)
-        .filter((b) => !existingKeys.has(`${b.roundId}-${b.winObj?.createdAt}`));
-
-      if (newWins.length > 0) {
-        // queueRef.current.push(...newWins);
-        const latest = newWins[0];
-        queueRef.current.push({ ...latest, isNew: true });
-
-        // Push the rest without animation
-        if (newWins.length > 1) {
-          queueRef.current.push(...newWins.slice(1).map((b) => ({ ...b, isNew: false })));
-        }
-        // queueRef.current.push(...newWins.map((b) => ({ ...b, isNew: true })));
-      }
-      processNext();
+      // queueRef.current.push(...newWins.map((b) => ({ ...b, isNew: true })));
     }
+    processNext();
+    // }
   }, [bets]);
 
   return (
@@ -157,10 +175,10 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                           ))}
                       </Box> */}
                       <Box className="embla__container">
-                        {loading ? (
+                        {recentCasinoWinsLoading ? (
                           [...Array(15)].map((_, idx) => (
                             <Box key={`skeleton-${idx}`} className="embla__slide">
-                              <WinningListCard loading={loading} />
+                              <WinningListCard loading={recentCasinoWinsLoading} />
                             </Box>
                           ))
                         ) : (
@@ -193,7 +211,7 @@ const WinningListSliderSection = ({ winningListSlider = winningListSliderTextCon
                                       wins?.thumbnailUrl?.s4 ||
                                       wins?.thumbnailUrl
                                     }
-                                    loading={loading}
+                                    loading={recentCasinoWinsLoading}
                                     userNameText={wins?.username}
                                     isPrivate={wins?.isPrivate}
                                     amountText={winObj?.amount}

@@ -108,26 +108,51 @@ const Outcome = ({
     : false;
 
   const normalizeOutcomeId = (id) => (id === undefined || id === null ? '' : String(id));
+
+  // Step 1: Get providerMarketId from the market
   const providerMarketId = market?.matchMarket?.providerMarketId || '';
-  const specifierKey = market?.matchMarket?.specifier || '';
+
+  // Step 2: Get specifiers from the market and adjust if needed
+  let specifierKey = market?.matchMarket?.matchMarketSpecifier ?? '';
+
+  // Step 2.1: For markets with threshold values (like total goals), replace placeholder with actual value
+  // The cbOdds API uses actual values (total=0.5, total=1.5) but the market stores generic placeholders (total=1)
+  if (specifierKey && (outcome?.specialBetValue || oddName)) {
+    // Extract just the numeric value (0.5, 1.5, 2.5, etc.)
+    const thresholdValue = outcome?.specialBetValue || oddName;
+    // Extract numeric value if it's embedded in a string like "total=0.5" or just use it if it's already a number
+    const numericValue = String(thresholdValue).match(/[\d.]+$/)?.[0] || thresholdValue;
+    // Replace patterns like "total=1" with "total=0.5" using the extracted numeric value
+    specifierKey = specifierKey.replace(/=[\d.]+/g, `=${numericValue}`);
+  }
+
+  // Step 3: Build the market key (providerMarketId + specifiers)
   const marketKey = `${providerMarketId}__${specifierKey}`;
 
+  // Step 4: Get providerOutcomeId from the outcome
   const outcomeProviderId = normalizeOutcomeId(outcome?.providerOutcomeId);
 
-  const allowedSet =
-    availableSelectionMap?.[marketKey] ||
-    availableSelectionMap?.[`${providerMarketId}__`] ||
-    availableSelectionMap?.[`${providerMarketId}__null`];
+  // Step 5: Find the matching market in availableSelectionMap using the market key
+  const allowedSet = availableSelectionMap?.[marketKey];
+
+  // Step 6: Get the specific outcome from the allowedSet using providerOutcomeId
   const outcomeConstraint =
     allowedSet && typeof allowedSet.get === 'function'
       ? allowedSet.get(outcomeProviderId)
       : allowedSet?.[outcomeProviderId];
 
+  // Step 7: Determine if unavailable
+  // Mark as unavailable ONLY if ALL THREE match AND conflict is true:
+  // 1. providerMarketId matches (part of marketKey)
+  // 2. specifiers match (part of marketKey)
+  // 3. providerOutcomeId matches (outcomeProviderId lookup)
+  // AND outcomeConstraint.conflict === true
   const isUnavailable =
     isSameGameMulti &&
-    sameGameSelections.length &&
-    availableSelectionMap &&
-    (!outcomeConstraint || outcomeConstraint.conflict === true);
+    sameGameSelections.length > 0 &&
+    availableSelectionMap !== null &&
+    outcomeConstraint !== undefined &&
+    Boolean(outcomeConstraint?.conflict) === true;
 
   const handleSameGameClick = () => {
     const outcomeName = getOddName(
