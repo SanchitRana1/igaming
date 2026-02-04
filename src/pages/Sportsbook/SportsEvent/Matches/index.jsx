@@ -135,7 +135,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                     height: '100%',
                     objectFit: 'contain',
                     filter: 'none',
-                    border: countryFlagSrc ? '1px solid #fff' : 'none',
+                    // border: countryFlagSrc ? '1px solid #fff' : 'none',
                   }}
                 />
               </Box>
