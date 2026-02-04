@@ -59,6 +59,7 @@ const MyBetsCard = ({
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const navigate = useNavigate();
   const { getCashoutLoading, cashoutData } = useSelector((state) => state.sportsbook.myBets);
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const isSgm = transaction?.betType === 3;
   const handleMatchRedirect = (bet) => {
     const matchId = bet?.Match?.matchId;
@@ -307,7 +308,7 @@ const MyBetsCard = ({
           </Box>
         </Box>
       </Box>
-      {showCashoutBtn && transaction?.settlementStatus === 'in_game' && (
+      {showCashoutBtn && transaction?.settlementStatus === 'in_game' && environment !== 'production' && (
         <Box className="card-footer">
           <Box className="btn-box">
             <CustomButton

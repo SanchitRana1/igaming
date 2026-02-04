@@ -146,7 +146,7 @@ const TournamentDropdown = (props) => {
                             height: '100%',
                             objectFit: 'contain',
                             filter: 'none',
-                            border: '1px solid #fff',
+                            // border: '1px solid #fff',
                           }}
                         />
                       ) : (
@@ -169,7 +169,7 @@ const TournamentDropdown = (props) => {
                           height: '100%',
                           objectFit: 'contain',
                           filter: 'none',
-                          border: '1px solid #fff',
+                          // border: '1px solid #fff',
                         }}
                       />
                     ) : (

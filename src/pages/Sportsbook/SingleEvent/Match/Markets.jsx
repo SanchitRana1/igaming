@@ -37,7 +37,7 @@ const Markets = ({
   const isQuickBetOn = useSelector((state) => state?.sportsbook?.betslip?.quickBet);
   const cbOdds = useSelector((state) => state?.sportsbook?.singleEvent?.cbOdds);
   const cbOddsLoading = useSelector((state) => state?.sportsbook?.singleEvent?.cbOddsLoading);
-
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   /** ------------------------------------------------------
    *  TEAM → PLAYER → MARKETS (TEAM FROM OUTCOME)
    * ------------------------------------------------------ */
@@ -352,14 +352,21 @@ const Markets = ({
     );
   }
   // commented SGM
-  if (categoryName === 'Same Game Multi' && !['176', '14', '196', '105'].includes(matchDetails?.sportId)) {
+  if (
+    categoryName === 'Same Game Multi' &&
+    (environment === 'production' || !['176', '14', '196', '105'].includes(matchDetails?.sportId))
+  ) {
     return <DataNotFound label={t('comingSoon')} />;
   }
 
   const teamAccordions = renderTeamAccordions();
   const normalMarketComponents = renderMarkets(normalMarkets);
 
-  if (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) {
+  // if (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) {
+  //   return <DataNotFound label={t('noMarketFound')} />;
+  // }
+  if ((marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) || ((!marketIds || marketIds.length === 0) && !marketLoading) ) {
+    console.log('rendered')
     return <DataNotFound label={t('noMarketFound')} />;
   }
 
