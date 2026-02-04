@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import LandingBannerSection from '@component/Common_Sections/LandingBannerSection';
 // import VIPSection from '@component/Common_Sections/VIPSection';
 import { VIEW_ALL_DISPLAY_GAME_LIMIT } from '@utils/constants';
+// import { isSportsbookEnabledForUser } from '@utils/sportsbookAccess';
 import landingPageTextContent from './constant';
 import useLandingHooks from './hooks/useLandingHooks';
 import WinningListSliderSection from '../../components/Common_Sections/WinningListSliderSection';
@@ -32,6 +33,7 @@ import sportsbookPageTabsTextContent from '../Sportsbook/Home/components/GamesTa
 import CustomGameCard from '../../components/Common_UI/CustomGameCard';
 import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
 import SetupGuideDrawer from '../../components/Common_Sections/SetupGuideDrawer';
+import { isSportsbookEnabledForUser } from '../../helpers/sportsBookHelper';
 // import PwaInstallPrompt from '../../components/PwaInstallPrompt';
 
 const Landing = () => {
@@ -62,6 +64,7 @@ const Landing = () => {
 
   const { loginData: userInfo } = useSelector((state) => state.auth);
   const { casinoGames } = useSelector((state) => state.casino.allGames);
+  const { userData } = useSelector((state) => state.profile);
   // commented_sports
 
   const { sports, loading: sportsLoading } = useSelector((state) => state.sportsbook.sport);
@@ -77,6 +80,8 @@ const Landing = () => {
     }
   };
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
+  const sportsEnabled = isSportsbookEnabledForUser(environment, userData || userInfo, waitListUserName);
   // ||process.env.NODE_ENV;
 
   const topSport =
@@ -208,7 +213,7 @@ const Landing = () => {
               sports={landingPageTextContent.sportsMockData}
             /> */}
 
-            {environment !== 'production' ? (
+            {sportsEnabled ? (
               !sportsLoading ? (
                 <SportsbookGamesSliderSection
                   {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}

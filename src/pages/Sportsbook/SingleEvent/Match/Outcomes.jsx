@@ -78,7 +78,7 @@ const Outcomes = ({
         outcomeName:
           outcome?.marketOutcome?.outcomeName && typeof outcome.marketOutcome.outcomeName === 'object'
             ? { ...outcome.marketOutcome.outcomeName, en: outcomeName }
-            : { en: outcome?.providerOutcomeId ?? '' },
+            : { en: outcome?.providerOutcomeId ?? '' }, // getting market outcome names for odds
       },
     };
   });

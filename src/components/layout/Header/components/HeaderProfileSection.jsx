@@ -21,6 +21,7 @@ import localizedFormat from 'dayjs/plugin/localizedFormat';
 import timezone from 'dayjs/plugin/timezone';
 import { useTranslation } from 'react-i18next';
 import Lottie from 'lottie-react';
+// import { isSportsbookEnabledForUser } from '@utils/sportsbookAccess';
 import useAuthHooks from '../hooks/useAuthHooks';
 import CustomMenu from '../../../Common_UI/CustomMenu/CustomMenu';
 import EmailNotificationIcon from '../../../../assets/icons/Email-Notification';
@@ -29,6 +30,7 @@ import RewardDropdown from './RewardDropdown';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 import { normalizeNotification } from '../../../../helpers/helper';
+import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper';
 
 const HeaderProfileSection = ({ onBetSlipToggle }) => {
   // commented_sports
@@ -36,7 +38,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const { t } = useTranslation();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { renderProfileMenuList, userData } = useAuthHooks();
-  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { isLoggedIn, loginData } = useSelector((state) => state.auth);
   const { vipUser } = useSelector((state) => state?.vip);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -52,6 +54,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
   // || process.env.NODE_ENV;
 
   useEffect(() => {
@@ -209,7 +212,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
         </Box>
       ) : null}
       {/* commented_sports */}
-      {environment === 'production' ? null : isMobileScreen ? null : (
+      {!isSportsbookEnabledForUser(environment, userData || loginData, waitListUserName) || isMobileScreen ? null : (
         <CustomTooltip placement="bottom" title={t('Betslip')}>
           <CustomButtonIcon onClick={onBetSlipToggle}>
             <BetIcon />
