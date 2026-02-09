@@ -940,6 +940,9 @@ const es = {
   claimSpecialBonusDescription: 'Reclama tu bono especial introduciendo un código de canje a continuación.',
   enterRedeemCodePlaceholder: 'Introduce el código de canje',
   redeemCode: 'Código de canje',
+  redeeming: 'Canjeando...',
+  pleaseEnterRedeemCode: 'Por favor, introduce un código de canje',
+  redeemCodeSuccess: 'Código de canje aplicado con éxito',
 
   // Bonuses
   failedToLoadBonuses: 'Error al cargar los bonos',
