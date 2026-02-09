@@ -8,10 +8,13 @@ import {
   claimBonusStart,
   claimBonusFailure,
   claimBonusSuccess,
+  redeemCodeStart,
+  redeemCodeSuccess,
+  redeemCodeFailure,
 } from './bonus.redux';
 import { getUserWalletsStart } from '../user/user.redux';
 import notify from '../../helpers/notify.helpers';
-import { claimBonusService, getUserBonusService } from '../../network/services/bonus.service';
+import { claimBonusService, getUserBonusService, redeemCodeService } from '../../network/services/bonus.service';
 import { getClaimedRewardsStart } from '../rewards/rewards.redux';
 import { openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
 import { translateLanguage } from '../../translation';
@@ -19,6 +22,7 @@ import { translateLanguage } from '../../translation';
 function* bonusWatcher() {
   yield takeEvery(getBonusesStart.type, getListWorker);
   yield takeEvery(claimBonusStart.type, claimWorker);
+  yield takeEvery(redeemCodeStart.type, redeemCodeWorker);
 }
 
 function* getListWorker(action) {
@@ -60,6 +64,26 @@ function* claimWorker(action) {
       notify('ERROR', i18next.t('COMMON.ERROR'));
     }
     yield put(claimBonusFailure());
+  }
+}
+
+function* redeemCodeWorker(action) {
+  try {
+    const data = yield redeemCodeService(action.payload);
+    if (data) {
+      yield put(redeemCodeSuccess());
+      yield put(getUserWalletsStart());
+      yield delay(1000);
+      yield put(getBonusesStart());
+      openSuccessToaster({ message: data?.message || translateLanguage('redeemCodeSuccess') });
+    }
+  } catch (error) {
+    if (error && error[0]?.description) {
+      notify('ERROR', error[0]?.description);
+    } else {
+      notify('ERROR', i18next.t('COMMON.ERROR'));
+    }
+    yield put(redeemCodeFailure());
   }
 }
 

@@ -28,3 +28,8 @@ export const claimBonusService = (data) =>
   axiosInstanceService(METHOD_TYPES.post, '/bonus/claimBonus', data, {
     server: microServices.SERVICE_URL_1,
   });
+
+export const redeemCodeService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/bonus/redeem-code', data, {
+    server: microServices.SERVICE_URL_1,
+  });

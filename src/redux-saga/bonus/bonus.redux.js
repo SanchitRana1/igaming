@@ -11,6 +11,9 @@ const initialState = {
   claimSuccess: false,
   claimError: false,
   claimingBonus: null,
+  redeemCodeLoading: false,
+  redeemCodeSuccess: false,
+  redeemCodeError: false,
 };
 
 const bonuses = createSlice({
@@ -53,6 +56,26 @@ const bonuses = createSlice({
       state.claimError = false;
       state.claimingBonus = null;
     },
+    redeemCodeStart: (state) => {
+      state.redeemCodeLoading = true;
+      state.redeemCodeSuccess = false;
+      state.redeemCodeError = false;
+    },
+    redeemCodeSuccess: (state) => {
+      state.redeemCodeLoading = false;
+      state.redeemCodeSuccess = true;
+      state.redeemCodeError = false;
+    },
+    redeemCodeFailure: (state) => {
+      state.redeemCodeLoading = false;
+      state.redeemCodeSuccess = false;
+      state.redeemCodeError = true;
+    },
+    resetRedeemCodeState: (state) => {
+      state.redeemCodeLoading = false;
+      state.redeemCodeSuccess = false;
+      state.redeemCodeError = false;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(logoutSuccess, () => initialState);
@@ -67,6 +90,10 @@ export const {
   claimBonusSuccess,
   claimBonusFailure,
   resetClaimState,
+  redeemCodeStart,
+  redeemCodeSuccess,
+  redeemCodeFailure,
+  resetRedeemCodeState,
 } = bonuses.actions;
 
 export default bonuses.reducer;

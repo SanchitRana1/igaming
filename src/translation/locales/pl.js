@@ -934,6 +934,9 @@ const pl = {
   claimSpecialBonusDescription: 'Odbierz swój specjalny bonus, wprowadzając poniżej kod do wykorzystania.',
   enterRedeemCodePlaceholder: 'Wprowadź kod do wykorzystania',
   redeemCode: 'Kod do wykorzystania',
+  redeeming: 'Realizowanie...',
+  pleaseEnterRedeemCode: 'Proszę wprowadzić kod do wykorzystania',
+  redeemCodeSuccess: 'Kod do wykorzystania zastosowany pomyślnie',
 
   // Bonuses
   failedToLoadBonuses: 'Nie udało się załadować bonusów',
