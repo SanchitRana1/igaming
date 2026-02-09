@@ -354,7 +354,7 @@ const Markets = ({
   // commented SGM
   if (
     categoryName === 'Same Game Multi' &&
-    (environment === 'production' || !['176', '14', '196', '105'].includes(matchDetails?.sportId))
+    (environment === 'production' || !['176', '14', '196', '105', '120'].includes(matchDetails?.sportId))
   ) {
     return <DataNotFound label={t('comingSoon')} />;
   }
@@ -365,8 +365,11 @@ const Markets = ({
   // if (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) {
   //   return <DataNotFound label={t('noMarketFound')} />;
   // }
-  if ((marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) || ((!marketIds || marketIds.length === 0) && !marketLoading) ) {
-    console.log('rendered')
+  if (
+    (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) ||
+    ((!marketIds || marketIds.length === 0) && !marketLoading)
+  ) {
+    console.log('rendered');
     return <DataNotFound label={t('noMarketFound')} />;
   }
 
