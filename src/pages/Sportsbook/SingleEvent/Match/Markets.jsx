@@ -17,6 +17,7 @@ import {
   setTabValue,
 } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { getCbOddsStart, resetCbOdds } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
+import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
 
 const Markets = ({
   betStatus,
@@ -104,6 +105,7 @@ const Markets = ({
   const isCustomBetEnabled = (customBetFeatureFlag || Boolean(matchDetails?.customBet)) && isSameGameMultiCategory;
   // Only the SGM category should use SGM interaction mode
   const isSameGameMulti = isSameGameMultiCategory;
+  const MAX_SGM_SELECTIONS = 10;
 
   const [sameGameSelections, setSameGameSelections] = useState([]);
   const [availableSelectionMap, setAvailableSelectionMap] = useState(null);
@@ -261,6 +263,12 @@ const Markets = ({
         nextSelections = prev.filter(
           (item) => item.matchMarketId !== sel.matchMarketId || item.outcomeId !== sel.outcomeId
         );
+      } else if (prev.length >= MAX_SGM_SELECTIONS) {
+        openErrorToaster({
+          message:
+            t('maxSGMSelectionsReached') || `Maximum ${MAX_SGM_SELECTIONS} selections allowed for Same Game Multi.`,
+        });
+        return prev;
       } else if (isCustomBetEnabled) {
         nextSelections = [...prev, sel];
       } else {
@@ -386,7 +394,7 @@ const Markets = ({
       {isSameGameMultiCategory && (
         <CustomAccordion
           panelId="sgm-panel"
-          titleText={`${t('totalOdds') || 'Total Odds'}: ${totalSgmOdds.toFixed(2)}`}
+          titleText={`${t('totalOdds') || 'Total Odds'}: ${totalSgmOdds}`}
           titleSx={{ alignContent: 'center' }}
           defaultExpanded={!!sameGameSelections.length}
           disabled={!sameGameSelections.length}
@@ -413,6 +421,12 @@ const Markets = ({
               {isQuickBetOn && (
                 <Typography variant="body2" color="warning.main" textAlign="right">
                   {t('disableQuickBetToAccessSGM') || 'Disable QuickBet to access Same Game Multi.'}
+                </Typography>
+              )}
+              {sameGameSelections.length >= MAX_SGM_SELECTIONS && (
+                <Typography variant="body2" color="error.main" textAlign="right">
+                  {t('maxSGMSelectionsReached') ||
+                    `Maximum ${MAX_SGM_SELECTIONS} selections allowed for Same Game Multi.`}
                 </Typography>
               )}
             </Box>
