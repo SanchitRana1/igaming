@@ -5,7 +5,7 @@ import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { getTypeEn } from '../../../../helpers/sportsBookHelper';
+import { buildOutcomeName, getTypeEn } from '../../../../helpers/sportsBookHelper';
 import CustomRangeSlider from '../../../../components/Common_UI/CustomRangeSlider/CustomRangeSlider';
 import CustomTextField from '../../../../components/Common_UI/CustomTextField/CustomTextField';
 import { OddsButtonWrapper } from '../../../../style';
@@ -75,10 +75,7 @@ const Outcomes = ({
       ...outcome,
       marketOutcome: {
         ...outcome?.marketOutcome,
-        outcomeName:
-          outcome?.marketOutcome?.outcomeName && typeof outcome.marketOutcome.outcomeName === 'object'
-            ? { ...outcome.marketOutcome.outcomeName, en: outcomeName }
-            : { en: outcome?.providerOutcomeId ?? '' }, // getting market outcome names for odds
+        outcomeName: buildOutcomeName(outcome, outcomeName), // getting market outcome names for odds
       },
     };
   });
