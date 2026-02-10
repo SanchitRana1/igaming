@@ -1190,6 +1190,7 @@ const es = {
   turnOffQuickBet: 'Desactivar Apuesta rápida',
   quickBet: 'Apuesta Rápida',
   disableQuickBetToAccessSGM: 'Desactivar QuickBet para acceder',
+  maxSGMSelectionsReached: 'Se permiten un máximo de 10 selecciones para Multi del Mismo Juego.',
 
   tipSentSuccessfully: 'Propina enviada con éxito',
   minimumBet: 'Apuesta mínima {{amount}}',

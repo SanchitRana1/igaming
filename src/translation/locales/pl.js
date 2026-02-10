@@ -1182,6 +1182,7 @@ const pl = {
   turnOffQuickBet: 'Wyłącz Szybki zakład',
   quickBet: 'Szybki Zakład',
   disableQuickBetToAccessSGM: 'Wyłącz QuickBet, aby uzyskać dostęp',
+  maxSGMSelectionsReached: 'Maksymalnie 10 wyborów jest dozwolonych dla Multi Tej Samej Gry.',
   clearAll: 'Wyczyść wszystko',
 
   tipSentSuccessfully: 'Napiwek został wysłany pomyślnie',
