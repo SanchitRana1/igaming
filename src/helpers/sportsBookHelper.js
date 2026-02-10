@@ -960,3 +960,17 @@ export const isAllOutcomesLocked = (outcomes) => {
   }
   return !active;
 };
+
+export const buildOutcomeName = (outcome, outcomeName) => {
+  const existing = outcome?.marketOutcome?.outcomeName;
+
+  if (existing && typeof existing === 'object') {
+    return { ...existing, en: outcomeName };
+  }
+
+  const providerId = outcome?.providerOutcomeId || '';
+
+  return {
+    en: providerId.includes('sr:player') ? getTypeEn(outcome?.type) || providerId : providerId,
+  };
+};

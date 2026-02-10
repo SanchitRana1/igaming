@@ -13,6 +13,7 @@ const pt = {
   add: 'Adicionar',
   addBet: 'Adicionar aposta',
   disableQuickBetToAccessSGM: 'Desativar o QuickBet para acessar',
+  maxSGMSelectionsReached: 'Máximo de 10 seleções permitidas para Multi do Mesmo Jogo.',
   remove: 'Remover',
   close: 'Fechar',
   menu: 'Menu',
