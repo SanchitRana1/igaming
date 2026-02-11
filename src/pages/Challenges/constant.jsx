@@ -12,10 +12,9 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickshffle',
     },
-
     completedBy: {
       icon: `${imgPath}pane-gold-img.webp`,
       name: 'PartialFX',
@@ -32,7 +31,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -52,7 +51,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -72,7 +71,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -92,7 +91,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -112,7 +111,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -132,7 +131,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -152,7 +151,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -172,7 +171,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -192,7 +191,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -212,7 +211,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -232,7 +231,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -252,7 +251,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
@@ -272,7 +271,7 @@ const challengeCardData = [
     },
 
     creator: {
-      icon: `${imgPath}setting-img.webp`,
+      icon: `${imgPath}b-coin.webp`,
       name: 'nickbetski',
     },
 
