@@ -70,7 +70,7 @@ function* betslipWorker() {
     });
     if (data?.placed) {
       // notify('SUCCESS', 'Bet placed successfully', 'top-right');
-      yield put(placeBetSuccess());
+      yield put(placeBetSuccess({ currencyCode: currState.user?.activeWallet?.Currency?.code }));
     }
   } catch (error) {
     openErrorToaster({ message: error?.errorMsg || error?.message || i18next.t('errorPlacingBet') });

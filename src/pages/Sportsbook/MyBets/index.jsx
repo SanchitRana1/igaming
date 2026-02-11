@@ -51,7 +51,7 @@ const MyBetsSection = () => {
           ),
         value: tab.value,
       })),
-    [linkTabs, date, setDate]
+    [linkTabs, date, setDate, activeFilter]
   );
 
   // useEffect(() => {

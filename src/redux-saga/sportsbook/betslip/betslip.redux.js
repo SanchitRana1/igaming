@@ -183,8 +183,9 @@ const betslipSlice = createSlice({
     placeBetStart: (state) => {
       state.loading = true;
     },
-    placeBetSuccess: (state) => {
-      state.recentBets = state.bets;
+    placeBetSuccess: (state, action) => {
+      const currencyCode = action.payload?.currencyCode || '';
+      state.recentBets = state.bets.map((bet) => ({ ...bet, currencyCode }));
       state.bets = initialState.bets;
       state.totalOdds = initialState.totalOdds;
       state.potentialWin = initialState.potentialWin;
