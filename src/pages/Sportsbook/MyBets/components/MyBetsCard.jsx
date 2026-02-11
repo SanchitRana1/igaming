@@ -16,7 +16,7 @@ import i18n from '../../../../translation';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { BET_STATUS } from '../../../../utils/constants';
 import { oddsConverter } from '../../../../helpers/helper';
-import { formatMarketName } from '../../../../helpers/sportsBookHelper';
+import { formatMarketName, getTypeEn } from '../../../../helpers/sportsBookHelper';
 import DividerLogo from '../../../../components/Common_UI/DividerLogo';
 
 dayjs.extend(localizedFormat);
@@ -174,7 +174,7 @@ const MyBetsCard = ({
                                     { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                                     { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
                                   ]
-                                )}
+                                ) || getTypeEn(bet?.outcome?.type || '')}
                               </Typography>
                               <Typography variant="h5" className="winner-odds-text">
                                 {oddsConverter(bet?.price, selectedOddFormate)}
@@ -248,7 +248,7 @@ const MyBetsCard = ({
                             { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                             { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
                           ]
-                        )}
+                        ) || getTypeEn(bet?.outcome?.type || '')}
                       </Typography>
 
                       <Typography variant="h5" className="winner-odds-text">

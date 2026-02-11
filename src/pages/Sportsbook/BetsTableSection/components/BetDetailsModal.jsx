@@ -310,7 +310,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                                             team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) },
                                           },
                                         ]
-                                      )}
+                                      ) || getTypeEn(subBet?.outcome?.type || '')}
                                     </Typography>
                                     <Typography component="span" className="winner-team-odd-text">
                                       {subBet?.price?.toFixed(2)}
