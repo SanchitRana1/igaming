@@ -3,7 +3,7 @@ import { Box, Button, Typography } from '@mui/material';
 import PropTypes from 'prop-types';
 import ChallengeCardWrapper from './style';
 
-const ChallengeCard = ({ challengeCardData, onClick }) => {
+const ChallengeCard = ({ challengeCardData, onClick, completed }) => {
   // 🔒 Guard: prevents destructuring undefined
   if (!challengeCardData) return null;
 
@@ -45,7 +45,7 @@ const ChallengeCard = ({ challengeCardData, onClick }) => {
         )}
 
         {/* Creator */}
-        {creator.name && (
+        {creator && (
           <Box className="text-img-box">
             <Box className="img-box">
               <img src={creator.icon} alt="Creator icon" />
@@ -56,14 +56,14 @@ const ChallengeCard = ({ challengeCardData, onClick }) => {
                 Creator
               </Typography>
               <Typography component="span" className="value-text">
-                {creator.name}
+                Betski
               </Typography>
             </Box>
           </Box>
         )}
 
         {/* Completed By */}
-        {completedBy.name && (
+        {completed && completedBy && completedBy.name && (
           <Button type="button" className="challenge-btn" onClick={() => onClick(challengeCardData)}>
             <Typography component="span">Completed by</Typography>
 

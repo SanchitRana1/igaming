@@ -9,9 +9,10 @@ import ChallengesWrapper from './style';
 const tabs = [{ label: 'Live' }, { label: 'Finished' }, { label: 'My Completed' }];
 
 const tabPanels = [
-  { content: <LiveTabContent /> },
-  { content: <div>Games content</div> },
-  { content: <div>Providers content</div> },
+  { content: <LiveTabContent completed={false} /> },
+  // { content: <LiveTabContent completed/> },
+  { content: <div>Finished Challenges</div> },
+  { content: <div>My Completed</div> },
 ];
 
 const Challenges = () => {

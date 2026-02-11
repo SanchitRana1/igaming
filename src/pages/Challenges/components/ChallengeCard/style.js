@@ -11,7 +11,7 @@ const ChallengeCardWrapper = styled(Box)(({ theme }) => ({
     '.game-img-wrap': {
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
-      padding: theme.spacing(0.875),
+      // padding: theme.spacing(0.875),
 
       '.game-img-box': {
         width: '100%',
