@@ -37,6 +37,14 @@ const theme = createTheme({
       dark: 'rgb(16, 40, 78)',
       darkOpacity: '16, 40, 78',
     },
+    indigo: {
+      main: 'rgb(99, 66, 249)',
+      mainOpacity: '99, 66, 249',
+      light: 'rgb(130, 103, 250)',
+      lightOpacity: '130, 103, 250',
+      dark: 'rgb(69, 46, 174)',
+      darkOpacity: '69, 46, 174',
+    },
     oxfordBlue: {
       main: 'rgb(2, 27, 68)',
       mainOpacity: '2, 27, 68',
@@ -192,10 +200,6 @@ const theme = createTheme({
     royal: {
       main: 'rgb(255, 183, 98)',
       mainOpacity: '255, 183, 98',
-    },
-    indigo: {
-      main: 'rgb(99, 66, 249)',
-      mainOpacity: '99, 66, 249',
     },
     gradient: {
       sidebarBg: '',
