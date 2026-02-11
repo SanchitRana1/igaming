@@ -16,6 +16,7 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
   const [inputError, setInputError] = useState('');
   const { activeWallet } = useSelector((state) => state.user);
   const { t } = useTranslation();
+  const reuseClicked = useSelector((state) => state.sportsbook.betslip.reuseClicked);
 
   const freeBetRestrictionMessage = useMemo(() => {
     if (activeWallet?.Currency?.code === 'FREE_BET' && activeWallet?.isActive === false) {
@@ -59,7 +60,7 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
               {bet?.stake ?? '0'}
             </Typography>
             <Box className="icon-box" sx={{ display: 'inline-flex', alignItems: 'center' }}>
-              <CurrencyName />
+              <CurrencyName currencyCode={reuseClicked ? null : bet?.currencyCode} />
             </Box>
           </Box>
         </Box>
@@ -102,7 +103,7 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
             endAdornment: (
               <InputAdornment position="end">
                 <Box className="icon-box">
-                  <CurrencyName />
+                  <CurrencyName currencyCode={reuseClicked ? null : bet?.currencyCode} />
 
                   {/* {currencyIcon || <img src="/assets/images/stock-images/currency-icon.webp" alt="Currency" />} */}
                 </Box>
@@ -118,7 +119,7 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
         </Typography>
         <Typography component="span" className="estimated-payout-text">
           {new Decimal(Number(bet?.odds)).times(Number(bet.stake)).toString() || 0.0}{' '}
-          <CurrencyName sx={{ height: 'unset', padding: '0' }} />
+          <CurrencyName sx={{ height: 'unset', padding: '0' }} currencyCode={reuseClicked ? null : bet?.currencyCode} />
         </Typography>
       </Box>
     </Box>

@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux';
 import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
-import { formatMarketName } from '../../../../helpers/sportsBookHelper';
+import { formatMarketName, getTypeEn } from '../../../../helpers/sportsBookHelper';
 
 dayjs.extend(localizedFormat);
 
@@ -41,11 +41,11 @@ const BetsCard = ({
 
   const getSportName = (sport) => sport?.sportName?.[i18n.language] || sport?.sportName?.en || '';
 
-  const getMarketName = (market) =>
+  const getMarketName = (market, outcome) =>
     formatMarketName(
       market?.marketName?.[i18n.language] || market?.marketName?.en,
       market?.specifier?.[0],
-      market?.outcome?.specialBetValue,
+      outcome?.specialBetValue,
       [
         { type: 'home', team: { ...market?.homeTeam, teamId: Number(market?.homeTeamId) } },
         { type: 'away', team: { ...market?.awayTeam, teamId: Number(market?.awayTeamId) } },
@@ -85,7 +85,7 @@ const BetsCard = ({
         {showAllBets ? (
           transaction?.Bets?.map((bet, index) => (
             <Box key={index} className="bet-wrap">
-              <Divider className="heading-text">{getMarketName(bet?.Market)}</Divider>
+              <Divider className="heading-text">{getMarketName(bet?.Market, bet?.outcome)}</Divider>
 
               <Box className="icon">
                 {bet?.Sport?.iconUrl ? (
@@ -114,7 +114,7 @@ const BetsCard = ({
                           { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                           { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
                         ]
-                      )}
+                      ) || getTypeEn(bet?.outcome?.type || '')}
                     </Typography>
                   </Box>
                   {/* <Box className="text-box">

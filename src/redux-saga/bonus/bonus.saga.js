@@ -78,8 +78,9 @@ function* redeemCodeWorker(action) {
       openSuccessToaster({ message: data?.message || translateLanguage('redeemCodeSuccess') });
     }
   } catch (error) {
-    if (error && error[0]?.description) {
-      notify('ERROR', error[0]?.description);
+    if (error) {
+      const msg = error?.message?.message || error?.message;
+      notify('ERROR', msg);
     } else {
       notify('ERROR', i18next.t('COMMON.ERROR'));
     }
