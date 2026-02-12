@@ -13,6 +13,7 @@ import CloseXIcon from '../../../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../../../Common_UI/CustomButton/CustomButtonIcon';
 // import LockIcon from '../../../../../assets/icons/Lock';
 import { navigateToPage } from '../../../../../helpers/store-operations';
+// import BetslipError from '../../../../Common_UI/BetslipError';
 // import { navigateToPage } from '../../../../../helpers/store-operations';
 
 const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
@@ -139,23 +140,21 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 0.75,
+              gap: 0.5,
               mt: 1,
               p: 1,
               borderRadius: '8px',
               backgroundColor: 'rgba(255,255,255,0.04)',
+              mb: 1,
             }}
           >
             {outcome.cbLegs.map((leg) => (
-              <Box
-                key={`${leg.matchMarketId}-${leg.outcomeId}`}
-                sx={{ display: 'flex', flexDirection: 'column', gap: 0.25 }}
-              >
-                <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+              <Box key={`${leg.matchMarketId}-${leg.outcomeId}`} sx={{ display: 'flex', flexDirection: 'column' }}>
+                <Typography variant="body2" color="text.secondary">
                   {leg.marketName || 'Market'}
                 </Typography>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                     {leg.outcomeName || 'Selection'}
                   </Typography>
                 </Box>
@@ -168,6 +167,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
       <Collapse orientation="vertical" in={tabValue === 0} unmountOnExit>
         <BetField addStake={addStake} index={outcomeIndex} bet={outcome} isRecent={isRecent} />
       </Collapse>
+      {/* {!isCombo && outcome.error && <BetslipError message={outcome.error} variant="error" sx={{ mt: 0, mb: 1 }} />} */}
       <Collapse in={isCombo ? false : !!outcome.error} unmountOnExit>
         <Typography className="error-msg" variant="body2">
           {outcome.error || ''}&nbsp;

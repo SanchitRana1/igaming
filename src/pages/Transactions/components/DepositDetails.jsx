@@ -172,7 +172,7 @@ const DepositDetails = ({
                         {type.value === 'bonuswagering' ? (
                           <Box className="status-badge-box">
                             <Box className="status-badge success-badge">
-                              {transaction?.bonusType === 'welcome' ? t('welcomeBonus') : t('welcome')}
+                              {capitalizeFirstLetter(transaction?.bonusType)}
                             </Box>
 
                             <Divider orientation="vertical" />
