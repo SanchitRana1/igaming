@@ -348,36 +348,84 @@ export const groupContentByHeadings = (contentBlocks) => {
 
   return groupedContent;
 };
+// export function oddsConverter(value, oddType) {
+//   if (!value || value === '-') return '-';
+//   if (oddType === oddsFormats[0]) return parseFloat(value).toFixed(2);
+//   if (oddType === oddsFormats[2]) return `${parseFloat(value - 1).toFixed(2)}/1`;
+
+//   const val = value.toString();
+//   const dotIndex = val.indexOf('.');
+//   let roundedValue;
+//   if (dotIndex >= 0) {
+//     if (dotIndex === val.length - 2) {
+//       roundedValue = `${val}0`;
+//     } else {
+//       roundedValue = val.slice(0, dotIndex + 3);
+//     }
+//   } else {
+//     roundedValue = `${val}.00`;
+//   }
+//   if (oddType === oddsFormats[1]) {
+//     roundedValue = parseFloat(roundedValue);
+//     if (roundedValue >= 2) {
+//       roundedValue = (roundedValue - 1) * 100;
+//     }
+//     if (value < 2) {
+//       roundedValue = -100 / (roundedValue - 1);
+//     }
+
+//     roundedValue = roundedValue.toFixed(0);
+//     roundedValue = roundedValue > 0 ? `+${roundedValue}` : `${roundedValue}`;
+//   }
+//   return roundedValue;
+// }
+function decimalToFraction(decimal, tolerance = 1.0e-6) {
+  let numerator = 1;
+  let denominator = 1;
+  let fraction = numerator / denominator;
+
+  while (Math.abs(fraction - decimal) > tolerance) {
+    if (fraction < decimal) {
+      numerator += 1;
+    } else {
+      denominator += 1;
+      numerator = Math.round(decimal * denominator);
+    }
+    fraction = numerator / denominator;
+  }
+
+  return `${numerator}/${denominator}`;
+}
+
 export function oddsConverter(value, oddType) {
   if (!value || value === '-') return '-';
-  if (oddType === oddsFormats[0]) return parseFloat(value).toFixed(2);
-  if (oddType === oddsFormats[2]) return `${parseFloat(value - 1).toFixed(2)}/1`;
 
-  const val = value.toString();
-  const dotIndex = val.indexOf('.');
-  let roundedValue;
-  if (dotIndex >= 0) {
-    if (dotIndex === val.length - 2) {
-      roundedValue = `${val}0`;
-    } else {
-      roundedValue = val.slice(0, dotIndex + 3);
-    }
-  } else {
-    roundedValue = `${val}.00`;
+  const decimal = parseFloat(value);
+
+  // Decimal
+  if (oddType === oddsFormats[0]) {
+    return decimal.toFixed(2);
   }
+
+  // Fractional
+  if (oddType === oddsFormats[2]) {
+    const fractionalValue = decimal - 1;
+    return decimalToFraction(fractionalValue);
+  }
+
+  // American
+  let roundedValue = decimal;
   if (oddType === oddsFormats[1]) {
-    roundedValue = parseFloat(roundedValue);
     if (roundedValue >= 2) {
       roundedValue = (roundedValue - 1) * 100;
-    }
-    if (value < 2) {
+    } else {
       roundedValue = -100 / (roundedValue - 1);
     }
-
-    roundedValue = roundedValue.toFixed(0);
-    roundedValue = roundedValue > 0 ? `+${roundedValue}` : `${roundedValue}`;
+    roundedValue = Math.round(roundedValue);
+    return roundedValue > 0 ? `+${roundedValue}` : `${roundedValue}`;
   }
-  return roundedValue;
+
+  return '-';
 }
 export function getClientIp() {
   return axios.get('https://api.ipify.org?format=json').then((res) => res.data.ip);

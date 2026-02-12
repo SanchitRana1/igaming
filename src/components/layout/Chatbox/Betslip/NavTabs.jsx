@@ -22,10 +22,10 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
   useEffect(() => {
     if (selectedTab !== 'betSlip') return;
 
-    if (isSingleBet && value !== 0) {
+    if (bets.length < 2 && value !== 0) {
       handleTabChange('_', 0);
     }
-  }, [bets.length, handleTabChange, isSingleBet, selectedTab, value]);
+  }, [bets.length, handleTabChange, selectedTab, value]);
   const tabs =
     selectedTab === 'betSlip'
       ? [
