@@ -11,11 +11,9 @@ const ChallengeCardWrapper = styled(Box)(({ theme }) => ({
     '.game-img-wrap': {
       width: '100%',
       backgroundColor: theme.palette.oxfordBlue.main,
-      // padding: theme.spacing(0.875),
 
       '.game-img-box': {
         width: '100%',
-        borderRadius: theme.spacing(0.25),
         aspectRatio: '154/208',
         lineHeight: 0,
         display: 'flex',
@@ -178,7 +176,25 @@ const ChallengeCardWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
-  [theme.breakpoints.down('lg')]: {},
+  [theme.breakpoints.down('lg')]: {
+    '&.challenge-card-wrapper': {
+      '.card-body': {
+        '.text-img-box': {
+          '.img-box': {
+            width: theme.spacing(1.25),
+            minWidth: theme.spacing(1.25),
+            height: theme.spacing(1.25),
+          },
+
+          '.text-box': {
+            '.value-text': {
+              fontSize: theme.spacing(0.75),
+            },
+          },
+        },
+      },
+    },
+  },
 
   [theme.breakpoints.down('md')]: {},
 
