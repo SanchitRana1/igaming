@@ -10,7 +10,7 @@ const initialState = {
   isConnectionActive: true,
   gridView: false,
   selectedMarketView: null,
-  selectedOddFormate: getItem('selectedOddFormate') ? getItem('selectedOddFormate') : 'decimal',
+  selectedOddFormate: getItem('selectedOddFormate') ? getItem('selectedOddFormate') : 'Decimal',
 };
 
 const settingSlice = createSlice({
