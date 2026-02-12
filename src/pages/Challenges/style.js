@@ -32,10 +32,28 @@ const ChallengesWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  [theme.breakpoints.down('xl')]: {
+    '.challenges-page-wrap': {
+      '.challenges-section': {
+        '.challenges-wrap': {
+          '.challenges-grid-box': {
+            '--challenges-grid-number': 6,
+            '--challenges-grid-gap': theme.spacing(0.5),
+          },
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('lg')]: {
     '.challenges-page-wrap': {
       '.challenges-section': {
-        '.challenges-wrap': {},
+        '.challenges-wrap': {
+          '.challenges-grid-box': {
+            '--challenges-grid-number': 5,
+            '--challenges-grid-gap': theme.spacing(0.5),
+          },
+        },
       },
     },
   },
@@ -44,6 +62,11 @@ const ChallengesWrapper = styled(Box)(({ theme }) => ({
     '.challenges-page-wrap': {
       '.challenges-section': {
         '.challenges-wrap': {
+          '.challenges-grid-box': {
+            '--challenges-grid-number': 4,
+            '--challenges-grid-gap': theme.spacing(0.5),
+          },
+
           '.tabs-wrapper': {
             '.tabs-box': {
               '.MuiTabs-root': {
@@ -63,7 +86,25 @@ const ChallengesWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
     '.challenges-page-wrap': {
       '.challenges-section': {
-        '.challenges-wrap': {},
+        '.challenges-wrap': {
+          '.challenges-grid-box': {
+            '--challenges-grid-number': 3,
+            '--challenges-grid-gap': theme.spacing(0.5),
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('xs')]: {
+    '.challenges-page-wrap': {
+      '.challenges-section': {
+        '.challenges-wrap': {
+          '.challenges-grid-box': {
+            '--challenges-grid-number': 2,
+            '--challenges-grid-gap': theme.spacing(0.25),
+          },
+        },
       },
     },
   },
