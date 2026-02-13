@@ -8,6 +8,7 @@ import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotF
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
+// import BetslipError from '../../../../components/Common_UI/BetslipError';
 import { getEventTeams, getParsedJson } from '../../../../helpers/sportsBookHelper';
 import {
   addOddToBetslip,
@@ -52,7 +53,7 @@ const Markets = ({
     }
     return outcomes || [];
   };
-
+  const { hometeName: htn, awayTeamName: atn } = getEventTeams(matchDetails?.teams);
   marketIds?.forEach((marketId) => {
     const market = singleEventMarket?.[marketId];
     if (!market) return;
@@ -69,8 +70,7 @@ const Markets = ({
 
     if (isPlayerMarket && firstOutcome) {
       /** TEAM — NOW EXTRACTED FROM OUTCOME */
-      const teamName = firstOutcome.team || 'Unknown Team';
-
+      const teamName = firstOutcome.team === '1' ? htn : atn || 'Unknown Team';
       /** PLAYER NAME FROM specialBetValue */
       let playerName = 'Unknown Player';
       if (firstOutcome.specialBetValue) {
@@ -419,11 +419,22 @@ const Markets = ({
                 </CustomButton>
               </Box>
               {isQuickBetOn && (
+                //  <BetslipError
+                //   variant="error"
+                //   message={t('disableQuickBetToAccessSGM') || 'Disable QuickBet to access Same Game Multi.'}
+                // />
                 <Typography variant="body2" color="warning.main" textAlign="right">
                   {t('disableQuickBetToAccessSGM') || 'Disable QuickBet to access Same Game Multi.'}
                 </Typography>
               )}
               {sameGameSelections.length >= MAX_SGM_SELECTIONS && (
+                //  <BetslipError
+                //   variant="error"
+                //   message={
+                //     t('maxSGMSelectionsReached') ||
+                //     `Maximum ${MAX_SGM_SELECTIONS} selections allowed for Same Game Multi.`
+                //   }
+                // />
                 <Typography variant="body2" color="error.main" textAlign="right">
                   {t('maxSGMSelectionsReached') ||
                     `Maximum ${MAX_SGM_SELECTIONS} selections allowed for Same Game Multi.`}

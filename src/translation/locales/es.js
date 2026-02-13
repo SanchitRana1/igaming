@@ -825,6 +825,7 @@ const es = {
     betExists: 'Esta apuesta ya está en tu boleto de apuesta',
     addBetButton: 'Añadir 1 apuesta a mi Boleto de Apuesta',
     multiBetSameMatchError: 'No se permiten apuestas múltiples del mismo partido',
+    // sgmMixError: 'Same Game Multi no se puede combinar con otros mercados',
     viewMore: 'Ver más',
     noSelections: 'Sin selecciones aún.',
     clearAll: 'Borrar todo',
@@ -986,7 +987,7 @@ const es = {
 
   // Side Navigation (New Keys Only)
   betskiToken: 'Token Betski',
-  xpLeaderboard: 'Tabla de clasificación de XP',
+  xpLeaderboard: 'leaderboard de XP',
   monthlyRace: 'Carrera mensual',
   recentlyplayed: 'Jugados recientemente',
   myProfile: 'Mi Perfil',

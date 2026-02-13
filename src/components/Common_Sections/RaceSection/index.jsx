@@ -1,9 +1,11 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import RaceWrapper from './style';
 import { formatCurrency } from '../../../helpers/helper';
 
 const RaceSection = ({ title, amount = 20000, buttonText, customText }) => {
+  const { t } = useTranslation();
   console.log();
 
   return (
@@ -23,7 +25,7 @@ const RaceSection = ({ title, amount = 20000, buttonText, customText }) => {
         </Box>
         {/* <Typography component="span" className="time-counter"> */}
         {buttonText && (
-          <Typography component="span" className={`time-counter ${buttonText === 'Live' ? 'active' : ''}`}>
+          <Typography component="span" className={`time-counter ${buttonText === t('live') ? 'active' : ''}`}>
             {/* 3 Days */}
             {buttonText}
           </Typography>
