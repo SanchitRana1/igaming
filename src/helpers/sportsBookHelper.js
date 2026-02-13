@@ -991,8 +991,9 @@ export const buildOutcomeName = (outcome, outcomeName) => {
   }
 
   const providerId = outcome?.providerOutcomeId || '';
+  const isPlayerOdd = providerId.includes('sr:player') || providerId.includes('pre:playerprops');
 
   return {
-    en: providerId.includes('sr:player') ? getTypeEn(outcome?.type) || providerId : providerId,
+    en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : providerId,
   };
 };

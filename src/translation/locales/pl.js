@@ -819,6 +819,7 @@ const pl = {
     betExists: 'Ten zakład jest już na Twoim kuponie',
     addBetButton: 'Dodaj 1 zakład do mojego kuponu',
     multiBetSameMatchError: 'Wielokrotne zakłady z tego samego meczu nie są dozwolone',
+    // sgmMixError: 'Same Game Multi nie może być łączony z innymi rynkami',
     viewMore: 'Zobacz więcej',
     noSelections: 'Brak wybranych pozycji.',
     clearAll: 'Wyczyść wszystko',
@@ -980,7 +981,7 @@ const pl = {
 
   // Side Navigation (New Keys Only)
   betskiToken: 'Token Betski',
-  xpLeaderboard: 'Ranking XP',
+  xpLeaderboard: 'Tabela liderów XP',
   monthlyRace: 'Miesięczny wyścig',
   recentlyplayed: 'Ostatnio grane',
   myProfile: 'Mój profil',
