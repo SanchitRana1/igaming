@@ -19,6 +19,7 @@ import {
 } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { getCbOddsStart, resetCbOdds } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
+import { notHasTeamPlayerProps } from '../../shared/sportsConfig';
 
 const Markets = ({
   betStatus,
@@ -53,7 +54,7 @@ const Markets = ({
     }
     return outcomes || [];
   };
-  const { hometeName: htn, awayTeamName: atn } = getEventTeams(matchDetails?.teams);
+  const { homeTeamName: htn, awayTeamName: atn } = getEventTeams(matchDetails?.teams);
   marketIds?.forEach((marketId) => {
     const market = singleEventMarket?.[marketId];
     if (!market) return;
@@ -68,7 +69,7 @@ const Markets = ({
 
     const firstOutcome = filteredOutcomes[0];
 
-    if (isPlayerMarket && firstOutcome) {
+    if (isPlayerMarket && firstOutcome && !notHasTeamPlayerProps.includes(matchDetails?.sportId)) {
       /** TEAM — NOW EXTRACTED FROM OUTCOME */
       const teamName = firstOutcome.team === '1' ? htn : atn || 'Unknown Team';
       /** PLAYER NAME FROM specialBetValue */
