@@ -4,6 +4,7 @@ import MarketAccordian from './MarketAccordian';
 import Outcomes from './Outcomes';
 import { checkIs2Column, formatMarket, formatMarketName, getParsedJson } from '../../../../helpers/sportsBookHelper';
 import i18n from '../../../../translation';
+import { notHasTeamPlayerProps } from '../../shared/sportsConfig';
 
 const Market = ({
   market,
@@ -41,8 +42,8 @@ const Market = ({
 
     const formattedOutcomes = mrkt?.outcome || [];
 
-    if (isPlayerMarket) {
-      const playerMarketName = mrkt?.matchMarket?.marketName?.en.replace(`{%player}`, '');
+    if (isPlayerMarket && !notHasTeamPlayerProps.includes(matchDetails?.sportId)) {
+      const playerMarketName = marketName;
       return (
         <Box
           key={`${index + marketName}`}
