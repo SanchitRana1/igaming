@@ -379,23 +379,23 @@ export const groupContentByHeadings = (contentBlocks) => {
 //   }
 //   return roundedValue;
 // }
-function decimalToFraction(decimal, tolerance = 1.0e-6) {
-  let numerator = 1;
-  let denominator = 1;
-  let fraction = numerator / denominator;
+// function decimalToFraction(decimal, tolerance = 1.0e-6) {
+//   let numerator = 1;
+//   let denominator = 1;
+//   let fraction = numerator / denominator;
 
-  while (Math.abs(fraction - decimal) > tolerance) {
-    if (fraction < decimal) {
-      numerator += 1;
-    } else {
-      denominator += 1;
-      numerator = Math.round(decimal * denominator);
-    }
-    fraction = numerator / denominator;
-  }
+//   while (Math.abs(fraction - decimal) > tolerance) {
+//     if (fraction < decimal) {
+//       numerator += 1;
+//     } else {
+//       denominator += 1;
+//       numerator = Math.round(decimal * denominator);
+//     }
+//     fraction = numerator / denominator;
+//   }
 
-  return `${numerator}/${denominator}`;
-}
+//   return `${numerator}/${denominator}`;
+// }
 
 export function oddsConverter(value, oddType) {
   if (!value || value === '-') return '-';
@@ -409,8 +409,10 @@ export function oddsConverter(value, oddType) {
 
   // Fractional
   if (oddType === oddsFormats[2]) {
-    const fractionalValue = decimal - 1;
-    return decimalToFraction(fractionalValue);
+    // const fractionalValue = decimal - 1;
+    // return decimalToFraction(fractionalValue);
+    const fractionalValue = (decimal - 1) * 100;
+    return `${Math.round(fractionalValue)}/100`;
   }
 
   // American
