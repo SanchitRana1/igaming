@@ -38,6 +38,7 @@ const LiveEvent = lazy(() => import('../pages/Sportsbook/LiveEventPage'));
 const PrematchEvent = lazy(() => import('../pages/Sportsbook/PrematchEventPage'));
 const MyBets = lazy(() => import('../pages/Sportsbook/MyBets'));
 const Leaderboard = lazy(() => import('@page/Leaderboard'));
+const StreamerLeaderboard = lazy(() => import('@page/StreamerLeaderboard'));
 // || process.env.NODE_ENV;
 
 // const LoyaltyBonus = lazy(() => import('pages/Loyalty/index'));
@@ -346,6 +347,13 @@ const routesList = [
   {
     path: ROUTE_PATHS.LEADERBOARD,
     component: Leaderboard,
+    // isPrivate: true,
+    showHeader: true,
+    showFooter: true,
+  },
+  {
+    path: ROUTE_PATHS.STREAMER_LEADERBOARD,
+    component: StreamerLeaderboard,
     // isPrivate: true,
     showHeader: true,
     showFooter: true,
