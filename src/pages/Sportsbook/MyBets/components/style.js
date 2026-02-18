@@ -151,7 +151,7 @@ const BetsCardWrapper = styled(Card)(({ theme }) => ({
         justifyContent: 'space-between',
         alignItems: 'center',
         gap: theme.spacing(0.5),
-        marginTop: theme.spacing(1.5),
+        marginTop: theme.spacing(1),
 
         '.cashout-teams-name-box': {
           height: '100%',

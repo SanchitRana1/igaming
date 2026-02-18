@@ -104,8 +104,13 @@ const BetsCard = ({
 
               <Box className="cashout-teams-name-wrap">
                 <Box className="cashout-teams-name-box">
-                  <Box className="text-box">
+                  <Box className="text-box" marginBottom={1}>
                     <Typography variant="h5" className="cashout-team-name">
+                      {getTeamName(bet?.homeTeam)} - {getTeamName(bet?.awayTeam)}
+                    </Typography>
+                  </Box>{' '}
+                  <Box className="text-box">
+                    <Typography variant="h5" className="cashout-team-name" sx={{ textTransform: 'capitalize' }}>
                       {formatMarketName(
                         bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
                         bet?.Market?.specifier?.[0],

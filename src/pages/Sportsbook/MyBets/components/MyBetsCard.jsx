@@ -129,7 +129,7 @@ const MyBetsCard = ({
                             <DotCircleIcon />
                           )}
                         </Box>
-                        <Typography variant="h5" className="team-name">
+                        <Typography variant="h5" className="team-name" sx={{ textTransform: 'capitalize' }}>
                           {hasTeamNames
                             ? `${homeTeamName}${homeTeamName && awayTeamName ? ' - ' : ''}${awayTeamName}`.trim()
                             : marketFallback}
@@ -193,7 +193,7 @@ const MyBetsCard = ({
                   <Box
                     className="card-body-content-box"
                     onClick={() => handleMatchRedirect(bet)}
-                    sx={{ cursor: 'pointer' }}
+                    sx={{ cursor: 'pointer', textTransform: 'capitalize' }}
                   >
                     <Box className="team-name-box">
                       <Box className="icon-box">
