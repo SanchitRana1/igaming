@@ -31,6 +31,7 @@ import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 import { normalizeNotification } from '../../../../helpers/helper';
 import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper';
+// import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
 const HeaderProfileSection = ({ onBetSlipToggle }) => {
   // commented_sports
@@ -48,6 +49,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const { notificationData } = useSelector((state) => state.notifications) || {};
   const location = useLocation();
   const notiArray = (notificationData?.data || []).map(normalizeNotification);
+  // const [showFreeSpinPopup, setShowFreeSpinPopup] = useState(true)
   // const notiArray = (notificationData?.data || []).map((raw, index) =>
   // normalizeNotification(raw, index)
   // );
@@ -90,6 +92,9 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
     }
   };
 
+  // notificaiton change here
+  // console.log({ notiArray })
+
   const handleClick = (event) => {
     if (location.pathname === '/notifications') {
       return;
@@ -114,135 +119,155 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   };
 
   return (
-    <Box className="header-profile-wrap">
-      <RewardDropdown />
-      {isLoggedIn ? (
-        <Box className="notification-dropdown-box">
-          {isMobileScreen ? null : (
-            <CustomTooltip placement="bottom" title={t('Notifications')}>
-              <CustomButtonIcon onClick={handleClick}>
-                <Badge variant="dot" invisible={!notiArray?.some((n) => !n.isRead)}>
-                  <BellIcon />
-                </Badge>
-              </CustomButtonIcon>
-            </CustomTooltip>
-          )}
+    <>
+      <Box className="header-profile-wrap">
+        <RewardDropdown />
+        {isLoggedIn ? (
+          <Box className="notification-dropdown-box">
+            {isMobileScreen ? null : (
+              <CustomTooltip placement="bottom" title={t('Notifications')}>
+                <CustomButtonIcon onClick={handleClick}>
+                  <Badge variant="dot" invisible={!notiArray?.some((n) => !n.isRead)}>
+                    <BellIcon />
+                  </Badge>
+                </CustomButtonIcon>
+              </CustomTooltip>
+            )}
 
-          <CustomMenu
-            id="common-menu"
-            anchorEl={anchorEl}
-            open={open}
-            onClose={() => setAnchorEl(null)}
-            MenuListProps={{
-              'aria-labelledby': 'common-menu-button',
-            }}
-            transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-            anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-            classCustomMenu="notification-dropdown-menu"
-          >
-            {notiArray?.length > 0 ? (
-              <>
-                {notiArray?.slice(0, 5)?.map((menuItem, index) => (
-                  <MenuItem
-                    key={menuItem.id || index}
-                    onClick={() => {
-                      if (!menuItem.isRead && menuItem.id) {
+            <CustomMenu
+              id="common-menu"
+              anchorEl={anchorEl}
+              open={open}
+              onClose={() => setAnchorEl(null)}
+              MenuListProps={{
+                'aria-labelledby': 'common-menu-button',
+              }}
+              transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+              anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+              classCustomMenu="notification-dropdown-menu"
+            >
+              {notiArray?.length > 0 ? (
+                <>
+                  {notiArray?.slice(0, 5)?.map((menuItem, index) => (
+                    <MenuItem
+                      key={menuItem.id || index}
+                      onClick={() => {
+                        if (!menuItem.isRead && menuItem.id) {
+                          dispatch(
+                            getUpdateNotificationStart({
+                              notificationId: menuItem.id,
+                              isRead: true,
+                            })
+                          );
+                        }
                         dispatch(
-                          getUpdateNotificationStart({
+                          setNotificationId({
                             notificationId: menuItem.id,
-                            isRead: true,
                           })
                         );
-                      }
-                      dispatch(
-                        setNotificationId({
-                          notificationId: menuItem.id,
-                        })
-                      );
-                      // navigate('/notifications');
-                      handleClose();
-                    }}
-                  >
-                    <Box className={`notification-box ${!menuItem.isRead ? 'is-unread' : ''}`}>
-                      <Box className="icon-box">
-                        <EmailNotificationIcon
-                          fill={menuItem?.isRead ? theme.palette.white.main : theme?.palette.secondary.main}
-                        />
+                        // navigate('/notifications');
+                        handleClose();
+                      }}
+                    >
+                      <Box className={`notification-box ${!menuItem.isRead ? 'is-unread' : ''}`}>
+                        <Box className="icon-box">
+                          <Badge variant="dot" invisible={menuItem?.isRead}>
+                            <EmailNotificationIcon
+                              fill={
+                                menuItem?.isRead
+                                  ? `rgba(${theme.palette.white.mainOpacity}, 0.5)`
+                                  : theme.palette.secondary.main
+                              }
+                            />
+                          </Badge>
+                        </Box>
+                        <Box className="text-box">
+                          <Typography
+                            variant="h5"
+                            className="title-text"
+                            sx={{
+                              color: menuItem?.isRead
+                                ? `${theme.palette.brightGray.mainOpacity} !important`
+                                : `${theme.palette.secondary.main} !important`,
+                            }}
+                          >
+                            {menuItem.title}
+                          </Typography>
+                          <Typography
+                            variant="h6"
+                            className="subtitle-text"
+                            dangerouslySetInnerHTML={{ __html: menuItem.description }}
+                          />
+                          <Typography component="span" className="time-text">
+                            {menuItem.createdAt
+                              ? dayjs.utc(menuItem.createdAt).local().format('YYYY-MM-DD hh:mm A')
+                              : 'Invalid Date'}
+                          </Typography>
+                        </Box>
                       </Box>
-                      <Box className="text-box">
-                        <Typography
-                          variant="h5"
-                          className="title-text"
-                          sx={{
-                            color: menuItem?.isRead
-                              ? `${theme.palette.brightGray.mainOpacity} !important`
-                              : `${theme.palette.secondary.main} !important`,
-                          }}
-                        >
-                          {menuItem.title}
-                        </Typography>
-                        <Typography
-                          variant="h6"
-                          className="subtitle-text"
-                          dangerouslySetInnerHTML={{ __html: menuItem.description }}
-                        />
-                        <Typography component="span" className="time-text">
-                          {menuItem.createdAt
-                            ? dayjs.utc(menuItem.createdAt).local().format('YYYY-MM-DD hh:mm A')
-                            : 'Invalid Date'}
-                        </Typography>
-                      </Box>
-                    </Box>
-                  </MenuItem>
-                ))}
-                <Box className="bottom-btn-box">
-                  <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate}>
-                    View All
-                  </CustomButton>
-                </Box>
-              </>
-            ) : (
-              <MenuItem disabled>
-                <Typography sx={{ textAlign: 'center', width: '100%', minHeight: '50px', paddingTop: '10px' }}>
-                  {t('noNotifications')}
-                </Typography>
-              </MenuItem>
-            )}
-          </CustomMenu>
-        </Box>
-      ) : null}
-      {/* commented_sports */}
-      {!isSportsbookEnabledForUser(environment, userData || loginData, waitListUserName) || isMobileScreen ? null : (
-        <CustomTooltip placement="bottom" title={t('Betslip')}>
-          <CustomButtonIcon onClick={onBetSlipToggle}>
-            <BetIcon />
-          </CustomButtonIcon>
-        </CustomTooltip>
-      )}
-      <Box className="profile-dropdown-box">
-        {showProfileAnimation && (
-          <Box className="profile-dropdown-animation-box">
-            <Lottie animationData={profileAnimation} loop />
+                    </MenuItem>
+                  ))}
+                  <Box className="bottom-btn-box">
+                    <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate}>
+                      View All
+                    </CustomButton>
+                  </Box>
+                </>
+              ) : (
+                <MenuItem disabled>
+                  <Typography sx={{ textAlign: 'center', width: '100%', minHeight: '50px', paddingTop: '10px' }}>
+                    {t('noNotifications')}
+                  </Typography>
+                </MenuItem>
+              )}
+            </CustomMenu>
           </Box>
+        ) : null}
+        {/* commented_sports */}
+        {!isSportsbookEnabledForUser(environment, userData || loginData, waitListUserName) || isMobileScreen ? null : (
+          <CustomTooltip placement="bottom" title={t('Betslip')}>
+            <CustomButtonIcon onClick={onBetSlipToggle}>
+              <BetIcon />
+            </CustomButtonIcon>
+          </CustomTooltip>
         )}
-        <CustomMenuDropdown
-          buttonMode="customButtonIcon"
-          buttonContent={
-            <Box className="profile-dropdown-progress-box">
-              <Box className="circle-progress-wrap">
-                <Box className={`circle-progress-box ${vipUser?.progress >= 90 ? 'progress-animate' : ''}`}>
-                  <CircularProgress variant="determinate" value={vipUser?.progress > 100 ? 100 : vipUser?.progress} />
-                </Box>
-              </Box>
-              <Avatar src={userData?.profileImage || profileImg} alt="Profile" />
+        <Box className="profile-dropdown-box">
+          {showProfileAnimation && (
+            <Box className="profile-dropdown-animation-box">
+              <Lottie animationData={profileAnimation} loop />
             </Box>
-          }
-          menuItems={renderProfileMenuList}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-        />
+          )}
+          <CustomMenuDropdown
+            buttonMode="customButtonIcon"
+            buttonContent={
+              <Box className="profile-dropdown-progress-box">
+                <Box className="circle-progress-wrap">
+                  <Box className={`circle-progress-box ${vipUser?.progress >= 90 ? 'progress-animate' : ''}`}>
+                    <CircularProgress variant="determinate" value={vipUser?.progress > 100 ? 100 : vipUser?.progress} />
+                  </Box>
+                </Box>
+                <Avatar src={userData?.profileImage || profileImg} alt="Profile" />
+              </Box>
+            }
+            menuItems={renderProfileMenuList}
+            transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+            anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          />
+        </Box>
       </Box>
-    </Box>
+      {/* <FreeBonusModal
+        open={showFreeSpinPopup}
+        onClose={() => setShowFreeSpinPopup(false)}
+        type="freespins"
+        bonusData={{
+          totalSpins: 50,
+          betLevel: 0.4,
+          minDeposit: 1,
+          games: ['Lucky Clover', 'Sweet Bonanza'],
+        }}
+        onPrimaryAction={() => navigate('/game/lucky-clover')}
+      /> */}
+    </>
   );
 };
 
