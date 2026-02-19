@@ -19,7 +19,7 @@ import {
 } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { getCbOddsStart, resetCbOdds } from '../../../../redux-saga/sportsbook/singleEvent/singleEvent.redux';
 import { openErrorToaster } from '../../../../network/interceptors/handlers/toaster.helpers';
-import { notHasTeamPlayerProps } from '../../shared/sportsConfig';
+import { notHasTeamPlayerProps, sgmSports } from '../../shared/sportsConfig';
 
 const Markets = ({
   betStatus,
@@ -40,7 +40,7 @@ const Markets = ({
   const isQuickBetOn = useSelector((state) => state?.sportsbook?.betslip?.quickBet);
   const cbOdds = useSelector((state) => state?.sportsbook?.singleEvent?.cbOdds);
   const cbOddsLoading = useSelector((state) => state?.sportsbook?.singleEvent?.cbOddsLoading);
-  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   /** ------------------------------------------------------
    *  TEAM → PLAYER → MARKETS (TEAM FROM OUTCOME)
    * ------------------------------------------------------ */
@@ -361,10 +361,7 @@ const Markets = ({
     );
   }
   // commented SGM
-  if (
-    categoryName === 'Same Game Multi' &&
-    (environment === 'production' || !['176', '14', '196', '105', '120'].includes(matchDetails?.sportId))
-  ) {
+  if (categoryName === 'Same Game Multi' && !sgmSports.includes(matchDetails?.sportId)) {
     return <DataNotFound label={t('comingSoon')} />;
   }
 
