@@ -150,11 +150,11 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
           >
             {outcome.cbLegs.map((leg) => (
               <Box key={`${leg.matchMarketId}-${leg.outcomeId}`} sx={{ display: 'flex', flexDirection: 'column' }}>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="text.secondary" textTransform="capitalize">
                   {leg.marketName || 'Market'}
                 </Typography>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 600 }} textTransform="capitalize">
                     {leg.outcomeName || 'Selection'}
                   </Typography>
                 </Box>
