@@ -931,7 +931,10 @@ const en = {
   // Redeem Code
   claimSpecialBonusDescription: 'Claim your special bonus by entering a redeem code below.',
   enterRedeemCodePlaceholder: 'Enter redeem code',
-  redeemCode: 'Redeem Code',
+  redeemCode: 'Redeem',
+  redeeming: 'Redeeming...',
+  pleaseEnterRedeemCode: 'Please enter a redeem code',
+  redeemCodeSuccess: 'Redeem code applied successfully',
 
   // Bonuses
   failedToLoadBonuses: 'Failed to load bonuses',
@@ -1179,6 +1182,7 @@ const en = {
   turnOffQuickBet: 'Turn off quick bet',
   quickBet: 'Quick Bet',
   disableQuickBetToAccessSGM: 'Disable QuickBet to access',
+  maxSGMSelectionsReached: 'Maximum 10 selections allowed for Same Game Multi.',
 
   tipSentSuccessfully: 'Tip sent successfully',
   minimumBet: 'Minimum Bet {{amount}}',

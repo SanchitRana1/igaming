@@ -825,6 +825,7 @@ const es = {
     betExists: 'Esta apuesta ya está en tu boleto de apuesta',
     addBetButton: 'Añadir 1 apuesta a mi Boleto de Apuesta',
     multiBetSameMatchError: 'No se permiten apuestas múltiples del mismo partido',
+    // sgmMixError: 'Same Game Multi no se puede combinar con otros mercados',
     viewMore: 'Ver más',
     noSelections: 'Sin selecciones aún.',
     clearAll: 'Borrar todo',
@@ -940,6 +941,9 @@ const es = {
   claimSpecialBonusDescription: 'Reclama tu bono especial introduciendo un código de canje a continuación.',
   enterRedeemCodePlaceholder: 'Introduce el código de canje',
   redeemCode: 'Código de canje',
+  redeeming: 'Canjeando...',
+  pleaseEnterRedeemCode: 'Por favor, introduce un código de canje',
+  redeemCodeSuccess: 'Código de canje aplicado con éxito',
 
   // Bonuses
   failedToLoadBonuses: 'Error al cargar los bonos',
@@ -983,7 +987,7 @@ const es = {
 
   // Side Navigation (New Keys Only)
   betskiToken: 'Token Betski',
-  xpLeaderboard: 'Tabla de clasificación de XP',
+  xpLeaderboard: 'leaderboard de XP',
   monthlyRace: 'Carrera mensual',
   recentlyplayed: 'Jugados recientemente',
   myProfile: 'Mi Perfil',
@@ -1187,6 +1191,7 @@ const es = {
   turnOffQuickBet: 'Desactivar Apuesta rápida',
   quickBet: 'Apuesta Rápida',
   disableQuickBetToAccessSGM: 'Desactivar QuickBet para acceder',
+  maxSGMSelectionsReached: 'Se permiten un máximo de 10 selecciones para Multi del Mismo Juego.',
 
   tipSentSuccessfully: 'Propina enviada con éxito',
   minimumBet: 'Apuesta mínima {{amount}}',

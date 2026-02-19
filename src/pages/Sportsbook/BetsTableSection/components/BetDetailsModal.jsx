@@ -277,7 +277,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                             >
                               {currentBetInfo.Bets.map((subBet) => (
                                 <Box key={subBet.betId} className="sgm-selection" sx={{ width: '100%' }}>
-                                  <Typography component="span" className="label-text">
+                                  <Typography component="span" className="label-text" textTransform="capitalize">
                                     {formatMarketName(
                                       subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
                                       subBet?.Market?.specifier,
@@ -295,7 +295,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                                     )}
                                   </Typography>
                                   <Box className="winner-team-box" sx={{ gap: 1 }}>
-                                    <Typography variant="h6" className="winner-team-name">
+                                    <Typography variant="h6" className="winner-team-name" textTransform="capitalize">
                                       {formatMarketName(
                                         subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
                                         subBet?.Market?.specifier?.[0],
@@ -310,11 +310,11 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                                             team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) },
                                           },
                                         ]
-                                      )}
+                                      ) || getTypeEn(subBet?.outcome?.type || '')}
                                     </Typography>
-                                    <Typography component="span" className="winner-team-odd-text">
+                                    {/* <Typography component="span" className="winner-team-odd-text">
                                       {subBet?.price?.toFixed(2)}
-                                    </Typography>
+                                    </Typography> */}
                                   </Box>
                                 </Box>
                               ))}

@@ -45,7 +45,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
     matches?.countryName?.[i18n?.language || 'en'] || matches?.countryName?.en || matches?.countryName;
 
   const handleViewAllPage = (countryId, tournament) => {
-    navigate(`/sportsbook/${sportId}/${countryId}/${tournament?.tournamentId}`);
+    navigate(`/sportsbook/${sportId}/${countryId}/${tournament?.tournamentId}?tab=1`);
   };
 
   const fetchTournamentData = useCallback(
@@ -145,7 +145,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
           accordionContent={
             <Box className="child-accordion-box">
               {tab === 3 ? (
-                <Box className="btn-box" display="flex" gap={2}>
+                <Box className="btn-box" display="flex" gap={1} flexWrap="wrap">
                   {matches.Tournaments.map((tournament) => (
                     <CustomButton
                       buttonType="tertiary"

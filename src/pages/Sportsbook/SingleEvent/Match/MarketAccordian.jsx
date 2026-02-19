@@ -9,7 +9,7 @@ import Outcomes from './Outcomes';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { hasScoreMarkets, hasSelectMarkets, notTotalmarkets } from '../../shared/sportsConfig';
+import { hasScoreMarkets, hasSelectMarkets, notPlayerPropTotal, notTotalmarkets } from '../../shared/sportsConfig';
 
 const MarketAccordian = ({
   market,
@@ -38,8 +38,10 @@ const MarketAccordian = ({
 
   const arrSpecifier = typeof specifier === 'string' ? JSON.parse(specifier || '[]') : specifier || [];
 
+  const isNotPlayerPropTotal = !notPlayerPropTotal?.some((item) => marketName.includes(item));
   const hasTotal =
     (!notTotalmarkets.includes(marketName) &&
+      isNotPlayerPropTotal &&
       arrSpecifier?.some((item) => item.name === 'total' || item.name === 'hcp')) ||
     false;
   const hasScore = hasScoreMarkets.includes(marketName) || false;

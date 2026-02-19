@@ -16,7 +16,7 @@ import i18n from '../../../../translation';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { BET_STATUS } from '../../../../utils/constants';
 import { oddsConverter } from '../../../../helpers/helper';
-import { formatMarketName } from '../../../../helpers/sportsBookHelper';
+import { formatMarketName, getTypeEn } from '../../../../helpers/sportsBookHelper';
 import DividerLogo from '../../../../components/Common_UI/DividerLogo';
 
 dayjs.extend(localizedFormat);
@@ -129,7 +129,7 @@ const MyBetsCard = ({
                             <DotCircleIcon />
                           )}
                         </Box>
-                        <Typography variant="h5" className="team-name">
+                        <Typography variant="h5" className="team-name" sx={{ textTransform: 'capitalize' }}>
                           {hasTeamNames
                             ? `${homeTeamName}${homeTeamName && awayTeamName ? ' - ' : ''}${awayTeamName}`.trim()
                             : marketFallback}
@@ -148,7 +148,7 @@ const MyBetsCard = ({
                       >
                         {transaction?.Bets?.map((bet, betIndex) => (
                           <Box key={betIndex} className="sgm-selection" sx={{ width: '100%' }}>
-                            <Typography variant="h6" className="winner-text">
+                            <Typography variant="h6" className="winner-text" textTransform="capitalize">
                               {formatMarketName(
                                 bet?.Market?.marketName?.en,
                                 bet?.Market?.specifier?.[0],
@@ -165,7 +165,7 @@ const MyBetsCard = ({
                                   {bet?.settlementStatus === 0 ? <CircleCrossIcon /> : <CircleCheckIcon />}
                                 </Box>
                               )}
-                              <Typography variant="h5" className="winner-team-name">
+                              <Typography variant="h5" className="winner-team-name" textTransform="capitalize">
                                 {formatMarketName(
                                   bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
                                   bet?.Market?.specifier?.[0],
@@ -174,11 +174,11 @@ const MyBetsCard = ({
                                     { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                                     { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
                                   ]
-                                )}
+                                ) || getTypeEn(bet?.outcome?.type || '')}
                               </Typography>
-                              <Typography variant="h5" className="winner-odds-text">
+                              {/* <Typography variant="h5" className="winner-odds-text">
                                 {oddsConverter(bet?.price, selectedOddFormate)}
-                              </Typography>
+                              </Typography> */}
                             </Box>
                           </Box>
                         ))}
@@ -193,7 +193,7 @@ const MyBetsCard = ({
                   <Box
                     className="card-body-content-box"
                     onClick={() => handleMatchRedirect(bet)}
-                    sx={{ cursor: 'pointer' }}
+                    sx={{ cursor: 'pointer', textTransform: 'capitalize' }}
                   >
                     <Box className="team-name-box">
                       <Box className="icon-box">
@@ -248,7 +248,7 @@ const MyBetsCard = ({
                             { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                             { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
                           ]
-                        )}
+                        ) || getTypeEn(bet?.outcome?.type || '')}
                       </Typography>
 
                       <Typography variant="h5" className="winner-odds-text">

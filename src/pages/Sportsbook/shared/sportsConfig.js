@@ -4,8 +4,8 @@ export const liveTrackerSports = [
   '105', // American Football
   '13', // baseball
   '14', // basketball
-  '196',
-]; // tennis];
+  '196', // tennis
+];
 export const notTotalmarkets = [
   '1x2 & total',
   'Total & both teams to score',
@@ -13,5 +13,16 @@ export const notTotalmarkets = [
   'Both halves under 1.5',
   '1st half - 1x2 & total',
 ];
+export const notHasTeamPlayerProps = [
+  '176', // soccer Player props
+];
+export const sgmSports = [
+  '176', // soccer
+  '14', // basket ball
+  '196', // tennis
+  '105', // American Football
+  '120', // ice hockey
+];
+export const notPlayerPropTotal = ['total shots on goal (incl. overtime)', 'total shots (incl. overtime)'];
 export const hasScoreMarkets = ['1st half - correct score', 'Correct score', '2nd half - correct score'];
 export const hasSelectMarkets = ['Halftime/fulltime', 'Halftime/fulltime correct score'];

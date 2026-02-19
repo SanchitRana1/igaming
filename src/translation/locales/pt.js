@@ -13,6 +13,7 @@ const pt = {
   add: 'Adicionar',
   addBet: 'Adicionar aposta',
   disableQuickBetToAccessSGM: 'Desativar o QuickBet para acessar',
+  maxSGMSelectionsReached: 'Máximo de 10 seleções permitidas para Multi do Mesmo Jogo.',
   remove: 'Remover',
   close: 'Fechar',
   menu: 'Menu',
@@ -905,6 +906,9 @@ const pt = {
   claimSpecialBonusDescription: 'Reivindique seu bônus especial inserindo um código de resgate abaixo.',
   enterRedeemCodePlaceholder: 'Digite o código de resgate',
   redeemCode: 'Código de Resgate',
+  redeeming: 'Resgatando...',
+  pleaseEnterRedeemCode: 'Por favor, insira um código de resgate',
+  redeemCodeSuccess: 'Código de resgate aplicado com sucesso',
 
   // Bônus
   failedToLoadBonuses: 'Falha ao carregar bônus',

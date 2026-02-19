@@ -129,7 +129,7 @@ const SportEvent = () => {
 
   const filteredEvents = useMemo(() => {
     if (!sportsEvents || sportsEvents.length === 0) return [];
-
+    if (selectedCategory === 3) return sportsEvents;
     if (tournamentId) {
       return sportsEvents
         .map((event) => ({
@@ -144,7 +144,7 @@ const SportEvent = () => {
     }
 
     return sportsEvents;
-  }, [sportsEvents, countryId, tournamentId]);
+  }, [sportsEvents, countryId, tournamentId, selectedCategory]);
 
   const uniqueMarkets = useMemo(() => {
     if (!filteredEvents || filteredEvents.length === 0) return [{ value: null, title: 'All' }];
@@ -227,24 +227,26 @@ const SportEvent = () => {
       },
     ];
 
-    if (countryId && filteredEvents[0]?.countryName) {
-      items.push({
-        label: filteredEvents[0]?.countryName?.[i18n.language] || filteredEvents[0]?.countryName?.en || 'Country',
-        href: `/sportsbook/${sportId}/${countryId}`,
-      });
-    }
+    if (selectedCategory !== 3) {
+      if (countryId && filteredEvents[0]?.countryName) {
+        items.push({
+          label: filteredEvents[0]?.countryName?.[i18n.language] || filteredEvents[0]?.countryName?.en || 'Country',
+          href: `/sportsbook/${sportId}/${countryId}`,
+        });
+      }
 
-    if (tournamentId) {
-      const tournamentName =
-        sportsEvents
-          .flatMap((info) => info?.Tournaments || [])
-          .find((t) => String(t.tournamentId) === String(tournamentId))?.tournamentName?.[i18n.language] ||
-        'Tournament';
+      if (tournamentId) {
+        const tournamentName =
+          sportsEvents
+            .flatMap((info) => info?.Tournaments || [])
+            .find((t) => String(t.tournamentId) === String(tournamentId))?.tournamentName?.[i18n.language] ||
+          'Tournament';
 
-      items.push({
-        label: tournamentName,
-        href: `/sportsbook/${sportId}/${countryId}/${tournamentId}`,
-      });
+        items.push({
+          label: tournamentName,
+          href: `/sportsbook/${sportId}/${countryId}/${tournamentId}`,
+        });
+      }
     }
 
     return items;

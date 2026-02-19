@@ -156,6 +156,7 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
     //     },
     //   },
     // },
+
     '@media (hover: hover) and (pointer: fine)': {
       '&:hover': {
         transform: `translateY(${theme.spacing(-0.75)})`,
@@ -182,6 +183,7 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
         opacity: '1 !important',
         transform: 'translate(-50%, -50%) scale(1) !important',
       },
+
       '&:hover': {
         /* Disable hover animation on touch devices */
         transform: 'none !important;',

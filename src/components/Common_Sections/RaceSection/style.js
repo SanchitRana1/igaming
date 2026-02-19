@@ -50,6 +50,7 @@ const RaceWrapper = styled(Box)(({ theme }) => ({
         whiteSpace: 'nowrap',
         display: 'block',
         margin: theme.spacing(0),
+        textWrap: 'auto',
       },
     },
 

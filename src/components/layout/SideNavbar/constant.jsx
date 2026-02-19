@@ -28,6 +28,7 @@ import RaceIcon from '@assets/icons/Race';
 // import BetIcon from '@assets/icons/Bet';
 import SettingIcon from '@assets/icons/Setting';
 import TransactionIcon from '@assets/icons/Transaction';
+import ChallengeIcon from '../../../assets/icons/Challenge';
 
 const sideNavBarContent = {
   coinImg: '/assets/images/stock-images/b-coin.webp',
@@ -65,6 +66,7 @@ const sideNavBarContent = {
     // { linkIcon: <ShareIcon />, linkText: 'Referrals', route: '/account/referrals' },
     { linkIcon: <AffiliateIcon />, linkText: 'Affiliate', route: '/affiliate' },
     { linkIcon: <RankingIcon />, linkText: 'Leaderboard', route: '/leaderboard' },
+    { linkIcon: <ChallengeIcon />, linkText: 'Challenges', route: '/challenges' },
   ],
 
   gamesLinkContent: [

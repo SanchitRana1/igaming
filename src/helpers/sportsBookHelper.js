@@ -511,8 +511,28 @@ export const getFinalScore = (scores = []) => {
   return tempFinalScore;
 };
 
-const groupMarketOutcomes = (market) => {
-  const outcomes = groupOddsData(market.outcome);
+const groupMarketOutcomes = (market, groupByKeys = null) => {
+  let outcomes;
+
+  if (groupByKeys && groupByKeys.length) {
+    // Group by only the split-triggering key(s) from specialBetValue,
+    // e.g. for "setnr=1|total=9.5" with groupByKeys=["setnr"], key becomes "setnr=1"
+    outcomes = {};
+    market.outcome.forEach((outcome) => {
+      const parts = (outcome.specialBetValue || '').split('|');
+      const relevantParts = parts.filter((p) => {
+        const name = p.split('=')[0];
+        return groupByKeys.includes(name);
+      });
+      const key = relevantParts.length ? relevantParts.join('|') : outcome.specialBetValue || '';
+      if (!outcomes[key]) outcomes[key] = [];
+      outcomes[key].push(outcome);
+      outcomes[key].sort((a, b) => +a.providerOutcomeId - +b.providerOutcomeId);
+    });
+  } else {
+    outcomes = groupOddsData(market.outcome);
+  }
+
   let tempMarkets = [];
 
   Object.values(outcomes || []).forEach((odds) => {
@@ -561,6 +581,7 @@ export const formatMarkets = (markets) => {
 export const formatMarket = (market) => {
   let tempMarket = [market];
   let splitMarket = false;
+  const splitKeys = [];
   const specifier = market.matchMarket.specifier;
   if (specifier?.[0]?.name === 'hcp' && specifier?.[0]?.type === 'string') {
     splitMarket = true;
@@ -584,11 +605,12 @@ export const formatMarket = (market) => {
         (speci?.name === 'periodnr' && speci?.type === 'integer')
       ) {
         splitMarket = true;
+        splitKeys.push(speci.name);
       }
     });
   }
   if (splitMarket) {
-    const groupedMarkets = groupMarketOutcomes(market);
+    const groupedMarkets = groupMarketOutcomes(market, splitKeys.length ? splitKeys : null);
     tempMarket = groupedMarkets;
   }
   return tempMarket;
@@ -959,4 +981,19 @@ export const isAllOutcomesLocked = (outcomes) => {
     }
   }
   return !active;
+};
+
+export const buildOutcomeName = (outcome, outcomeName) => {
+  const existing = outcome?.marketOutcome?.outcomeName;
+
+  if (existing && typeof existing === 'object') {
+    return { ...existing, en: outcomeName };
+  }
+
+  const providerId = outcome?.providerOutcomeId || '';
+  const isPlayerOdd = providerId.includes('sr:player') || providerId.includes('pre:playerprops');
+
+  return {
+    en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : providerId,
+  };
 };
