@@ -104,7 +104,7 @@ const BetsCard = ({
 
               <Box className="cashout-teams-name-wrap">
                 <Box className="cashout-teams-name-box">
-                  <Box className="text-box" marginBottom={1}>
+                  <Box className="text-box" marginBottom={1} paddingBottom={0}>
                     <Typography variant="h5" className="cashout-team-name">
                       {getTeamName(bet?.homeTeam)} - {getTeamName(bet?.awayTeam)}
                     </Typography>
@@ -128,14 +128,15 @@ const BetsCard = ({
                     </Typography>
                   </Box> */}
                 </Box>
-
-                <Box className="cashout-scores-wrap">
-                  <Box className="cashout-score-box">
-                    <Typography variant="h6" className="score-text highlighted-score">
-                      {bet?.price}
-                    </Typography>
+                {transaction?.betType !== 3 && (
+                  <Box className="cashout-scores-wrap">
+                    <Box className="cashout-score-box">
+                      <Typography variant="h6" className="score-text highlighted-score">
+                        {bet?.price}
+                      </Typography>
+                    </Box>
                   </Box>
-                </Box>
+                )}
               </Box>
             </Box>
           ))

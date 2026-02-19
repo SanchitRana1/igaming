@@ -148,7 +148,7 @@ const MyBetsCard = ({
                       >
                         {transaction?.Bets?.map((bet, betIndex) => (
                           <Box key={betIndex} className="sgm-selection" sx={{ width: '100%' }}>
-                            <Typography variant="h6" className="winner-text">
+                            <Typography variant="h6" className="winner-text" textTransform="capitalize">
                               {formatMarketName(
                                 bet?.Market?.marketName?.en,
                                 bet?.Market?.specifier?.[0],
@@ -165,7 +165,7 @@ const MyBetsCard = ({
                                   {bet?.settlementStatus === 0 ? <CircleCrossIcon /> : <CircleCheckIcon />}
                                 </Box>
                               )}
-                              <Typography variant="h5" className="winner-team-name">
+                              <Typography variant="h5" className="winner-team-name" textTransform="capitalize">
                                 {formatMarketName(
                                   bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
                                   bet?.Market?.specifier?.[0],
@@ -176,9 +176,9 @@ const MyBetsCard = ({
                                   ]
                                 ) || getTypeEn(bet?.outcome?.type || '')}
                               </Typography>
-                              <Typography variant="h5" className="winner-odds-text">
+                              {/* <Typography variant="h5" className="winner-odds-text">
                                 {oddsConverter(bet?.price, selectedOddFormate)}
-                              </Typography>
+                              </Typography> */}
                             </Box>
                           </Box>
                         ))}

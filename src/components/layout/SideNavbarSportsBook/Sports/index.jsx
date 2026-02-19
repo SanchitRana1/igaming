@@ -69,7 +69,12 @@ const Sports = ({ isSideNavbarOpen, setIsSideNavbarOpen, handleOtherClick }) => 
     <>
       <Box component="ul" className="list-item-box">
         {sideNavBarContent.sportsLinkContent.map((link, idx) => (
-          <Box component="li" className="list-item" key={`primaryLinkContent-${link.linkText}-${idx}`}>
+          <Box
+            component="li"
+            className="list-item"
+            textTransform="capitalize"
+            key={`primaryLinkContent-${link.linkText}-${idx}`}
+          >
             {/* <NavLink to={link.route} className="nav-link"> */}
             <Box
               className="nav-link"
