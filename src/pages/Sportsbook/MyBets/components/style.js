@@ -319,6 +319,16 @@ const BetsModalDialogWrapper = styled(Box)(({ theme }) => ({
       justifyContent: 'space-between',
       alignItems: 'flex-start',
       marginBottom: theme.spacing(1.5),
+      '.icon': {
+        display: 'flex',
+        alignItems: 'center',
+        gap: theme.spacing(0.5), // space between img and text
+        img: {
+          width: theme.spacing(0.875), // set image size
+          height: theme.spacing(0.875),
+          objectFit: 'contain',
+        },
+      },
 
       '.text-box': {
         width: '100%',
