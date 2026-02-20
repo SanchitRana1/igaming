@@ -4,7 +4,7 @@ import { ROUTE_PATHS, SPORT_ROUTES } from './routesPath';
 // const Settings = lazy(() => import('../pages/Account/Settings'));
 const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
-const Challenges = lazy(() => import('@page/Challenges'));
+// const Challenges = lazy(() => import('@page/Challenges'));
 const VIP = lazy(() => import('@page/VIP'));
 // const WeeklyRaces = lazy(() => import('@page/Races/WeeklyRaces'));
 // const MonthlyRaces = lazy(() => import('@page/Races/MonthlyRaces'));
@@ -174,13 +174,13 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  {
-    path: ROUTE_PATHS.CHALLENGES,
-    component: Challenges,
-    isPrivate: false,
-    showHeader: false,
-    showFooter: false,
-  },
+  // {
+  //   path: ROUTE_PATHS.CHALLENGES,
+  //   component: Challenges,
+  //   isPrivate: false,
+  //   showHeader: false,
+  //   showFooter: false,
+  // },
   {
     path: ROUTE_PATHS.VIP,
     component: VIP,
