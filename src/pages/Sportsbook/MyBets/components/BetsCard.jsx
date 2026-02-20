@@ -9,6 +9,7 @@ import { BetsCardWrapper } from './style';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CurrencyName from '../../../../components/UI-kit/CurrencyIcon';
 import { formatMarketName, getTypeEn } from '../../../../helpers/sportsBookHelper';
+import { oddsConverter } from '../../../../helpers/helper';
 
 dayjs.extend(localizedFormat);
 
@@ -36,6 +37,7 @@ const BetsCard = ({
 }) => {
   const { t, i18n } = useTranslation();
   const { getCashoutLoading, cashoutData } = useSelector((state) => state.sportsbook.myBets);
+  const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const getTeamName = (team) => team?.teamName?.[i18n.language] || team?.teamName?.en || '';
 
@@ -132,7 +134,7 @@ const BetsCard = ({
                   <Box className="cashout-scores-wrap">
                     <Box className="cashout-score-box">
                       <Typography variant="h6" className="score-text highlighted-score">
-                        {bet?.price}
+                        {oddsConverter(bet?.outcome?.odd, selectedOddFormate)}
                       </Typography>
                     </Box>
                   </Box>

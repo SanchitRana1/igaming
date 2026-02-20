@@ -374,7 +374,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                               )}
                             </Typography>
                             <Typography component="span" className="winner-team-odd-text">
-                              {subBet?.price?.toFixed(2)}
+                              {subBet?.outcome?.odd?.toFixed(2)}
                             </Typography>
                           </Box>
                         </Box>
