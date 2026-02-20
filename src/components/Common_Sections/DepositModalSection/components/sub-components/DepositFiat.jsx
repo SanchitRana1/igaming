@@ -58,6 +58,8 @@ const DepositFiat = () => {
   };
 
   const handleSubmit = (values) => {
+    console.log(values);
+
     const payload = {
       currencyCode: values.currency,
       amount: values.amount,
@@ -87,11 +89,12 @@ const DepositFiat = () => {
           <Formik
             initialValues={initialValues}
             enableReinitialize
-            validationSchema={depositFiatvalidationSchema(t)}
+            validationSchema={depositFiatvalidationSchema(t, selectedCurrency)}
             onSubmit={handleSubmit}
           >
             {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
               <Form>
+                {console.log(errors)}
                 <Grid container spacing={1}>
                   {/* Currency Dropdown */}
                   <Grid item us={12}>
@@ -159,7 +162,7 @@ const DepositFiat = () => {
 
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
-                      {selectedSolutionId ? (
+                      {selectedSolutionId || values.currency === 'USD' ? (
                         <CustomTextField
                           name="amount"
                           inputType="numberField"
@@ -189,7 +192,7 @@ const DepositFiat = () => {
                     </Box>
                   </Grid>
 
-                  {selectedSolutionId && (
+                  {(selectedSolutionId || values.currency === 'USD') && (
                     <Grid item us={12}>
                       <CustomButton buttonType="primary" type="submit" disabled={isDepositFiatLoading} fullWidth>
                         {isDepositFiatLoading ? t('Processing') : t('ContinueToDeposit')}

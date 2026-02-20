@@ -76,7 +76,7 @@ const WithDrawFiat = () => {
           <Formik
             initialValues={initialValues}
             enableReinitialize
-            validationSchema={depositFiatvalidationSchema(t)}
+            validationSchema={depositFiatvalidationSchema(t, selectedCurrency)}
             onSubmit={handleSubmit}
           >
             {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
@@ -116,7 +116,7 @@ const WithDrawFiat = () => {
 
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
-                      {selectedSolutionId ? (
+                      {selectedSolutionId || values.currency === 'USD' ? (
                         <CustomTextField
                           name="amount"
                           inputType="textField"
@@ -145,7 +145,7 @@ const WithDrawFiat = () => {
                     </Box>
                   </Grid>
 
-                  {selectedSolutionId && (
+                  {(selectedSolutionId || values.currency === 'USD') && (
                     <Grid item us={12}>
                       <CustomButton buttonType="primary" type="submit" disabled={isWithDrawFiatLoading} fullWidth>
                         {isWithDrawFiatLoading ? t('Processing') : t('ContinueToWithdraw')}
