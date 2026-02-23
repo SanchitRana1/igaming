@@ -4,7 +4,7 @@ import { Formik, Form } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-import CurrencyAccordion from '../child-components/CurrencyAccordion';
+// import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import { depositFiatvalidationSchema } from '../../schema';
@@ -19,8 +19,8 @@ const WithDrawFiat = () => {
     currencyOptions,
     selectedCurrency,
     handleFiatDeposit,
-    solutionList,
-    isDepositSolutionListLoading,
+    // solutionList,
+    // isDepositSolutionListLoading,
     handleCurrencyChange,
     selectedSolutionId,
     setSelectedSolutionId,
@@ -42,7 +42,7 @@ const WithDrawFiat = () => {
   }, [dispatch, selectedCurrency]);
 
   const initialValues = {
-    currency: selectedCurrency || '',
+    currency: selectedCurrency || 'USD',
     method: selectedSolutionId || '',
     amount: '',
   };
@@ -62,7 +62,7 @@ const WithDrawFiat = () => {
         {(userData && !isProfileComplete) || !emailVerified ? (
           <Verification />
         ) : paymentURL ? (
-          <Box sx={{ width: '100%', height: '600px', border: 'none' }}>
+          <Box sx={{ width: '100%', minHeight: '400px', height: '70vh', maxHeight: '600px', border: 'none' }}>
             <iframe
               src={paymentURL}
               title={t('PaymentGateway')}
@@ -103,7 +103,6 @@ const WithDrawFiat = () => {
                       )}
                     </Box>
                   </Grid>
-
                   {/* <Grid item us={12}>
                     <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
                       <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Bonus" />
@@ -116,7 +115,17 @@ const WithDrawFiat = () => {
 
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
-                      {selectedSolutionId || values.currency === 'USD' ? (
+                      <CustomTextField
+                        name="amount"
+                        inputType="textField"
+                        inputLabel={t('Amount')}
+                        placeholder={t('EnterValue')}
+                        value={values.amount}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        required
+                      />
+                      {/* {selectedSolutionId || values.currency === 'USD' ? (
                         <CustomTextField
                           name="amount"
                           inputType="textField"
@@ -141,7 +150,7 @@ const WithDrawFiat = () => {
                             }}
                           />
                         </>
-                      )}
+                      )} */}
                     </Box>
                   </Grid>
 

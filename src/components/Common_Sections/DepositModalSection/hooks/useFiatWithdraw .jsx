@@ -73,7 +73,10 @@ const useFiatWithdraw = () => {
       icon: currencyIconMap[currency] || undefined,
     }));
 
-    const localOnlyCurrencies = ['PAB', 'ECU'];
+    const localOnlyCurrencies = [
+      'USD',
+      // 'PAB', 'ECU'
+    ];
     localOnlyCurrencies.forEach((c) => {
       if (!providedOptions.find((opt) => opt.value === c)) {
         providedOptions.push({
