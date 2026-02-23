@@ -36,6 +36,24 @@ export const getCmsData = (cmsContent = null) => {
   return null;
 };
 
+/**
+ * Get localized value from an object based on current language
+ * @param {string|object} value - Can be a string or object with language keys
+ * @param {string} fallback - Optional fallback value
+ * @returns {string|null} - Localized value or fallback
+ */
+export const getLocalizedValue = (value, fallback = null) => {
+  if (!value) return fallback;
+
+  // If value is an object, extract the language-specific value
+  if (typeof value === 'object' && !Array.isArray(value)) {
+    return value?.[i18next.language] || value?.en || fallback;
+  }
+
+  // If it's already a string, return as is
+  return value;
+};
+
 export const preventSymbolsInNumField = (e) => {
   if (PREVENT_SYMBOLS.includes(e.key)) {
     e.preventDefault();
