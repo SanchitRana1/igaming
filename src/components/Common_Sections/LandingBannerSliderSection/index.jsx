@@ -5,6 +5,7 @@ import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import Autoplay from 'embla-carousel-autoplay';
 import LandingSimpleBannerSection from '@component/Common_Sections/LandingSimpleBannerSection';
 import { useSelector } from 'react-redux';
+import { getLocalizedValue } from '@helpers/helper';
 import LandingBannerSliderWrapper from './style';
 
 const LandingBannerSliderSection = (props) => {
@@ -49,8 +50,8 @@ const LandingBannerSliderSection = (props) => {
                       ?.map((bannerCard, index) => (
                         <Box className="embla__slide" key={bannerCard?.order || index}>
                           <LandingSimpleBannerSection
-                            bgImgSrc={isMobile ? null : bannerCard?.image_url}
-                            bgMobileImgSrc={isMobile ? bannerCard?.banner_image_mobile : null}
+                            bgImgSrc={isMobile ? null : getLocalizedValue(bannerCard?.image_url)}
+                            bgMobileImgSrc={isMobile ? getLocalizedValue(bannerCard?.banner_image_mobile) : null}
                             // titleText={
                             //   bannerCard?.bannerText || 'Watch and bet on the biggest events across sports and beyond'
                             // }
@@ -60,7 +61,7 @@ const LandingBannerSliderSection = (props) => {
                             onClick={() => handleRedirectUrl(bannerCard?.redirect_url)}
                             // isButtonVisible={true}
                             buttonType="secondary"
-                            bgImgMobileSrc={bannerCard?.mobile_image_url}
+                            bgImgMobileSrc={getLocalizedValue(bannerCard?.mobile_image_url)}
                           />
                           {/* {bannerCard?.image_url} */}
                         </Box>
