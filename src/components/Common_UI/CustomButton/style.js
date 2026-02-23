@@ -210,7 +210,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
 
   [theme.breakpoints.down('md')]: {
     minHeight: `${theme.spacing(2.5)} !important`,
-    padding: `${theme.spacing(0.5, 1.5)} !important`,
+    padding: `${theme.spacing(0.5, 1.125)} !important`,
   },
 
   '&.odds-btn': {
