@@ -88,12 +88,17 @@ const VIPBonus = ({
                         </Typography>
                         <Typography component="span">{`${formatCurrencyWithComma(nextMinWager)}`}</Typography>
                       </Typography>
-
-                      <CustomLinearProgress value={vipUser ? vipUser?.progress : 98} />
+                      {vipUser?.currentVipTier?.name === 'Betski Royal' ? (
+                        <CustomLinearProgress value={100} />
+                      ) : (
+                        <CustomLinearProgress value={vipUser ? vipUser?.progress : 98} />
+                      )}
 
                       <Typography variant="label" className="vip-progress-text">
                         <Typography component="span">
-                          {`${formatCurrencyWithComma(vipUserWagerProgress || '1000.00')} ${t('until')} ${vipUser?.nextVipTier?.name || t('betskiRoyal')}`}
+                          {vipUser?.currentVipTier?.name === 'Betski Royal'
+                            ? 'Betski Royal'
+                            : `${formatCurrencyWithComma(vipUserWagerProgress || '1000.00')} ${t('until')} ${vipUser?.nextVipTier?.name || t('betskiRoyal')}`}
                           <img
                             src={vipUser?.nextVipTier?.Vip?.imageUrl || `${imgPath}/rank-betski-royal.webp`}
                             alt={t('nextVipTier')}

@@ -49,19 +49,26 @@ const UserRankingCard = ({ vipUserLoading }) => {
                   {/* 0.00 */}
                   {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'}
                 </Typography>{' '}
-                /{' '}
-                <Typography variant="h5" className="wagered-text">
-                  <img src={`${imgPath}dollar-yellow.svg`} alt="Icon" />
-                  {/* 10,000.00 */}
-                  {formatCurrency(vipUser?.nextVipTier?.minWagerAmount)}
-                </Typography>
+                {vipUser?.currentVipTier?.name === 'Betski Royal' ? null : (
+                  <>
+                    /{' '}
+                    <Typography variant="h5" className="wagered-text">
+                      <img src={`${imgPath}dollar-yellow.svg`} alt="Icon" />
+                      {/* 10,000.00 */}
+                      {formatCurrency(vipUser?.nextVipTier?.minWagerAmount)}
+                    </Typography>
+                  </>
+                )}
               </Box>
             </Box>
 
             <Typography variant="h6" className="progress-text">
               {t('yourProgress')} -{' '}
               <Typography component="span" className="text">
-                {Number(vipUser?.progress).toFixed(2) || '0.00'}%
+                {vipUser?.currentVipTier?.name === 'Betski Royal'
+                  ? '100.00 %'
+                  : `${Number(vipUser?.progress).toFixed(2) || '0.00'}%`}
+                {/* {Number(vipUser?.progress).toFixed(2) || '0.00'}% */}
               </Typography>
             </Typography>
 
@@ -72,14 +79,15 @@ const UserRankingCard = ({ vipUserLoading }) => {
                 {vipUser?.currentVipTier?.name}
               </Typography>
             </Typography>
-
-            <Typography variant="h6" className="rank-text">
-              {t('nextRank')} -{' '}
-              <Typography component="span" className="text">
-                {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
-                {vipUser?.nextVipTier?.name}
+            {vipUser?.currentVipTier?.name === 'Betski Royal' ? null : (
+              <Typography variant="h6" className="rank-text">
+                {t('nextRank')} -{' '}
+                <Typography component="span" className="text">
+                  {/* <img src={`${imgPath}promotion-bg-icon.webp`} alt="User" /> */}
+                  {vipUser?.nextVipTier?.name}
+                </Typography>
               </Typography>
-            </Typography>
+            )}
           </Box>
         </>
       )}
