@@ -18,6 +18,8 @@ const Outcomes = ({
   is2Column,
   market,
   marketName,
+  rawMarketName,
+  matches,
   betStatus,
   isLive,
   isMarketActive,
@@ -144,7 +146,7 @@ const Outcomes = ({
 
   // ✅ Extract all names that match the format
   const selectOutcomes =
-    marketName === 'Halftime/fulltime'
+    marketName === 'Halftime/fulltime' || rawMarketName.en === 'Halftime/fulltime'
       ? flatOutcomesWithNames
           .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
           .filter((name) => name && name.includes('/'))
@@ -186,7 +188,7 @@ const Outcomes = ({
 
   // home options for select dropdown
   const homeOptions =
-    marketName === 'Halftime/fulltime'
+    marketName === 'Halftime/fulltime' || rawMarketName.en === 'Halftime/fulltime'
       ? [...new Set(selectOutcomes.map((val) => val.split('/')[0]))].map((val) => ({
           value: val,
           label: (
@@ -199,7 +201,7 @@ const Outcomes = ({
 
   // away options for select dropdown
   const awayOptions =
-    marketName === 'Halftime/fulltime'
+    marketName === 'Halftime/fulltime' || rawMarketName.en === 'Halftime/fulltime'
       ? [...new Set(selectOutcomes.map((val) => val.split('/')[1]))].map((val) => ({
           value: val,
           label: (
@@ -220,14 +222,14 @@ const Outcomes = ({
   // select value for home and away dropdowns
   const selectMatch =
     homeSelect && awaySelect
-      ? marketName === 'Halftime/fulltime'
+      ? marketName === 'Halftime/fulltime' || rawMarketName.en === 'Halftime/fulltime'
         ? `${homeSelect}/${awaySelect}` // space-separated for Halftime/Fulltime
         : `${homeSelect} ${awaySelect}` // slash-separated for other markets
       : '';
 
   // ✅ Filtering outcomes: Slider and Dropdown use separate variables
   const filteredOutcomes =
-    [...hasSelectMarkets, ...hasScoreMarkets].includes(marketName) &&
+    [...hasSelectMarkets, ...hasScoreMarkets].includes(rawMarketName.en || marketName) &&
     ((hasSelect && selectView && selectMatch) || (hasScore && sliderView && sliderMatch))
       ? flatOutcomesWithNames.filter(
           (outcome) =>
@@ -342,6 +344,8 @@ const Outcomes = ({
                   is2Column={is2Column}
                   market={market}
                   marketName={marketName}
+                  rawMarketName={rawMarketName}
+                  matches={matches}
                   betStatus={betStatus}
                   isLive={isLive}
                   isMarketActive={isMarketActive}
@@ -368,6 +372,8 @@ const Outcomes = ({
                   is2Column={is2Column}
                   market={market}
                   marketName={marketName}
+                  rawMarketName={rawMarketName}
+                  matches={matches}
                   betStatus={betStatus}
                   isLive={isLive}
                   isMarketActive={isMarketActive}

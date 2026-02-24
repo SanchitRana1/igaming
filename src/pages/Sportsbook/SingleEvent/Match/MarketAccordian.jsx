@@ -18,6 +18,8 @@ const MarketAccordian = ({
   isMarketActive,
   is2Column,
   marketName,
+  rawMarketName,
+  matches,
   specifier,
   index,
   providerMatchId,
@@ -38,14 +40,18 @@ const MarketAccordian = ({
 
   const arrSpecifier = typeof specifier === 'string' ? JSON.parse(specifier || '[]') : specifier || [];
 
-  const isNotPlayerPropTotal = !notPlayerPropTotal?.some((item) => marketName.includes(item));
+  const isNotPlayerPropTotal = !notPlayerPropTotal?.some(
+    (item) => marketName.includes(item) || rawMarketName.en.includes(item)
+  );
   const hasTotal =
-    (!notTotalmarkets.includes(marketName) &&
+    ((!notTotalmarkets.includes(marketName) || !notTotalmarkets.includes(rawMarketName.en)) &&
       isNotPlayerPropTotal &&
       arrSpecifier?.some((item) => item.name === 'total' || item.name === 'hcp')) ||
     false;
-  const hasScore = hasScoreMarkets.includes(marketName) || false;
-  const hasSelect = hasSelectMarkets.includes(marketName) || false;
+  const hasScore = hasScoreMarkets.includes(marketName) || hasScoreMarkets.includes(rawMarketName.en) || false;
+  // const hasScore = hasScoreMarkets.includes(rawMarketName.en) || false;
+
+  const hasSelect = hasSelectMarkets.includes(marketName) || hasSelectMarkets.includes(rawMarketName.en) || false;
 
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
@@ -144,6 +150,8 @@ const MarketAccordian = ({
             outcomes={formattedOutcomes}
             is2Column={is2Column}
             marketName={marketName}
+            rawMarketName={rawMarketName}
+            matches={matches}
             isLive={isLive}
             betStatus={betStatus}
             providerMatchId={providerMatchId}
@@ -177,6 +185,8 @@ const MarketAccordian = ({
           outcomes={formattedOutcomes}
           is2Column={is2Column}
           marketName={marketName}
+          rawMarketName={rawMarketName}
+          matches={matches}
           isLive={isLive}
           betStatus={betStatus}
           gridView={gridView}
