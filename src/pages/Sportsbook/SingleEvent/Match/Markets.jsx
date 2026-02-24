@@ -210,6 +210,8 @@ const Markets = ({
       providerOutcomeId: sel?.outcome?.providerOutcomeId,
       specialBetValue: sel?.outcome?.specialBetValue,
       marketId: sel?.market?.marketId,
+      rawMarketName: sel?.rawMarketName,
+      rawOutcomeName: sel?.rawOutcomeName,
     }));
 
     dispatch(
@@ -244,6 +246,11 @@ const Markets = ({
           providerMarketId: primarySel?.market?.matchMarket?.providerMarketId,
           isSameGameMulti: true,
           cbLegs,
+          // Store raw multi-language data for language switching support
+          homeTeamData: homeTeam?.team?.teamName || null,
+          awayTeamData: awayTeam?.team?.teamName || null,
+          marketNameData: primarySel?.rawMarketName || null,
+          outcomeTypeData: null, // Custom bet doesn't need outcome type data
         },
       })
     );

@@ -52,7 +52,7 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
           sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.5, whiteSpace: 'nowrap' }}
         >
           <Typography component="span" className="sub-label-text" sx={{ fontWeight: 300, mt: 0.5 }}>
-            Total Stake
+            {t('totalStake')}
           </Typography>
 
           <Box className="stake-value-box" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -67,7 +67,7 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
       ) : (
         <CustomTextField
           inputType="textField"
-          placeholder="Enter Stake"
+          placeholder={t('betDetails.enterStake')}
           value={inputValue}
           error={!!(inputError || freeBetRestrictionMessage)}
           helperText={inputError || freeBetRestrictionMessage || ''}
@@ -115,7 +115,7 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
 
       <Box className="estimated-payout-box" sx={{ mt: 1 }}>
         <Typography component="span" className="sub-label-text">
-          Est. Payout
+          {t('betDetails.estPayout')}
         </Typography>
         <Typography component="span" className="estimated-payout-text">
           {new Decimal(Number(bet?.odds)).times(Number(bet.stake)).toString() || 0.0}{' '}

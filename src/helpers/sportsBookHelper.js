@@ -275,6 +275,13 @@ export const formatMarketName = (marketName = '', parsedMarketSpecifier = null, 
     return '';
   }
   let tempMarketName = marketName;
+  if (typeof marketName === 'object' && marketName !== null) {
+    tempMarketName = marketName[i18next.language] || marketName.en || '';
+  }
+
+  if (!tempMarketName) {
+    return '';
+  }
   if (tempMarketName.includes('competitor')) {
     tempMarketName = tempMarketName.replaceAll(
       '{$competitor1}',

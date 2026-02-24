@@ -818,6 +818,7 @@ const es = {
     copySuccess: 'ID de apuesta copiado',
     copyError: 'Copia fallida',
     stake: 'Importe',
+    enterStake: 'Introducir importe',
     totalOdds: 'Cuotas totales',
     payout: 'Pago',
     odds: 'Cuotas',
@@ -830,6 +831,8 @@ const es = {
     noSelections: 'Sin selecciones aún.',
     clearAll: 'Borrar todo',
     addBet: 'Agregar apuesta',
+    reuseSlip: 'Reutilizar boleto',
+    viewMyBets: 'Ver mis apuestas',
   },
   betsDetails: {
     multiple: 'Múltiple',
@@ -887,6 +890,10 @@ const es = {
   sportsbook: {
     sameGameMulti: 'Multi del Mismo Juego',
   },
+  totalStake: 'Apuesta Total',
+  estimatedPayout: 'Pago est.',
+  sameGameMultiCannotBeCombinedWithOtherMarkets: 'Multi del Mismo Juego no se puede combinar con otros mercados',
+  odds: 'Cuotas',
   Casino: 'Casino',
   'Live Casino': 'Casino en vivo',
   Esports: 'eSports',

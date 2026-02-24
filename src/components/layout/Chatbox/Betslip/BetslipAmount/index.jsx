@@ -36,21 +36,21 @@ const BetslipAmount = () => {
             component="span"
             sx={{ color: 'error.main', fontSize: '0.875rem', textAlign: 'center', width: '100%' }}
           >
-            Same Game Multi cannot be combined with other markets
+            {t('sameGameMultiCannotBeCombinedWithOtherMarkets')}
           </Typography>
         </Box>
       )}
 
       <Box className="text-box">
         <Typography component="span" className="text-left">
-          Total Stake
+          {t('totalStake')}
         </Typography>
         <TotalWageredAmount />
       </Box>
 
       <Box className="text-box">
         <Typography component="span" className="text-left">
-          Est. Payout
+          {t('estimatedPayout')}
         </Typography>
         <PotentialWin />
       </Box>

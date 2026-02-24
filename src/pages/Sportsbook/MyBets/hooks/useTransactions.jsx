@@ -47,7 +47,10 @@ const useTransactions = () => {
   const dispatch = useDispatch();
   const { loading, transactions, totalPage } = useSelector((state) => state.sportsbook.myBets);
   const [activeFilter, setActiveFilter] = useState(filterOption[0]);
-
+  // setting active filter value as per selected language
+  useEffect(() => {
+    setActiveFilter(filterOption.filter((option) => option.value === activeFilter?.value)[0]);
+  }, [t]);
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);
   const [numberOfRecords, setNumberOfRecords] = useState(10);
   const [page, setPage] = useState(1);

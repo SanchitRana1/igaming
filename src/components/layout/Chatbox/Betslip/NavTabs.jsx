@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomButtonTabs from '../../../Common_UI/CustomButtonTabs/CustomButtonTabs';
 
 const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
@@ -9,6 +10,7 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
   );
   const { openBetsLoading } = useSelector((state) => state.sportsbook.myBets);
   const isSingleBet = bets.length < 2;
+  const { t } = useTranslation();
 
   // useEffect(() => {
   //   if (selectedTab === 'betSlip') {
@@ -29,16 +31,16 @@ const NavTabs = ({ value, handleTabChange, isLoggedIn, selectedTab }) => {
   const tabs =
     selectedTab === 'betSlip'
       ? [
-          { label: 'Single', value: 0 },
+          { label: t('betsDetails.single'), value: 0 },
           // { label: 'Multi', value: 1, disabled: isSingleBet },
-          ...(!isSingleBet ? [{ label: 'Multi', value: 1, disabled: isSingleBet }] : []),
+          ...(!isSingleBet ? [{ label: t('betsDetails.multi'), value: 1, disabled: isSingleBet }] : []),
         ]
       : selectedTab === 'myBets'
         ? [
             ...(isLoggedIn
               ? [
-                  { label: 'Active', value: 2 },
-                  { label: 'Settled', value: 3 },
+                  { label: t('active'), value: 2 },
+                  { label: t('settled'), value: 3 },
                 ]
               : []),
           ]
