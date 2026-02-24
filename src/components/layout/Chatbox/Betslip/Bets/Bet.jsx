@@ -2,7 +2,9 @@ import { Box, Collapse, Typography } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import i18next from 'i18next';
 // import { CloseXIcon, LockIcon } from '../../../../../assets/icons';
+import { useTranslation } from 'react-i18next';
 import { addStakeInBet, removeOddfromBetslip } from '../../../../../redux-saga/sportsbook/betslip/betslip.redux';
 import { validateBetAmountWithDecimal } from '../../../../../utils/formValidation';
 import OutcomeValue from '../../../../../pages/Sportsbook/shared/OutcomeValue';
@@ -24,6 +26,49 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   const timer = useRef();
   const { matchId, isLive, providerMatchId } = outcome;
   const isSameGameMultiBet = outcome?.isSameGameMulti && Array.isArray(outcome?.cbLegs) && outcome.cbLegs.length > 0;
+  const { t } = useTranslation();
+
+  // Helper function to get text in current language
+  const getLocalizedText = (data, fallback = '') => {
+    if (!data) return fallback;
+    if (typeof data === 'string') return data;
+    if (typeof data === 'object') {
+      return data[i18next.language] || data.en || fallback;
+    }
+    return fallback;
+  };
+
+  // Get localized team names first
+  const homeTeam = getLocalizedText(outcome.homeTeamData, outcome.homeTeam);
+  const awayTeam = getLocalizedText(outcome.awayTeamData, outcome.awayTeam);
+
+  // Helper function to replace all placeholders
+  const replaceAllPlaceholders = (text) => {
+    if (!text || typeof text !== 'string') return text;
+    let result = text;
+
+    // Replace team placeholders
+    result = result.replaceAll('{$competitor1}', homeTeam || '').replaceAll('{$competitor2}', awayTeam || '');
+
+    // Remove any remaining placeholders (hcp, total, etc.) - these should already be replaced
+    // but in case they're not, we'll strip the curly braces
+    result = result.replaceAll(/\{[^}]*\}/g, '');
+
+    return result;
+  };
+
+  // Get localized text and replace placeholders
+  // For market name: use raw data with language support
+  let marketName = getLocalizedText(outcome.marketNameData, outcome.marketName);
+  marketName = replaceAllPlaceholders(marketName);
+
+  // For outcome type: prefer the already-formatted outcomeType over raw data
+  // The outcomeType should already have all placeholders (hcp, total, etc.) replaced
+  let outcomeType = outcome.outcomeType || getLocalizedText(outcome.outcomeTypeData, '');
+  // Only replace team placeholders if they exist
+  if (outcomeType.includes('{$competitor')) {
+    outcomeType = replaceAllPlaceholders(outcomeType);
+  }
   useEffect(() => {
     if (timer.current) {
       clearTimeout(timer.current);
@@ -39,6 +84,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
         clearTimeout(timer.current);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [outcome?.odds]);
 
   const addStake = (e, index, bet, displayInFiat) => {
@@ -56,7 +102,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
       <Box className="card-header">
         {outcome?.isLive ? (
           <Typography component="span" className="live-label">
-            Live
+            {t('live')}
           </Typography>
         ) : null}
         <Typography
@@ -76,7 +122,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
             );
           }}
         >
-          {`${outcome.homeTeam || ''} - ${outcome.awayTeam || ''}`}
+          {`${homeTeam || ''} - ${awayTeam || ''}`}
         </Typography>
         <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome, isRecent)} className="close-btn">
           <CloseXIcon />
@@ -86,7 +132,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
       <Box className="card-body">
         {!isSameGameMultiBet ? (
           <Typography component="span" className="label-text">
-            {outcome?.marketName || ''}
+            {marketName || ''}
           </Typography>
         ) : null}
 
@@ -94,20 +140,18 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
           <Typography variant="h6" className="winner-team-name">
             {isSameGameMultiBet
               ? ''
-              : `${outcome.outcomeType}` === '1'
-                ? outcome.homeTeam || ''
-                : `${outcome.outcomeType}` === '2'
-                  ? outcome.awayTeam || ''
-                  : outcome?.outcomeType?.includes('{$competitor1}') || outcome?.outcomeType?.includes('{$competitor2}')
-                    ? outcome?.outcomeType
-                        ?.replace('{$competitor1}', outcome.homeTeam || '')
-                        ?.replace('{$competitor2}', outcome.awayTeam || '')
-                    : outcome?.outcomeType || ''}
+              : `${outcomeType}` === '1'
+                ? homeTeam || ''
+                : `${outcomeType}` === '2'
+                  ? awayTeam || ''
+                  : outcomeType?.includes('{$competitor1}') || outcomeType?.includes('{$competitor2}')
+                    ? outcomeType?.replace('{$competitor1}', homeTeam || '')?.replace('{$competitor2}', awayTeam || '')
+                    : outcomeType || ''}
           </Typography>
           {isSameGameMultiBet ? (
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
               <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-                Total Odds
+                {t('betDetails.totalOdds')}
               </Typography>
               <Typography component="span" className="winner-team-odd-text">
                 <OutcomeValue oddValue={outcome?.odds} />
@@ -148,18 +192,41 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
               mb: 1,
             }}
           >
-            {outcome.cbLegs.map((leg) => (
-              <Box key={`${leg.matchMarketId}-${leg.outcomeId}`} sx={{ display: 'flex', flexDirection: 'column' }}>
-                <Typography variant="body2" color="text.secondary" textTransform="capitalize">
-                  {leg.marketName || 'Market'}
-                </Typography>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 600 }} textTransform="capitalize">
-                    {leg.outcomeName || 'Selection'}
+            {outcome.cbLegs.map((leg) => {
+              // Get localized text for leg
+              const getLegLocalizedText = (data, fallback = '') => {
+                if (!data) return fallback;
+                if (typeof data === 'string') return data;
+                if (typeof data === 'object') {
+                  return data[i18next.language] || data.en || fallback;
+                }
+                return fallback;
+              };
+
+              // Replace placeholders in leg names
+              let legMarketName = getLegLocalizedText(leg.rawMarketName, leg.marketName) || 'Market';
+              legMarketName = replaceAllPlaceholders(legMarketName);
+
+              // For leg outcome name: prefer the already-formatted outcomeName
+              let legOutcomeName = leg.outcomeName || getLegLocalizedText(leg.rawOutcomeName, '') || 'Selection';
+              // Only replace team placeholders if they exist
+              if (legOutcomeName.includes('{$competitor')) {
+                legOutcomeName = replaceAllPlaceholders(legOutcomeName);
+              }
+
+              return (
+                <Box key={`${leg.matchMarketId}-${leg.outcomeId}`} sx={{ display: 'flex', flexDirection: 'column' }}>
+                  <Typography variant="body2" color="text.secondary" textTransform="capitalize">
+                    {legMarketName}
                   </Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 600 }} textTransform="capitalize">
+                      {legOutcomeName}
+                    </Typography>
+                  </Box>
                 </Box>
-              </Box>
-            ))}
+              );
+            })}
           </Box>
         ) : null}
       </Box>

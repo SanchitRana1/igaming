@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { Box, Divider } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 // import { BetslipWrapper } from '../style';
 // import CustomRadio from '../../../common-ui/CustomRadio/CustomCheckbox';
@@ -23,6 +24,7 @@ import BetSlipCardWrapper from '../../BetSlip/components/BetSlipCard/style';
 import EmptyBetSlip from './EmptyBetSlip';
 
 const Betslip = ({ selectedTab }) => {
+  const { t } = useTranslation();
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   const quickBet = useSelector((state) => state.sportsbook.betslip.quickBet);
   const tabValue = useSelector((state) => state.sportsbook.betslip.tabValue);
@@ -126,7 +128,7 @@ const Betslip = ({ selectedTab }) => {
                     navigateToPage('/sportsbook/myBets');
                   }}
                 >
-                  View My Bets
+                  {t('betDetails.viewMyBets')}
                 </CustomButton>
               </Box>
             ) : (

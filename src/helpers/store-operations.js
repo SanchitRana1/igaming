@@ -50,6 +50,11 @@ export const addOrRemoveToBetslip = (
     marketStatus: oddMarket?.status,
     messageNumber: odd?.messageNumber,
     providerMarketId: oddMarket?.matchMarket?.providerMarketId,
+    // Store raw multi-language data for language switching support
+    homeTeamData: homeTeam?.team?.teamName || null,
+    awayTeamData: awayTeam?.team?.teamName || null,
+    marketNameData: oddMarket?.matchMarket?.marketName || null,
+    outcomeTypeData: odd?.marketOutcome?.outcomeName || odd?.type || null,
   };
 
   const betslipState = state.sportsbook.betslip;

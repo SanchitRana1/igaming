@@ -810,6 +810,7 @@ const en = {
     copySuccess: 'Bet Id copied',
     copyError: 'Copy Failed',
     stake: 'Stake',
+    enterStake: 'Enter Stake',
     totalOdds: 'Total Odds',
     payout: 'Payout',
     odds: 'Odds',
@@ -821,6 +822,8 @@ const en = {
     noSelections: 'No selections yet.',
     clearAll: 'Clear All',
     addBet: 'Add Bet',
+    reuseSlip: 'Reuse Slip',
+    viewMyBets: 'View My Bets',
   },
   betsDetails: {
     multiple: 'Multiple',
@@ -878,6 +881,10 @@ const en = {
   sportsbook: {
     sameGameMulti: 'Same Game Multi',
   },
+  totalStake: 'Total Stake',
+  estimatedPayout: 'Est Payout',
+  sameGameMultiCannotBeCombinedWithOtherMarkets: 'Same Game Multi cannot be combined with other markets',
+  odds: 'Odds',
   Casino: 'Casino',
   'Live Casino': 'Live Casino',
   Esports: 'Esports',
