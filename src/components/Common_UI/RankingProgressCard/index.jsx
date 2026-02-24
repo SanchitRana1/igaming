@@ -12,7 +12,11 @@ const RankingProgressCard = () => {
   const { vipUser, vipUserLoading } = useSelector((state) => state.vip);
   const { formatCurrency } = useVip();
   const formattedProgress =
-    vipUser?.progress && Number(vipUser?.progress) > 100 ? '100.00' : Number(vipUser?.progress).toFixed(2);
+    vipUser?.currentVipTier?.name === 'Betski Royal'
+      ? '100.00'
+      : vipUser?.progress && Number(vipUser?.progress) > 100
+        ? '100.00'
+        : Number(vipUser?.progress).toFixed(2);
   return (
     <RankingProgressCardWrapper className="ranking-progress-card-wrapper">
       {vipUserLoading ? (
@@ -48,14 +52,21 @@ const RankingProgressCard = () => {
             <Box className="body-box">
               <Box className="progress-text-box">
                 <Typography component="span" className="wagered-text">
-                  {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'} /{' '}
-                  <Typography component="span">{formatCurrency(vipUser?.nextVipTier?.minWagerAmount)} </Typography>{' '}
-                  <Typography component="div" className="chip-text">
-                    {t('wagered')}
-                  </Typography>
+                  {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'}
+                  {vipUser?.currentVipTier?.name === 'Betski Royal' ? null : (
+                    <>
+                      /{' '}
+                      <Typography component="span">{formatCurrency(vipUser?.nextVipTier?.minWagerAmount)} </Typography>{' '}
+                      <Typography component="div" className="chip-text">
+                        {t('wagered')}
+                      </Typography>
+                    </>
+                  )}
                 </Typography>
                 <Typography component="span" className="progress-text">
-                  {Number(vipUser?.progress).toFixed(2)}%
+                  {vipUser?.currentVipTier?.name === 'Betski Royal'
+                    ? '100.00 %'
+                    : `${Number(vipUser?.progress).toFixed(2) || '0.00'}%`}
                 </Typography>
               </Box>
 
