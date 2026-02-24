@@ -1,6 +1,7 @@
 import { Box, Collapse, InputAdornment, Typography } from '@mui/material';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { setComboStake } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 // import { validateBetAmountWithDecimal } from '../../../../utils/formValidation';
 // import { ComboBetAmountField } from '../style';
@@ -9,6 +10,7 @@ import CustomTextField from '../../../Common_UI/CustomTextField/CustomTextField'
 import CurrencyName from '../../../UI-kit/CurrencyIcon';
 
 const StackField = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   // const comboStake = useSelector((state) => state.sportsbook.betslip.comboStake);
@@ -47,7 +49,7 @@ const StackField = () => {
           inputType="textField"
           error={!!(stakeError || localError)}
           type="text"
-          placeholder="Enter Stake"
+          placeholder={t('betDetails.enterStake')}
           value={inputValue}
           onChange={handleOnChange}
           InputProps={{

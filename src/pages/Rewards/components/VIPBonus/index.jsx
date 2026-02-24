@@ -8,7 +8,7 @@ import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
 // import LockIcon from '../../../../assets/icons/Lock';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 import VIPBonusWrapper from './style';
-import { formatCurrencyWithComma } from '../../../../helpers/helper';
+import { formatCurrencyWithComma, isBetskiRoyal } from '../../../../helpers/helper';
 
 const VIPBonus = ({
   vipUser,
@@ -88,12 +88,17 @@ const VIPBonus = ({
                         </Typography>
                         <Typography component="span">{`${formatCurrencyWithComma(nextMinWager)}`}</Typography>
                       </Typography>
-
-                      <CustomLinearProgress value={vipUser ? vipUser?.progress : 98} />
+                      {isBetskiRoyal(vipUser) ? (
+                        <CustomLinearProgress value={100} />
+                      ) : (
+                        <CustomLinearProgress value={vipUser ? vipUser?.progress : 98} />
+                      )}
 
                       <Typography variant="label" className="vip-progress-text">
                         <Typography component="span">
-                          {`${formatCurrencyWithComma(vipUserWagerProgress || '1000.00')} ${t('until')} ${vipUser?.nextVipTier?.name || t('betskiRoyal')}`}
+                          {isBetskiRoyal(vipUser)
+                            ? t('betskiRoyal')
+                            : `${formatCurrencyWithComma(vipUserWagerProgress || '1000.00')} ${t('until')} ${vipUser?.nextVipTier?.name || t('betskiRoyal')}`}
                           <img
                             src={vipUser?.nextVipTier?.Vip?.imageUrl || `${imgPath}/rank-betski-royal.webp`}
                             alt={t('nextVipTier')}

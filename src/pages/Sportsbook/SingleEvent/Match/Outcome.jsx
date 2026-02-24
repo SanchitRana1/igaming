@@ -20,6 +20,8 @@ const Outcome = ({
   is2Column,
   market,
   marketName,
+  rawMarketName,
+  matches,
   isLive,
   isMarketActive,
   providerMatchId,
@@ -172,6 +174,10 @@ const Outcome = ({
       matchId: singleEvent?.matchId,
       outcome,
       market,
+      // Store raw multi-language data for language switching
+      rawMarketName,
+      rawOutcomeName: outcome?.marketOutcome?.outcomeName || outcome?.type,
+      matches,
     });
   };
 

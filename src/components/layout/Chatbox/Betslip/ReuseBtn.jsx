@@ -1,5 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import {
   addOddToBetslip,
@@ -10,6 +11,7 @@ import {
 } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
 
 const ReuseBtn = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const recentBets = useSelector((state) => state.sportsbook.betslip.recentBets || []);
   const reuseClicked = useSelector((state) => state.sportsbook.betslip.reuseClicked);
@@ -36,7 +38,7 @@ const ReuseBtn = () => {
 
   return (
     <CustomButton buttonType="textButton" onClick={handleReuse}>
-      Reuse Slip
+      {t('betDetails.reuseSlip')}
     </CustomButton>
   );
 };

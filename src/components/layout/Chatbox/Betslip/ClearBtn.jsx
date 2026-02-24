@@ -1,5 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 // import { CloseXIcon } from '../../../../assets/icons';
 import {
@@ -25,10 +26,11 @@ const ClearBtn = ({ tabValue }) => {
       dispatch(clearRecentBets());
     }
   };
+  const { t } = useTranslation();
 
   return (
     <CustomButton buttonType="textButton" disabled={!betsData.length} onClick={onClickClearBetsBtn}>
-      Clear All
+      {t('clearAll')}
     </CustomButton>
   );
 };

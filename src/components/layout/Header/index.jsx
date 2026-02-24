@@ -304,7 +304,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           {isLoggedIn ? (
             <>
               <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
-              <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} />
+              <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
           ) : (
             <AuthSection />

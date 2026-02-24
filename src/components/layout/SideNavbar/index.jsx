@@ -379,6 +379,13 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                 ))}
               </Box>
 
+              <Box component="ul" className="list-item-box">
+                {/* Promotions dropdown */}
+                <Box component="li" className="list-item">
+                  <PromotionsDropdown isSideNavbarOpen={isSideNavbarOpen} handleRouteClick={handleRouteClick} />
+                </Box>
+              </Box>
+
               {location.pathname.includes('/sportsbook') ? (
                 <SportsBookSidebar
                   isSideNavbarOpen={isSideNavbarOpen}
@@ -431,11 +438,6 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                     <MyProfileDropdown isSideNavbarOpen={isSideNavbarOpen} handleRouteClick={handleRouteClick} />
                   </Box>
                 )}
-
-                {/* Promotions dropdown */}
-                <Box component="li" className="list-item">
-                  <PromotionsDropdown isSideNavbarOpen={isSideNavbarOpen} handleRouteClick={handleRouteClick} />
-                </Box>
 
                 {sideNavBarContent?.secondaryLinkContent.map((link, index) => (
                   <Box component="li" className="list-item" key={`{TopLinks-${link}-${index}`}>

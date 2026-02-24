@@ -435,6 +435,10 @@ const pt = {
   sportsbook: {
     sameGameMulti: 'Multi do Mesmo Jogo',
   },
+  totalStake: 'Aposta Total',
+  estimatedPayout: 'Ganho Estimado',
+  sameGameMultiCannotBeCombinedWithOtherMarkets: 'Multi do Mesmo Jogo não pode ser combinado com outros mercados',
+  odds: 'Odds',
   topSports: 'Principais Esportes',
   live: 'Ao Vivo',
   loginToBet: 'Faça login para apostar',
@@ -807,6 +811,7 @@ const pt = {
     copySuccess: 'ID da Aposta copiado',
     copyError: 'Falha ao copiar',
     stake: 'Valor Apostado',
+    enterStake: 'Insira o valor',
     totalOdds: 'Odd Total',
     payout: 'Ganho',
     odds: 'Odds',
@@ -817,6 +822,8 @@ const pt = {
     noSelections: 'Nenhuma seleção ainda.',
     clearAll: 'Limpar tudo',
     addBet: 'Adicionar aposta',
+    reuseSlip: 'Reutilizar talão',
+    viewMyBets: 'Ver minhas apostas',
   },
   betsDetails: {
     multiple: 'Múltipla',
