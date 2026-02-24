@@ -31,9 +31,10 @@ import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import profileAnimation from '../../../../../public/assets/images/json-animation/profile-animation.json';
 import { normalizeNotification } from '../../../../helpers/helper';
 import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper';
+import FreeBetModal from '../../FreeBetModal';
 // import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
-const HeaderProfileSection = ({ onBetSlipToggle }) => {
+const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // commented_sports
   const theme = useTheme();
   const { t } = useTranslation();
@@ -58,7 +59,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
   // || process.env.NODE_ENV;
-
+  const [openFreeBets, setOpenFreeBets] = useState(false);
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;
     const currentTierLevel = vipUser?.currentVipTier?.levelRank ?? null;
@@ -255,6 +256,7 @@ const HeaderProfileSection = ({ onBetSlipToggle }) => {
           />
         </Box>
       </Box>
+      <FreeBetModal open={openFreeBets} setOpen={setOpenFreeBets} onDepositClick={onDepositClick} />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
         onClose={() => setShowFreeSpinPopup(false)}
