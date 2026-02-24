@@ -52,11 +52,11 @@ export const getAvailableAmountConvetedService = (payload) =>
       cache: false,
     },
   });
-
+// &solutionId=${payload?.solutionId}
 export const getDepositFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    `payment/getTangoIndiaUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}&bonusType=${payload?.bonusType}`,
+    `payment/getTangoIndiaUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&bonusType=${payload?.bonusType}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,
@@ -73,11 +73,11 @@ export const getDepositTipService = (payload) =>
       cache: true,
     },
   });
-
+// &solutionId=${payload?.solutionId}
 export const getwithdrawFiatService = (payload) =>
   axiosInstanceService(
-    METHOD_TYPES.get,
-    `payment/monetixPayoutRequest?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}`,
+    METHOD_TYPES.post,
+    `payment/monetixPayoutRequest?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,

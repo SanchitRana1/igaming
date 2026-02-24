@@ -64,12 +64,10 @@ const DepositFiat = () => {
   };
 
   const handleSubmit = (values) => {
-    console.log(values);
-
     const payload = {
       currencyCode: values.currency,
       amount: values.amount,
-      solutionId: selectedSolutionId,
+      // solutionId: selectedSolutionId,
       bonusType,
     };
     handleFiatDeposit(payload);

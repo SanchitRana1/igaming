@@ -51,7 +51,7 @@ const WithDrawFiat = () => {
     const payload = {
       currencyCode: values.currency,
       amount: values.amount,
-      solutionId: selectedSolutionId,
+      // solutionId: selectedSolutionId,
     };
     handleFiatDeposit(payload);
   };
