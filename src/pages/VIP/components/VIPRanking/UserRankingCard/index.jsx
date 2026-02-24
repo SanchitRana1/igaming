@@ -5,6 +5,7 @@ import { Box, Typography } from '@mui/material';
 import CustomSkeleton from '../../../../../components/Common_UI/CustomSkeleton';
 import UserRankingCardWrapper from './style';
 import useVip from '../../../hooks/useVip';
+import { isBetskiRoyal } from '../../../../../helpers/helper';
 
 const UserRankingCard = ({ vipUserLoading }) => {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
                   {/* 0.00 */}
                   {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'}
                 </Typography>{' '}
-                {vipUser?.currentVipTier?.name === 'Betski Royal' ? null : (
+                {isBetskiRoyal(vipUser) ? null : (
                   <>
                     /{' '}
                     <Typography variant="h5" className="wagered-text">
@@ -65,9 +66,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
             <Typography variant="h6" className="progress-text">
               {t('yourProgress')} -{' '}
               <Typography component="span" className="text">
-                {vipUser?.currentVipTier?.name === 'Betski Royal'
-                  ? '100.00 %'
-                  : `${Number(vipUser?.progress).toFixed(2) || '0.00'}%`}
+                {isBetskiRoyal(vipUser) ? '100.00 %' : `${Number(vipUser?.progress).toFixed(2) || '0.00'}%`}
                 {/* {Number(vipUser?.progress).toFixed(2) || '0.00'}% */}
               </Typography>
             </Typography>
@@ -79,7 +78,7 @@ const UserRankingCard = ({ vipUserLoading }) => {
                 {vipUser?.currentVipTier?.name}
               </Typography>
             </Typography>
-            {vipUser?.currentVipTier?.name === 'Betski Royal' ? null : (
+            {isBetskiRoyal(vipUser) ? null : (
               <Typography variant="h6" className="rank-text">
                 {t('nextRank')} -{' '}
                 <Typography component="span" className="text">

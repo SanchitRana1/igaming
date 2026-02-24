@@ -6,17 +6,17 @@ import CustomLinearProgress from '../CustomLinearProgress';
 import RankingProgressCardWrapper from './style';
 import useVip from '../../../pages/VIP/hooks/useVip';
 import CustomSkeleton from '../CustomSkeleton';
+import { isBetskiRoyal } from '../../../helpers/helper';
 
 const RankingProgressCard = () => {
   const { t } = useTranslation();
   const { vipUser, vipUserLoading } = useSelector((state) => state.vip);
   const { formatCurrency } = useVip();
-  const formattedProgress =
-    vipUser?.currentVipTier?.name === 'Betski Royal'
+  const formattedProgress = isBetskiRoyal(vipUser)
+    ? '100.00'
+    : vipUser?.progress && Number(vipUser?.progress) > 100
       ? '100.00'
-      : vipUser?.progress && Number(vipUser?.progress) > 100
-        ? '100.00'
-        : Number(vipUser?.progress).toFixed(2);
+      : Number(vipUser?.progress).toFixed(2);
   return (
     <RankingProgressCardWrapper className="ranking-progress-card-wrapper">
       {vipUserLoading ? (
@@ -53,7 +53,7 @@ const RankingProgressCard = () => {
               <Box className="progress-text-box">
                 <Typography component="span" className="wagered-text">
                   {formatCurrency(Number(vipUser?.totalWagerAmount).toFixed(2)) || '0.00'}
-                  {vipUser?.currentVipTier?.name === 'Betski Royal' ? null : (
+                  {isBetskiRoyal(vipUser) ? null : (
                     <>
                       /{' '}
                       <Typography component="span">{formatCurrency(vipUser?.nextVipTier?.minWagerAmount)} </Typography>{' '}
@@ -64,9 +64,7 @@ const RankingProgressCard = () => {
                   )}
                 </Typography>
                 <Typography component="span" className="progress-text">
-                  {vipUser?.currentVipTier?.name === 'Betski Royal'
-                    ? '100.00 %'
-                    : `${Number(vipUser?.progress).toFixed(2) || '0.00'}%`}
+                  {isBetskiRoyal(vipUser) ? '100.00 %' : `${Number(vipUser?.progress).toFixed(2) || '0.00'}%`}
                 </Typography>
               </Box>
 

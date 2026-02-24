@@ -456,6 +456,8 @@ export const normalizeStake = (stake) => {
   const num = Number(stake);
   return num === 0 ? '' : stake;
 };
+export const isBetskiRoyal = (vipUser) =>
+  vipUser?.currentVipTier?.name === 'Betski Royal' || vipUser?.currentVipTier?.levelRank === 28;
 
 export const validateAmount = ({ amount, limits, t }) => {
   const value = Number(amount);
