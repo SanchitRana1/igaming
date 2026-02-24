@@ -37,7 +37,6 @@ import {
   setChangeWaitlistStatus,
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
-import FreeBetModal from '../FreeBetModal';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
@@ -305,13 +304,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           {isLoggedIn ? (
             <>
               <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
-              <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} />
+              <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
           ) : (
-            <>
-              <FreeBetModal />
-              <AuthSection />
-            </>
+            <AuthSection />
           )}
           {!isWaitlist ? <AuthModel /> : <WaitingListAuthModel />}
         </Box>
