@@ -297,7 +297,15 @@ function* userSportsbookTransactionWorker(action) {
     const response = yield call(getSportsbookTransaction, action.payload);
 
     if (response) {
-      yield put(getSportsbookTransactionSuccess(response));
+      const modifiedResponse = {
+        ...response,
+        transactionList:
+          response?.transactionList?.map((item) => ({
+            ...item,
+            type: 'sportsBook',
+          })) || [],
+      };
+      yield put(getSportsbookTransactionSuccess(modifiedResponse));
     } else {
       yield put(getSportsbookTransactionFailure());
       openErrorToaster({ message: 'User transaction not found' });

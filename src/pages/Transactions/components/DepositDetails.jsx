@@ -221,9 +221,13 @@ const DepositDetails = ({
                               {['FIAT_WITHDRAW', 'FIAT_DEPOSIT'].includes(transaction?.type) &&
                               transaction?.fiatEquivalent
                                 ? Number(transaction?.fiatEquivalent)?.toFixed(isMobile ? 6 : 8)
-                                : transaction?.amount
-                                  ? Number(transaction?.amount)?.toFixed(isMobile ? 6 : 8)
-                                  : ''}
+                                : transaction?.type === 'sportsBook'
+                                  ? transaction?.actualCurrencyAmount
+                                    ? Number(transaction?.actualCurrencyAmount)?.toFixed(isMobile ? 6 : 8)
+                                    : ''
+                                  : transaction?.amount
+                                    ? Number(transaction?.amount)?.toFixed(isMobile ? 6 : 8)
+                                    : ''}
                             </Typography>
                           )}
                           {transaction?.primaryCurrencyCode === 'USD' ? (
