@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Markets from './Markets';
+import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
 import { compareInString, logData } from '../../../../helpers/helper';
 import { decodeSocketData } from '../../../../helpers/decompressSocketData';
 import { updateSingleMatchMarket } from '../../../../helpers/sportsBookHelper';
@@ -380,7 +381,11 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) =>
       {!isMobile && <ScoreCard matchDetails={matchDetails} />}
       {isMobile && !liveTrackerSports.includes(singleEvent?.sportId) && <ScoreCard matchDetails={matchDetails} />}
 
-      {showOnlyAllTab ? (
+      {marketCategories.length === 0 && !marketLoading ? (
+        <Box mt={2}>
+          <DataNotFound label={t('noMarketsFound')} />
+        </Box>
+      ) : showOnlyAllTab ? (
         <div className="outright-markets-wrapper">
           <Markets
             singleEventMarket={matchMarket?.markets}

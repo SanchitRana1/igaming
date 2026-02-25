@@ -73,6 +73,12 @@ const useTransactions = () => {
   const handlePageChange = (_, newPage) => {
     setPage(newPage);
   };
+
+  const handleFilterChange = (newFilter) => {
+    setPage(1);
+    setActiveFilter(newFilter);
+  };
+
   const handleCashout = (betslipId) => {
     if (betslipId) {
       dispatch(getCashoutStart({ betslipId }));
@@ -128,6 +134,7 @@ const useTransactions = () => {
     activeTab,
     activeFilter,
     setActiveFilter,
+    handleFilterChange,
     filterOption,
     transactions,
     totalPage,

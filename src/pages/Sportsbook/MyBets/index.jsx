@@ -21,7 +21,7 @@ const MyBetsSection = () => {
     page,
     loading,
     activeFilter,
-    setActiveFilter,
+    handleFilterChange,
     filterOption,
     // renderTransactionTypeList,
     linkTabs,
@@ -46,7 +46,7 @@ const MyBetsSection = () => {
               setDate={setDate}
               activeFilter={activeFilter}
               filterOption={filterOption}
-              setActiveFilter={setActiveFilter}
+              setActiveFilter={handleFilterChange}
             />
           ),
         value: tab.value,

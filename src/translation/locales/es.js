@@ -411,6 +411,7 @@ const es = {
   won: 'Ganada',
   noBetsAvailable: 'No hay apuestas disponibles',
   noMarketFound: 'No se encontró mercado',
+  noMarketsFound: 'No se encontraron mercados',
   betsV: 'Apuestas',
   // languages
   myBets: 'Mis Apuestas',
