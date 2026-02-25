@@ -408,6 +408,7 @@ const en = {
   won: 'Won',
   noBetsAvailable: 'No Bets Available',
   noMarketFound: 'No Market Found',
+  noMarketsFound: 'No Markets Found',
   betsV: 'Bets',
   // languages
   myBets: 'My Bets',

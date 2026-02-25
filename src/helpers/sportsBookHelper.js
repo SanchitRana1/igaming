@@ -992,13 +992,16 @@ export const isAllOutcomesLocked = (outcomes) => {
 
 export const buildOutcomeName = (outcome, outcomeName) => {
   const existing = outcome?.marketOutcome?.outcomeName;
+  const providerId = outcome?.providerOutcomeId || '';
 
-  if (existing && typeof existing === 'object') {
+  if (existing && typeof existing === 'object' && !providerId.includes('sr:winning_margin')) {
     return { ...existing, en: outcomeName };
   }
 
-  const providerId = outcome?.providerOutcomeId || '';
-  const isPlayerOdd = providerId.includes('sr:player') || providerId.includes('pre:playerprops');
+  const isPlayerOdd =
+    providerId.includes('sr:player') ||
+    providerId.includes('pre:playerprops') ||
+    providerId.includes('sr:winning_margin');
 
   return {
     en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : providerId,

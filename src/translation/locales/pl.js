@@ -408,6 +408,7 @@ const pl = {
   won: 'Wygrany',
   noBetsAvailable: 'Brak dostępnych zakładów',
   noMarketFound: 'Nie znaleziono rynku',
+  noMarketsFound: 'Nie znaleziono rynków',
   betsV: 'Zakłady',
   // languages
   myBets: 'Moje zakłady',
