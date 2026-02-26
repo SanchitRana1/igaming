@@ -31,6 +31,7 @@ const Outcome = ({
   onSameGameToggle,
   isCbOddsLoading,
   availableSelectionMap,
+  hasWinningMargin,
 }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
@@ -44,6 +45,13 @@ const Outcome = ({
     gridView
   );
   const prevOdd = usePrevious(Number(outcome?.odd));
+  const displayOddName = React.useMemo(() => {
+    if (!(gridView && hasWinningMargin) || !oddName) return oddName;
+    const lower = (oddName || '').toLowerCase();
+    if (lower === 'draw' || lower.includes('draw')) return oddName;
+    const byMatch = oddName.match(/\b(by\s+.+)$/i);
+    return byMatch ? byMatch[1] : oddName;
+  }, [gridView, hasWinningMargin, oddName]);
   const btnRef = useRef();
   const removeTimeout = useRef();
   const theme = useTheme();
@@ -253,7 +261,7 @@ const Outcome = ({
           <CloseXIcon />
         ) : (
           <>
-            <Typography component="span">{oddName}</Typography>
+            <Typography component="span">{displayOddName}</Typography>
             <Typography component="span" className="odds-value-text">
               {isUnavailable ? (
                 'Unavailable'

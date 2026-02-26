@@ -883,6 +883,7 @@ const pl = {
     subtitle: 'Nie przegap naszych najnowszych ofert!',
   },
   Sportsbook: 'Zakłady sportowe',
+  draw: 'Remis',
   sportsbook: {
     sameGameMulti: 'Multi Tej Samej Gry',
   },

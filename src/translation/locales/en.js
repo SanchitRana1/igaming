@@ -879,6 +879,7 @@ const en = {
     subtitle: "Don't miss out on our latest offers!",
   },
   Sportsbook: 'Sportsbook',
+  draw: 'Draw',
   sportsbook: {
     sameGameMulti: 'Same Game Multi',
   },
