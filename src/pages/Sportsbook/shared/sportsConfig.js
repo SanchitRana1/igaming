@@ -26,3 +26,4 @@ export const sgmSports = [
 export const notPlayerPropTotal = ['total shots on goal (incl. overtime)', 'total shots (incl. overtime)'];
 export const hasScoreMarkets = ['1st half - correct score', 'Correct score', '2nd half - correct score'];
 export const hasSelectMarkets = ['Halftime/fulltime', 'Halftime/fulltime correct score'];
+export const hasWinningMarginMarkets = ['Winning margin'];

@@ -888,6 +888,7 @@ const es = {
     subtitle: '¡No te pierdas nuestras últimas ofertas!',
   },
   Sportsbook: 'Casa de Apuestas',
+  draw: 'Empate',
   sportsbook: {
     sameGameMulti: 'Multi del Mismo Juego',
   },

@@ -9,7 +9,13 @@ import Outcomes from './Outcomes';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import ChevronDownIcon from '../../../../assets/icons/Chevron-Down';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import { hasScoreMarkets, hasSelectMarkets, notPlayerPropTotal, notTotalmarkets } from '../../shared/sportsConfig';
+import {
+  hasScoreMarkets,
+  hasSelectMarkets,
+  hasWinningMarginMarkets,
+  notPlayerPropTotal,
+  notTotalmarkets,
+} from '../../shared/sportsConfig';
 
 const MarketAccordian = ({
   market,
@@ -52,6 +58,8 @@ const MarketAccordian = ({
   // const hasScore = hasScoreMarkets.includes(rawMarketName.en) || false;
 
   const hasSelect = hasSelectMarkets.includes(marketName) || hasSelectMarkets.includes(rawMarketName.en) || false;
+  const hasWinningMargin =
+    hasWinningMarginMarkets.includes(marketName) || hasWinningMarginMarkets.includes(rawMarketName.en) || false;
 
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
@@ -69,7 +77,7 @@ const MarketAccordian = ({
         titleText={marketName}
         tableContent={
           <>
-            {hasTotal && (
+            {(hasTotal || hasWinningMargin) && (
               <>
                 <CustomButton
                   buttonType="textButton"
@@ -155,12 +163,13 @@ const MarketAccordian = ({
             isLive={isLive}
             betStatus={betStatus}
             providerMatchId={providerMatchId}
-            gridView={gridView && hasTotal}
+            gridView={gridView && (hasTotal || hasWinningMargin)}
             sliderView={sliderView && hasScore}
             selectView={selectView && hasSelect}
             hasScore={hasScore}
             hasTotal={hasTotal}
             hasSelect={hasSelect}
+            hasWinningMargin={hasWinningMargin}
             isSameGameMulti={isSameGameMulti}
             sameGameSelections={sameGameSelections}
             onSameGameToggle={onSameGameToggle}

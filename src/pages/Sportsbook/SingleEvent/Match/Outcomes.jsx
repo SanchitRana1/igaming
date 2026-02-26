@@ -35,6 +35,7 @@ const Outcomes = ({
   onSameGameToggle,
   isCbOddsLoading,
   availableSelectionMap,
+  hasWinningMargin,
 }) => {
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
@@ -242,6 +243,48 @@ const Outcomes = ({
         )
       : flatOutcomesWithNames;
 
+  const winningMarginOutcomes = React.useMemo(() => {
+    if (!hasWinningMargin || !gridView) return filteredOutcomes;
+    const homeGroup = [];
+    const awayGroup = [];
+    const drawGroup = [];
+
+    filteredOutcomes.forEach((outcome) => {
+      const typeEn = getTypeEn(outcome?.type) || '';
+      const lower = typeEn.toLowerCase();
+
+      if (lower === 'draw' || lower.includes('draw')) {
+        drawGroup.push(outcome);
+      } else if (homeTeam && typeEn.includes(homeTeam)) {
+        homeGroup.push(outcome);
+      } else if (awayTeam && typeEn.includes(awayTeam)) {
+        awayGroup.push(outcome);
+      } else {
+        const byMatch = typeEn.match(/^(.+?)\s+by\s+/i);
+        if (byMatch) {
+          const teamBefore = byMatch[1].trim();
+          if (teamBefore === homeTeam) homeGroup.push(outcome);
+          else awayGroup.push(outcome);
+        } else {
+          homeGroup.push(outcome);
+        }
+      }
+    });
+    const maxRows = Math.max(homeGroup.length, awayGroup.length, drawGroup.length);
+    const sorted = [];
+    for (let i = 0; i < maxRows; i += 1) {
+      if (homeGroup[i]) sorted.push(homeGroup[i]);
+      else sorted.push(null);
+      if (awayGroup[i]) sorted.push(awayGroup[i]);
+      else sorted.push(null);
+      if (drawGroup[i]) sorted.push(drawGroup[i]);
+      else sorted.push(null);
+    }
+    return sorted;
+  }, [filteredOutcomes, hasWinningMargin, gridView, homeTeam, awayTeam]);
+
+  const displayOutcomes = hasWinningMargin && gridView ? winningMarginOutcomes : filteredOutcomes;
+
   return (
     <OddsButtonWrapper className="odds-button-wrapper">
       <Box
@@ -265,6 +308,20 @@ const Outcomes = ({
               {name.charAt(0).toUpperCase() + name.slice(1)}
             </Typography>
           ))}
+
+        {gridView && hasWinningMargin && (
+          <>
+            <Typography variant="h3" sx={{ fontSize: '0.875rem', fontWeight: '400', textAlign: 'center' }}>
+              {homeTeam || 'Team 1'}
+            </Typography>
+            <Typography variant="h3" sx={{ fontSize: '0.875rem', fontWeight: '400', textAlign: 'center' }}>
+              {awayTeam || 'Team 2'}
+            </Typography>
+            <Typography variant="h3" sx={{ fontSize: '0.875rem', fontWeight: '400', textAlign: 'center' }}>
+              {t('draw') || 'Draw'}
+            </Typography>
+          </>
+        )}
 
         {/* Slider for Correct Score */}
         {sliderView && hasScore && (
@@ -336,57 +393,67 @@ const Outcomes = ({
 
         {/* Outcome buttons */}
         {LockStatus
-          ? filteredOutcomes.length > 0
-            ? filteredOutcomes.map((outcome) => (
-                <Outcome
-                  key={outcome?.id || outcome?.outcomeId}
-                  outcome={outcome}
-                  is2Column={is2Column}
-                  market={market}
-                  marketName={marketName}
-                  rawMarketName={rawMarketName}
-                  matches={matches}
-                  betStatus={betStatus}
-                  isLive={isLive}
-                  isMarketActive={isMarketActive}
-                  outcomeslength={filteredOutcomes.length}
-                  providerMatchId={providerMatchId}
-                  gridView={gridView}
-                  isSameGameMulti={isSameGameMulti}
-                  sameGameSelections={sameGameSelections}
-                  onSameGameToggle={onSameGameToggle}
-                  isCbOddsLoading={isCbOddsLoading}
-                  availableSelectionMap={availableSelectionMap}
-                />
-              ))
+          ? displayOutcomes.length > 0
+            ? displayOutcomes.map((outcome, idx) =>
+                outcome ? (
+                  <Outcome
+                    key={outcome?.id || outcome?.outcomeId}
+                    outcome={outcome}
+                    is2Column={is2Column}
+                    market={market}
+                    marketName={marketName}
+                    rawMarketName={rawMarketName}
+                    matches={matches}
+                    betStatus={betStatus}
+                    isLive={isLive}
+                    isMarketActive={isMarketActive}
+                    outcomeslength={displayOutcomes.length}
+                    providerMatchId={providerMatchId}
+                    gridView={gridView}
+                    hasWinningMargin={hasWinningMargin}
+                    isSameGameMulti={isSameGameMulti}
+                    sameGameSelections={sameGameSelections}
+                    onSameGameToggle={onSameGameToggle}
+                    isCbOddsLoading={isCbOddsLoading}
+                    availableSelectionMap={availableSelectionMap}
+                  />
+                ) : (
+                  <Box key={`empty-${idx}`} />
+                )
+              )
             : Array.from({ length: 2 }).map((_, i) => (
                 <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
                   {t('suspended')}
                 </CustomButton>
               ))
-          : filteredOutcomes.length > 0
-            ? filteredOutcomes.map((outcome) => (
-                <Outcome
-                  key={outcome?.id || outcome?.outcomeId}
-                  outcome={outcome}
-                  is2Column={is2Column}
-                  market={market}
-                  marketName={marketName}
-                  rawMarketName={rawMarketName}
-                  matches={matches}
-                  betStatus={betStatus}
-                  isLive={isLive}
-                  isMarketActive={isMarketActive}
-                  outcomeslength={filteredOutcomes.length}
-                  providerMatchId={providerMatchId}
-                  gridView={gridView}
-                  isSameGameMulti={isSameGameMulti}
-                  sameGameSelections={sameGameSelections}
-                  onSameGameToggle={onSameGameToggle}
-                  isCbOddsLoading={isCbOddsLoading}
-                  availableSelectionMap={availableSelectionMap}
-                />
-              ))
+          : displayOutcomes.length > 0
+            ? displayOutcomes.map((outcome, idx) =>
+                outcome ? (
+                  <Outcome
+                    key={outcome?.id || outcome?.outcomeId}
+                    outcome={outcome}
+                    is2Column={is2Column}
+                    market={market}
+                    marketName={marketName}
+                    rawMarketName={rawMarketName}
+                    matches={matches}
+                    betStatus={betStatus}
+                    isLive={isLive}
+                    isMarketActive={isMarketActive}
+                    outcomeslength={displayOutcomes.length}
+                    providerMatchId={providerMatchId}
+                    gridView={gridView}
+                    hasWinningMargin={hasWinningMargin}
+                    isSameGameMulti={isSameGameMulti}
+                    sameGameSelections={sameGameSelections}
+                    onSameGameToggle={onSameGameToggle}
+                    isCbOddsLoading={isCbOddsLoading}
+                    availableSelectionMap={availableSelectionMap}
+                  />
+                ) : (
+                  <Box key={`empty-${idx}`} />
+                )
+              )
             : Array.from({ length: 2 }).map((_, i) => (
                 <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
                   {t('suspended')}
