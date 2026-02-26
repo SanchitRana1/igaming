@@ -411,6 +411,7 @@ const es = {
   won: 'Ganada',
   noBetsAvailable: 'No hay apuestas disponibles',
   noMarketFound: 'No se encontró mercado',
+  noMarketsFound: 'No se encontraron mercados',
   betsV: 'Apuestas',
   // languages
   myBets: 'Mis Apuestas',
@@ -887,6 +888,7 @@ const es = {
     subtitle: '¡No te pierdas nuestras últimas ofertas!',
   },
   Sportsbook: 'Casa de Apuestas',
+  draw: 'Empate',
   sportsbook: {
     sameGameMulti: 'Multi del Mismo Juego',
   },

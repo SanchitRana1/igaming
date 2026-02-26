@@ -40,6 +40,10 @@ const Home = () => {
   const { activeWallet } = useSelector((state) => state.user);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const casinoPromoBanners = useMemo(
+    () => promoBannerTextContent(i18n.language)?.casinoPromoBannerContent?.cardContent || [],
+    [i18n.language]
+  );
 
   const SUBCATEGORY_GAMES_LIMIT = isMobile ? 12 : 24;
   // Debounce search input
@@ -263,7 +267,7 @@ const Home = () => {
       <Box className="casino-home-page-wrap">
         <Box className="casino-home-section">
           <Box className="casino-home-wrap">
-            <PromoBannerSection cardContent={promoBannerTextContent.casinoPromoBannerContent.cardContent} />
+            <PromoBannerSection cardContent={casinoPromoBanners} />
 
             <CustomSearchField searchVal={searchVal} setSearchVal={setSearchVal} />
 

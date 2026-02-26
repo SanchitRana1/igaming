@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { Box } from '@mui/material';
 import MyBets from '@page/Sportsbook/MyBets';
 import { useDispatch, useSelector } from 'react-redux';
@@ -16,6 +16,7 @@ import Prematches from './Prematches';
 import { getAuthToken } from '../../../utils/tokenOps';
 // import BetsTableSection from '../BetsTableSection';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
+import i18n from '../../../translation';
 
 const Home = () => {
   const { t } = useTranslation();
@@ -24,6 +25,10 @@ const Home = () => {
   const isLoggedIn = getAuthToken() && userData;
   const [searchVal, setSearchVal] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const sportsPromoBanners = useMemo(
+    () => promoBannerTextContent(i18n.language)?.sportsbookPromoBannerContent?.cardContent || [],
+    [i18n.language]
+  );
 
   const linkGamesTab = isLoggedIn
     ? [
@@ -61,7 +66,7 @@ const Home = () => {
       <Box className="sportsbook-home-page-wrap">
         <Box className="sportsbook-home-section">
           <Box className="sportsbook-home-wrap">
-            <PromoBannerSection cardContent={promoBannerTextContent.sportsbookPromoBannerContent.cardContent} />
+            <PromoBannerSection cardContent={sportsPromoBanners} />
 
             <CustomSearchField
               searchVal={searchVal}

@@ -408,6 +408,7 @@ const en = {
   won: 'Won',
   noBetsAvailable: 'No Bets Available',
   noMarketFound: 'No Market Found',
+  noMarketsFound: 'No Markets Found',
   betsV: 'Bets',
   // languages
   myBets: 'My Bets',
@@ -878,6 +879,7 @@ const en = {
     subtitle: "Don't miss out on our latest offers!",
   },
   Sportsbook: 'Sportsbook',
+  draw: 'Draw',
   sportsbook: {
     sameGameMulti: 'Same Game Multi',
   },
