@@ -39,7 +39,7 @@ const SingleEvent = () => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const sportsBetsLoading = useSelector((state) => state?.sportsbook?.sportsBets?.loading);
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
-  const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
+  // const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
   const allSports = useSelector((state) => state?.sportsbook?.sport?.allSports);
 
   const isPageFullyLoaded =
@@ -47,7 +47,7 @@ const SingleEvent = () => {
     !sportsBetsLoading &&
     // !marketLoading &&
     singleEvent &&
-    (marketCategories.length === 0 ? true : !marketLoading && Object.keys(singleEventMarket || {}).length > 0);
+    (marketCategories.length === 0 || !marketLoading);
 
   const sportInfo = allSports.find((sport) => sport.sportId === singleEvent?.sportId);
 
