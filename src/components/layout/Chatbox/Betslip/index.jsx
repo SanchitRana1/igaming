@@ -61,16 +61,19 @@ const Betslip = ({ selectedTab }) => {
   }, [isLoggedIn, dispatch, tabValue]);
 
   useEffect(() => {
-    if (selectedTab === 'betSlip') {
-      dispatch(setTabValue(0));
-    } else if (selectedTab === 'myBets') {
-      dispatch(setTabValue(2));
+    if (!reuseClicked) {
+      if (selectedTab === 'betSlip') {
+        dispatch(setTabValue(0));
+      } else if (selectedTab === 'myBets') {
+        dispatch(setTabValue(2));
+      }
     }
+
     // if we switched into recent-bets view, reset reuseClicked so Reuse button can reappear
     if (usingRecent && reuseClicked) {
       dispatch({ type: 'betslip/setReuseClicked', payload: false });
     }
-  }, [selectedTab, dispatch, usingRecent, reuseClicked]);
+  }, [selectedTab, dispatch, usingRecent, reuseClicked, tabValue, isCombo]);
 
   return (
     <>
@@ -116,7 +119,7 @@ const Betslip = ({ selectedTab }) => {
             </Box>
           </Box>
           {tabValue < 2 ? (
-            usingRecent ? (
+            usingRecent && !reuseClicked ? (
               <Box className="bet-slip-footer">
                 <CustomButton
                   buttonType="primary"

@@ -33,7 +33,7 @@ const SportEvent = () => {
   const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
   const prevMarketViewRef = useRef();
   const prevTournamentIdRef = useRef();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();
@@ -43,11 +43,11 @@ const SportEvent = () => {
 
   const filterList = useMemo(
     () => [
-      { id: 1, name: 'Live & Upcoming' },
-      { id: 2, name: 'Outrights' },
-      { id: 3, name: `All ${sportInfo?.sportName?.[i18n.language] || ''}` },
+      { id: 1, name: t('sportsbook.liveAndUpcoming') },
+      { id: 2, name: t('sportsbook.outrights') },
+      { id: 3, name: `${t('all')} ${sportInfo?.sportName?.[i18n.language] || ''}` },
     ],
-    [i18n.language, sportInfo]
+    [i18n.language, sportInfo, t]
   );
 
   useEffect(() => {
@@ -134,7 +134,9 @@ const SportEvent = () => {
       return sportsEvents
         .map((event) => ({
           ...event,
-          Tournaments: event.Tournaments?.filter((t) => String(t.tournamentId) === String(tournamentId)),
+          Tournaments: event.Tournaments?.filter(
+            (tournament) => String(tournament.tournamentId) === String(tournamentId)
+          ),
         }))
         .filter((event) => event.Tournaments && event.Tournaments.length > 0);
     }
@@ -239,8 +241,9 @@ const SportEvent = () => {
         const tournamentName =
           sportsEvents
             .flatMap((info) => info?.Tournaments || [])
-            .find((t) => String(t.tournamentId) === String(tournamentId))?.tournamentName?.[i18n.language] ||
-          'Tournament';
+            .find((tournament) => String(tournament.tournamentId) === String(tournamentId))?.tournamentName?.[
+            i18n.language
+          ] || 'Tournament';
 
         items.push({
           label: tournamentName,
@@ -250,7 +253,7 @@ const SportEvent = () => {
     }
 
     return items;
-  }, [sportInfo, sportId, countryId, tournamentId, i18n.language, filteredEvents, sportsEvents]);
+  }, [sportInfo, sportId, countryId, tournamentId, i18n.language, filteredEvents, sportsEvents, selectedCategory]);
 
   const handleBackButton = () => {
     if (sportId && countryId && tournamentId) {

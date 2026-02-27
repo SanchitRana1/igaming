@@ -434,6 +434,8 @@ const pt = {
   sportsBook: 'Casa de Apostas',
   sportsbook: {
     sameGameMulti: 'Multi do Mesmo Jogo',
+    liveAndUpcoming: 'Ao Vivo e Próximos',
+    outrights: 'Vencedores',
   },
   totalStake: 'Aposta Total',
   estimatedPayout: 'Ganho Estimado',

@@ -21,7 +21,7 @@ const TournamentDropdown = (props) => {
   const { sport, isSideNavbarOpen, expanded, onChange, titleText, tournaments, setIsSideNavbarOpen } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const location = useLocation();
 
   const [localActiveTab, setLocalActiveTab] = useState(null);
@@ -81,7 +81,7 @@ const TournamentDropdown = (props) => {
               className={() => `nav-link ${isActiveForTab(1) && location.pathname === basePath ? 'active' : ''}`}
             >
               {!isSideNavbarOpen ? (
-                <CustomTooltip placement="right" title="Live & Upcoming">
+                <CustomTooltip placement="right" title={t('sportsbook.liveAndUpcoming')}>
                   <Box component="span" className="icon-box">
                     <LiveIcon />
                   </Box>
@@ -93,7 +93,7 @@ const TournamentDropdown = (props) => {
               )}
               {isSideNavbarOpen && (
                 <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-                  Live & Upcoming
+                  {t('sportsbook.liveAndUpcoming')}
                 </motion.span>
               )}
             </NavLink>
@@ -106,7 +106,7 @@ const TournamentDropdown = (props) => {
               className={() => `nav-link ${isActiveForTab(2) && location.pathname === basePath ? 'active' : ''}`}
             >
               {!isSideNavbarOpen ? (
-                <CustomTooltip placement="right" title="Outrights">
+                <CustomTooltip placement="right" title={t('sportsbook.outrights')}>
                   <Box component="span" className="icon-box">
                     <Outrights />
                   </Box>
@@ -118,7 +118,7 @@ const TournamentDropdown = (props) => {
               )}
               {isSideNavbarOpen && (
                 <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-                  Outrights
+                  {t('sportsbook.outrights')}
                 </motion.span>
               )}
             </NavLink>
@@ -203,7 +203,7 @@ const TournamentDropdown = (props) => {
               className={() => `nav-link ${isActiveForTab(3) && location.pathname === basePath ? 'active' : ''}`}
             >
               {!isSideNavbarOpen ? (
-                <CustomTooltip placement="right" title="View All">
+                <CustomTooltip placement="right" title={t('viewAll')}>
                   <Box component="span" className="icon-box">
                     <ViewAllIcon />
                   </Box>
@@ -215,7 +215,7 @@ const TournamentDropdown = (props) => {
               )}
               {isSideNavbarOpen && (
                 <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-                  View All
+                  {t('viewAll')}
                 </motion.span>
               )}
             </NavLink>

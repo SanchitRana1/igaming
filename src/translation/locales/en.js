@@ -882,6 +882,8 @@ const en = {
   draw: 'Draw',
   sportsbook: {
     sameGameMulti: 'Same Game Multi',
+    liveAndUpcoming: 'Live & Upcoming',
+    outrights: 'Outrights',
   },
   totalStake: 'Total Stake',
   estimatedPayout: 'Est Payout',
