@@ -886,6 +886,8 @@ const pl = {
   draw: 'Remis',
   sportsbook: {
     sameGameMulti: 'Multi Tej Samej Gry',
+    liveAndUpcoming: 'Na Żywo i Nadchodzące',
+    outrights: 'Zwycięzcy',
   },
   totalStake: 'Całkowita Stawka',
   estimatedPayout: 'Szac. wypłata',

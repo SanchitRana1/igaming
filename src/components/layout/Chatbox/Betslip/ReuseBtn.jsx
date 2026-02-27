@@ -5,6 +5,7 @@ import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import {
   addOddToBetslip,
   clearOdds,
+  clearRecentBets,
   setOpenBetSlip,
   setTabValue,
   setBetType,
@@ -18,20 +19,24 @@ const ReuseBtn = () => {
 
   const handleReuse = () => {
     if (!recentBets || recentBets.length === 0) return;
+    const betsToReuse = [...recentBets];
+    const isMultiBet = betsToReuse.length > 1;
     dispatch(clearOdds());
-    recentBets.forEach((bet) => {
+    dispatch(clearRecentBets());
+
+    betsToReuse.forEach((bet) => {
       dispatch(addOddToBetslip({ betDetails: bet }));
     });
-    dispatch(setOpenBetSlip(true));
-    dispatch({ type: 'betslip/setReuseClicked', payload: true });
-    if (recentBets.length > 1) {
-      // enable combo mode and open multi tab
+    if (isMultiBet) {
       dispatch(setBetType({ isCombo: true }));
       dispatch(setTabValue(1));
     } else {
       dispatch(setBetType({ isCombo: false }));
       dispatch(setTabValue(0));
     }
+
+    dispatch(setOpenBetSlip(true));
+    dispatch({ type: 'betslip/setReuseClicked', payload: true });
   };
 
   if (!recentBets || !recentBets.length || reuseClicked) return null;

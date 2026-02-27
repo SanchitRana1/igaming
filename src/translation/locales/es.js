@@ -891,6 +891,8 @@ const es = {
   draw: 'Empate',
   sportsbook: {
     sameGameMulti: 'Multi del Mismo Juego',
+    liveAndUpcoming: 'En Vivo y Próximos',
+    outrights: 'Ganadores Absolutos',
   },
   totalStake: 'Apuesta Total',
   estimatedPayout: 'Pago est.',
