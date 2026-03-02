@@ -87,7 +87,11 @@ const promoBannerTextContent = () => ({
         // cardContentImg: `${imgPath}promo-sportsbook-img-02.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-02.webp`,
         bannerImg: `${imgPath}new-sports-promo-banner-2.webp`,
+<<<<<<< HEAD
         redirectUrl: '/promotions/vip-milestone',
+=======
+        redirectUrl: '/sportsbook',
+>>>>>>> 8a008ce5 (feat: Add new promotional banners and enhance internationalization across VIP, payment, and sports sections.)
       },
       {
         // labelText: 'Promo',
