@@ -1198,6 +1198,16 @@ const en = {
   tipSentSuccessfully: 'Tip sent successfully',
   minimumBet: 'Minimum Bet {{amount}}',
   maximumBet: 'Maximum Bet {{amount}}',
+
+  // Free Bet Modal
+  freeBetTitle: 'Sports Match Deposit up to $100',
+  freeBetDescription: 'Deposit up to $100 and we will match your deposit in Sports free bets',
+  freeBetAmountLabel: 'Free Bet Amount:',
+  freeBetAmountValue: 'Up to $ 100.00',
+  freeBetActivationRequirementLabel: 'Activation Requirement:',
+  freeBetActivationRequirementDetail: 'Minimum deposit of {{amount}} to participate',
+  goToWallet: 'Go to Wallet',
+  freeBetInfoText: 'Check your free bet balance in your wallet.',
 };
 
 export default en;

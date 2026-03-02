@@ -1,12 +1,14 @@
 import React from 'react';
-import { Box, Link, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
+import { useTranslation } from 'react-i18next';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import InfoIcon from '../../../assets/icons/Info';
 import FreeBetModalWrapper from './style';
 
-const FreeBetModal = ({ open, setOpen, onDepositClick }) => {
+const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
+  const { t } = useTranslation();
   const handleClose = (value) => {
     console.log('Closed with value:', value);
     setOpen(false);
@@ -36,29 +38,30 @@ const FreeBetModal = ({ open, setOpen, onDepositClick }) => {
 
             <Box className="text-box">
               <Typography variant="h6" className="title-text">
-                Sports Match Deposit up to $100
+                {t('freeBetTitle')}
               </Typography>
               <Typography variant="body1" className="para-text">
-                Deposit up to $100 and we will match your deposit in Sports free bets
+                {t('freeBetDescription')}
               </Typography>
             </Box>
 
             <Box className="list-text-wrap">
               <Box className="list-text-box">
                 <Typography component="span" className="label-text">
-                  Free Bet Amount:
+                  {t('freeBetAmountLabel')}
                 </Typography>
                 <Typography component="span" className="detail-text">
-                  Up to $5.00
+                  {t('freeBetAmountValue')}
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography component="span" className="label-text">
-                  Activation Requirement:
+                  {t('freeBetActivationRequirementLabel')}
                 </Typography>
                 <Typography component="span" className="detail-text">
-                  Minimum deposit of $ to participate
+                  {data?.description || t('freeBetActivationRequirementDetail', { amount: '$' })}
+                  {/* {t('freeBetActivationRequirementDetail', { amount: '$' })} */}
                 </Typography>
               </Box>
             </Box>
@@ -73,18 +76,18 @@ const FreeBetModal = ({ open, setOpen, onDepositClick }) => {
                   onDepositClick(e);
                 }}
               >
-                Go to Wallet
+                {t('goToWallet')}
               </CustomButton>
             </Box>
 
             <Box className="bottom-text-box">
-              <Link href="/" className="link-text">
-                Terms & conditions
-              </Link>
+              <div href="/" className="link-text">
+                {t('termsAndConditions')}
+              </div>
 
               <Typography variant="body1" className="info-text">
                 <InfoIcon />
-                Check your free bet balance in your wallet.
+                {t('freeBetInfoText')}
               </Typography>
             </Box>
           </Box>

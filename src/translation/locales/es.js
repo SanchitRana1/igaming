@@ -1207,6 +1207,16 @@ const es = {
   tipSentSuccessfully: 'Propina enviada con éxito',
   minimumBet: 'Apuesta mínima {{amount}}',
   maximumBet: 'Apuesta máxima {{amount}}',
+
+  // Free Bet Modal
+  freeBetTitle: 'Depósito deportivo igualado hasta $100',
+  freeBetDescription: 'Deposita hasta $100 y igualaremos tu depósito con apuestas gratis deportivas',
+  freeBetAmountLabel: 'Monto de la apuesta gratis:',
+  freeBetAmountValue: 'Hasta $ 100.00',
+  freeBetActivationRequirementLabel: 'Requisito de activación:',
+  freeBetActivationRequirementDetail: 'Depósito mínimo de {{amount}} para participar',
+  goToWallet: 'Ir a la billetera',
+  freeBetInfoText: 'Consulta el saldo de tu apuesta gratis en tu billetera.',
 };
 
 export default es;

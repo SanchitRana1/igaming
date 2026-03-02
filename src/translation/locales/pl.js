@@ -1201,6 +1201,16 @@ const pl = {
   tipSentSuccessfully: 'Napiwek został wysłany pomyślnie',
   minimumBet: 'Minimalny zakład {{amount}}',
   maximumBet: 'Maksymalny zakład {{amount}}',
+
+  // Free Bet Modal
+  freeBetTitle: 'Depozyt sportowy dopasowany do $100',
+  freeBetDescription: 'Wpłać do $100, a my dopasujemy Twój depozyt darmowymi zakładami sportowymi',
+  freeBetAmountLabel: 'Kwota darmowego zakładu:',
+  freeBetAmountValue: 'Do $ 100.00',
+  freeBetActivationRequirementLabel: 'Wymóg aktywacji:',
+  freeBetActivationRequirementDetail: 'Minimalny depozyt {{amount}} wymagany do udziału',
+  goToWallet: 'Przejdź do portfela',
+  freeBetInfoText: 'Sprawdź saldo darmowych zakładów w swoim portfelu.',
 };
 
 export default pl;
