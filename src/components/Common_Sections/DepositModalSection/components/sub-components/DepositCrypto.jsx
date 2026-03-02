@@ -44,7 +44,7 @@ const DepositCrypto = ({ handleClose }) => {
 
   const isNewUser = !!userData?.newUser;
   const referredCode = userData?.referId;
-  const showPromocode = referredCode == null;
+  const showPromocode = referredCode === null;
   const depositInitialValues = {
     // cryptoCurrencyCode: depositCurrency || '',
     // cryptoCurrencyCode: '',

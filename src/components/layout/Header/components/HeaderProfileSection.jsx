@@ -54,12 +54,16 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // const notiArray = (notificationData?.data || []).map((raw, index) =>
   // normalizeNotification(raw, index)
   // );
+  // const handledFreeBetIdsRef = useRef(new Set());
+  const lastShownFreeBetIdRef = useRef(null);
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const waitListUserName = import.meta.env.VITE_WAITLIST_USERNAME;
   // || process.env.NODE_ENV;
   const [openFreeBets, setOpenFreeBets] = useState(false);
+  const [freeBetNotificationData, setFreeBetNotificationData] = useState(null);
+
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;
     const currentTierLevel = vipUser?.currentVipTier?.levelRank ?? null;
@@ -118,6 +122,29 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     navigate('/notifications');
     handleClose();
   };
+
+  useEffect(() => {
+    if (!notiArray?.length) return;
+    const latestFreeBetNotification = notiArray.find((n) => n.type === 'FREE_BET_MIN_DEPOSIT_REQUIRED' && !n.isRead);
+    if (!latestFreeBetNotification) return;
+    // if it's already being shown, do nothing
+    if (lastShownFreeBetIdRef.current === latestFreeBetNotification.id) {
+      return;
+    }
+    // mark this as the currently active one
+    lastShownFreeBetIdRef.current = latestFreeBetNotification.id;
+    // show modal with latest data
+    setFreeBetNotificationData(latestFreeBetNotification);
+    setOpenFreeBets(true);
+    // mark it read immediately so redux updates
+    // // dispatch(
+    // //   getUpdateNotificationStart({
+    // //     notificationId: freeBetNotification.id,
+    // notificationId:"19183",
+    // //     isRead: true,
+    // //   })
+    // // );
+  }, [notiArray?.length]);
 
   return (
     <>
@@ -256,7 +283,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
           />
         </Box>
       </Box>
-      <FreeBetModal open={openFreeBets} setOpen={setOpenFreeBets} onDepositClick={onDepositClick} />
+      <FreeBetModal
+        open={openFreeBets}
+        setOpen={setOpenFreeBets}
+        onDepositClick={onDepositClick}
+        data={freeBetNotificationData}
+      />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
         onClose={() => setShowFreeSpinPopup(false)}
