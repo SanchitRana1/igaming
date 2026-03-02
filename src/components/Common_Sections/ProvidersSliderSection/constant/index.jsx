@@ -1,6 +1,7 @@
 import React from 'react';
 import CustomProviderCard from '../../../Common_UI/CustomProviderCard';
 import ProviderIcon from '../../../../assets/icons/Provider';
+import { translateLanguage } from '../../../../translation';
 
 const imgPath = '/assets/images/svg-images/';
 
@@ -32,7 +33,7 @@ const providersSliderCards = Array.from({ length: 28 }, (_, i) => {
 const providersSliderTextContent = {
   headingIcon: <ProviderIcon />,
   headingText: 'provider',
-  viewAllBtnText: 'View All',
+  viewAllBtnText: translateLanguage('viewAll'),
   providersSlider: providersSliderCards,
 };
 

@@ -10,7 +10,7 @@ import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotF
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 
 const Tournament = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const { tournamentId } = useParams();
 
@@ -67,7 +67,7 @@ const Tournament = () => {
     );
   }
 
-  return <DataNotFound label="No Matches Found" />;
+  return <DataNotFound label={t('noMatchesFound')} />;
 };
 
 export default Tournament;
