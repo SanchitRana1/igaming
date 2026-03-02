@@ -16,7 +16,7 @@ const TransferVIPStatusSection = () => {
   return (
     <TransferVIPStatusWrapper className="transfer-vip-status-wrapper">
       <Box className="transfer-vip-status-section">
-        <Box className="transfer-vip-status-wrap">
+        <Box className="transfer-vip-status-wrap" onClick={() => window.Intercom('show')}>
           <LandingSimpleBannerSection
             titleText={titleText}
             subtitleText={subtitleText}
@@ -25,7 +25,7 @@ const TransferVIPStatusSection = () => {
             characterImgSrc={characterImgSrc}
             bgImgSrc={isMobile ? null : bgImgSrc}
             bgMobileImgSrc={isMobile ? bgMobileImgSrc : null}
-            onClick={() => window.Intercom('show')}
+            // onClick={() => window.Intercom('show')}
           />
         </Box>
       </Box>

@@ -9,8 +9,8 @@ import InfoIcon from '../../../../assets/icons/Info';
 import LeaderboardBannerWrapper from './style';
 import CustomMenuDropdown from '../../../../components/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 
-const bgImgSrc = '/assets/images/stock-images/leaderboard-banner-bg-img-01.webp';
-const bgImgSrcMobile = '/assets/images/stock-images/mobile-leaderboard-banner-bg-img-01.webp';
+const bgImgSrc = '/assets/images/stock-images/new-leaderboard-banner-bg-img-01.webp';
+const bgImgSrcMobile = '/assets/images/stock-images/new-mobile-leaderboard-banner-bg-img-01.webp';
 // const brandLogoImg = '/assets/images/stock-images/brand-logo-white.webp';
 
 const LeaderboardBanner = () => {
