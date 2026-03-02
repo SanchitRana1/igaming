@@ -3,7 +3,6 @@ import { getLocalizedImageSrc } from '@helpers/helper';
 const imgPath = '/assets/images/stock-images/';
 
 const environment = import.meta.env.VITE_APP_ENVIRONMENT;
-
 const promoBannerTextContent = () => ({
   casinoPromoBannerContent: {
     cardContent: [
