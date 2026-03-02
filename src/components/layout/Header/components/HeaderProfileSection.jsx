@@ -238,7 +238,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
                   ))}
                   <Box className="bottom-btn-box">
                     <CustomButton buttonType="tertiary" fullWidth onClick={handleNavigate}>
-                      View All
+                      {t('viewAll')}
                     </CustomButton>
                   </Box>
                 </>

@@ -7,6 +7,7 @@ import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 // import greenDotImage from '@stock-images/green-dot-img.webp';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
 // import CustomSportCard from '../../Common_UI/CustomSportCard';
 // import { formatName } from '../../../helpers/helper';
@@ -21,6 +22,7 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
     // liveMatchesCurrentPage, liveMatchesTabChangeLoading, liveMatchesTotalPage
   } = useSelector((state) => state.sportsbook.matches);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -61,7 +63,7 @@ const SportsSliderSection = ({ headingIcon, headingText, sports }) => {
 
                   <Box className="heading-btn-box">
                     <CustomButton buttonType="textButton" onClick={handleViewAll}>
-                      View All
+                      {t('viewAll')}
                     </CustomButton>
 
                     <Box className="slider-btn-box">
