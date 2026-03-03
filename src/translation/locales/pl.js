@@ -325,6 +325,8 @@ const pl = {
   withdrawalAddress: 'Adres',
   YouWillReceive: 'Otrzymasz',
   claimBonus: 'Odbierz bonus',
+  claimBonusCurrency: 'Waluta odbioru bonusu',
+  chooseCurrencyForBonuses: 'Wybierz walutę używaną przy odbiorze bonusów.',
   claimBonusCurrencyTitle: 'Waluta odbioru bonusu',
   claimBonusCurrencyDescription: 'Wybierz walutę używaną przy odbiorze bonusów.',
 
@@ -430,6 +432,7 @@ const pl = {
   // UI Elements
   selectOption: 'Wybierz opcję',
   noDataFound: 'Nie znaleziono danych',
+  noMatchesFound: 'Nie znaleziono meczów',
   sectionUnderDevelopment: 'Sekcja w budowie!',
   pleaseSelectCurrency: 'Wybierz walutę',
   recentWins: 'Ostatnie wygrane',
@@ -473,6 +476,7 @@ const pl = {
   platinumI: 'Platyna I',
   platinumII: 'Platyna II',
   platinumIII: 'Platyna III',
+  unranked: 'Niesklasyfikowany',
   freshman: 'Nowicjusz',
   bronzeI: 'Brąz I',
   bronzeII: 'Brąz II',
@@ -931,6 +935,10 @@ const pl = {
   tierUpBonuses: 'Bonusy za awans na wyższy stopień',
   vipHost: 'Host VIP',
   weeklyBonus: 'Bonus tygodniowy',
+  vipPerk: 'Przywilej VIP',
+  sapphirePlus: 'Szafir+',
+  realLifePrizes: 'Nagrody z życia',
+  betBigWinRealDescription: 'Stawiaj wysoko. Wygrywaj naprawdę. Odblokuj luksusowe nagrody z Betski.',
 
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Nagrody i bonusy',
@@ -1201,6 +1209,16 @@ const pl = {
   tipSentSuccessfully: 'Napiwek został wysłany pomyślnie',
   minimumBet: 'Minimalny zakład {{amount}}',
   maximumBet: 'Maksymalny zakład {{amount}}',
+
+  // Free Bet Modal
+  freeBetTitle: 'Depozyt sportowy dopasowany do $100',
+  freeBetDescription: 'Wpłać do $100, a my dopasujemy Twój depozyt darmowymi zakładami sportowymi',
+  freeBetAmountLabel: 'Kwota darmowego zakładu:',
+  freeBetAmountValue: 'Do $ 100.00',
+  freeBetActivationRequirementLabel: 'Wymóg aktywacji:',
+  freeBetActivationRequirementDetail: 'Minimalny depozyt {{amount}} wymagany do udziału',
+  goToWallet: 'Przejdź do portfela',
+  freeBetInfoText: 'Sprawdź saldo darmowych zakładów w swoim portfelu.',
 };
 
 export default pl;

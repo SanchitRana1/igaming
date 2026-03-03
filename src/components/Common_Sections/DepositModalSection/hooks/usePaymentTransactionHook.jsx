@@ -104,9 +104,9 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
   }, [activeTab, dispatch]);
 
   const linkTabs = [
-    { value: 0, label: 'Deposit' },
-    { value: 1, label: 'Withdraw' },
-    { value: 2, label: 'Buy Crypto' },
+    { value: 0, label: t('deposit') },
+    { value: 1, label: t('withdraw') },
+    { value: 2, label: t('buyCrypto') },
   ];
 
   const linkTabPanels = [

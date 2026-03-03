@@ -122,6 +122,8 @@ const LeaderboardBannerWrapper = styled(Box)(({ theme }) => ({
           padding: theme.spacing(0, 1.5),
 
           '.bg-img-box': {
+            // leaderboard image to fit into the box
+            backgroundSize: 'contain',
             borderRadius: theme.spacing(0.625),
           },
 

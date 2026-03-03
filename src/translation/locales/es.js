@@ -328,6 +328,8 @@ const es = {
   withdrawalAddress: 'Dirección',
   YouWillReceive: 'Recibirás',
   claimBonus: 'Reclamar bono',
+  claimBonusCurrency: 'Moneda para reclamar bono',
+  chooseCurrencyForBonuses: 'Elige qué moneda usar al reclamar bonos.',
   claimBonusCurrencyTitle: 'Moneda para reclamar bono',
   claimBonusCurrencyDescription: 'Elige qué moneda usar al reclamar bonos.',
 
@@ -433,6 +435,7 @@ const es = {
   // UI Elements
   selectOption: 'Seleccionar opción',
   noDataFound: 'No se encontraron datos',
+  noMatchesFound: 'No se encontraron partidos',
   sectionUnderDevelopment: '¡Sección en desarrollo!',
   pleaseSelectCurrency: 'Por favor, selecciona una moneda',
   recentWins: 'Victorias recientes',
@@ -476,6 +479,7 @@ const es = {
   platinumI: 'Platino I',
   platinumII: 'Platino II',
   platinumIII: 'Platino III',
+  unranked: 'Sin clasificar',
   freshman: 'Novato',
   bronzeI: 'Bronce I',
   bronzeII: 'Bronce II',
@@ -936,6 +940,10 @@ const es = {
   tierUpBonuses: 'Bonos por subir de categoría',
   vipHost: 'Anfitrión VIP',
   weeklyBonus: 'Bono semanal',
+  vipPerk: 'Privilegio VIP',
+  sapphirePlus: 'Zafiro+',
+  realLifePrizes: 'Premios de la vida real',
+  betBigWinRealDescription: 'Apuesta en grande. Gana de verdad. Desbloquea premios de lujo con Betski.',
 
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Recompensas y Bonos',
@@ -1207,6 +1215,16 @@ const es = {
   tipSentSuccessfully: 'Propina enviada con éxito',
   minimumBet: 'Apuesta mínima {{amount}}',
   maximumBet: 'Apuesta máxima {{amount}}',
+
+  // Free Bet Modal
+  freeBetTitle: 'Depósito deportivo igualado hasta $100',
+  freeBetDescription: 'Deposita hasta $100 y igualaremos tu depósito con apuestas gratis deportivas',
+  freeBetAmountLabel: 'Monto de la apuesta gratis:',
+  freeBetAmountValue: 'Hasta $ 100.00',
+  freeBetActivationRequirementLabel: 'Requisito de activación:',
+  freeBetActivationRequirementDetail: 'Depósito mínimo de {{amount}} para participar',
+  goToWallet: 'Ir a la billetera',
+  freeBetInfoText: 'Consulta el saldo de tu apuesta gratis en tu billetera.',
 };
 
 export default es;

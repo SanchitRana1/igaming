@@ -48,6 +48,7 @@ const pt = {
   platinumI: 'Platinum I',
   platinumII: 'Platinum II',
   platinumIII: 'Platinum III',
+  unranked: 'Sem classificação',
   freshman: 'Freshman',
   bronzeI: 'Bronze I',
   bronzeII: 'Bronze II',
@@ -380,6 +381,8 @@ const pt = {
   withdrawalAddress: 'Endereço',
   YouWillReceive: 'Você receberá',
   claimBonus: 'Resgatar bônus',
+  claimBonusCurrency: 'Moeda para resgatar bônus',
+  chooseCurrencyForBonuses: 'Escolha qual moeda usar ao resgatar bônus.',
   claimBonusCurrencyTitle: 'Moeda para resgatar bônus',
   claimBonusCurrencyDescription: 'Escolha qual moeda usar ao resgatar bônus.',
 
@@ -491,6 +494,7 @@ const pt = {
   // UI Elements
   selectOption: 'Selecionar Opção',
   noDataFound: 'Nenhum dado encontrado',
+  noMatchesFound: 'Nenhuma partida encontrada',
   sectionUnderDevelopment: 'Seção em desenvolvimento!',
   pleaseSelectCurrency: 'Selecione a moeda',
   recentWins: 'Vitórias Recentes',
@@ -900,6 +904,10 @@ const pt = {
   tierUpBonuses: 'Bônus de Subida de Categoria',
   vipHost: 'Host VIP',
   weeklyBonus: 'Bônus Semanal',
+  vipPerk: 'Privilégio VIP',
+  sapphirePlus: 'Safira+',
+  realLifePrizes: 'Prêmios da vida real',
+  betBigWinRealDescription: 'Aposte alto. Ganhe de verdade. Desbloqueie prêmios de luxo com Betski.',
 
   // Chaves Adicionais da Página de Recompensas
   rewardsAndBonuses: 'Recompensas e Bônus',

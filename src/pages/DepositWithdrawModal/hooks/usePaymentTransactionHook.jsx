@@ -17,10 +17,6 @@ import DepositDetails from '../components/DepositModalContent';
 import WithdrawDetails from '../components/WithdrawModalContent';
 
 const usePaymentTransactionsHooks = ({ getCoutry }) => {
-  const linkTabs = [
-    { label: 'Deposit', value: 1 },
-    { label: 'Withdraw', value: 2 },
-  ];
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -36,6 +32,10 @@ const usePaymentTransactionsHooks = ({ getCoutry }) => {
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { userData } = useSelector((state) => state.profile);
   const { t } = useTranslation();
+  const linkTabs = [
+    { label: t('deposit'), value: 1 },
+    { label: t('withdraw'), value: 2 },
+  ];
   const currencyOptions =
     allCurrencyTypes?.map((item) => ({ label: item?.name, value: item?.code, icon: item?.symbol })) || [];
   const [activeTab, setActiveTab] = useState(linkTabs[0].value);

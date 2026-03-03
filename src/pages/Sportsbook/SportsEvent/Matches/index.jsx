@@ -14,7 +14,7 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 const EARTH_FLAG_SRC = '/assets/images/stock-images/country-flags/earth-icon.svg';
 
 const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -185,7 +185,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                               loadMoreButtonLoading={tournament?.loadMoreBtnLoading}
                             />
                           ) : (
-                            <DataNotFound label="No Matches Found" />
+                            <DataNotFound label={t('noMatchesFound')} />
                           )
                         }
                       />

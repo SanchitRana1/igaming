@@ -1,4 +1,5 @@
 import React from 'react';
+import { translateLanguage } from '../../../../../../translation';
 import DiamondIcon from '../../../../../../assets/icons/Diamond';
 import LiveIcon from '../../../../../../assets/icons/Live';
 import SlotIcon from '../../../../../../assets/icons/Slot';
@@ -144,35 +145,35 @@ const casinoPageTabsTextContent = {
     {
       headingIcon: <DiamondIcon />,
       headingText: 'Betski Originals',
-      viewAllBtnText: 'View All',
+      viewAllBtnText: translateLanguage('viewAll'),
       playingText: '304',
       gamesSlider: BetskiOriginalCards,
     },
     {
       headingIcon: <LiveIcon />,
       headingText: 'Live Casino',
-      viewAllBtnText: 'View All',
+      viewAllBtnText: translateLanguage('viewAll'),
       playingText: '304',
       gamesSlider: liveGamesSliderCards,
     },
     {
       headingIcon: <SlotIcon />,
       headingText: 'Slot',
-      viewAllBtnText: 'View All',
+      viewAllBtnText: translateLanguage('viewAll'),
       playingText: '304',
       gamesSlider: betskiOriginalsGamesSliderCards,
     },
     {
       headingIcon: <TableGamesIcon />,
       headingText: 'Table Games',
-      viewAllBtnText: 'View All',
+      viewAllBtnText: translateLanguage('viewAll'),
       playingText: '304',
       gamesSlider: liveGamesSliderCards,
     },
     {
       headingIcon: <GameShowsIcon />,
       headingText: 'Game Shows',
-      viewAllBtnText: 'View All',
+      viewAllBtnText: translateLanguage('viewAll'),
       playingText: '304',
       gamesSlider: betskiOriginalsGamesSliderCards,
     },
