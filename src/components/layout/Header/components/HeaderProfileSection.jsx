@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { Avatar, Badge, Box, CircularProgress, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -49,7 +49,6 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   const open = Boolean(anchorEl);
   const { notificationData } = useSelector((state) => state.notifications) || {};
   const location = useLocation();
-  const notiArray = (notificationData?.data || []).map(normalizeNotification);
   // const [showFreeSpinPopup, setShowFreeSpinPopup] = useState(true)
   // const notiArray = (notificationData?.data || []).map((raw, index) =>
   // normalizeNotification(raw, index)
@@ -63,6 +62,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // || process.env.NODE_ENV;
   const [openFreeBets, setOpenFreeBets] = useState(false);
   const [freeBetNotificationData, setFreeBetNotificationData] = useState(null);
+  const notiArray = useMemo(() => (notificationData?.data || []).map(normalizeNotification), [notificationData?.data]);
 
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;
@@ -126,6 +126,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   useEffect(() => {
     if (!notiArray?.length) return;
     const latestFreeBetNotification = notiArray.find((n) => n.type === 'FREE_BET_MIN_DEPOSIT_REQUIRED' && !n.isRead);
+    // console.log({ latestFreeBetNotification, data: notificationData?.data });
     if (!latestFreeBetNotification) return;
     // if it's already being shown, do nothing
     if (lastShownFreeBetIdRef.current === latestFreeBetNotification.id) {
@@ -144,7 +145,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     // //     isRead: true,
     // //   })
     // // );
-  }, [notiArray?.length]);
+  }, [notificationData, dispatch]);
 
   return (
     <>
