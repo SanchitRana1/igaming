@@ -325,6 +325,8 @@ const en = {
   withdrawalAddress: 'Address',
   YouWillReceive: 'You will receive',
   claimBonus: 'Claim Bonus',
+  claimBonusCurrency: 'Claim Bonus Currency',
+  chooseCurrencyForBonuses: 'Choose which currency to use when claiming bonuses.',
   claimBonusCurrencyTitle: 'Claim Bonus Currency',
   claimBonusCurrencyDescription: 'Choose which currency to use when claiming bonuses.',
 
@@ -432,6 +434,7 @@ const en = {
   // UI Elements
   selectOption: 'Select Option',
   noDataFound: 'No data found',
+  noMatchesFound: 'No Matches Found',
   sectionUnderDevelopment: 'Section Under Development!',
   pleaseSelectCurrency: 'Please select currency',
   recentWins: 'Recent Wins',
@@ -475,6 +478,7 @@ const en = {
   platinumI: 'Platinum I',
   platinumII: 'Platinum II',
   platinumIII: 'Platinum III',
+  unranked: 'Unranked',
   freshman: 'Freshman',
   bronzeI: 'Bronze I',
   bronzeII: 'Bronze II',
@@ -927,6 +931,10 @@ const en = {
   tierUpBonuses: 'Tier Up Bonuses',
   vipHost: 'VIP Host',
   weeklyBonus: 'Weekly Bonus',
+  vipPerk: 'VIP Perk',
+  sapphirePlus: 'Sapphire+',
+  realLifePrizes: 'Real Life prizes',
+  betBigWinRealDescription: 'Bet Big. Win Real. Unlock luxury prizes with Betski.',
 
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Rewards & Bonuses',
