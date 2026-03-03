@@ -4,7 +4,7 @@
 
 const imgPath = '/assets/images/stock-images/';
 
-const transferVIPStatusBannerContent = (t) => ({
+const transferVIPStatusBannerContent = () => ({
   // titleText: 'Transfer Your VIP Status to Betski',
   // subtitleText: 'Already a VIP elsewhere? Bring your status and start enjoying instant and exclusive rewards!',
   // paraText: (
@@ -20,9 +20,9 @@ const transferVIPStatusBannerContent = (t) => ({
   //   </Box>
   // ),
   // characterImgSrc: `${imgPath}transfer-vip-status-character-img-01.webp`,
-  btnText: t('contactSupportToApply'),
-  bgImgSrc: `${imgPath}transfer-vip-status-banner-img.webp`,
-  bgMobileImgSrc: `${imgPath}mobile-transfer-vip-status-banner-img.webp`,
+  // btnText: t('contactSupportToApply'),
+  bgImgSrc: `${imgPath}new-transfer-vip-status-banner-img.webp`,
+  bgMobileImgSrc: `${imgPath}new-mobile-transfer-vip-status-banner-img.webp`,
 });
 
 export default transferVIPStatusBannerContent;
