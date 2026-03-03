@@ -547,7 +547,8 @@ export const validateAmount = ({ amount, limits, t }) => {
 export const normalizeNotification = (raw) => {
   const lang = i18next.language || 'en';
 
-  const data = raw?.private_notification_message || raw;
+  // const data = raw?.private_notification_message || raw;
+  const data = raw?.private_notification_message || raw?.payload || raw;
   const id = raw?.notification_id || data?.notification_id;
   // || [data?.type || 'PRIVATE', raw?.created_at || data?.created_at, data?.payload?.currency, data?.payload?.amount]
   //   .filter(Boolean)

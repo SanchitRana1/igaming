@@ -79,6 +79,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const handleNotificationSocket = useCallback(
     (event, data) => {
       if (event !== 'notification' || !data) return;
+      // console.log('handleNotificationSocket: ',data)
       dispatch(prependNotification(data));
       dispatch(
         getUserNotificationStart({
