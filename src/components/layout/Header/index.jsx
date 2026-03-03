@@ -81,13 +81,9 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       if (event !== 'notification' || !data) return;
       // console.log('handleNotificationSocket: ',data)
       dispatch(prependNotification(data));
-      dispatch(
-        getUserNotificationStart({
-          page: 1,
-          limit: 10,
-          pusher: true,
-        })
-      );
+      setTimeout(() => {
+        dispatch(getUserNotificationStart({ page: 1, limit: 10, pusher: true }));
+      }, 1000);
     },
     [dispatch]
   );
