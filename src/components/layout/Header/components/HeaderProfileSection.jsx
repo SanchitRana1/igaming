@@ -47,7 +47,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // const [selectedItem, setSelectedItem] = useState();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-  const { notificationData } = useSelector((state) => state.notifications) || {};
+  const { notificationData } = useSelector((state) => state.notifications);
   const location = useLocation();
   // const [showFreeSpinPopup, setShowFreeSpinPopup] = useState(true)
   // const notiArray = (notificationData?.data || []).map((raw, index) =>
@@ -145,7 +145,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     // //     isRead: true,
     // //   })
     // // );
-  }, [notificationData, dispatch]);
+  }, [notiArray, notificationData?.data]);
 
   return (
     <>
