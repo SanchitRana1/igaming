@@ -73,7 +73,6 @@ const RewardsBannerWrapper = styled(Box)(({ theme }) => ({
     '.rewards-banner-section': {
       '.rewards-banner-wrap': {
         '.rewards-banner-box': {
-          aspectRatio: 'unset',
           gap: theme.spacing(1),
           padding: theme.spacing(0, 3),
 
@@ -91,6 +90,7 @@ const RewardsBannerWrapper = styled(Box)(({ theme }) => ({
     '.rewards-banner-section': {
       '.rewards-banner-wrap': {
         '.rewards-banner-box': {
+          aspectRatio: '16/9',
           gap: theme.spacing(1),
           padding: theme.spacing(0, 1.5),
 

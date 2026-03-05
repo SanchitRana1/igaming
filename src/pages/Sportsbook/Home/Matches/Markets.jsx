@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Divider, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { checkIs2Column, getFormattedOutcomes } from '../../../../helpers/sportsBookHelper';
+import { checkIs2Column, formatMarketName, getFormattedOutcomes } from '../../../../helpers/sportsBookHelper';
 import Outcome from './Outcome';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import LockIcon from '../../../../assets/icons/Lock';
@@ -13,14 +13,19 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
   const { is2Column, specifier } = checkIs2Column(market?.matchMarket?.specifier, market.outcome.length);
   const outcomes = getFormattedOutcomes(market?.outcome, is2Column, false, specifier);
   const outcomeSpecifier = market?.outcome?.[market.outcome.length - 1]?.specialBetValue || '';
-  // const marketName = formatMarketName(market?.matchMarket?.marketName?.en, market?.matchMarket?.specifier?.[0] || null, outcomeSpecifier);
+  const marketName = formatMarketName(
+    market?.matchMarket?.marketName,
+    market?.matchMarket?.specifier?.[0] || null,
+    outcomeSpecifier,
+    match?.teams
+  );
   return (
     <>
       {!isHome && (
         <Box className="odds-market-name-box">
           <Divider />
           <Typography variant="h6" className="odds-market-name">
-            {market?.matchMarket?.marketName?.[i18n?.language] || market?.matchMarket?.marketName?.en}
+            {marketName}
           </Typography>
           <Divider />
         </Box>
