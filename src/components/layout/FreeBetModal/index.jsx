@@ -2,15 +2,27 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import InfoIcon from '../../../assets/icons/Info';
 import FreeBetModalWrapper from './style';
+import { getUpdateNotificationStart } from '../../../redux-saga/notifications/notifications.redux';
 
 const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
   const { t } = useTranslation();
-  const handleClose = (value) => {
-    console.log('Closed with value:', value);
+  const dispatch = useDispatch();
+
+  const handleClose = () => {
+    //  mark it read immediately so redux updates
+    dispatch(
+      getUpdateNotificationStart({
+        notificationId: data?.id,
+        // notificationId:"19183",
+        isRead: true,
+      })
+    );
+    // console.log('Closed with value:', value);
     setOpen(false);
   };
 
