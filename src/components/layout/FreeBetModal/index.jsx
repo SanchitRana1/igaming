@@ -8,9 +8,12 @@ import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import InfoIcon from '../../../assets/icons/Info';
 import FreeBetModalWrapper from './style';
 import { getUpdateNotificationStart } from '../../../redux-saga/notifications/notifications.redux';
+import TermsAndConditionsSection from '../../../pages/Promotions/components/TermsAndConditionsSection';
+import getFreeBetTermsContent from './constants';
 
 const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
   const { t } = useTranslation();
+  const freeBetTermsContent = getFreeBetTermsContent(t);
   const dispatch = useDispatch();
 
   const handleClose = () => {
@@ -25,7 +28,13 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
     // console.log('Closed with value:', value);
     setOpen(false);
   };
-
+  const terms = [
+    {
+      id: data?.id || 'freebet-terms',
+      title: t('termsAndConditions'),
+      content: freeBetTermsContent,
+    },
+  ];
   return (
     <CustomModalDialog
       open={open}
@@ -92,10 +101,11 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
               </CustomButton>
             </Box>
 
+            <TermsAndConditionsSection termsData={terms} noMargin />
             <Box className="bottom-text-box">
-              <div href="/" className="link-text">
+              {/* <div className="link-text" onClick={() => setShowTerms((prev) => !prev)}>
                 {t('termsAndConditions')}
-              </div>
+              </div> */}
 
               <Typography variant="body1" className="info-text">
                 <InfoIcon />

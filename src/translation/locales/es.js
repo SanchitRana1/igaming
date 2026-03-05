@@ -1225,6 +1225,84 @@ const es = {
   freeBetActivationRequirementDetail: 'Depósito mínimo de {{amount}} para participar',
   goToWallet: 'Ir a la billetera',
   freeBetInfoText: 'Consulta el saldo de tu apuesta gratis en tu billetera.',
+
+  freeBetTerms: {
+    title: 'FREEBET 100% MATCH',
+
+    whatIsPromotionTitle: '¿Qué es la promoción?',
+    whatIsPromotionDesc:
+      'Betski otorga a los nuevos usuarios una <strong>Freebet equivalente al 100% de su primer depósito</strong>, hasta un máximo de <strong>USD $100.</strong>',
+
+    whoIsEligibleTitle: '¿Quiénes pueden participar?',
+    whoIsEligibleDesc:
+      'La promoción aplica <strong>exclusivamente para nuevos usuarios</strong> que cumplan con las siguientes condiciones:',
+
+    eligible1: 'Tener <strong>18 años o más</strong>',
+    eligible2: 'Crear una cuenta en Betski por primera vez',
+    eligible3: 'Realizar su <strong>primer depósito mínimo de USD $5</strong>',
+    eligible4: 'Estar ubicados en una jurisdicción habilitada',
+
+    howItWorksTitle: '¿Cómo funciona la promoción?',
+    how1: 'El usuario realiza su primer depósito de al menos <strong>USD $5.</strong>',
+    how2: 'Una vez confirmado el depósito, Betski acredita automáticamente una <strong>Freebet equivalente al 100% del monto depositado</strong>, hasta un máximo de <strong>USD $100.</strong>',
+    how3: 'Depósitos inferiores al mínimo requerido no activan la promoción.',
+    how4: 'Si el depósito inicial supera los USD $100, la Freebet se limitará igualmente a <strong>USD $100.</strong>',
+
+    rulesTitle: 'Reglas de la Freebet',
+    rule1: 'La <strong>cuota mínima</strong> para utilizar la Freebet es <strong>1.50.</strong>',
+    rule2: 'El valor de la Freebet <strong>no se devuelve.</strong>',
+    rule3: 'Solo se acreditan las <strong>ganancias netas</strong> obtenidas (no incluye el valor de la Freebet).',
+    rule4: 'La <strong>ganancia máxima permitida</strong> es de <strong>5× el valor de la Freebet.</strong>',
+    rule5:
+      '<strong>Cashout</strong>, edición de apuesta ni la combinación con otros bonos o promociones <strong>no están permitidos.</strong>',
+    rule6: 'La Freebet tiene una validez de <strong>7</strong> días desde el momento de su acreditación.',
+
+    rolloverTitle: 'Rollover (Requisito de Apuesta)',
+    rollover1:
+      'Las ganancias obtenidas con la Freebet están sujetas a un <strong>requisito de apuesta de 5× sobre las ganancias.</strong>',
+    rollover2: 'Solo una vez completado el rollover, las ganancias podrán convertirse en saldo retirable.',
+    rollover3: 'Si el saldo de bono se pierde durante el rollover, no se acreditará ningún monto adicional.',
+
+    genuinePlayTitle: 'Apuesta con Riesgo Real',
+    genuinePlayDesc:
+      'Las apuestas realizadas para participar en esta promoción y cumplir con el requisito de rollover deben implicar <strong>riesgo real y genuino.</strong>',
+
+    genuine1: 'Cubran todos o la mayoría de los posibles resultados de un mismo evento (hedging o arbitraje).',
+    genuine2: 'Sean realizadas en coordinación con otros usuarios o cuentas relacionadas.',
+    genuine3: 'Formen parte de estrategias diseñadas para minimizar el riesgo o garantizar ganancias.',
+
+    withdrawalsTitle: 'Retiros',
+    withdrawal1:
+      'Los retiros solo estarán habilitados una vez cumplidos todos los requisitos de rollover y la verificación completa de la cuenta (KYC).',
+    withdrawal2:
+      'Betski se reserva el derecho de solicitar documentación adicional antes de procesar cualquier retiro.',
+    withdrawal3:
+      'Betski podrá <strong>retener temporalmente saldos y solicitudes de retiro</strong> mientras realiza verificaciones de seguridad, revisiones de cumplimiento o investigaciones relacionadas con esta promoción.',
+
+    fraudTitle: 'Fraude y abuso',
+    fraud1: 'Abrir múltiples cuentas.',
+    fraud2: 'Utilizar más de una cuenta por persona, dirección IP, dispositivo o método de pago.',
+    fraud3: 'Coordinar apuestas con terceros para asegurar ganancias.',
+    fraud4: 'Utilizar VPN, proxies o sistemas automatizados.',
+    fraudNote: 'Si se detecta fraude, abuso o intento de manipulación, Betski podrá, sin previo aviso:',
+
+    fraudAction1: 'Cancelar la Freebet y cualquier ganancia derivada de ella.',
+    fraudAction2: 'Cerrar las cuentas involucradas.',
+    fraudAction3: 'Retener fondos pendientes de retiro.',
+    liabilityTitle: 'Limitación de Responsabilidad',
+    liabilityDesc:
+      'Betski no será responsable por fallos técnicos, interrupciones del sistema, errores de transmisión ni por la cancelación, aplazamiento o modificación de eventos deportivos.',
+
+    betskiRightsTitle: 'Reservas de Betski',
+    betskiRightsDesc1:
+      'Betski se reserva el derecho de modificar, suspender o cancelar esta promoción en cualquier momento por razones regulatorias, técnicas o comerciales.',
+    betskiRightsDesc2:
+      'En caso de errores tipográficos, técnicos o humanos, Betski podrá corregir dichos errores sin asumir responsabilidad adicional.',
+
+    finalInterpretationTitle: 'Interpretación Final',
+    finalInterpretationDesc:
+      'En caso de disputa o ambigüedad en la interpretación de estos Términos y Condiciones, <strong>la decisión de Betski será final y vinculante.</strong>',
+  },
 };
 
 export default es;
