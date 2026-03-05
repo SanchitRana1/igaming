@@ -1,7 +1,7 @@
 import { Box, styled } from '@mui/material';
 
-const FAQWrapper = styled(Box)(({ theme }) => ({
-  margin: theme.spacing(3.75, 0),
+const FAQWrapper = styled(Box)(({ theme, noMargin }) => ({
+  margin: noMargin ? theme.spacing(1, 0) : theme.spacing(3.75, 0),
 
   '.faq-section': {
     '.faq-wrap': {
