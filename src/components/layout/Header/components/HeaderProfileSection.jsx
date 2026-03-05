@@ -138,13 +138,13 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     setFreeBetNotificationData(latestFreeBetNotification);
     setOpenFreeBets(true);
     // mark it read immediately so redux updates
-    // // dispatch(
-    // //   getUpdateNotificationStart({
-    // //     notificationId: freeBetNotification.id,
-    // notificationId:"19183",
-    // //     isRead: true,
-    // //   })
-    // // );
+    // dispatch(
+    //   getUpdateNotificationStart({
+    //     notificationId: latestFreeBetNotification.id,
+    // // notificationId:"19183",
+    //     isRead: true,
+    //   })
+    // );
   }, [notiArray, notificationData?.data]);
 
   return (
