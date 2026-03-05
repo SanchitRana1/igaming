@@ -106,9 +106,6 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
               {/* <div className="link-text" onClick={() => setShowTerms((prev) => !prev)}>
                 {t('termsAndConditions')}
               </div> */}
-              <div href="/" className="link-text">
-                {t('termsAndConditions')}
-              </div>
 
               <Typography variant="body1" className="info-text">
                 <InfoIcon />
