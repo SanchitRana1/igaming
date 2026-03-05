@@ -61,7 +61,10 @@ const FreeBetModalWrapper = styled(Box)(({ theme }) => ({
           },
         },
       },
-
+      '.terms-box': {
+        width: '100%',
+        overflowY: 'auto',
+      },
       '.list-text-wrap': {
         width: '100%',
         backgroundColor: theme.palette.tertiary.main,
