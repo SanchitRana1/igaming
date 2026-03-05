@@ -52,16 +52,20 @@ const Market = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
             backgroundColor: 'rgba(255,255,255,0.05)',
             borderRadius: '8px',
             p: 1.2,
             gap: 1,
+            width: '100%',
+            minWidth: 0,
           }}
         >
           {/* Left Column - Market Name */}
           <Box
             sx={{
-              flex: '1 1 50%',
+              flex: '1 1 auto',
+              minWidth: 0,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'flex-start',
@@ -73,9 +77,8 @@ const Market = ({
                 fontWeight: 600,
                 fontSize: '14px',
                 color: '#fff',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
+                wordBreak: 'break-word',
+                overflowWrap: 'break-word',
               }}
             >
               {playerMarketName?.toLowerCase().replace(/\b\w/g, (char) => char?.toUpperCase())}
@@ -85,10 +88,11 @@ const Market = ({
           {/* Right Column - Outcomes */}
           <Box
             sx={{
-              flex: '1 1 50%',
+              flex: '0 0 auto',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'flex-end',
+              minWidth: 0,
             }}
           >
             <Outcomes

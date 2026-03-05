@@ -325,6 +325,8 @@ const en = {
   withdrawalAddress: 'Address',
   YouWillReceive: 'You will receive',
   claimBonus: 'Claim Bonus',
+  claimBonusCurrency: 'Claim Bonus Currency',
+  chooseCurrencyForBonuses: 'Choose which currency to use when claiming bonuses.',
   claimBonusCurrencyTitle: 'Claim Bonus Currency',
   claimBonusCurrencyDescription: 'Choose which currency to use when claiming bonuses.',
 
@@ -432,6 +434,7 @@ const en = {
   // UI Elements
   selectOption: 'Select Option',
   noDataFound: 'No data found',
+  noMatchesFound: 'No Matches Found',
   sectionUnderDevelopment: 'Section Under Development!',
   pleaseSelectCurrency: 'Please select currency',
   recentWins: 'Recent Wins',
@@ -475,6 +478,7 @@ const en = {
   platinumI: 'Platinum I',
   platinumII: 'Platinum II',
   platinumIII: 'Platinum III',
+  unranked: 'Unranked',
   freshman: 'Freshman',
   bronzeI: 'Bronze I',
   bronzeII: 'Bronze II',
@@ -927,6 +931,10 @@ const en = {
   tierUpBonuses: 'Tier Up Bonuses',
   vipHost: 'VIP Host',
   weeklyBonus: 'Weekly Bonus',
+  vipPerk: 'VIP Perk',
+  sapphirePlus: 'Sapphire+',
+  realLifePrizes: 'Real Life prizes',
+  betBigWinRealDescription: 'Bet Big. Win Real. Unlock luxury prizes with Betski.',
 
   // Additional Rewards Page Keys
   rewardsAndBonuses: 'Rewards & Bonuses',
@@ -1198,6 +1206,96 @@ const en = {
   tipSentSuccessfully: 'Tip sent successfully',
   minimumBet: 'Minimum Bet {{amount}}',
   maximumBet: 'Maximum Bet {{amount}}',
+
+  // Free Bet Modal
+  freeBetTitle: 'Sports Match Deposit up to $100',
+  freeBetDescription: 'Deposit up to $100 and we will match your deposit in Sports free bets',
+  freeBetAmountLabel: 'Free Bet Amount:',
+  freeBetAmountValue: 'Up to $ 100.00',
+  freeBetActivationRequirementLabel: 'Activation Requirement:',
+  freeBetActivationRequirementDetail: 'Minimum deposit of {{amount}} to participate',
+  goToWallet: 'Go to Wallet',
+  freeBetInfoText: 'Check your free bet balance in your wallet.',
+
+  freeBetTerms: {
+    title: '100% MATCH FREE BET',
+
+    whatIsPromotionTitle: 'What is the promotion?',
+    whatIsPromotionDesc:
+      'Betski grants new users a <strong>Free Bet equal to 100% of their first deposit</strong>, up to a maximum of <strong>USD $100.</strong>',
+
+    whoIsEligibleTitle: 'Who is eligible?',
+    whoIsEligibleDesc:
+      'This promotion applies <strong>exclusively to new users</strong> who meet the following conditions:',
+
+    eligible1: 'Be <strong>18 years of age or older</strong>',
+    eligible2: 'Create a Betski account for the first time',
+    eligible3: 'Make a <strong> first minimum deposit of USD $5</strong>',
+    eligible4: 'Be located in an eligible jurisdiction',
+
+    howItWorksTitle: 'How does the promotion work?',
+    how1: 'The user makes their first deposit of at least <strong>USD $5.</strong>',
+    how2: 'Once the deposit is confirmed, Betski will automatically credit a <strong>Free Bet equal to 100% of the deposited amount</strong>, up to a maximum of <strong>USD $100.</strong>',
+    how3: 'Deposits below the minimum required amount do not activate the promotion.',
+    how4: 'If the initial deposit exceeds USD $100, the Free Bet will still be capped at <strong>USD $100.</strong>',
+
+    rulesTitle: 'Free Bet Rules',
+    rule1: 'The <strong>minimum odds</strong> to use the Free Bet are <strong>1.50.</strong>',
+    rule2: 'The value of the Free Bet <strong>is not returned.</strong>',
+    rule3: 'Only <strong>net winnings</strong> are credited (the Free Bet stake is excluded).',
+    rule4: 'The <strong>maximum allowed winnings</strong> are <strong>5× the Free Bet value.</strong>',
+    rule5:
+      '<strong>Cashout</strong>, bet editing, and combining with other bonuses or promotions are <strong>not permitted.</strong>',
+    rule6: 'The Free Bet is valid for <strong>7</strong> days from the time it is credited.',
+
+    rolloverTitle: 'Rollover (Wagering Requirement)',
+    rollover1:
+      'Winnings obtained from the Free Bet are subject to a <strong>5× wagering requirement on winnings.</strong>',
+    rollover2:
+      'Only after the wagering requirement has been fully completed may the winnings be converted into withdrawable balance.',
+    rollover3: 'If the bonus balance is lost during wagering, no additional amount will be credited.',
+
+    genuinePlayTitle: 'Genuine Play Requirement',
+    genuinePlayDesc:
+      'Bets placed to participate in this promotion and to meet the wagering requirement must involve <strong>real and genuine risk.</strong>',
+
+    genuine1: 'Cover all or most possible outcomes of the same event (hedging or arbitrage)',
+    genuine2: 'Are placed in coordination with other users or related accounts',
+    genuine3: 'Form part of betting strategies designed to minimize risk or guarantee profit',
+
+    withdrawalsTitle: 'Withdrawals',
+    withdrawal1:
+      'Withdrawals will only be enabled once all wagering requirements have been fulfilled and full account verification (KYC) has been completed.',
+    withdrawal2: 'Betski reserves the right to request additional documentation before processing any withdrawal.',
+    withdrawal3:
+      'Betski may <strong>temporarily withhold balances and withdrawal requests</strong> while conducting security checks or investigations.',
+
+    fraudTitle: 'Fraud and Abuse',
+    fraud1: 'Opening multiple accounts',
+    fraud2: 'Using more than one account per person, IP address, device, or payment method',
+    fraud3: 'Coordinating bets with third parties to secure guaranteed winnings',
+    fraud4: 'Using VPNs, proxies, or automated systems',
+
+    fraudNote: 'If fraud, abuse, or attempted manipulation is detected, Betski may, without prior notice:',
+
+    fraudAction1: 'Cancel the Free Bet and any winnings derived from it',
+    fraudAction2: 'Close the related accounts',
+    fraudAction3: 'Withhold funds pending withdrawal',
+
+    liabilityTitle: 'Limitation of Liability',
+    liabilityDesc:
+      'Betski shall not be responsible for technical failures, system interruptions, or event cancellations.',
+
+    betskiRightsTitle: 'Betski’s Rights',
+    betskiRightsDesc1:
+      'Betski reserves the right to modify, suspend, or cancel this promotion at any time for regulatory, technical, or commercial reasons.',
+    betskiRightsDesc2:
+      'In the event of typographical, technical, or human errors, Betski may correct such errors without assuming additional liability.',
+
+    finalInterpretationTitle: 'Final Interpretation',
+    finalInterpretationDesc:
+      'In the event of any dispute or ambiguity regarding the interpretation of these Terms & Conditions, <strong>Betski’s decision shall be final and binding.</strong>',
+  },
 };
 
 export default en;

@@ -21,7 +21,7 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
     isFeaturedSportEventLoading: isSportEventLoading,
     allSports,
   } = useSelector((state) => state.sportsbook.sport || {});
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const gridView = useSelector((state) => state.sportsbook.setting.gridView);
   const [uniqueMarkets, setUniqueMarkets] = useState([{ value: null, title: 'All' }]);
 
@@ -58,7 +58,7 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
       .map((ev) => {
         if (!ev?.Tournaments || ev.Tournaments.length === 0) return ev;
 
-        const visibleTournaments = ev.Tournaments.filter((t) => !t?.isDisabled);
+        const visibleTournaments = ev.Tournaments.filter((tournament) => !tournament?.isDisabled);
         return { ...ev, Tournaments: visibleTournaments };
       })
       .filter((ev) => ev?.Tournaments && ev.Tournaments.length > 0);
@@ -148,7 +148,7 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
                   />
                 ))
               ) : (
-                <DataNotFound label="No Matches Found" />
+                <DataNotFound label={t('noMatchesFound')} />
               )}
             </Box>
           </Box>

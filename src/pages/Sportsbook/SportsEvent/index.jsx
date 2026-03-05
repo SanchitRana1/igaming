@@ -211,12 +211,12 @@ const SportEvent = () => {
                 />
               ))
             ) : (
-              <DataNotFound label="No Matches Found" />
+              <DataNotFound label={t('noMatchesFound')} />
             )}
           </Box>
         ),
       })),
-    [filterList, filteredEvents, isSportEventLoading, sportId, handleTournaments]
+    [filterList, filteredEvents, isSportEventLoading, sportId, handleTournaments, t]
   );
 
   const breadcrumbItems = useMemo(() => {

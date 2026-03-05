@@ -28,7 +28,7 @@ const Notifications = () => {
   //   const notiArray = (notificationData?.data || []).map((raw, index) =>
   //   normalizeNotification(raw, index)
   // );
-  const notiArray = useMemo(() => (notificationData?.data || []).map(normalizeNotification), [notificationData]);
+  const notiArray = useMemo(() => (notificationData?.data || []).map(normalizeNotification), [notificationData?.data]);
   dayjs.extend(localizedFormat);
   dayjs.extend(utc);
   dayjs.extend(timezone);

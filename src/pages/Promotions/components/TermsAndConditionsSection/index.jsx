@@ -4,7 +4,7 @@ import FAQWrapper from './style';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import CustomHeading from '../../../../components/Common_UI/CustomHeading/CustomHeading';
 
-const TermsAndConditionsSection = ({ headingText, termsData = [] }) => {
+const TermsAndConditionsSection = ({ headingText, termsData = [], noMargin }) => {
   const [expandedPanels, setExpandedPanels] = useState({}); // Store multiple expanded states
 
   const handleAccordionChange = (panelId) => {
@@ -15,7 +15,7 @@ const TermsAndConditionsSection = ({ headingText, termsData = [] }) => {
   };
 
   return (
-    <FAQWrapper className="faq-wrapper">
+    <FAQWrapper className="faq-wrapper" noMargin={noMargin}>
       <Box className="faq-section">
         <Box className="faq-wrap">
           {headingText && <CustomHeading headingText={headingText} />}
