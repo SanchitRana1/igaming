@@ -94,6 +94,8 @@ const AccordionWrapper = styled(Accordion)(({ theme }) => ({
   '.accordion-body': {
     borderTop: `1px solid ${theme.palette.policeBlue.main}`,
     padding: theme.spacing(0.75),
+    overflow: 'hidden',
+    minWidth: 0,
   },
 
   '&.Mui-expanded': {
