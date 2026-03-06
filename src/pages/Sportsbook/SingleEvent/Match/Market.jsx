@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import MarketAccordian from './MarketAccordian';
 import Outcomes from './Outcomes';
 import { checkIs2Column, formatMarket, formatMarketName, getParsedJson } from '../../../../helpers/sportsBookHelper';
@@ -21,6 +21,8 @@ const Market = ({
   isCbOddsLoading,
   availableSelectionMap,
 }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const formattedMarkets = formatMarket(market);
 
   return formattedMarkets.map((mrkt, index) => {
@@ -50,9 +52,8 @@ const Market = ({
           mb={1}
           sx={{
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
+            flexDirection: isMobile ? 'column' : 'row',
+            alignItems: isMobile ? 'flex-start' : 'center',
             backgroundColor: 'rgba(255,255,255,0.05)',
             borderRadius: '8px',
             p: 1.2,
@@ -61,14 +62,14 @@ const Market = ({
             minWidth: 0,
           }}
         >
-          {/* Left Column - Market Name */}
+          {/* Market Name Row */}
           <Box
             sx={{
-              flex: '1 1 auto',
-              minWidth: 0,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'flex-start',
+              minWidth: 0,
+              ...(!isMobile && { flex: 1 }),
             }}
           >
             <Typography
@@ -79,22 +80,19 @@ const Market = ({
                 color: '#fff',
                 wordBreak: 'break-word',
                 overflowWrap: 'break-word',
+                ...(!isMobile && {
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }),
               }}
             >
               {playerMarketName?.toLowerCase().replace(/\b\w/g, (char) => char?.toUpperCase())}
             </Typography>
           </Box>
 
-          {/* Right Column - Outcomes */}
-          <Box
-            sx={{
-              flex: '0 0 auto',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'flex-end',
-              minWidth: 0,
-            }}
-          >
+          {/* Outcomes Row - Full Width */}
+          <Box sx={{ width: isMobile ? '100%' : '50%', flexShrink: 0 }}>
             <Outcomes
               isMarketActive={mrkt?.status === 'active'}
               market={mrkt}
@@ -112,6 +110,7 @@ const Market = ({
               sameGameSelections={sameGameSelections}
               onSameGameToggle={onSameGameToggle}
               isCbOddsLoading={isCbOddsLoading}
+              isPlayerProp
             />
           </Box>
         </Box>
