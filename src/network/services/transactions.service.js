@@ -77,7 +77,7 @@ export const getDepositTipService = (payload) =>
 export const getwithdrawFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.post,
-    'monetixPayoutRequest',
+    'payment/monetixPayoutRequest',
     { amount: payload?.amount, currencyCode: payload?.currencyCode, cardPan: payload?.cardPan },
     {
       server: microServices.SERVICE_URL_1,
