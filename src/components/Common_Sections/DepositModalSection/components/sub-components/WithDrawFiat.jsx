@@ -7,7 +7,7 @@ import CurrencyDropdown from '../child-components/CurrencyDropdown';
 import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
-import { depositFiatvalidationSchema } from '../../schema';
+import { withdrawFiatValidationSchema } from '../../schema';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import useFiatWithdraw from '../../hooks/useFiatWithdraw ';
@@ -45,13 +45,14 @@ const WithDrawFiat = () => {
     currency: selectedCurrency || '',
     method: selectedSolutionId || '',
     amount: '',
+    cardPan: '',
   };
 
   const handleSubmit = (values) => {
     const payload = {
       currencyCode: values.currency,
       amount: values.amount,
-      solutionId: selectedSolutionId,
+      cardPan: values.cardPan,
     };
     handleFiatDeposit(payload);
   };
@@ -76,7 +77,7 @@ const WithDrawFiat = () => {
           <Formik
             initialValues={initialValues}
             enableReinitialize
-            validationSchema={depositFiatvalidationSchema(t)}
+            validationSchema={withdrawFiatValidationSchema(t)}
             onSubmit={handleSubmit}
           >
             {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
@@ -117,16 +118,28 @@ const WithDrawFiat = () => {
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
                       {selectedSolutionId ? (
-                        <CustomTextField
-                          name="amount"
-                          inputType="textField"
-                          inputLabel={t('Amount')}
-                          placeholder={t('EnterValue')}
-                          value={values.amount}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          required
-                        />
+                        <>
+                          <CustomTextField
+                            name="cardPan"
+                            inputType="textField"
+                            inputLabel={t('CardNumber')}
+                            placeholder={t('EnterCardNumber')}
+                            value={values.cardPan}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            required
+                          />
+                          <CustomTextField
+                            name="amount"
+                            inputType="textField"
+                            inputLabel={t('Amount')}
+                            placeholder={t('EnterValue')}
+                            value={values.amount}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            required
+                          />
+                        </>
                       ) : (
                         <>
                           <Typography component="label" className="label-text">
