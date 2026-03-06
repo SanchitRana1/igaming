@@ -16,7 +16,7 @@ const PlaceBetBtn = () => {
   const loading = useSelector((state) => state.sportsbook.betslip.loading);
   const { isLoggedIn } = useAuthHooks();
   const bets = useSelector((state) => state.sportsbook.betslip.bets);
-  const activeWallet = useSelector((state) => state.user.activeWallet);
+  // const activeWallet = useSelector((state) => state.user.activeWallet);
   const isCombo = useSelector((state) => state.sportsbook.betslip.isCombo);
   const hasSameMatchBetsError = useSelector((state) => state.sportsbook.betslip.hasSameMatchBetsError);
   const hasSgmMixError = useSelector((state) => {
@@ -32,10 +32,10 @@ const PlaceBetBtn = () => {
       dispatch(setOpenAuthPopup(true));
       return;
     }
-    if (activeWallet?.Currency?.code === 'FREE_BET' && activeWallet?.isActive === false) {
-      openErrorToaster({ message: t('freeBetActivationRequired') });
-      return;
-    }
+    // if (activeWallet?.Currency?.code === 'FREE_BET' && activeWallet?.isActive === false) {
+    //   openErrorToaster({ message: t('freeBetActivationRequired') });
+    //   return;
+    // }
 
     if (isCombo && hasSameMatchBetsError) {
       openErrorToaster({ message: t('betDetails.multiBetSameMatchError') });
