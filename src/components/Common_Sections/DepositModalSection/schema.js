@@ -34,6 +34,14 @@ export const depositFiatvalidationSchema = (t) =>
     amount: yup.number().required(t('amountIsRequired')).min(1, t('amountMustBeGreaterThan0')),
   });
 
+export const withdrawFiatValidationSchema = (t) =>
+  yup.object().shape({
+    currency: yup.string().required(t('currencyIsRequired')),
+    method: yup.string().required(t('depositMethodIsRequired')),
+    amount: yup.number().required(t('amountIsRequired')).min(1, t('amountMustBeGreaterThan0')),
+    cardPan: yup.string().required(t('cardNumberIsRequired')),
+  });
+
 export const depositValidationSchema = (t) =>
   yup.object().shape({
     currencyCode: yup.string().required(() => t('isRequired', { name: t('cryptoCurrencyCode') })),

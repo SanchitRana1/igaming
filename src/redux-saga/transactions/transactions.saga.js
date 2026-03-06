@@ -195,19 +195,16 @@ function* getWithdrawalAmountConvetedWorker(action) {
 function* withDrawFiatWorker(action) {
   try {
     const data = yield getwithdrawFiatService(action?.payload);
-    if (data?.payout_url) {
+    if (data && !data?.errors) {
       yield put(
         withDrawFiatSuccess({
           data,
         })
       );
-    }
-    if (data?.errors) {
-      // removeAuthToken();
+    } else {
       yield put(withDrawFiatFailure());
     }
   } catch (error) {
-    // removeAuthToken();
     yield put(withDrawFiatFailure());
     openErrorToaster({ message: error?.message });
   }

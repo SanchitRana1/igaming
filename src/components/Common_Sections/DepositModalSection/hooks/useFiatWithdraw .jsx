@@ -119,7 +119,7 @@ const useFiatWithdraw = () => {
           name: 'Bank Transfer',
           logo: bankingTransferIcon,
           supported_currencies: [usdCurrency],
-          redirectUrl: 'https://wa.me/+50764260908',
+          redirectUrl: 'https://wa.me/+50769759655',
         };
         // If backend didn't include it, append so UI shows the option
         if (!filtered.find((s) => s.id === bankTransferOption.id)) filtered.push(bankTransferOption);
