@@ -36,6 +36,7 @@ const Outcomes = ({
   isCbOddsLoading,
   availableSelectionMap,
   hasWinningMargin,
+  isPlayerProp,
 }) => {
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const teamName = teams || [];
@@ -289,7 +290,7 @@ const Outcomes = ({
     <OddsButtonWrapper className="odds-button-wrapper">
       <Box
         className={`odds-btn-grid-box ${is2Column ? 'column-2' : 'column-3'}`}
-        style={isMobile && !gridView ? { display: 'block' } : null}
+        style={isMobile && !gridView && !isPlayerProp ? { display: 'block' } : null}
       >
         {/* Grid headers */}
         {gridView &&
