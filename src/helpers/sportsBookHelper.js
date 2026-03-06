@@ -968,16 +968,16 @@ export const updateSingleMatchMarket = (
 };
 // sportsbook for specific user in production
 
-export const isSportsbookEnabledForUser = () => true;
-// environment, userData, allowedUsername
-// const env = (environment || '').toLowerCase();
-// const username = (userData?.username || userData?.userName || '').trim().toLowerCase();
-// const allow = (allowedUsername || '').trim().toLowerCase();
+export const isSportsbookEnabledForUser = (environment, userData, allowedUsername) => {
+  const env = (environment || '').toLowerCase();
+  const username = (userData?.username || userData?.userName || '').trim().toLowerCase();
+  const allow = (allowedUsername || '').trim().toLowerCase();
 
-// if (!env || env !== 'production') return true;
-// if (!allow || !username) return false;
+  if (!env || env !== 'production') return true;
+  if (!allow || !username) return false;
 
-// return username === allow;
+  return username === allow;
+};
 
 export const isAllOutcomesLocked = (outcomes) => {
   let active = false;
