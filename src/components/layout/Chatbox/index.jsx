@@ -82,7 +82,7 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
             buttonType="textButton"
             startIcon={<BetIcon />}
             endIcon={bets?.length > 0 && <Badge badgeContent={bets?.length} />}
-            buttonContent={t('betSlip')}
+            buttonContent={selectedItem?.title || t('betSlip')}
             menuItems={menuItems}
             selectedItem={selectedItem}
             setSelectedItem={setSelectedItem}

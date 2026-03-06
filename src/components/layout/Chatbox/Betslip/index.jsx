@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { Box, Divider } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -60,20 +60,20 @@ const Betslip = ({ selectedTab }) => {
     }
   }, [isLoggedIn, dispatch, tabValue]);
 
+  const prevSelectedTabRef = useRef(selectedTab);
   useEffect(() => {
-    if (!reuseClicked) {
-      if (selectedTab === 'betSlip') {
-        dispatch(setTabValue(0));
-      } else if (selectedTab === 'myBets') {
+    if (prevSelectedTabRef.current !== selectedTab) {
+      if (selectedTab === 'myBets') {
         dispatch(setTabValue(2));
+      } else if (selectedTab === 'betSlip') {
+        dispatch(setTabValue(isCombo ? 1 : 0));
       }
+      prevSelectedTabRef.current = selectedTab;
     }
-
-    // if we switched into recent-bets view, reset reuseClicked so Reuse button can reappear
     if (usingRecent && reuseClicked) {
       dispatch({ type: 'betslip/setReuseClicked', payload: false });
     }
-  }, [selectedTab, dispatch, usingRecent, reuseClicked, tabValue, isCombo]);
+  }, [selectedTab, dispatch, isCombo, usingRecent, reuseClicked]);
 
   return (
     <>
