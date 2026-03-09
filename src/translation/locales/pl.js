@@ -466,6 +466,12 @@ const pl = {
   buyCrypto: 'Kup krypto',
   tip: 'Napiwek',
   comingSoon: 'Wkrótce',
+  Decimal: 'Dziesiętny',
+  American: 'Amerykański',
+  Fractional: 'Ułamkowy',
+  SportsBook: 'Zakłady Sportowe',
+  Bonus: 'Bonus',
+  BonusWagering: 'Obrót Bonusem',
   wager: 'Stawka',
   step01: 'Krok 01',
   step02: 'Krok 02',
@@ -1000,7 +1006,7 @@ const pl = {
   referralLink: 'Link polecający',
 
   // Side Navigation (New Keys Only)
-  betskiToken: 'Token Betski',
+  betskiToken: 'Żeton Betskiego',
   xpLeaderboard: 'Tabela liderów XP',
   monthlyRace: 'Miesięczny wyścig',
   recentlyplayed: 'Ostatnio grane',
@@ -1303,6 +1309,10 @@ const pl = {
     finalInterpretationTitle: 'Final Interpretation',
     finalInterpretationDesc:
       'In the event of any dispute or ambiguity regarding the interpretation of these Terms & Conditions, <strong>Betski’s decision shall be final and binding.</strong>',
+  },
+
+  COMMON: {
+    ERROR: 'Coś poszło nie tak, spróbuj ponownie później',
   },
 };
 

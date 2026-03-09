@@ -47,9 +47,16 @@ const DepositDetails = ({
   handleFilterClear,
   isClearDisabled,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
+  const getLocalizedValue = (value, language) => {
+    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+      return value[language] || value.en || value;
+    }
+    return value;
+  };
 
   const getTitleByType = (bonusType) => {
     switch (bonusType?.toLowerCase()) {
@@ -146,8 +153,9 @@ const DepositDetails = ({
                       type.value === 'casino'
                         ? transaction?.gameName?.en
                         : type.value === 'bonuswagering'
-                          ? transaction?.status
-                          : BET_STANDARD_SETTLEMENT_CODES[transaction?.status] || transaction?.status
+                          ? getLocalizedValue(transaction?.status, i18n.language)
+                          : BET_STANDARD_SETTLEMENT_CODES[transaction?.status] ||
+                            getLocalizedValue(transaction?.status, i18n.language)
                     )}
                     secondary={
                       <>

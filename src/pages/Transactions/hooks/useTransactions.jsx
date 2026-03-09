@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import utc from 'dayjs/plugin/utc';
@@ -19,6 +20,7 @@ dayjs.extend(localizedFormat);
 dayjs.extend(utc);
 dayjs.extend(timezone);
 const useTransactions = (activeTab, setActiveTab, page, setPage) => {
+  const { t } = useTranslation();
   const { userData } = useSelector((state) => state.profile);
   const { loginData } = useSelector((state) => state.auth);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
@@ -27,14 +29,14 @@ const useTransactions = (activeTab, setActiveTab, page, setPage) => {
 
   const linkTabs = useMemo(
     () => [
-      { label: 'Deposit', value: 3 },
-      { label: 'Withdraw', value: 4 },
-      ...(sportsEnabled ? [{ label: 'SportsBook', value: 0 }] : []),
-      { label: 'Casino', value: 'casino' },
-      { label: 'Bonus', value: 23 },
-      { label: 'Bonus Wagering', value: 'bonuswagering' },
+      { label: t('deposit'), value: 3 },
+      { label: t('withdraw'), value: 4 },
+      ...(sportsEnabled ? [{ label: t('SportsBook'), value: 0 }] : []),
+      { label: t('casino'), value: 'casino' },
+      { label: t('Bonus'), value: 23 },
+      { label: t('BonusWagering'), value: 'bonuswagering' },
     ],
-    [sportsEnabled]
+    [sportsEnabled, t]
   );
 
   const initialStartDate = useMemo(() => dayjs().subtract(7, 'day').startOf('day').toDate(), []);

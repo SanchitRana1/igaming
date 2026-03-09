@@ -122,7 +122,7 @@ const LandingBannerSection = (props) => {
               {/* Sports Card */}
               {/* // commented_sports */}
               {!sportsEnabled ? (
-                <Tooltip title="Coming Soon" arrow open={comingOpen} onClose={() => setComingOpen(false)}>
+                <Tooltip title={t('comingSoon')} arrow open={comingOpen} onClose={() => setComingOpen(false)}>
                   <span
                     role="button"
                     tabIndex={0}
