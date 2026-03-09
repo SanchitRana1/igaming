@@ -1156,6 +1156,8 @@ const es = {
   // WithdrawFiat Modal
   WithdrawMethod: 'Método de retiro',
   ContinueToWithdraw: 'Continuar para retirar',
+  crypto: 'cripto',
+  fiat: 'MÉTODOS ALTERNATIVOS',
 
   // Tip Modal
   Username: 'Nombre de usuario',

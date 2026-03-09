@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
@@ -13,8 +13,9 @@ import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import useFiatWithdraw from '../../hooks/useFiatWithdraw ';
 import Verification from './Verification';
 
-const WithDrawFiat = () => {
+const WithDrawFiat = ({ handleClose }) => {
   const { t } = useTranslation();
+  const hasSubmitted = useRef(false);
   const {
     currencyOptions,
     selectedCurrency,
@@ -38,6 +39,13 @@ const WithDrawFiat = () => {
   const { isProfileComplete, emailVerified } = userData || {};
 
   useEffect(() => {
+    if (hasSubmitted.current && !isWithDrawFiatLoading) {
+      hasSubmitted.current = false;
+      handleClose?.();
+    }
+  }, [isWithDrawFiatLoading, handleClose]);
+
+  useEffect(() => {
     dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD', type: 'withdraw' }));
   }, [dispatch, selectedCurrency]);
 
@@ -54,6 +62,7 @@ const WithDrawFiat = () => {
       amount: values.amount,
       cardPan: values.cardPan,
     };
+    hasSubmitted.current = true;
     handleFiatDeposit(payload);
   };
 

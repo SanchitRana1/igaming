@@ -1144,7 +1144,8 @@ const en = {
   // WithdrawFiat Modal
   WithdrawMethod: 'Withdraw Method',
   ContinueToWithdraw: 'Continue to Withdraw',
-
+  crypto: 'Crypto',
+  fiat: '$-Fiat',
   // Tip Modal
   Username: 'Username',
   EnterUsername: 'Enter Username',
