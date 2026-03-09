@@ -18,12 +18,14 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
   const { t } = useTranslation();
   const reuseClicked = useSelector((state) => state.sportsbook.betslip.reuseClicked);
 
-  const freeBetRestrictionMessage = useMemo(() => {
-    if (activeWallet?.Currency?.code === 'FREE_BET' && activeWallet?.isActive === false) {
-      return t('freeBetActivationRequired');
-    }
-    return '';
-  }, [activeWallet, t]);
+  const freeBetRestrictionMessage = useMemo(
+    () =>
+      // if (activeWallet?.Currency?.code === 'FREE_BET' && activeWallet?.isActive === false) {
+      //   return t('freeBetActivationRequired');
+      // }
+      '',
+    [activeWallet, t]
+  );
 
   useEffect(() => {
     // setInputValue(bet?.stake ?? '');

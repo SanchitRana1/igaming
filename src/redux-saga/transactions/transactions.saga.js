@@ -201,12 +201,13 @@ function* withDrawFiatWorker(action) {
           data,
         })
       );
+      openSuccessToaster({ message: data?.message || translateLanguage('Withdrawrequestedsuccessfully') });
     } else {
       yield put(withDrawFiatFailure());
     }
   } catch (error) {
     yield put(withDrawFiatFailure());
-    openErrorToaster({ message: error?.message });
+    openErrorToaster({ message: error?.message || translateLanguage('Widhrawrequestfailed') });
   }
 }
 function* depositFiatWorker(action) {
@@ -220,6 +221,7 @@ function* depositFiatWorker(action) {
             data,
           })
         );
+        openSuccessToaster({ message: data?.message || translateLanguage('depositrequestedsuccessfully') });
       }
     }
     if (data?.errors) {
@@ -396,10 +398,11 @@ function* withdrawalRequestWorker(action) {
   try {
     const result = yield getWithdrawRequest(action?.payload?.data);
     yield put(withdrawalRequestSuccess(result));
-    openSuccessToaster({ message: translateLanguage('Withdrawrequestedsuccessfully') });
     action?.payload?.handleClose();
+    openSuccessToaster({ message: translateLanguage('Withdrawrequestedsuccessfully') });
   } catch (error) {
     yield put(withdrawalRequestFailure(error));
+    action?.payload?.handleClose?.();
     openErrorToaster({ message: error?.message ?? translateLanguage('Widhrawrequestfailed') });
   }
 }
