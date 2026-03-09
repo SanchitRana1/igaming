@@ -95,7 +95,7 @@ const CustomGameCard = ({
 
   if (isComingSoon) {
     return (
-      <Tooltip title="Coming Soon" arrow placement="top">
+      <Tooltip title={t('comingSoon')} arrow placement="top">
         {cardContent}
       </Tooltip>
     );

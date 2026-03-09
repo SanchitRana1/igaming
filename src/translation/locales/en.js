@@ -468,6 +468,12 @@ const en = {
   buyCrypto: 'Buy Crypto',
   tip: 'Tip',
   comingSoon: 'Coming Soon',
+  Decimal: 'Decimal',
+  American: 'American',
+  Fractional: 'Fractional',
+  SportsBook: 'SportsBook',
+  Bonus: 'Bonus',
+  BonusWagering: 'Bonus Wagering',
   wager: 'Wager',
   step01: 'Step 01',
   step02: 'Step 02',
@@ -1299,6 +1305,10 @@ const en = {
     finalInterpretationTitle: 'Final Interpretation',
     finalInterpretationDesc:
       'In the event of any dispute or ambiguity regarding the interpretation of these Terms & Conditions, <strong>Betski’s decision shall be final and binding.</strong>',
+  },
+
+  COMMON: {
+    ERROR: 'Something went wrong please try later',
   },
 };
 
