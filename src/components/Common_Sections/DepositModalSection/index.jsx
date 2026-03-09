@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import DepositModalWrapper from './style';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomTabs from '../../Common_UI/CustomTabs/CustomTabs';
@@ -8,14 +9,15 @@ import FiatTabContent from './components/FiatTabContent';
 import TipTabContent from './components/TipTabContent';
 import TabDisabled from './components/TabDisabled';
 
-const tabs = [
-  { value: 0, label: 'Crypto' },
-  { value: 1, label: '$ - Fiat' },
-  { value: 2, label: 'Tip' },
-];
-
 const DepositModal = ({ open, onClose }) => {
   const { userData } = useSelector((state) => state?.profile);
+  const { t } = useTranslation();
+
+  const tabs = [
+    { value: 0, label: t('crypto') },
+    { value: 1, label: t('fiat') },
+    { value: 2, label: t('tip') },
+  ];
   const tabPanels = [
     {
       value: 0,

@@ -31,7 +31,6 @@ const Tip = ({ handleClose }) => {
   // on sending tip
   const handleTip = async (values, helpers) => {
     formikHelpersRef.current = helpers;
-    console.log({ userWallets, currency: values?.currency });
     const selectedWallet = userWallets?.find((wallet) => wallet?.Currency?.code === values?.currency);
     if (!selectedWallet) return;
     const currencyId = selectedWallet.Currency.id;
@@ -54,8 +53,9 @@ const Tip = ({ handleClose }) => {
         setFieldTouched('amount', false);
       }
       setHasSubmitted(false);
+      handleClose?.();
     }
-  }, [isDepositTipLoading, hasSubmitted]);
+  }, [isDepositTipLoading, hasSubmitted, handleClose]);
   return (
     <CommonStyleWrapper className="common-style-wrapper">
       <TipWrapper className="tip-wrapper">

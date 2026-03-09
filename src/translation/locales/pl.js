@@ -1149,6 +1149,8 @@ const pl = {
   // WithdrawFiat Modal
   WithdrawMethod: 'Metoda wypłaty',
   ContinueToWithdraw: 'Przejdź do wypłaty',
+  crypto: 'krypto',
+  fiat: 'METODY ALTERNATYWNE',
 
   // Tip Modal
   Username: 'Nazwa użytkownika',
