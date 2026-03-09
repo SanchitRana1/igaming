@@ -17,19 +17,19 @@ const tabs = [
     label: 'Withdraw',
   },
 ];
-const FiatTabContent = ({ restrictions }) => {
+const FiatTabContent = ({ handleClose, restrictions }) => {
   const tabPanels = useMemo(
     () => [
       {
         value: 0,
-        content: restrictions?.deposit ? <TabDisabled /> : <DepositFiat />,
+        content: restrictions?.deposit ? <TabDisabled /> : <DepositFiat handleClose={handleClose} />,
       },
       {
         value: 1,
-        content: restrictions?.withdraw ? <TabDisabled /> : <WithDrawFiat />,
+        content: restrictions?.withdraw ? <TabDisabled /> : <WithDrawFiat handleClose={handleClose} />,
       },
     ],
-    [restrictions?.deposit, restrictions?.withdraw]
+    [restrictions?.deposit, restrictions?.withdraw, handleClose]
   );
 
   const { userData } = useSelector((state) => state.profile);
