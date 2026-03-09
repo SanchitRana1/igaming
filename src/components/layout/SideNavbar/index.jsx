@@ -250,7 +250,7 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                       <img src={sideNavBarContent.coinImg} alt="Icon" />
                     </Box>
                   ) : (
-                    <CustomTooltip placement="right" title={t('betskiCoin')}>
+                    <CustomTooltip placement="right" title={t('betskiToken')}>
                       <Box className="img-box">
                         <img src={sideNavBarContent.coinImg} alt="Icon" />
                       </Box>
@@ -261,8 +261,20 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                     <Typography variant="h5" className="title-text">
                       {t('betskiToken')}
                     </Typography>
-                    <Typography variant="h6" className="subtitle-text">
-                      Coming Soon{' '}
+                    <Typography
+                      variant="h6"
+                      className="subtitle-text"
+                      sx={{
+                        whiteSpace: 'normal !important',
+                        wordWrap: 'break-word !important',
+                        overflowWrap: 'break-word !important',
+                        wordBreak: 'break-word !important',
+                        textAlign: 'center !important',
+                        width: '100%',
+                      }}
+                    >
+                      {/* Coming Soon{' '} */}
+                      {t('comingSoon')}
                       {/* <Typography component="span" className={classNameCoinValue}>
                         {coinValue}%
                       </Typography> */}

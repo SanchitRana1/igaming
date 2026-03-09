@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   getFormattedOutcomes,
   // isAllOutcomesLocked
@@ -35,6 +36,7 @@ const MarketAccordian = ({
   isCbOddsLoading,
   availableSelectionMap,
 }) => {
+  const { t } = useTranslation();
   // const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
   const formattedOutcomes = getFormattedOutcomes(market.outcome, is2Column, true, specifier);
   const panelId = `panel_SportsbookMarkets_${index}`;
@@ -87,7 +89,7 @@ const MarketAccordian = ({
                     setGridView(true);
                   }}
                 >
-                  Table
+                  {t('table')}
                 </CustomButton>
                 <CustomButton
                   buttonType="textButton"
@@ -97,7 +99,7 @@ const MarketAccordian = ({
                     setGridView(false);
                   }}
                 >
-                  All
+                  {t('all')}
                 </CustomButton>
                 <ChevronDownIcon />
               </>
@@ -111,7 +113,7 @@ const MarketAccordian = ({
                     setSliderView(true);
                   }}
                 >
-                  Slider
+                  {t('slider')}
                 </CustomButton>
 
                 <CustomButton
@@ -121,7 +123,7 @@ const MarketAccordian = ({
                     setSliderView(false);
                   }}
                 >
-                  All
+                  {t('all')}
                 </CustomButton>
                 <ChevronDownIcon />
               </>
@@ -135,7 +137,7 @@ const MarketAccordian = ({
                     setSelectView(true);
                   }}
                 >
-                  Select
+                  {t('select')}
                 </CustomButton>
                 <CustomButton
                   buttonType="textButton"
@@ -144,7 +146,7 @@ const MarketAccordian = ({
                     setSelectView(false);
                   }}
                 >
-                  All
+                  {t('all')}
                 </CustomButton>
                 <ChevronDownIcon />
               </>
