@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
@@ -19,8 +19,9 @@ const currencyPayloadMap = {
   PAB: 'USD',
 };
 
-const DepositFiat = () => {
+const DepositFiat = ({ handleClose }) => {
   const { t } = useTranslation();
+  const hasSubmitted = useRef(false);
   const {
     currencyOptions,
     selectedCurrency,
@@ -35,6 +36,13 @@ const DepositFiat = () => {
     bonusType,
     setBonusType,
   } = useFiatDeposit();
+
+  useEffect(() => {
+    if (hasSubmitted.current && !isDepositFiatLoading) {
+      hasSubmitted.current = false;
+      handleClose?.();
+    }
+  }, [isDepositFiatLoading, handleClose]);
 
   // Only show these two currencies in the deposit currency dropdown
   const visibleCurrencyOptions = (currencyOptions || []).filter((cur) => ['USD', 'PAB'].includes(cur.value));
@@ -64,6 +72,7 @@ const DepositFiat = () => {
       solutionId: selectedSolutionId,
       bonusType,
     };
+    hasSubmitted.current = true;
     handleFiatDeposit(payload);
   };
 
