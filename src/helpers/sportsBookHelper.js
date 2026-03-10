@@ -283,13 +283,16 @@ export const formatMarketName = (marketName = '', parsedMarketSpecifier = null, 
     return '';
   }
   if (tempMarketName.includes('competitor')) {
+    const homeTeam = teams?.find((t) => t.type === 'home');
+    const awayTeam = teams?.find((t) => t.type === 'away');
+
     tempMarketName = tempMarketName.replaceAll(
       '{$competitor1}',
-      teams?.[0]?.team?.teamName?.[i18next.language] || teams?.[0]?.team?.teamName?.en || '1'
+      homeTeam?.team?.teamName?.[i18next.language] || homeTeam?.team?.teamName?.en || '1'
     );
     tempMarketName = tempMarketName.replaceAll(
       '{$competitor2}',
-      teams?.[1]?.team?.teamName?.[i18next.language] || teams?.[1]?.team?.teamName?.en || '2'
+      awayTeam?.team?.teamName?.[i18next.language] || awayTeam?.team?.teamName?.en || '2'
     );
   }
   const marketSpecifier = getParsedJson(parsedMarketSpecifier) || null;

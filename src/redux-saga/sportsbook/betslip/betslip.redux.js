@@ -11,6 +11,7 @@ import {
   hasSameMatchBets,
 } from '../../../helpers/sportsbook-redux-saga-helper';
 import isBetEqual from '../../../helpers/isBetEqual';
+import { fetchUserSuccess } from '../../profile/profile.redux';
 
 const initialState = {
   loading: false,
@@ -30,7 +31,7 @@ const initialState = {
   betPlacedSuccess: false,
   openBetslip: false,
   limits: {
-    maxBet: 1000,
+    maxBet: 2000,
     minBet: 0,
     maxWin: 10000,
     minOdd: 0,
@@ -456,6 +457,15 @@ const betslipSlice = createSlice({
     clearBetPlacedSuccess: (state, action) => {
       state.betPlacedSuccess = action.payload;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(fetchUserSuccess, (state, action) => {
+      // When user data is loaded, apply the user's maximum bet limit if it exists
+      const maximumBetLimit = action.payload?.maximumBetLimit;
+      if (maximumBetLimit) {
+        state.limits.maxBet = maximumBetLimit;
+      }
+    });
   },
 });
 
