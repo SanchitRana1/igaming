@@ -88,7 +88,14 @@ const PromoBannerSection = ({ cardContent = [] }) => {
                               onClick={() => handleBannerClick(card.redirectUrl)}
                               style={{ cursor: card.redirectUrl ? 'pointer' : 'default' }}
                             >
-                              <img src={card.bannerImg} alt={card.titleText || 'Promo Banner'} />
+                              <img
+                                src={card.bannerImg}
+                                alt={card.titleText || 'Promo Banner'}
+                                onError={(e) => {
+                                  const fallback = card.bannerImg.replace(/-[a-z]{2}(\.[\w]+)$/, '-en$1');
+                                  if (fallback !== e.target.src) e.target.src = fallback;
+                                }}
+                              />
                             </Box>
                           )}
                         </Box>

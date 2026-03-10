@@ -1,7 +1,9 @@
+import { getLocalizedImageSrc } from '@helpers/helper';
+
 const imgPath = '/assets/images/stock-images/';
 
 const environment = import.meta.env.VITE_APP_ENVIRONMENT;
-// lang
+
 const promoBannerTextContent = () => ({
   casinoPromoBannerContent: {
     cardContent: [
@@ -17,11 +19,11 @@ const promoBannerTextContent = () => ({
       // },
       {
         // bannerImg: `${imgPath}new-casino-promo-banner-img-001-${lang}.webp`,
-        bannerImg: `${imgPath}new-casino-promo-banner-img-001.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-001.webp`),
         redirectUrl: environment === 'production' ? 'view-all/73' : 'view-all/56',
       },
       {
-        bannerImg: `${imgPath}new-casino-sports-promo-banner-img-001.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-sports-promo-banner-img-001.webp`),
         redirectUrl: '/affiliate',
       },
       {
@@ -33,7 +35,7 @@ const promoBannerTextContent = () => ({
         // cardContentImg: `${imgPath}promo-casino-img-01.webp`,
         // bannerImg: `${imgPath}casino-promo-banner-img-04.webp`,
         // bannerImg: `${imgPath}new-casino-promo-banner-img-002-${lang}.webp`,
-        bannerImg: `${imgPath}new-casino-promo-banner-img-002.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-002.webp`),
         redirectUrl: '/leaderboard',
       },
       // {
@@ -49,17 +51,17 @@ const promoBannerTextContent = () => ({
       // },
       {
         // bannerImg: `${imgPath}new-casino-promo-banner-img-004-${lang}.webp`,
-        bannerImg: `${imgPath}new-casino-promo-banner-img-004.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-004.webp`),
         redirectUrl: '/vip',
       },
       {
         // bannerImg: `${imgPath}new-casino-promo-banner-img-005-${lang}.webp`,
-        bannerImg: `${imgPath}new-casino-promo-banner-img-005.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-005.webp`),
         redirectUrl: '/promotions/transfer-promotion',
       },
       {
         // bannerImg: `${imgPath}new-casino-promo-banner-img-006-${lang}.webp`,
-        bannerImg: `${imgPath}new-casino-promo-banner-img-006.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-006.webp`),
         redirectUrl: '/vip',
       },
     ],
@@ -75,7 +77,7 @@ const promoBannerTextContent = () => ({
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-sportsbook-img-01.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-01.webp`,
-        bannerImg: `${imgPath}new-casino-sports-promo-banner-img-001.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-sports-promo-banner-img-001.webp`),
         redirectUrl: '/affiliate',
       },
       {
@@ -86,7 +88,7 @@ const promoBannerTextContent = () => ({
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-sportsbook-img-02.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-02.webp`,
-        bannerImg: `${imgPath}new-sports-promo-banner-2.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-2.webp`),
         redirectUrl: '/promotions/vip-milestone',
       },
       {
@@ -98,7 +100,7 @@ const promoBannerTextContent = () => ({
         // cardContentImg: `${imgPath}promo-sportsbook-img-03.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-03.webp`,
         // bannerImg: `${imgPath}new-sports-promo-banner-img-001-${lang}.webp`,
-        bannerImg: `${imgPath}new-sports-promo-banner-img-001.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-001.webp`),
         redirectUrl: '/promotions',
       },
     ],
