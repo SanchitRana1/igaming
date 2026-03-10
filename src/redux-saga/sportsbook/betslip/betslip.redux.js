@@ -30,9 +30,9 @@ const initialState = {
   betPlacedSuccess: false,
   openBetslip: false,
   limits: {
-    maxBet: 1000,
+    maxBet: 10000,
     minBet: 0,
-    maxWin: 10000,
+    maxWin: 100000,
     minOdd: 0,
     maxOdd: 100,
   },
