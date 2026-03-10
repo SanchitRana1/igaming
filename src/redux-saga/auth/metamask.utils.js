@@ -33,9 +33,8 @@ export default class Metamask {
     window.open(metamaskAppDeepLink);
   }
 
-  static async requestAccount(payload = {}) {
+  static async requestAccount() {
     const ethereum = this.getMetaMaskProvider();
-    const { referralCode } = payload;
 
     if (!ethereum) {
       if (isMobile) {
@@ -55,10 +54,7 @@ export default class Metamask {
       const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
 
       if (accounts?.length > 0) {
-        const serviceResponse = await metamaskLoginService({
-          publicAddress: accounts[0],
-          referralCode: referralCode || '',
-        });
+        const serviceResponse = await metamaskLoginService({ publicAddress: accounts[0] });
         const { nonce, userId } = serviceResponse;
         const message = `${translateLanguage('signingOneTimeNonce')}: ${nonce}`;
         const signature = await this.signMessage(message, nonce, accounts[0]);
@@ -66,7 +62,6 @@ export default class Metamask {
           publicAddress: accounts[0],
           signature,
           userId,
-          referralCode: referralCode || '',
         });
       }
     } catch (error) {

@@ -7,16 +7,10 @@ const useSocialHooks = ({ login, referralCode }) => {
   const dispatch = useDispatch();
   const { metamaskLoading, phantomLoading } = useSelector((state) => state.auth);
   const handleMetaMaskLogin = () => {
-    const payload = {
-      referralCode: referralCode || '',
-    };
-    dispatch(metamaskLoginStart(payload));
+    dispatch(metamaskLoginStart());
   };
   const handlePhantomLogin = () => {
-    const payload = {
-      referralCode: referralCode || '',
-    };
-    dispatch(phantomLoginStart(payload));
+    dispatch(phantomLoginStart());
   };
   const handleGoogleLogin = useGoogleLogin({
     onSuccess: (tokenResponse) => {
