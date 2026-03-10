@@ -24,9 +24,8 @@ export default class Phantom {
     return data;
   }
 
-  static async connectToPhantom(payload = {}) {
+  static async connectToPhantom() {
     const { phantom } = window;
-    const { referralCode } = payload;
     if (this.isPhantomAvailable(phantom)) {
       try {
         const provider = phantom?.solana;
@@ -35,7 +34,6 @@ export default class Phantom {
         if (address) {
           const serviceResponse = await phantomLoginService({
             publicAddress: address.toString(),
-            referralCode: referralCode || '',
           });
           const { phantomNonce, userId } = serviceResponse;
           const message = `${translateLanguage('signingOneTimeNonce')}: ${phantomNonce}`;
@@ -44,7 +42,6 @@ export default class Phantom {
             publicAddress: address.toBase58(),
             userId,
             signature: bs58.encode(signature),
-            referralCode: referralCode || '',
           });
 
           return result;
