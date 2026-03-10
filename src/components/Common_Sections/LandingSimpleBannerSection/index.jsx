@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useImageWithFallback } from '@helpers/helper';
 import LandingSimpleBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomSkeleton from '../../Common_UI/CustomSkeleton';
@@ -23,6 +24,10 @@ const LandingSimpleBannerSection = (props) => {
     loading = false,
     homepage,
   } = props;
+
+  const resolvedBgImgSrc = useImageWithFallback(bgImgSrc);
+  const resolvedBgMobileImgSrc = useImageWithFallback(bgMobileImgSrc);
+
   return (
     <LandingSimpleBannerWrapper
       className="landing-simple-banner-wrapper"
@@ -38,9 +43,11 @@ const LandingSimpleBannerSection = (props) => {
               </Box>
             ) : (
               <>
-                {bgImgSrc && <Box className="bg-img-box" sx={{ backgroundImage: `url(${bgImgSrc})` }} />}
-                {bgMobileImgSrc && (
-                  <Box className="bg-mobile-img-box" sx={{ backgroundImage: `url(${bgMobileImgSrc})` }} />
+                {resolvedBgImgSrc && (
+                  <Box className="bg-img-box" sx={{ backgroundImage: `url(${resolvedBgImgSrc})` }} />
+                )}
+                {resolvedBgMobileImgSrc && (
+                  <Box className="bg-mobile-img-box" sx={{ backgroundImage: `url(${resolvedBgMobileImgSrc})` }} />
                 )}
                 {customContent || (
                   <Box className="text-box">
