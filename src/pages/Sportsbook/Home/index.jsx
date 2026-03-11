@@ -3,7 +3,6 @@ import { Box } from '@mui/material';
 import MyBets from '@page/Sportsbook/MyBets';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import SportsbookHomeWrapper from './style';
 import PromoBannerSection from '../../../components/Common_Sections/PromoBannerSection';
 import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
@@ -17,6 +16,9 @@ import { getAuthToken } from '../../../utils/tokenOps';
 // import BetsTableSection from '../BetsTableSection';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 import i18n from '../../../translation';
+// import CustomPopperSearchField from '../../../components/Common_UI/CustomPopperSearchField';
+import SportsbookHomeWrapper from './style';
+// import PopperSearchContent from './PopperSearchContent/PopperSearchContent';
 
 const Home = () => {
   const { t } = useTranslation();
@@ -67,6 +69,10 @@ const Home = () => {
         <Box className="sportsbook-home-section">
           <Box className="sportsbook-home-wrap">
             <PromoBannerSection cardContent={sportsPromoBanners} />
+
+            {/* <CustomPopperSearchField>
+              <PopperSearchContent />
+            </CustomPopperSearchField> */}
 
             <CustomSearchField
               searchVal={searchVal}

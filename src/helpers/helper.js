@@ -1,6 +1,7 @@
 /* eslint-disable computed-property-spacing */
 /* eslint-disable array-bracket-spacing */
 /* eslint-disable template-curly-spacing */
+import { useState, useEffect } from 'react';
 import Parser from 'html-react-parser';
 import i18next from 'i18next';
 import Decimal from 'decimal.js-light';
@@ -52,6 +53,36 @@ export const getLocalizedValue = (value, fallback = null) => {
 
   // If it's already a string, return as is
   return value;
+};
+
+// Appends current language code before file extension: banner-img.webp → banner-img-en.webp
+export const getLocalizedImageSrc = (imageSrc) => {
+  if (!imageSrc) return imageSrc;
+  const lang = (i18next.language || 'en').toLowerCase();
+  const lastDotIndex = imageSrc.lastIndexOf('.');
+  if (lastDotIndex === -1) return imageSrc;
+  return `${imageSrc.substring(0, lastDotIndex)}-${lang}${imageSrc.substring(lastDotIndex)}`;
+};
+
+// Resolves a localized image src; falls back to the -en version if the localized file doesn't load
+export const useImageWithFallback = (src) => {
+  const [validSrc, setValidSrc] = useState(src);
+
+  useEffect(() => {
+    if (!src) {
+      setValidSrc(src);
+      return;
+    }
+    setValidSrc(src);
+    const img = new Image();
+    img.onerror = () => {
+      const fallback = src.replace(/-[a-z]{2}(\.\w+)$/, '-en$1');
+      if (fallback !== src) setValidSrc(fallback);
+    };
+    img.src = src;
+  }, [src]);
+
+  return validSrc;
 };
 
 export const preventSymbolsInNumField = (e) => {

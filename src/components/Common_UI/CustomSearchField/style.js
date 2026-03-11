@@ -1,16 +1,20 @@
 import { Box, styled } from '@mui/material';
 
 const SearchFieldWrapper = styled(Box)(({ theme }) => ({
-  '.custom-input-field-box': {
-    marginBottom: `${theme.spacing(0)} !important`,
+  '&.search-field-wrapper': {
+    width: '100%',
 
-    '.MuiFormControl-root': {
-      '.MuiInputBase-root': {
-        backgroundColor: `${theme.palette.oxfordBlue.main} !important`,
-        borderRadius: `${theme.spacing(1.25)} !important`,
+    '.custom-input-field-box': {
+      marginBottom: `${theme.spacing(0)} !important`,
 
-        '.MuiOutlinedInput-notchedOutline': {
-          borderColor: `${theme.palette.tertiary.main} !important`,
+      '.MuiFormControl-root': {
+        '.MuiInputBase-root': {
+          backgroundColor: `${theme.palette.oxfordBlue.main} !important`,
+          borderRadius: `${theme.spacing(1.25)} !important`,
+
+          '.MuiOutlinedInput-notchedOutline': {
+            borderColor: `${theme.palette.tertiary.main} !important`,
+          },
         },
       },
     },

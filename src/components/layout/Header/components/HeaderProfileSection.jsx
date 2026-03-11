@@ -62,7 +62,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // || process.env.NODE_ENV;
   const [openFreeBets, setOpenFreeBets] = useState(false);
   const [freeBetNotificationData, setFreeBetNotificationData] = useState(null);
-  const notiArray = useMemo(() => (notificationData?.data || []).map(normalizeNotification), [notificationData?.data]);
+  const notiArray = useMemo(
+    () => (notificationData?.data || []).map(normalizeNotification),
+    [notificationData?.data, t]
+  );
 
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;

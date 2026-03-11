@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import CustomTabs from '@component/Common_UI/CustomTabs/CustomTabs';
 import CustomSectionHeading from '@component/Common_UI/CustomSectionHeading/CustomSectionHeading';
+import { useTranslation } from 'react-i18next';
 import TransactionIcon from '../../assets/icons/Transaction';
 import { CommonWrapper, TransactionWrapper } from '../style';
 import DepositDetails from './components/DepositDetails';
@@ -32,6 +33,7 @@ const TransactionsSection = () => {
     isClearDisabled,
   } = useTransactions(activeTab, setActiveTab, page, setPage);
   // } = useTransactions();
+  const { t } = useTranslation();
 
   const linkTabPanels = useMemo(
     () =>
@@ -60,7 +62,7 @@ const TransactionsSection = () => {
       <TransactionWrapper className="profile-wrapper">
         <Box className="account-section">
           <Box className="account-wrap">
-            <CustomSectionHeading headingIcon={<TransactionIcon />} headingText="Transactions" />
+            <CustomSectionHeading headingIcon={<TransactionIcon />} headingText={t('transactions')} />
 
             <CustomTabs
               tabs={linkTabs}

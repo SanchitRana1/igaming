@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 // import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
+import { getLocalizedImageSrc, useImageWithFallback } from '@helpers/helper';
 import DepositModal from '../../../../components/Common_Sections/DepositModalSection';
 // import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { setOpenAuthPopup, setModalContent } from '../../../../redux-saga/auth/auth.redux';
@@ -11,9 +12,13 @@ const RewardsBanner = () => {
   // const { t } = useTranslation();
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const bgImgSrc = isMobileScreen
-    ? '/assets/images/stock-images/new-mobile-rewards-banner-img.webp'
-    : '/assets/images/stock-images/new-rewards-banner-img.webp';
+  const bgImgSrc = useImageWithFallback(
+    getLocalizedImageSrc(
+      isMobileScreen
+        ? '/assets/images/stock-images/new-mobile-rewards-banner-img.webp'
+        : '/assets/images/stock-images/new-rewards-banner-img.webp'
+    )
+  );
   const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const dispatch = useDispatch();

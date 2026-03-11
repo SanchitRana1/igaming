@@ -387,6 +387,7 @@ const es = {
   live: 'En vivo',
   preMatches: 'Próximos partidos',
   suspended: 'Suspendido',
+  oddChanged: 'Cuota cambiada',
   loadMore: 'Cargar más',
   loginToBet: 'Inicia sesión para apostar',
   placeBet: 'Hacer apuesta',
@@ -469,6 +470,12 @@ const es = {
   buyCrypto: 'Comprar cripto',
   tip: 'Propina',
   comingSoon: 'Próximamente',
+  Decimal: 'Decimal',
+  American: 'Americano',
+  Fractional: 'Fraccionario',
+  SportsBook: 'Apuestas Deportivas',
+  Bonus: 'Bono',
+  BonusWagering: 'Apuesta de Bono',
   wager: 'Apuesta',
   step01: 'Paso 01',
   step02: 'Paso 02',
@@ -1005,7 +1012,7 @@ const es = {
   referralLink: 'Enlace de referencia',
 
   // Side Navigation (New Keys Only)
-  betskiToken: 'Token Betski',
+  betskiToken: 'Ficha Betski',
   xpLeaderboard: 'leaderboard de XP',
   monthlyRace: 'Carrera mensual',
   recentlyplayed: 'Jugados recientemente',
@@ -1156,6 +1163,8 @@ const es = {
   // WithdrawFiat Modal
   WithdrawMethod: 'Método de retiro',
   ContinueToWithdraw: 'Continuar para retirar',
+  crypto: 'cripto',
+  fiat: 'MÉTODOS ALTERNATIVOS',
 
   // Tip Modal
   Username: 'Nombre de usuario',
@@ -1306,6 +1315,11 @@ const es = {
     finalInterpretationDesc:
       'En caso de disputa o ambigüedad en la interpretación de estos Términos y Condiciones, <strong>la decisión de Betski será final y vinculante.</strong>',
   },
+
+  COMMON: {
+    ERROR: 'Algo salió mal, por favor intenta más tarde',
+  },
+  allNotifications: 'Todas las notificaciones',
 };
 
 export default es;

@@ -384,6 +384,7 @@ const en = {
   live: 'Live',
   preMatches: 'Pre Matches',
   suspended: 'Suspended',
+  oddChanged: 'Odd Changed',
   loadMore: 'Load More',
   loginToBet: 'Login to place a bet',
   placeBet: 'Place Bet',
@@ -468,6 +469,12 @@ const en = {
   buyCrypto: 'Buy Crypto',
   tip: 'Tip',
   comingSoon: 'Coming Soon',
+  Decimal: 'Decimal',
+  American: 'American',
+  Fractional: 'Fractional',
+  SportsBook: 'SportsBook',
+  Bonus: 'Bonus',
+  BonusWagering: 'Bonus Wagering',
   wager: 'Wager',
   step01: 'Step 01',
   step02: 'Step 02',
@@ -1144,7 +1151,8 @@ const en = {
   // WithdrawFiat Modal
   WithdrawMethod: 'Withdraw Method',
   ContinueToWithdraw: 'Continue to Withdraw',
-
+  crypto: 'Crypto',
+  fiat: '$-Fiat',
   // Tip Modal
   Username: 'Username',
   EnterUsername: 'Enter Username',
@@ -1299,6 +1307,12 @@ const en = {
     finalInterpretationDesc:
       'In the event of any dispute or ambiguity regarding the interpretation of these Terms & Conditions, <strong>Betski’s decision shall be final and binding.</strong>',
   },
+
+  COMMON: {
+    ERROR: 'Something went wrong please try later',
+  },
+
+  allNotifications: 'All Notifications',
 };
 
 export default en;

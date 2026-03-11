@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { getLocalizedImageSrc, useImageWithFallback } from '@helpers/helper';
 import useLeaderboardService from '../../hooks/useLeaderboardService';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
@@ -9,13 +10,15 @@ import InfoIcon from '../../../../assets/icons/Info';
 import LeaderboardBannerWrapper from './style';
 import CustomMenuDropdown from '../../../../components/Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 
-const bgImgSrc = '/assets/images/stock-images/new-leaderboard-banner-bg-img-01.webp';
-const bgImgSrcMobile = '/assets/images/stock-images/new-mobile-leaderboard-banner-bg-img-01.webp';
-// const brandLogoImg = '/assets/images/stock-images/brand-logo-white.webp';
-
 const LeaderboardBanner = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const bgImgSrc = useImageWithFallback(
+    getLocalizedImageSrc('/assets/images/stock-images/new-leaderboard-banner-bg-img-01.webp')
+  );
+  const bgImgSrcMobile = useImageWithFallback(
+    getLocalizedImageSrc('/assets/images/stock-images/new-mobile-leaderboard-banner-bg-img-01.webp')
+  );
   const [open, setOpen] = useState(false);
   const [selectedRange, setSelectedRange] = useState(null);
   const { fetchLeaderboard } = useLeaderboardService();

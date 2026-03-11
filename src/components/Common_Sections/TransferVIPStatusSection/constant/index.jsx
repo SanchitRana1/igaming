@@ -1,6 +1,7 @@
 // import { Box, Typography } from '@mui/material';
 // import ReliabilityIcon from '../../../../assets/icons/Reliability';
 // import ReviewIcon from '../../../../assets/icons/Review';
+import { getLocalizedImageSrc } from '@helpers/helper';
 
 const imgPath = '/assets/images/stock-images/';
 
@@ -21,8 +22,8 @@ const transferVIPStatusBannerContent = () => ({
   // ),
   // characterImgSrc: `${imgPath}transfer-vip-status-character-img-01.webp`,
   // btnText: t('contactSupportToApply'),
-  bgImgSrc: `${imgPath}new-transfer-vip-status-banner-img.webp`,
-  bgMobileImgSrc: `${imgPath}new-mobile-transfer-vip-status-banner-img.webp`,
+  bgImgSrc: getLocalizedImageSrc(`${imgPath}new-transfer-vip-status-banner-img.webp`),
+  bgMobileImgSrc: getLocalizedImageSrc(`${imgPath}new-mobile-transfer-vip-status-banner-img.webp`),
 });
 
 export default transferVIPStatusBannerContent;
