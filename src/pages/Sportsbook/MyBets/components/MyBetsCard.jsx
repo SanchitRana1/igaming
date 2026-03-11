@@ -252,7 +252,7 @@ const MyBetsCard = ({
                       </Typography>
 
                       <Typography variant="h5" className="winner-odds-text">
-                        {oddsConverter(bet?.outcome?.odd, selectedOddFormate)}
+                        {oddsConverter(bet?.price, selectedOddFormate)}
                       </Typography>
                     </Box>
 

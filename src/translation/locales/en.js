@@ -384,6 +384,7 @@ const en = {
   live: 'Live',
   preMatches: 'Pre Matches',
   suspended: 'Suspended',
+  oddChanged: 'Odd Changed',
   loadMore: 'Load More',
   loginToBet: 'Login to place a bet',
   placeBet: 'Place Bet',

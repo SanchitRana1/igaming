@@ -165,13 +165,13 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
                 ) : (
                   // <LockIcon fill="white" />
                   <Typography variant="subtitle2" className="suspended-text">
-                    Suspended
+                    {t('suspended')}
                   </Typography>
                 )}{' '}
               </Typography>
               {oddChanged ? (
                 <Typography variant="subtitle2" className="odd-changed-msg">
-                  Odd Changed
+                  {t('oddChanged')}
                 </Typography>
               ) : null}
             </>

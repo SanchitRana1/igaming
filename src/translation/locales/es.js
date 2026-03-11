@@ -387,6 +387,7 @@ const es = {
   live: 'En vivo',
   preMatches: 'Próximos partidos',
   suspended: 'Suspendido',
+  oddChanged: 'Cuota cambiada',
   loadMore: 'Cargar más',
   loginToBet: 'Inicia sesión para apostar',
   placeBet: 'Hacer apuesta',

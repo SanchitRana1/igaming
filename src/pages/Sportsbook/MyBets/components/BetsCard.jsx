@@ -134,7 +134,7 @@ const BetsCard = ({
                   <Box className="cashout-scores-wrap">
                     <Box className="cashout-score-box">
                       <Typography variant="h6" className="score-text highlighted-score">
-                        {oddsConverter(bet?.outcome?.odd, selectedOddFormate)}
+                        {oddsConverter(bet?.price, selectedOddFormate)}
                       </Typography>
                     </Box>
                   </Box>

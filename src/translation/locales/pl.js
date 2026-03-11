@@ -384,6 +384,7 @@ const pl = {
   live: 'Na żywo',
   preMatches: 'Przedmeczowe',
   suspended: 'Zawieszone',
+  oddChanged: 'Kurs zmieniony',
   loadMore: 'Załaduj więcej',
   loginToBet: 'Zaloguj się, aby postawić zakład',
   placeBet: 'Postaw zakład',
