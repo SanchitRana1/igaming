@@ -71,6 +71,7 @@ const CustomTextField = ({
   views,
   maxDate,
   minDate,
+  noMargin,
   classCustomInputFieldBox,
   classCustomTextField,
   classCustomDateField,
@@ -80,7 +81,7 @@ const CustomTextField = ({
   classInputLabelText,
   classCustomSwitchField,
   classCustomSwitchInput,
-  noMargin,
+  sx,
 }) => {
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -114,7 +115,7 @@ const CustomTextField = ({
   switch (inputType) {
     case 'textField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`} sx={sx}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -160,7 +161,7 @@ const CustomTextField = ({
 
     case 'passwordField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`} sx={sx}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -219,7 +220,7 @@ const CustomTextField = ({
 
     case 'dateField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`} sx={sx}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -284,7 +285,7 @@ const CustomTextField = ({
 
     case 'numberField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`} sx={sx}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -326,7 +327,7 @@ const CustomTextField = ({
 
     case 'selectField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`} sx={sx}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -402,7 +403,7 @@ const CustomTextField = ({
 
     case 'autocompleteField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`} sx={sx}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -468,7 +469,7 @@ const CustomTextField = ({
 
     case 'checkboxField': {
       return (
-        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper className={`custom-input-field-box ${classCustomInputFieldBox}`} sx={sx}>
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}
@@ -514,7 +515,11 @@ const CustomTextField = ({
 
     case 'switchField': {
       return (
-        <InputFieldBoxWrapper noMargin={noMargin} className={`custom-input-field-box ${classCustomInputFieldBox}`}>
+        <InputFieldBoxWrapper
+          className={`custom-input-field-box ${classCustomInputFieldBox}`}
+          sx={sx}
+          noMargin={noMargin}
+        >
           {inputLabel && (
             <InputLabel htmlFor={id} className={`input-label-text ${classInputLabelText}`}>
               {inputLabel}

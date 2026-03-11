@@ -18,8 +18,8 @@ const CustomSearchField = ({ searchVal, setSearchVal }) => {
         inputType="textField"
         placeholder={t('search')}
         value={searchVal}
-        classCustomTextField="search-field"
         onChange={handleSearchChange}
+        classCustomTextField="search-field"
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">

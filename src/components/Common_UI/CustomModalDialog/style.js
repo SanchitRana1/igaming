@@ -26,12 +26,12 @@ const ModalDialog = styled(Dialog)(({ theme, isWaitlist }) => ({
         minWidth: `${theme.spacing(1.5)} !important`,
         height: `${theme.spacing(1.5)} !important`,
         padding: `${theme.spacing(0.375)} !important`,
+        pointeEvents: 'auto !important',
+        zIndex: '2000 !important',
         position: 'absolute !important',
         top: theme.spacing(0.375),
         right: theme.spacing(0.375),
         transition: '200ms all ease-in-out !important',
-        pointeEvents: 'auto !important',
-        zIndex: '2000 !important',
 
         svg: {
           width: `${theme.spacing(0.625)} !important`,

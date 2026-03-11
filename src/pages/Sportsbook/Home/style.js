@@ -6,7 +6,7 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
 
     '.sportsbook-home-section': {
       '.sportsbook-home-wrap': {
-        '.search-field-wrapper, .tabs-wrapper': {
+        '.popper-search-field-wrapper, .search-field-wrapper, .tabs-wrapper': {
           width: '100%',
           maxWidth: theme.layoutComponent.containerWidth,
           margin: `${theme.spacing(1.75)} auto`,
@@ -162,7 +162,7 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
     '.sportsbook-home-page-wrap': {
       '.sportsbook-home-section': {
         '.sportsbook-home-wrap': {
-          '.search-field-wrapper, .tabs-wrapper': {
+          '.popper-search-field-wrapper, .search-field-wrapper, .tabs-wrapper': {
             margin: `${theme.spacing(1.25)} auto`,
           },
         },
@@ -188,7 +188,7 @@ const SportsbookHomeWrapper = styled(Box)(({ theme }) => ({
     '.sportsbook-home-page-wrap': {
       '.sportsbook-home-section': {
         '.sportsbook-home-wrap': {
-          '.search-field-wrapper, .tabs-wrapper': {
+          '.popper-search-field-wrapper, .search-field-wrapper, .tabs-wrapper': {
             margin: `${theme.spacing(1)} auto`,
           },
         },
