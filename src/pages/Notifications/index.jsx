@@ -28,7 +28,10 @@ const Notifications = () => {
   //   const notiArray = (notificationData?.data || []).map((raw, index) =>
   //   normalizeNotification(raw, index)
   // );
-  const notiArray = useMemo(() => (notificationData?.data || []).map(normalizeNotification), [notificationData?.data]);
+  const notiArray = useMemo(
+    () => (notificationData?.data || []).map(normalizeNotification),
+    [notificationData?.data, t]
+  );
   dayjs.extend(localizedFormat);
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -84,7 +87,7 @@ const Notifications = () => {
       <Box className="notifications-section">
         <Box className="notifications-wrap">
           <Box className="notifications-box">
-            <CustomSectionHeading headingIcon={<BellIcon />} headingText="All Notifications" />
+            <CustomSectionHeading headingIcon={<BellIcon />} headingText={t('allNotifications')} />
 
             {notiArray?.length > 0 ? (
               <>

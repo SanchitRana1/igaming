@@ -1311,6 +1311,8 @@ const en = {
   COMMON: {
     ERROR: 'Something went wrong please try later',
   },
+
+  allNotifications: 'All Notifications',
 };
 
 export default en;

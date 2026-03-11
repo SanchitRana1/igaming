@@ -1319,6 +1319,7 @@ const es = {
   COMMON: {
     ERROR: 'Algo salió mal, por favor intenta más tarde',
   },
+  allNotifications: 'Todas las notificaciones',
 };
 
 export default es;

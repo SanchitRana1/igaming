@@ -1315,6 +1315,7 @@ const pl = {
   COMMON: {
     ERROR: 'Coś poszło nie tak, spróbuj ponownie później',
   },
+  allNotifications: 'Wszystkie powiadomienia',
 };
 
 export default pl;
