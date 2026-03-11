@@ -61,7 +61,14 @@ const BreadcrumbsWrapper = styled(Box)(({ theme }) => ({
         '&.MuiBreadcrumbs-separator': {
           minHeight: 'unset',
           padding: theme.spacing(0.25, 0),
-          margin: 'auto',
+          margin: `auto ${theme.spacing(0)}`,
+
+          svg: {
+            width: theme.spacing(0.75),
+            minWidth: theme.spacing(0.75),
+            height: theme.spacing(0.75),
+            fill: theme.palette.white.main,
+          },
         },
 
         '.MuiButtonBase-root': {
