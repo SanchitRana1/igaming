@@ -16,9 +16,9 @@ import { getAuthToken } from '../../../utils/tokenOps';
 // import BetsTableSection from '../BetsTableSection';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 import i18n from '../../../translation';
-import CustomPopperSearchField from '../../../components/Common_UI/CustomPopperSearchField';
+// import CustomPopperSearchField from '../../../components/Common_UI/CustomPopperSearchField';
 import SportsbookHomeWrapper from './style';
-import PopperSearchContent from './PopperSearchContent/PopperSearchContent';
+// import PopperSearchContent from './PopperSearchContent/PopperSearchContent';
 
 const Home = () => {
   const { t } = useTranslation();
@@ -70,9 +70,9 @@ const Home = () => {
           <Box className="sportsbook-home-wrap">
             <PromoBannerSection cardContent={sportsPromoBanners} />
 
-            <CustomPopperSearchField>
+            {/* <CustomPopperSearchField>
               <PopperSearchContent />
-            </CustomPopperSearchField>
+            </CustomPopperSearchField> */}
 
             <CustomSearchField
               searchVal={searchVal}
