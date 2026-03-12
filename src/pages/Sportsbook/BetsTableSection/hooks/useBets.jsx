@@ -77,7 +77,7 @@ const useBets = ({ betData }) => {
             );
             break;
           case 'price':
-            val = oddsConverter(bet?.price?.toFixed(2), selectedOddFormate) || '0.00';
+            val = oddsConverter((bet?.multiPrice || bet?.price)?.toFixed(2), selectedOddFormate) || '0.00';
             break;
           case 'createdAt':
             val = dayjs(bet?.createdAt).format('HH:mm');
