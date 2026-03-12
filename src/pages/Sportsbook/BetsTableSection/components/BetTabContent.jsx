@@ -15,7 +15,7 @@ const getInitials = (name) =>
 
 const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
   betslipList.map((betslip) => {
-    const { User, stake, createdAt, Bets, betType, Currency, possibleWinAmount } = betslip;
+    const { User, stake, createdAt, Bets, betType, Currency, possibleWinAmount, multiPrice } = betslip;
 
     const isMultiple = betType === 2;
     const totalOdds = Bets?.reduce((acc, b) => acc * (Number(b?.outcome?.odd || b?.price) || 1), 1);
@@ -33,6 +33,7 @@ const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
       stake,
       Currency,
       price: totalOdds,
+      multiPrice,
       createdAt,
       profileImage: '',
       isMultiple,

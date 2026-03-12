@@ -24,7 +24,7 @@ import BetDetailModalWrapper from './style';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { t, i18n } = useTranslation();
-  const { username, stake, price, createdAt, profileImage, fullData, Currency } = bet || {};
+  const { username, stake, price, multiPrice, createdAt, profileImage, fullData, Currency } = bet || {};
   const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
   const bets = useSelector(
     (state) => state.sportsbook.betslip.bets,
@@ -72,7 +72,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
       outcomeType: 'Same Game Multi',
       specialBetValue: primaryBet?.outcome?.specialBetValue,
       tournamentId: primaryBet?.tournamentId || primaryBet?.Match?.tournamentId,
-      odds: price ?? primaryBet?.price,
+      odds: multiPrice ?? price ?? primaryBet?.price,
       providerOutcomeId: primaryBet?.outcome?.providerOutcomeId,
       marketId: primaryBet?.Market?.marketId,
       matchId: primaryBet?.matchId,
@@ -212,7 +212,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                     {t('betDetails.totalOdds')}
                   </Typography>
                   <Typography variant="h6" className="text">
-                    {price?.toFixed(2)}
+                    {(multiPrice || price)?.toFixed(2)}
                   </Typography>
                 </Box>
 
@@ -221,7 +221,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                     {t('betDetails.payout')}
                   </Typography>
                   <Typography variant="h6" className="text">
-                    {(stake * price).toFixed(2)}
+                    {(stake * (multiPrice || price)).toFixed(2)}
                     <img src={Currency?.symbol ? Currency.symbol : dollarIcon} alt="Currency" />
                   </Typography>
                 </Box>
@@ -387,7 +387,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                     {t('betDetails.odds')}
                   </Typography>
                   <Typography component="span" className="text-right text-highlight">
-                    {price?.toFixed(2)}
+                    {(multiPrice || price)?.toFixed(2)}
                   </Typography>
                 </Box>
 
@@ -410,7 +410,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                     {t('betDetails.estPayout')}
                   </Typography>
                   <Typography component="span" className="text-right">
-                    {(stake * price).toFixed(2)}
+                    {(stake * (multiPrice || price)).toFixed(2)}
                     <Box className="currency-name-box">
                       <img src={Currency?.symbol ? Currency.symbol : dollarIcon} alt="Currency" />
                     </Box>
