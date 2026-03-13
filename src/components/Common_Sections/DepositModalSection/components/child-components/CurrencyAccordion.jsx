@@ -1,16 +1,18 @@
 import { Grid } from '@mui/material';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import CustomAccordion from '../../../../Common_UI/CustomAccordion/CustomAccordion';
 import CardDepositMethod from './CardDepositMethod';
 import ThreeDotLoader from '../../../../layout/Loader/ThreeDotLoader';
 
 const CurrencyAccordion = ({ solutionList, isLoading, setSelectedSolutionId }) => {
   const [expandedPanels, setExpandedPanels] = useState(true);
+  const { t } = useTranslation();
 
   return (
     <CustomAccordion
       panelId="solutionlist-panelId"
-      titleText="Recommended"
+      titleText={t('recommended')}
       count={solutionList?.length || 0}
       onChange={() => setExpandedPanels(!expandedPanels)}
       expanded={expandedPanels}

@@ -10,9 +10,9 @@ import DotIcon from '../../../../assets/icons/Dot';
 import { formatMarketName, getOddName, getTypeEn, isOddActive } from '../../../../helpers/sportsBookHelper';
 import { addOrRemoveToBetslip } from '../../../../helpers/store-operations';
 import {
-  openErrorToaster,
+  // openErrorToaster,
   openInfoToaster,
-  openSuccessToaster,
+  // openSuccessToaster,
 } from '../../../../network/interceptors/handlers/toaster.helpers';
 import BetIcon from '../../../../assets/icons/Bet';
 import { addOddToBetslip, getBetInfoStart } from '../../../../redux-saga/sportsbook/betslip/betslip.redux';
@@ -143,16 +143,6 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
     isLive: betInfo?.outcome?.isLive ?? null,
   }));
 
-  const handleClick = async () => {
-    try {
-      await navigator.clipboard.writeText(fullData?.Bets?.[0]?.betId);
-      openSuccessToaster({ message: t('betDetails.copySuccess') });
-    } catch (err) {
-      console.error('Failed to copy text:', err);
-      openErrorToaster({ message: t('betDetails.copyError') });
-    }
-  };
-
   useEffect(() => {
     if (betSlipId) {
       dispatch(getBetInfoStart({ betSlipId }));
@@ -188,7 +178,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 <Box className="text-box">
                   <Typography variant="h6" className="username-text">
                     {username}
-                    <CustomCopyButton onClick={handleClick} />
+                    <CustomCopyButton data={fullData?.User?.userName} message={t('betDetails.copySuccess')} />
                   </Typography>
                   <Typography component="span" className="date-time-text">
                     {formattedDate(createdAt)}
