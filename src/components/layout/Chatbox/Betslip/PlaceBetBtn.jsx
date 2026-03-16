@@ -27,6 +27,9 @@ const PlaceBetBtn = () => {
   });
   const isBetZero = useSelector((state) => {
     const allBets = state.sportsbook.betslip.bets || [];
+    if (state.sportsbook.betslip.isCombo) {
+      return Number(state.sportsbook.betslip.comboStake) <= 0;
+    }
     return allBets.some((b) => Number(b?.stake) <= 0);
   });
 

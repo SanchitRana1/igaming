@@ -31,13 +31,13 @@ const StackField = () => {
       dispatch(setComboStake({ stake: '' }));
       return;
     }
-    const numericValue = Number(raw);
+    // const numericValue = Number(raw);
 
-    if (Number.isNaN(numericValue) || numericValue <= 0) {
-      setLocalError('Stake must be greater than 0');
-      dispatch(setComboStake({ stake: raw }));
-      return;
-    }
+    // if (Number.isNaN(numericValue) || numericValue <= 0) {
+    //   setLocalError('Stake must be greater than 0');
+    //   dispatch(setComboStake({ stake: raw }));
+    //   return;
+    // }
 
     dispatch(setComboStake({ stake: raw }));
   };
