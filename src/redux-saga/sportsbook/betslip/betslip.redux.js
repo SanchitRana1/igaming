@@ -79,7 +79,7 @@ const betslipSlice = createSlice({
         state.limits,
         state.oddFormat
       );
-      state.bets.push({ ...bet, stake: minBet.toFixed(1), error });
+      state.bets.push({ ...bet, stake: minBet > 0 ? minBet.toFixed(1) : '', error });
       if (state.isCombo) {
         state.hasSameMatchBetsError = hasSameMatchBets(state.bets);
       }
