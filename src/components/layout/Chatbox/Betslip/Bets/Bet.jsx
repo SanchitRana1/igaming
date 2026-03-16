@@ -50,6 +50,18 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
     // Replace team placeholders
     result = result.replaceAll('{$competitor1}', homeTeam || '').replaceAll('{$competitor2}', awayTeam || '');
 
+    if (outcome?.specialBetValue) {
+      const pairs = outcome.specialBetValue.split('|');
+      pairs.forEach((pair) => {
+        const [key, value] = pair.split('=');
+        if (key && value) {
+          result = result.replaceAll(`{${key}}`, value);
+          result = result.replaceAll(`{!${key}}`, value);
+          result = result.replaceAll(`{%${key}}`, value);
+        }
+      });
+    }
+
     // Remove any remaining placeholders (hcp, total, etc.) - these should already be replaced
     // but in case they're not, we'll strip the curly braces
     result = result.replaceAll(/\{[^}]*\}/g, '');

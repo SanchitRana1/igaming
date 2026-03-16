@@ -85,20 +85,20 @@ const BetField = ({ addStake, index, bet, isRecent = false }) => {
               setInputError('Enter Amount Greater Than 0');
               return;
             }
-            setInputError('');
-            setInputValue(raw);
+            // setInputError('');
+            // setInputValue(raw);
 
-            if (raw === '') {
-              addStake({ target: { value: '' } }, index, bet, displayInFiat);
-              return;
-            }
+            // if (raw === '') {
+            //   addStake({ target: { value: '' } }, index, bet, displayInFiat);
+            //   return;
+            // }
 
-            const numericValue = Number(raw);
+            // const numericValue = Number(raw);
 
-            if (Number.isNaN(numericValue) || numericValue <= 0) {
-              setInputError('Stake must be greater than 0');
-              return;
-            }
+            // if (Number.isNaN(numericValue) || numericValue <= 0) {
+            //   setInputError('Stake must be greater than 0');
+            //   return;
+            // }
             addStake({ target: { value: raw } }, index, bet, displayInFiat);
           }}
           InputProps={{

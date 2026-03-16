@@ -1089,6 +1089,7 @@ const en = {
   Wallets: 'Wallets',
   BonusBalance: 'Bonus Balance',
   FreeBetBalance: 'Free Bet Balance',
+  DisplayInFiat: 'Display In Fiat',
   freeBetActivationRequired: 'Please make a minimum deposit to use your Free Bet balance.',
 
   // Deposit Modal

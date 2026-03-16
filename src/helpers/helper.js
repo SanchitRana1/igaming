@@ -483,9 +483,8 @@ export function getClientIp() {
 }
 
 export const normalizeStake = (stake) => {
-  if (!stake) return '';
-  const num = Number(stake);
-  return num === 0 ? '' : stake;
+  if (stake === null || stake === undefined || stake === '') return '';
+  return stake;
 };
 export const isBetskiRoyal = (vipUser) =>
   vipUser?.currentVipTier?.name === 'Betski Royal' || vipUser?.currentVipTier?.levelRank === 28;
