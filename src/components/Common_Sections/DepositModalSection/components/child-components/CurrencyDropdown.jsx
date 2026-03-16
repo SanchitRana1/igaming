@@ -1,5 +1,6 @@
 import React, { useState, useEffect, forwardRef, useImperativeHandle, useMemo } from 'react';
 import { Box, InputAdornment, MenuItem, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CustomMenu from '../../../../Common_UI/CustomMenu/CustomMenu';
 import CaretDownIcon from '../../../../../assets/icons/Caret-Down';
@@ -27,6 +28,7 @@ const CurrencyDropdown = forwardRef(
     const blockedCurrencyCodes = ['XRP'];
     const isBlockedCurrency = (item) => blockedCurrencyCodes.includes((item?.value || '').toUpperCase());
     const sanitizedMenuItems = useMemo(() => menuItems.filter((item) => !isBlockedCurrency(item)), [menuItems]);
+    const { t } = useTranslation();
 
     const [anchorEl, setAnchorEl] = useState(null);
     const [selectedItem, setSelectedItem] = useState(defaultSelected);
@@ -118,7 +120,7 @@ const CurrencyDropdown = forwardRef(
           <Box className="currency-search-box">
             <CustomTextField
               inputType="textField"
-              placeholder="Search"
+              placeholder={t('Search')}
               value={searchTerm}
               onChange={handleSearchChange}
               onKeyDown={(e) => e.stopPropagation()}

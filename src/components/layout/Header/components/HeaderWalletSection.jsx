@@ -14,19 +14,6 @@ import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
 
-const tabs = [
-  {
-    label: 'Crypto',
-    icon: <CryptoIcon />,
-    value: 0,
-  },
-  {
-    label: 'Fiat',
-    icon: <FiatIcon />,
-    value: 1,
-  },
-];
-
 const HeaderWalletSection = ({ onDepositClick }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -59,7 +46,18 @@ const HeaderWalletSection = ({ onDepositClick }) => {
 
   const walletAmountRef = useRef(null);
   const [isWideAmount, setIsWideAmount] = useState(false);
-
+  const tabs = [
+    {
+      label: t('Crypto'),
+      icon: <CryptoIcon />,
+      value: 0,
+    },
+    {
+      label: t('Fiat'),
+      icon: <FiatIcon />,
+      value: 1,
+    },
+  ];
   useEffect(() => {
     if (walletAmountRef.current) {
       const width = walletAmountRef.current.offsetWidth;
@@ -174,7 +172,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
         {walletType === 'crypto' && (
           <CustomTextField
             inputType="switchField"
-            switchLabel="Display In Fiat"
+            switchLabel={t('DisplayInFiat')}
             labelPlacement="start"
             onChange={handleFiatChange}
             switchChecked={!!displayInFiat}
@@ -276,7 +274,7 @@ const HeaderWalletSection = ({ onDepositClick }) => {
             <Box className="currency-search-box">
               <CustomTextField
                 inputType="textField"
-                placeholder="Search"
+                placeholder={t('Search')}
                 value={searchTerm}
                 onChange={handleSearchChange}
                 InputProps={{
