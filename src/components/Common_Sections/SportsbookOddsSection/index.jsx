@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import SportsbookOddsWrapper from './style';
 import CustomAccordion from '../../Common_UI/CustomAccordion/CustomAccordion';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
@@ -29,6 +30,7 @@ const SportsbookOddsSection = ({
   const panelId = `panel_Sportsbook_${matchId}`;
   const [expandedPanels, setExpandedPanels] = useState([panelId]);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleToggle = (id) => {
     setExpandedPanels((prev) => (prev.includes(id) ? prev.filter((panel) => panel !== id) : [...prev, id]));
@@ -51,7 +53,7 @@ const SportsbookOddsSection = ({
                     {isLive ? (
                       <Box className="status-box">
                         <Typography component="span" className="live-label">
-                          Live
+                          {t('live')}
                         </Typography>
                         <Typography component="span" className="live-status">
                           {`${matchStatus || ''} ${min ? `/ ${min}'` : ''}`}

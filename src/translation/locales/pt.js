@@ -443,6 +443,7 @@ const pt = {
   totalStake: 'Aposta Total',
   estimatedPayout: 'Ganho Estimado',
   sameGameMultiCannotBeCombinedWithOtherMarkets: 'Multi do Mesmo Jogo não pode ser combinado com outros mercados',
+  oddsFormat: 'Formato das Odds',
   odds: 'Odds',
   topSports: 'Principais Esportes',
   live: 'Ao Vivo',

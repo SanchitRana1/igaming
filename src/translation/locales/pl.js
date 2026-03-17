@@ -903,6 +903,7 @@ const pl = {
   totalStake: 'Całkowita Stawka',
   estimatedPayout: 'Szac. wypłata',
   sameGameMultiCannotBeCombinedWithOtherMarkets: 'Multi Tej Samej Gry nie może być połączone z innymi rynkami',
+  oddsFormat: 'Format kursów',
   odds: 'Kurs',
   Casino: 'Kasyno',
   'Live Casino': 'Kasyno na żywo',
