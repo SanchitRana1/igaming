@@ -52,7 +52,7 @@ const CustomTable = ({
             {loading === false &&
               (data.length > 0 ? (
                 data.map((row, index) => (
-                  <TableRow key={row} onClick={() => onRowClick && onRowClick(row, index)}>
+                  <TableRow key={row.id || index} onClick={() => onRowClick && onRowClick(row, index)}>
                     {/* {columns.map((column) => (
                       <TableCell key={column.id} align={column?.align || 'left'}>
                         {row[column.id] ?? '-'}
