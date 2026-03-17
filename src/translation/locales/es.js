@@ -908,6 +908,7 @@ const es = {
   totalStake: 'Apuesta Total',
   estimatedPayout: 'Pago est.',
   sameGameMultiCannotBeCombinedWithOtherMarkets: 'Multi del Mismo Juego no se puede combinar con otros mercados',
+  oddsFormat: 'Formato de cuotas',
   odds: 'Cuotas',
   Casino: 'Casino',
   'Live Casino': 'Casino en vivo',

@@ -34,7 +34,7 @@ const OddFormator = (props) => {
       titleText={
         <Box className="nav-link">
           {!isSideNavbarOpen ? (
-            <CustomTooltip placement="right" title={t(`${'Odds Format'}`)}>
+            <CustomTooltip placement="right" title={t('oddsFormat')}>
               <Box component="span" className="icon-box">
                 <EarthIcon />
               </Box>
@@ -46,7 +46,7 @@ const OddFormator = (props) => {
           )}
           {isSideNavbarOpen ? (
             <motion.span initial="hidden" animate="visible" exit="hidden" variants={slideVariants} className="text">
-              {`${t('Odds')} : ${selectedOddFormate || 'Decimal'}`}
+              {`${t('odds')} : ${t(selectedOddFormate || 'Decimal')}`}
             </motion.span>
           ) : null}
         </Box>

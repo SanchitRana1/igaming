@@ -899,6 +899,7 @@ const en = {
   totalStake: 'Total Stake',
   estimatedPayout: 'Est Payout',
   sameGameMultiCannotBeCombinedWithOtherMarkets: 'Same Game Multi cannot be combined with other markets',
+  oddsFormat: 'Odds Format',
   odds: 'Odds',
   Casino: 'Casino',
   'Live Casino': 'Live Casino',
