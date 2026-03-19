@@ -333,7 +333,7 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                               {formatMarketName(
                                 subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
                                 subBet?.Market?.specifier,
-                                subBet?.outcome?.specialBetValue,
+                                subBet?.specialBetValue,
                                 [
                                   { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
                                   { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },

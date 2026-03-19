@@ -152,7 +152,7 @@ const MyBetsCard = ({
                               {formatMarketName(
                                 bet?.Market?.marketName?.en,
                                 bet?.Market?.specifier?.[0],
-                                bet?.outcome?.specialBetValue,
+                                bet?.specialBetValue,
                                 [
                                   { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                                   { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
@@ -225,7 +225,7 @@ const MyBetsCard = ({
                       {formatMarketName(
                         bet?.Market?.marketName?.en,
                         bet?.Market?.specifier?.[0],
-                        bet?.outcome?.specialBetValue,
+                        bet?.specialBetValue,
                         [
                           { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                           { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
