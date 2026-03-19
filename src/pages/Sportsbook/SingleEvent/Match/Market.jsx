@@ -38,13 +38,18 @@ const Market = ({
     );
 
     const parsedSpecifier = getParsedJson(mrkt?.matchMarket?.specifier);
-    const isPlayerMarket = Array.isArray(parsedSpecifier)
+    const isPlayerSpecifier = Array.isArray(parsedSpecifier)
       ? parsedSpecifier.some((spec) => spec?.name === 'player' && spec?.type === 'string')
       : false;
 
     const formattedOutcomes = mrkt?.outcome || [];
+    const firstOutcome = formattedOutcomes?.[0];
+    const isTeamBasedPlayerMarket =
+      Boolean(firstOutcome?.team) && !notHasTeamPlayerProps.includes(matchDetails?.sportId);
 
-    if (isPlayerMarket && !notHasTeamPlayerProps.includes(matchDetails?.sportId)) {
+    const isPlayerMarket = isPlayerSpecifier || isTeamBasedPlayerMarket;
+
+    if (isPlayerMarket) {
       const playerMarketName = marketName;
       return (
         <Box

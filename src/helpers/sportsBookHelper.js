@@ -9,6 +9,54 @@ import logging from '../utils/Logging';
 import i18n from '../translation';
 // import logging from '../utils/Logging';
 
+export const normalizePlayerName = (name) => {
+  if (!name) return 'Unknown Player';
+  const trimmed = name.trim();
+  if (trimmed.includes(',')) {
+    const parts = trimmed
+      .split(',')
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (parts.length >= 2) return `${parts[1]} ${parts[0]}`;
+  }
+  return trimmed;
+};
+
+export const extractPlayerName = (outcome) => {
+  if (!outcome) return 'Unknown Player';
+
+  const sbv = outcome.specialBetValue;
+  if (sbv && sbv.includes('player=')) {
+    const values = Object.fromEntries(sbv.split('|').map((v) => v.split('=')));
+    if (values.player) return normalizePlayerName(values.player);
+  }
+
+  const typeValue = outcome.type;
+  if (typeValue) {
+    let typeObj = typeValue;
+    if (typeof typeObj === 'string') {
+      try {
+        typeObj = JSON.parse(typeObj);
+      } catch (e) {
+        typeObj = null;
+      }
+    }
+
+    const nameStr = typeObj?.en || typeObj?.default || null;
+    if (typeof nameStr === 'string') {
+      const match = nameStr.match(/^[^0-9+]+/);
+      if (match && match[0].trim()) return normalizePlayerName(match[0]);
+    }
+
+    if (typeof typeValue === 'string') {
+      const fallbackMatch = typeValue.match(/^[^0-9+]+/);
+      if (fallbackMatch && fallbackMatch[0].trim()) return normalizePlayerName(fallbackMatch[0]);
+    }
+  }
+
+  return 'Unknown Player';
+};
+
 // setnr=2|hcp=-1.5
 export const getTypeEn = (type) => {
   if (typeof type === 'string') {
