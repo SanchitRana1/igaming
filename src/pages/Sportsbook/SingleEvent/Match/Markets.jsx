@@ -9,7 +9,7 @@ import CustomButton from '../../../../components/Common_UI/CustomButton/CustomBu
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 // import BetslipError from '../../../../components/Common_UI/BetslipError';
-import { getEventTeams, getParsedJson } from '../../../../helpers/sportsBookHelper';
+import { getEventTeams, extractPlayerName } from '../../../../helpers/sportsBookHelper';
 import {
   addOddToBetslip,
   clearOdds,
@@ -54,40 +54,44 @@ const Markets = ({
     }
     return outcomes || [];
   };
+
   const { homeTeamName: htn, awayTeamName: atn } = getEventTeams(matchDetails?.teams);
   marketIds?.forEach((marketId) => {
     const market = singleEventMarket?.[marketId];
     if (!market) return;
 
-    const specifier = getParsedJson(market?.matchMarket?.specifier);
-
-    const isPlayerMarket =
-      Array.isArray(specifier) && specifier.some((s) => s.name === 'player' && s.type === 'string');
-
     const filteredOutcomes = filterOutcomesByCustomBet(market?.outcome);
     if (!filteredOutcomes || filteredOutcomes.length === 0) return;
 
-    const firstOutcome = filteredOutcomes[0];
+    const isTeamBasedPlayerMarket =
+      filteredOutcomes.some((o) => o?.team) && !notHasTeamPlayerProps.includes(matchDetails?.sportId);
 
-    if (isPlayerMarket && firstOutcome && !notHasTeamPlayerProps.includes(matchDetails?.sportId)) {
-      /** TEAM — NOW EXTRACTED FROM OUTCOME */
-      const teamName = firstOutcome.team === '1' ? htn : atn || 'Unknown Team';
-      /** PLAYER NAME FROM specialBetValue */
-      let playerName = 'Unknown Player';
-      if (firstOutcome.specialBetValue) {
-        const values = Object.fromEntries(firstOutcome.specialBetValue.split('|').map((v) => v.split('=')));
-        playerName = values.player || 'Unknown Player';
-      }
+    if (isTeamBasedPlayerMarket) {
+      // Group outcomes by player so each accordion only shows that player's selections
+      const playerOutcomeGroups = {};
 
-      if (!teamMap[teamName]) teamMap[teamName] = {};
-      if (!teamMap[teamName][playerName]) teamMap[teamName][playerName] = [];
+      filteredOutcomes.forEach((out) => {
+        if (!out?.team) return;
+        const teamName = out.team === '1' ? htn : atn || 'Unknown Team';
+        const playerName = extractPlayerName(out);
+        const key = `${teamName}__${playerName}`;
+        if (!playerOutcomeGroups[key]) {
+          playerOutcomeGroups[key] = { teamName, playerName, outcomes: [] };
+        }
+        playerOutcomeGroups[key].outcomes.push({ ...out });
+      });
 
-      const clonedMarket = {
-        ...market,
-        outcome: filteredOutcomes.map((o) => ({ ...o })),
-      };
+      Object.values(playerOutcomeGroups).forEach(({ teamName, playerName, outcomes }) => {
+        if (!teamMap[teamName]) teamMap[teamName] = {};
+        if (!teamMap[teamName][playerName]) teamMap[teamName][playerName] = [];
 
-      teamMap[teamName][playerName].push(clonedMarket);
+        const clonedMarket = {
+          ...market,
+          outcome: outcomes,
+        };
+
+        teamMap[teamName][playerName].push(clonedMarket);
+      });
     } else {
       normalMarkets.push({
         ...market,

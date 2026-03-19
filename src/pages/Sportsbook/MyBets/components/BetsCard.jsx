@@ -87,7 +87,7 @@ const BetsCard = ({
         {showAllBets ? (
           transaction?.Bets?.map((bet, index) => (
             <Box key={index} className="bet-wrap">
-              <Divider className="heading-text">{getMarketName(bet?.Market, bet?.outcome)}</Divider>
+              <Divider className="heading-text">{getMarketName(bet?.Market, bet)}</Divider>
 
               <Box className="icon">
                 {bet?.Sport?.iconUrl ? (
