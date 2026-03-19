@@ -9,10 +9,10 @@ const landingPageTextContent = (t) => ({
   landingBannerContent: {
     titleText: t('theMostRewardingCasinoExperience'),
     btnText: t('claimWelcomeBonus'),
-    imgSrcCasino: `${imgPath}landing-banner-img-01.webp`,
+    imgSrcCasino: `${imgPath}landing-banner-img-001.webp`,
     casinoIcon: <CasinoIcon />,
     casinoText: t('casino'),
-    imgSrcSports: `${imgPath}landing-banner-img-02.webp`,
+    imgSrcSports: `${imgPath}landing-banner-img-002.webp`,
     sportsIcon: <NewSportIcon />,
     sportsText: t('sports'),
   },
