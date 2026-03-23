@@ -12,7 +12,7 @@ import Prematches from '../../Prematches';
 import ThreeDotLoader from '../../../../../components/layout/Loader/ThreeDotLoader';
 // import Search from '../../../OldCode/Search';
 
-const LobbyTabContent = ({ searchText }) => {
+const LobbyTabContent = ({ searchText, onlyTopSports }) => {
   const { t } = useTranslation();
   const matchesRef = useRef();
   const location = useLocation();
@@ -49,14 +49,18 @@ const LobbyTabContent = ({ searchText }) => {
     <>
       {!loading ? (
         <GamesSliderSection
-          {...sportsbookPageTabsTextContent(t).sportsbookLobbyGamesContent[0]}
+          {...sportsbookPageTabsTextContent(t, onlyTopSports).sportsbookLobbyGamesContent[0]}
           gamesSlider={topSport}
         />
       ) : (
         <ThreeDotLoader />
       )}
-      <LiveMatches matchesRef={matchesRef} location={location} searchText={searchText} />
-      <Prematches matchesRef={matchesRef} location={location} searchText={searchText} />
+      {!onlyTopSports && (
+        <>
+          <LiveMatches matchesRef={matchesRef} location={location} searchText={searchText} />
+          <Prematches matchesRef={matchesRef} location={location} searchText={searchText} />
+        </>
+      )}
     </>
   );
 };

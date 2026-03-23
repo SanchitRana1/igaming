@@ -190,3 +190,12 @@ export const topLiveMatchesService = (data = {}) =>
       cache: true,
     },
   });
+
+export const sportsbookSearchMatchesService = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/search-events', data, {
+    server: microServices.SERVICE_URL_1,
+    params: data,
+    cacheConfigs: {
+      cache: false,
+    },
+  });

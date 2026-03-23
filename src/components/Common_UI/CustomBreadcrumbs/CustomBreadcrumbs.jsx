@@ -4,13 +4,13 @@ import { Breadcrumbs, Typography, Box } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import BreadcrumbsWrapper from './style';
 
-const CustomBreadcrumbs = ({ onClick, items, separator, maxItems }) => (
+const CustomBreadcrumbs = ({ onClick, items, separator, maxItems, allowLast }) => (
   <BreadcrumbsWrapper className="custom-breadcrumbs-wrapper">
     <Box className="breadcrumbs-box" onClick={onClick}>
       <Breadcrumbs separator={separator} maxItems={maxItems}>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
-          return isLast ? (
+          return isLast && !allowLast ? (
             <Typography key={index} color="text.primary">
               {item.label}
             </Typography>
