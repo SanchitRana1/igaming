@@ -4,7 +4,7 @@ import MyBets from '@page/Sportsbook/MyBets';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import PromoBannerSection from '../../../components/Common_Sections/PromoBannerSection';
-import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
+// import CustomSearchField from '../../../components/Common_UI/CustomSearchField';
 import CustomTabs from '../../../components/Common_UI/CustomTabs/CustomTabs';
 import LobbyTabContent from './components/GamesTabContent/LobbyTabContent';
 import HomeIcon from '../../../assets/icons/Home';
@@ -16,9 +16,11 @@ import { getAuthToken } from '../../../utils/tokenOps';
 // import BetsTableSection from '../BetsTableSection';
 import { getSportsAllStart } from '../../../redux-saga/sportsbook/sport/sport.redux';
 import i18n from '../../../translation';
-// import CustomPopperSearchField from '../../../components/Common_UI/CustomPopperSearchField';
+import CustomPopperSearchField from '../../../components/Common_UI/CustomPopperSearchField';
 import SportsbookHomeWrapper from './style';
-// import PopperSearchContent from './PopperSearchContent/PopperSearchContent';
+import PopperSearchContent from './PopperSearchContent/PopperSearchContent';
+// import useLandingHooks from '../../Home/hooks/useLandingHooks';
+// import GamesSliderSection from '../../../components/Common_Sections/GamesSliderSection';
 
 const Home = () => {
   const { t } = useTranslation();
@@ -31,6 +33,11 @@ const Home = () => {
     () => promoBannerTextContent(i18n.language)?.sportsbookPromoBannerContent?.cardContent || [],
     [i18n.language]
   );
+  // const {
+  //   homeGames,
+  //   handleFavouriteGame,
+  //   onGamePlayRedirect,
+  // } = useLandingHooks(t);
 
   const linkGamesTab = isLoggedIn
     ? [
@@ -70,15 +77,25 @@ const Home = () => {
           <Box className="sportsbook-home-wrap">
             <PromoBannerSection cardContent={sportsPromoBanners} />
 
-            {/* <CustomPopperSearchField>
-              <PopperSearchContent />
-            </CustomPopperSearchField> */}
+            <CustomPopperSearchField searchVal={searchVal} showPopper={debouncedSearch} setSearchVal={setSearchVal}>
+              <PopperSearchContent searchText={debouncedSearch} />
+              <LobbyTabContent searchText={searchVal} onlyTopSports />
+              {/* <GamesSliderSection
+              key={homeGames?.[0]}
+              games={homeGames?.[0]}
+              categoryId={Number(homeGames?.[0]?.gameCategoryId)}
+              handleFavouriteGame={handleFavouriteGame}
+              onGamePlayRedirect={onGamePlayRedirect}
+              isLoggedIn={isLoggedIn}
+              onlyTopCasino
+              /> */}
+            </CustomPopperSearchField>
 
-            <CustomSearchField
+            {/* <CustomSearchField
               searchVal={searchVal}
               setSearchVal={setSearchVal}
               placeholder={t('tabs.search.placeholder')}
-            />
+            /> */}
 
             <CustomTabs tabs={linkGamesTab} tabPanels={linkGamesTabPanel} defaultValue={0} useButtonTabs={false} />
 
