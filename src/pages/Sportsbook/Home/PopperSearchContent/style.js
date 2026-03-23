@@ -27,6 +27,50 @@ const PopperSearchContentWrapper = styled(Box)(({ theme }) => ({
         display: 'flex',
         flexDirection: 'column',
         gap: theme.spacing(1),
+        '.status-box': {
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: theme.spacing(0.5),
+
+          '.live-label': {
+            width: 'fit-content',
+            minHeight: theme.spacing(1.25),
+            backgroundColor: theme.palette.danger.light,
+            borderRadius: theme.spacing(0.25),
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.75),
+            fontWeight: 500,
+            lineHeight: 1,
+            textAlign: 'center',
+            whiteSpace: 'nowrap',
+            padding: theme.spacing(0.25, 0.375),
+            animation: 'liveLabelBlink 3000ms linear infinite',
+
+            '@keyframes liveLabelBlink': {
+              '0%, 100%': {
+                backgroundColor: theme.palette.danger.light,
+              },
+
+              '33.333%': {
+                backgroundColor: theme.palette.danger.main,
+              },
+
+              '66.666%': {
+                backgroundColor: theme.palette.danger.dark,
+              },
+            },
+          },
+
+          '.score-status': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.75),
+            fontWeight: 500,
+            lineHeight: 1.2,
+            whiteSpace: 'nowrap',
+          },
+        },
 
         '.odds-teams-name-wrap': {
           width: '100%',
@@ -41,6 +85,7 @@ const PopperSearchContentWrapper = styled(Box)(({ theme }) => ({
             flexDirection: 'column',
             gap: theme.spacing(0.5),
             overflow: 'hidden',
+            cursor: 'pointer',
 
             '.text-box': {
               width: '100%',
