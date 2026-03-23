@@ -8,8 +8,8 @@ import {
   getTopSportMatchesSuccess,
   getTopSportMatchesFailure,
   getSearchedMatchesStart,
-  getSearchedMatchesSuccess,
-  getSearchedMatchesFailure,
+  // getSearchedMatchesSuccess,
+  // getSearchedMatchesFailure,
   getSearchedLiveMatchesStart,
   getSearchedLiveMatchesSuccess,
   getSearchedLiveMatchesFailure,
@@ -25,10 +25,13 @@ import {
   getTopLiveMatchesStart,
   getTopLiveMatchesSuccess,
   getTopLiveMatchesFailure,
+  getSearchedMatchesSuccess,
+  getSearchedMatchesFailure,
 } from './matches.redux';
 import {
   getmatches,
   getSearchedMatchesService,
+  sportsbookSearchMatchesService,
   topLiveMatchesService,
   topSportMatchesService,
 } from '../../../network/services/sportsbook.service';
@@ -41,12 +44,13 @@ function* matchesWatcher() {
   yield takeEvery(getMatchesStart.type, matchesWorker);
   yield takeLatest(getTopSportMatchesStart.type, topSportMatchesWorker);
   yield takeLatest(getLiveMatchesStart.type, liveMatchesWorker);
-  yield takeLatest(getSearchedMatchesStart.type, searchMatchesWorker);
+  // yield takeLatest(getSearchedMatchesStart.type, searchMatchesWorker);
   yield takeLatest(getSearchedLiveMatchesStart.type, searchLiveMatchesWorker);
   yield takeLatest(getTournamentMatchesStart.type, getTournamentMatchesWorker);
   yield takeLatest(getLiveTournamentMatchesStart.type, getLiveTournamentMatchesWorker);
 
   yield takeLatest(getTopLiveMatchesStart.type, topLiveMatchesWorker);
+  yield takeLatest(getSearchedMatchesStart.type, sportsSearchMatchesWorker);
 }
 
 function* matchesWorker(action) {
@@ -160,20 +164,20 @@ function* liveMatchesWorker(action) {
     yield put(getLiveMatchesFailure());
   }
 }
-function* searchMatchesWorker(action) {
-  try {
-    const { isLive, limit, pageNo } = action.payload;
-    const searchValue = yield select((state) => state.sportsbook.matches.searchValue);
-    const data = yield getSearchedMatchesService({ isLive, limit, pageNo, search: searchValue });
+// function* searchMatchesWorker(action) {
+//   try {
+//     const { isLive, limit, pageNo } = action.payload;
+//     const searchValue = yield select((state) => state.sportsbook.matches.searchValue);
+//     const data = yield getSearchedMatchesService({ isLive, limit, pageNo, search: searchValue });
 
-    if (data) {
-      const matches = formatMatchesData(data);
-      yield put(getSearchedMatchesSuccess({ matches }));
-    }
-  } catch (error) {
-    yield put(getSearchedMatchesFailure());
-  }
-}
+//     if (data) {
+//       const matches = formatMatchesData(data);
+//       yield put(getSearchedMatchesSuccess({ matches }));
+//     }
+//   } catch (error) {
+//     yield put(getSearchedMatchesFailure());
+//   }
+// }
 
 function* searchLiveMatchesWorker(action) {
   try {
@@ -234,4 +238,16 @@ function* topLiveMatchesWorker(action) {
     yield put(getTopLiveMatchesFailure());
   }
 }
+
+function* sportsSearchMatchesWorker(action) {
+  try {
+    const data = yield sportsbookSearchMatchesService(action.payload);
+    if (data) {
+      yield put(getSearchedMatchesSuccess({ matches: data || {} }));
+    }
+  } catch {
+    yield put(getSearchedMatchesFailure());
+  }
+}
+
 export default matchesWatcher;

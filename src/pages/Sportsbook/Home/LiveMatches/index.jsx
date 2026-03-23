@@ -20,7 +20,10 @@ import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.r
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 // import { setGridView } from '../../../../redux-saga/sportsbook/setting/setting.redux';
 
-const LiveMatches = ({ matchesRef, searchText }) => {
+const LiveMatches = ({
+  matchesRef,
+  // , searchText
+}) => {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
 
@@ -40,9 +43,20 @@ const LiveMatches = ({ matchesRef, searchText }) => {
     }
   }, [filterAllSports, selectedSport]);
 
+  // useEffect(() => {
+  //   if (selectedSport) {
+  //     dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: 1, search: searchText }));
+  //     if (matchesRef) {
+  //       matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  //     }
+  //   }
+  //   return () => {
+  //     dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
+  //   };
+  // }, [selectedSport, searchText]);
   useEffect(() => {
     if (selectedSport) {
-      dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: 1, search: searchText }));
+      dispatch(getLiveMatchesStart({ isLive: true, sportId: Number(selectedSport), page: 1 }));
       if (matchesRef) {
         matchesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
       }
@@ -50,7 +64,7 @@ const LiveMatches = ({ matchesRef, searchText }) => {
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [selectedSport, searchText]);
+  }, [selectedSport]);
 
   const handleGridView = (viewType) => {
     dispatch(setGridView(viewType));
