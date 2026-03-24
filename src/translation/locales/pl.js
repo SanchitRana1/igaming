@@ -747,6 +747,7 @@ const pl = {
   updatedSuccessfully: 'Zaktualizowano pomyślnie',
 
   MakePrivateProfile: 'Ustaw swój profil jako prywatny',
+  hidden: 'Ukryty',
   privateProfileDescription: 'Po włączeniu tylko Ty będziesz widzieć szczegóły i aktywność swojego profilu.',
 
   // Contact Information
@@ -1095,6 +1096,8 @@ const pl = {
   LiveSupport: 'Wsparcie na żywo',
   Wallets: 'Portfele',
   BonusBalance: 'Saldo bonusowe',
+  wageringRequirement: 'Wymagania obrotu',
+  remaining: 'Pozostało',
   FreeBetBalance: 'Saldo darmowego zakładu',
   DisplayInFiat: 'Wyswietl w walucie fiducjarnej',
   freeBetActivationRequired: 'Wpłać minimalny depozyt, aby użyć salda darmowego zakładu.',

@@ -1089,6 +1089,8 @@ const en = {
   LiveSupport: 'Live Support',
   Wallets: 'Wallets',
   BonusBalance: 'Bonus Balance',
+  wageringRequirement: 'Wagering Requirement',
+  remaining: 'Remaining',
   FreeBetBalance: 'Free Bet Balance',
   DisplayInFiat: 'Display In Fiat',
   freeBetActivationRequired: 'Please make a minimum deposit to use your Free Bet balance.',
@@ -1194,6 +1196,7 @@ const en = {
   VipTransferBonus: 'VIP Transfer Bonus',
 
   MakePrivateProfile: 'Make Your Profile Private',
+  hidden: 'Hidden',
   privateProfileDescription: 'When enabled, only you can see your profile details and activity.',
 
   commissionRate: 'Commission Rate',

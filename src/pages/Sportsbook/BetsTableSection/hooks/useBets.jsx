@@ -9,11 +9,13 @@ import { useTheme } from '@mui/material/styles';
 import { useSelector } from 'react-redux';
 import UserIcon from '../../../../assets/icons/User';
 import { formatCurrency, oddsConverter } from '../../../../helpers/helper';
+import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 
-const useBets = ({ betData }) => {
+const useBets = ({ betData, hidePlayerColumn = false }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
+  const anonymous = '/assets/images/svg-images/anonymous.svg';
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
 
@@ -26,12 +28,13 @@ const useBets = ({ betData }) => {
           ]
         : [
             { col: 'betsDetails.match', alignment: 'left', mapTo: 'matchName' },
-            { col: 'betsDetails.player', alignment: 'left', mapTo: 'username' },
+
+            ...(hidePlayerColumn ? [] : [{ col: 'betsDetails.player', alignment: 'left', mapTo: 'username' }]),
             { col: 'betsDetails.stake', alignment: 'left', mapTo: 'stake' },
             { col: 'betsDetails.odds', alignment: 'right', mapTo: 'price' },
             { col: 'betsDetails.time', alignment: 'right', mapTo: 'createdAt' },
           ],
-    [isMobile]
+    [isMobile, hidePlayerColumn]
   );
 
   const columns = useMemo(
@@ -54,7 +57,27 @@ const useBets = ({ betData }) => {
             val = bet?.matchName || '-';
             break;
           case 'username':
-            val = bet?.username || '-';
+            if (bet?.isPrivate) {
+              val = (
+                <CustomTooltip title={t('hidden')} placement="top">
+                  <Box sx={{ display: 'inline-block' }}>
+                    <Typography
+                      component="span"
+                      style={{
+                        userSelect: 'none',
+                        cursor: 'not-allowed',
+                        fontStyle: 'italic',
+                        color: theme.palette.coolGrey.main,
+                      }}
+                    >
+                      {t('hidden')}
+                    </Typography>
+                  </Box>
+                </CustomTooltip>
+              );
+            } else {
+              val = bet?.username || '-';
+            }
             break;
           case 'stake': {
             const formattedStake = formatCurrency(bet?.stake, bet?.stake > 0 ? 5 : 2);
@@ -88,10 +111,17 @@ const useBets = ({ betData }) => {
 
         obj[el.col.toLowerCase()] =
           el.mapTo === 'username' || el?.mapTo === 'matchName' ? (
-            <Box className="game-cell" display="flex" gap={1}>
+            <Box
+              className="game-cell"
+              display="flex"
+              gap={1}
+              onClick={el?.mapTo === 'username' && bet?.isPrivate ? (e) => e.stopPropagation() : undefined}
+            >
               <Box className="img-box">
                 {el?.mapTo === 'username' ? (
-                  bet?.fullData?.User?.VipTier?.Vip?.imageUrl ? (
+                  bet?.isPrivate ? (
+                    <img src={anonymous} alt="anonymous" />
+                  ) : bet?.fullData?.User?.VipTier?.Vip?.imageUrl ? (
                     <img src={bet?.fullData?.User?.VipTier?.Vip?.imageUrl} alt="User" />
                   ) : (
                     <UserIcon />
