@@ -24,7 +24,7 @@ import BetDetailModalWrapper from './style';
 
 const BetDetailModal = ({ bet, onClose, betSlipId }) => {
   const { t, i18n } = useTranslation();
-  const { username, stake, price, multiPrice, createdAt, profileImage, fullData, Currency } = bet || {};
+  const { username, isPrivate, stake, price, multiPrice, createdAt, profileImage, fullData, Currency } = bet || {};
   const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
   const bets = useSelector(
     (state) => state.sportsbook.betslip.bets,
@@ -173,12 +173,29 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
           <>
             <Box className="bet-detail-wrap">
               <Box className="bet-detail-box">
-                <Avatar src={profileImage || ''}>{!profileImage && <UserIcon fontSize="inherit" />}</Avatar>
+                <Avatar src={isPrivate ? '/assets/images/svg-images/anonymous.svg' : profileImage || ''}>
+                  {!isPrivate && !profileImage && <UserIcon fontSize="inherit" />}
+                </Avatar>
 
                 <Box className="text-box">
                   <Typography variant="h6" className="username-text">
-                    {username}
-                    <CustomCopyButton data={fullData?.User?.userName} message={t('betDetails.copySuccess')} />
+                    {isPrivate ? (
+                      <Typography
+                        component="span"
+                        style={{
+                          fontStyle: 'italic',
+                          cursor: 'not-allowed',
+                          userSelect: 'none',
+                        }}
+                      >
+                        {t('hidden')}
+                      </Typography>
+                    ) : (
+                      <>
+                        {username}
+                        <CustomCopyButton data={fullData?.User?.userName} message={t('betDetails.copySuccess')} />
+                      </>
+                    )}
                   </Typography>
                   <Typography component="span" className="date-time-text">
                     {formattedDate(createdAt)}

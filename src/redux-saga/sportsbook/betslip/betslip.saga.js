@@ -49,12 +49,7 @@ function* betslipWorker() {
     const { bets: formattedBets = [] } = formattedData;
     const forLive = formattedBets?.some((bet) => bet?.selections?.some((selection) => selection?.isLive)) ?? false;
     const betCount = formattedBets?.length;
-    const errorMessage =
-      betCount === 0
-        ? i18next.t('noBetsToPlace')
-        : formattedBets?.some((b) => Number(b?.stake) <= 0)
-          ? i18next.t('betAmountGreaterThanZero')
-          : null;
+    const errorMessage = betCount === 0 ? i18next.t('noBetsToPlace') : null;
 
     if (errorMessage) {
       openErrorToaster({ message: errorMessage });
