@@ -750,6 +750,7 @@ const es = {
   updatedSuccessfully: 'Actualizado con éxito',
 
   MakePrivateProfile: 'Haz que tu perfil sea privado',
+  hidden: 'Oculto',
   privateProfileDescription: 'Cuando esté activado, solo tú podrás ver los detalles y la actividad de tu perfil.',
 
   // Contact Information
@@ -1101,6 +1102,8 @@ const es = {
   LiveSupport: 'Soporte en vivo',
   Wallets: 'Monederos',
   BonusBalance: 'Saldo de bonificación',
+  wageringRequirement: 'Requisito de apuesta',
+  remaining: 'Restante',
   FreeBetBalance: 'Saldo de apuesta gratuita',
   DisplayInFiat: 'Mostrar en moneda fiduciaria',
   freeBetActivationRequired: 'Haz un depósito mínimo para usar tu saldo de Apuesta Gratis.',

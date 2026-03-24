@@ -30,6 +30,7 @@ const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
           ? `${getInitials(homeName)} ${t('betsDetails.vs')} ${getInitials(awayName)}`
           : `${homeName} ${t('betsDetails.vs')} ${awayName}`,
       username: User?.userName || '',
+      isPrivate: User?.isPrivate || false,
       stake,
       Currency,
       price: totalOdds,
@@ -42,7 +43,7 @@ const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
     };
   });
 
-const BetTabContent = ({ bets }) => {
+const BetTabContent = ({ bets, type }) => {
   const { t, i18n } = useTranslation();
   const { loading } = useSelector((state) => state.sportsbook.sportsBets);
   const [selectedBet, setSelectedBet] = useState(null);
@@ -52,14 +53,19 @@ const BetTabContent = ({ bets }) => {
   const transformed = useMemo(() => transformSimpleBets(bets, isMobile, t, i18n), [bets, t, isMobile, i18n]);
   const [selectedProfileUser, setSelectedProfileUser] = useState(null);
 
-  const { columns, data } = useBets({ betData: transformed, t });
+  const hidePlayerColumn = type === 'myBets';
+  const { columns, data } = useBets({ betData: transformed, t, hidePlayerColumn });
   const [isProfileOpen, setProfileOpen] = useState(false);
   const handleClose = () => setProfileOpen(false);
   const { isLoggedIn } = useSelector((state) => state?.auth);
 
   const handleOpenProfile = (user) => {
     setSelectedProfileUser(transformed[user]);
-    setProfileOpen(true);
+    if (transformed[user]?.isPrivate) {
+      setProfileOpen(false);
+    } else {
+      setProfileOpen(true);
+    }
   };
 
   return (
