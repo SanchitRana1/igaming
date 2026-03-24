@@ -11,9 +11,7 @@ import MatchContent from '../components/MatchContent';
 import SportsbookOddsWrapper from '../../../../../components/Common_Sections/SportsbookOddsSection/style';
 
 const usePopperSearchContent = ({ searchText }) => {
-  const { searchedMatches, searchedMatchesLoading, searchedLiveMatches } = useSelector(
-    (state) => state.sportsbook.matches
-  );
+  const { searchedMatches, searchedMatchesLoading } = useSelector((state) => state.sportsbook.matches);
   // const dispatch = useDispatch();
   // const { t } = useTranslation();
 
@@ -44,7 +42,7 @@ const usePopperSearchContent = ({ searchText }) => {
   //   return Object.values(sportsMap);
   // }, [searchedMatches]);
   const groupedSportsArray = useMemo(() => {
-    const allMatches = [...(searchedLiveMatches || []), ...(searchedMatches || [])];
+    const allMatches = searchedMatches;
 
     if (!allMatches.length) return [];
 
@@ -77,7 +75,7 @@ const usePopperSearchContent = ({ searchText }) => {
     });
 
     return Object.values(sportsMap);
-  }, [searchedMatches, searchedLiveMatches]);
+  }, [searchedMatches]);
 
   const sportsTabs = groupedSportsArray?.map((item, index) => ({
     label: item?.Sport?.sportName?.[i18n.language] || item?.Sport?.sportName?.en,
