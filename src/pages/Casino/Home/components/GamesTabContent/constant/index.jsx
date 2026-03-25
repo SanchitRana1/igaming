@@ -138,6 +138,14 @@ export const BetskiOriginalCards = [
     id: 6,
     gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}MultiCrash.webp`} isComingSoon />,
   },
+  {
+    id: 7,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}Plinko.webp`} isComingSoon />,
+  },
+  {
+    id: 8,
+    gameCardContent: <CustomGameCard gameImgSrc={`${imgPath}Crash.webp`} isComingSoon />,
+  },
 ];
 
 const casinoPageTabsTextContent = {
