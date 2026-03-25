@@ -11,6 +11,8 @@ import { getUpdateNotificationStart } from '../../../redux-saga/notifications/no
 import TermsAndConditionsSection from '../../../pages/Promotions/components/TermsAndConditionsSection';
 import getFreeBetTermsContent from './constants';
 
+const imgPath = '/assets/images/stock-images/';
+
 const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
   const { t } = useTranslation();
   const freeBetTermsContent = getFreeBetTermsContent(t);
@@ -53,11 +55,11 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
           <Box className="free-bet-box">
             <Box className="banner-wrap">
               <Box className="banner-box">
-                <img src="/assets/images/stock-images/free-bet-banner-character-img.webp" alt="Icon" />
+                <img src={`${imgPath}free-bet-banner-character-img.webp`} alt="Icon" />
               </Box>
             </Box>
 
-            <Box className="text-box">
+            <Box className="title-text-box">
               <Typography variant="h6" className="title-text">
                 {t('freeBetTitle')}
               </Typography>
@@ -102,6 +104,7 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
             </Box>
 
             <TermsAndConditionsSection termsData={terms} noMargin />
+
             <Box className="bottom-text-box">
               {/* <div className="link-text" onClick={() => setShowTerms((prev) => !prev)}>
                 {t('termsAndConditions')}
