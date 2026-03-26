@@ -7,10 +7,11 @@
 // import StarCheckIcon from '../../../../assets/icons/Star-Check';
 // import SurpriseGiftBoxIcon from '../../../../assets/icons/Surprise-Gift-Box';
 // import LifetimeHeartIcon from '../../../../assets/icons/Lifetime-Heart';
+import { getLocalizedImageSrc } from '@helpers/helper';
 
 const imgPath = '/assets/images/stock-images/';
 
-const vipMillionDollarClubBannerContent = {
+const vipMillionDollarClubBannerContent = () => ({
   // headingText: 'Betski Millionaire Club',
   // titleText: 'Betski Millionaire Club',
   // paraText: (
@@ -50,8 +51,8 @@ const vipMillionDollarClubBannerContent = {
   //   </Box>
   // ),
   // characterImgSrc: `${imgPath}vip-million-dollar-club-character-img-01.webp`,
-  bgImgSrc: `${imgPath}vip-million-dollar-club-banner-img.webp`,
-  bgMobileImgSrc: `${imgPath}mobile-vip-million-dollar-club-banner-img.webp`,
-};
+  bgImgSrc: getLocalizedImageSrc(`${imgPath}vip-million-dollar-club-banner-img.webp`),
+  bgMobileImgSrc: getLocalizedImageSrc(`${imgPath}mobile-vip-million-dollar-club-banner-img.webp`),
+});
 
 export default vipMillionDollarClubBannerContent;
