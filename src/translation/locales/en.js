@@ -452,7 +452,10 @@ const en = {
   homeNav: 'Home',
   allPromotions: 'All Promotions',
   weeklyRaces: 'Weekly Races',
+  weekly: 'Weekly',
+  monthly: 'Monthly',
   monthlyRaces: 'Monthly Races',
+  raceResetsIn: 'Race resets in:',
 
   // VIP and Rewards
   rewards: 'Rewards',

@@ -1,12 +1,15 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
-import { useDispatch, useSelector } from 'react-redux';
+import {
+  // useDispatch,
+  useSelector,
+} from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-import CurrencyAccordion from '../child-components/CurrencyAccordion';
+// import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
-import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
+// import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import { withdrawFiatValidationSchema } from '../../schema';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
@@ -20,8 +23,8 @@ const WithDrawFiat = ({ handleClose }) => {
     currencyOptions,
     selectedCurrency,
     handleFiatDeposit,
-    solutionList,
-    isDepositSolutionListLoading,
+    // solutionList,
+    // isDepositSolutionListLoading,
     handleCurrencyChange,
     selectedSolutionId,
     setSelectedSolutionId,
@@ -34,7 +37,7 @@ const WithDrawFiat = ({ handleClose }) => {
     [currencyOptions]
   );
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
   const { isProfileComplete, emailVerified } = userData || {};
 
@@ -45,12 +48,12 @@ const WithDrawFiat = ({ handleClose }) => {
     }
   }, [isWithDrawFiatLoading, handleClose]);
 
-  useEffect(() => {
-    dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD', type: 'withdraw' }));
-  }, [dispatch, selectedCurrency]);
+  // useEffect(() => {
+  //   dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD', type: 'withdraw' }));
+  // }, [dispatch, selectedCurrency]);
 
   const initialValues = {
-    currency: selectedCurrency || '',
+    currency: selectedCurrency || 'USD',
     method: selectedSolutionId || '',
     amount: '',
     cardPan: '',
@@ -72,7 +75,7 @@ const WithDrawFiat = ({ handleClose }) => {
         {(userData && !isProfileComplete) || !emailVerified ? (
           <Verification />
         ) : paymentURL ? (
-          <Box sx={{ width: '100%', height: '600px', border: 'none' }}>
+          <Box sx={{ width: '100%', minHeight: '400px', height: '70vh', maxHeight: '600px', border: 'none' }}>
             <iframe
               src={paymentURL}
               title={t('PaymentGateway')}
@@ -86,7 +89,7 @@ const WithDrawFiat = ({ handleClose }) => {
           <Formik
             initialValues={initialValues}
             enableReinitialize
-            validationSchema={withdrawFiatValidationSchema(t)}
+            validationSchema={withdrawFiatValidationSchema(t, selectedCurrency)}
             onSubmit={handleSubmit}
           >
             {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
@@ -126,30 +129,30 @@ const WithDrawFiat = ({ handleClose }) => {
 
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
-                      {selectedSolutionId ? (
-                        <>
-                          <CustomTextField
-                            name="cardPan"
-                            inputType="textField"
-                            inputLabel={t('CardNumber')}
-                            placeholder={t('EnterCardNumber')}
-                            value={values.cardPan}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            required
-                          />
-                          <CustomTextField
-                            name="amount"
-                            inputType="textField"
-                            inputLabel={t('Amount')}
-                            placeholder={t('EnterValue')}
-                            value={values.amount}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            required
-                          />
-                        </>
-                      ) : (
+                      {/* {selectedSolutionId || values.currency === 'USD' ? ( */}
+                      <>
+                        <CustomTextField
+                          name="cardPan"
+                          inputType="textField"
+                          inputLabel={t('CardNumber')}
+                          placeholder={t('EnterCardNumber')}
+                          value={values.cardPan}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          required
+                        />
+                        <CustomTextField
+                          name="amount"
+                          inputType="textField"
+                          inputLabel={t('Amount')}
+                          placeholder={t('EnterValue')}
+                          value={values.amount}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          required
+                        />
+                      </>
+                      {/* ) : (
                         <>
                           <Typography component="label" className="label-text">
                             {t('WithdrawMethod')}
@@ -163,11 +166,11 @@ const WithDrawFiat = ({ handleClose }) => {
                             }}
                           />
                         </>
-                      )}
+                      )} */}
                     </Box>
                   </Grid>
 
-                  {selectedSolutionId && (
+                  {(selectedSolutionId || values.currency === 'USD') && (
                     <Grid item us={12}>
                       <CustomButton buttonType="primary" type="submit" disabled={isWithDrawFiatLoading} fullWidth>
                         {isWithDrawFiatLoading ? t('Processing') : t('ContinueToWithdraw')}
