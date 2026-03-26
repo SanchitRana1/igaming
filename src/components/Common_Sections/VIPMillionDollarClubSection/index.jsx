@@ -8,7 +8,7 @@ const VIPMillionDollarClubSection = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { headingText, titleText, paraText, characterImgSrc, bgImgSrc, bgMobileImgSrc } =
-    vipMillionDollarClubBannerContent;
+    vipMillionDollarClubBannerContent();
 
   return (
     <VIPMillionDollarClubWrapper className="vip-million-dollar-club-wrapper">
