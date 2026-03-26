@@ -46,7 +46,6 @@ const SingleEvent = () => {
     !singleEventLoading &&
     !sportsBetsLoading &&
     // !marketLoading &&
-    singleEvent &&
     (marketCategories.length === 0 || !marketLoading);
 
   const sportInfo = allSports.find((sport) => sport.sportId === singleEvent?.sportId);
