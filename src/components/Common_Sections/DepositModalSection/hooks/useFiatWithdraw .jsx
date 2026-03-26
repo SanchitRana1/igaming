@@ -73,10 +73,7 @@ const useFiatWithdraw = () => {
       icon: currencyIconMap[currency] || undefined,
     }));
 
-    const localOnlyCurrencies = [
-      'USD',
-      // 'PAB', 'ECU'
-    ];
+    const localOnlyCurrencies = ['PAB', 'ECU'];
     localOnlyCurrencies.forEach((c) => {
       if (!providedOptions.find((opt) => opt.value === c)) {
         providedOptions.push({
@@ -149,18 +146,7 @@ const useFiatWithdraw = () => {
       navigate('/account/profile');
       return;
     }
-    const payloadCurrency = values?.currency || selectedCurrency;
-    const mappedCurrency = currencyPayloadMap[payloadCurrency] || payloadCurrency;
-
-    dispatch(
-      withDrawFiatStart({
-        ...values,
-        currency: mappedCurrency,
-        currencyCode: mappedCurrency,
-        method: selectedSolutionId || values?.method,
-        solutionId: selectedSolutionId || values?.solutionId,
-      })
-    );
+    dispatch(withDrawFiatStart(values));
   };
   useEffect(
     () => () => {
