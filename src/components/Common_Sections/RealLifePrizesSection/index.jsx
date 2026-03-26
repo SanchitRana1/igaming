@@ -8,7 +8,7 @@ import RealLifePrizesWrapper from './style';
 const RealLifePrizesSection = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const { headingText, titleText, paraText, characterImgSrc, bgImgSrc, bgMobileImgSrc } = realLifePrizesBannerContent;
+  const { headingText, titleText, paraText, characterImgSrc, bgImgSrc, bgMobileImgSrc } = realLifePrizesBannerContent();
 
   return (
     <RealLifePrizesWrapper className="real-life-prizes-wrapper">
