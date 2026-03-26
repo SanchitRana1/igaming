@@ -12,6 +12,7 @@ const Match = ({ navigate, hideLoader = false, preventAutoMarketLoad = false, fr
   const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
   const loading = useSelector((state) => state?.sportsbook?.singleEvent?.loading);
   const marketIds = useSelector((state) => state?.sportsbook?.singleEvent?.marketIds);
+  const marketCategories = useSelector((state) => state?.sportsbook?.singleEvent?.marketCategories);
   if (hideLoader && loading) {
     return null;
   }
@@ -29,7 +30,7 @@ const Match = ({ navigate, hideLoader = false, preventAutoMarketLoad = false, fr
             fromTab={fromTab}
           />
         ) : (
-          <DataNotFound label={t('MATCH_NOT_FOUND')} />
+          <DataNotFound label={marketCategories.length === 0 ? t('noMarketsFound') : t('MATCH_NOT_FOUND')} />
         )
       ) : (
         <Box display="flex" justifyContent="center" alignItems="center" minHeight="150px">
