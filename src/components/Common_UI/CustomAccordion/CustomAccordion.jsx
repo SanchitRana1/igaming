@@ -6,6 +6,7 @@ import ChevronDownIcon from '../../../assets/icons/Chevron-Down';
 const CustomAccordion = ({
   panelId,
   expanded,
+  defaultExpanded,
   onChange,
   disabled,
   titleText,
@@ -18,6 +19,7 @@ const CustomAccordion = ({
 }) => (
   <AccordionWrapper
     expanded={expanded}
+    defaultExpanded={defaultExpanded}
     onChange={onChange}
     disabled={disabled}
     elevation={0}
