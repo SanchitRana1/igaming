@@ -1,26 +1,23 @@
 import React, { useEffect, useRef } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
-import {
-  //  useDispatch,
-  useSelector,
-} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-// import CurrencyAccordion from '../child-components/CurrencyAccordion';
+import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 import useFiatDeposit from '../../hooks/useFiatDeposit';
 import { depositFiatvalidationSchema } from '../../schema';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
-// import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
+import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import Verification from './Verification';
-// import BonusDropdown from '../child-components/BonusDropdown';
+import BonusDropdown from '../child-components/BonusDropdown';
 
-// const currencyPayloadMap = {
-//   ECU: 'USD',
-//   PAB: 'USD',
-// };
+const currencyPayloadMap = {
+  ECU: 'USD',
+  PAB: 'USD',
+};
 
 const DepositFiat = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -29,49 +26,41 @@ const DepositFiat = ({ handleClose }) => {
     currencyOptions,
     selectedCurrency,
     handleFiatDeposit,
-    // solutionList,
-    // isDepositSolutionListLoading,
+    solutionList,
+    isDepositSolutionListLoading,
     handleCurrencyChange,
     selectedSolutionId,
     setSelectedSolutionId,
     isDepositFiatLoading,
     paymentURL,
     bonusType,
-    // setBonusType,
+    setBonusType,
   } = useFiatDeposit();
 
   useEffect(() => {
-    if (!hasSubmitted.current || isDepositFiatLoading) return;
-
-    hasSubmitted.current = false;
-
-    if (!paymentURL) {
+    if (hasSubmitted.current && !isDepositFiatLoading) {
+      hasSubmitted.current = false;
       handleClose?.();
     }
-  }, [isDepositFiatLoading, handleClose, paymentURL]);
+  }, [isDepositFiatLoading, handleClose]);
 
   // Only show these two currencies in the deposit currency dropdown
-  const visibleCurrencyOptions = (currencyOptions || []).filter((cur) =>
-    [
-      'USD',
-      // 'PAB'
-    ].includes(cur.value)
-  );
+  const visibleCurrencyOptions = (currencyOptions || []).filter((cur) => ['USD', 'PAB'].includes(cur.value));
 
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
-  // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const { isProfileComplete, emailVerified } = userData || {};
-  // const isNewUser = !!userData?.newUser;
-  // const referredCode = userData?.referId;
-  // const showPromocode = referredCode == null;
-  // useEffect(() => {
-  //   const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency || 'USD';
-  //   dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency, type: 'deposit' }));
-  // }, [dispatch, selectedCurrency]);
+  const isNewUser = !!userData?.newUser;
+  const referredCode = userData?.referId;
+  const showPromocode = referredCode == null;
+  useEffect(() => {
+    const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency || 'USD';
+    dispatch(depositSolutionListFiatStart({ currencyCode: effectiveCurrency, type: 'deposit' }));
+  }, [dispatch, selectedCurrency]);
 
   const initialValues = {
-    currency: selectedCurrency || 'USD',
+    currency: selectedCurrency || '',
     method: selectedSolutionId || '',
     amount: '',
   };
@@ -93,8 +82,7 @@ const DepositFiat = ({ handleClose }) => {
         {(userData && !isProfileComplete) || !emailVerified ? (
           <Verification />
         ) : paymentURL ? (
-          <Box sx={{ width: '100%', minHeight: '400px', height: '70vh', maxHeight: '600px', border: 'none' }}>
-            {' '}
+          <Box sx={{ width: '100%', height: '600px', border: 'none' }}>
             <iframe
               src={paymentURL}
               title={t('PaymentGateway')}
@@ -108,7 +96,7 @@ const DepositFiat = ({ handleClose }) => {
           <Formik
             initialValues={initialValues}
             enableReinitialize
-            validationSchema={depositFiatvalidationSchema(t, selectedCurrency)}
+            validationSchema={depositFiatvalidationSchema(t)}
             onSubmit={handleSubmit}
           >
             {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
@@ -139,7 +127,7 @@ const DepositFiat = ({ handleClose }) => {
                       )}
                     </Box>
                   </Grid>
-                  {/* {environment !== 'production' && isNewUser && (
+                  {environment !== 'production' && isNewUser && (
                     <Grid item us={12}>
                       <Box className="bonus-dropdown-box">
                         <Typography component="label" className="label-text">
@@ -166,7 +154,7 @@ const DepositFiat = ({ handleClose }) => {
                         />
                       </Box>
                     </Grid>
-                   )} */}
+                  )}
 
                   {/* <Grid item us={12}>
                     <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
@@ -180,17 +168,7 @@ const DepositFiat = ({ handleClose }) => {
 
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
-                      <CustomTextField
-                        name="amount"
-                        inputType="numberField"
-                        inputLabel={t('Amount')}
-                        placeholder={t('EnterValue')}
-                        value={values.amount}
-                        onChange={handleChange}
-                        required
-                        onBlur={handleBlur}
-                      />
-                      {/* {selectedSolutionId || values.currency === 'USD' ? (
+                      {selectedSolutionId ? (
                         <CustomTextField
                           name="amount"
                           inputType="numberField"
@@ -217,17 +195,16 @@ const DepositFiat = ({ handleClose }) => {
                           />
                         </>
                       )}
-                      )} */}
                     </Box>
                   </Grid>
 
-                  {/* {(selectedSolutionId || values.currency === 'USD') && ( */}
-                  <Grid item us={12}>
-                    <CustomButton buttonType="primary" type="submit" disabled={isDepositFiatLoading} fullWidth>
-                      {isDepositFiatLoading ? t('Processing') : t('ContinueToDeposit')}
-                    </CustomButton>
-                  </Grid>
-                  {/* )}{' '} */}
+                  {selectedSolutionId && (
+                    <Grid item us={12}>
+                      <CustomButton buttonType="primary" type="submit" disabled={isDepositFiatLoading} fullWidth>
+                        {isDepositFiatLoading ? t('Processing') : t('ContinueToDeposit')}
+                      </CustomButton>
+                    </Grid>
+                  )}
                 </Grid>
               </Form>
             )}

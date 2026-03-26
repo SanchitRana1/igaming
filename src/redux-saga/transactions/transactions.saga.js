@@ -222,7 +222,7 @@ function* depositFiatWorker(action) {
             data,
           })
         );
-        // openSuccessToaster({ message: data?.message || translateLanguage('depositrequestedsuccessfully') });
+        openSuccessToaster({ message: data?.message || translateLanguage('depositrequestedsuccessfully') });
       }
     }
     if (data?.errors) {
