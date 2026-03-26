@@ -73,10 +73,7 @@ const useFiatDeposit = () => {
       value: currency,
       icon: currencyIconMap[currency] || undefined,
     }));
-    const localOnlyCurrencies = [
-      'USD',
-      // 'PAB', 'ECU'
-    ];
+    const localOnlyCurrencies = ['PAB', 'ECU'];
     localOnlyCurrencies.forEach((c) => {
       if (!providedOptions.find((opt) => opt.value === c)) {
         providedOptions.push({
