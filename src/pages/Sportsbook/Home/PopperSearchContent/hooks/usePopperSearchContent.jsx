@@ -9,89 +9,50 @@ import i18n from '../../../../../translation';
 // import LobbyTabContent from "../../components/GamesTabContent/LobbyTabContent";
 import MatchContent from '../components/MatchContent';
 import SportsbookOddsWrapper from '../../../../../components/Common_Sections/SportsbookOddsSection/style';
+import { groupAndSortMatches } from '../../../../../helpers/sportsBookHelper';
 
 const usePopperSearchContent = ({ searchText }) => {
   const { searchedMatches, searchedMatchesLoading } = useSelector((state) => state.sportsbook.matches);
-  // const dispatch = useDispatch();
-  // const { t } = useTranslation();
 
   // const groupedSportsArray = useMemo(() => {
-  //   if (!searchedMatches && !searchedLiveMatches) return [];
+  //   const allMatches = searchedMatches;
+
+  //   if (!allMatches.length) return [];
 
   //   const sportsMap = {};
 
-  //   searchedMatches.forEach((item) => {
+  //   allMatches.forEach((item) => {
   //     const sportId = item.sportId;
 
   //     if (!sportsMap[sportId]) {
   //       sportsMap[sportId] = {
   //         sportId: item.sportId,
   //         Sport: item.Sport,
-  //         tournaments: []
+  //         tournaments: [],
   //       };
   //     }
-
-  //     sportsMap[sportId].tournaments.push({
-  //       tournamentId: item.tournamentId,
-  //       tournamentName: item.tournamentName,
-  //       Country: item.Country,
-  //       matches: item.matches || []
-  //     });
+  //     // Check if tournament already exists
+  //     const existingTournament = sportsMap[sportId].tournaments.find((t) => t.tournamentId === item.tournamentId);
+  //     if (existingTournament) {
+  //       existingTournament.matches = [...existingTournament.matches, ...(item.matches || [])];
+  //     } else {
+  //       sportsMap[sportId].tournaments.push({
+  //         tournamentId: item.tournamentId,
+  //         tournamentName: item.tournamentName,
+  //         Country: item.Country,
+  //         matches: item.matches || [],
+  //       });
+  //     }
   //   });
-
   //   return Object.values(sportsMap);
   // }, [searchedMatches]);
-  const groupedSportsArray = useMemo(() => {
-    const allMatches = searchedMatches;
-
-    if (!allMatches.length) return [];
-
-    const sportsMap = {};
-
-    allMatches.forEach((item) => {
-      const sportId = item.sportId;
-
-      if (!sportsMap[sportId]) {
-        sportsMap[sportId] = {
-          sportId: item.sportId,
-          Sport: item.Sport,
-          tournaments: [],
-        };
-      }
-
-      // Check if tournament already exists
-      const existingTournament = sportsMap[sportId].tournaments.find((t) => t.tournamentId === item.tournamentId);
-
-      if (existingTournament) {
-        existingTournament.matches = [...existingTournament.matches, ...(item.matches || [])];
-      } else {
-        sportsMap[sportId].tournaments.push({
-          tournamentId: item.tournamentId,
-          tournamentName: item.tournamentName,
-          Country: item.Country,
-          matches: item.matches || [],
-        });
-      }
-    });
-
-    return Object.values(sportsMap);
-  }, [searchedMatches]);
+  const groupedSportsArray = useMemo(() => groupAndSortMatches(searchedMatches), [searchedMatches]);
 
   const sportsTabs = groupedSportsArray?.map((item, index) => ({
     label: item?.Sport?.sportName?.[i18n.language] || item?.Sport?.sportName?.en,
     value: index,
     sportId: item?.sportId,
   }));
-
-  // useEffect(() => {
-  //   if (searchText) {
-  //     dispatch(getSearchedMatchesStart({ search: searchText })
-  //     );
-  //   }
-  //   return () => {
-  //     dispatch(closeEventsSocket({ topMatches: true }));
-  //   };
-  // }, [searchText]);
 
   const tabPanels = groupedSportsArray?.map((sportData, index) => ({
     value: index,
@@ -100,7 +61,7 @@ const usePopperSearchContent = ({ searchText }) => {
         <Box className="sportsbook-odds-section">
           <Box className="sportsbook-odds-wrap">
             <Box className="sportsbook-odds-box">
-              {sportData.tournaments.map((tournament) =>
+              {/* {sportData.tournaments.map((tournament) =>
                 tournament.matches.map((currMatch) => {
                   const matchInfo = {
                     tournamentName: tournament.tournamentName?.[i18n.language] || tournament.tournamentName?.en,
@@ -119,7 +80,24 @@ const usePopperSearchContent = ({ searchText }) => {
 
                   return <MatchContent key={currMatch.matchId} match={currMatch} matchInfo={matchInfo} />;
                 })
-              )}
+              )} */}
+              {sportData.matches.map((currMatch) => {
+                const matchInfo = {
+                  tournamentName: currMatch.tournamentName?.[i18n.language] || currMatch.tournamentName?.en,
+
+                  tournamentId: currMatch.tournamentId,
+
+                  sportName: sportData.Sport?.sportName?.[i18n.language] || sportData.Sport?.sportName?.en,
+
+                  sportId: sportData.sportId,
+
+                  countryName: currMatch.country?.countryName?.[i18n.language] || currMatch.country?.countryName?.en,
+
+                  countryId: currMatch.country?.countryId,
+                };
+
+                return <MatchContent key={currMatch.matchId} match={currMatch} matchInfo={matchInfo} />;
+              })}
             </Box>
           </Box>
         </Box>

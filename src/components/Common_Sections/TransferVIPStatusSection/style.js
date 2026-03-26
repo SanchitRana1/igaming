@@ -11,6 +11,7 @@ const TransferVIPStatusWrapper = styled(Box)(({ theme }) => ({
     '.transfer-vip-status-wrap': {
       '.landing-simple-banner-wrapper': {
         margin: theme.spacing(0),
+        cursor: 'pointer',
 
         '.landing-simple-banner-section': {
           '.landing-simple-banner-wrap': {
