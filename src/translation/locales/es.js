@@ -453,7 +453,10 @@ const es = {
   homeNav: 'Inicio',
   allPromotions: 'Todas las promociones',
   weeklyRaces: 'Carreras semanales',
+  weekly: 'Semanal',
+  monthly: 'Mensual',
   monthlyRaces: 'Carreras mensuales',
+  raceResetsIn: 'La carrera se reinicia en:',
 
   // VIP and Rewards
   rewards: 'Recompensas',
