@@ -22,7 +22,10 @@ import config from '../../../../config/app.config';
 import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader';
 // import PopularFilter from '../../../../components/Common_Sections/GamesFilterSection/components/PopularFilter';
 
-const Prematches = ({ matchesRef, searchText }) => {
+const Prematches = ({
+  matchesRef,
+  // searchText
+}) => {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
   const { sportId } = useParams();
@@ -123,7 +126,7 @@ const Prematches = ({ matchesRef, searchText }) => {
           sportId: selectedSport,
           page: 1,
           marketId: selectedMarketView,
-          search: searchText,
+          // search: searchText,
         })
       );
 
@@ -135,7 +138,11 @@ const Prematches = ({ matchesRef, searchText }) => {
     return () => {
       dispatch(closeEventsSocket({ topMatches: true, isLive: isLiveMatches }));
     };
-  }, [selectedSport, selectedMarketView, searchText]);
+  }, [
+    selectedSport,
+    selectedMarketView,
+    // , searchText
+  ]);
 
   const handleSportOnChange = (index, value) => {
     dispatch(preMatchesTabChangeLoadingStart());

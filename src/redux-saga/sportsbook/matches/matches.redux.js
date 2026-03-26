@@ -23,7 +23,7 @@ const initialState = {
   loadMoreTournamentMatchesLoading: {},
   searchLoading: false,
   searchLiveLoading: false,
-  searchedMatches: [],
+  // searchedMatches: [],
   searchedLiveMatches: [],
   loadMoreSearchMatchesLoading: false,
   loadMoreSearchLiveMatchesLoading: false,
@@ -32,6 +32,8 @@ const initialState = {
   tournamentMatchesLoading: false,
   topLiveMatchesLoading: false,
   topLiveMatches: [],
+  searchedMatches: [],
+  searchedMatchesLoading: false,
 };
 
 const matchesSlice = createSlice({
@@ -193,27 +195,27 @@ const matchesSlice = createSlice({
       state.topSportMatchesLoading = initialState.topSportMatchesLoading;
       state.matchMarkets = initialState.matchMarkets;
     },
-    getSearchedMatchesStart: (state, action) => {
-      if (!action.payload?.loadMoreData) {
-        state.searchLoading = true;
-        state.searchValue = action.payload?.search || initialState.searchValue;
-        if (action.payload?.search) {
-          state.searched = true;
-        }
-        state.searchedMatches = initialState.searchedMatches;
-      } else {
-        state.loadMoreSearchMatchesLoading = true;
-      }
-    },
-    getSearchedMatchesSuccess: (state, action) => {
-      state.searchLoading = false;
-      state.loadMoreSearchMatchesLoading = false;
-      state.searchedMatches = [...state.searchedMatches, ...(action.payload?.matches || initialState.searchedMatches)];
-    },
-    getSearchedMatchesFailure: (state) => {
-      state.searchLoading = false;
-      state.loadMoreSearchMatchesLoading = false;
-    },
+    // getSearchedMatchesStart: (state, action) => {
+    //   if (!action.payload?.loadMoreData) {
+    //     state.searchLoading = true;
+    //     state.searchValue = action.payload?.search || initialState.searchValue;
+    //     if (action.payload?.search) {
+    //       state.searched = true;
+    //     }
+    //     state.searchedMatches = initialState.searchedMatches;
+    //   } else {
+    //     state.loadMoreSearchMatchesLoading = true;
+    //   }
+    // },
+    // getSearchedMatchesSuccess: (state, action) => {
+    //   state.searchLoading = false;
+    //   state.loadMoreSearchMatchesLoading = false;
+    //   state.searchedMatches = [...state.searchedMatches, ...(action.payload?.matches || initialState.searchedMatches)];
+    // },
+    // getSearchedMatchesFailure: (state) => {
+    //   state.searchLoading = false;
+    //   state.loadMoreSearchMatchesLoading = false;
+    // },
     getSearchedLiveMatchesStart: (state, action) => {
       if (!action.payload?.loadMoreData) {
         state.searchLiveLoading = true;
@@ -222,14 +224,14 @@ const matchesSlice = createSlice({
         state.loadMoreSearchLiveMatchesLoading = true;
       }
     },
-    getSearchedLiveMatchesSuccess: (state, action) => {
-      state.searchLiveLoading = false;
-      state.loadMoreSearchLiveMatchesLoading = false;
-      state.searchedLiveMatches = [
-        ...state.searchedLiveMatches,
-        ...(action.payload?.matches || initialState.searchedLiveMatches),
-      ];
-    },
+    // getSearchedLiveMatchesSuccess: (state, action) => {
+    //   state.searchLiveLoading = false;
+    //   state.loadMoreSearchLiveMatchesLoading = false;
+    //   state.searchedLiveMatches = [
+    //     ...state.searchedLiveMatches,
+    //     ...(action.payload?.matches || initialState.searchedLiveMatches),
+    //   ];
+    // },
     getSearchedLiveMatchesFailure: (state) => {
       state.searchLiveLoading = false;
       state.loadMoreSearchLiveMatchesLoading = false;
@@ -301,6 +303,20 @@ const matchesSlice = createSlice({
       state.preMatchesTabChangeLoading = false;
       state.liveMatchesTabChangeLoading = false;
     },
+    getSearchedMatchesStart: (state) => {
+      state.searchedMatchesLoading = true;
+      state.searchedMatches = initialState.searchedMatches;
+    },
+    getSearchedMatchesSuccess: (state, action) => {
+      const matches = action?.payload?.matches || {};
+      const { matchesData } = matches;
+      state.searchedMatches = matchesData || [];
+      state.searchedMatchesLoading = false;
+    },
+    getSearchedMatchesFailure: (state) => {
+      state.searchedMatchesLoading = false;
+      state.searchedMatches = initialState.searchedMatches;
+    },
   },
 });
 
@@ -318,11 +334,11 @@ export const {
   resetTournamentMatches,
   removeTopSportMatch,
   removeTournamentMatch,
-  getSearchedMatchesStart,
-  getSearchedMatchesSuccess,
-  getSearchedMatchesFailure,
+  // getSearchedMatchesStart,
+  // getSearchedMatchesSuccess,
+  // getSearchedMatchesFailure,
   getSearchedLiveMatchesStart,
-  getSearchedLiveMatchesSuccess,
+  // getSearchedLiveMatchesSuccess,
   getSearchedLiveMatchesFailure,
   getLiveMatchesFailure,
   getLiveMatchesStart,
@@ -339,6 +355,10 @@ export const {
   getTopLiveMatchesStart,
   getTopLiveMatchesSuccess,
   getTopLiveMatchesFailure,
+  getSearchedMatchesStart,
+  getSearchedMatchesSuccess,
+  getSearchedLiveMatchesSuccess,
+  getSearchedMatchesFailure,
 } = matchesSlice.actions;
 
 export default matchesSlice.reducer;

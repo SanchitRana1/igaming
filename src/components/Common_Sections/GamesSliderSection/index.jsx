@@ -29,7 +29,7 @@ const cardAnimation = {
 // Detect if running on iOS device
 const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
 
-const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, isLoggedIn }) => {
+const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, isLoggedIn, onlyTopCasino }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -136,7 +136,8 @@ const GamesSliderSection = ({ games, handleFavouriteGame, onGamePlayRedirect, is
                         ))} */}
 
                       {/* Betski Originals Static Cards */}
-                      {games?.name?.en === 'Betski Originals' &&
+                      {!onlyTopCasino &&
+                        games?.name?.en === 'Betski Originals' &&
                         BetskiOriginalCards.map((staticCard, sIndex) => (
                           <SlideWrapper
                             key={`coming-betski-${staticCard.id}-${sIndex}`}
