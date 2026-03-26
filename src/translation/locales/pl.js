@@ -450,7 +450,10 @@ const pl = {
   homeNav: 'Strona główna',
   allPromotions: 'Wszystkie promocje',
   weeklyRaces: 'Cotygodniowe wyścigi',
+  weekly: 'Tygodniowo',
+  monthly: 'Miesięcznie',
   monthlyRaces: 'Miesięczne wyścigi',
+  raceResetsIn: 'Wyścig resetuje się za:',
 
   // VIP and Rewards
   rewards: 'Nagrody',
