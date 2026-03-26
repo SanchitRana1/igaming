@@ -32,6 +32,7 @@ const Outcome = ({
   isCbOddsLoading,
   availableSelectionMap,
   hasWinningMargin,
+  customLabel,
 }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
@@ -45,13 +46,15 @@ const Outcome = ({
     gridView
   );
   const prevOdd = usePrevious(Number(outcome?.odd));
+  const resolvedOddName = customLabel || oddName;
   const displayOddName = React.useMemo(() => {
-    if (!(gridView && hasWinningMargin) || !oddName) return oddName;
-    const lower = (oddName || '').toLowerCase();
+    if (customLabel) return customLabel;
+    if (!(gridView && hasWinningMargin) || !resolvedOddName) return resolvedOddName;
+    const lower = (resolvedOddName || '').toLowerCase();
     if (lower === 'draw' || lower.includes('draw')) return oddName;
-    const byMatch = oddName.match(/\b(by\s+.+)$/i);
-    return byMatch ? byMatch[1] : oddName;
-  }, [gridView, hasWinningMargin, oddName]);
+    const byMatch = resolvedOddName.match(/\b(by\s+.+)$/i);
+    return byMatch ? byMatch[1] : resolvedOddName;
+  }, [customLabel, gridView, hasWinningMargin, oddName, resolvedOddName]);
   const btnRef = useRef();
   const removeTimeout = useRef();
   const theme = useTheme();
