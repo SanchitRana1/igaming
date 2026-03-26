@@ -1057,3 +1057,66 @@ export const buildOutcomeName = (outcome, outcomeName) => {
     en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : providerId,
   };
 };
+
+export const groupAndSortMatches = (searchedMatches = []) => {
+  if (!searchedMatches.length) return [];
+
+  const sportsMap = {};
+
+  searchedMatches.forEach((item) => {
+    const sportId = item.sportId;
+
+    if (!sportsMap[sportId]) {
+      sportsMap[sportId] = {
+        sportId: item.sportId,
+        Sport: item.Sport,
+        matches: [],
+      };
+    }
+
+    const enrichedMatches = (item.matches || []).map((match) => ({
+      ...match,
+      tournamentName: item.tournamentName,
+      tournamentId: item.tournamentId,
+      country: item.Country,
+    }));
+
+    sportsMap[sportId].matches.push(...enrichedMatches);
+  });
+
+  // Sorting (Live → Upcoming → Later)
+  Object.values(sportsMap).forEach((sport) => {
+    sport.matches.sort((a, b) => {
+      const now = new Date();
+
+      const aDate = new Date(a.matchDate);
+      const bDate = new Date(b.matchDate);
+
+      // Live first
+      if (a.isLive && !b.isLive) return -1;
+      if (!a.isLive && b.isLive) return 1;
+
+      // Both live → latest first
+      if (a.isLive && b.isLive) {
+        return bDate - aDate;
+      }
+
+      // Future matches
+      const aIsFuture = aDate >= now;
+      const bIsFuture = bDate >= now;
+
+      if (aIsFuture && !bIsFuture) return -1;
+      if (!aIsFuture && bIsFuture) return 1;
+
+      // Both future → nearest first
+      if (aIsFuture && bIsFuture) {
+        return aDate - bDate;
+      }
+
+      // Past matches → latest first
+      return bDate - aDate;
+    });
+  });
+
+  return Object.values(sportsMap);
+};
