@@ -351,6 +351,7 @@ const Markets = ({
           key={teamName}
           panelId={`team-${teamName}`}
           titleText={teamName}
+          defaultExpanded
           accordionContent={players.map((playerName) => (
             <CustomAccordion
               key={playerName}
