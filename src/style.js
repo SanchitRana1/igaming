@@ -177,7 +177,7 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
         borderRadius: 0,
         backgroundColor: 'rgba(133, 145, 167, 0.22)',
         color: theme.palette.white.main,
-        fontSize: theme.spacing(1.875),
+        fontSize: theme.spacing(1.25),
         fontWeight: 600,
         lineHeight: 1,
         cursor: 'pointer',

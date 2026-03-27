@@ -126,6 +126,10 @@ const sportSlice = createSlice({
       const payloadTournamentId = payloadMatches[0]?.tournaments?.tournamentId;
       if (!payloadTournamentId) return;
 
+      const currentPage = Number(action?.payload?.currentPage) || 1;
+      const totalPage = Number(action?.payload?.totalPage) || 0;
+      const matchCount = Number(action?.payload?.count) || 0;
+
       state.tournamentLoading = {
         ...state.tournamentLoading,
         [payloadTournamentId]: false,
@@ -135,8 +139,7 @@ const sportSlice = createSlice({
         events.map((event) => {
           const updatedTournaments = event.Tournaments.map((tournament) => {
             if (tournament.tournamentId === payloadTournamentId) {
-              const shouldReplace =
-                action?.payload?.shouldReplace ?? (!action?.payload?.currentPage || action?.payload?.currentPage <= 1);
+              const shouldReplace = action?.payload?.shouldReplace ?? currentPage <= 1;
               const existingMatches = tournament.matches || [];
               const nextMatches = shouldReplace
                 ? payloadMatches
@@ -147,9 +150,9 @@ const sportSlice = createSlice({
                 ...tournament,
                 matches: nextMatches,
                 // matchCount: String(payloadMatches.length),
-                currentPage: action?.payload?.currentPage,
-                totalPage: action?.payload?.totalPage,
-                matchCount: action?.payload?.count,
+                currentPage,
+                totalPage,
+                matchCount,
                 loadMoreBtnLoading: false,
               };
             }
