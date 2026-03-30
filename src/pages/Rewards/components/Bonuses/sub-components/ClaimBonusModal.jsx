@@ -1,10 +1,15 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import BrandLogo from '@stock-images/brand-logo-white.webp';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Typography, CircularProgress, Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material';
-import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
-import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
+import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
+import CustomModalDialog from '../../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 // import CurrencyDropdown from '../../../../components/Common_Sections/DepositModalSection/components/child-components/CurrencyDropdown';
-import { fetchFiatCurrencyDataStart, getUserWalletsStart } from '../../../../redux-saga/user/user.redux';
+import { fetchFiatCurrencyDataStart, getUserWalletsStart } from '../../../../../redux-saga/user/user.redux';
+import InfoIcon from '../../../../../assets/icons/Info';
+import ClaimBonusModalWrapper from './style';
+
+const imgPath = '/assets/images/stock-images/';
 
 const fiatSymbolMap = {
   bitcoin: 'BTC',
@@ -153,70 +158,99 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
       open={open}
       onClose={onClose}
       fullWidth
-      maxWidth="xs"
-      customModalDialog="claim-bonus-modal"
-      dialogTitleContent={<Typography variant="h6">{t('claimBonus') || 'Claim Bonus'}</Typography>}
+      maxWidth="sm"
+      dialogTitleContent={
+        <Box className="brand-logo-box">
+          <img src={BrandLogo} alt="Brand Logo" />
+        </Box>
+      }
+      customModalDialog="claim-bonus-modal-dialog"
     >
-      <Box display="flex" flexDirection="column" gap={1.5} minWidth={224}>
-        <Box display="flex" flexDirection="column" gap={0.5}>
-          <Typography color="text.secondary" fontSize={12} fontWeight={500} textTransform="uppercase">
-            {t('bonus') || 'Bonus'}
-          </Typography>
-          <Typography color="white" fontSize={16} fontWeight={600}>
-            {t(bonus?.titleText) || (isDailyRewardBonus ? t('dailyRewards') || 'Daily Reward' : '--')}
-          </Typography>
-          <Typography color="white" fontSize={22} fontWeight={700}>
-            ${bonus?.amount || 0}
-          </Typography>
-        </Box>
+      <ClaimBonusModalWrapper>
+        <Box className="claim-bonus-wrap">
+          <Box className="claim-bonus-box">
+            <Box className="character-img-box">
+              <img src={`${imgPath}claim-bonus-character-img.webp`} alt="Icon" />
+            </Box>
 
-        <Box display="flex" flexDirection="column" gap={0.75}>
-          <Typography color="text.secondary" fontSize={12} fontWeight={500} textTransform="uppercase">
-            {t('SelectCurrency')}
-          </Typography>
-          <FormControl>
-            <RadioGroup
-              row
-              value={selectedCurrency || 'USD'}
-              onChange={(e) => handleCurrencyChange(e.target.value)}
-              name="claim-bonus-currency"
-            >
-              <FormControlLabel value="USD" control={<Radio />} label="USD" />
-              <FormControlLabel value="USDT" control={<Radio />} label="USDT" />
-            </RadioGroup>
-          </FormControl>
-        </Box>
+            <Box className="title-text-box">
+              <Typography variant="h6" className="title-text">
+                You’ve Got Free Spins!
+              </Typography>
+              <Typography variant="body1" className="para-text">
+                Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.
+              </Typography>
+            </Box>
 
-        <Box display="flex" flexDirection="column" gap={0.25}>
-          <Typography color="text.secondary" fontSize={12} fontWeight={500} textTransform="uppercase">
-            {t('YouWillReceive')}
-          </Typography>
-          <Typography color="white" fontSize={20} fontWeight={700}>
-            {selectedCurrency && convertedAmount !== null
-              ? formatConvertedAmount(convertedAmount, selectedCurrency)
-              : '--'}
-          </Typography>
-          {bonus && (
-            <Typography color="text.secondary" fontSize={14}>
-              ≈ ${bonus.amount}
-            </Typography>
-          )}
-        </Box>
+            <Box className="claim-bonus-details-statistics-wrap">
+              <Box className="currency-select-box">
+                <Typography component="span" className="label-text">
+                  {t('SelectCurrency')}
+                </Typography>
 
-        <Box display="flex" justifyContent="flex-end" gap={1} mt={0.5}>
-          <CustomButton buttonType="secondary" onClick={onClose} disabled={isSubmitting}>
-            {t('cancel') || 'Cancel'}
-          </CustomButton>
-          <CustomButton
-            buttonType="primary"
-            onClick={handleConfirm}
-            disabled={!selectedCurrency || isSubmitting}
-            endIcon={isBonusClaiming ? <CircularProgress size={16} color="tertiary" /> : null}
-          >
-            {isBonusClaiming ? t('claiming') : t('claim')}
-          </CustomButton>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    value={selectedCurrency || 'USD'}
+                    onChange={(e) => handleCurrencyChange(e.target.value)}
+                    name="claim-bonus-currency"
+                  >
+                    <FormControlLabel value="USD" control={<Radio />} label="USD" />
+                    <FormControlLabel value="USDT" control={<Radio />} label="USDT" />
+                  </RadioGroup>
+                </FormControl>
+              </Box>
+
+              <Box className="claim-bonus-details-statistics-box">
+                <Box className="text-box">
+                  <Typography component="span" className="label-text">
+                    {t(bonus?.titleText) || (isDailyRewardBonus ? t('dailyRewards') || 'Daily Reward' : '--')}
+                  </Typography>
+                  <Typography variant="h6" className="text">
+                    ${bonus?.amount || 0}
+                  </Typography>
+                </Box>
+
+                <Box className="text-box">
+                  <Typography component="span" className="label-text">
+                    {t('YouWillReceive')}
+                  </Typography>
+                  <Typography variant="h6" className="text">
+                    {selectedCurrency && convertedAmount !== null
+                      ? formatConvertedAmount(convertedAmount, selectedCurrency)
+                      : '--'}
+
+                    {bonus && <Typography component="span">≈ ${bonus.amount}</Typography>}
+                  </Typography>
+                </Box>
+              </Box>
+            </Box>
+
+            <Box className="bottom-text-box">
+              <Typography variant="body1" className="info-text">
+                <InfoIcon />
+                This will be used for all future rewards.
+              </Typography>
+            </Box>
+
+            <Box className="claim-bonus-btn-box">
+              <CustomButton buttonType="tertiary" fullWidth onClick={onClose} disabled={isSubmitting}>
+                {t('cancel') || 'Cancel'}
+              </CustomButton>
+
+              <CustomButton
+                buttonType="primary"
+                fullWidth
+                onClick={handleConfirm}
+                disabled={!selectedCurrency || isSubmitting}
+                endIcon={isBonusClaiming ? <CircularProgress size={16} color="tertiary" /> : null}
+              >
+                {isBonusClaiming ? t('claiming') : t('claim')}
+              </CustomButton>
+            </Box>
+          </Box>
         </Box>
-      </Box>
+      </ClaimBonusModalWrapper>
     </CustomModalDialog>
   );
 };
