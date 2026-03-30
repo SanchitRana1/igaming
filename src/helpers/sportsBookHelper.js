@@ -1061,17 +1061,25 @@ export const buildOutcomeName = (outcome, outcomeName) => {
 export const groupAndSortMatches = (searchedMatches = []) => {
   if (!searchedMatches.length) return [];
 
-  const sportsMap = {};
+  // const sportsMap = {};
+  const sportsMap = new Map();
 
   searchedMatches.forEach((item) => {
     const sportId = item.sportId;
 
-    if (!sportsMap[sportId]) {
-      sportsMap[sportId] = {
+    // if (!sportsMap[sportId]) {
+    //   sportsMap[sportId] = {
+    //     sportId: item.sportId,
+    //     Sport: item.Sport,
+    //     matches: [],
+    //   };
+    // }
+    if (!sportsMap.has(sportId)) {
+      sportsMap.set(sportId, {
         sportId: item.sportId,
         Sport: item.Sport,
         matches: [],
-      };
+      });
     }
 
     const enrichedMatches = (item.matches || []).map((match) => ({
@@ -1081,11 +1089,13 @@ export const groupAndSortMatches = (searchedMatches = []) => {
       country: item.Country,
     }));
 
-    sportsMap[sportId].matches.push(...enrichedMatches);
+    // sportsMap[sportId].matches.push(...enrichedMatches);
+    sportsMap.get(sportId).matches.push(...enrichedMatches);
   });
 
   // Sorting (Live → Upcoming → Later)
-  Object.values(sportsMap).forEach((sport) => {
+  // Object.values(sportsMap).forEach((sport) => {
+  Array.from(sportsMap.values()).forEach((sport) => {
     sport.matches.sort((a, b) => {
       const now = new Date();
 
@@ -1117,6 +1127,6 @@ export const groupAndSortMatches = (searchedMatches = []) => {
       return bDate - aDate;
     });
   });
-
-  return Object.values(sportsMap);
+  // return Object.values(sportsMap);
+  return Array.from(sportsMap.values());
 };
