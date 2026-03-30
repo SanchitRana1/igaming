@@ -46,7 +46,8 @@ const Markets = ({
    * ------------------------------------------------------ */
 
   const teamMap = {}; // teamName → playerMap
-  const normalMarkets = [];
+  const orderedSegments = []; // { type: 'normal', market } | { type: 'team', teamName }
+  const seenTeams = new Set(); // track which teams already have a segment entry
 
   const filterOutcomesByCustomBet = (outcomes) => {
     if (categoryName?.toLowerCase() === 'same game multi') {
@@ -91,12 +92,19 @@ const Markets = ({
         };
 
         teamMap[teamName][playerName].push(clonedMarket);
+
+        // Record a segment entry for each team at its first occurrence position
+        if (!seenTeams.has(teamName)) {
+          seenTeams.add(teamName);
+          orderedSegments.push({ type: 'team', teamName });
+        }
       });
     } else {
-      normalMarkets.push({
+      const marketWithFilteredOutcomes = {
         ...market,
         outcome: filteredOutcomes.map((o) => ({ ...o })),
-      });
+      };
+      orderedSegments.push({ type: 'normal', market: marketWithFilteredOutcomes });
     }
   });
 
@@ -336,33 +344,59 @@ const Markets = ({
   }, [isSameGameMultiCategory, sameGameSelections, cbOdds]);
 
   /** ------------------------------------------------------
-   *  TEAM → PLAYER ACCORDIONS
+   *  TEAM → PLAYER ACCORDION (renders a single team)
    * ------------------------------------------------------ */
-  const renderTeamAccordions = () => {
-    const teams = Object.keys(teamMap);
-    if (!teams.length) return null;
+  const renderTeamAccordion = (teamName) => {
+    const playerMap = teamMap[teamName];
+    if (!playerMap) return null;
+    const players = Object.keys(playerMap);
 
-    return teams.map((teamName) => {
-      const playerMap = teamMap[teamName];
-      const players = Object.keys(playerMap);
+    return (
+      <CustomAccordion
+        key={teamName}
+        panelId={`team-${teamName}`}
+        titleText={teamName}
+        defaultExpanded
+        accordionContent={players.map((playerName) => (
+          <CustomAccordion
+            key={playerName}
+            panelId={`player-${playerName}`}
+            titleText={playerName}
+            accordionContent={renderMarkets(playerMap[playerName])}
+          />
+        ))}
+      />
+    );
+  };
 
+  /** ------------------------------------------------------
+   *  Render all segments in API ordering
+   * ------------------------------------------------------ */
+  const renderOrderedSegments = () =>
+    orderedSegments.map((segment, idx) => {
+      if (segment.type === 'team') {
+        return renderTeamAccordion(segment.teamName);
+      }
+      // normal market
+      const m = segment.market;
+      if (!m?.outcome?.length) return null;
       return (
-        <CustomAccordion
-          key={teamName}
-          panelId={`team-${teamName}`}
-          titleText={teamName}
-          accordionContent={players.map((playerName) => (
-            <CustomAccordion
-              key={playerName}
-              panelId={`player-${playerName}`}
-              titleText={playerName}
-              accordionContent={renderMarkets(playerMap[playerName])}
-            />
-          ))}
+        <Market
+          key={m.matchMarketId || idx}
+          market={m}
+          isMarketActive={m?.status === 'active'}
+          isLive={isLive}
+          betStatus={betStatus}
+          providerMatchId={providerMatchId}
+          matchDetails={matchDetails}
+          isSameGameMulti={isSameGameMulti}
+          sameGameSelections={sameGameSelections}
+          onSameGameToggle={handleToggleSameGameSelection}
+          isCbOddsLoading={cbOddsLoading}
+          availableSelectionMap={availableSelectionMap}
         />
       );
     });
-  };
 
   if (marketLoading) {
     return (
@@ -376,17 +410,16 @@ const Markets = ({
     return <DataNotFound label={t('comingSoon')} />;
   }
 
-  const teamAccordions = renderTeamAccordions();
-  const normalMarketComponents = renderMarkets(normalMarkets);
+  const hasTeamAccordions = Object.keys(teamMap).length > 0;
+  const hasNormalMarkets = orderedSegments.some((s) => s.type === 'normal');
 
   // if (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) {
   //   return <DataNotFound label={t('noMarketFound')} />;
   // }
   if (
-    (marketIds && marketIds.length > 0 && !teamAccordions && !normalMarketComponents.length) ||
+    (marketIds && marketIds.length > 0 && !hasTeamAccordions && !hasNormalMarkets) ||
     ((!marketIds || marketIds.length === 0) && !marketLoading)
   ) {
-    console.log('rendered');
     return <DataNotFound label={t('noMarketFound')} />;
   }
 
@@ -486,8 +519,7 @@ const Markets = ({
         />
       )}
 
-      {teamAccordions}
-      {normalMarketComponents}
+      {renderOrderedSegments()}
 
       {showLoadMore && (
         <Box display="flex" justifyContent="center" mt={2}>

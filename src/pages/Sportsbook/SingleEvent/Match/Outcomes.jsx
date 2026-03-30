@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import Outcome from './Outcome';
+import ThresholdOutcomeSelector from './ThresholdOutcomeSelector';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import { buildOutcomeName, getTypeEn } from '../../../../helpers/sportsBookHelper';
 import CustomRangeSlider from '../../../../components/Common_UI/CustomRangeSlider/CustomRangeSlider';
@@ -286,6 +287,47 @@ const Outcomes = ({
 
   const displayOutcomes = hasWinningMargin && gridView ? winningMarginOutcomes : filteredOutcomes;
 
+  const thresholdOutcomeData = React.useMemo(() => {
+    if (!isPlayerProp) return null;
+
+    const parsedOutcomes = (displayOutcomes || [])
+      .filter(Boolean)
+      .map((outcome) => {
+        const rawLabel = getTypeEn(outcome?.type) || outcome?.marketOutcome?.outcomeName?.en || '';
+        const match = rawLabel.match(/^(.+?)\s+(\d+)\+$/);
+        if (!match) return null;
+
+        return {
+          outcome,
+          playerLabel: match[1].trim(),
+          threshold: Number(match[2]),
+          thresholdLabel: `${match[2]}+`,
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.threshold - b.threshold);
+
+    if (parsedOutcomes.length < 1) return null;
+    const playerSet = new Set(parsedOutcomes.map((item) => item.playerLabel));
+    if (playerSet.size !== 1) return null;
+
+    return parsedOutcomes;
+  }, [displayOutcomes, isPlayerProp]);
+
+  const [selectedThresholdIndex, setSelectedThresholdIndex] = useState(0);
+
+  React.useEffect(() => {
+    setSelectedThresholdIndex(0);
+  }, [market?.matchMarketId, thresholdOutcomeData?.length]);
+
+  const clampedThresholdIndex = thresholdOutcomeData
+    ? Math.min(selectedThresholdIndex, Math.max(thresholdOutcomeData.length - 1, 0))
+    : 0;
+  const selectedThresholdItem = thresholdOutcomeData?.[clampedThresholdIndex] || null;
+  const canDecrementThreshold = Boolean(thresholdOutcomeData) && clampedThresholdIndex > 0;
+  const canIncrementThreshold =
+    Boolean(thresholdOutcomeData) && clampedThresholdIndex < thresholdOutcomeData.length - 1;
+
   return (
     <OddsButtonWrapper className="odds-button-wrapper">
       <Box
@@ -392,74 +434,107 @@ const Outcomes = ({
           </>
         )}
 
-        {/* Outcome buttons */}
-        {LockStatus
-          ? displayOutcomes.length > 0
-            ? displayOutcomes.map((outcome, idx) =>
-                outcome ? (
-                  <Outcome
-                    key={outcome?.id || outcome?.outcomeId}
-                    outcome={outcome}
-                    is2Column={is2Column}
-                    market={market}
-                    marketName={marketName}
-                    rawMarketName={rawMarketName}
-                    matches={matches}
-                    betStatus={betStatus}
-                    isLive={isLive}
-                    isMarketActive={isMarketActive}
-                    outcomeslength={displayOutcomes.length}
-                    providerMatchId={providerMatchId}
-                    gridView={gridView}
-                    hasWinningMargin={hasWinningMargin}
-                    isSameGameMulti={isSameGameMulti}
-                    sameGameSelections={sameGameSelections}
-                    onSameGameToggle={onSameGameToggle}
-                    isCbOddsLoading={isCbOddsLoading}
-                    availableSelectionMap={availableSelectionMap}
-                  />
-                ) : (
-                  <Box key={`empty-${idx}`} />
-                )
+        {/* Compact threshold selector view for player props like "3+", "4+", "5+" */}
+        {thresholdOutcomeData && selectedThresholdItem ? (
+          <ThresholdOutcomeSelector
+            isMobile={isMobile}
+            thresholdCount={thresholdOutcomeData.length}
+            selectedThresholdItem={selectedThresholdItem}
+            canDecrementThreshold={canDecrementThreshold}
+            canIncrementThreshold={canIncrementThreshold}
+            onDecrement={() => canDecrementThreshold && setSelectedThresholdIndex((prev) => Math.max(prev - 1, 0))}
+            onIncrement={() =>
+              canIncrementThreshold &&
+              setSelectedThresholdIndex((prev) => Math.min(prev + 1, thresholdOutcomeData.length - 1))
+            }
+            is2Column={is2Column}
+            market={market}
+            marketName={marketName}
+            rawMarketName={rawMarketName}
+            matches={matches}
+            betStatus={betStatus}
+            isLive={isLive}
+            isMarketActive={isMarketActive}
+            providerMatchId={providerMatchId}
+            gridView={gridView}
+            hasWinningMargin={hasWinningMargin}
+            isSameGameMulti={isSameGameMulti}
+            sameGameSelections={sameGameSelections}
+            onSameGameToggle={onSameGameToggle}
+            isCbOddsLoading={isCbOddsLoading}
+            availableSelectionMap={availableSelectionMap}
+          />
+        ) : LockStatus ? (
+          displayOutcomes.length > 0 ? (
+            displayOutcomes.map((outcome, idx) =>
+              outcome ? (
+                <Outcome
+                  key={outcome?.id || outcome?.outcomeId}
+                  outcome={outcome}
+                  is2Column={is2Column}
+                  market={market}
+                  marketName={marketName}
+                  rawMarketName={rawMarketName}
+                  matches={matches}
+                  betStatus={betStatus}
+                  isLive={isLive}
+                  isMarketActive={isMarketActive}
+                  outcomeslength={displayOutcomes.length}
+                  providerMatchId={providerMatchId}
+                  gridView={gridView}
+                  hasWinningMargin={hasWinningMargin}
+                  isSameGameMulti={isSameGameMulti}
+                  sameGameSelections={sameGameSelections}
+                  onSameGameToggle={onSameGameToggle}
+                  isCbOddsLoading={isCbOddsLoading}
+                  availableSelectionMap={availableSelectionMap}
+                />
+              ) : (
+                <Box key={`empty-${idx}`} />
               )
-            : Array.from({ length: 2 }).map((_, i) => (
-                <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
-                  {t('suspended')}
-                </CustomButton>
-              ))
-          : displayOutcomes.length > 0
-            ? displayOutcomes.map((outcome, idx) =>
-                outcome ? (
-                  <Outcome
-                    key={outcome?.id || outcome?.outcomeId}
-                    outcome={outcome}
-                    is2Column={is2Column}
-                    market={market}
-                    marketName={marketName}
-                    rawMarketName={rawMarketName}
-                    matches={matches}
-                    betStatus={betStatus}
-                    isLive={isLive}
-                    isMarketActive={isMarketActive}
-                    outcomeslength={displayOutcomes.length}
-                    providerMatchId={providerMatchId}
-                    gridView={gridView}
-                    hasWinningMargin={hasWinningMargin}
-                    isSameGameMulti={isSameGameMulti}
-                    sameGameSelections={sameGameSelections}
-                    onSameGameToggle={onSameGameToggle}
-                    isCbOddsLoading={isCbOddsLoading}
-                    availableSelectionMap={availableSelectionMap}
-                  />
-                ) : (
-                  <Box key={`empty-${idx}`} />
-                )
-              )
-            : Array.from({ length: 2 }).map((_, i) => (
-                <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
-                  {t('suspended')}
-                </CustomButton>
-              ))}
+            )
+          ) : (
+            Array.from({ length: 2 }).map((_, i) => (
+              <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
+                {t('suspended')}
+              </CustomButton>
+            ))
+          )
+        ) : displayOutcomes.length > 0 ? (
+          displayOutcomes.map((outcome, idx) =>
+            outcome ? (
+              <Outcome
+                key={outcome?.id || outcome?.outcomeId}
+                outcome={outcome}
+                is2Column={is2Column}
+                market={market}
+                marketName={marketName}
+                rawMarketName={rawMarketName}
+                matches={matches}
+                betStatus={betStatus}
+                isLive={isLive}
+                isMarketActive={isMarketActive}
+                outcomeslength={displayOutcomes.length}
+                providerMatchId={providerMatchId}
+                gridView={gridView}
+                hasWinningMargin={hasWinningMargin}
+                isSameGameMulti={isSameGameMulti}
+                sameGameSelections={sameGameSelections}
+                onSameGameToggle={onSameGameToggle}
+                isCbOddsLoading={isCbOddsLoading}
+                availableSelectionMap={availableSelectionMap}
+              />
+            ) : (
+              <Box key={`empty-${idx}`} />
+            )
+          )
+        ) : (
+          Array.from({ length: 2 }).map((_, i) => (
+            <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
+              {t('suspended')}
+            </CustomButton>
+          ))
+        )}
       </Box>
     </OddsButtonWrapper>
   );

@@ -51,15 +51,20 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
   const fetchTournamentData = useCallback(
     (tournamentId, options = {}) => {
       if (!tournamentId) return;
-      const { page, replaceExisting } = options;
-      const isInitialRequest = !page;
+      const { page, replaceExisting, totalPage } = options;
+      const numericPage = page ? Number(page) : undefined;
+      const numericTotalPage = totalPage ? Number(totalPage) : 0;
+      const isInitialRequest = !numericPage;
       if (isInitialRequest && tournamentLoading?.[tournamentId]) {
+        return;
+      }
+      if (numericPage && numericTotalPage && numericPage > numericTotalPage) {
         return;
       }
       const payload = { tournamentId, isMatch: true };
       if (tab === 2) payload.isMatch = false;
       if (selectedMarketView) payload.marketId = selectedMarketView;
-      if (page) payload.page = page;
+      if (numericPage) payload.page = numericPage;
       const shouldReplace = replaceExisting ?? isInitialRequest;
       if (shouldReplace) {
         payload.shouldReplace = true;
@@ -94,7 +99,11 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
   };
 
   const handleLoadMoreMatchesClick = (tournament) => {
-    fetchTournamentData(tournament.tournamentId, { page: tournament.currentPage + 1 });
+    const currentPage = Number(tournament?.currentPage) || 1;
+    const totalPage = Number(tournament?.totalPage) || 0;
+    if (totalPage && currentPage >= totalPage) return;
+    const nextPage = currentPage + 1;
+    fetchTournamentData(tournament.tournamentId, { page: nextPage, totalPage });
   };
 
   useEffect(() => {
