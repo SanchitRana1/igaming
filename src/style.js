@@ -140,6 +140,80 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
+
+    '.threshold-compact-row': {
+      gridColumn: '1 / -1',
+      display: 'flex',
+      gap: theme.spacing(1),
+      alignItems: 'center',
+      flexDirection: 'row',
+
+      '&.mobile': {
+        flexDirection: 'column',
+      },
+
+      '.threshold-control-box': {
+        width: '50%',
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        backgroundColor: 'rgb(0, 7, 48)',
+        borderRadius: theme.spacing(0.25),
+        // minHeight: theme.spacing(3.75),
+        padding: theme.spacing(0.3),
+        overflow: 'hidden',
+      },
+
+      '.threshold-odds-box': {
+        width: '50%',
+      },
+
+      '.threshold-step-btn': {
+        width: theme.spacing(3.5),
+        height: '100%',
+        // minHeight: theme.spacing(3.5),
+        border: 0,
+        borderRadius: 0,
+        backgroundColor: 'rgba(133, 145, 167, 0.22)',
+        color: theme.palette.white.main,
+        fontSize: theme.spacing(1.25),
+        fontWeight: 600,
+        lineHeight: 1,
+        cursor: 'pointer',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+
+        '&:first-of-type': {
+          borderTopLeftRadius: theme.spacing(0.5),
+          borderBottomLeftRadius: theme.spacing(0.5),
+        },
+
+        '&:last-of-type': {
+          borderTopRightRadius: theme.spacing(0.5),
+          borderBottomRightRadius: theme.spacing(0.5),
+        },
+
+        '&:disabled': {
+          opacity: 0.5,
+          cursor: 'not-allowed',
+        },
+      },
+
+      '.threshold-value-text': {
+        flex: 1,
+        color: theme.palette.white.main,
+        fontWeight: 600,
+        fontSize: theme.spacing(0.875),
+        textAlign: 'center',
+        letterSpacing: '0.01em',
+      },
+
+      '&.mobile .threshold-control-box, &.mobile .threshold-odds-box': {
+        width: '100%',
+      },
+    },
   },
 
   [theme.breakpoints.down('sm')]: {

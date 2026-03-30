@@ -115,6 +115,7 @@ const Market = ({
               sameGameSelections={sameGameSelections}
               onSameGameToggle={onSameGameToggle}
               isCbOddsLoading={isCbOddsLoading}
+              availableSelectionMap={availableSelectionMap}
               isPlayerProp
             />
           </Box>
