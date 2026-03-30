@@ -11,6 +11,20 @@ import ClaimedRewards from './components/ClaimedRewards';
 import useReward from './hooks/useRewardsHooks';
 import TrophyIcon from '../../assets/icons/Trophy';
 import RewardsWrapper from './style';
+import ClaimBonusModal from './components/Bonuses/sub-components/ClaimBonusModal';
+
+const dailyCalendarBonus = {
+  id: '813',
+  titleText: 'Weekly Bonus',
+  paraText: 'Enjoy consistent returns on your gameplay with weekly cashback rewards.',
+  iconType: 'weekly',
+  amount: 1,
+  status: 'active',
+  type: 'weekly',
+  createdAt: '2026-02-07T00:00:00.000Z',
+  updatedAt: '2026-03-27T13:20:48.189Z',
+  isFromAPI: true,
+};
 
 const RewardsPage = () => {
   const { t } = useTranslation();
@@ -37,6 +51,8 @@ const RewardsPage = () => {
           </Box>
         </Box>
       </Box>
+
+      <ClaimBonusModal open bonus={dailyCalendarBonus} t={t} />
     </RewardsWrapper>
   );
 };
