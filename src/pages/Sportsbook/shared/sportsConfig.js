@@ -22,6 +22,7 @@ export const sgmSports = [
   '196', // tennis
   '105', // American Football
   '120', // ice hockey
+  '13', // baseball
 ];
 export const notPlayerPropTotal = ['total shots on goal (incl. overtime)', 'total shots (incl. overtime)'];
 export const hasScoreMarkets = ['1st half - correct score', 'Correct score', '2nd half - correct score'];
