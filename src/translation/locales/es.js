@@ -332,6 +332,10 @@ const es = {
   chooseCurrencyForBonuses: 'Elige qué moneda usar al reclamar bonos.',
   claimBonusCurrencyTitle: 'Moneda para reclamar bono',
   claimBonusCurrencyDescription: 'Elige qué moneda usar al reclamar bonos.',
+  congratsOnReward: '¡Felicidades por tu primer premio!',
+  firstRewardChooseCurrency:
+    'Estás a punto de recoger tu primer premio. Por favor, selecciona tu moneda preferida para continuar.',
+  usedForFutureRewards: 'Esto se utilizará para todos los premios futuros.',
 
   // Form validation messages
   chooseACountry: 'Elige un país',
