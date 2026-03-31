@@ -668,8 +668,8 @@ const getVipPageTextContent = () => {
         [t('milestoneRewards')]: [t('exclusiveMilestoneReward'), t('milestoneRewards')],
         [t('personalizedRewards')]: [t('personalizedRewards'), t('personalizedBenefits')],
       },
-      baseCategories: [t('bronze'), t('silver'), t('gold'), t('platinum'), t('diamond')],
-      sapphirePlusCategories: [t('sapphire'), t('obsidian'), t('betskiRanger'), t('betskiWarrior'), t('betskiRoyal')],
+      baseCategories: ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond'],
+      sapphirePlusCategories: ['Sapphire', 'Obsidian', 'Betski Ranger', 'Betski Warrior', 'Betski Royal'],
     },
 
     faqTextContent: {
