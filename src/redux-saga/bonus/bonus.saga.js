@@ -18,6 +18,7 @@ import { claimBonusService, getUserBonusService, redeemCodeService } from '../..
 import { getClaimedRewardsStart } from '../rewards/rewards.redux';
 import { openSuccessToaster } from '../../network/interceptors/handlers/toaster.helpers';
 import { translateLanguage } from '../../translation';
+import { updateUserClaimBonus } from '../profile/profile.redux';
 
 function* bonusWatcher() {
   yield takeEvery(getBonusesStart.type, getListWorker);
@@ -55,6 +56,7 @@ function* claimWorker(action) {
       yield delay(1000);
       yield put(getBonusesStart());
       yield put(getClaimedRewardsStart());
+      yield put(updateUserClaimBonus(true));
       openSuccessToaster({ message: translateLanguage('BonusClaim') });
     }
   } catch (error) {

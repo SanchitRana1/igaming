@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { getBonusesStart, claimBonusStart } from '../../../../../redux-saga/bonus/bonus.redux';
+import { updateProfileStart } from '../../../../../redux-saga/profile/profile.redux';
 
 const useDailyRewards = () => {
   const dispatch = useDispatch();
@@ -16,6 +17,7 @@ const useDailyRewards = () => {
   const { isLoggedIn = false } = useSelector((state) => state.auth || {});
   const { userData } = useSelector((state) => state.profile || {});
   const userCurrencyCode = (userData?.currencyCode || 'USD').toUpperCase();
+  const [claimModalOpen, setClaimModalOpen] = useState(false);
 
   // Find the daily calendar bonus from the state
   const dailyCalendarBonus = useMemo(() => {
@@ -29,18 +31,76 @@ const useDailyRewards = () => {
     }
   };
 
-  const handleClaimDailyReward = () => {
-    if (dailyCalendarBonus && dailyCalendarBonus.amount > 0) {
+  // const handleOpenClaimModal = useCallback(() => {
+  //   if (!dailyCalendarBonus) return;
+
+  //   setClaimModalOpen(true);
+  // }, [dailyCalendarBonus]);
+
+  const handleCloseClaimModal = useCallback(() => {
+    setClaimModalOpen(false);
+  }, []);
+
+  const handleConfirmClaim = useCallback(
+    (payload) => {
+      if (!dailyCalendarBonus) return;
+
+      const bonusIds = String(dailyCalendarBonus.id)
+        .split(',')
+        .map((id) => Number(id.trim()))
+        .filter((id) => !Number.isNaN(id));
+
       dispatch(
         claimBonusStart({
-          bonusId: [dailyCalendarBonus.id],
-          amount: dailyCalendarBonus.amount,
+          bonusId: bonusIds,
+          amount: payload.amount,
           bonusType: dailyCalendarBonus.type,
-          currencyCode: userCurrencyCode,
+          currencyCode: payload.currencyCode || userCurrencyCode,
+          // firstClaim: payload.firstClaim
         })
       );
+
+      const hasClaimed = Boolean(userData.bonusClaimed);
+      if (!hasClaimed) {
+        dispatch(updateProfileStart({ currencyCode: payload.currencyCode || userCurrencyCode }));
+      }
+      handleCloseClaimModal();
+    },
+    [dailyCalendarBonus, dispatch, userCurrencyCode, handleCloseClaimModal, userData]
+  );
+
+  const handleClaimDailyReward = useCallback(
+    (hasClaimed) => {
+      if (dailyCalendarBonus && dailyCalendarBonus.amount > 0) {
+        dispatch(
+          claimBonusStart({
+            bonusId: [dailyCalendarBonus.id],
+            amount: dailyCalendarBonus.amount,
+            bonusType: dailyCalendarBonus.type,
+            currencyCode: userCurrencyCode,
+            // firstClaim: hasClaimed
+          })
+        );
+      }
+      if (!hasClaimed) {
+        dispatch(updateProfileStart({ currencyCode: userCurrencyCode }));
+      }
+    },
+    [dailyCalendarBonus, userCurrencyCode]
+  );
+
+  const handleOpenClaimModal = useCallback(() => {
+    if (!dailyCalendarBonus || !userData) return;
+
+    const hasClaimed = Boolean(userData.bonusClaimed);
+
+    if (hasClaimed) {
+      handleClaimDailyReward(hasClaimed);
+      return;
     }
-  };
+
+    setClaimModalOpen(true);
+  }, [dailyCalendarBonus, userData, handleClaimDailyReward]);
 
   const isDailyRewardClaimable = () =>
     dailyCalendarBonus && dailyCalendarBonus.status === 'active' && dailyCalendarBonus.amount > 0;
@@ -88,6 +148,14 @@ const useDailyRewards = () => {
     isCurrentlyClaimingDailyReward: isCurrentlyClaimingDailyReward(),
     dailyRewardAmount: getDailyRewardAmount(),
     formattedDailyRewardAmount: `$${formatAmount(getDailyRewardAmount())}`,
+
+    // modal
+    claimModalOpen,
+    handleOpenClaimModal,
+    handleCloseClaimModal,
+    handleConfirmClaim,
+
+    userData,
   };
 };
 
