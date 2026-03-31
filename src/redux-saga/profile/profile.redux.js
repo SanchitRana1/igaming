@@ -128,6 +128,9 @@ const profileSlice = createSlice({
       ...state,
       selectedCurrency: action.payload,
     }),
+    updateUserClaimBonus: (state, action) => {
+      state.userData = { ...state.userData, bonusClaimed: action.payload };
+    },
   },
 });
 
@@ -158,6 +161,8 @@ export const {
   deleteProfilePicSuccess,
   deleteProfilePicFailure,
   setSelectedCurrency,
+
+  updateUserClaimBonus,
 } = profileSlice.actions;
 
 export default profileSlice.reducer;
