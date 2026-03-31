@@ -8,8 +8,7 @@ import VIPPerksWrapper from './style';
 import CircleCheckIcon from '../../../../assets/icons/Circle-Check';
 
 const VIPPerks = () => {
-  // eslint-disable-next-line no-unused-vars
-  const { i18n } = useTranslation(); // This will make component re-render on language change
+  const { t, i18n } = useTranslation();
   const vipPageTextContent = getVipPageTextContent();
   const {
     headingText,
@@ -25,15 +24,15 @@ const VIPPerks = () => {
   // ✅ Generate table columns and rows with useMemo for proper re-rendering
   const columns = useMemo(
     () => [
-      { id: 'vip-rank', label: 'VIP Perk', align: 'left' },
+      { id: 'vip-rank', label: t('vipPerk'), align: 'left' },
       ...baseCategories.map((cat) => ({
         id: cat.toLowerCase(),
-        label: cat,
+        label: t(cat.toLowerCase()),
         align: 'center',
       })),
-      { id: 'sapphire-plus', label: 'Sapphire+', align: 'center' },
+      { id: 'sapphire-plus', label: t('sapphirePlus'), align: 'center' },
     ],
-    [baseCategories]
+    [baseCategories, t]
   );
 
   const rows = useMemo(
