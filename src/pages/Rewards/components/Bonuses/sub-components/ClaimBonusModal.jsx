@@ -149,6 +149,7 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
       amount: Number(convertedAmount ?? bonus.amount),
       bonusType: bonus?.bonusType || bonus?.type || bonus?.bonus_type,
       currencyCode: (selectedCurrency || '').toUpperCase(),
+      // firstClaim:true,
     };
     onConfirm(payload);
   };
@@ -175,10 +176,10 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
 
             <Box className="title-text-box">
               <Typography variant="h6" className="title-text">
-                You’ve Got Free Spins!
+                {t('congratsOnReward')}
               </Typography>
               <Typography variant="body1" className="para-text">
-                Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.
+                {t('firstRewardChooseCurrency')}
               </Typography>
             </Box>
 
@@ -229,15 +230,11 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
             <Box className="bottom-text-box">
               <Typography variant="body1" className="info-text">
                 <InfoIcon />
-                This will be used for all future rewards.
+                {t('usedForFutureRewards')}
               </Typography>
             </Box>
 
             <Box className="claim-bonus-btn-box">
-              <CustomButton buttonType="tertiary" fullWidth onClick={onClose} disabled={isSubmitting}>
-                {t('cancel') || 'Cancel'}
-              </CustomButton>
-
               <CustomButton
                 buttonType="primary"
                 fullWidth
@@ -246,6 +243,9 @@ const ClaimBonusModal = ({ open, bonus, onClose, onConfirm, isSubmitting = false
                 endIcon={isBonusClaiming ? <CircularProgress size={16} color="tertiary" /> : null}
               >
                 {isBonusClaiming ? t('claiming') : t('claim')}
+              </CustomButton>
+              <CustomButton buttonType="tertiary" fullWidth onClick={onClose} disabled={isSubmitting}>
+                {t('cancel') || 'Cancel'}
               </CustomButton>
             </Box>
           </Box>

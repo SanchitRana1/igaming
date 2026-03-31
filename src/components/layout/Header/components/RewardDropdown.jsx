@@ -14,6 +14,7 @@ import RaceSection from '../../../Common_Sections/RaceSection';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import CustomTooltip from '../../../Common_UI/CustomTooltip';
 import useRewardDropdown from './hooks/useRewardDropdown';
+import ClaimBonusModal from '../../../../pages/Rewards/components/Bonuses/sub-components/ClaimBonusModal';
 
 const RewardDropdown = () => {
   const { t } = useTranslation();
@@ -21,8 +22,19 @@ const RewardDropdown = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
-  const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, fetchBonuses, handleClaimBonus } =
-    useRewardDropdown();
+  const {
+    userBonusLoading,
+    userBonuses,
+    userBonusError,
+    claimLoading,
+    claimingBonus,
+    fetchBonuses,
+    claimModalOpen,
+    selectedBonus,
+    handleOpenClaimModal,
+    handleCloseClaimModal,
+    handleConfirmClaim,
+  } = useRewardDropdown();
 
   const isLoggedIn = useSelector((state) => state.auth?.isLoggedIn);
   useEffect(() => {
@@ -213,8 +225,7 @@ const RewardDropdown = () => {
                     onClick={(e) => {
                       e.stopPropagation();
                       if (bonus.isFromAPI && isBonusClaimable(bonus)) {
-                        handleClaimBonus(bonus);
-                        handleClose();
+                        handleOpenClaimModal(bonus);
                       }
                     }}
                     endIcon={isCurrentlyClaimingBonus(bonus.id) ? <CircularProgress size={14} /> : null}
@@ -243,6 +254,14 @@ const RewardDropdown = () => {
           </CustomButton>
         </Box>
       </CustomMenu>
+      <ClaimBonusModal
+        open={claimModalOpen}
+        bonus={selectedBonus}
+        onClose={handleCloseClaimModal}
+        onConfirm={handleConfirmClaim}
+        isBonusClaiming={claimLoading}
+        t={t}
+      />
     </Box>
   );
 };

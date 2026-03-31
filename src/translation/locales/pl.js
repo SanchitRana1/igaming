@@ -329,6 +329,9 @@ const pl = {
   chooseCurrencyForBonuses: 'Wybierz walutę używaną przy odbiorze bonusów.',
   claimBonusCurrencyTitle: 'Waluta odbioru bonusu',
   claimBonusCurrencyDescription: 'Wybierz walutę używaną przy odbiorze bonusów.',
+  congratsOnReward: 'Gratulacje z okazji pierwszej nagrody!',
+  firstRewardChooseCurrency: 'Zaraz odbierzesz swoją pierwszą nagrodę. Wybierz preferowaną walutę, aby kontynuować.',
+  usedForFutureRewards: 'Ta waluta będzie używana do wszystkich przyszłych nagród.',
 
   // Form validation messages
   chooseACountry: 'Wybierz kraj',
