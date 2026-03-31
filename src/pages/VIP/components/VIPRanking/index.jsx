@@ -43,12 +43,15 @@ const VIPRanking = ({ vipRanks, vipSubCategories }) => {
       .replace(/\s+/g, '-')
       .replace(/[^\w-]/g, '');
 
+  const toCamelCase = (str) => str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_, chr) => chr.toUpperCase());
+
   const newTabs = [
-    { label: t('all'), value: 0 },
+    { label: t('all'), value: 0, key: 'all' },
     ...(Array.isArray(vipRanks) && vipRanks.length > 0
       ? vipRanks.map((rank) => ({
-          label: rank.name,
+          label: t(toCamelCase(rank.name)) || rank.name,
           value: rank.id,
+          key: rank.name,
           icon: (
             <img
               src={rank.imageUrl || `/assets/images/stock-images/rank-${formatCategoryForImage(rank.name)}.webp`}
@@ -65,7 +68,7 @@ const VIPRanking = ({ vipRanks, vipSubCategories }) => {
   ];
 
   const tabPanels = newTabs?.map((tab) => {
-    const category = tab.label === t('all') ? null : tab.label;
+    const category = tab.key === 'all' ? null : tab.key;
     return {
       value: tab.value,
       content: (

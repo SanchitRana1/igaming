@@ -1058,14 +1058,20 @@ export const buildOutcomeName = (outcome, outcomeName) => {
   const existing = outcome?.marketOutcome?.outcomeName;
   const providerId = outcome?.providerOutcomeId || '';
 
-  if (existing && typeof existing === 'object' && !providerId.includes('sr:winning_margin')) {
+  if (
+    existing &&
+    typeof existing === 'object' &&
+    !providerId.includes('sr:winning_margin') &&
+    !providerId.includes('sr:winning_method')
+  ) {
     return { ...existing, en: outcomeName };
   }
 
   const isPlayerOdd =
     providerId.includes('sr:player') ||
     providerId.includes('pre:playerprops') ||
-    providerId.includes('sr:winning_margin');
+    providerId.includes('sr:winning_margin') ||
+    providerId.includes('sr:winning_method');
 
   return {
     en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : providerId,

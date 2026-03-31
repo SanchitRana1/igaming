@@ -10,20 +10,20 @@ import getVipPageTextContent from '../../constant';
 import useVip from '../../hooks/useVip';
 
 const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
-  // eslint-disable-next-line no-unused-vars
-  const { i18n } = useTranslation(); // This will make component re-render on language change
+  const { t, i18n } = useTranslation();
   const vipPageTextContent = getVipPageTextContent();
   const { imgPath } = vipPageTextContent;
   const { rankingItems } = vipPageTextContent.vipRankingContent;
   const { formatCurrency } = useVip();
 
   const formattedItems = vipSubCategories?.map((item) => {
-    const match = rankingItems.find((level) => level.labelText === item.name);
     const itemcategory = vipCategories?.find((cat) => cat.id === item.vipId)?.name;
+    const itemLevel = item?.levelRank || 1;
+    const match = rankingItems.find((level) => level.category === itemcategory && level.level === itemLevel);
     return {
       labelText: item.name,
       amountText: formatCurrency(Number(item.minWagerAmount)) || '0.00',
-      paraText: 'Wager amount',
+      paraText: t('wagerAmount'),
       listItems: match?.listItems || [], // use listItems from constant
       category: itemcategory,
       // firstTimeClaim: item.levelRank === 1 && item.vipLevel === 1,
@@ -85,8 +85,8 @@ const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
             </Box>
 
             <Box className="text-box">
-              <Typography className="title-text">Real Life prizes</Typography>
-              <Typography className="subtitle-text">Bet Big. Win Real. Unlock luxury prizes with Betski.</Typography>
+              <Typography className="title-text">{t('realLifePrizes')}</Typography>
+              <Typography className="subtitle-text">{t('betBigWinRealDescription')}</Typography>
             </Box>
           </Box>
         </Box>
