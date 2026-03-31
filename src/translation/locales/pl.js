@@ -1324,6 +1324,7 @@ const pl = {
     ERROR: 'Coś poszło nie tak, spróbuj ponownie później',
   },
   allNotifications: 'Wszystkie powiadomienia',
+  invalidBet: 'Nieprawidłowe wartości zakładów',
 };
 
 export default pl;
