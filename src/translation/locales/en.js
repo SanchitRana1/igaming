@@ -329,6 +329,10 @@ const en = {
   chooseCurrencyForBonuses: 'Choose which currency to use when claiming bonuses.',
   claimBonusCurrencyTitle: 'Claim Bonus Currency',
   claimBonusCurrencyDescription: 'Choose which currency to use when claiming bonuses.',
+  congratsOnReward: 'Congrats on your first Reward!',
+  firstRewardChooseCurrency:
+    'You’re about to collect your first reward. Please select your preferred currency to continue.',
+  usedForFutureRewards: 'This will be used for all future rewards.',
 
   // Form validation messages
   chooseACountry: 'Choose a country',
