@@ -40,7 +40,7 @@ const Outcomes = ({
   isPlayerProp,
 }) => {
   const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
-  const teamName = teams || [];
+  // const teamName = teams || [];
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -371,7 +371,8 @@ const Outcomes = ({
           <>
             <Box className="slider-box">
               <Typography component="label" className="slider-label">
-                {teamName?.[0]?.team?.teamName?.[i18next.language]}
+                {/* {teamName?.[0]?.team?.teamName?.[i18next.language]} */}
+                {homeTeamName?.team?.teamName?.[i18next.language] || homeTeamName?.team?.teamName?.en}
               </Typography>
               <CustomRangeSlider
                 value={homeScore}
@@ -385,7 +386,8 @@ const Outcomes = ({
 
             <Box className="slider-box">
               <Typography component="label" className="slider-label">
-                {teamName?.[1]?.team?.teamName?.[i18next.language]}
+                {/* {teamName?.[1]?.team?.teamName?.[i18next.language]} */}
+                {awayTeamName?.team?.teamName?.[i18next.language] || awayTeamName?.team?.teamName?.en}
               </Typography>
               <CustomRangeSlider
                 value={awayScore}
