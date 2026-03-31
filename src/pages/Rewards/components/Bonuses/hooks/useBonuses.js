@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { getBonusesStart, claimBonusStart } from '../../../../../redux-saga/bonus/bonus.redux';
+import { updateProfileStart } from '../../../../../redux-saga/profile/profile.redux';
 
 const useBonuses = () => {
   const dispatch = useDispatch();
@@ -180,7 +181,7 @@ const useBonuses = () => {
     });
   };
 
-  const handleClaimBonus = ({ bonus, amountOverride, currencyCode } = {}) => {
+  const handleClaimBonus = ({ bonus, amountOverride, currencyCode, firstClaim } = {}) => {
     if (!bonus) return;
     const bonusIds = bonus.id
       ?.toString()
@@ -202,6 +203,9 @@ const useBonuses = () => {
     }
 
     dispatch(claimBonusStart(payload));
+    if (firstClaim) {
+      dispatch(updateProfileStart({ currencyCode: resolvedCurrencyCode }));
+    }
   };
 
   const refetchBonuses = () => dispatch(getBonusesStart());
