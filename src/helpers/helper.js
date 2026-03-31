@@ -10,6 +10,7 @@ import dayjs from 'dayjs';
 import axios from 'axios';
 import notify from './notify.helpers';
 import { playAudio } from '../utils/audioUtils';
+import { safeDivide } from './sportsBookHelper';
 // import { playAudio } from '../utils/audioUtils';
 
 // export const getMultiplePathComponent = (paths, options) =>
@@ -184,9 +185,12 @@ export const convertCurrency = ({
   if (!activeWallet) {
     return tempAmount;
   }
+  const rate = Number(activeWallet?.Currency?.exchangeRate);
+  if (!Number.isFinite(rate) || rate === 0) {
+    return tempAmount;
+  }
   if (displayInFiat) {
-    tempAmount = new Decimal(1)
-      .dividedBy(Number(activeWallet?.Currency?.exchangeRate))
+    tempAmount = safeDivide(new Decimal(1), rate)
       .times(Number(amount))
       .times(Number(activeFiatWallet?.Currency?.exchangeRate));
 
@@ -201,16 +205,17 @@ export const currencyConversion = ({ amount, activeWallet, activeFiatWallet, con
     return tempAmount;
   }
   if (convertToCrypto) {
-    tempAmount = new Decimal(1)
-      .dividedBy(Number(activeFiatWallet?.Currency?.exchangeRate))
-      .times(Number(amount))
-      .times(Number(activeWallet?.Currency?.exchangeRate));
+    const fiatRate = Number(activeFiatWallet?.Currency?.exchangeRate);
+    if (!Number.isFinite(fiatRate) || fiatRate === 0) return tempAmount;
+    const walletRate = Number(activeWallet?.Currency?.exchangeRate);
+    tempAmount = safeDivide(new Decimal(1), fiatRate).times(Number(amount)).times(walletRate);
   } else {
-    tempAmount = new Decimal(1)
-      .dividedBy(Number(activeWallet?.Currency?.exchangeRate))
-      .times(Number(amount))
-      .times(Number(activeFiatWallet?.Currency?.exchangeRate));
+    const walletRate = Number(activeWallet?.Currency?.exchangeRate);
+    if (!Number.isFinite(walletRate) || walletRate === 0) return tempAmount;
+    const fiatRate = Number(activeFiatWallet?.Currency?.exchangeRate);
+    tempAmount = safeDivide(new Decimal(1), walletRate).times(Number(amount)).times(fiatRate);
   }
+  console.log({ tempAmount });
   return tempAmount;
 };
 

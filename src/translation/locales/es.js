@@ -1328,6 +1328,7 @@ const es = {
     ERROR: 'Algo salió mal, por favor intenta más tarde',
   },
   allNotifications: 'Todas las notificaciones',
+  invalidBet: 'Valores de apuesta no válidos',
 };
 
 export default es;

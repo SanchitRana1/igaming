@@ -1321,6 +1321,7 @@ const en = {
   },
 
   allNotifications: 'All Notifications',
+  invalidBet: 'Invalid bet values',
 };
 
 export default en;

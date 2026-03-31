@@ -56,6 +56,16 @@ function* betslipWorker() {
       yield put(placeBetFailure());
       return;
     }
+    // checks added for decimal error fix
+    const hasInvalidValues = formattedBets.some(
+      (bet) => bet?.stake === '-' || bet?.odds === '-' || Number.isNaN(bet?.stake) || !Number.isFinite(bet?.stake)
+    );
+
+    if (hasInvalidValues) {
+      openErrorToaster({ message: i18next.t('invalidBet') });
+      yield put(placeBetFailure());
+      return;
+    }
     const data = yield placeBetService({
       ...formattedData,
       forLive,
