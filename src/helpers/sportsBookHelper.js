@@ -9,6 +9,18 @@ import logging from '../utils/Logging';
 import i18n from '../translation';
 // import logging from '../utils/Logging';
 
+export const safeDivide = (numerator, denominator, fallback = '-') => {
+  const denom = Number(denominator);
+  if (!Number.isFinite(denom) || denom === 0) return fallback;
+  return numerator.dividedBy(denom);
+};
+
+export const safeDenom = (decimalVal, subtractVal, fallback = '-') => {
+  const denom = decimalVal.minus(subtractVal);
+  if (denom.isZero() || !denom.isFinite()) return fallback;
+  return denom;
+};
+
 export const normalizePlayerName = (name) => {
   if (!name) return 'Unknown Player';
   const trimmed = name.trim();
@@ -498,8 +510,10 @@ export const oddConvertor = (format, odd) => {
       let nu;
       let de;
       if (oddVal < 2) {
+        const ukDiv = safeDivide(new Decimal(1), oddVal);
+        if (ukDiv === '-') return '-';
         nu = 100;
-        de = Math.round(new Decimal(100).times(new Decimal(1).minus(new Decimal(1).dividedBy(oddVal))));
+        de = Math.round(new Decimal(100).times(new Decimal(1).minus(ukDiv)));
       } else {
         nu = Math.round(new Decimal(100).times(new Decimal(oddVal).minus(1)));
         de = 100;
@@ -516,10 +530,10 @@ export const oddConvertor = (format, odd) => {
     if (format === ODDS_FORMAT.US) {
       let val;
       if (oddVal < 2) {
+        const usDenom = safeDenom(new Decimal(oddVal), 1);
+        if (usDenom === '-') return '-';
         val = Math.floor(
-          new Decimal(
-            Math.round(new Decimal(new Decimal(-100).dividedBy(new Decimal(oddVal).minus(1))).times(100))
-          ).dividedBy(100)
+          new Decimal(Math.round(new Decimal(new Decimal(-100).dividedBy(usDenom)).times(100))).dividedBy(100)
         );
       } else {
         val = Math.round(new Decimal(new Decimal(oddVal).minus(1)).times(100));
