@@ -9,7 +9,8 @@ import CloseXIcon from '../../../assets/icons/Close-X';
 import CustomButtonIcon from '../../Common_UI/CustomButton/CustomButtonIcon';
 import CustomMenuDropdown from '../../Common_UI/CustomMenuDropdown/CustomMenuDropdown';
 import BetSlipWrapper from '../BetSlip/style';
-// import { toggleBetslipSettings } from '../../../redux-saga/UI/UI.redux';
+import SettingIcon from '../../../assets/icons/Setting';
+import { toggleBetslipSettings } from '../../../redux-saga/UI/UI.redux';
 import { setQuickBet } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 import LighteningIcon from '../../../assets/icons/Lightening';
@@ -58,8 +59,11 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
   // };
 
   const handleSettingsIconClick = () => {
-    dispatch(setQuickBet(!quickBet)); // TOGGLE QUICK BET
-    // dispatch(toggleBetslipSettings());    // optional: open settings UI
+    dispatch(toggleBetslipSettings());
+  };
+
+  const handleQuickBetToggle = () => {
+    dispatch(setQuickBet(!quickBet));
   };
 
   useEffect(() => {
@@ -93,8 +97,10 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
           />
 
           <Box className="close-btn-box">
-            {/* <CustomButtonIcon> */}
-            {/* <SettingsIcon /> */}
+            <CustomButtonIcon onClick={handleSettingsIconClick}>
+              <SettingIcon />
+            </CustomButtonIcon>
+
             <CustomTextField
               noMargin
               className="switch"
@@ -123,7 +129,7 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
                 </Tooltip>
               }
               labelPlacement="start"
-              onChange={handleSettingsIconClick}
+              onChange={handleQuickBetToggle}
               switchChecked={!!quickBet}
             />
             {/* </CustomButtonIcon> */}
