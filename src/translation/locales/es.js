@@ -750,6 +750,11 @@ const es = {
 
   // Bet Slip
   betSlip: 'Boleto de apuesta',
+  betSlipSettingsTitle: 'Ajustes del boleto de apuesta',
+  oddsChangeSettings: 'Configuración de cambios de cuota',
+  acceptAllOddsChanges: 'Aceptar todos los cambios de cuota',
+  acceptHigherOddsOnly: 'Aceptar solo cuotas superiores',
+  noOddsChangeAccepted: 'No aceptar cambios de cuota',
   emptyBetSlipText: '¡El boleto de apuesta está vacío, empieza a apostar ahora!',
   betPlacedByUser: 'Esta apuesta fue realizada por {{userName}} el {{date}} a las {{time}}.',
   noFavorites: 'Aún no tienes juegos favoritos.',

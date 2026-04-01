@@ -43,6 +43,7 @@ const initialState = {
   applyBetAmount: 10,
   quickBetLoading: {},
   oddFormat: ODDS_FORMAT.EU,
+  oddsChangeSetting: 'accept_all',
   tabValue: 0,
   currentBetInfo: [],
   currentBetInfoLoading: false,
@@ -385,6 +386,9 @@ const betslipSlice = createSlice({
         state.applyBet = true;
       }
     },
+    setOddsChangeSetting: (state, action) => {
+      state.oddsChangeSetting = action.payload;
+    },
     setApplyBet: (state, action) => {
       state.applyBetAmount = action.payload;
       state.applyBet = initialState.applyBet;
@@ -485,6 +489,7 @@ export const {
   updateBets,
   setQuickBet,
   setQuickBetAmount,
+  setOddsChangeSetting,
   setApplyBet,
   placeQuickBetStart,
   placeQuickBetSuccess,
