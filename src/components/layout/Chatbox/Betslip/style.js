@@ -417,6 +417,57 @@ const QuickBetWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
+const SettingsContent = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(2),
+
+  '.section': {
+    backgroundColor: theme.palette.oxfordBlue.main,
+    border: `1px solid ${theme.palette.policeBlue.main}`,
+    borderRadius: theme.spacing(1),
+    padding: theme.spacing(1.5),
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(1.25),
+  },
+
+  '.section-title': {
+    color: theme.palette.white.main,
+    fontSize: theme.spacing(1.05),
+    fontWeight: 700,
+    lineHeight: 1.4,
+  },
+
+  '.options-card': {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(0.5),
+    backgroundColor: `rgba(${theme.palette.brightGray.mainOpacity}, 0.06)`,
+    // border: `1px solid ${theme.palette.policeBlue.main}`,
+    borderRadius: theme.spacing(0.75),
+    padding: theme.spacing(1),
+  },
+
+  '.radio-option': {
+    margin: 0,
+    borderRadius: theme.spacing(0.5),
+    padding: theme.spacing(0.25, 0.75),
+
+    '.MuiTypography-root': {
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(1),
+      fontWeight: 500,
+    },
+  },
+
+  '.actions': {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    paddingTop: theme.spacing(0.5),
+  },
+}));
+
 // export default QuickBetWrapper;
 
-export { OpenBetsCardWrapper, QuickBetWrapper };
+export { OpenBetsCardWrapper, QuickBetWrapper, SettingsContent };
