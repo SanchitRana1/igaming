@@ -744,6 +744,11 @@ const en = {
 
   // Bet Slip
   betSlip: 'Bet Slip',
+  betSlipSettingsTitle: 'Bet Slip Settings',
+  oddsChangeSettings: 'Odds Change Settings',
+  acceptAllOddsChanges: 'Accept all odds changes',
+  acceptHigherOddsOnly: 'Accept only higher odds',
+  noOddsChangeAccepted: 'No odds change accepted',
   emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
   betPlacedByUser: 'This bet was placed by {{userName}} on {{date}} at {{time}}.',
   noFavorites: 'You have no favorite games yet.',
