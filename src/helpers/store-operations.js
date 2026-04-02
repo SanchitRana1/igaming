@@ -22,9 +22,12 @@ export const addOrRemoveToBetslip = (
 ) => {
   const { awayTeam, homeTeam, homeTeamName, awayTeamName } = getEventTeams(match?.teams);
   const state = store.getState();
+  const resolvedSportId = match?.sportId;
+  const sportIconFromStore = state?.sportsbook?.matches?.sportIconMap?.[String(resolvedSportId)];
+  const sportIconUrl = sportIconFromStore || '';
   const betDetails = {
     countryId: match?.countryId || match?.country?.countryId,
-    sportId: match?.sportId,
+    sportId: resolvedSportId,
     feedProvider: 1,
     outcomeType: oddName || getTypeEn(odd?.type),
     specialBetValue: odd?.specialBetValue,
@@ -50,6 +53,7 @@ export const addOrRemoveToBetslip = (
     marketStatus: oddMarket?.status,
     messageNumber: odd?.messageNumber,
     providerMarketId: oddMarket?.matchMarket?.providerMarketId,
+    sportIconUrl,
     // Store raw multi-language data for language switching support
     homeTeamData: homeTeam?.team?.teamName || null,
     awayTeamData: awayTeam?.team?.teamName || null,

@@ -42,6 +42,14 @@ const BetSlipCardWrapper = styled(Box)(({ theme }) => ({
         gap: theme.spacing(0.75),
         padding: theme.spacing(0.5, 0.75),
 
+        '.sport-icon': {
+          width: theme.spacing(1.25),
+          height: theme.spacing(1.25),
+          objectFit: 'contain',
+          objectPosition: 'center',
+          flexShrink: 0,
+        },
+
         '.live-label': {
           width: 'fit-content',
           minHeight: theme.spacing(1.25),

@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { createSlice, current } from '@reduxjs/toolkit';
 import { compareInString } from '../../../helpers/helper';
 // import { updateTopAndTournamentEvents } from '../../../helpers/sportsbook-redux-saga-helper';
@@ -34,6 +33,22 @@ const initialState = {
   topLiveMatches: [],
   searchedMatches: [],
   searchedMatchesLoading: false,
+  sportIconMap: {},
+};
+
+const collectSportIconsFromSports = (sports = []) => {
+  const iconMap = {};
+  if (!Array.isArray(sports)) return iconMap;
+
+  sports.forEach((sport) => {
+    const sportId = sport?.sportId;
+    const iconUrl = sport?.iconUrl;
+    if (sportId && iconUrl) {
+      iconMap[String(sportId)] = iconUrl;
+    }
+  });
+
+  return iconMap;
 };
 
 const matchesSlice = createSlice({
@@ -317,6 +332,12 @@ const matchesSlice = createSlice({
       state.searchedMatchesLoading = false;
       state.searchedMatches = initialState.searchedMatches;
     },
+    mergeSportIconMapFromSports: (state, action) => {
+      state.sportIconMap = {
+        ...state.sportIconMap,
+        ...collectSportIconsFromSports(action.payload),
+      };
+    },
   },
 });
 
@@ -359,6 +380,7 @@ export const {
   getSearchedMatchesSuccess,
   getSearchedLiveMatchesSuccess,
   getSearchedMatchesFailure,
+  mergeSportIconMapFromSports,
 } = matchesSlice.actions;
 
 export default matchesSlice.reducer;
