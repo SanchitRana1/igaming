@@ -38,6 +38,7 @@ const Markets = ({
   const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
   const betslipBets = useSelector((state) => state?.sportsbook?.betslip?.bets || []);
   const isQuickBetOn = useSelector((state) => state?.sportsbook?.betslip?.quickBet);
+  const sportIconMap = useSelector((state) => state?.sportsbook?.matches?.sportIconMap || {});
   const cbOdds = useSelector((state) => state?.sportsbook?.singleEvent?.cbOdds);
   const cbOddsLoading = useSelector((state) => state?.sportsbook?.singleEvent?.cbOddsLoading);
   // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
@@ -206,6 +207,8 @@ const Markets = ({
     const combinedOdds = cbOdds?.odds ?? cbOdds?.data?.odds ?? totalSgmOdds ?? primarySel?.odd;
     const combinedProbability =
       cbOdds?.probablity ?? cbOdds?.probability ?? cbOdds?.data?.probablity ?? cbOdds?.data?.probability;
+    const resolvedSportId = matchDetails?.sportId;
+    const sportIconUrl = sportIconMap?.[String(resolvedSportId)];
 
     const sgmBets = betslipBets.filter((b) => b.isSameGameMulti);
     const nonSgmBets = betslipBets.filter((b) => !b.isSameGameMulti);
@@ -230,7 +233,7 @@ const Markets = ({
       addOddToBetslip({
         betDetails: {
           countryId: matchDetails?.countryId || matchDetails?.country?.countryId,
-          sportId: matchDetails?.sportId,
+          sportId: resolvedSportId,
           feedProvider: 1,
           outcomeType: 'Custom Bet',
           specialBetValue: primarySel?.outcome?.specialBetValue,
@@ -256,6 +259,7 @@ const Markets = ({
           marketStatus: primarySel?.market?.status,
           messageNumber: primarySel?.outcome?.messageNumber,
           providerMarketId: primarySel?.market?.matchMarket?.providerMarketId,
+          sportIconUrl,
           isSameGameMulti: true,
           cbLegs,
           // Store raw multi-language data for language switching support
@@ -341,6 +345,7 @@ const Markets = ({
     const oddsValue = cbOdds?.odds ?? cbOdds?.data?.odds;
     if (!oddsValue) return;
     addCustomBetToBetslip();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSameGameMultiCategory, sameGameSelections, cbOdds]);
 
   /** ------------------------------------------------------
