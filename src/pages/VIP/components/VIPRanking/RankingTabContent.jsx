@@ -15,10 +15,26 @@ const RankingTabContent = ({ category, vipSubCategories, vipCategories }) => {
   const { imgPath } = vipPageTextContent;
   const { rankingItems } = vipPageTextContent.vipRankingContent;
   const { formatCurrency } = useVip();
+  const categoryLevelMap = {};
+  if (vipSubCategories && vipCategories) {
+    const groups = {};
+    vipSubCategories.forEach((item) => {
+      const catId = item.vipId;
+      if (!groups[catId]) groups[catId] = [];
+      groups[catId].push(item);
+    });
+
+    Object.values(groups).forEach((group) => {
+      group.sort((a, b) => (a.levelRank || 0) - (b.levelRank || 0));
+      group.forEach((item, index) => {
+        categoryLevelMap[item.id || item.levelRank] = index + 1;
+      });
+    });
+  }
 
   const formattedItems = vipSubCategories?.map((item) => {
     const itemcategory = vipCategories?.find((cat) => cat.id === item.vipId)?.name;
-    const itemLevel = item?.levelRank || 1;
+    const itemLevel = categoryLevelMap[item.id || item.levelRank] || 1;
     const match = rankingItems.find((level) => level.category === itemcategory && level.level === itemLevel);
     return {
       labelText: item.name,
