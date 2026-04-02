@@ -19,6 +19,7 @@ import {
   getFeaturedSportsEventSuccess,
   getFeaturedSportsEventFailure,
 } from './sport.redux';
+import { mergeSportIconMapFromSports } from '../matches/matches.redux';
 import {
   getFeaturedSportsEventService,
   getSportsAllService,
@@ -57,6 +58,7 @@ function* sportAllWorker(action) {
   try {
     const data = yield getSportsAllService(action.payload);
     if (data) {
+      yield put(mergeSportIconMapFromSports(data));
       if (action.payload?.isSidebar) {
         yield put(getSportsAllSidebarSuccess(data));
       } else yield put(getSportsAllSuccess(data));
