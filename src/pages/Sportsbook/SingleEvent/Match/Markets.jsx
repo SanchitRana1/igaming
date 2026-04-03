@@ -55,6 +55,24 @@ const Markets = ({
     }
     return outcomes || [];
   };
+  // hide player name {"En":""} in player props market accordion
+  const hasValidPlayerName = (name) => {
+    if (!name || typeof name !== 'string') return false;
+    const trimmed = name.trim();
+    if (!trimmed || trimmed === 'Unknown Player') return false;
+
+    if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (!parsed || typeof parsed !== 'object') return false;
+        return Object.values(parsed).some((value) => typeof value === 'string' && value.trim());
+      } catch (e) {
+        return false;
+      }
+    }
+
+    return true;
+  };
 
   const { homeTeamName: htn, awayTeamName: atn } = getEventTeams(matchDetails?.teams);
   marketIds?.forEach((marketId) => {
@@ -75,6 +93,7 @@ const Markets = ({
         if (!out?.team) return;
         const teamName = out.team === '1' ? htn : atn || 'Unknown Team';
         const playerName = extractPlayerName(out);
+        if (!hasValidPlayerName(playerName)) return;
         const key = `${teamName}__${playerName}`;
         if (!playerOutcomeGroups[key]) {
           playerOutcomeGroups[key] = { teamName, playerName, outcomes: [] };
