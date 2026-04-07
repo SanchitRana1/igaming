@@ -6,8 +6,8 @@ const Transactions = lazy(() => import('@page/Transactions'));
 const Affiliate = lazy(() => import('@page/Affiliate'));
 // const Challenges = lazy(() => import('@page/Challenges'));
 const VIP = lazy(() => import('@page/VIP'));
-// const WeeklyRaces = lazy(() => import('@page/Races/WeeklyRaces'));
-// const MonthlyRaces = lazy(() => import('@page/Races/MonthlyRaces'));
+const WeeklyRaces = lazy(() => import('@page/Races/WeeklyRaces'));
+const MonthlyRaces = lazy(() => import('@page/Races/MonthlyRaces'));
 
 const Profile = lazy(() => import('@page/Profile'));
 const Wallets = lazy(() => import('@page/Wallets'));
@@ -189,20 +189,20 @@ const routesList = [
     showHeader: false,
     showFooter: false,
   },
-  // {
-  //   path: ROUTE_PATHS.WEEKLYRACES,
-  //   component: WeeklyRaces,
-  //   // isPrivate: true,
-  //   showHeader: false,
-  //   showFooter: false,
-  // },
-  // {
-  //   path: ROUTE_PATHS.MONTHLYRACE,
-  //   component: MonthlyRaces,
-  //   // isPrivate: true,
-  //   showHeader: false,
-  //   showFooter: false,
-  // },
+  {
+    path: ROUTE_PATHS.WEEKLYRACES,
+    component: WeeklyRaces,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
+  {
+    path: ROUTE_PATHS.MONTHLYRACE,
+    component: MonthlyRaces,
+    // isPrivate: true,
+    showHeader: false,
+    showFooter: false,
+  },
 
   // {
   //   path: ROUTE_PATHS.REGISTER,

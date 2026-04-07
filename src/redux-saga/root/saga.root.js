@@ -30,6 +30,7 @@ import promotionsWatcher from '../promotions/promotions.saga';
 import liveSportsBetsSocketWatcher from '../sportsbook/sportsBets/ws';
 import openBetsSocketWatcher from '../sportsbook/myBets/myBetsSocket.saga';
 import vipWatcher from '../vip/vip.saga';
+import racesWatcher from '../races/races.saga';
 
 import leaderboardWatcher from '../leaderboard/leaderboard.saga';
 
@@ -67,5 +68,6 @@ export default function* rootSaga() {
     openBetsSocketWatcher(),
     vipWatcher(),
     leaderboardWatcher(),
+    racesWatcher(),
   ]);
 }

@@ -1,16 +1,36 @@
-import React, { useState } from 'react';
+/* eslint-disable no-unused-vars */
+import React, { useEffect, useState } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import Timer from '../../../../components/Common_UI/Timer';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomModalDialog from '../../../../components/Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButtonIcon from '../../../../components/Common_UI/CustomButton/CustomButtonIcon';
 import InfoIcon from '../../../../assets/icons/Info';
+import { getTimeLeft } from '../../../../helpers/helper';
+import CustomSkeleton from '../../../../components/Common_UI/CustomSkeleton';
+// import useRaces from '../../hooks/useRaces';
 
-const RaceBannerData = ({ amountText, titleText }) => {
+const RaceBannerData = ({ amountText, titleText, endDate, config }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const { weeklyRacesLoading, monthlyRacesLoading } = useSelector((state) => state.races);
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const { t } = useTranslation();
+  const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(endDate));
+  useEffect(() => {
+    if (!endDate) return undefined;
+    const interval = setInterval(() => {
+      setTimeLeft(getTimeLeft(endDate));
+    }, 1000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, [endDate]);
 
   const handleOpen = () => setOpen(true);
   const handleClose = (value) => {
@@ -19,12 +39,28 @@ const RaceBannerData = ({ amountText, titleText }) => {
   };
 
   const navigate = useNavigate();
-  const location = useLocation();
 
   const handleNavigate = (path) => {
     navigate(path);
   };
 
+  if (monthlyRacesLoading || weeklyRacesLoading) {
+    return (
+      <Box className="race-banner-data-wrap">
+        <Box className="race-banner-data-box">
+          <Box className="title-text-box">
+            <CustomSkeleton height={40} />
+          </Box>
+          <Box className="btn-wrap">
+            <CustomSkeleton height={40} />
+          </Box>
+        </Box>
+        <Box className="race-timer-box">
+          <CustomSkeleton height={40} style={{ marginTop: 8 }} />
+        </Box>
+      </Box>
+    );
+  }
   return (
     <>
       <Box className="race-banner-data-wrap">
@@ -33,7 +69,7 @@ const RaceBannerData = ({ amountText, titleText }) => {
             <Typography variant="h2" className="amount-text">
               {amountText}
             </Typography>
-            <Typography variant="h2" className="title-text">
+            <Typography var returniant="h2" className="title-text">
               {titleText}
             </Typography>
           </Box>
@@ -42,16 +78,18 @@ const RaceBannerData = ({ amountText, titleText }) => {
             <Box className="btn-grp-box">
               <CustomButton
                 buttonType={location.pathname === '/weekly-races' ? 'secondary' : ''}
-                onClick={() => handleNavigate('/weekly-races')}
+                onClick={() => (config?.weekly?.endDate ? handleNavigate('/weekly-races') : null)}
+                disabled={!config?.weekly?.endDate}
               >
-                Weekly
+                {t('weekly')}
               </CustomButton>
 
               <CustomButton
                 buttonType={location.pathname === '/monthly-races' ? 'secondary' : ''}
-                onClick={() => handleNavigate('/monthly-races')}
+                onClick={() => (config?.monthly?.endDate ? handleNavigate('/monthly-races') : null)}
+                disabled={!config?.monthly?.endDate}
               >
-                Monthly
+                {t('monthly')}
               </CustomButton>
             </Box>
 
@@ -62,7 +100,7 @@ const RaceBannerData = ({ amountText, titleText }) => {
                 </CustomButtonIcon>
               ) : (
                 <CustomButton buttonType="tertiary" onClick={handleOpen}>
-                  How it Works
+                  {t('howItWorks')}
                 </CustomButton>
               )}
             </Box>
@@ -70,10 +108,23 @@ const RaceBannerData = ({ amountText, titleText }) => {
         </Box>
 
         <Box className="race-timer-box">
-          <Typography component="label" className="label-text">
-            Race resets in:
-          </Typography>
-          <Timer days="02" hours="31" minutes="01" seconds="11" />
+          {timeLeft ? (
+            <>
+              <Typography component="label" className="label-text">
+                {t('raceResetsIn')}
+              </Typography>
+              <Timer
+                days={String(timeLeft.days).padStart(2, '0')}
+                hours={String(timeLeft.hours).padStart(2, '0')}
+                minutes={String(timeLeft.minutes).padStart(2, '0')}
+                seconds={String(timeLeft.seconds).padStart(2, '0')}
+              />
+            </>
+          ) : (
+            <Typography component="label" className="label-text">
+              {t('raceWillStartSoon')}
+            </Typography>
+          )}
         </Box>
       </Box>
 
@@ -82,31 +133,60 @@ const RaceBannerData = ({ amountText, titleText }) => {
         onClose={handleClose}
         maxWidth="xs"
         fullWidth
-        dialogTitleContent={location.pathname === '/weekly-races' ? 'Weekly Races' : 'Monthly Races'}
+        dialogTitleContent={location.pathname === '/weekly-races' ? t('weeklyRaces') : t('monthlyRaces')}
         customModalDialog="how-it-works-modal-dialog"
       >
-        {location.pathname === '/weekly-races' ? (
-          <>
-            <Typography variant="body1" className="para-text">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-            </Typography>
-            <Typography variant="body1" className="para-text">
-              Lorem Ipsum has been the industry&#39;s standard dummy text ever since the 1500s, when an unknown printer
-              took a galley of type and scrambled it to make a type specimen book.
-            </Typography>
-          </>
-        ) : (
-          <>
-            <Typography variant="body1" className="para-text">
-              It has survived not only five centuries, but also the leap into electronic typesetting, remaining
-              essentially unchanged.
-            </Typography>
-            <Typography variant="body1" className="para-text">
-              It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and
-              more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-            </Typography>
-          </>
-        )}
+        <Box
+          sx={{
+            '& p': {
+              marginBottom: '0.5rem',
+              lineHeight: 1.5,
+              color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.8)`,
+            },
+            '& ul': { paddingLeft: '0.5rem', marginBottom: '0.5rem', listStyle: 'none' },
+            '& li': {
+              marginBottom: '0.1rem',
+              lineHeight: 1.5,
+              color: theme.palette.text.secondary,
+              fontWeight: 600,
+              paddingLeft: theme.spacing(1.5),
+              position: 'relative',
+            },
+            '& li::before': {
+              content: '"➤"',
+              position: 'absolute',
+              left: 0,
+              top: '0.1em',
+              color: theme.palette.secondary.main,
+              fontWeight: 700,
+            },
+            '& b': { color: `rgba(${theme.palette.brightGray.mainOpacity}, 0.9)` },
+          }}
+        >
+          <Typography variant="body1" className="para-text" component="div">
+            <b>{t('leaderboardDescription')}</b>
+          </Typography>
+          <Typography variant="body1" className="para-text" component="div">
+            <p>
+              <b>🎯 {t('xpRulesTitle')}</b>
+            </p>
+            <ul>
+              <li>{t('sportsBetsRule')}</li>
+              <li>{t('slotsRule')}</li>
+            </ul>
+            <p>
+              <b>{t('originalGamesRule')}</b>
+            </p>
+            <ul>
+              <li>{t('onePercentRule')}</li>
+              <li>{t('twoPercentRule')}</li>
+              <li>{t('threePercentRule')}</li>
+              <li>{t('liveCasinoRule')}</li>
+              <li>{t('tableGamesRule')}</li>
+              <li>{t('gameShowsRule')}</li>
+            </ul>
+          </Typography>
+        </Box>
       </CustomModalDialog>
     </>
   );
