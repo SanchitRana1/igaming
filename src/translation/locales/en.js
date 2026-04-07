@@ -460,6 +460,7 @@ const en = {
   monthly: 'Monthly',
   monthlyRaces: 'Monthly Races',
   raceResetsIn: 'Race resets in:',
+  raceWillStartSoon: 'Race will start soon !',
 
   // VIP and Rewards
   rewards: 'Rewards',
@@ -1326,6 +1327,11 @@ const en = {
 
   allNotifications: 'All Notifications',
   invalidBet: 'Invalid bet values',
+  days: 'Days',
+  hours: 'Hour',
+  minutes: 'Min',
+  seconds: 'Sec',
+  enterAmountGreaterThanZero: 'Please enter an amount greater than 0',
 };
 
 export default en;
