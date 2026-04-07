@@ -1,8 +1,6 @@
 import { Box, styled } from '@mui/material';
 
 const PromotionContentWrapper = styled(Box)(({ theme }) => ({
-  margin: `${theme.spacing(0)} auto ${theme.spacing(2)}`,
-
   '.promotions-content-page-wrap': {
     '.promotion-content-section': {
       width: '100%',
@@ -27,7 +25,7 @@ const PromotionContentWrapper = styled(Box)(({ theme }) => ({
               },
             },
 
-            '.title-text-box': {
+            '.text-box': {
               width: '100%',
               display: 'flex',
               alignItems: 'flex-start',
@@ -73,67 +71,59 @@ const PromotionContentWrapper = styled(Box)(({ theme }) => ({
               },
             },
 
-            '.text-box': {
+            '.inner-text-wrap': {
               width: '100%',
-              display: 'flex',
-              alignItems: 'flex-start',
-              flexDirection: 'column',
-              gap: theme.spacing(0.5),
 
-              '.inner-text-wrap': {
+              '.inner-text-box': {
                 width: '100%',
+                display: 'flex',
+                alignItems: 'flex-start',
+                flexDirection: 'column',
+                gap: theme.spacing(0.5),
+                padding: theme.spacing(1, 0),
 
-                '.inner-text-box': {
-                  width: '100%',
+                '&:not(:last-child)': {
+                  borderBottom: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.2)`,
+                },
+
+                '.inner-title-text': {
+                  color: theme.palette.secondary.main,
+                  fontSize: theme.spacing(1.25),
+                  fontWeight: 600,
+                  lineHeight: 1.4,
                   display: 'flex',
-                  alignItems: 'flex-start',
-                  flexDirection: 'column',
-                  gap: theme.spacing(0.5),
-                  padding: theme.spacing(1, 0),
+                  justifyContent: 'flex-start',
+                  alignItems: 'center',
+                  gap: theme.spacing(0.75),
 
-                  '&:not(:last-child)': {
-                    borderBottom: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.2)`,
-                  },
-
-                  '.inner-title-text': {
-                    color: theme.palette.secondary.main,
-                    fontSize: theme.spacing(1.25),
-                    fontWeight: 600,
-                    lineHeight: 1.4,
+                  '.icon-box': {
+                    width: theme.spacing(1.5),
+                    minWidth: theme.spacing(1.5),
+                    height: theme.spacing(1.5),
                     display: 'flex',
-                    justifyContent: 'flex-start',
+                    justifyContent: 'center',
                     alignItems: 'center',
-                    gap: theme.spacing(0.75),
 
-                    '.icon-box': {
-                      width: theme.spacing(1.5),
-                      minWidth: theme.spacing(1.5),
-                      height: theme.spacing(1.5),
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-
-                      svg: {
-                        width: 'inherit',
-                        height: 'inherit',
-                        fill: theme.palette.secondary.main,
-                      },
-                    },
-
-                    '.MuiTypography-root': {
-                      color: 'inherit',
-                      fontSize: 'inherit',
-                      fontWeight: 'inherit',
-                      lineHeight: 'inherit',
+                    svg: {
+                      width: 'inherit',
+                      height: 'inherit',
+                      fill: theme.palette.secondary.main,
                     },
                   },
 
-                  '.inner-para-text': {
-                    color: theme.palette.coolGrey.main,
-                    fontSize: theme.spacing(0.875),
-                    fontWeight: 500,
-                    lineHeight: 1.4,
+                  '.MuiTypography-root': {
+                    color: 'inherit',
+                    fontSize: 'inherit',
+                    fontWeight: 'inherit',
+                    lineHeight: 'inherit',
                   },
+                },
+
+                '.inner-para-text': {
+                  color: theme.palette.coolGrey.main,
+                  fontSize: theme.spacing(0.875),
+                  fontWeight: 500,
+                  lineHeight: 1.4,
                 },
               },
             },
@@ -173,7 +163,7 @@ const PromotionContentWrapper = styled(Box)(({ theme }) => ({
         '.promotion-content-wrap': {
           '.promotion-content-box': {
             '.promotion-details-box': {
-              '.title-text-box': {
+              '.text-box': {
                 margin: theme.spacing(1, 0),
 
                 '.title-text': {
@@ -189,9 +179,7 @@ const PromotionContentWrapper = styled(Box)(({ theme }) => ({
                   fontSize: theme.spacing(0.625),
                   padding: theme.spacing(0.25, 0.375),
                 },
-              },
 
-              '.text-box': {
                 '.inner-text-wrap': {
                   '.inner-text-box': {
                     padding: theme.spacing(0.75, 0),
