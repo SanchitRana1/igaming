@@ -39,6 +39,8 @@ const BetsCard = ({
   const { getCashoutLoading, cashoutData } = useSelector((state) => state.sportsbook.myBets);
   const selectedOddFormate = useSelector((state) => state.sportsbook.setting.selectedOddFormate);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  const currencyLabel = transaction?.currency?.replace(/_/g, ' ') || '';
+
   const getTeamName = (team) => team?.teamName?.[i18n.language] || team?.teamName?.en || '';
 
   const getSportName = (sport) => sport?.sportName?.[i18n.language] || sport?.sportName?.en || '';
@@ -60,6 +62,13 @@ const BetsCard = ({
         <Typography variant="h5" className="heading-text">
           {`${dayjs(transaction?.createdAt).format('MMM D, YYYY')} ${dayjs(transaction?.createdAt).format('h:mm A')}`}
         </Typography>
+        {transaction?.currency && (
+          <Box className="currency-name-box">
+            <Typography component="span" className="live-label currency-label">
+              {currencyLabel}
+            </Typography>
+          </Box>
+        )}
         {showViewMoreBtn && (
           <CustomButton buttonType="text-btn" className="view-more-btn" onClick={() => openCashoutModal(transaction)}>
             {t('betDetails.viewMore')}
