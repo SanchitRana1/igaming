@@ -57,16 +57,17 @@ const RaceWrapper = styled(Box)(({ theme }) => ({
     '.time-counter': {
       width: 'fit-content',
       minHeight: theme.spacing(1.25),
-      backgroundColor: theme.palette.primary.main,
+      backgroundColor: theme.palette.indigo.main,
       borderRadius: theme.spacing(1.25),
       color: theme.palette.white.main,
-      fontSize: theme.spacing(0.625),
+      fontSize: theme.spacing(0.68),
       fontWeight: 500,
-      lineHeight: 1.2,
+      lineHeight: 1.5,
       textAlign: 'center',
       whiteSpace: 'nowrap',
       padding: theme.spacing(0.25, 0.5),
       marginLeft: 'auto',
+      // boxShadow: `0 2px 5px 1px ${theme.palette.secondary.main}`,
     },
 
     '.active': {

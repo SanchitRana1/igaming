@@ -137,7 +137,6 @@ const RewardDropdown = () => {
         classCustomMenu="rewards-dropdown-menu"
       >
         <MenuItem onClick={handleLeaderboardClick}>
-          {/* <RaceSection /> */}
           <RaceSection customText={t('xpLeaderboard')} buttonText={t('live')} />
         </MenuItem>
 
