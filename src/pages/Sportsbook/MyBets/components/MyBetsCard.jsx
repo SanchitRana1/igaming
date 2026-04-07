@@ -61,6 +61,7 @@ const MyBetsCard = ({
   const { getCashoutLoading, cashoutData } = useSelector((state) => state.sportsbook.myBets);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const isSgm = transaction?.betType === 3;
+  const currencyLabel = transaction?.currency?.replace(/_/g, ' ') || '';
   const handleMatchRedirect = (bet) => {
     const matchId = bet?.Match?.matchId;
     const providerMatchId = bet?.Match?.providerMatchId;
@@ -88,6 +89,13 @@ const MyBetsCard = ({
         <Typography variant="h5" className="heading-text">
           {`${dayjs(transaction?.createdAt).format('MMM D, YYYY')} ${dayjs(transaction?.createdAt).format('h:mm A')}`}
         </Typography>
+        {transaction?.currency && (
+          <Box className="currency-name-box">
+            <Typography component="span" className="header-label">
+              {currencyLabel}
+            </Typography>
+          </Box>
+        )}
         {showViewMoreBtn && (
           <CustomButtonIcon
             className="view-more-btn"
