@@ -683,6 +683,7 @@ export const getTimeLeft = (endDate) => {
 };
 
 export const formatPrizePool = (value) => {
+  if (!value) return '0';
   const num = Number(value);
   if (Number.isNaN(num)) return value;
   if (num >= 1000) {
