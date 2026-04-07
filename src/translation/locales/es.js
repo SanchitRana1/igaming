@@ -461,6 +461,7 @@ const es = {
   monthly: 'Mensual',
   monthlyRaces: 'Carreras mensuales',
   raceResetsIn: 'La carrera se reinicia en:',
+  raceWillStartSoon: '¡La carrera comenzará pronto!',
 
   // VIP and Rewards
   rewards: 'Recompensas',
@@ -1334,6 +1335,11 @@ const es = {
   },
   allNotifications: 'Todas las notificaciones',
   invalidBet: 'Valores de apuesta no válidos',
+  days: 'Días',
+  hours: 'Hora',
+  minutes: 'Min',
+  seconds: 'Seg',
+  enterAmountGreaterThanZero: 'Introduzca una cantidad mayor que 0.',
 };
 
 export default es;
