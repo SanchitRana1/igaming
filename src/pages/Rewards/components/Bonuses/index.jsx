@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { ArrowRightIcon } from '@mui/x-date-pickers';
+// import { useSelector } from 'react-redux';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import CustomSectionHeading from '../../../../components/Common_UI/CustomSectionHeading/CustomSectionHeading';
 import GiftBoxIcon from '../../../../assets/icons/Gift-Box';
@@ -15,9 +16,9 @@ import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 import useBonuses from './hooks/useBonuses';
 import BonusesWrapper from './style';
 
-const Bonuses = () => {
+const Bonuses = ({ onClaimClick }) => {
   const { t } = useTranslation();
-  const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus, handleClaimBonus } = useBonuses();
+  const { userBonusLoading, userBonuses, userBonusError, claimLoading, claimingBonus } = useBonuses();
 
   const getIconComponent = (iconType) => {
     switch (iconType) {
@@ -122,7 +123,7 @@ const Bonuses = () => {
                         )
                       }
                       disabled={!isBonusClaimable(bonus) || isCurrentlyClaimingBonus(bonus.id)}
-                      onClick={() => handleClaimBonus({ bonus })}
+                      onClick={() => onClaimClick(bonus)}
                     >
                       {userBonusLoading ? (
                         <CircularProgress size={16} />

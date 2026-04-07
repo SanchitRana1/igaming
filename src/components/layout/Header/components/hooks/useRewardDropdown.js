@@ -1,10 +1,12 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { getBonusesStart, claimBonusStart } from '../../../../../redux-saga/bonus/bonus.redux';
+import { updateProfileStart } from '../../../../../redux-saga/profile/profile.redux';
 
 const useRewardDropdown = () => {
   const dispatch = useDispatch();
-
+  const [claimModalOpen, setClaimModalOpen] = useState(false);
+  const [selectedBonus, setSelectedBonus] = useState(null);
   const {
     loading: userBonusLoading = false,
     bonuses: userBonusesFromState = [],
@@ -22,6 +24,78 @@ const useRewardDropdown = () => {
       dispatch(getBonusesStart());
     }
   }, [isLoggedIn, userBonusLoading, claimLoading, dispatch]);
+
+  const handleCloseClaimModal = useCallback(() => {
+    setClaimModalOpen(false);
+    setSelectedBonus(null);
+  }, []);
+
+  const handleConfirmClaim = useCallback(
+    (payload = {}) => {
+      if (!selectedBonus) return;
+
+      const bonusIds = selectedBonus.id
+        ?.toString()
+        ?.split(',')
+        ?.map((id) => Number(id.trim()))
+        ?.filter((id) => !Number.isNaN(id));
+
+      dispatch(
+        claimBonusStart({
+          bonusId: bonusIds,
+          amount: payload.amount,
+          bonusType: selectedBonus.type,
+          currencyCode: payload.currencyCode || userCurrencyCode,
+        })
+      );
+      const hasClaimed = Boolean(userData.bonusClaimed);
+      if (!hasClaimed) {
+        dispatch(updateProfileStart({ currencyCode: payload.currencyCode || userCurrencyCode }));
+      }
+      handleCloseClaimModal();
+    },
+    [userData, selectedBonus, dispatch, handleCloseClaimModal, userCurrencyCode]
+  );
+
+  const handleClaimBonus = useCallback(
+    (bonus) => {
+      if (!bonus) return;
+      const bonusIds = bonus.id
+        ?.toString()
+        ?.split(',')
+        ?.map((id) => Number(id.trim()))
+        ?.filter((id) => !Number.isNaN(id)); // ensure valid numbers only
+      const hasClaimed = Boolean(userData.bonusClaimed);
+      dispatch(
+        claimBonusStart({
+          bonusId: bonusIds,
+          amount: bonus.amount,
+          bonusType: bonus.type,
+          currencyCode: userCurrencyCode,
+        })
+      );
+
+      if (!hasClaimed) {
+        dispatch(updateProfileStart({ currencyCode: userCurrencyCode }));
+      }
+    },
+    [userCurrencyCode, userData]
+  );
+
+  const handleOpenClaimModal = useCallback(
+    (bonus) => {
+      if (!bonus) return;
+
+      if (userData?.bonusClaimed) {
+        handleClaimBonus(bonus);
+        return;
+      }
+
+      setSelectedBonus(bonus);
+      setClaimModalOpen(true);
+    },
+    [userData?.bonusClaimed, handleClaimBonus]
+  );
 
   const getIconByType = (type) => {
     switch (type?.toLowerCase()) {
@@ -164,23 +238,6 @@ const useRewardDropdown = () => {
   //   );
   // };
 
-  const handleClaimBonus = (bonus) => {
-    if (!bonus) return;
-    const bonusIds = bonus.id
-      ?.toString()
-      ?.split(',')
-      ?.map((id) => Number(id.trim()))
-      ?.filter((id) => !Number.isNaN(id)); // ensure valid numbers only
-    dispatch(
-      claimBonusStart({
-        bonusId: bonusIds,
-        amount: bonus.amount,
-        bonusType: bonus.type,
-        currencyCode: userCurrencyCode,
-      })
-    );
-  };
-
   return {
     userBonusLoading,
     userBonuses: formatBonusData(userBonusesFromState || []),
@@ -189,6 +246,14 @@ const useRewardDropdown = () => {
     claimingBonus,
     fetchBonuses,
     handleClaimBonus,
+
+    claimModalOpen,
+    selectedBonus,
+    handleOpenClaimModal,
+    handleCloseClaimModal,
+    handleConfirmClaim,
+
+    userData,
   };
 };
 
