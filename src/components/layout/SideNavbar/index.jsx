@@ -18,7 +18,7 @@ import LanguageSelector from './components/LanguageSelector';
 // import useSideNavbar from './hooks/useSideNavbar';
 import CustomTooltip from '../../Common_UI/CustomTooltip';
 import MyProfileDropdown from './components/MyProfileDropdown';
-import { formatName } from '../../../helpers/helper';
+import { formatName, formatPrizePool } from '../../../helpers/helper';
 import SportsBookSidebar from '../SideNavbarSportsBook';
 import RaceSection from '../../Common_Sections/RaceSection';
 import useAuthHooks from '../Header/hooks/useAuthHooks';
@@ -48,6 +48,16 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
   const userInfo = userData || loginData;
   const isSportsDisabled = !isSportsbookEnabledForUser(environment, userInfo, waitListUserName);
   const location = useLocation();
+  const { activeRacesConfigs } = useSelector((state) => state.races);
+  const raceList = useMemo(() => {
+    if (!activeRacesConfigs) return [];
+
+    return Object.entries(activeRacesConfigs).map(([type, race]) => ({
+      type,
+      ...race,
+      isActive: race?.raceId && race?.startDate && race?.endDate && race?.status === 'active',
+    }));
+  }, [activeRacesConfigs]);
 
   const navigate = useNavigate();
   const { handleOpen } = useAuthHooks();
@@ -329,21 +339,31 @@ const SideNavbar = ({ isSideNavbarOpen, setIsSideNavbarOpen /* coinValue = '1.23
                     onClick={() => handleRouteClick('/leaderboard')}
                     className="race-wrap"
                   >
-                    {/* <RaceSection title="Weekly Race" amount="10000" /> */}
                     <RaceSection title={t('xpLeaderboard')} buttonText={t('live')} customText="Betski" />
                   </motion.div>
-                  <CustomTooltip title={t('comingSoon')} placement="top" bold>
+                  {/* <CustomTooltip title={t('comingSoon')} placement="top" bold> */}
+                  {raceList?.map((race) => (
                     <motion.div
                       initial="hidden"
                       animate="visible"
                       exit="hidden"
                       variants={slideVariants}
-                      // onClick={() => handleRouteClick('/monthly-races')}
-                      className="disabled race-wrap"
+                      onClick={() =>
+                        race?.isActive && handleRouteClick(race?.type === 'monthly' ? '/monthly-races' : 'weekly-races')
+                      }
+                      // className="disabled race-wrap"
+                      className={`${!race?.isActive ? 'disabled' : ''} race-wrap`}
                     >
-                      <RaceSection title={t('comingSoon')} customText={t('monthlyRaces')} />
+                      <RaceSection
+                        title={race?.type === 'monthly' ? t('monthlyRaces') : t('weeklyRaces')}
+                        customText={`$${formatPrizePool(race?.prizePool)}`}
+                        type={race?.type}
+                        endDate={race.endDate}
+                        showTimer
+                      />
                     </motion.div>
-                  </CustomTooltip>
+                  ))}
+                  {/* </CustomTooltip> */}
                 </>
               ) : null}
 

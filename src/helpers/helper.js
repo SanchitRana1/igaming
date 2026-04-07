@@ -658,3 +658,37 @@ export const normalizeNotification = (raw) => {
     type: 'GLOBAL',
   };
 };
+
+export const getTimeLeft = (endDate) => {
+  if (!endDate) return null;
+
+  // const now = new Date();
+  // const end = new Date(endDate);
+  const now = Date.now();
+  const end = new Date(endDate).getTime();
+  const diff = end - now;
+
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+
+  const totalSeconds = Math.floor(diff / 1000);
+
+  return {
+    days: Math.floor(totalSeconds / (24 * 60 * 60)),
+    hours: Math.floor((totalSeconds % (24 * 60 * 60)) / (60 * 60)),
+    minutes: Math.floor((totalSeconds % (60 * 60)) / 60),
+    seconds: totalSeconds % 60,
+  };
+};
+
+export const formatPrizePool = (value) => {
+  if (!value) return '0';
+  const num = Number(value);
+  if (Number.isNaN(num)) return value;
+  if (num >= 1000) {
+    return `${num / 1000}k`;
+  }
+
+  return num;
+};
