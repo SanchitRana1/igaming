@@ -107,35 +107,6 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
       },
     },
 
-    [theme.breakpoints.down('md')]: {
-      '.game-card-overlay': {
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        opacity: 1,
-        position: 'absolute',
-        inset: theme.spacing(0),
-        transition: '300ms all ease-in-out',
-
-        '.favourite-btn': {
-          width: `${theme.spacing(2)} !important`,
-          minWidth: `${theme.spacing(2)} !important`,
-          height: `${theme.spacing(2)} !important`,
-          padding: `${theme.spacing(0.25)} !important`,
-          position: 'absolute !important',
-          top: theme.spacing(0.25),
-          left: theme.spacing(0.25),
-
-          '&.is-favourite': {
-            svg: {
-              fill: `${theme.palette.danger.main} !important`,
-            },
-          },
-        },
-      },
-    },
     // changes here
     // '&:hover': {
     //   transform: `translateY(${theme.spacing(-0.75)})`,
@@ -187,6 +158,36 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
       '&:hover': {
         /* Disable hover animation on touch devices */
         transform: 'none !important;',
+      },
+    },
+
+    [theme.breakpoints.down('md')]: {
+      '.game-card-overlay': {
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        opacity: 1,
+        position: 'absolute',
+        inset: theme.spacing(0),
+        transition: '300ms all ease-in-out',
+
+        '.favourite-btn': {
+          width: `${theme.spacing(2)} !important`,
+          minWidth: `${theme.spacing(2)} !important`,
+          height: `${theme.spacing(2)} !important`,
+          padding: `${theme.spacing(0.25)} !important`,
+          position: 'absolute !important',
+          top: theme.spacing(0.25),
+          left: theme.spacing(0.25),
+
+          '&.is-favourite': {
+            svg: {
+              fill: `${theme.palette.danger.main} !important`,
+            },
+          },
+        },
       },
     },
   },
