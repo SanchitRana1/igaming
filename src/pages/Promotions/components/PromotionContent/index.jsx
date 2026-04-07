@@ -13,11 +13,77 @@ import CustomBreadcrumbs from '../../../../components/Common_UI/CustomBreadcrumb
 // import PromotionDetailsTextContent from './constant';
 import ShieldIcon from '../../../../assets/icons/Shield';
 import PaperPlaneIcon from '../../../../assets/icons/PaperPlaneIcon';
-import { BackButtonWrapper } from '../../../../style';
-import PromotionContentWrapper from './style';
 import { parsePromotionContent, groupContentByHeadings } from '../../../../helpers/helper';
 import SBLoader from '../../../../components/layout/Loader-logo/SBLoader';
 import TermsAndConditionsSection from '../TermsAndConditionsSection';
+import QualifyingGames from '../QualifyingGames/QualifyingGames';
+import CustomTable from '../../../../components/Common_UI/CustomTable';
+import { BackButtonWrapper } from '../../../../style';
+import PromotionContentWrapper from './style';
+
+const imgPath = '/assets/images/stock-images/';
+
+const gamesData = [
+  { id: 1, thumbnailUrl: `${imgPath}game-img-01.webp`, gameIndicator: '40x' },
+  { id: 2, thumbnailUrl: `${imgPath}game-img-02.webp`, gameIndicator: '40x' },
+  { id: 3, thumbnailUrl: `${imgPath}game-img-03.webp`, gameIndicator: '40x' },
+  { id: 4, thumbnailUrl: `${imgPath}game-img-04.webp`, gameIndicator: '40x' },
+  { id: 5, thumbnailUrl: `${imgPath}game-img-05.webp`, gameIndicator: '40x' },
+  { id: 6, thumbnailUrl: `${imgPath}game-img-06.webp`, gameIndicator: '40x' },
+  { id: 7, thumbnailUrl: `${imgPath}game-img-07.webp`, gameIndicator: '40x' },
+];
+
+const tableColumns = [
+  { id: 'rank', label: 'Rank' },
+  { id: 'user', label: 'User' },
+  { id: 'completedTime', label: 'Completed Time' },
+  { id: 'prize', label: 'Prize', align: 'right' },
+];
+
+const tableData = [
+  {
+    id: 1,
+    rank: '1st',
+    user: 'PartialFX',
+    completedTime: 'Jan 28, 2026 11:06 pm',
+    prize: '1316.314998',
+  },
+  {
+    id: 2,
+    rank: '2nd',
+    user: 'SuperBetter',
+    completedTime: 'Jan 31, 2026 6:55 am',
+    prize: '1316.314998',
+  },
+  {
+    id: 3,
+    rank: '3rd',
+    user: 'PartialFX',
+    completedTime: 'Jan 30, 2026 8:40 pm',
+    prize: '1316.314998',
+  },
+  {
+    id: 4,
+    rank: '4th',
+    user: 'SuperBetter',
+    completedTime: 'Feb 7, 2026 1:03 pm',
+    prize: '1316.314998',
+  },
+  {
+    id: 5,
+    rank: '5th',
+    user: 'PartialFX',
+    completedTime: 'Feb 12, 2026 1:02 pm',
+    prize: '1316.314998',
+  },
+  {
+    id: 6,
+    rank: '6th',
+    user: 'SuperBetter',
+    completedTime: 'Feb 14, 2026 11:02 am',
+    prize: '1316.314998',
+  },
+];
 
 dayjs.extend(utc);
 const PromotionContent = () => {
@@ -137,7 +203,7 @@ const PromotionContent = () => {
                     <img src={promotionsContent?.imageUrl} alt="Promotion" />
                   </Box>
 
-                  <Box className="text-box">
+                  <Box className="title-text-box">
                     <Typography variant="h5" className="title-text">
                       {promotionsContent?.name}
                     </Typography>
@@ -150,9 +216,15 @@ const PromotionContent = () => {
                       )}
                       {getEventStatus()}
                     </Typography>
+                  </Box>
 
+                  <QualifyingGames games={gamesData} />
+
+                  <Box className="text-box">
                     <Box className="inner-text-wrap">{renderDynamicContent()}</Box>
                   </Box>
+
+                  <CustomTable columns={tableColumns} data={tableData} />
                 </Box>
 
                 <TermsAndConditionsSection termsData={terms} />
