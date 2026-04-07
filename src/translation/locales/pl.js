@@ -457,6 +457,7 @@ const pl = {
   monthly: 'Miesięcznie',
   monthlyRaces: 'Miesięczne wyścigi',
   raceResetsIn: 'Wyścig resetuje się za:',
+  raceWillStartSoon: 'Wyścig rozpocznie się wkrótce!',
 
   // VIP and Rewards
   rewards: 'Nagrody',

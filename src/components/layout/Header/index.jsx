@@ -38,6 +38,7 @@ import {
   setChangeWaitlistStatus,
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
+import { fetchActiveRacesConfigsStart } from '../../../redux-saga/races/races.redux';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
@@ -126,6 +127,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     dispatch(getBannerListStart());
     dispatch(getWaitlistStart());
     dispatch(getRecentCasinoWinsStart());
+    dispatch(fetchActiveRacesConfigsStart());
   }, [dispatch, isLoggedIn]);
 
   useEffect(() => {

@@ -460,6 +460,7 @@ const en = {
   monthly: 'Monthly',
   monthlyRaces: 'Monthly Races',
   raceResetsIn: 'Race resets in:',
+  raceWillStartSoon: 'Race will start soon !',
 
   // VIP and Rewards
   rewards: 'Rewards',
