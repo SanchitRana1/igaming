@@ -230,6 +230,12 @@ const Outcomes = ({
         : `${homeSelect} ${awaySelect}` // slash-separated for other markets
       : '';
 
+  const otherOutcome = flatOutcomesWithNames.find(
+    (outcome) => (outcome?.marketOutcome?.outcomeName?.en || '').trim().toLowerCase() === 'other'
+  );
+  const isSliderMatchAvailable = scoreOutcomes.includes(sliderMatch);
+  const isSelectMatchAvailable = selectOutcomes.includes(selectMatch);
+
   // ✅ Filtering outcomes: Slider and Dropdown use separate variables
   const filteredOutcomes =
     [...hasSelectMarkets, ...hasScoreMarkets].includes(rawMarketName.en || marketName) &&
@@ -237,13 +243,22 @@ const Outcomes = ({
       ? flatOutcomesWithNames.filter(
           (outcome) =>
             (sliderView &&
+              isSliderMatchAvailable &&
               scoreOutcomes.includes(outcome?.marketOutcome?.outcomeName?.en) &&
               outcome?.marketOutcome?.outcomeName?.en === sliderMatch) ||
             (selectView &&
+              isSelectMatchAvailable &&
               selectOutcomes.includes(outcome?.marketOutcome?.outcomeName?.en) &&
               outcome?.marketOutcome?.outcomeName?.en === selectMatch)
         )
       : flatOutcomesWithNames;
+
+  const fallbackToOther =
+    otherOutcome &&
+    ((hasScore && sliderView && sliderMatch && !isSliderMatchAvailable) ||
+      (hasSelect && selectView && selectMatch && !isSelectMatchAvailable));
+
+  const resolvedOutcomes = fallbackToOther ? [otherOutcome] : filteredOutcomes;
 
   const winningMarginOutcomes = React.useMemo(() => {
     if (!hasWinningMargin || !gridView) return filteredOutcomes;
@@ -285,7 +300,7 @@ const Outcomes = ({
     return sorted;
   }, [filteredOutcomes, hasWinningMargin, gridView, homeTeam, awayTeam]);
 
-  const displayOutcomes = hasWinningMargin && gridView ? winningMarginOutcomes : filteredOutcomes;
+  const displayOutcomes = hasWinningMargin && gridView ? winningMarginOutcomes : resolvedOutcomes;
 
   const thresholdOutcomeData = React.useMemo(() => {
     if (!isPlayerProp) return null;

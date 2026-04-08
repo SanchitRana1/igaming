@@ -86,6 +86,7 @@ const BetTabContent = ({ bets, type }) => {
           bet={selectedBet}
           onClose={() => setSelectedBet(null)}
           betSlipId={selectedBet?.fullData?.Bets?.[0]?.betslipId}
+          showCurrencyBadge={type === 'myBets'}
         />
       )}
 

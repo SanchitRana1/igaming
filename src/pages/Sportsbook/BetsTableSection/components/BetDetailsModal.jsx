@@ -22,9 +22,11 @@ import CustomTooltip from '../../../../components/Common_UI/CustomTooltip';
 import CustomCopyButton from '../../../../components/UI-kit/CustomCopyButton';
 import BetDetailModalWrapper from './style';
 
-const BetDetailModal = ({ bet, onClose, betSlipId }) => {
+const BetDetailModal = ({ bet, onClose, betSlipId, showCurrencyBadge = false }) => {
   const { t, i18n } = useTranslation();
   const { username, isPrivate, stake, price, multiPrice, createdAt, profileImage, fullData, Currency } = bet || {};
+  const currencyLabel =
+    Currency?.currencyCode || Currency?.code || Currency?.name || Currency?.symbol || bet?.currency || '';
   const dollarIcon = '/assets/images/stock-images/dollar-yellow.svg';
   const bets = useSelector(
     (state) => state.sportsbook.betslip.bets,
@@ -242,6 +244,13 @@ const BetDetailModal = ({ bet, onClose, betSlipId }) => {
                 <Typography variant="h5" className="heading-text">
                   {dayjs(createdAt).format('YYYY-MM-DD HH:mm')}
                 </Typography>
+                {showCurrencyBadge && currencyLabel && (
+                  <Box className="currency-name-box">
+                    <Typography component="span" className="currency-label">
+                      {String(currencyLabel).replace(/_/g, ' ')}
+                    </Typography>
+                  </Box>
+                )}
               </Box>
               <Box className="card-body">
                 {currentBetInfo?.Bets?.length > 0 &&

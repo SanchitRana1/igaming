@@ -1,6 +1,6 @@
 import { Box, Collapse, Typography } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import i18next from 'i18next';
 // import { CloseXIcon, LockIcon } from '../../../../../assets/icons';
@@ -26,7 +26,12 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   const timer = useRef();
   const { matchId, isLive, providerMatchId } = outcome;
   const isSameGameMultiBet = outcome?.isSameGameMulti && Array.isArray(outcome?.cbLegs) && outcome.cbLegs.length > 0;
+  const sportIconMap = useSelector((state) => state?.sportsbook?.matches?.sportIconMap || {});
+  const [hasSportIconError, setHasSportIconError] = useState(false);
   const { t } = useTranslation();
+
+  const fallbackSportIconUrl = sportIconMap?.[String(outcome?.sportId)] || '';
+  const sportIconUrl = !hasSportIconError ? outcome?.sportIconUrl || fallbackSportIconUrl : fallbackSportIconUrl;
 
   // Helper function to get text in current language
   const getLocalizedText = (data, fallback = '') => {
@@ -99,6 +104,10 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [outcome?.odds]);
 
+  useEffect(() => {
+    setHasSportIconError(false);
+  }, [outcome?.sportIconUrl, outcome?.sportId]);
+
   const addStake = (e, index, bet, displayInFiat) => {
     const value = e.target.value;
     if (validateBetAmountWithDecimal(value)) {
@@ -112,6 +121,14 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   return (
     <BetSlipCardWrapper className={`bet-slip-card ${isCombo ? false : outcome.error ? 'error' : ''}`}>
       <Box className="card-header">
+        {sportIconUrl ? (
+          <img
+            src={sportIconUrl}
+            alt={t('betsDetails.sportIcon')}
+            className="sport-icon"
+            onError={() => setHasSportIconError(true)}
+          />
+        ) : null}
         {outcome?.isLive ? (
           <Typography component="span" className="live-label">
             {t('live')}

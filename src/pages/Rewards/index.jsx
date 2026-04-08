@@ -1,3 +1,4 @@
+// /* eslint-disable no-unused-vars */
 import React from 'react';
 import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import ClaimedRewards from './components/ClaimedRewards';
 import useReward from './hooks/useRewardsHooks';
 import TrophyIcon from '../../assets/icons/Trophy';
 import RewardsWrapper from './style';
+import ClaimBonusModal from './components/Bonuses/sub-components/ClaimBonusModal';
 
 const RewardsPage = () => {
   const { t } = useTranslation();
@@ -20,6 +22,14 @@ const RewardsPage = () => {
     vipUserLoading,
     claimedRewards,
     isClaimRewardsLoading,
+
+    claimModalOpen,
+    selectedBonus,
+    claimLoading,
+
+    handleOpenClaimModal,
+    handleCloseClaimModal,
+    handleConfirmClaim,
   } = useReward();
   return (
     <RewardsWrapper className="rewards-wrapper">
@@ -31,9 +41,17 @@ const RewardsPage = () => {
             <RewardsBanner />
             <DailyRewards />
             <RedeemCode />
-            <Bonuses />
+            <Bonuses onClaimClick={handleOpenClaimModal} />
             <VIPBonus vipUser={vipUser} vipUserLoading={vipUserLoading} />
             <ClaimedRewards claimedRewards={claimedRewards} isClaimRewardsLoading={isClaimRewardsLoading} />
+            <ClaimBonusModal
+              open={claimModalOpen}
+              bonus={selectedBonus}
+              onClose={handleCloseClaimModal}
+              onConfirm={handleConfirmClaim}
+              isBonusClaiming={claimLoading}
+              t={t}
+            />
           </Box>
         </Box>
       </Box>
