@@ -13,6 +13,7 @@ import {
 } from '../../../../components/Common_Sections/GamesSliderSection/components/EmblaArrowButtons';
 import DailyRewardsWrapper from './style';
 import useDailyRewards from './hooks/useDailyRewards';
+import ClaimBonusModal from '../Bonuses/sub-components/ClaimBonusModal';
 
 const DailyRewards = () => {
   const { t } = useTranslation();
@@ -24,7 +25,13 @@ const DailyRewards = () => {
     isCurrentlyClaimingDailyReward,
     formattedDailyRewardAmount,
     claimLoading,
-    handleClaimDailyReward,
+    // handleClaimDailyReward,
+
+    claimModalOpen,
+    handleOpenClaimModal,
+    handleCloseClaimModal,
+    handleConfirmClaim,
+    dailyCalendarBonus,
   } = useDailyRewards();
 
   const wheelGesturePlugin = WheelGesturesPlugin({
@@ -62,7 +69,8 @@ const DailyRewards = () => {
   const getButtonProps = () => ({
     buttonType: 'secondary',
     disabled: !isDailyRewardClaimable || (isCurrentlyClaimingDailyReward && claimLoading) || isDailyRewardClaimed,
-    onClick: isDailyRewardClaimable ? () => handleClaimDailyReward() : undefined,
+    // onClick: isDailyRewardClaimable ? () => handleClaimDailyReward() : undefined,
+    onClick: isDailyRewardClaimable ? handleOpenClaimModal : undefined,
     endIcon: isCurrentlyClaimingDailyReward && claimLoading ? <CircularProgress size={16} /> : null,
   });
 
@@ -128,6 +136,14 @@ const DailyRewards = () => {
           </Box>
         </Box>
       </Box>
+      <ClaimBonusModal
+        open={claimModalOpen}
+        bonus={dailyCalendarBonus}
+        onClose={handleCloseClaimModal}
+        onConfirm={handleConfirmClaim}
+        isBonusClaiming={claimLoading}
+        t={t}
+      />
     </DailyRewardsWrapper>
   );
 };

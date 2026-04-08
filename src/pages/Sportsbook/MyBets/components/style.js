@@ -45,6 +45,25 @@ const BetsCardWrapper = styled(Card)(({ theme }) => ({
         overflow: 'hidden',
       },
 
+      '.currency-name-box': {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: theme.spacing(1.25),
+        backgroundColor: theme.palette.secondary.light,
+        borderRadius: theme.spacing(0.25),
+        padding: theme.spacing(0.25, 0.5),
+
+        '.currency-label': {
+          color: theme.palette.oxfordBlue.main,
+          fontSize: theme.spacing(0.75),
+          fontWeight: 600,
+          lineHeight: 1,
+          textTransform: 'uppercase',
+          animation: 'none',
+        },
+      },
+
       '.view-more-btn': {
         minHeight: 'unset !important',
         backgroundColor: 'transparent !important',
@@ -431,6 +450,11 @@ const MyBetsCardWrapper = styled(Card)(({ theme }) => ({
           },
         },
       },
+      // '.currency-label': {
+      //   backgroundColor: theme.palette.caribbeanGreen.main,
+      //   color: theme.palette.oxfordBlue.main,
+      //   animation: 'none',
+      // },
 
       '.heading-text': {
         color: theme.palette.white.main,
