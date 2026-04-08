@@ -27,6 +27,7 @@ import notifications from '../notifications/notifications.redux';
 import transaction from '../transactions/transactions.redux';
 import vip from '../vip/vip.redux';
 import leaderboard from '../leaderboard/leaderboard.redux';
+import races from '../races/races.redux';
 
 const rootReducer = combineReducers({
   casino: casinoReducer,
@@ -57,6 +58,7 @@ const rootReducer = combineReducers({
   transaction,
   vip,
   leaderboard,
+  races,
 });
 
 export default rootReducer;
