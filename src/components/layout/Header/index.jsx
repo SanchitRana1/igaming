@@ -39,7 +39,7 @@ import {
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 import { fetchActiveRacesConfigsStart } from '../../../redux-saga/races/races.redux';
-import FreeSpinModal from '../../Common_Sections/FreeSpinModal';
+// import FreeSpinModal from '../../Common_Sections/FreeSpinModal';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
@@ -307,8 +307,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           <NavLink to="/" className="brand-logo-box" onClick={handleBrandLogoClick}>
             <img src={brandLogoImg} alt="Brand Logo" />
           </NavLink>
-
-          <FreeSpinModal />
 
           {isLoggedIn ? (
             <>
