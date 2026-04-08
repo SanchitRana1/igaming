@@ -4,8 +4,8 @@ import { Breadcrumbs, Typography, Box } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import BreadcrumbsWrapper from './style';
 
-const CustomBreadcrumbs = ({ onClick, items, separator, maxItems, allowLast }) => (
-  <BreadcrumbsWrapper className="custom-breadcrumbs-wrapper">
+const CustomBreadcrumbs = ({ onClick, items, separator, maxItems, allowLast, mobileOnly }) => (
+  <BreadcrumbsWrapper className={`custom-breadcrumbs-wrapper${mobileOnly ? ' mobile-only' : ''}`}>
     <Box className="breadcrumbs-box" onClick={onClick}>
       <Breadcrumbs separator={separator} maxItems={maxItems}>
         {items.map((item, index) => {
@@ -35,12 +35,14 @@ CustomBreadcrumbs.propTypes = {
   ).isRequired,
   separator: PropTypes.node,
   maxItems: PropTypes.number,
+  mobileOnly: PropTypes.bool,
 };
 
 CustomBreadcrumbs.defaultProps = {
   onClick: () => {},
   separator: '/',
   maxItems: 2,
+  mobileOnly: false,
 };
 
 export default CustomBreadcrumbs;
