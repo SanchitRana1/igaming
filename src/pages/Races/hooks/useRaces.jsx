@@ -132,7 +132,7 @@ const useRaces = ({ type, t }) => {
             const truncatedValue = truncateTo2(Number(player?.rewardAmount || 0));
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                <Typography component="span" style={{ color: theme?.palette.secondary.main }}>
+                <Typography component="span" style={{ color: '#72f238' }}>
                   $ {formatCurrencyWithComma(truncatedValue.toFixed(2)) || '0.00'}
                 </Typography>
               </Box>
