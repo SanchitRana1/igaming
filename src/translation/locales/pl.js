@@ -457,6 +457,7 @@ const pl = {
   monthly: 'Miesięcznie',
   monthlyRaces: 'Miesięczne wyścigi',
   raceResetsIn: 'Wyścig resetuje się za:',
+  raceWillStartSoon: 'Wyścig rozpocznie się wkrótce!',
 
   // VIP and Rewards
   rewards: 'Nagrody',
@@ -1328,6 +1329,11 @@ const pl = {
   },
   allNotifications: 'Wszystkie powiadomienia',
   invalidBet: 'Nieprawidłowe wartości zakładów',
+  days: 'dni',
+  hours: 'godz',
+  minutes: 'Min',
+  seconds: 'sek',
+  enterAmountGreaterThanZero: 'Wprowadź kwotę większą niż 0',
 };
 
 export default pl;

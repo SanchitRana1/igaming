@@ -283,7 +283,11 @@ const SportEvent = () => {
               <CustomButtonIcon buttonType="tertiary" onClick={handleBackButton}>
                 <ArrowLeftIcon />
               </CustomButtonIcon>
-              <CustomBreadcrumbs maxItems={5} items={breadcrumbItems} />
+              <CustomBreadcrumbs
+                maxItems={isMobile ? 1 : 5}
+                mobileOnly={isMobile}
+                items={isMobile ? [breadcrumbItems[breadcrumbItems.length - 1]] : breadcrumbItems}
+              />
             </BackButtonWrapper>
 
             {!isMobile && !sportId && <ScoreCard />}

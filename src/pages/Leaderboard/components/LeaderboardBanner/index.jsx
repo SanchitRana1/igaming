@@ -152,7 +152,7 @@ const LeaderboardBanner = () => {
               <li>{t('twoPercentRule')}</li>
               <li>{t('threePercentRule')}</li>
               <li>{t('liveCasinoRule')}</li>
-              <li>{t('tableGamesRule')}</li>
+              {/* <li>{t('tableGamesRule')}</li> */}
               <li>{t('gameShowsRule')}</li>
             </ul>
           </Typography>
