@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
-import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+// import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import FreeSpinModalWrapper from './style';
 import InfoIcon from '../../../assets/icons/Info';
@@ -14,9 +14,9 @@ const FreeSpinModal = () => {
 
   return (
     <>
-      <CustomButton buttonType="secondary" onClick={() => setOpen(true)}>
+      {/* <CustomButton buttonType="secondary" onClick={() => setOpen(true)}>
         Free Spin
-      </CustomButton>
+      </CustomButton> */}
 
       <CustomModalDialog
         open={open}
