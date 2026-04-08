@@ -12,6 +12,7 @@ import LevelEightIcon from '../../../assets/icons/Level-Eight';
 import LevelNineIcon from '../../../assets/icons/Level-Nine';
 import LevelTenIcon from '../../../assets/icons/Level-Ten';
 import UserIcon from '../../../assets/icons/User';
+import RankIcon from '../../../assets/icons/RankLevel';
 
 const useRaces = ({ type, t }) => {
   const dispatch = useDispatch();
@@ -39,13 +40,13 @@ const useRaces = ({ type, t }) => {
             { mapTo: 'rank', col: 'rank', alignment: 'left' },
             { mapTo: 'user', col: 'user', alignment: 'left' },
             { mapTo: 'wagered', col: 'wagered', alignment: 'left' },
-            // { mapTo: 'totalXp', col: t('points'), alignment: 'left' },
+            { mapTo: 'reward', col: 'rewards', alignment: 'left' },
           ]
         : [
             { mapTo: 'rank', col: 'rank', alignment: 'left' },
             { mapTo: 'user', col: 'user', alignment: 'left' },
             { mapTo: 'wagered', col: 'wagered', alignment: 'left' },
-            // { mapTo: 'totalXp', col: t('xp'), alignment: 'left' },
+            { mapTo: 'reward', col: 'rewards', alignment: 'left' },
           ],
     [isMobile]
   );
@@ -80,7 +81,13 @@ const useRaces = ({ type, t }) => {
         const textColor = '';
         switch (el?.mapTo) {
           case 'rank':
-            val = <Box className="rant-icon-box">{rankIcons[player?.rank] || player?.rank || ''}</Box>;
+            val = (
+              <Box className="rant-icon-box">
+                {player.rank <= 10
+                  ? rankIcons[player?.rank]
+                  : <RankIcon rank={Number(player?.rank)} /> || player?.rank || ''}
+              </Box>
+            );
             // val = rankIcons[player?.rank] || player?.rank || '';
             break;
           case 'user':
@@ -118,6 +125,18 @@ const useRaces = ({ type, t }) => {
               </Box>
             );
             // val = player?.totalXp || '';
+            break;
+          }
+          case 'reward': {
+            const truncateTo2 = (num) => Math.floor(num * 100) / 100;
+            const truncatedValue = truncateTo2(Number(player?.rewardAmount || 0));
+            val = (
+              <Box display="flex" alignItems="center" gap={0.5}>
+                <Typography component="span" style={{ color: theme?.palette.secondary.main }}>
+                  $ {formatCurrencyWithComma(truncatedValue.toFixed(2)) || '0.00'}
+                </Typography>
+              </Box>
+            );
             break;
           }
           default:
