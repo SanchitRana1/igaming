@@ -53,6 +53,7 @@ const DepositCrypto = ({ handleClose }) => {
       networkOptions?.find((item) => item.value && item.label.toLowerCase().includes('sol'))?.value ||
       networkOptions?.[0]?.value ||
       '',
+    bonusType: isNewUser ? 'welcome' : '',
     // networkCode: '',
   };
 
@@ -75,7 +76,7 @@ const DepositCrypto = ({ handleClose }) => {
     if (currencyOptions?.length > 0 && !hasInitialized.current && depositCurrency === 'SOL') {
       hasInitialized.current = true;
       const mockSetFieldValue = async () => {};
-      const mockValues = { currencyCode: 'SOL', networkCode: '' };
+      const mockValues = { currencyCode: 'SOL', networkCode: '', bonusType: isNewUser ? 'welcome' : '' };
       handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue, { skipGenerate: false });
     }
   }, [currencyOptions, depositCurrency]);
