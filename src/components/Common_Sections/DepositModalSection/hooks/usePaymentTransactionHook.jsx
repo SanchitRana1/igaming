@@ -388,7 +388,13 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
       })
     );
     if (!skipGenerate) {
-      dispatch(depositStart({ mainCurrency: currencyCode, currencyCode: preferredNetwork?.value || currencyCode }));
+      dispatch(
+        depositStart({
+          mainCurrency: currencyCode,
+          currencyCode: preferredNetwork?.value || currencyCode,
+          bonusType: values?.bonusType,
+        })
+      );
     }
 
     lastProcessedCurrency.current.deposit = cacheKey;
