@@ -1338,6 +1338,17 @@ const en = {
   minutes: 'Min',
   seconds: 'Sec',
   enterAmountGreaterThanZero: 'Please enter an amount greater than 0',
+
+  // Free Spin Modal
+  freeSpinsTitle: 'You’ve Got Free Spins!',
+  freeSpinsDescription:
+    'Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.',
+  freeSpinsBannerText: 'Only <highlight>selected games</highlight> are eligible for free spins',
+  freeSpinsAvailableLabel: 'Free Spins Available',
+  freeSpinsValuePerSpinLabel: 'Value per Spin',
+  freeSpinsTotalValueLabel: 'Total Free Spin Value',
+  freeSpinsInfoText: 'Make a minimum deposit of $1 or more to activate your free spins.',
+  promoCode: 'Promocode',
 };
 
 export default en;

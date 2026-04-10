@@ -1345,6 +1345,17 @@ const es = {
   minutes: 'Min',
   seconds: 'Seg',
   enterAmountGreaterThanZero: 'Introduzca una cantidad mayor que 0.',
+
+  // Free Spin Modal
+  freeSpinsTitle: '¡Tienes giros gratis!',
+  freeSpinsDescription:
+    '¡Buenas noticias! Tienes giros gratis esperándote. Cumple con los requisitos y empieza a girar al instante.',
+  freeSpinsBannerText: 'Solo los <highlight>juegos seleccionados</highlight> son elegibles para giros gratis',
+  freeSpinsAvailableLabel: 'Giros gratis disponibles',
+  freeSpinsValuePerSpinLabel: 'Valor por giro',
+  freeSpinsTotalValueLabel: 'Valor total de giros gratis',
+  freeSpinsInfoText: 'Realiza un depósito mínimo de $1 o más para activar tus giros gratis.',
+  promoCode: 'Código promocional',
 };
 
 export default es;

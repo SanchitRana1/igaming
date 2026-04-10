@@ -1340,6 +1340,17 @@ const pl = {
   minutes: 'Min',
   seconds: 'sek',
   enterAmountGreaterThanZero: 'Wprowadź kwotę większą niż 0',
+
+  // Free Spin Modal
+  freeSpinsTitle: 'Masz darmowe spiny!',
+  freeSpinsDescription:
+    'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Spełnij wymagania i zacznij kręcić natychmiast.',
+  freeSpinsBannerText: 'Tylko <highlight>wybrane gry</highlight> kwalifikują się do darmowych spinów',
+  freeSpinsAvailableLabel: 'Dostępne darmowe spiny',
+  freeSpinsValuePerSpinLabel: 'Wartość na spin',
+  freeSpinsTotalValueLabel: 'Całkowita wartość darmowych spinów',
+  freeSpinsInfoText: 'Dokonaj minimalnego depozytu w wysokości 1 USD lub więcej, aby aktywować darmowe spiny.',
+  promoCode: 'Kod promocyjny',
 };
 
 export default pl;
