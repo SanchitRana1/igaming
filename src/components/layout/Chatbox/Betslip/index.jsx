@@ -149,7 +149,7 @@ const Betslip = ({ selectedTab }) => {
       ) : (
         <QuickBet />
       )}
-      <Settings />
+      {isLoggedIn ? <Settings /> : null}
     </>
   );
 };
