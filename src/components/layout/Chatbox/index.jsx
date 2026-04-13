@@ -97,9 +97,11 @@ const Chatbox = ({ isChatBoxOpen, handleChatboxClose }) => {
           />
 
           <Box className="close-btn-box">
-            <CustomButtonIcon onClick={handleSettingsIconClick}>
-              <SettingIcon />
-            </CustomButtonIcon>
+            {isLoggedIn ? (
+              <CustomButtonIcon onClick={handleSettingsIconClick}>
+                <SettingIcon />
+              </CustomButtonIcon>
+            ) : null}
 
             <CustomTextField
               noMargin
