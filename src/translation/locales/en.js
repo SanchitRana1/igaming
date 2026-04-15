@@ -1038,6 +1038,7 @@ const en = {
   liveCasinoRule: 'Live Casino: x 1',
   tableGamesRule: 'Table Games: x 3',
   gameShowsRule: 'Game Shows: x 3',
+
   // Two-Factor Authentication
   twoFactorAuthentication: 'Two-Factor Authentication',
   addExtraLayerOfSecurity: 'Add an extra layer of security to protect your account',
