@@ -82,7 +82,7 @@ const useRaces = ({ type, t }) => {
         switch (el?.mapTo) {
           case 'rank':
             val = (
-              <Box className="rant-icon-box">
+              <Box className="ranking-icon-box">
                 {player.rank <= 10
                   ? rankIcons[player?.rank]
                   : <RankIcon rank={Number(player?.rank)} /> || player?.rank || ''}
