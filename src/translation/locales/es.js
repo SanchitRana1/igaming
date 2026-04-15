@@ -1269,11 +1269,11 @@ const es = {
 
     eligible1: 'Tener <strong>18 años o más</strong>',
     eligible2: 'Crear una cuenta en Betski por primera vez',
-    eligible3: 'Realizar su <strong>primer depósito mínimo de USD $5</strong>',
+    eligible3: 'Realizar su <strong>primer depósito mínimo de {{amount}}</strong>',
     eligible4: 'Estar ubicados en una jurisdicción habilitada',
 
     howItWorksTitle: '¿Cómo funciona la promoción?',
-    how1: 'El usuario realiza su primer depósito de al menos <strong>USD $5.</strong>',
+    how1: 'El usuario realiza su primer depósito de al menos <strong>{{amount}}.</strong>',
     how2: 'Una vez confirmado el depósito, Betski acredita automáticamente una <strong>Freebet equivalente al 100% del monto depositado</strong>, hasta un máximo de <strong>USD $100.</strong>',
     how3: 'Depósitos inferiores al mínimo requerido no activan la promoción.',
     how4: 'Si el depósito inicial supera los USD $100, la Freebet se limitará igualmente a <strong>USD $100.</strong>',
