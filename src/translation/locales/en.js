@@ -1038,6 +1038,7 @@ const en = {
   liveCasinoRule: 'Live Casino: x 1',
   tableGamesRule: 'Table Games: x 3',
   gameShowsRule: 'Game Shows: x 3',
+
   // Two-Factor Authentication
   twoFactorAuthentication: 'Two-Factor Authentication',
   addExtraLayerOfSecurity: 'Add an extra layer of security to protect your account',
@@ -1349,6 +1350,18 @@ const en = {
   freeSpinsTotalValueLabel: 'Total Free Spin Value',
   freeSpinsInfoText: 'Make a minimum deposit of $1 or more to activate your free spins.',
   promoCode: 'Promocode',
+
+  // Race Banner
+  weeklyRaceDescription:
+    'Races are 24-hour leaderboard competitions based on your total wagers. The more you play, the higher you rank. Leaderboards reset Every Monday at 00:00 UTC, and top players win prizes.',
+  monthlyRaceDescription:
+    'Compete all month long by ranking based on your total wagers. The more you play, the higher you climb. Races reset at the end of each month, where top players win exclusive prizes.',
+  wagerMultipliers: 'Wager Multipliers',
+  raceSportsBetsRule: 'Sports Bets → 3x',
+  raceSlotsRule: 'Slots → 3x',
+  raceOriginalGamesRule: 'Original Games → 1x-3x (Based on house edge)',
+  raceLiveCasinoRule: 'Live Casino → 1x',
+  raceGameShowsRule: 'Game Shows → 3x',
 };
 
 export default en;

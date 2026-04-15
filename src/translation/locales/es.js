@@ -1356,6 +1356,18 @@ const es = {
   freeSpinsTotalValueLabel: 'Valor total de giros gratis',
   freeSpinsInfoText: 'Realiza un depósito mínimo de $1 o más para activar tus giros gratis.',
   promoCode: 'Código promocional',
+
+  // Race Banner
+  weeklyRaceDescription:
+    'Las carreras son competiciones de clasificación de 24 horas basadas en tus apuestas totales. Cuanto más juegues, más alto será tu puesto. Las clasificaciones se reinician todos los lunes a las 00:00 UTC y los mejores jugadores ganan premios.',
+  monthlyRaceDescription:
+    'Compite durante todo el mes clasificándote según tus apuestas totales. Cuanto más juegues, más alto subirás. Las carreras se reinician al final de cada mes, donde los mejores jugadores ganan premios exclusivos.',
+  wagerMultipliers: 'Multiplicadores de apuestas',
+  raceSportsBetsRule: 'Apuestas deportivas → 3x',
+  raceSlotsRule: 'Tragamonedas → 3x',
+  raceOriginalGamesRule: 'Juegos originales → 1x-3x (basado en la ventaja de la casa)',
+  raceLiveCasinoRule: 'Casino en vivo → 1x',
+  raceGameShowsRule: 'Concursos → 3x',
 };
 
 export default es;
