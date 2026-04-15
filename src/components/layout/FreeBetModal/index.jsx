@@ -15,7 +15,9 @@ const imgPath = '/assets/images/stock-images/';
 
 const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
   const { t } = useTranslation();
-  const freeBetTermsContent = getFreeBetTermsContent(t);
+  // Extract amount from description if amount field is null
+  const minimumDepositAmount = data?.amount || data?.description?.match(/\$\s*[\d.]+/)?.[0] || '$10';
+  const freeBetTermsContent = getFreeBetTermsContent(t, minimumDepositAmount);
   const dispatch = useDispatch();
 
   const handleClose = () => {
@@ -83,7 +85,7 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
                   {t('freeBetActivationRequirementLabel')}
                 </Typography>
                 <Typography component="span" className="detail-text">
-                  {data?.description || t('freeBetActivationRequirementDetail', { amount: '$' })}
+                  {data?.description || t('freeBetActivationRequirementDetail', { amount: minimumDepositAmount })}
                   {/* {t('freeBetActivationRequirementDetail', { amount: '$' })} */}
                 </Typography>
               </Box>
