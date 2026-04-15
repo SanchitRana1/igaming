@@ -1263,11 +1263,11 @@ const pl = {
 
     eligible1: 'Be <strong>18 years of age or older</strong>',
     eligible2: 'Create a Betski account for the first time',
-    eligible3: 'Make a <strong> first minimum deposit of USD $5</strong>',
+    eligible3: 'Make a <strong>first minimum deposit of {{amount}}</strong>',
     eligible4: 'Be located in an eligible jurisdiction',
 
     howItWorksTitle: 'How does the promotion work?',
-    how1: 'The user makes their first deposit of at least <strong>USD $5.</strong>',
+    how1: 'The user makes their first deposit of at least <strong>{{amount}}.</strong>',
     how2: 'Once the deposit is confirmed, Betski will automatically credit a <strong>Free Bet equal to 100% of the deposited amount</strong>, up to a maximum of <strong>USD $100.</strong>',
     how3: 'Deposits below the minimum required amount do not activate the promotion.',
     how4: 'If the initial deposit exceeds USD $100, the Free Bet will still be capped at <strong>USD $100.</strong>',
