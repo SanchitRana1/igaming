@@ -9,7 +9,7 @@ import FiatTabContent from './components/FiatTabContent';
 import TipTabContent from './components/TipTabContent';
 import TabDisabled from './components/TabDisabled';
 
-const DepositModal = ({ open, onClose }) => {
+const DepositModal = ({ open, onClose, claimingWelcomeBonus }) => {
   const { userData } = useSelector((state) => state?.profile);
   const { t } = useTranslation();
 
@@ -25,7 +25,11 @@ const DepositModal = ({ open, onClose }) => {
         userData && userData?.playerAccountRestrictionData?.payment?.crypto ? (
           <TabDisabled />
         ) : (
-          <CryptoTabContent handleClose={onClose} restrictions={userData?.playerAccountRestrictionData} />
+          <CryptoTabContent
+            handleClose={onClose}
+            restrictions={userData?.playerAccountRestrictionData}
+            claimingWelcomeBonus={claimingWelcomeBonus}
+          />
         ),
     },
     {
