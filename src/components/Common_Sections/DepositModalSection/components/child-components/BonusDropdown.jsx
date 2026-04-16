@@ -19,6 +19,7 @@ const BonusDropdown = ({
   onApplyBonus = () => {},
   isNewUser = false,
   showPromocode = true,
+  claimingWelcomeBonus = false,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(defaultSelected);
@@ -42,7 +43,7 @@ const BonusDropdown = ({
       setCode('');
       if (onApplyBonus) onApplyBonus('noBonus', '');
     }
-    if (isNewUser && !autoCalledRef.current) {
+    if (claimingWelcomeBonus && isNewUser && !autoCalledRef.current) {
       autoCalledRef.current = true;
       setSelectedBonus('welcome');
       setSelectedItem({ label: t('welcomeBonus'), value: 'welcome' });
