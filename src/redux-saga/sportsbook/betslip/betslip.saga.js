@@ -1,4 +1,4 @@
-import { call, put, select, takeEvery } from 'redux-saga/effects';
+import { call, put, select, takeEvery, takeLatest } from 'redux-saga/effects';
 
 import { isMobile } from 'react-device-detect';
 import i18next from 'i18next';
@@ -12,6 +12,13 @@ import {
   getBetInfoStart,
   getBetInfoSuccess,
   getBetInfoFailure,
+  fetchBetslipSettingStart,
+  fetchBetslipSettingSuccess,
+  fetchBetslipSettingFailure,
+  updateBetslipSettingStart,
+  updateBetslipSettingSuccess,
+  updateBetslipSettingFailure,
+  ODDS_CHANGE_MAP,
 } from './betslip.redux';
 import { placeBetService } from '../../../network/services/sportsbook.service';
 import { formatPlaceBetData, validatePlaceBetData } from '../../../helpers/sportsbook-redux-saga-helper';
@@ -19,18 +26,23 @@ import { getClientIp, notifyError } from '../../../helpers/helper';
 // import notify from '../../../helpers/notify.helpers';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBetInfoService } from '../../../network/services/sportsBets.service';
+import { getBetslipSettingService, updateBetslipSettingService } from '../../../network/services/user.service';
 
 function* betslipWatcher() {
   yield takeEvery(placeBetStart.type, betslipWorker);
   yield takeEvery(placeQuickBetStart.type, quickBetWorker);
   yield takeEvery(getBetInfoStart.type, betInfoWorker);
+  yield takeLatest(fetchBetslipSettingStart.type, fetchBetslipSettingWorker);
+  yield takeLatest(updateBetslipSettingStart.type, updateBetslipSettingWorker);
 }
 
 function* betslipWorker() {
   try {
     const ip = yield call(getClientIp);
     const currState = yield select((state) => state);
-    const { bets, isCombo, comboStake, stakeError, limits, potentialWin, totalOdds } = currState.sportsbook.betslip;
+    const { bets, isCombo, comboStake, stakeError, limits, potentialWin, totalOdds, oddsChangeSetting } =
+      currState.sportsbook.betslip;
+    const oddSettings = ODDS_CHANGE_MAP.toApi[oddsChangeSetting] || 'none';
     const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
     validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
     const currencyId = currState.user?.activeWallet?.Currency?.id;
@@ -72,6 +84,7 @@ function* betslipWorker() {
       ipAddress: ip,
       deviceType: isMobile ? 'mobile' : 'desktop',
       lang: i18next?.language,
+      oddSettings,
     });
     if (data?.placed) {
       // notify('SUCCESS', 'Bet placed successfully', 'top-right');
@@ -178,7 +191,8 @@ function* quickBetWorker(action) {
     const isCombo = false;
     const comboStake = 0;
 
-    const { limits, potentialWin, totalOdds } = currState.sportsbook.betslip;
+    const { limits, potentialWin, totalOdds, oddsChangeSetting } = currState.sportsbook.betslip;
+    const oddSettings = ODDS_CHANGE_MAP.toApi[oddsChangeSetting] || 'none';
 
     const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
 
@@ -209,6 +223,7 @@ function* quickBetWorker(action) {
       ipAddress: ip,
       deviceType: isMobile ? 'mobile' : 'desktop',
       lang: i18next?.language,
+      oddSettings,
     };
 
     const data = yield placeBetService(payload);
@@ -235,6 +250,28 @@ function* betInfoWorker(action) {
   } catch (error) {
     notifyError(error, true);
     yield put(getBetInfoFailure({ betInfo: [] }));
+  }
+}
+
+function* fetchBetslipSettingWorker() {
+  try {
+    const data = yield call(getBetslipSettingService);
+    const acceptOddsChange = data?.value || 'none';
+    yield put(fetchBetslipSettingSuccess({ acceptOddsChange }));
+  } catch (error) {
+    yield put(fetchBetslipSettingFailure());
+  }
+}
+
+function* updateBetslipSettingWorker(action) {
+  try {
+    const frontendValue = action.payload || 'none';
+    const apiValue = ODDS_CHANGE_MAP.toApi[frontendValue] || 'none';
+    yield call(updateBetslipSettingService, { acceptOddsChange: apiValue });
+    yield put(updateBetslipSettingSuccess(frontendValue));
+  } catch (error) {
+    openErrorToaster({ message: error?.message || i18next.t('somethingWentWrong') });
+    yield put(updateBetslipSettingFailure());
   }
 }
 

@@ -20,6 +20,14 @@ const CasinoBetDetailsModalWrapper = styled(Box)(({ theme }) => ({
       '.game-card-box': {
         width: 'var(--game-card-width)',
         maxWidth: 'var(--game-card-width)',
+
+        '.game-card': {
+          '@media (hover: hover) and (pointer: fine)': {
+            '&:hover': {
+              transform: `translateY(${theme.spacing(0)})`,
+            },
+          },
+        },
       },
 
       '.text-box': {

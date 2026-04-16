@@ -461,6 +461,7 @@ const es = {
   monthly: 'Mensual',
   monthlyRaces: 'Carreras mensuales',
   raceResetsIn: 'La carrera se reinicia en:',
+  raceWillStartSoon: '¡La carrera comenzará pronto!',
 
   // VIP and Rewards
   rewards: 'Recompensas',
@@ -749,6 +750,11 @@ const es = {
 
   // Bet Slip
   betSlip: 'Boleto de apuesta',
+  betSlipSettingsTitle: 'Ajustes del boleto de apuesta',
+  oddsChangeSettings: 'Configuración de cambios de cuota',
+  acceptAllOddsChanges: 'Aceptar todos los cambios de cuota',
+  acceptHigherOddsOnly: 'Aceptar solo cuotas superiores',
+  noOddsChangeAccepted: 'No aceptar cambios de cuota',
   emptyBetSlipText: '¡El boleto de apuesta está vacío, empieza a apostar ahora!',
   betPlacedByUser: 'Esta apuesta fue realizada por {{userName}} el {{date}} a las {{time}}.',
   noFavorites: 'Aún no tienes juegos favoritos.',
@@ -1333,6 +1339,11 @@ const es = {
   },
   allNotifications: 'Todas las notificaciones',
   invalidBet: 'Valores de apuesta no válidos',
+  days: 'Días',
+  hours: 'Hora',
+  minutes: 'Min',
+  seconds: 'Seg',
+  enterAmountGreaterThanZero: 'Introduzca una cantidad mayor que 0.',
 };
 
 export default es;

@@ -16,7 +16,7 @@ import PlaceBetBtn from './PlaceBetBtn';
 import ClearBtn from './ClearBtn';
 import ReuseBtn from './ReuseBtn';
 import QuickBet from './QuickBet';
-// import Settings from './Settings';
+import Settings from './Settings';
 import OpenMyBets from './OpenBets';
 import { setIsChatBoxOpen, toggleLoginModal } from '../../../../redux-saga/UI/UI.redux';
 import { navigateToPage } from '../../../../helpers/store-operations';
@@ -149,8 +149,7 @@ const Betslip = ({ selectedTab }) => {
       ) : (
         <QuickBet />
       )}
-      {/* {openBetslipSettings && <Settings />} */}
-      {/* <Settings /> */}
+      {isLoggedIn ? <Settings /> : null}
     </>
   );
 };

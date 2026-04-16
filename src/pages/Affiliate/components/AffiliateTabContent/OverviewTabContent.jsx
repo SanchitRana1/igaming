@@ -71,7 +71,7 @@ const OverviewTabContent = ({ setActiveTab }) => {
         </Box>
 
         <Box className="img-box">
-          <img src="/assets/images/stock-images/affiliate-overview-img.webp" alt={t('affiliate')} />
+          <img src="/assets/images/stock-images/affiliate-overview-img-1.webp" alt={t('affiliate')} />
         </Box>
       </Box>
 

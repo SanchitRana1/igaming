@@ -43,11 +43,28 @@ const initialState = {
   applyBetAmount: 10,
   quickBetLoading: {},
   oddFormat: ODDS_FORMAT.EU,
+  oddsChangeSetting: 'none',
+  betslipSettingLoading: false,
   tabValue: 0,
   currentBetInfo: [],
   currentBetInfoLoading: false,
   reuseClicked: false,
   hasSameMatchBetsError: false,
+};
+
+// Mapping between frontend radio values and API values
+export const ODDS_CHANGE_MAP = {
+  toApi: {
+    accept_all: 'any',
+    accept_higher: 'higher',
+    none: 'none',
+    reject_all: 'none',
+  },
+  toFrontend: {
+    any: 'accept_all',
+    higher: 'accept_higher',
+    none: 'none',
+  },
 };
 
 const betslipSlice = createSlice({
@@ -385,6 +402,9 @@ const betslipSlice = createSlice({
         state.applyBet = true;
       }
     },
+    setOddsChangeSetting: (state, action) => {
+      state.oddsChangeSetting = action.payload;
+    },
     setApplyBet: (state, action) => {
       state.applyBetAmount = action.payload;
       state.applyBet = initialState.applyBet;
@@ -457,6 +477,33 @@ const betslipSlice = createSlice({
     clearBetPlacedSuccess: (state, action) => {
       state.betPlacedSuccess = action.payload;
     },
+    fetchBetslipSettingStart: (state) => {
+      state.betslipSettingLoading = true;
+    },
+    fetchBetslipSettingSuccess: (state, action) => {
+      state.betslipSettingLoading = false;
+      const apiValue = action.payload?.acceptOddsChange;
+      const mappedValue = ODDS_CHANGE_MAP.toFrontend[apiValue] || apiValue;
+      state.oddsChangeSetting =
+        mappedValue === 'reject_all'
+          ? 'none'
+          : Object.prototype.hasOwnProperty.call(ODDS_CHANGE_MAP.toApi, mappedValue)
+            ? mappedValue
+            : 'none';
+    },
+    fetchBetslipSettingFailure: (state) => {
+      state.betslipSettingLoading = false;
+    },
+    updateBetslipSettingStart: (state) => {
+      state.betslipSettingLoading = true;
+    },
+    updateBetslipSettingSuccess: (state, action) => {
+      state.betslipSettingLoading = false;
+      state.oddsChangeSetting = action.payload;
+    },
+    updateBetslipSettingFailure: (state) => {
+      state.betslipSettingLoading = false;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(fetchUserSuccess, (state, action) => {
@@ -485,6 +532,7 @@ export const {
   updateBets,
   setQuickBet,
   setQuickBetAmount,
+  setOddsChangeSetting,
   setApplyBet,
   placeQuickBetStart,
   placeQuickBetSuccess,
@@ -500,6 +548,12 @@ export const {
   clearBetPlacedSuccess,
   clearRecentBets,
   setReuseClicked,
+  fetchBetslipSettingStart,
+  fetchBetslipSettingSuccess,
+  fetchBetslipSettingFailure,
+  updateBetslipSettingStart,
+  updateBetslipSettingSuccess,
+  updateBetslipSettingFailure,
 } = betslipSlice.actions;
 
 export default betslipSlice.reducer;
