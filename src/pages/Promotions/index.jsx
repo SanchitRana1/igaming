@@ -20,7 +20,7 @@ const PromotionsSection = () => {
     loading,
     handleCategory,
   } = usePromotionsList();
-  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   // || process.env.NODE_ENV;
 
   const handleChange = (event, newValue) => {
@@ -42,7 +42,7 @@ const PromotionsSection = () => {
     {
       label: 'Sports',
       value: 2,
-      ...(environment === 'production' ? { disabled: true } : {}),
+      // ...(environment === 'production' ? { disabled: true } : {}),
     },
   ];
 

@@ -31,7 +31,8 @@ import TransactionIcon from '@assets/icons/Transaction';
 // import ChallengeIcon from '../../../assets/icons/Challenge';
 
 const sideNavBarContent = {
-  coinImg: '/assets/images/stock-images/b-coin.webp',
+  // coinImg: '/assets/images/stock-images/b-coin.webp',
+  coinImg: '/assets/images/stock-images/betski-token.webp',
   // buySellImg: '/assets/images/stock-images/buy-sell-img.webp',
   // dashboardImg: '/assets/images/stock-images/dashboard-img.webp',
   leaderboardIcon: { linkIcon: <RankingIcon />, linkText: 'Leaderboard', route: '/leaderboard' },
