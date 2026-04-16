@@ -12,7 +12,7 @@ const RaceSection = ({ title, amount = 20000, buttonText, customText }) => {
     <RaceWrapper className="race-wrapper">
       <Box className="race-box">
         <Box className="img-box">
-          <img src="/assets/images/stock-images/trophy-img.webp" alt="Img" />
+          <img src="/assets/images/stock-images/betski-trophy.webp" alt="Img" />
         </Box>
         <Box className="text-box">
           <Typography variant="h5" className="title-text">

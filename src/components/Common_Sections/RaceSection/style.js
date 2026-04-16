@@ -17,7 +17,7 @@ const RaceWrapper = styled(Box)(({ theme }) => ({
     '.img-box': {
       width: theme.spacing(2),
       minWidth: theme.spacing(2),
-      height: theme.spacing(2),
+      height: theme.spacing(2.5),
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
