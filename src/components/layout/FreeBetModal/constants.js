@@ -1,4 +1,4 @@
-const getFreeBetTermsContent = (t) => `
+const getFreeBetTermsContent = (t, amount) => `
 <h3>🎁 ${t('freeBetTerms.title')}</h3>
 
 <h4>${t('freeBetTerms.whatIsPromotionTitle')}</h4>
@@ -10,14 +10,14 @@ const getFreeBetTermsContent = (t) => `
 <ul>
 <li>${t('freeBetTerms.eligible1')}</li>
 <li>${t('freeBetTerms.eligible2')}</li>
-<li>${t('freeBetTerms.eligible3')}</li>
+<li>${t('freeBetTerms.eligible3', { amount })}</li>
 <li>${t('freeBetTerms.eligible4')}</li>
 </ul>
 </br>
 
 <h4>${t('freeBetTerms.howItWorksTitle')}</h4>
 <ul>
-<li>${t('freeBetTerms.how1')}</li>
+<li>${t('freeBetTerms.how1', { amount })}</li>
 <li>${t('freeBetTerms.how2')}</li>
 <li>${t('freeBetTerms.how3')}</li>
 <li>${t('freeBetTerms.how4')}</li>
