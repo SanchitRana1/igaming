@@ -21,6 +21,7 @@ const RaceBannerData = ({ amountText, titleText, endDate, config }) => {
   const location = useLocation();
   const { t } = useTranslation();
   const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(endDate));
+  const type = location.pathname === '/weekly-races' ? 'Weekly' : 'Monthly';
   useEffect(() => {
     if (!endDate) return undefined;
     const interval = setInterval(() => {
@@ -164,26 +165,21 @@ const RaceBannerData = ({ amountText, titleText, endDate, config }) => {
           }}
         >
           <Typography variant="body1" className="para-text" component="div">
-            <b>{t('leaderboardDescription')}</b>
+            <p>
+              <b>🎯 {type === 'Monthly' ? t('monthlyRaces') : t('weeklyRaces')}</b>
+            </p>
+            <b>{type === 'Monthly' ? t('monthlyRaceDescription') : t('weeklyRaceDescription')}</b>
           </Typography>
           <Typography variant="body1" className="para-text" component="div">
             <p>
-              <b>🎯 {t('xpRulesTitle')}</b>
+              <b>⚙️ {t('wagerMultipliers')}</b>
             </p>
             <ul>
-              <li>{t('sportsBetsRule')}</li>
-              <li>{t('slotsRule')}</li>
-            </ul>
-            <p>
-              <b>{t('originalGamesRule')}</b>
-            </p>
-            <ul>
-              <li>{t('onePercentRule')}</li>
-              <li>{t('twoPercentRule')}</li>
-              <li>{t('threePercentRule')}</li>
-              <li>{t('liveCasinoRule')}</li>
-              {/* <li>{t('tableGamesRule')}</li> */}
-              <li>{t('gameShowsRule')}</li>
+              <li>{t('raceSportsBetsRule')}</li>
+              <li>{t('raceSlotsRule')}</li>
+              <li>{t('raceGameShowsRule')}</li>
+              <li>{t('raceLiveCasinoRule')}</li>
+              <li>{t('raceOriginalGamesRule')}</li>
             </ul>
           </Typography>
         </Box>
