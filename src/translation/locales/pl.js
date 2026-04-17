@@ -1339,6 +1339,29 @@ const pl = {
   minutes: 'Min',
   seconds: 'sek',
   enterAmountGreaterThanZero: 'Wprowadź kwotę większą niż 0',
+
+  // Free Spin Modal
+  freeSpinsTitle: 'Masz darmowe spiny!',
+  freeSpinsDescription:
+    'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Spełnij wymagania i zacznij kręcić natychmiast.',
+  freeSpinsBannerText: 'Tylko <highlight>wybrane gry</highlight> kwalifikują się do darmowych spinów',
+  freeSpinsAvailableLabel: 'Dostępne darmowe spiny',
+  freeSpinsValuePerSpinLabel: 'Wartość na spin',
+  freeSpinsTotalValueLabel: 'Całkowita wartość darmowych spinów',
+  freeSpinsInfoText: 'Dokonaj minimalnego depozytu w wysokości 1 USD lub więcej, aby aktywować darmowe spiny.',
+  promoCode: 'Kod promocyjny',
+
+  // Race Banner
+  weeklyRaceDescription:
+    'Wyścigi to 24-godzinne konkursy rankingowe oparte na łącznej liczbie zakładów. Im więcej grasz, tym wyższa pozycja. Rankingi resetują się w każdy poniedziałek o 00:00 UTC, a najlepsi gracze wygrywają nagrody',
+  monthlyRaceDescription:
+    'Rywalizuj przez cały miesiąc, zajmując miejsca w rankingu na podstawie łącznej liczby zakładów. Im więcej grasz, tym wyżej się wspinasz. Wyścigi resetują się pod koniec każdego miesiąca, a najlepsi gracze wygrywają ekskluzywne nagrody.',
+  wagerMultipliers: 'Mnożniki zakładów',
+  raceSportsBetsRule: 'Zakłady sportowe → 3x',
+  raceSlotsRule: 'Sloty → 3x',
+  raceOriginalGamesRule: 'Oryginalne gry → 1x-3x (Na podstawie przewagi kasyna)',
+  raceLiveCasinoRule: 'Kasyno na żywo → 1x',
+  raceGameShowsRule: 'Teleturnieje → 3x',
 };
 
 export default pl;
