@@ -7,6 +7,10 @@ const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 const promoBannerTextContent = () => ({
   casinoPromoBannerContent: {
     cardContent: [
+      {
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-007.webp`),
+        redirectUrl: '/promotions/evolution-cashdrop',
+      },
       // {
       //   // labelText: 'Promo',
       //   // titleText: 'Deposit Bonus',
@@ -64,15 +68,15 @@ const promoBannerTextContent = () => ({
         bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-006.webp`),
         redirectUrl: '/vip',
       },
-      {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-007.webp`),
-        redirectUrl: '/promotions/evolution-cashdrop',
-      },
     ],
   },
 
   sportsbookPromoBannerContent: {
     cardContent: [
+      {
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-002.webp`),
+        redirectUrl: '/promotions/nba-overtime',
+      },
       {
         // labelText: 'Promo',
         // titleText: 'Weekly Race',
@@ -106,10 +110,6 @@ const promoBannerTextContent = () => ({
         // bannerImg: `${imgPath}new-sports-promo-banner-img-001-${lang}.webp`,
         bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-001.webp`),
         redirectUrl: '/promotions',
-      },
-      {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-002.webp`),
-        redirectUrl: '/promotions/nba-overtime',
       },
     ],
   },
