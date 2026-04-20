@@ -9,7 +9,7 @@ import { filterByValue } from '../../../helpers/helper';
 import { addToFavGamesStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
-const useLandingHooks = (t) => {
+const useLandingHooks = (t, setOpenDepositModal) => {
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { banners, loading } = useSelector((state) => state.banner);
   const homeBanner = filterByValue(banners, 'Home');
@@ -51,11 +51,23 @@ const useLandingHooks = (t) => {
   };
 
   const handleRedirectUrl = (url) => {
-    if (url && url !== 'signup') {
-      navigate(url);
-    } else {
-      openSignUpPopup();
+    const normalizedUrl = url?.toLowerCase();
+
+    if (normalizedUrl === 'welcome') {
+      setOpenDepositModal(true);
+      return;
     }
+    if (normalizedUrl && normalizedUrl !== 'signup') {
+      navigate(url);
+      return;
+    }
+    openSignUpPopup();
+    // if (url && url !== 'signup') {
+    //   navigate(url);
+    // }
+    //  else {
+    //   openSignUpPopup();
+    // }
   };
 
   // Handle adding to favorites
