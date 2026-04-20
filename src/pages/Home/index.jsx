@@ -34,6 +34,7 @@ import CustomGameCard from '../../components/Common_UI/CustomGameCard';
 import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
 import SetupGuideDrawer from '../../components/Common_Sections/SetupGuideDrawer';
 import { isSportsbookEnabledForUser } from '../../helpers/sportsBookHelper';
+import DepositModal from '../../components/Common_Sections/DepositModalSection';
 // import PwaInstallPrompt from '../../components/PwaInstallPrompt';
 
 const Landing = () => {
@@ -46,6 +47,7 @@ const Landing = () => {
     // vipContent
   } = landingPageContent;
   // const bannerSlider = LandingBannerSliderTextContent.landingSimpleBannerContent.content;
+  const [openDepositModal, setOpenDepositModal] = useState(false);
   const {
     openSignUpPopup,
     isLoggedIn,
@@ -56,7 +58,7 @@ const Landing = () => {
     handleFavouriteGame,
     onGamePlayRedirect,
     loading,
-  } = useLandingHooks(t);
+  } = useLandingHooks(t, setOpenDepositModal);
   const dispatch = useDispatch();
   const { vipUser } = useSelector((state) => state.vip);
   const [btag] = useState(getQueryParam('btag'));
@@ -66,7 +68,7 @@ const Landing = () => {
   const { casinoGames } = useSelector((state) => state.casino.allGames);
   const { userData } = useSelector((state) => state.profile);
   // commented_sports
-
+  const isNewUser = !!userData?.newUser;
   const { sports, loading: sportsLoading } = useSelector((state) => state.sportsbook.sport);
   const onSelectedSports = (info) => {
     if (location.pathname !== '/sportsbook') {
@@ -153,6 +155,7 @@ const Landing = () => {
               isLoggedIn={isLoggedIn}
               sx={{ marginTop: '0 !important' }}
               loading={loading}
+              newUser={isNewUser}
             />
 
             {/* <LandingSimpleBannerSection
@@ -269,6 +272,7 @@ const Landing = () => {
           </Box>
         </Box>
       </Box>
+      <DepositModal open={openDepositModal} onClose={() => setOpenDepositModal(false)} claimingWelcomeBonus />
     </LandingWrapper>
   );
 };
