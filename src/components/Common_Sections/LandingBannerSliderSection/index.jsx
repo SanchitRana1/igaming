@@ -11,7 +11,7 @@ import LandingBannerSliderWrapper from './style';
 const LandingBannerSliderSection = (props) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx } = props;
+  const { bannerSlider = [], handleRedirectUrl, isLoggedIn, sx, newUser } = props;
   const { loading } = useSelector((state) => state.banner);
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
@@ -46,7 +46,12 @@ const LandingBannerSliderSection = (props) => {
                     </Box>
                   ) : (
                     bannerSlider
-                      ?.filter((banner) => (isLoggedIn ? banner?.redirect_url !== 'signup' : banner))
+                      // ?.filter((banner) => (isLoggedIn ? banner?.redirect_url !== 'signup' : banner))
+                      // ?.filter((banner) => (isLoggedIn && newUser ? banner?.name === 'welcome bonus' : banner))
+                      ?.filter((banner) => {
+                        const isWelcome = banner?.name?.toLowerCase() === 'welcome bonus';
+                        return isWelcome ? isLoggedIn && newUser : true;
+                      })
                       ?.map((bannerCard, index) => (
                         <Box className="embla__slide" key={bannerCard?.order || index}>
                           <LandingSimpleBannerSection
