@@ -21,7 +21,7 @@ const WelcomeBonusActivated = ({ open = false, onClose }) => {
       open={open}
       onClose={onClose}
       fullWidth
-      maxWidth="xs"
+      maxWidth="sm"
       dialogTitleContent={
         <Box className="brand-logo-box">
           <img src={BrandLogo} alt="Brand Logo" />
@@ -64,59 +64,63 @@ const WelcomeBonusActivated = ({ open = false, onClose }) => {
 
               <Box className="list-text-box">
                 <Typography variant="body1" className="info-text">
-                  <InfoIcon />You will see your progress after you start playing.
+                  <InfoIcon />
+                  You will see your progress after you start playing.
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography variant="body1" className="info-text">
-                  <InfoIcon />Your funds are locked under bonus conditions.
+                  <InfoIcon />
+                  Your funds are locked under bonus conditions.
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography variant="body1" className="info-text">
-                  <InfoIcon />You must complete wagering before withdrawing.
+                  <InfoIcon />
+                  You must complete wagering before withdrawing.
                 </Typography>
               </Box>
             </Box>
 
             {/* <TermsAndConditionsSection termsData={terms} noMargin /> */}
             <Box className="key-rules-box">
-              <Typography component="span" className="label-text">Key Rules</Typography>
-              <Box className='key-rules-content'>
-                <Box className='keyrules-items-wrap'>
+              <Typography component="span" className="label-text">
+                Key Rules
+              </Typography>
+              <Box className="key-rules-content">
+                <Box className="keyrules-items-wrap">
                   <Typography variant="body1" className="key-rules-items">
-                    <MaxBetIcons />Max bet: $5
+                    <MaxBetIcons />
+                    Max bet: $5
                   </Typography>
 
                   <Typography variant="body1" className="key-rules-items">
-                    <CalendorIcons />Expires in 7 days
+                    <CalendorIcons />
+                    Expires in 7 days
                   </Typography>
                 </Box>
 
-                <Box className='total-balance-box'>
+                <Box className="total-balance-box">
                   <GoldCoinsIcons />
-                  <Typography className='total-bal-title'>
-                    <span className='total-title'>Total Balance: <strong> $2,000</strong></span>
-                    <span className='regent-text'>Your Initial deposit + Bonus</span>
+                  <Typography className="total-bal-title">
+                    <span className="total-title">
+                      Total Balance: <strong> $2,000</strong>
+                    </span>
+                    <span className="regent-text">Your Initial deposit + Bonus</span>
                   </Typography>
                 </Box>
               </Box>
             </Box>
-            
+
             <Box className="btn-box">
-              <CustomButton
-                fullWidth
-                buttonType="primary"
-              >
+              <CustomButton fullWidth buttonType="primary">
                 Start Playing
               </CustomButton>
             </Box>
             <Box className="bottom-text-box">
-              <div className="link-text" >
-                {t('termsAndConditions')}
-              </div>
+              <div className="link-text">{t('termsAndConditions')}</div>
             </Box>
           </Box>
         </Box>
