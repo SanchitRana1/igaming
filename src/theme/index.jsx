@@ -201,6 +201,16 @@ const theme = createTheme({
       main: 'rgb(255, 183, 98)',
       mainOpacity: '255, 183, 98',
     },
+    freshMint: {
+      main: 'rgba(141, 225, 165, 1)',
+    },
+    regentGray: {
+      main: 'rgba(138, 144, 162, 1)',
+    },
+    Gallery: {
+      mainOpacity: 'rgba(239, 239, 239, 1)',
+    },
+
     gradient: {
       sidebarBg: '',
     },
