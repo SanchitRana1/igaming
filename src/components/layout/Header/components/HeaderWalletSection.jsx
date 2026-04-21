@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
-import { Box, CircularProgress, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Button, CircularProgress, InputAdornment, MenuItem, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import useWalletHooks from '../hooks/useHeaderWallet';
@@ -13,6 +13,7 @@ import WalletIcon from '../../../../assets/icons/Wallet';
 import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
+import WelcomeBonusActivated from './WelcomeBonusActivated';
 
 // eslint-disable-next-line no-unused-vars
 const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
@@ -194,6 +195,11 @@ const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
     },
   ];
 
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleOpen = () => setIsOpen(true);
+  const handleCloseModal = () => setIsOpen(false);
+  
   return (
     <Box className="header-wallet-wrap">
       {!getWalletsLoading && (
@@ -310,6 +316,13 @@ const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
           {t('wallet')}
         </CustomButton>
       )}
+
+      {/* welcome bonus activated */}
+      <Button variant="contained" onClick={handleOpen}>
+        Activated Bonus
+      </Button>
+
+      <WelcomeBonusActivated open={isOpen} onClose={handleCloseModal} />
     </Box>
   );
 };

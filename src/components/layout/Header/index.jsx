@@ -31,7 +31,6 @@ import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/s
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
-import { HeaderWrapper } from './style';
 import {
   getWaitlistStart,
   // getWaitlistDetailsStart,
@@ -39,6 +38,7 @@ import {
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 import { fetchActiveRacesConfigsStart } from '../../../redux-saga/races/races.redux';
+import { HeaderWrapper } from './style';
 // import FreeSpinModal from '../../Common_Sections/FreeSpinModal';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
@@ -227,7 +227,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   // ---------------- SUBSCRIPTIONS ----------------
   const { socket: privateSocket } = useWebSocket(
     authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/private` : null,
-    () => {},
+    () => { },
     authToken
   );
 
@@ -279,7 +279,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     if (privateSocket && userData?.id) {
       const room = `mts_status:${userData.id}`;
       privateSocket.current.emit('joinroom', room);
-      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => {});
+      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => { });
       privateSocket.current.on(`mts_cashout_msg`, cashouthandler);
       privateSocket.current.on('mts_status', (data) => {
         if (data.mtsStatus === 'accepted') {
