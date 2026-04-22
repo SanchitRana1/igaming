@@ -455,10 +455,10 @@ const en = {
   // Navigation and Menu
   homeNav: 'Home',
   allPromotions: 'All Promotions',
-  weeklyRaces: 'Weekly Races',
+  weeklyRaces: 'Weekly Race',
   weekly: 'Weekly',
   monthly: 'Monthly',
-  monthlyRaces: 'Monthly Races',
+  monthlyRaces: 'Monthly Race',
   raceResetsIn: 'Race resets in:',
   raceWillStartSoon: 'Race will start soon !',
 

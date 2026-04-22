@@ -456,10 +456,10 @@ const es = {
   // Navigation and Menu
   homeNav: 'Inicio',
   allPromotions: 'Todas las promociones',
-  weeklyRaces: 'Carreras semanales',
+  weeklyRaces: 'Carreras semanal',
   weekly: 'Semanal',
   monthly: 'Mensual',
-  monthlyRaces: 'Carreras mensuales',
+  monthlyRaces: 'Carreras mensual',
   raceResetsIn: 'La carrera se reinicia en:',
   raceWillStartSoon: '¡La carrera comenzará pronto!',
 

@@ -13,7 +13,7 @@ import WalletIcon from '../../../../assets/icons/Wallet';
 import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
-import WelcomeBonusActivated from './WelcomeBonusActivated';
+// import WelcomeBonusActivated from './WelcomeBonusActivated';
 
 // eslint-disable-next-line no-unused-vars
 const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
@@ -195,11 +195,6 @@ const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
     },
   ];
 
-  const [isOpen, setIsOpen] = useState(false);
-
-  // const handleOpen = () => setIsOpen(true);
-  const handleCloseModal = () => setIsOpen(false);
-
   return (
     <Box className="header-wallet-wrap">
       {!getWalletsLoading && (
@@ -322,7 +317,7 @@ const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
         Activated Bonus
       </Button> */}
 
-      <WelcomeBonusActivated open={isOpen} onClose={handleCloseModal} />
+      {/* <WelcomeBonusActivated open={isOpen} onClose={handleCloseModal} /> */}
     </Box>
   );
 };
