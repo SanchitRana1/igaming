@@ -456,10 +456,10 @@ const es = {
   // Navigation and Menu
   homeNav: 'Inicio',
   allPromotions: 'Todas las promociones',
-  weeklyRaces: 'Carreras semanales',
+  weeklyRaces: 'Carreras semanal',
   weekly: 'Semanal',
   monthly: 'Mensual',
-  monthlyRaces: 'Carreras mensuales',
+  monthlyRaces: 'Carreras mensual',
   raceResetsIn: 'La carrera se reinicia en:',
   raceWillStartSoon: '¡La carrera comenzará pronto!',
 
@@ -1367,6 +1367,22 @@ const es = {
   raceOriginalGamesRule: 'Juegos originales → 1x-3x (basado en la ventaja de la casa)',
   raceLiveCasinoRule: 'Casino en vivo → 1x',
   raceGameShowsRule: 'Concursos → 3x',
+
+  // Welcome Bonus
+  welcomeBonusActivated: 'Bono de Bienvenida activado',
+  welcomeBonusActivatedDesc: 'Tu depósito y bono se han combinado en tu Saldo de Bono',
+  welcomeBonusActivatedInfo:
+    'Tus fondos están bloqueados bajo las condiciones del bono. Debes completar las apuestas antes de retirarlos',
+  wageringRequired: 'Requisitos de apuesta:',
+  progressInfo: 'Verás tu progreso después de empezar a jugar.',
+  fundsLockedInfo: 'Tus fondos están bloqueados bajo las condiciones del bono.',
+  wageringBeforeWithdrawingInfo: 'Debes completar las apuestas antes de retirarlos.',
+  keyRules: 'Reglas clave',
+  maxBetInfo: 'Apuesta máxima: $ {{amount}}',
+  expiresInInfo: 'Expira en {{days}} días',
+  totalBalanceInfo: 'Saldo total: <strong> $ {{amount}} </strong> ',
+  initialDepositBonusInfo: 'Tu depósito inicial + Bono',
+  startPlaying: 'Comienza a jugar Jugando',
 };
 
 export default es;

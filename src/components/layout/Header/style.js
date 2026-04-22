@@ -411,6 +411,9 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
           '&:first-child': {
             marginBottom: theme.spacing(0.375),
           },
+          '.label-text': {
+            fontWeight: 500,
+          },
 
           '.detail-text': {
             color: theme.palette.white.main,
@@ -474,6 +477,9 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.key-rules-box': {
+        '.label-text': {
+          fontWeight: 500,
+        },
         '.key-rules-content': {
           marginTop: theme.spacing(0.75),
           display: 'grid',
@@ -512,7 +518,7 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
             alignItems: 'center',
             gap: theme.spacing(0.5),
             [theme.breakpoints.up('sm')]: {
-              justifyContent: 'end'
+              justifyContent: 'end',
             },
 
             '.total-bal-title': {
@@ -530,7 +536,7 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
                 color: theme.palette.regentGray.main,
                 fontSize: theme.spacing(0.75),
                 fontWeight: 500,
-              }
+              },
             },
           },
         },
