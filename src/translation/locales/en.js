@@ -455,10 +455,10 @@ const en = {
   // Navigation and Menu
   homeNav: 'Home',
   allPromotions: 'All Promotions',
-  weeklyRaces: 'Weekly Races',
+  weeklyRaces: 'Weekly Race',
   weekly: 'Weekly',
   monthly: 'Monthly',
-  monthlyRaces: 'Monthly Races',
+  monthlyRaces: 'Monthly Race',
   raceResetsIn: 'Race resets in:',
   raceWillStartSoon: 'Race will start soon !',
 
@@ -1362,6 +1362,22 @@ const en = {
   raceOriginalGamesRule: 'Original Games → 1x-3x (Based on house edge)',
   raceLiveCasinoRule: 'Live Casino → 1x',
   raceGameShowsRule: 'Game Shows → 3x',
+
+  // Welcome Bonus
+  welcomeBonusActivated: 'Welcome Bonus Activated',
+  welcomeBonusActivatedDesc: 'Your deposit and bonus are now combined into your Bonus Balance',
+  welcomeBonusActivatedInfo:
+    'Your funds are locked under bonus conditions, You must complete wagering before withdrawing',
+  wageringRequired: 'Wagering Required:',
+  progressInfo: 'You will see your progress after you start playing.',
+  fundsLockedInfo: 'Your funds are locked under bonus conditions.',
+  wageringBeforeWithdrawingInfo: 'You must complete wagering before withdrawing.',
+  keyRules: 'Key Rules',
+  maxBetInfo: 'Max bet: $ {{amount}}',
+  expiresInInfo: 'Expires in {{days}} days',
+  totalBalanceInfo: 'Total Balance: <strong> $ {{amount}} </strong> ',
+  initialDepositBonusInfo: 'Your Initial deposit + Bonus',
+  startPlaying: 'Start Playing',
 };
 
 export default en;

@@ -452,10 +452,10 @@ const pl = {
   // Navigation and Menu
   homeNav: 'Strona główna',
   allPromotions: 'Wszystkie promocje',
-  weeklyRaces: 'Cotygodniowe wyścigi',
+  weeklyRaces: 'Cotygodniowe wyścig',
   weekly: 'Tygodniowo',
   monthly: 'Miesięcznie',
-  monthlyRaces: 'Miesięczne wyścigi',
+  monthlyRaces: 'Miesięczne wyścig',
   raceResetsIn: 'Wyścig resetuje się za:',
   raceWillStartSoon: 'Wyścig rozpocznie się wkrótce!',
 
@@ -1363,6 +1363,22 @@ const pl = {
   raceOriginalGamesRule: 'Oryginalne gry → 1x-3x (Na podstawie przewagi kasyna)',
   raceLiveCasinoRule: 'Kasyno na żywo → 1x',
   raceGameShowsRule: 'Teleturnieje → 3x',
+
+  // welcome bonus
+  welcomeBonusActivated: 'Bonus powitalny aktywowany',
+  welcomeBonusActivatedDesc: 'Twój depozyt i bonus zostały połączone w saldo bonusowe',
+  welcomeBonusActivatedInfo:
+    'Twoje środki są zablokowane zgodnie z warunkami bonusu. Musisz spełnić wymóg obrotu przed wypłatą',
+  wageringRequired: 'Wymagany obrót:',
+  progressInfo: 'Postęp zobaczysz po rozpoczęciu gry.',
+  fundsLockedInfo: 'Twoje środki są zablokowane zgodnie z warunkami bonusu.',
+  wageringBeforeWithdrawingInfo: 'Musisz spełnić wymóg obrotu przed wypłatą.',
+  keyRules: 'Kluczowe zasady',
+  maxBetInfo: 'Maksymalny zakład: $ {{amount}}',
+  expiresInInfo: 'Wygasa za {{days}} dni',
+  totalBalanceInfo: 'Łączne saldo: <strong>$ {{amount}}</strong>',
+  initialDepositBonusInfo: 'Twój depozyt początkowy + bonus',
+  startPlaying: 'Rozpocznij grę',
 };
 
 export default pl;
