@@ -62,10 +62,10 @@ const RaceBanner = styled(Box)(({ theme }) => ({
 
             '.amount-text': {
               color: theme.palette.white.main,
-              fontSize: theme.spacing(2.25),
+              fontSize: theme.spacing(2.725),
               fontWeight: 800,
               lineHeight: 1.3,
-              filter: `drop-shadow(0 0 0.375rem ${theme.palette.white.main})`,
+              filter: `drop-shadow(0 0 0.3rem ${theme.palette.white.main})`,
             },
           },
 
