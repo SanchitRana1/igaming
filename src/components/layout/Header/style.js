@@ -301,4 +301,254 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export default HeaderWrapper;
+const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
+  '.welcome-bonus-activated-wrap': {
+    '.welcome-bonus-activated-box': {
+      '.banner-wrap': {
+        width: '100%',
+        backgroundImage: 'url("../../../public/assets/images/stock-images/welcome-modal-bg-img.webp")',
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        borderRadius: theme.spacing(0.75),
+        aspectRatio: '504/165',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: theme.spacing(1.25),
+        margin: theme.spacing(0, 0, 1),
+
+        '.banner-box': {
+          width: 'auth',
+          // maxWidth: theme.spacing(11.5),
+          // aspectRatio: '1/1',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+          [theme.breakpoints.up('sm')]: {
+            height: '9.125rem',
+          },
+
+          img: {
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            objectPosition: 'center',
+          },
+        },
+      },
+
+      '.title-text-box': {
+        textAlign: 'center',
+        margin: theme.spacing(0.75, 0),
+
+        '.title-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1.625),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          marginBottom: theme.spacing(0.5),
+          [theme.breakpoints.down('md')]: {
+            fontSize: theme.spacing(1.25),
+          },
+        },
+
+        '.para-text': {
+          color: theme.palette.freshMint.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 600,
+          lineHeight: 1.4,
+
+          '&.para-text-grey': {
+            color: theme.palette.coolGrey.main,
+          },
+
+          '&:not(:last-child)': {
+            marginBottom: theme.spacing(1),
+          },
+        },
+      },
+
+      '.info-txt-box': {
+        '& .info-text-para': {
+          color: theme.palette.regentGray.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 400,
+          lineHeight: 1.4,
+        },
+      },
+
+      '.terms-box': {
+        width: '100%',
+        overflowY: 'auto',
+      },
+
+      '.label-text': {
+        color: theme.palette.regentGray.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        textAlign: 'left',
+      },
+
+      '.list-text-wrap': {
+        width: '100%',
+        backgroundColor: theme.palette.tertiary.main,
+        borderRadius: theme.spacing(0.25),
+        padding: theme.spacing(0.75),
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.25),
+        marginTop: theme.spacing(1.25),
+        marginBottom: theme.spacing(0.875),
+
+        '.list-text-box': {
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          gap: theme.spacing(0.75),
+          '&:first-child': {
+            marginBottom: theme.spacing(0.375),
+          },
+
+          '.detail-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 600,
+            lineHeight: 1.4,
+            textAlign: 'right',
+          },
+          '& .info-text': {
+            fontSize: theme.spacing(0.75),
+            fontWeight: 400,
+            '& svg': {
+              width: theme.spacing(0.875),
+              minWidth: theme.spacing(0.875),
+              height: theme.spacing(0.875),
+            },
+          },
+        },
+      },
+
+      '.btn-box': {
+        width: '100%',
+        margin: `${theme.spacing(0.875)} auto ${theme.spacing(0.5)} `,
+      },
+
+      '.bottom-text-box': {
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        flexDirection: 'column',
+        gap: theme.spacing(0.5),
+        margin: `${theme.spacing(1)} auto ${theme.spacing(0)} `,
+
+        '.link-text': {
+          color: theme.palette.primary.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.4,
+          textDecoration: 'underline',
+          textAlign: 'center',
+          cursor: 'pointer',
+        },
+      },
+
+      '.info-text': {
+        color: theme.palette.regentGray.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 400,
+        lineHeight: 1.4,
+        display: 'flex',
+        justifyContent: 'center',
+        gap: theme.spacing(0.5),
+
+        svg: {
+          width: theme.spacing(1),
+          minWidth: theme.spacing(1),
+          height: theme.spacing(1),
+          fill: theme.palette.regentGray.main,
+          marginTop: theme.spacing(0.063),
+        },
+      },
+
+      '.key-rules-box': {
+        '.key-rules-content': {
+          marginTop: theme.spacing(0.75),
+          display: 'grid',
+          gridTemplateColumns: 'repeat(2, 1fr)',
+          gap: theme.spacing(0.5),
+
+          [theme.breakpoints.down('sm')]: {
+            gridTemplateColumns: 'repeat(1, 1fr)',
+          },
+
+          '.keyrules-items-wrap': {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: theme.spacing(0.5),
+          },
+
+          '.key-rules-items': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.75),
+            fontWeight: 400,
+            lineHeight: 1.4,
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+
+            svg: {
+              width: theme.spacing(1),
+              minWidth: theme.spacing(1),
+              height: theme.spacing(1),
+              fill: theme.palette.white.main,
+              marginTop: theme.spacing(0.063),
+            },
+          },
+          '.total-balance-box': {
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+            [theme.breakpoints.up('sm')]: {
+              justifyContent: 'end'
+            },
+
+            '.total-bal-title': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 500,
+              lineHeight: 1.4,
+              '& strong': {
+                color: theme.palette.freshMint.main,
+              },
+              '.total-title': {
+                display: 'block',
+              },
+              '.regent-text': {
+                color: theme.palette.regentGray.main,
+                fontSize: theme.spacing(0.75),
+                fontWeight: 500,
+              }
+            },
+          },
+        },
+      },
+    },
+  },
+
+  [theme.breakpoints.down('sm')]: {
+    '.welcome-bonus-activated-wrap': {
+      '.welcome-bonus-activated-box': {
+        '.banner-wrap': {
+          '.banner-box': {
+            maxWidth: theme.spacing(6),
+          },
+        },
+      },
+    },
+  },
+}));
+
+export { HeaderWrapper, WelcomeBonusActivatedModalWrapper };

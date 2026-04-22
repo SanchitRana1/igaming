@@ -30,7 +30,6 @@ import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/s
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
-import HeaderWrapper from './style';
 import {
   getWaitlistStart,
   // getWaitlistDetailsStart,
@@ -38,6 +37,7 @@ import {
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 import { fetchActiveRacesConfigsStart } from '../../../redux-saga/races/races.redux';
+import { HeaderWrapper } from './style';
 // import FreeSpinModal from '../../Common_Sections/FreeSpinModal';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
