@@ -452,10 +452,10 @@ const pl = {
   // Navigation and Menu
   homeNav: 'Strona główna',
   allPromotions: 'Wszystkie promocje',
-  weeklyRaces: 'Cotygodniowe wyścigi',
+  weeklyRaces: 'Cotygodniowe wyścig',
   weekly: 'Tygodniowo',
   monthly: 'Miesięcznie',
-  monthlyRaces: 'Miesięczne wyścigi',
+  monthlyRaces: 'Miesięczne wyścig',
   raceResetsIn: 'Wyścig resetuje się za:',
   raceWillStartSoon: 'Wyścig rozpocznie się wkrótce!',
 
