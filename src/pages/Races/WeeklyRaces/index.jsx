@@ -11,7 +11,7 @@ import useRaces from '../hooks/useRaces';
 
 const WeeklyRaces = () => {
   const { t } = useTranslation();
-  const { columns, data, weeklyRacesLoading } = useRaces({ type: 'weekly', t });
+  const { columns, data, weeklyRacesLoading, formatCurrency } = useRaces({ type: 'weekly', t });
   const { activeRacesConfigs } = useSelector((state) => state.races);
 
   return (
@@ -24,7 +24,8 @@ const WeeklyRaces = () => {
                 <RaceBannerData
                   type="weekly"
                   endDate={activeRacesConfigs?.weekly?.endDate}
-                  amountText={`$ ${activeRacesConfigs?.weekly?.prizePool}`}
+                  // amountText={`$ ${activeRacesConfigs?.weekly?.prizePool}`}
+                  amountText={formatCurrency(activeRacesConfigs?.weekly?.prizePool)}
                   titleText={t('weeklyRaces')}
                   config={activeRacesConfigs}
                 />
