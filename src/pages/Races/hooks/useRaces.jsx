@@ -178,6 +178,15 @@ const useRaces = ({ type, t }) => {
       return obj;
     });
 
+  const formatCurrency = (value) => {
+    if (!value) return '';
+    // Remove all characters except numbers and decimal
+    const cleaned = value.toString().replace(/[^\d.]/g, '');
+    const [integerPart, decimalPart] = cleaned.split('.');
+
+    const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return decimalPart ? `$ ${formattedInteger}.${decimalPart}` : `$ ${formattedInteger}`;
+  };
   useEffect(() => {
     if (type === 'weekly') dispatch(fetchWeeklyRacesStart());
     if (type === 'monthly') dispatch(fetchMonthlyRacesStart());
@@ -188,6 +197,7 @@ const useRaces = ({ type, t }) => {
     data,
     weeklyRacesLoading,
     monthlyRacesLoading,
+    formatCurrency,
   };
 };
 export default useRaces;
