@@ -7,6 +7,14 @@ const ModalDialog = styled(Dialog)(({ theme, isWaitlist }) => ({
     backdropFilter: 'blur(0px)',
   },
 
+  '.combineModalDialog': {
+    '.MuiDialog-container': {
+      '.MuiDialog-paper': {
+        maxWidth: '550px !important',
+      },
+    },
+  },
+
   '.MuiDialog-container': {
     alignItems: 'center',
 
