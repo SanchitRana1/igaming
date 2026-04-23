@@ -56,7 +56,7 @@ export const getAvailableAmountConvetedService = (payload) =>
 export const getDepositFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.get,
-    `payment/getUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}&bonusType=${payload?.bonusType}`,
+    `payment/getTangoIndiaUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}&bonusType=${payload?.bonusType}`,
     payload,
     {
       server: microServices.SERVICE_URL_1,
