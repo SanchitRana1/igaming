@@ -10,7 +10,7 @@ import useRaces from '../hooks/useRaces';
 
 const MonthlyRaces = () => {
   const { t } = useTranslation();
-  const { columns, data, monthlyRacesLoading } = useRaces({ type: 'monthly', t });
+  const { columns, data, monthlyRacesLoading, formatCurrency } = useRaces({ type: 'monthly', t });
   const { activeRacesConfigs } = useSelector((state) => state.races);
 
   return (
@@ -23,7 +23,8 @@ const MonthlyRaces = () => {
                 <RaceBannerData
                   type="monthly"
                   endDate={activeRacesConfigs?.monthly?.endDate}
-                  amountText={`$ ${activeRacesConfigs?.monthly?.prizePool}`}
+                  // amountText={`$ ${activeRacesConfigs?.monthly?.prizePool}`}
+                  amountText={formatCurrency(activeRacesConfigs?.monthly?.prizePool)}
                   titleText={t('monthlyRaces')}
                   config={activeRacesConfigs}
                 />
