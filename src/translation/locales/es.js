@@ -1219,6 +1219,7 @@ const es = {
   SessionExpired: '¡Sesión expirada!',
 
   InvalidCurrency: 'La moneda seleccionada no es válida, ¡por favor seleccione otra moneda!',
+  bonusCurrencyUnavailable: 'La moneda de bono no está disponible actualmente, por favor inténtalo de nuevo más tarde',
   BonusClaim: '¡Bono reclamado con éxito!',
   VipTransferBonus: 'Bono de transferencia VIP',
 

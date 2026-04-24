@@ -42,8 +42,10 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        if (game?.casinogameid && ['FREE_BET'].includes(activeWallet?.Currency?.code)) {
-          openErrorToaster({ message: t('InvalidCurrency') });
+        if (game?.casinogameid && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+          openErrorToaster({
+            message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+          });
           return;
         }
         navigate(
