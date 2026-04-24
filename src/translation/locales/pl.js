@@ -1205,6 +1205,7 @@ const pl = {
   SessionExpired: 'Sesja wygasła!',
 
   InvalidCurrency: 'Wybrana waluta jest nieprawidłowa, proszę wybrać inną walutę!',
+  bonusCurrencyUnavailable: 'Waluta bonusowa jest obecnie niedostępna, spróbuj ponownie później',
   BonusClaim: 'Bonus odebrany pomyślnie!',
   VipTransferBonus: 'Bonus za transfer VIP',
 

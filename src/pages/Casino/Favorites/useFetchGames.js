@@ -77,8 +77,10 @@ const useFetchGames = (t) => {
   const onGamePlayRedirect = useCallback(
     (game) => {
       if (isLoggedIn) {
-        if (game?.casinoGameId && ['FREE_BET'].includes(activeWallet?.Currency?.code)) {
-          openErrorToaster({ message: t('InvalidCurrency') });
+        if (game?.casinoGameId && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+          openErrorToaster({
+            message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+          });
           return;
         }
         navigate(
