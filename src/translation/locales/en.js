@@ -1199,6 +1199,7 @@ const en = {
   SessionExpired: 'Session Expired !',
 
   InvalidCurrency: 'Selected currency is invalid, please select another currency !',
+  bonusCurrencyUnavailable: 'Bonus currency is unavailable currently please try again later',
   BonusClaim: 'Bonus claimed successfully !',
   VipTransferBonus: 'VIP Transfer Bonus',
 
