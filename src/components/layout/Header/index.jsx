@@ -28,6 +28,7 @@ import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/us
 import { customGameId } from './constant';
 import { getRecentCasinoWinsStart, startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
 import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
+import { updateRecentBetsFromMts } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
@@ -284,6 +285,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       privateSocket.current.on('mts_status', (data) => {
         if (data.mtsStatus === 'accepted') {
           openSuccessToaster({ message: data?.message?.[i18next.language] });
+          dispatch(updateRecentBetsFromMts(data));
         } else {
           setOpenRefundedModal(true);
           // openErrorToaster({ message: data?.message?.[i18next.language] });
@@ -298,7 +300,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
         privateSocket.current.off(`mts_cashout_msg:${userData.id}`);
       };
     }
-  }, [privateSocket, userData]);
+  }, [privateSocket, userData, dispatch]);
 
   return (
     <>
