@@ -12,6 +12,7 @@ import i18n from '../../../translation';
 // import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 
 const useFetchGames = (t) => {
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const { categoryId = '', subCategoryId = '' } = useParams();
   const langCode = i18n.language || 'en';
   const dispatch = useDispatch();
@@ -58,10 +59,11 @@ const useFetchGames = (t) => {
   // Handle game play navigation
   const onGamePlayRedirect = useCallback(
     (game) => {
+      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
       if (isLoggedIn) {
-        if (game?.casinoGameId && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+        if (game?.casinoGameId && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
-            message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+            message: isBonusCurrencyRestricted ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
           });
           return;
         }
@@ -72,7 +74,7 @@ const useFetchGames = (t) => {
         openErrorToaster({ message: t('loginFirstPlay') });
       }
     },
-    [isLoggedIn, navigate, t, activeWallet]
+    [isLoggedIn, navigate, t, activeWallet, environment]
   );
 
   // Fetch games based on filters and search

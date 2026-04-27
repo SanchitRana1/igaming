@@ -22,6 +22,7 @@ import CasinoBetDetailsModalWrapper from './style';
 import i18n from '../../../../../translation';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
   const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
   const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
@@ -41,10 +42,11 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   };
   const onGamePlayRedirect = useCallback(
     (game) => {
+      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
       if (isLoggedIn) {
-        if (game?.casinogameid && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+        if (game?.casinogameid && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
-            message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+            message: isBonusCurrencyRestricted ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
           });
           return;
         }
@@ -56,7 +58,7 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
 
       openErrorToaster({ message: t('loginFirstPlay') });
     },
-    [isLoggedIn, navigate, activeWallet]
+    [isLoggedIn, navigate, activeWallet, environment]
   );
   return (
     <CustomModalDialog
