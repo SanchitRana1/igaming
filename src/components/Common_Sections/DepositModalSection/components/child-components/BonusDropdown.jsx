@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, MenuItem, TextField } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import CustomMenu from '../../../../Common_UI/CustomMenu/CustomMenu';
 import CaretDownIcon from '../../../../../assets/icons/Caret-Down';
@@ -18,6 +19,7 @@ const BonusDropdown = ({
   onApplyBonus = () => {},
   isNewUser = false,
   showPromocode = true,
+  claimingWelcomeBonus = false,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(defaultSelected);
@@ -25,11 +27,12 @@ const BonusDropdown = ({
   const [selectedBonus, setSelectedBonus] = useState(null);
   const [code, setCode] = useState('');
   const autoCalledRef = useRef(false);
+  const { t } = useTranslation();
   useEffect(() => {
     if (defaultSelected) {
       setSelectedItem(defaultSelected);
     }
-  }, [defaultSelected]);
+  }, [defaultSelected, isNewUser]);
 
   // If user is NOT new, auto-select No Bonus and trigger parent API once
   useEffect(() => {
@@ -39,6 +42,12 @@ const BonusDropdown = ({
       setSelectedItem({ label: 'No Bonus', value: 'noBonus' });
       setCode('');
       if (onApplyBonus) onApplyBonus('noBonus', '');
+    }
+    if (claimingWelcomeBonus && isNewUser && !autoCalledRef.current) {
+      autoCalledRef.current = true;
+      setSelectedBonus('welcome');
+      setSelectedItem({ label: t('welcomeBonus'), value: 'welcome' });
+      if (onApplyBonus) onApplyBonus('welcome', '');
     }
   }, [isNewUser, onApplyBonus]);
 
@@ -102,25 +111,25 @@ const BonusDropdown = ({
             <MenuItem
               onClick={() => {
                 setSelectedBonus('welcome');
-                setSelectedItem({ label: 'Welcome Bonus', value: 'welcome' });
+                setSelectedItem({ label: t('welcomeBonus'), value: 'welcome' });
                 handleClose();
                 if (onApplyBonus) onApplyBonus('welcome', '');
               }}
               className={selectedBonus === 'welcome' ? 'active' : ''}
             >
-              Welcome Bonus
+              {t('welcomeBonus')}
             </MenuItem>
             {showPromocode && (
               <MenuItem
                 onClick={() => {
                   setSelectedBonus('promocode');
-                  setSelectedItem({ label: 'Promocode', value: 'promocode' });
+                  setSelectedItem({ label: t('promoCode'), value: 'promocode' });
                   handleClose();
                   if (!isNewUser && onApplyBonus) onApplyBonus('affiliate', '');
                 }}
                 className={selectedBonus === 'promocode' ? 'active' : ''}
               >
-                Promocode
+                {t('promoCode')}
               </MenuItem>
             )}
           </>
@@ -156,7 +165,7 @@ const BonusDropdown = ({
             }}
             disabled={!code || !code.trim()}
           >
-            Apply
+            {t('apply')}
           </CustomButton>
         </Box>
       )}

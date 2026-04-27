@@ -452,11 +452,12 @@ const pl = {
   // Navigation and Menu
   homeNav: 'Strona główna',
   allPromotions: 'Wszystkie promocje',
-  weeklyRaces: 'Cotygodniowe wyścigi',
+  weeklyRaces: 'Cotygodniowe wyścig',
   weekly: 'Tygodniowo',
   monthly: 'Miesięcznie',
-  monthlyRaces: 'Miesięczne wyścigi',
+  monthlyRaces: 'Miesięczne wyścig',
   raceResetsIn: 'Wyścig resetuje się za:',
+  raceWillStartSoon: 'Wyścig rozpocznie się wkrótce!',
 
   // VIP and Rewards
   rewards: 'Nagrody',
@@ -745,6 +746,11 @@ const pl = {
 
   // Bet Slip
   betSlip: 'Kupon',
+  betSlipSettingsTitle: 'Ustawienia kuponu',
+  oddsChangeSettings: 'Ustawienia zmian kursów',
+  acceptAllOddsChanges: 'Akceptuj dowolne kursy',
+  acceptHigherOddsOnly: 'Akceptuj tylko wyższe kursy',
+  noOddsChangeAccepted: 'Zmiany kursów nie są akceptowane',
   emptyBetSlipText: 'Kupon jest pusty, zacznij obstawiać teraz!',
   betPlacedByUser: 'Ten zakład został postawiony przez {{userName}} w dniu {{date}} o godzinie {{time}}.',
   noFavorites: 'Nie masz jeszcze ulubionych gier.',
@@ -1257,11 +1263,11 @@ const pl = {
 
     eligible1: 'Be <strong>18 years of age or older</strong>',
     eligible2: 'Create a Betski account for the first time',
-    eligible3: 'Make a <strong> first minimum deposit of USD $5</strong>',
+    eligible3: 'Make a <strong>first minimum deposit of {{amount}}</strong>',
     eligible4: 'Be located in an eligible jurisdiction',
 
     howItWorksTitle: 'How does the promotion work?',
-    how1: 'The user makes their first deposit of at least <strong>USD $5.</strong>',
+    how1: 'The user makes their first deposit of at least <strong>{{amount}}.</strong>',
     how2: 'Once the deposit is confirmed, Betski will automatically credit a <strong>Free Bet equal to 100% of the deposited amount</strong>, up to a maximum of <strong>USD $100.</strong>',
     how3: 'Deposits below the minimum required amount do not activate the promotion.',
     how4: 'If the initial deposit exceeds USD $100, the Free Bet will still be capped at <strong>USD $100.</strong>',
@@ -1329,6 +1335,50 @@ const pl = {
   },
   allNotifications: 'Wszystkie powiadomienia',
   invalidBet: 'Nieprawidłowe wartości zakładów',
+  days: 'dni',
+  hours: 'godz',
+  minutes: 'Min',
+  seconds: 'sek',
+  enterAmountGreaterThanZero: 'Wprowadź kwotę większą niż 0',
+
+  // Free Spin Modal
+  freeSpinsTitle: 'Masz darmowe spiny!',
+  freeSpinsDescription:
+    'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Spełnij wymagania i zacznij kręcić natychmiast.',
+  freeSpinsBannerText: 'Tylko <highlight>wybrane gry</highlight> kwalifikują się do darmowych spinów',
+  freeSpinsAvailableLabel: 'Dostępne darmowe spiny',
+  freeSpinsValuePerSpinLabel: 'Wartość na spin',
+  freeSpinsTotalValueLabel: 'Całkowita wartość darmowych spinów',
+  freeSpinsInfoText: 'Dokonaj minimalnego depozytu w wysokości 1 USD lub więcej, aby aktywować darmowe spiny.',
+  promoCode: 'Kod promocyjny',
+
+  // Race Banner
+  weeklyRaceDescription:
+    'Wyścigi to 24-godzinne konkursy rankingowe oparte na łącznej liczbie zakładów. Im więcej grasz, tym wyższa pozycja. Rankingi resetują się w każdy poniedziałek o 00:00 UTC, a najlepsi gracze wygrywają nagrody',
+  monthlyRaceDescription:
+    'Rywalizuj przez cały miesiąc, zajmując miejsca w rankingu na podstawie łącznej liczby zakładów. Im więcej grasz, tym wyżej się wspinasz. Wyścigi resetują się pod koniec każdego miesiąca, a najlepsi gracze wygrywają ekskluzywne nagrody.',
+  wagerMultipliers: 'Mnożniki zakładów',
+  raceSportsBetsRule: 'Zakłady sportowe → 3x',
+  raceSlotsRule: 'Sloty → 3x',
+  raceOriginalGamesRule: 'Oryginalne gry → 1x-3x (Na podstawie przewagi kasyna)',
+  raceLiveCasinoRule: 'Kasyno na żywo → 1x',
+  raceGameShowsRule: 'Teleturnieje → 3x',
+
+  // welcome bonus
+  welcomeBonusActivated: 'Bonus powitalny aktywowany',
+  welcomeBonusActivatedDesc: 'Twój depozyt i bonus zostały połączone w saldo bonusowe',
+  welcomeBonusActivatedInfo:
+    'Twoje środki są zablokowane zgodnie z warunkami bonusu. Musisz spełnić wymóg obrotu przed wypłatą',
+  wageringRequired: 'Wymagany obrót:',
+  progressInfo: 'Postęp zobaczysz po rozpoczęciu gry.',
+  fundsLockedInfo: 'Twoje środki są zablokowane zgodnie z warunkami bonusu.',
+  wageringBeforeWithdrawingInfo: 'Musisz spełnić wymóg obrotu przed wypłatą.',
+  keyRules: 'Kluczowe zasady',
+  maxBetInfo: 'Maksymalny zakład: $ {{amount}}',
+  expiresInInfo: 'Wygasa za {{days}} dni',
+  totalBalanceInfo: 'Łączne saldo: <strong>$ {{amount}}</strong>',
+  initialDepositBonusInfo: 'Twój depozyt początkowy + bonus',
+  startPlaying: 'Rozpocznij grę',
 };
 
 export default pl;

@@ -456,11 +456,12 @@ const es = {
   // Navigation and Menu
   homeNav: 'Inicio',
   allPromotions: 'Todas las promociones',
-  weeklyRaces: 'Carreras semanales',
+  weeklyRaces: 'Carreras semanal',
   weekly: 'Semanal',
   monthly: 'Mensual',
-  monthlyRaces: 'Carreras mensuales',
+  monthlyRaces: 'Carreras mensual',
   raceResetsIn: 'La carrera se reinicia en:',
+  raceWillStartSoon: '¡La carrera comenzará pronto!',
 
   // VIP and Rewards
   rewards: 'Recompensas',
@@ -749,6 +750,11 @@ const es = {
 
   // Bet Slip
   betSlip: 'Boleto de apuesta',
+  betSlipSettingsTitle: 'Ajustes del boleto de apuesta',
+  oddsChangeSettings: 'Configuración de cambios de cuota',
+  acceptAllOddsChanges: 'Aceptar cualquier cuota',
+  acceptHigherOddsOnly: 'Aceptar solo cuotas más altas',
+  noOddsChangeAccepted: 'No se aceptan cambios en las cuotas',
   emptyBetSlipText: '¡El boleto de apuesta está vacío, empieza a apostar ahora!',
   betPlacedByUser: 'Esta apuesta fue realizada por {{userName}} el {{date}} a las {{time}}.',
   noFavorites: 'Aún no tienes juegos favoritos.',
@@ -1264,11 +1270,11 @@ const es = {
 
     eligible1: 'Tener <strong>18 años o más</strong>',
     eligible2: 'Crear una cuenta en Betski por primera vez',
-    eligible3: 'Realizar su <strong>primer depósito mínimo de USD $5</strong>',
+    eligible3: 'Realizar su <strong>primer depósito mínimo de {{amount}}</strong>',
     eligible4: 'Estar ubicados en una jurisdicción habilitada',
 
     howItWorksTitle: '¿Cómo funciona la promoción?',
-    how1: 'El usuario realiza su primer depósito de al menos <strong>USD $5.</strong>',
+    how1: 'El usuario realiza su primer depósito de al menos <strong>{{amount}}.</strong>',
     how2: 'Una vez confirmado el depósito, Betski acredita automáticamente una <strong>Freebet equivalente al 100% del monto depositado</strong>, hasta un máximo de <strong>USD $100.</strong>',
     how3: 'Depósitos inferiores al mínimo requerido no activan la promoción.',
     how4: 'Si el depósito inicial supera los USD $100, la Freebet se limitará igualmente a <strong>USD $100.</strong>',
@@ -1334,6 +1340,50 @@ const es = {
   },
   allNotifications: 'Todas las notificaciones',
   invalidBet: 'Valores de apuesta no válidos',
+  days: 'Días',
+  hours: 'Hora',
+  minutes: 'Min',
+  seconds: 'Seg',
+  enterAmountGreaterThanZero: 'Introduzca una cantidad mayor que 0.',
+
+  // Free Spin Modal
+  freeSpinsTitle: '¡Tienes giros gratis!',
+  freeSpinsDescription:
+    '¡Buenas noticias! Tienes giros gratis esperándote. Cumple con los requisitos y empieza a girar al instante.',
+  freeSpinsBannerText: 'Solo los <highlight>juegos seleccionados</highlight> son elegibles para giros gratis',
+  freeSpinsAvailableLabel: 'Giros gratis disponibles',
+  freeSpinsValuePerSpinLabel: 'Valor por giro',
+  freeSpinsTotalValueLabel: 'Valor total de giros gratis',
+  freeSpinsInfoText: 'Realiza un depósito mínimo de $1 o más para activar tus giros gratis.',
+  promoCode: 'Código promocional',
+
+  // Race Banner
+  weeklyRaceDescription:
+    'Las carreras son competiciones de clasificación de 24 horas basadas en tus apuestas totales. Cuanto más juegues, más alto será tu puesto. Las clasificaciones se reinician todos los lunes a las 00:00 UTC y los mejores jugadores ganan premios.',
+  monthlyRaceDescription:
+    'Compite durante todo el mes clasificándote según tus apuestas totales. Cuanto más juegues, más alto subirás. Las carreras se reinician al final de cada mes, donde los mejores jugadores ganan premios exclusivos.',
+  wagerMultipliers: 'Multiplicadores de apuestas',
+  raceSportsBetsRule: 'Apuestas deportivas → 3x',
+  raceSlotsRule: 'Tragamonedas → 3x',
+  raceOriginalGamesRule: 'Juegos originales → 1x-3x (basado en la ventaja de la casa)',
+  raceLiveCasinoRule: 'Casino en vivo → 1x',
+  raceGameShowsRule: 'Concursos → 3x',
+
+  // Welcome Bonus
+  welcomeBonusActivated: 'Bono de Bienvenida activado',
+  welcomeBonusActivatedDesc: 'Tu depósito y bono se han combinado en tu Saldo de Bono',
+  welcomeBonusActivatedInfo:
+    'Tus fondos están bloqueados bajo las condiciones del bono. Debes completar las apuestas antes de retirarlos',
+  wageringRequired: 'Requisitos de apuesta:',
+  progressInfo: 'Verás tu progreso después de empezar a jugar.',
+  fundsLockedInfo: 'Tus fondos están bloqueados bajo las condiciones del bono.',
+  wageringBeforeWithdrawingInfo: 'Debes completar las apuestas antes de retirarlos.',
+  keyRules: 'Reglas clave',
+  maxBetInfo: 'Apuesta máxima: $ {{amount}}',
+  expiresInInfo: 'Expira en {{days}} días',
+  totalBalanceInfo: 'Saldo total: <strong> $ {{amount}} </strong> ',
+  initialDepositBonusInfo: 'Tu depósito inicial + Bono',
+  startPlaying: 'Comienza a jugar Jugando',
 };
 
 export default es;
