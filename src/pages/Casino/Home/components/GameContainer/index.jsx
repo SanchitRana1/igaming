@@ -247,9 +247,10 @@ const GameContainer = () => {
   }, [userInfo, activeWallet]);
 
   useEffect(() => {
-    if (gameId && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+    const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
+    if (gameId && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
       openErrorToaster({
-        message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+        message: isBonusCurrencyRestricted ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
       });
       navigate(-1);
       return;

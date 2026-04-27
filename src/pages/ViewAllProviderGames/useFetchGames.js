@@ -15,6 +15,7 @@ import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers
 // import { PROVIDERS_LIST } from '../../components/Common_Sections/ProvidersSliderSection/constant';
 
 const useFetchGames = (t, langCode) => {
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const { providerId = '', providerName = '' } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -63,10 +64,11 @@ const useFetchGames = (t, langCode) => {
   // Handle game play navigation
   const onGamePlayRedirect = useCallback(
     (game) => {
+      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
       if (isLoggedIn) {
-        if (game?.casinoGameId && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+        if (game?.casinoGameId && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
-            message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+            message: isBonusCurrencyRestricted ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
           });
           return;
         }
@@ -77,7 +79,7 @@ const useFetchGames = (t, langCode) => {
         openErrorToaster({ message: t('loginFirstPlay') });
       }
     },
-    [isLoggedIn, navigate, t, activeWallet]
+    [isLoggedIn, navigate, t, activeWallet, environment]
   );
 
   // Fetch games based on filters and search
