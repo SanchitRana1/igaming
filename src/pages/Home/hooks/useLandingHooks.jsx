@@ -10,6 +10,7 @@ import { addToFavGamesStart } from '../../../redux-saga/casino/allGames/allGames
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 const useLandingHooks = (t) => {
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { banners, loading } = useSelector((state) => state.banner);
   const homeBanner = filterByValue(banners, 'Home');
@@ -79,10 +80,11 @@ const useLandingHooks = (t) => {
   // Handle game play navigation
   const onGamePlayRedirect = useCallback(
     (game) => {
+      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
       if (isLoggedIn) {
-        if (game?.casinoGameId && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+        if (game?.casinoGameId && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
-            message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+            message: isBonusCurrencyRestricted ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
           });
           return;
         }
@@ -100,7 +102,7 @@ const useLandingHooks = (t) => {
         }, 2000);
       }
     },
-    [activeWallet, isLoggedIn, navigate, t]
+    [activeWallet, isLoggedIn, navigate, t, environment]
   );
 
   return {
