@@ -23,6 +23,7 @@ import ThreeDotLoader from '../../../components/layout/Loader/ThreeDotLoader';
 import i18n from '../../../translation';
 
 const Home = () => {
+  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -146,10 +147,11 @@ const Home = () => {
 
   const onGamePlayRedirect = useCallback(
     (game) => {
+      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
       if (isLoggedIn) {
-        if (game?.casinoGameId && ['FREE_BET', 'BONUS'].includes(activeWallet?.Currency?.code)) {
+        if (game?.casinoGameId && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
-            message: activeWallet?.Currency?.code === 'BONUS' ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
+            message: isBonusCurrencyRestricted ? t('bonusCurrencyUnavailable') : t('InvalidCurrency'),
           });
           return;
         }
@@ -161,7 +163,7 @@ const Home = () => {
 
       openErrorToaster({ message: t('loginFirstPlay') });
     },
-    [isLoggedIn, navigate, activeWallet]
+    [isLoggedIn, navigate, activeWallet, environment]
   );
 
   const formatGamesData = useCallback(
