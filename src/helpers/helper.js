@@ -642,6 +642,7 @@ export const normalizeNotification = (raw) => {
       // isRead: raw.is_read ?? false,
       isRead: Boolean(raw.is_read) ?? false,
       type: data.type || 'PRIVATE',
+      payload: data.payload || null,
     };
   }
 
