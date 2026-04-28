@@ -146,6 +146,29 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     handleClose();
   };
 
+  // useEffect(() => {
+  //   if (!notiArray?.length) return;
+  //   const latestFreeBetNotification = notiArray.find((n) => n.type === 'FREE_BET_MIN_DEPOSIT_REQUIRED' && !n.isRead);
+  //   // console.log({ latestFreeBetNotification, data: notificationData?.data });
+  //   if (!latestFreeBetNotification) return;
+  //   // if it's already being shown, do nothing
+  //   if (lastShownFreeBetIdRef.current === latestFreeBetNotification.id) {
+  //     return;
+  //   }
+  //   // mark this as the currently active one
+  //   lastShownFreeBetIdRef.current = latestFreeBetNotification.id;
+  //   // show modal with latest data
+  //   setFreeBetNotificationData(latestFreeBetNotification);
+  //   setOpenFreeBets(true);
+  //   // mark it read immediately so redux updates
+  //   // dispatch(
+  //   //   getUpdateNotificationStart({
+  //   //     notificationId: latestFreeBetNotification.id,
+  //   // // notificationId:"19183",
+  //   //     isRead: true,
+  //   //   })
+  //   // );
+  // }, [notiArray, notificationData?.data]);
   useEffect(() => {
     //     // mark it read immediately so redux updates
     // dispatch(
