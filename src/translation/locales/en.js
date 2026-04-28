@@ -1346,10 +1346,12 @@ const en = {
     'Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.',
   freeSpinsBannerText: 'Only <highlight>selected games</highlight> are eligible for free spins',
   freeSpinsAvailableLabel: 'Free Spins Available',
+  freeSpinsPerDay: 'Free Spins Available (per Day)',
   freeSpinsValuePerSpinLabel: 'Value per Spin',
-  freeSpinsTotalValueLabel: 'Total Free Spin Value',
+  freeSpinsTotalValueLabel: 'Total Free Spin Available',
   freeSpinsInfoText: 'Make a minimum deposit of $1 or more to activate your free spins.',
   promoCode: 'Promocode',
+  spins: 'Spins',
 
   // Race Banner
   weeklyRaceDescription:

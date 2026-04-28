@@ -32,6 +32,8 @@ import profileAnimation from '../../../../../public/assets/images/json-animation
 import { normalizeNotification } from '../../../../helpers/helper';
 import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper';
 import FreeBetModal from '../../FreeBetModal';
+import FreeSpinModal from '../../../Common_Sections/FreeSpinModal';
+import WelcomeBonusActivated from './WelcomeBonusActivated';
 // import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
 const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
@@ -54,7 +56,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // normalizeNotification(raw, index)
   // );
   // const handledFreeBetIdsRef = useRef(new Set());
-  const lastShownFreeBetIdRef = useRef(null);
+  // const lastShownFreeBetIdRef = useRef(null);
+  const lastShownRef = useRef({
+    FREE_BET_MIN_DEPOSIT_REQUIRED: null,
+    FREE_SPINS_MIN_DEPOSIT_REQUIRED: null,
+  });
+
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
@@ -62,6 +69,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // || process.env.NODE_ENV;
   const [openFreeBets, setOpenFreeBets] = useState(false);
   const [freeBetNotificationData, setFreeBetNotificationData] = useState(null);
+  const [openFreeSpins, setOpenFreeSpins] = useState(false);
+  const [freeSpinNotificationData, setFreeSpinNotificationData] = useState(null);
+  const [openWelcomeBonus, setOpenWelcomeBonus] = useState(false);
+  const [welcomeBonusNotificationData, setWelcomeBonusNotificationData] = useState(null);
   const notiArray = useMemo(
     () => (notificationData?.data || []).map(normalizeNotification),
     [notificationData?.data, t]
@@ -126,29 +137,71 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     handleClose();
   };
 
+  // useEffect(() => {
+  //   if (!notiArray?.length) return;
+  //   const latestFreeBetNotification = notiArray.find((n) => n.type === 'FREE_BET_MIN_DEPOSIT_REQUIRED' && !n.isRead);
+  //   // console.log({ latestFreeBetNotification, data: notificationData?.data });
+  //   if (!latestFreeBetNotification) return;
+  //   // if it's already being shown, do nothing
+  //   if (lastShownFreeBetIdRef.current === latestFreeBetNotification.id) {
+  //     return;
+  //   }
+  //   // mark this as the currently active one
+  //   lastShownFreeBetIdRef.current = latestFreeBetNotification.id;
+  //   // show modal with latest data
+  //   setFreeBetNotificationData(latestFreeBetNotification);
+  //   setOpenFreeBets(true);
+  //   // mark it read immediately so redux updates
+  //   // dispatch(
+  //   //   getUpdateNotificationStart({
+  //   //     notificationId: latestFreeBetNotification.id,
+  //   // // notificationId:"19183",
+  //   //     isRead: true,
+  //   //   })
+  //   // );
+  // }, [notiArray, notificationData?.data]);
   useEffect(() => {
-    if (!notiArray?.length) return;
-    const latestFreeBetNotification = notiArray.find((n) => n.type === 'FREE_BET_MIN_DEPOSIT_REQUIRED' && !n.isRead);
-    // console.log({ latestFreeBetNotification, data: notificationData?.data });
-    if (!latestFreeBetNotification) return;
-    // if it's already being shown, do nothing
-    if (lastShownFreeBetIdRef.current === latestFreeBetNotification.id) {
-      return;
-    }
-    // mark this as the currently active one
-    lastShownFreeBetIdRef.current = latestFreeBetNotification.id;
-    // show modal with latest data
-    setFreeBetNotificationData(latestFreeBetNotification);
-    setOpenFreeBets(true);
-    // mark it read immediately so redux updates
+    //     // mark it read immediately so redux updates
     // dispatch(
     //   getUpdateNotificationStart({
-    //     notificationId: latestFreeBetNotification.id,
+    //     notificationId: "19573",
     // // notificationId:"19183",
-    //     isRead: true,
+    //     isRead: false,
     //   })
     // );
-  }, [notiArray, notificationData?.data]);
+    if (!notiArray?.length) return;
+
+    const BONUS_CONFIG = {
+      FREE_BET_MIN_DEPOSIT_REQUIRED: {
+        setter: setOpenFreeBets,
+        dataSetter: setFreeBetNotificationData,
+      },
+      FREE_SPIN_ASSIGNED: {
+        setter: setOpenFreeSpins,
+        dataSetter: setFreeSpinNotificationData,
+      },
+      WELCOME_BONUS_ACTIVATED: {
+        setter: setOpenWelcomeBonus,
+        dataSetter: setWelcomeBonusNotificationData,
+      },
+    };
+
+    Object.entries(BONUS_CONFIG).forEach(([type, config]) => {
+      const notification = notiArray.find((n) => n.type === type && !n.isRead);
+
+      if (!notification) return;
+
+      // prevent duplicate modal
+      if (lastShownRef.current[type] === notification.id) return;
+
+      // store last shown
+      lastShownRef.current[type] = notification.id;
+
+      // open modal + set data
+      config.dataSetter(notification);
+      config.setter(true);
+    });
+  }, [notiArray]);
 
   return (
     <>
@@ -292,6 +345,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         setOpen={setOpenFreeBets}
         onDepositClick={onDepositClick}
         data={freeBetNotificationData}
+      />
+      <FreeSpinModal open={openFreeSpins} setOpen={setOpenFreeSpins} data={freeSpinNotificationData} />
+      <WelcomeBonusActivated
+        open={openWelcomeBonus}
+        setOpen={setOpenWelcomeBonus}
+        data={welcomeBonusNotificationData}
       />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}

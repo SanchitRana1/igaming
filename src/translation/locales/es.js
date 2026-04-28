@@ -1352,10 +1352,12 @@ const es = {
     '¡Buenas noticias! Tienes giros gratis esperándote. Cumple con los requisitos y empieza a girar al instante.',
   freeSpinsBannerText: 'Solo los <highlight>juegos seleccionados</highlight> son elegibles para giros gratis',
   freeSpinsAvailableLabel: 'Giros gratis disponibles',
+  freeSpinsPerDay: 'Giros gratis disponibles (por día)',
   freeSpinsValuePerSpinLabel: 'Valor por giro',
-  freeSpinsTotalValueLabel: 'Valor total de giros gratis',
+  freeSpinsTotalValueLabel: 'Total de giros gratis disponibles',
   freeSpinsInfoText: 'Realiza un depósito mínimo de $1 o más para activar tus giros gratis.',
   promoCode: 'Código promocional',
+  spins: 'Giros',
 
   // Race Banner
   weeklyRaceDescription:
