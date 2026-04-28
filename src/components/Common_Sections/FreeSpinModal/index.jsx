@@ -1,17 +1,37 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
+import { Trans, useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 // import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 import CustomGameCard from '../../Common_UI/CustomGameCard';
 import FreeSpinModalWrapper from './style';
-import InfoIcon from '../../../assets/icons/Info';
+import { getUpdateNotificationStart } from '../../../redux-saga/notifications/notifications.redux';
+// import InfoIcon from '../../../assets/icons/Info';
 
 const imgPath = '/assets/images/stock-images/';
 
-const FreeSpinModal = () => {
-  const [open, setOpen] = useState(false);
+const FreeSpinModal = ({ open, setOpen, data }) => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { payload } = data || {};
+  const handleClose = () => {
+    dispatch(
+      getUpdateNotificationStart({
+        notificationId: data?.id,
+        isRead: true,
+      })
+    );
+    setOpen(false);
+  };
 
+  const onClickGame = (game) => {
+    navigate(`/casino/play-game/${game?.aggregatorName}/${game?.gameSubCategoryId}/${game?.gameId}`);
+    setOpen(false);
+  };
   return (
     <>
       {/* <CustomButton buttonType="secondary" onClick={() => setOpen(true)}>
@@ -20,7 +40,7 @@ const FreeSpinModal = () => {
 
       <CustomModalDialog
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={handleClose}
         fullWidth
         maxWidth="sm"
         dialogTitleContent={
@@ -39,21 +59,35 @@ const FreeSpinModal = () => {
 
               <Box className="title-text-box">
                 <Typography variant="h6" className="title-text">
-                  You’ve Got Free Spins!
+                  {t('freeSpinsTitle')}
                 </Typography>
                 <Typography variant="body1" className="para-text">
-                  Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.
+                  {t('freeSpinsDescription')}
                 </Typography>
               </Box>
 
               <Box className="banner-wrap">
                 <Typography variant="h6" className="banner-text">
-                  Only <Typography component="span">selected games</Typography> are eligible for free spins
+                  <Trans
+                    i18nKey="freeSpinsBannerText"
+                    components={{
+                      highlight: <Typography component="span" />,
+                    }}
+                  />
                 </Typography>
 
                 <Box className="game-card-box">
                   <CustomGameCard
-                    gameImgSrc={`${imgPath}default-game-img.webp`}
+                    onGamePlayRedirect={onClickGame}
+                    game={payload?.gameDetails}
+                    gameImgSrc={
+                      payload?.gameDetails?.thumbnailUrl?.s1 ||
+                      payload?.gameDetails?.thumbnailUrl?.s2 ||
+                      payload?.gameDetails?.thumbnailUrl?.s3 ||
+                      payload?.gameDetails?.thumbnailUrl?.s4 ||
+                      payload?.gameDetails?.thumbnailUrl ||
+                      `${imgPath}default-game-img.webp`
+                    }
                     // noPlayBtn
                   />
                 </Box>
@@ -62,39 +96,40 @@ const FreeSpinModal = () => {
               <Box className="free-spin-details-statistics-box">
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Free Spins Available
+                    {t('freeSpinsPerDay')}
                   </Typography>
                   <Typography variant="h6" className="text">
-                    20 Spins
+                    {payload?.spinPerDay} {t('spins')}
                   </Typography>
                 </Box>
 
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Value per Spin
+                    {t('freeSpinsValuePerSpinLabel')}
                   </Typography>
                   <Typography variant="h6" className="text">
-                    $0.10
+                    ${}
+                    {payload?.valuePerSpin}
                   </Typography>
                 </Box>
 
                 <Box className="text-box">
                   <Typography component="span" className="label-text">
-                    Total Free Spin Value
+                    {t('freeSpinsTotalValueLabel')}
                   </Typography>
                   <Typography variant="h6" className="text">
                     <img src={`${imgPath}betski-coin.webp`} alt="" />
-                    2.00
+                    {payload?.totalSpins}
                   </Typography>
                 </Box>
               </Box>
 
-              <Box className="bottom-text-box">
+              {/* <Box className="bottom-text-box">
                 <Typography variant="body1" className="info-text">
                   <InfoIcon />
-                  Make a minimum deposit of $1 or more to activate your free spins.
+                  {t('freeSpinsInfoText')}
                 </Typography>
-              </Box>
+              </Box> */}
             </Box>
           </Box>
         </FreeSpinModalWrapper>
