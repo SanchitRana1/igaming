@@ -1347,10 +1347,12 @@ const pl = {
     'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Spełnij wymagania i zacznij kręcić natychmiast.',
   freeSpinsBannerText: 'Tylko <highlight>wybrane gry</highlight> kwalifikują się do darmowych spinów',
   freeSpinsAvailableLabel: 'Dostępne darmowe spiny',
+  freeSpinsPerDay: 'Dostępne darmowe spiny (dziennie)',
   freeSpinsValuePerSpinLabel: 'Wartość na spin',
-  freeSpinsTotalValueLabel: 'Całkowita wartość darmowych spinów',
+  freeSpinsTotalValueLabel: 'Łączna liczba dostępnych darmowych spinów',
   freeSpinsInfoText: 'Dokonaj minimalnego depozytu w wysokości 1 USD lub więcej, aby aktywować darmowe spiny.',
   promoCode: 'Kod promocyjny',
+  spins: 'kręci się',
 
   // Race Banner
   weeklyRaceDescription:
