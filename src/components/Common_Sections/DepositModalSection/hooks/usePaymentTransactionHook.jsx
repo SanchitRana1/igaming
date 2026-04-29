@@ -77,6 +77,17 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions, cl
     deposit: null,
     withdraw: null,
   });
+  const depositBonusRef = useRef({
+    bonusType: '',
+    code: '',
+  });
+
+  const setDepositBonusSelection = useCallback((bonusType, code) => {
+    depositBonusRef.current = {
+      bonusType: bonusType || '',
+      code: code || '',
+    };
+  }, []);
 
   const currencyOptions =
     allCurrencyTypes
@@ -145,7 +156,15 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions, cl
 
     const currencyCode = values?.networkCode || values?.currencyCode;
     if (currencyCode) {
-      dispatch(depositStart({ mainCurrency: values?.currencyCode, currencyCode }));
+      const { bonusType, code } = depositBonusRef.current || {};
+      dispatch(
+        depositStart({
+          mainCurrency: values?.currencyCode,
+          currencyCode,
+          bonusType: bonusType || '',
+          code: code || '',
+        })
+      );
     }
   };
 
@@ -395,11 +414,13 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions, cl
       })
     );
     if (!skipGenerate) {
+      const { bonusType, code } = depositBonusRef.current || {};
       dispatch(
         depositStart({
           mainCurrency: currencyCode,
           currencyCode: preferredNetwork?.value || currencyCode,
-          bonusType: values?.bonusType,
+          bonusType: bonusType || '',
+          code: code || '',
         })
       );
     }
@@ -410,7 +431,15 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions, cl
   const handleNetworkCurrency = (currentCode, values, setFieldValue) => {
     if (!currentCode || currentCode === values?.networkCode) return;
     setFieldValue('networkCode', currentCode);
-    dispatch(depositStart({ mainCurrency: values?.currencyCode, currencyCode: currentCode }));
+    const { bonusType, code } = depositBonusRef.current || {};
+    dispatch(
+      depositStart({
+        mainCurrency: values?.currencyCode,
+        currencyCode: currentCode,
+        bonusType: bonusType || '',
+        code: code || '',
+      })
+    );
     dispatch(
       getTransactionLimitStart({ currencyCode: currentCode, type: 'deposit', mainCurrency: values?.currencyCode })
     );
@@ -418,7 +447,14 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions, cl
 
   const generateDepositAddress = (payload) => {
     if (!payload?.currencyCode || !payload?.mainCurrency) return;
-    dispatch(depositStart(payload));
+    const { bonusType, code } = depositBonusRef.current || {};
+    dispatch(
+      depositStart({
+        ...payload,
+        bonusType: payload?.bonusType ?? bonusType,
+        code: payload?.code ?? code,
+      })
+    );
   };
 
   const NumberFieldValidation = (event) => {
@@ -507,6 +543,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions, cl
     withdrawRequestLoading,
     validateAddressLoading,
     generateDepositAddress,
+    setDepositBonusSelection,
   };
 };
 
