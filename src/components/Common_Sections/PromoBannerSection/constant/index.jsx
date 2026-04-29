@@ -74,8 +74,8 @@ const promoBannerTextContent = () => ({
   sportsbookPromoBannerContent: {
     cardContent: [
       {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-009.webp`),
-        // redirectUrl: '/promotions/evolution-cashdrop',
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-008.webp`),
+        redirectUrl: '/promotions/betski-champions',
       },
       {
         bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-002.webp`),
