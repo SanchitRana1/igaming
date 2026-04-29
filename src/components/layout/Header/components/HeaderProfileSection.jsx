@@ -60,6 +60,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   const lastShownRef = useRef({
     FREE_BET_MIN_DEPOSIT_REQUIRED: null,
     FREE_SPINS_MIN_DEPOSIT_REQUIRED: null,
+    WELCOME_BONUS_ACTIVATED: null,
   });
 
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
@@ -180,10 +181,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         setter: setOpenFreeSpins,
         dataSetter: setFreeSpinNotificationData,
       },
-      WELCOME_BONUS_ACTIVATED: {
-        setter: setOpenWelcomeBonus,
-        dataSetter: setWelcomeBonusNotificationData,
-      },
+      // WELCOME_BONUS_ACTIVATED: {
+      //   setter: setOpenWelcomeBonus,
+      //   dataSetter: setWelcomeBonusNotificationData,
+      // },
     };
 
     Object.entries(BONUS_CONFIG).forEach(([type, config]) => {
@@ -351,6 +352,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         open={openWelcomeBonus}
         setOpen={setOpenWelcomeBonus}
         data={welcomeBonusNotificationData}
+        setData={setWelcomeBonusNotificationData}
       />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
