@@ -39,6 +39,7 @@ const DepositCrypto = ({ handleClose, claimingWelcomeBonus }) => {
     handleCurrency,
     handleNetworkCurrency,
     generateDepositAddress,
+    setDepositBonusSelection,
     userData,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
 
@@ -236,14 +237,15 @@ const DepositCrypto = ({ handleClose, claimingWelcomeBonus }) => {
                         }}
                         isNewUser={isNewUser}
                         showPromocode={showPromocode}
-                        onApplyBonus={(bonusType, code) =>
+                        onApplyBonus={(bonusType, code) => {
+                          setDepositBonusSelection(bonusType, code);
                           generateDepositAddress({
                             mainCurrency: values?.currencyCode,
                             currencyCode: values?.networkCode || values?.currencyCode,
                             bonusType,
                             code,
-                          })
-                        }
+                          });
+                        }}
                       />
                     </Box>
                   </Grid>
