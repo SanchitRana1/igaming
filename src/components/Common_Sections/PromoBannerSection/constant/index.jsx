@@ -7,10 +7,10 @@ const environment = import.meta.env.VITE_APP_ENVIRONMENT;
 const promoBannerTextContent = () => ({
   casinoPromoBannerContent: {
     cardContent: [
-      {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-007.webp`),
-        redirectUrl: '/promotions/evolution-cashdrop',
-      },
+      // {
+      //   bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-007.webp`),
+      //   redirectUrl: '/promotions/evolution-cashdrop',
+      // },
       // {
       //   // labelText: 'Promo',
       //   // titleText: 'Deposit Bonus',
@@ -73,10 +73,10 @@ const promoBannerTextContent = () => ({
 
   sportsbookPromoBannerContent: {
     cardContent: [
-      {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-008.webp`),
-        redirectUrl: '/promotions/betski-champions',
-      },
+      // {
+      //   bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-008.webp`),
+      //   redirectUrl: '/promotions/betski-champions',
+      // },
       {
         bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-002.webp`),
         redirectUrl: '/promotions/nba-overtime',
