@@ -34,6 +34,7 @@ import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper
 import FreeBetModal from '../../FreeBetModal';
 import FreeSpinModal from '../../../Common_Sections/FreeSpinModal';
 import WelcomeBonusActivated from './WelcomeBonusActivated';
+import CombineModal from './CombineModal';
 // import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
 const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
@@ -61,6 +62,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     FREE_BET_MIN_DEPOSIT_REQUIRED: null,
     FREE_SPINS_MIN_DEPOSIT_REQUIRED: null,
     WELCOME_BONUS_ACTIVATED: null,
+    COMBINE_BONUS: null,
   });
 
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
@@ -74,6 +76,8 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   const [freeSpinNotificationData, setFreeSpinNotificationData] = useState(null);
   const [openWelcomeBonus, setOpenWelcomeBonus] = useState(false);
   const [welcomeBonusNotificationData, setWelcomeBonusNotificationData] = useState(null);
+  const [openCombineModal, setOpenCombineModal] = useState(false);
+  const [combineNotificationData, setCombineNotificationData] = useState(null);
   const notiArray = useMemo(
     () => (notificationData?.data || []).map(normalizeNotification),
     [notificationData?.data, t]
@@ -112,9 +116,6 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     }
   };
 
-  // notificaiton change here
-  // console.log({ notiArray })
-
   const handleClick = (event) => {
     if (location.pathname === '/notifications') {
       return;
@@ -138,29 +139,6 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     handleClose();
   };
 
-  // useEffect(() => {
-  //   if (!notiArray?.length) return;
-  //   const latestFreeBetNotification = notiArray.find((n) => n.type === 'FREE_BET_MIN_DEPOSIT_REQUIRED' && !n.isRead);
-  //   // console.log({ latestFreeBetNotification, data: notificationData?.data });
-  //   if (!latestFreeBetNotification) return;
-  //   // if it's already being shown, do nothing
-  //   if (lastShownFreeBetIdRef.current === latestFreeBetNotification.id) {
-  //     return;
-  //   }
-  //   // mark this as the currently active one
-  //   lastShownFreeBetIdRef.current = latestFreeBetNotification.id;
-  //   // show modal with latest data
-  //   setFreeBetNotificationData(latestFreeBetNotification);
-  //   setOpenFreeBets(true);
-  //   // mark it read immediately so redux updates
-  //   // dispatch(
-  //   //   getUpdateNotificationStart({
-  //   //     notificationId: latestFreeBetNotification.id,
-  //   // // notificationId:"19183",
-  //   //     isRead: true,
-  //   //   })
-  //   // );
-  // }, [notiArray, notificationData?.data]);
   useEffect(() => {
     //     // mark it read immediately so redux updates
     // dispatch(
@@ -181,9 +159,13 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         setter: setOpenFreeSpins,
         dataSetter: setFreeSpinNotificationData,
       },
-      // WELCOME_BONUS_ACTIVATED: {
-      //   setter: setOpenWelcomeBonus,
-      //   dataSetter: setWelcomeBonusNotificationData,
+      WELCOME_BONUS_ACTIVATED: {
+        setter: setOpenWelcomeBonus,
+        dataSetter: setWelcomeBonusNotificationData,
+      },
+      // WELCOME_FREESPIN_ACTIVATED: {
+      //   setter: setOpenCombineModal,
+      //   dataSetter: setCombineNotificationData,
       // },
     };
 
@@ -353,6 +335,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         setOpen={setOpenWelcomeBonus}
         data={welcomeBonusNotificationData}
         setData={setWelcomeBonusNotificationData}
+      />
+      <CombineModal
+        open={openCombineModal}
+        setOpen={setOpenCombineModal}
+        data={combineNotificationData}
+        setData={setCombineNotificationData}
       />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
