@@ -13,7 +13,6 @@ import WalletIcon from '../../../../assets/icons/Wallet';
 import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
-// import WelcomeBonusActivated from './WelcomeBonusActivated';
 
 const HeaderWalletSection = ({ onDepositClick }) => {
   const theme = useTheme();
@@ -310,13 +309,6 @@ const HeaderWalletSection = ({ onDepositClick }) => {
           {t('wallet')}
         </CustomButton>
       )}
-
-      {/* welcome bonus activated */}
-      {/* <Button variant="contained" onClick={handleOpen}>
-        Activated Bonus
-      </Button> */}
-
-      {/* <WelcomeBonusActivated open={isOpen} onClose={handleCloseModal} /> */}
     </Box>
   );
 };
