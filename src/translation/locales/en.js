@@ -1375,11 +1375,16 @@ const en = {
   fundsLockedInfo: 'Your funds are locked under bonus conditions.',
   wageringBeforeWithdrawingInfo: 'You must complete wagering before withdrawing.',
   keyRules: 'Key Rules',
-  maxBetInfo: 'Max bet: $ {{amount}}',
-  expiresInInfo: 'Expires in {{days}} days',
-  totalBalanceInfo: 'Total Balance: <strong> $ {{amount}} </strong> ',
+  maxBetInfo: 'Max bet: <strong>{{amount}}</strong> ',
+  expiresInInfo: 'Expires in <strong>{{days}}</strong> days',
+  totalBalanceInfo: 'Total Balance: <strong> {{amount}} </strong> ',
   initialDepositBonusInfo: 'Your Initial deposit + Bonus',
   startPlaying: 'Start Playing',
+  // Combine Modal
+  combineModalTitle: 'Congratulations!',
+  combineModalSubtitle: 'Free Spins & Bonus Activated',
+  combineModalInfo: 'Enjoy your free spins and bonus-start playing now.',
+  eligibilityForFreeSpins: 'Eligibility for free spins',
 };
 
 export default en;

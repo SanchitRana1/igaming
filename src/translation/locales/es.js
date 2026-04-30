@@ -1381,11 +1381,16 @@ const es = {
   fundsLockedInfo: 'Tus fondos están bloqueados bajo las condiciones del bono.',
   wageringBeforeWithdrawingInfo: 'Debes completar las apuestas antes de retirarlos.',
   keyRules: 'Reglas clave',
-  maxBetInfo: 'Apuesta máxima: $ {{amount}}',
-  expiresInInfo: 'Expira en {{days}} días',
-  totalBalanceInfo: 'Saldo total: <strong> $ {{amount}} </strong> ',
+  maxBetInfo: 'Apuesta máxima: <strong>{{amount}}</strong>',
+  expiresInInfo: 'Expira en <strong>{{days}}</strong> días',
+  totalBalanceInfo: 'Saldo total: <strong> {{amount}} </strong> ',
   initialDepositBonusInfo: 'Tu depósito inicial + Bono',
   startPlaying: 'Comienza a jugar Jugando',
+  // Combine Modal
+  combineModalTitle: '¡Felicidades!',
+  combineModalSubtitle: 'Tiradas Gratis y Bono Activados',
+  combineModalInfo: 'Disfruta de tus tiradas gratis y bono-comienza a jugar ahora.',
+  eligibilityForFreeSpins: 'Elegibilidad para tiradas gratis',
 };
 
 export default es;
