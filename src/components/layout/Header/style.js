@@ -847,10 +847,11 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
       },
 
       '.bonus-balance-para': {
-        margin: theme.spacing(1, 0, 0.5),
+        margin: theme.spacing(1, 0, 1),
         fontSize: theme.spacing(0.875),
         fontWeight: 600,
         color: theme.palette.freshMint.main,
+        textAlign: 'center',
       },
 
       '.combine-modal-accordion': {
@@ -943,6 +944,56 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
                 '&:hover': {
                   transform: `translateY(${theme.spacing(0)})`,
                 },
+              },
+            },
+          },
+        },
+
+        '.wagering-list-text-wrap': {
+          width: '100%',
+          backgroundColor: theme.palette.tertiary.main,
+          borderRadius: theme.spacing(0.25),
+          padding: theme.spacing(0.75),
+          display: 'flex',
+          flexDirection: 'column',
+          gap: theme.spacing(0.25),
+
+          '.list-text-box': {
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'space-between',
+            gap: theme.spacing(0.75),
+            '&:first-child': {
+              marginBottom: theme.spacing(0.375),
+            },
+            '.label-text': {
+              color: theme.palette.regentGray.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 500,
+              lineHeight: 1.4,
+              textAlign: 'left',
+            },
+
+            '.detail-text': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 600,
+              lineHeight: 1.4,
+              textAlign: 'right',
+            },
+            '& .info-text': {
+              color: theme.palette.regentGray.main,
+              fontSize: theme.spacing(0.75),
+              fontWeight: 400,
+              lineHeight: 1.4,
+              display: 'flex',
+              gap: theme.spacing(0.5),
+              '& svg': {
+                width: theme.spacing(0.875),
+                minWidth: theme.spacing(0.875),
+                height: theme.spacing(0.875),
+                fill: theme.palette.regentGray.main,
+                marginTop: theme.spacing(0.063),
               },
             },
           },
