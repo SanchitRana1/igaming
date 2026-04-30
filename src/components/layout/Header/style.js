@@ -558,7 +558,6 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const CombineModalWrapper = styled(Box)(({ theme }) => ({
-
   '.combine-modal-wrap': {
     '.combine-modal-box': {
       '.combine-modal-banner-wrap': {
@@ -823,7 +822,7 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
             alignItems: 'center',
             gap: theme.spacing(0.5),
             [theme.breakpoints.up('sm')]: {
-              justifyContent: 'end'
+              justifyContent: 'end',
             },
 
             '.total-bal-title': {
@@ -841,7 +840,7 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
                 color: theme.palette.regentGray.main,
                 fontSize: theme.spacing(0.75),
                 fontWeight: 500,
-              }
+              },
             },
           },
         },
@@ -866,7 +865,7 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
               right: theme.spacing(1.5),
               svg: {
                 fill: theme.palette.Gallery.mainOpacity500,
-              }
+              },
             },
             '.MuiAccordionSummary-content': {
               '.title-text ': {
@@ -874,8 +873,8 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
                 [theme.breakpoints.down('sm')]: {
                   fontSize: theme.spacing(0.875),
                 },
-              }
-            }
+              },
+            },
           },
         },
         '.MuiTypography-root.chip-label': {
@@ -904,6 +903,50 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
             color: theme.palette.warning.light,
           },
         },
+
+        '.banner-wrap': {
+          width: '100%',
+          backgroundImage: 'url("../../../public/assets/images/stock-images/free-spin-modal-bg-img.webp")',
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          borderRadius: theme.spacing(0.75),
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          flexDirection: 'column',
+          padding: theme.spacing(1),
+          // margin: theme.spacing(1, 0),
+
+          '.banner-text': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(0.875),
+            fontWeight: 400,
+            lineHeight: 1.4,
+            textAlign: 'center',
+            marginBottom: theme.spacing(0.75),
+
+            span: {
+              color: theme.palette.sunglow.main,
+              fontSize: 'inherit',
+              fontWeight: 500,
+              lineHeight: 'inherit',
+            },
+          },
+
+          '.game-card-box': {
+            width: '100%',
+            maxWidth: theme.spacing(9.625),
+
+            '.game-card': {
+              '@media (hover: hover) and (pointer: fine)': {
+                '&:hover': {
+                  transform: `translateY(${theme.spacing(0)})`,
+                },
+              },
+            },
+          },
+        },
       },
     },
   },
@@ -915,7 +958,6 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
           '.banner-box': {
             // maxWidth: theme.spacing(6),
             height: '4rem',
-
           },
         },
       },
