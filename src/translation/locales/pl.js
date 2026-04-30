@@ -1376,11 +1376,16 @@ const pl = {
   fundsLockedInfo: 'Twoje środki są zablokowane zgodnie z warunkami bonusu.',
   wageringBeforeWithdrawingInfo: 'Musisz spełnić wymóg obrotu przed wypłatą.',
   keyRules: 'Kluczowe zasady',
-  maxBetInfo: 'Maksymalny zakład: $ {{amount}}',
-  expiresInInfo: 'Wygasa za {{days}} dni',
-  totalBalanceInfo: 'Łączne saldo: <strong>$ {{amount}}</strong>',
+  maxBetInfo: 'Maksymalny zakład: <strong>{{amount}}</strong>',
+  expiresInInfo: 'Wygasa za <strong>{{days}}</strong> dni',
+  totalBalanceInfo: 'Łączne saldo: <strong> {{amount}} </strong>',
   initialDepositBonusInfo: 'Twój depozyt początkowy + bonus',
   startPlaying: 'Rozpocznij grę',
+  // Combine Modal
+  combineModalTitle: 'Gratulacje!',
+  combineModalSubtitle: 'Darmowe Spiny i Bonus Aktywowane',
+  combineModalInfo: 'Ciesz się darmowymi spinami i bonusem - zacznij grać teraz.',
+  eligibilityForFreeSpins: 'Kwalifikowalność do darmowych spinów',
 };
 
 export default pl;
