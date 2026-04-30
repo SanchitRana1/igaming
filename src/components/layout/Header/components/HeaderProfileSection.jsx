@@ -34,6 +34,7 @@ import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper
 import FreeBetModal from '../../FreeBetModal';
 import FreeSpinModal from '../../../Common_Sections/FreeSpinModal';
 import WelcomeBonusActivated from './WelcomeBonusActivated';
+import CombineModal from './CombineModal';
 // import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
 const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
@@ -61,6 +62,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     FREE_BET_MIN_DEPOSIT_REQUIRED: null,
     FREE_SPINS_MIN_DEPOSIT_REQUIRED: null,
     WELCOME_BONUS_ACTIVATED: null,
+    COMBINE_BONUS: null,
   });
 
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
@@ -74,6 +76,8 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   const [freeSpinNotificationData, setFreeSpinNotificationData] = useState(null);
   const [openWelcomeBonus, setOpenWelcomeBonus] = useState(false);
   const [welcomeBonusNotificationData, setWelcomeBonusNotificationData] = useState(null);
+  const [openCombineModal, setOpenCombineModal] = useState(false);
+  const [combineNotificationData, setCombineNotificationData] = useState(null);
   const notiArray = useMemo(
     () => (notificationData?.data || []).map(normalizeNotification),
     [notificationData?.data, t]
@@ -184,6 +188,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
       // WELCOME_BONUS_ACTIVATED: {
       //   setter: setOpenWelcomeBonus,
       //   dataSetter: setWelcomeBonusNotificationData,
+      // },
+      // WELCOME_FREESPIN_ACTIVATED: {
+      //   setter: setOpenCombineModal,
+      //   dataSetter: setCombineNotificationData,
       // },
     };
 
@@ -353,6 +361,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         setOpen={setOpenWelcomeBonus}
         data={welcomeBonusNotificationData}
         setData={setWelcomeBonusNotificationData}
+      />
+      <CombineModal
+        open={openCombineModal}
+        setOpen={setOpenCombineModal}
+        data={combineNotificationData}
+        setData={setCombineNotificationData}
       />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
