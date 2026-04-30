@@ -693,3 +693,23 @@ export const formatPrizePool = (value) => {
 
   return num;
 };
+
+export const formatCurrencyComma = (value) => {
+  if (!value) return '';
+  // Remove all characters except numbers and decimal
+  const cleaned = value.toString().replace(/[^\d.]/g, '');
+  const [integerPart, decimalPart] = cleaned.split('.');
+  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return decimalPart ? `$ ${formattedInteger}.${decimalPart}` : `$ ${formattedInteger}`;
+};
+
+export const getDaysLeft = (date = '') => {
+  if (!date) return 0;
+
+  const now = dayjs.utc();
+  const target = dayjs.utc(date);
+
+  const daysLeft = Math.ceil(target.diff(now, 'day', true));
+
+  return daysLeft > 0 ? daysLeft : 0; // avoid negatives
+};

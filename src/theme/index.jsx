@@ -201,6 +201,9 @@ const theme = createTheme({
       main: 'rgb(255, 183, 98)',
       mainOpacity: '255, 183, 98',
     },
+    flatGold: {
+      main: 'rgba(253, 182, 20, 1)',
+    },
     freshMint: {
       main: 'rgba(141, 225, 165, 1)',
     },
@@ -209,6 +212,10 @@ const theme = createTheme({
     },
     Gallery: {
       mainOpacity: 'rgba(239, 239, 239, 1)',
+      mainOpacity500: 'rgba(239, 239, 239, 0.5)',
+    },
+    japaneseBlue: {
+      main: 'rgba(29, 55, 98, 1)',
     },
 
     gradient: {
