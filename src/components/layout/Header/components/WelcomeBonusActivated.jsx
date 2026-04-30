@@ -1,7 +1,8 @@
 import React from 'react';
 import { Typography, Box } from '@mui/material';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
+import { useDispatch } from 'react-redux';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
 // import LogoWhite2 from '../../../../../public/assets/images/stock-images/logo_white_2.webp';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
@@ -10,16 +11,30 @@ import { WelcomeBonusActivatedModalWrapper } from '../style';
 import MaxBetIcons from '../../../../assets/icons/MaxBetIcons';
 import CalendorIcons from '../../../../assets/icons/CalendorIcons';
 import GoldCoinsIcons from '../../../../assets/icons/GoldCoinsIcons';
+import { formatCurrencyComma, getDaysLeft } from '../../../../helpers/helper';
+import { getUpdateNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
 
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
-const WelcomeBonusActivated = ({ open = false, onClose }) => {
+const WelcomeBonusActivated = ({ open, setOpen, data }) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { maxBet, amountToWager, totalAmount, expireDate } = data?.payload || {};
+  const expiryDate = getDaysLeft(expireDate);
 
+  const handleClose = () => {
+    dispatch(
+      getUpdateNotificationStart({
+        notificationId: data?.id,
+        isRead: true,
+      })
+    );
+    setOpen(false);
+  };
   return (
     <CustomModalDialog
       open={open}
-      onClose={onClose}
+      onClose={handleClose}
       fullWidth
       maxWidth="sm"
       dialogTitleContent={
@@ -40,46 +55,46 @@ const WelcomeBonusActivated = ({ open = false, onClose }) => {
 
             <Box className="title-text-box">
               <Typography variant="h6" className="title-text">
-                Welcome Bonus Activated
+                {t('welcomeBonusActivated')}
               </Typography>
               <Typography variant="body1" className="para-text">
-                Your deposit and bonus are now combined into your Bonus Balance
+                {t('welcomeBonusActivatedDesc')}.
               </Typography>
             </Box>
 
             <Typography variant="body1" className="info-text">
               <InfoIcon />
-              Your funds are locked under bonus conditions, You must complete wagering before withdrawing
+              {t('welcomeBonusActivatedInfo')}
             </Typography>
 
             <Box className="list-text-wrap">
               <Box className="list-text-box">
                 <Typography component="span" className="label-text">
-                  Wagering Required:
+                  {t('wageringRequired')}
                 </Typography>
                 <Typography component="span" className="detail-text">
-                  $2,000
+                  {formatCurrencyComma(amountToWager)}
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography variant="body1" className="info-text">
                   <InfoIcon />
-                  You will see your progress after you start playing.
+                  {t('progressInfo')}
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography variant="body1" className="info-text">
                   <InfoIcon />
-                  Your funds are locked under bonus conditions.
+                  {t('fundsLockedInfo')}
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography variant="body1" className="info-text">
                   <InfoIcon />
-                  You must complete wagering before withdrawing.
+                  {t('wageringBeforeWithdrawingInfo')}
                 </Typography>
               </Box>
             </Box>
@@ -87,18 +102,23 @@ const WelcomeBonusActivated = ({ open = false, onClose }) => {
             {/* <TermsAndConditionsSection termsData={terms} noMargin /> */}
             <Box className="key-rules-box">
               <Typography component="span" className="label-text">
-                Key Rules
+                {t('keyRules')}
               </Typography>
               <Box className="key-rules-content">
                 <Box className="keyrules-items-wrap">
                   <Typography variant="body1" className="key-rules-items">
                     <MaxBetIcons />
-                    Max bet: $5
+                    {/* {t('maxBetInfo', { amount: formatCurrencyComma(maxBet) })} */}
+                    <Trans
+                      i18nKey="maxBetInfo"
+                      values={{ amount: formatCurrencyComma(maxBet) }}
+                      components={{ strong: <strong /> }}
+                    />
                   </Typography>
 
                   <Typography variant="body1" className="key-rules-items">
                     <CalendorIcons />
-                    Expires in 7 days
+                    <Trans i18nKey="expiresInInfo" values={{ days: expiryDate }} components={{ strong: <strong /> }} />
                   </Typography>
                 </Box>
 
@@ -106,9 +126,13 @@ const WelcomeBonusActivated = ({ open = false, onClose }) => {
                   <GoldCoinsIcons />
                   <Typography className="total-bal-title">
                     <span className="total-title">
-                      Total Balance: <strong> $2,000</strong>
+                      <Trans
+                        i18nKey="totalBalanceInfo"
+                        values={{ amount: formatCurrencyComma(totalAmount) }}
+                        components={{ strong: <strong /> }}
+                      />
                     </span>
-                    <span className="regent-text">Your Initial deposit + Bonus</span>
+                    <span className="regent-text">{t('initialDepositBonusInfo')}</span>
                   </Typography>
                 </Box>
               </Box>
@@ -116,7 +140,7 @@ const WelcomeBonusActivated = ({ open = false, onClose }) => {
 
             <Box className="btn-box">
               <CustomButton fullWidth buttonType="primary">
-                Start Playing
+                {t('startPlaying')}
               </CustomButton>
             </Box>
             <Box className="bottom-text-box">
