@@ -287,7 +287,8 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           openSuccessToaster({ message: data?.message?.[i18next.language] });
           dispatch(updateRecentBetsFromMts(data));
         } else {
-          openErrorToaster({ message: data?.message?.[i18next.language] });
+          setOpenRefundedModal(true);
+          // openErrorToaster({ message: data?.message?.[i18next.language] });
           dispatch(removeNewBetBtWS(data));
         }
       });
@@ -311,7 +312,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
           {isLoggedIn ? (
             <>
-              <HeaderWalletSection onDepositClick={handleOpenDepositModal} handleRefundClick={handleOpenRefundedModal} />
+              <HeaderWalletSection
+                onDepositClick={handleOpenDepositModal}
+                handleRefundClick={handleOpenRefundedModal}
+              />
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
           ) : (
