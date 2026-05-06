@@ -305,15 +305,10 @@ const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
         </Box>
       )}
 
-      {!isMobileScreen && (<>
+      {!isMobileScreen && (
         <CustomButton buttonType="primary" onClick={onDepositClick}>
           {t('wallet')}
         </CustomButton>
-
-        <CustomButton buttonType="primary" onClick={handleRefundClick}>
-          {t('refunded modal')}
-        </CustomButton>
-      </>
       )}
     </Box>
   );
