@@ -1147,6 +1147,11 @@ const pt = {
   SendVerificationEmail: 'Enviar Email de Verificação',
   Profile: 'Perfil',
   ProfileComplete: 'Perfil Completo',
+
+  // Refunded Bet Modal
+  betRefundedTitle: 'Aposta reembolsada',
+  betRefundedMessage: 'Sua aposta não pôde ser realizada. O valor foi <br/> reembolsado. Tente novamente.',
+  betRefundedInfo: 'O reembolso foi iniciado e será creditado em breve.',
 };
 
 export default pt;

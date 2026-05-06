@@ -1,6 +1,7 @@
 import React from 'react';
 import { Typography, Box } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
+import { useTranslation, Trans } from 'react-i18next';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import { RefundedModalWrapper } from '../style';
@@ -9,58 +10,58 @@ import InfoIcon from '../../../../assets/icons/Info';
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
 const RefundedModal = ({ open = false, onClose }) => {
-    // const { t } = useTranslation();
-    // const [expanded, setExpanded] = useState(false);
+  const { t } = useTranslation();
+  // const [expanded, setExpanded] = useState(false);
 
-    // const handleChange = (panel) => (event, isExpanded) => {
-    //     setExpanded(isExpanded ? panel : false);
-    // };
+  // const handleChange = (panel) => (event, isExpanded) => {
+  //     setExpanded(isExpanded ? panel : false);
+  // };
 
-    return (
-        <CustomModalDialog
-            open={open}
-            onClose={onClose}
-            fullWidth
-            maxWidth="sm"
-            dialogTitleContent={
-                <Box className="brand-logo-box">
-                    <img src={BrandLogo} alt="Brand Logo" />
-                </Box>
-            }
-            customModalDialog="RefundedModalDialog"
-        >
-            <RefundedModalWrapper>
-                <Box className="refunded-modal-wrap">
-                    <Box className="refunded-modal-box">
-                        <Box className="refunded-modal-banner-wrap">
-                            <Box className="banner-box">
-                                <img src={`${imgPath}refunded-img.webp`} alt="Icon" />
-                            </Box>
-                        </Box>
-                        <Box className="refunded-modal-content">
-                            <Box className="title-text-box">
-                                <Typography variant="h6" className="title-text">
-                                    Bet Refunded
-                                </Typography>
-                            </Box>
+  return (
+    <CustomModalDialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      dialogTitleContent={
+        <Box className="brand-logo-box">
+          <img src={BrandLogo} alt="Brand Logo" />
+        </Box>
+      }
+      customModalDialog="RefundedModalDialog"
+    >
+      <RefundedModalWrapper>
+        <Box className="refunded-modal-wrap">
+          <Box className="refunded-modal-box">
+            <Box className="refunded-modal-banner-wrap">
+              <Box className="banner-box">
+                <img src={`${imgPath}refunded-img.webp`} alt="Icon" />
+              </Box>
+            </Box>
+            <Box className="refunded-modal-content">
+              <Box className="title-text-box">
+                <Typography variant="h6" className="title-text">
+                  {t('betRefundedTitle')}
+                </Typography>
+              </Box>
 
-                            <Typography variant="body1" className="info-text">
-                                Your bet could not be placed. The amount has been <br /> refunded. Please try again.
-                            </Typography>
+              <Typography variant="body1" className="info-text">
+                <Trans i18nKey="betRefundedMessage" components={{ br: <br /> }} />
+              </Typography>
 
-                            <Box className="btn-box">
-                                <CustomButton
-                                    fullWidth
-                                    buttonType="primary"
-                                >Refunded
-                                </CustomButton>
-                            </Box>
-                            <Box className="list-text-box">
-                                <Typography variant="body1" className="info-text">
-                                    <InfoIcon />Refund has been initiated and will be credited shortly.
-                                </Typography>
-                            </Box></Box>
-                        {/* <Box className="list-text-wrap">
+              <Box className="btn-box">
+                <CustomButton fullWidth buttonType="primary">
+                  {t('refunded')}
+                </CustomButton>
+              </Box>
+              <Box className="list-text-box">
+                <Typography variant="body1" className="info-text">
+                  <InfoIcon />
+                  {t('betRefundedInfo')}
+                </Typography>
+              </Box>
+            </Box>
+            {/* <Box className="list-text-wrap">
                             <Box className="list-text-box">
                                 <Typography component="span" className="label-text">
                                     Free Spins Available
@@ -98,7 +99,7 @@ const RefundedModal = ({ open = false, onClose }) => {
 
                         </Box> */}
 
-                        {/* <Typography className='bonus-balance-para'>
+            {/* <Typography className='bonus-balance-para'>
                             Your deposit and bonus are now combined into your Bonus Balance
                         </Typography>
 
@@ -129,8 +130,8 @@ const RefundedModal = ({ open = false, onClose }) => {
                             />
                         </Box> */}
 
-                        {/* <TermsAndConditionsSection termsData={terms} noMargin /> */}
-                        {/* <Box className="key-rules-box">
+            {/* <TermsAndConditionsSection termsData={terms} noMargin /> */}
+            {/* <Box className="key-rules-box">
                             <Typography component="span" className="label-text">Key Rules</Typography>
                             <Box className='key-rules-content'>
                                 <Box className='keyrules-items-wrap'>
@@ -152,16 +153,16 @@ const RefundedModal = ({ open = false, onClose }) => {
                             </Box>
                         </Box> */}
 
-                        {/* <Box className="bottom-text-box">
+            {/* <Box className="bottom-text-box">
                             <div className="link-text" >
                                 {t('termsAndConditions')}
                             </div>
                         </Box> */}
-                    </Box>
-                </Box>
-            </RefundedModalWrapper>
-        </CustomModalDialog >
-    );
+          </Box>
+        </Box>
+      </RefundedModalWrapper>
+    </CustomModalDialog>
+  );
 };
 
 export default RefundedModal;

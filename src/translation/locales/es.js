@@ -1359,6 +1359,12 @@ const es = {
   promoCode: 'Código promocional',
   spins: 'Giros',
 
+  // Refunded Bet Modal
+  betRefundedTitle: 'Apuesta reembolsada',
+  betRefundedMessage:
+    'Tu apuesta no pudo realizarse. El importe ha sido <br/> reembolsado. Por favor, inténtalo de nuevo.',
+  betRefundedInfo: 'El reembolso se ha iniciado y se acreditará en breve.',
+
   // Race Banner
   weeklyRaceDescription:
     'Las carreras son competiciones de clasificación de 24 horas basadas en tus apuestas totales. Cuanto más juegues, más alto será tu puesto. Las clasificaciones se reinician todos los lunes a las 00:00 UTC y los mejores jugadores ganan premios.',
