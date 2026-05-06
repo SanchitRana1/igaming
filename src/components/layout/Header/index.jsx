@@ -282,7 +282,8 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
         if (data.mtsStatus === 'accepted') {
           openSuccessToaster({ message: data?.message?.[i18next.language] });
         } else {
-          openErrorToaster({ message: data?.message?.[i18next.language] });
+          setOpenRefundedModal(true);
+          // openErrorToaster({ message: data?.message?.[i18next.language] });
           dispatch(removeNewBetBtWS(data));
         }
       });

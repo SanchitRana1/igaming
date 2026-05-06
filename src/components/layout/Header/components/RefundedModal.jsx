@@ -1,6 +1,7 @@
 import React from 'react';
 import { Typography, Box } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
+import { useTranslation, Trans } from 'react-i18next';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import { RefundedModalWrapper } from '../style';
@@ -9,7 +10,7 @@ import InfoIcon from '../../../../assets/icons/Info';
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
 const RefundedModal = ({ open = false, onClose }) => {
-  // const { t } = useTranslation();
+  const { t } = useTranslation();
   // const [expanded, setExpanded] = useState(false);
 
   // const handleChange = (panel) => (event, isExpanded) => {
@@ -40,23 +41,23 @@ const RefundedModal = ({ open = false, onClose }) => {
             <Box className="refunded-modal-content">
               <Box className="title-text-box">
                 <Typography variant="h6" className="title-text">
-                  Bet Refunded
+                  {t('betRefundedTitle')}
                 </Typography>
               </Box>
 
               <Typography variant="body1" className="info-text">
-                Your bet could not be placed. The amount has been <br /> refunded. Please try again.
+                <Trans i18nKey="betRefundedMessage" components={{ br: <br /> }} />
               </Typography>
 
               <Box className="btn-box">
                 <CustomButton fullWidth buttonType="primary">
-                  Refunded
+                  {t('refunded')}
                 </CustomButton>
               </Box>
               <Box className="list-text-box">
                 <Typography variant="body1" className="info-text">
                   <InfoIcon />
-                  Refund has been initiated and will be credited shortly.
+                  {t('betRefundedInfo')}
                 </Typography>
               </Box>
             </Box>
