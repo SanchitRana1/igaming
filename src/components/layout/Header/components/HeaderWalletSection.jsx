@@ -14,7 +14,7 @@ import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
 
-const HeaderWalletSection = ({ onDepositClick }) => {
+const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { provider } = useParams();
@@ -304,10 +304,15 @@ const HeaderWalletSection = ({ onDepositClick }) => {
         </Box>
       )}
 
-      {!isMobileScreen && (
+      {!isMobileScreen && (<>
         <CustomButton buttonType="primary" onClick={onDepositClick}>
           {t('wallet')}
         </CustomButton>
+
+        <CustomButton buttonType="primary" onClick={handleRefundClick}>
+          {t('refunded modal')}
+        </CustomButton>
+      </>
       )}
     </Box>
   );
