@@ -745,6 +745,11 @@ const pl = {
 
   // Bet Slip
   betSlip: 'Kupon',
+  betSlipSettingsTitle: 'Ustawienia kuponu',
+  oddsChangeSettings: 'Ustawienia zmian kursów',
+  acceptAllOddsChanges: 'Akceptuj wszystkie zmiany kursów',
+  acceptHigherOddsOnly: 'Akceptuj tylko wyższe kursy',
+  noOddsChangeAccepted: 'Nie akceptuj zmian kursów',
   emptyBetSlipText: 'Kupon jest pusty, zacznij obstawiać teraz!',
   betPlacedByUser: 'Ten zakład został postawiony przez {{userName}} w dniu {{date}} o godzinie {{time}}.',
   noFavorites: 'Nie masz jeszcze ulubionych gier.',
