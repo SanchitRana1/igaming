@@ -737,6 +737,11 @@ const pt = {
 
   // Bet Slip
   betSlip: 'Cupom de Apostas',
+  betSlipSettingsTitle: 'Configurações do cupom',
+  oddsChangeSettings: 'Configurações de mudança de odds',
+  acceptAllOddsChanges: 'Aceitar todas as mudanças de odds',
+  acceptHigherOddsOnly: 'Aceitar apenas odds maiores',
+  noOddsChangeAccepted: 'Não aceitar mudanças de odds',
   emptyBetSlipText: 'Cupom de Apostas Vazio. Comece a Apostar Agora!',
   betPlacedByUser: 'Esta aposta foi feita por {{userName}} em {{date}} às {{time}}.',
   noFavorites: 'Você ainda não tem jogos favoritos.',

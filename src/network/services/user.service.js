@@ -102,3 +102,19 @@ export const fetchFiatCurrencyDataService = (list) =>
       cache: true,
     },
   });
+
+export const getBetslipSettingService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/user/betslip-setting', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
+
+export const updateBetslipSettingService = (data) =>
+  axiosInstanceService(METHOD_TYPES.post, '/user/betslip-setting', data, {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
