@@ -40,6 +40,11 @@ const CombineModal = ({ open, setOpen, data }) => {
     setOpen(false);
   };
 
+  const onClickPlayNow = () => {
+    navigate('/casino');
+    setOpen(false);
+  };
+
   return (
     <CustomModalDialog
       open={open}
@@ -191,7 +196,7 @@ const CombineModal = ({ open, setOpen, data }) => {
                         </Box> */}
 
             <Box className="btn-box">
-              <CustomButton fullWidth buttonType="primary">
+              <CustomButton fullWidth buttonType="primary" onClick={onClickPlayNow}>
                 Start Playing
               </CustomButton>
             </Box>
