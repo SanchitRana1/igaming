@@ -1,5 +1,6 @@
 import React from 'react';
 import { Typography, Box } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import { useDispatch } from 'react-redux';
@@ -19,6 +20,7 @@ const imgPath = '/assets/images/stock-images/';
 const WelcomeBonusActivated = ({ open, setOpen, data }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { maxBet, amountToWager, totalAmount, expireDate } = data?.payload || {};
   const expiryDate = getDaysLeft(expireDate);
 
@@ -31,6 +33,12 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
     );
     setOpen(false);
   };
+
+  const onclickPlayNow = () => {
+    navigate('/casino');
+    setOpen(false);
+  };
+
   return (
     <CustomModalDialog
       open={open}
@@ -139,7 +147,7 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
             </Box>
 
             <Box className="btn-box">
-              <CustomButton fullWidth buttonType="primary">
+              <CustomButton fullWidth buttonType="primary" onClick={onclickPlayNow}>
                 {t('startPlaying')}
               </CustomButton>
             </Box>
