@@ -34,6 +34,7 @@ const Settings = () => {
   }, [oddsChangeSetting]);
 
   const handleClose = () => {
+    setSelectedValue(oddsChangeSetting || 'none');
     dispatch(toggleBetslipSettings());
   };
 
