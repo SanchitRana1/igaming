@@ -1353,6 +1353,11 @@ const en = {
   promoCode: 'Promocode',
   spins: 'Spins',
 
+  // Refunded Bet Modal
+  betRefundedTitle: 'Bet Refunded',
+  betRefundedMessage: 'Your bet could not be placed. The amount has been <br/> refunded. Please try again.',
+  betRefundedInfo: 'Refund has been initiated and will be credited shortly.',
+
   // Race Banner
   weeklyRaceDescription:
     'Races are 24-hour leaderboard competitions based on your total wagers. The more you play, the higher you rank. Leaderboards reset Every Monday at 00:00 UTC, and top players win prizes.',

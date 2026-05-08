@@ -19,6 +19,7 @@ import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './components/HeaderWalletSection';
 import HeaderProfileSection from './components/HeaderProfileSection';
 import AuthModel from './components/AuthModel';
+import RefundedModal from './components/RefundedModal';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './components/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -65,6 +66,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const [openDepositModal, setOpenDepositModal] = useState(false);
   const handleOpenDepositModal = () => setOpenDepositModal(true);
   const handleCloseDepositModal = () => setOpenDepositModal(false);
+
+  const [openRefundedModal, setOpenRefundedModal] = useState(false);
+  const handleOpenRefundedModal = () => setOpenRefundedModal(true);
+  const handleCloseRefundedModal = () => setOpenRefundedModal(false);
 
   const handleBrandLogoClick = useCallback(
     (event) => {
@@ -282,7 +287,8 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           openSuccessToaster({ message: data?.message?.[i18next.language] });
           dispatch(updateRecentBetsFromMts(data));
         } else {
-          openErrorToaster({ message: data?.message?.[i18next.language] });
+          setOpenRefundedModal(true);
+          // openErrorToaster({ message: data?.message?.[i18next.language] });
           dispatch(removeNewBetBtWS(data));
         }
       });
@@ -306,7 +312,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
           {isLoggedIn ? (
             <>
-              <HeaderWalletSection onDepositClick={handleOpenDepositModal} />
+              <HeaderWalletSection
+                onDepositClick={handleOpenDepositModal}
+                handleRefundClick={handleOpenRefundedModal}
+              />
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
           ) : (
@@ -327,6 +336,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       )}
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
+      <RefundedModal open={openRefundedModal} onClose={handleCloseRefundedModal} />
     </>
   );
 };
