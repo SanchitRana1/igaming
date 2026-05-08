@@ -1354,6 +1354,11 @@ const pl = {
   promoCode: 'Kod promocyjny',
   spins: 'kręci się',
 
+  // Refunded Bet Modal
+  betRefundedTitle: 'Zakład zwrócony',
+  betRefundedMessage: 'Nie udało się postawić zakładu. Kwota została <br/> zwrócona. Spróbuj ponownie.',
+  betRefundedInfo: 'Zwrot został zainicjowany i wkrótce zostanie zaksięgowany.',
+
   // Race Banner
   weeklyRaceDescription:
     'Wyścigi to 24-godzinne konkursy rankingowe oparte na łącznej liczbie zakładów. Im więcej grasz, tym wyższa pozycja. Rankingi resetują się w każdy poniedziałek o 00:00 UTC, a najlepsi gracze wygrywają nagrody',
