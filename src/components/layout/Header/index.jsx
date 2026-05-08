@@ -20,6 +20,7 @@ import HeaderWalletSection from './components/HeaderWalletSection';
 import HeaderProfileSection from './components/HeaderProfileSection';
 import AuthModel from './components/AuthModel';
 import RefundedModal from './components/RefundedModal';
+import VipLevelUPModal from './components/VipLevelUPModal';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './components/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -70,6 +71,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const [openRefundedModal, setOpenRefundedModal] = useState(false);
   const handleOpenRefundedModal = () => setOpenRefundedModal(true);
   const handleCloseRefundedModal = () => setOpenRefundedModal(false);
+
+  const [openVipLevelUPModal, setOpenVipLevelUPModal] = useState(false);
+  const handleOpenVipLevelUPModal = () => setOpenVipLevelUPModal(true);
+  const handleCloseVipLevelUPModal = () => setOpenVipLevelUPModal(false);
 
   const handleBrandLogoClick = useCallback(
     (event) => {
@@ -315,6 +320,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
               <HeaderWalletSection
                 onDepositClick={handleOpenDepositModal}
                 handleRefundClick={handleOpenRefundedModal}
+                handleVipLevelUpClick={handleOpenVipLevelUPModal}
               />
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
@@ -337,6 +343,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
       <RefundedModal open={openRefundedModal} onClose={handleCloseRefundedModal} />
+      <VipLevelUPModal open={openVipLevelUPModal} onClose={handleCloseVipLevelUPModal} />
     </>
   );
 };
