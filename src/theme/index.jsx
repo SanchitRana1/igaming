@@ -217,10 +217,19 @@ const theme = createTheme({
     japaneseBlue: {
       main: 'rgba(29, 55, 98, 1)',
     },
-
-    gradient: {
-      sidebarBg: '',
+    perfectGray: {
+      main: 'rgba(162, 162, 162, 1)',
     },
+    snow: {
+      main: 'rgba(255, 255, 255, 1)',
+    },
+    camouflageBlue: {
+      main: 'rgba(40, 76, 132, 1)',
+    },
+
+    // gradient: {
+    //   sidebarBg: '',
+    // },
   },
   typography: {
     fontFamily: ['Figtree', 'Rubik'].join(','),
