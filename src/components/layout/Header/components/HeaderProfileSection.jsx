@@ -34,6 +34,7 @@ import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper
 import FreeBetModal from '../../FreeBetModal';
 import FreeSpinModal from '../../../Common_Sections/FreeSpinModal';
 import WelcomeBonusActivated from './WelcomeBonusActivated';
+import VipLevelUPModal from './VipLevelUPModal';
 import CombineModal from './CombineModal';
 // import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
@@ -78,6 +79,8 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   const [welcomeBonusNotificationData, setWelcomeBonusNotificationData] = useState(null);
   const [openCombineModal, setOpenCombineModal] = useState(false);
   const [combineNotificationData, setCombineNotificationData] = useState(null);
+  const [openVipLevelUpModal, setOpenVipLevelUpModal] = useState(false);
+  const [VipLevelUpNotificationData, setVipLevelUpNotificationData] = useState(null);
   const notiArray = useMemo(
     () => (notificationData?.data || []).map(normalizeNotification),
     [notificationData?.data, t]
@@ -162,6 +165,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
       WELCOME_BONUS_ACTIVATED: {
         setter: setOpenWelcomeBonus,
         dataSetter: setWelcomeBonusNotificationData,
+      },
+      USER_RANKED_UP: {
+        setter: setOpenVipLevelUpModal,
+        dataSetter: setVipLevelUpNotificationData,
       },
       // WELCOME_FREESPIN_ACTIVATED: {
       //   setter: setOpenCombineModal,
@@ -341,6 +348,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         setOpen={setOpenCombineModal}
         data={combineNotificationData}
         setData={setCombineNotificationData}
+      />
+      <VipLevelUPModal
+        open={openVipLevelUpModal}
+        setOpen={setOpenVipLevelUpModal}
+        data={VipLevelUpNotificationData}
+        setData={setVipLevelUpNotificationData}
       />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}

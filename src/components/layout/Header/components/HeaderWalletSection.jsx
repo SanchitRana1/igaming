@@ -15,7 +15,7 @@ import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
 
 // eslint-disable-next-line no-unused-vars
-const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
+const HeaderWalletSection = ({ onDepositClick, handleRefundClick, handleVipLevelUpClick }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { provider } = useParams();

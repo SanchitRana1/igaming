@@ -73,7 +73,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
   // SECONDARY BUTTON START
   '&.secondary-btn': {
     '--secondary-btn-text': `${theme.palette.oxfordBlue.main} !important`,
-    backgroundColor: `${theme.palette.secondary.main} !important`,
+    backgroundColor: `${theme.palette.freshMint.main} !important`,
     color: 'var(--secondary-btn-text) !important',
 
     svg: {
@@ -81,7 +81,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
 
     '&:hover': {
-      backgroundColor: `${theme.palette.secondary.dark} !important`,
+      backgroundColor: `${theme.palette.freshMint.main} !important`,
     },
   },
 

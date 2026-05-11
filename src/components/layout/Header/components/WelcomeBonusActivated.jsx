@@ -35,6 +35,12 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
   };
 
   const onclickPlayNow = () => {
+    dispatch(
+      getUpdateNotificationStart({
+        notificationId: data?.id,
+        isRead: true,
+      })
+    );
     navigate('/casino');
     setOpen(false);
   };
