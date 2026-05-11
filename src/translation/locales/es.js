@@ -1397,6 +1397,12 @@ const es = {
   combineModalSubtitle: 'Tiradas Gratis y Bono Activados',
   combineModalInfo: 'Disfruta de tus tiradas gratis y bono-comienza a jugar ahora.',
   eligibilityForFreeSpins: 'Elegibilidad para tiradas gratis',
+  // VIP Level Up Modal
+  levelUp: '¡Subiste de Nivel!',
+  newVipTierMessage: 'Has alcanzado un nuevo Nivel VIP',
+  tierUpBonusMessage: 'Acabas de recibir un Bono por Subir de Nivel de',
+  keepPlaying: 'Seguir Jugando',
+  viewVipRewards: 'Ver Recompensas VIP',
 };
 
 export default es;
