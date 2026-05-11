@@ -1391,6 +1391,12 @@ const pl = {
   combineModalSubtitle: 'Darmowe Spiny i Bonus Aktywowane',
   combineModalInfo: 'Ciesz się darmowymi spinami i bonusem - zacznij grać teraz.',
   eligibilityForFreeSpins: 'Kwalifikowalność do darmowych spinów',
+  // VIP Level Up Modal
+  levelUp: 'Awans Poziomu!',
+  newVipTierMessage: 'Osiągnąłeś nowy Poziom VIP',
+  tierUpBonusMessage: 'Właśnie otrzymałeś Bonus za Awans Poziomu w wysokości',
+  keepPlaying: 'Kontynuuj Grę',
+  viewVipRewards: 'Zobacz Nagrody VIP',
 };
 
 export default pl;
