@@ -163,10 +163,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         setter: setOpenWelcomeBonus,
         dataSetter: setWelcomeBonusNotificationData,
       },
-      // WELCOME_FREESPIN_ACTIVATED: {
-      //   setter: setOpenCombineModal,
-      //   dataSetter: setCombineNotificationData,
-      // },
+      WELCOME_FREESPIN_ACTIVATED: {
+        setter: setOpenCombineModal,
+        dataSetter: setCombineNotificationData,
+      },
     };
 
     Object.entries(BONUS_CONFIG).forEach(([type, config]) => {
