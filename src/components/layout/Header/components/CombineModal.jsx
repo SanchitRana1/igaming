@@ -9,8 +9,10 @@ import CustomAccordion from '../../../Common_UI/CustomAccordion/CustomAccordion'
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import CustomGameCard from '../../../Common_UI/CustomGameCard';
 import GoldCoinsIcons from '../../../../assets/icons/GoldCoinsIcons';
+import InfoIcon from '../../../../assets/icons/Info';
 import { CombineModalWrapper } from '../style';
 import { getUpdateNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
+import { formatCurrencyComma, getDaysLeft } from '../../../../helpers/helper';
 
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
@@ -20,6 +22,8 @@ const CombineModal = ({ open, setOpen, data }) => {
   const navigate = useNavigate();
   const [expanded, setExpanded] = useState(false);
   const { payload } = data || {};
+  const { amountToWager, maxBet, expireDate, totalAmount, totalSpins } = payload || {};
+  const expiryDate = getDaysLeft(expireDate);
 
   const onClickGame = (game) => {
     navigate(`/casino/play-game/${game?.aggregatorName}/${game?.gameSubCategoryId}/${game?.gameId}`);
@@ -69,64 +73,66 @@ const CombineModal = ({ open, setOpen, data }) => {
 
             <Box className="title-text-box">
               <Typography variant="h6" className="title-text">
-                Congratulations!
+                {t('combineModalTitle')}
               </Typography>
               <Typography variant="body1" className="para-text">
-                Free Spins & Bonus Activated
+                {t('combineModalSubtitle')}
               </Typography>
             </Box>
 
             <Typography variant="body1" className="info-text">
-              Enjoy your free spins and bonus-start playing now.
+              {t('combineModalInfo')}
             </Typography>
 
             <Box className="list-text-wrap">
               <Box className="list-text-box">
                 <Typography component="span" className="label-text">
-                  Free Spins Available
+                  {t('freeSpinsAvailableLabel')}
                 </Typography>
                 <Typography component="span" className="detail-text">
-                  20 Spins
+                  {totalSpins || 0} {t('spins')}
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography component="span" className="label-text">
-                  Key Rules
+                  {t('keyRules')}
                 </Typography>
                 <Typography component="span" className="detail-text">
                   <Typography component="span" className="max-bet-text">
-                    Max bet: <strong> $5</strong>
+                    <Trans
+                      i18nKey="maxBetInfo"
+                      values={{ amount: formatCurrencyComma(maxBet) }}
+                      components={{ strong: <strong /> }}
+                    />
                   </Typography>
-                  Expires in <strong> 7 days</strong>
+                  <Trans i18nKey="expiresInInfo" values={{ days: expiryDate }} components={{ strong: <strong /> }} />
                 </Typography>
               </Box>
 
               <Box className="list-text-box">
                 <Typography component="span" className="label-text">
-                  Total Balance
+                  {t('TotalBalance')}
                 </Typography>
                 <Typography component="span" className="detail-text">
                   <Typography component="span" className="amount-wrappers">
-                    <GoldCoinsIcons /> <strong>$2,000</strong>
+                    <GoldCoinsIcons /> <strong>{formatCurrencyComma(totalAmount)}</strong>
                   </Typography>
                   <Typography component="span" className="d-block">
-                    Initial deposit + Bonus
+                    {t('initialDepositBonusInfo')}
                   </Typography>
                 </Typography>
               </Box>
             </Box>
 
-            <Typography className="bonus-balance-para">
-              Your deposit and bonus are now combined into your Bonus Balance
-            </Typography>
+            <Typography className="bonus-balance-para">{t('welcomeBonusActivatedDesc')}</Typography>
 
             <Box className="combine-modal-accordion">
               <CustomAccordion
                 panelId="panel1"
                 expanded={expanded === 'panel1'}
                 onChange={handleChange('panel1')}
-                titleText="Eligibility for free spins"
+                titleText={t('eligibilityForFreeSpins')}
                 accordionContent={
                   <Box className="banner-wrap">
                     <Typography variant="h6" className="banner-text">
@@ -143,11 +149,11 @@ const CombineModal = ({ open, setOpen, data }) => {
                         onGamePlayRedirect={onClickGame}
                         game={payload?.gameDetails}
                         gameImgSrc={
-                          // payload?.gameDetails?.thumbnailUrl?.s1 ||
-                          // payload?.gameDetails?.thumbnailUrl?.s2 ||
-                          // payload?.gameDetails?.thumbnailUrl?.s3 ||
-                          // payload?.gameDetails?.thumbnailUrl?.s4 ||
-                          // payload?.gameDetails?.thumbnailUrl ||
+                          payload?.gameDetails?.thumbnailUrl?.s1 ||
+                          payload?.gameDetails?.thumbnailUrl?.s2 ||
+                          payload?.gameDetails?.thumbnailUrl?.s3 ||
+                          payload?.gameDetails?.thumbnailUrl?.s4 ||
+                          payload?.gameDetails?.thumbnailUrl ||
                           `${imgPath}default-game-img.webp`
                         }
                       />
@@ -162,13 +168,44 @@ const CombineModal = ({ open, setOpen, data }) => {
                 onChange={handleChange('panel2')}
                 titleText={
                   <>
-                    Wagering
-                    <Typography component="span" className="chip-label">
-                      Required
-                    </Typography>
+                    {t('wageringRequired')}
+                    {/* <Typography component="span" className="chip-label">
+                    </Typography> */}
                   </>
                 }
-                accordionContent={<div>Custom JSX Content</div>}
+                accordionContent={
+                  <Box className="wagering-list-text-wrap">
+                    <Box className="list-text-box">
+                      <Typography component="span" className="label-text">
+                        {t('wageringRequired')}
+                      </Typography>
+                      <Typography component="span" className="detail-text">
+                        {formatCurrencyComma(amountToWager)}
+                      </Typography>
+                    </Box>
+
+                    <Box className="list-text-box">
+                      <Typography variant="body1" className="info-text">
+                        <InfoIcon />
+                        {t('progressInfo')}
+                      </Typography>
+                    </Box>
+
+                    <Box className="list-text-box">
+                      <Typography variant="body1" className="info-text">
+                        <InfoIcon />
+                        {t('fundsLockedInfo')}
+                      </Typography>
+                    </Box>
+
+                    <Box className="list-text-box">
+                      <Typography variant="body1" className="info-text">
+                        <InfoIcon />
+                        {t('wageringBeforeWithdrawingInfo')}
+                      </Typography>
+                    </Box>
+                  </Box>
+                }
               />
             </Box>
 
@@ -197,7 +234,7 @@ const CombineModal = ({ open, setOpen, data }) => {
 
             <Box className="btn-box">
               <CustomButton fullWidth buttonType="primary" onClick={onClickPlayNow}>
-                Start Playing
+                {t('startPlaying')}
               </CustomButton>
             </Box>
             <Box className="bottom-text-box">
