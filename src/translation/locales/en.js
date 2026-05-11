@@ -1390,6 +1390,12 @@ const en = {
   combineModalSubtitle: 'Free Spins & Bonus Activated',
   combineModalInfo: 'Enjoy your free spins and bonus-start playing now.',
   eligibilityForFreeSpins: 'Eligibility for free spins',
+  // VIP Level Up Modal
+  levelUp: 'Level Up!',
+  newVipTierMessage: 'You’ve reached a new VIP Tier',
+  tierUpBonusMessage: 'You just received a Tier Up Bonus of',
+  keepPlaying: 'Keep Playing',
+  viewVipRewards: 'View VIP Rewards',
 };
 
 export default en;
