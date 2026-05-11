@@ -1,4 +1,6 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import { Typography, Box } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
@@ -7,40 +9,58 @@ import { VipLevelUPModalWrapper } from '../style';
 import RankingProgressCardWrapper from '../../../Common_UI/RankingProgressCard/style';
 import CustomSkeleton from '../../../Common_UI/CustomSkeleton';
 import CustomLinearProgress from '../../../Common_UI/CustomLinearProgress';
+import { getUpdateNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
 
 const imgPath = '/assets/images/stock-images/';
-const VipLevelUPModal = ({ open = false, onClose }) => {
+const VipLevelUPModal = ({ open = false, setOpen, data }) => {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    
     const vipUserLoading = false;
+    const vipUser = data?.payload;
 
-    const vipUser = {
-        userName: "Akhilesh",
-        progress: 72.5,
-        totalWagerAmount: 7250,
+    const minWagerAmount = (Number(vipUser?.nextVipTier?.minWagerAmount) || 0).toFixed(2);
+    const totalWagerAmount = (Number(vipUser?.totalWagerAmount) || 0).toFixed(2);
+    const formattedProgress = Number(vipUser?.progress || 0) > 100 ? '100.00' : Number(vipUser?.progress || 0).toFixed(2);
+    
+    const handlePlayNowClick = () => {
+        dispatch(
+          getUpdateNotificationStart({
+                notificationId: data?.id,
+                isRead: true,
+          })
+        );
+        navigate('/casino');
+        setOpen(false);
+    }
 
-        currentVipTier: {
-            name: "Gold III",
-            Vip: {
-                imageUrl: "/assets/images/gold-rank.png",
-            },
-        },
+    const handleViewVipClick = () => {
+        dispatch(
+          getUpdateNotificationStart({
+                notificationId: data?.id,
+                isRead: true,
+          })
+        );
+        navigate('/vip');
+        setOpen(false);
+    }
 
-        nextVipTier: {
-            name: "Platinum I",
-            minWagerAmount: 10000,
-            Vip: {
-                imageUrl: "/assets/images/platinum-rank.png",
-            },
-        },
-    };
-    const formattedProgress =
-        Number(vipUser?.progress) > 100
-            ? '100.00'
-            : Number(vipUser?.progress).toFixed(2);
+    const onHandleClose = () => {
+        dispatch(
+          getUpdateNotificationStart({
+                notificationId: data?.id,
+                isRead: true,
+          })
+        );
+        setOpen(false)
+    }
+
+    console.log(data)
 
     return (
         <CustomModalDialog
             open={open}
-            onClose={onClose}
+            onClose={onHandleClose}
             fullWidth
             maxWidth="sm"
             dialogTitleContent={
@@ -68,9 +88,9 @@ const VipLevelUPModal = ({ open = false, onClose }) => {
                                     className="vip-levelup-banner-box"
                                     sx={{ backgroundImage: `url(${imgPath}vip-levelup-bg.webp)` }}
                                 >
-                                    <Typography className='vip-reward-title'>Your journey just got more <span className='rewarding-text'> rewarding</span></Typography>
-                                    <img src={`${imgPath}rewarding-ims.webp`} alt="Reward" />
-                                    <Typography variant='h5' className='vip-reward-status-title'>Gold III</Typography>
+                                    <Typography className='vip-reward-title'> You just received a Tier Up Bonus of <span className='rewarding-text'> ${vipUser?.amount || "0.00" } </span></Typography>
+                                    <img src={vipUser?.currentVipTier?.Vip?.imageUrl} alt="Reward" />
+                                    <Typography variant='h5' className='vip-reward-status-title'>{ vipUser?.currentVipTier?.name }</Typography>
                                 </Box>
                             </Box>
                             <RankingProgressCardWrapper className="ranking-progress-card-wrapper">
@@ -94,12 +114,12 @@ const VipLevelUPModal = ({ open = false, onClose }) => {
                                         <Box className="body-box">
                                             <Box className="progress-text-box">
                                                 <Typography component="span" className="wagered-text">
-                                                    $3,250
+                                                    { totalWagerAmount }
 
                                                     {' / '}
 
                                                     <Typography component="span">
-                                                        $5,000
+                                                       { minWagerAmount }
                                                     </Typography>
 
                                                     <Typography component="div" className="chip-text">
@@ -117,8 +137,8 @@ const VipLevelUPModal = ({ open = false, onClose }) => {
                                             <Box className="ranking-text-box">
                                                 <Typography component="span" className="text">
                                                     <img
-                                                        src={`${imgPath}gold-start.webp`}
-                                                        alt="Gold"
+                                                        src={vipUser?.currentVipTier?.Vip?.imageUrl}
+                                                        alt="Current VIP Tier"
                                                     />
 
                                                     {vipUser?.currentVipTier?.name}
@@ -126,8 +146,8 @@ const VipLevelUPModal = ({ open = false, onClose }) => {
 
                                                 <Typography component="span" className="ranking-text">
                                                     <img
-                                                        src={`${imgPath}Platinum-star.webp`}
-                                                        alt="Platinum"
+                                                        src={vipUser?.nextVipTier?.Vip?.imageUrl}
+                                                        alt="Next VIP Tier"
                                                     />
 
                                                     {vipUser?.nextVipTier?.name}
@@ -142,12 +162,14 @@ const VipLevelUPModal = ({ open = false, onClose }) => {
                                 <CustomButton
                                     fullWidth
                                     buttonType="primary"
+                                    onClick={handlePlayNowClick}
                                 >Keep Playing
                                 </CustomButton>
 
                                 <CustomButton
                                     fullWidth
                                     buttonType="secondary"
+                                    onClick={handleViewVipClick}
                                 >View VIP Rewards
                                 </CustomButton>
                             </Box>
