@@ -41,6 +41,12 @@ const CombineModal = ({ open, setOpen, data }) => {
   };
 
   const onClickPlayNow = () => {
+    dispatch(
+      getUpdateNotificationStart({
+        notificationId: data?.id,
+        isRead: true,
+      })
+    );
     navigate('/casino');
     setOpen(false);
   };
@@ -145,7 +151,7 @@ const CombineModal = ({ open, setOpen, data }) => {
                         gameImgSrc={
                           // payload?.gameDetails?.thumbnailUrl?.s1 ||
                           // payload?.gameDetails?.thumbnailUrl?.s2 ||
-                          // payload?.gameDetails?.thumbnailUrl?.s3 ||
+        // import VipLevelUPModal from './components/VipLevelUPModal';                  // payload?.gameDetails?.thumbnailUrl?.s3 ||
                           // payload?.gameDetails?.thumbnailUrl?.s4 ||
                           // payload?.gameDetails?.thumbnailUrl ||
                           `${imgPath}default-game-img.webp`
