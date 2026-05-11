@@ -305,15 +305,10 @@ const HeaderWalletSection = ({ onDepositClick, handleRefundClick, handleVipLevel
         </Box>
       )}
 
-      {!isMobileScreen && (<>
+      {!isMobileScreen && (
         <CustomButton buttonType="primary" onClick={onDepositClick}>
           {t('wallet')}
         </CustomButton>
-
-        <CustomButton buttonType="primary" onClick={handleVipLevelUpClick}>
-          vip-levelup-popup
-        </CustomButton>
-      </>
       )}
     </Box>
   );
