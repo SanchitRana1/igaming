@@ -37,17 +37,17 @@ const useRaces = ({ type, t }) => {
     () =>
       isMobile
         ? [
-            { mapTo: 'rank', col: 'rank', alignment: 'left' },
-            { mapTo: 'user', col: 'user', alignment: 'left' },
-            { mapTo: 'wagered', col: 'wagered', alignment: 'left' },
-            { mapTo: 'reward', col: 'rewards', alignment: 'left' },
-          ]
+          { mapTo: 'rank', col: 'rank', alignment: 'left' },
+          { mapTo: 'user', col: 'user', alignment: 'left' },
+          { mapTo: 'wagered', col: 'wagered', alignment: 'left' },
+          { mapTo: 'reward', col: 'rewards', alignment: 'left' },
+        ]
         : [
-            { mapTo: 'rank', col: 'rank', alignment: 'left' },
-            { mapTo: 'user', col: 'user', alignment: 'left' },
-            { mapTo: 'wagered', col: 'wagered', alignment: 'left' },
-            { mapTo: 'reward', col: 'rewards', alignment: 'left' },
-          ],
+          { mapTo: 'rank', col: 'rank', alignment: 'left' },
+          { mapTo: 'user', col: 'user', alignment: 'left' },
+          { mapTo: 'wagered', col: 'wagered', alignment: 'left' },
+          { mapTo: 'reward', col: 'rewards', alignment: 'left' },
+        ],
     [isMobile]
   );
 
@@ -108,22 +108,44 @@ const useRaces = ({ type, t }) => {
                 </Box>
               );
             } else {
-              val = player?.userName || '';
+              val = player?.userName
+                ? player.userName.length > 4
+                  ? `${player.userName.slice(0, 4)}...`
+                  : player.userName
+                : '';
             }
             break;
           case 'wagered': {
             // const formatedAmount = betObj?.[el.mapTo] ?? 0;
             const truncateTo2 = (num) => Math.floor(num * 100) / 100;
             const truncatedValue = truncateTo2(Number(player?.totalXp || 0));
-            val = (
-              <Box display="flex" alignItems="center" gap={0.5}>
-                {/* <img src={currencyIcon} alt="currency" /> */}
-                <Typography component="span">
-                  {/* $ {formatCurrencyWithComma(Number(player?.totalXp).toFixed(2)) || '0.00'} */}${' '}
-                  {formatCurrencyWithComma(truncatedValue.toFixed(2)) || '0.00'}
-                </Typography>
-              </Box>
-            );
+            if (player?.rank > 10) {
+              val = (
+                <Box sx={{ display: 'inline-block' }}>
+                  <Typography
+                    component="span"
+                    style={{
+                      userSelect: 'none',
+                      cursor: 'not-allowed',
+                      fontStyle: 'italic',
+                      color: theme.palette.coolGrey.main,
+                    }}
+                  >
+                    Hidden
+                  </Typography>
+                </Box>
+              );
+            } else {
+              val = (
+                <Box display="flex" alignItems="center" gap={0.5}>
+                  {/* <img src={currencyIcon} alt="currency" /> */}
+                  <Typography component="span">
+                    {/* $ {formatCurrencyWithComma(Number(player?.totalXp).toFixed(2)) || '0.00'} */}${' '}
+                    {formatCurrencyWithComma(truncatedValue.toFixed(2)) || '0.00'}
+                  </Typography>
+                </Box>
+              );
+            }
             // val = player?.totalXp || '';
             break;
           }
@@ -132,7 +154,9 @@ const useRaces = ({ type, t }) => {
             const truncatedValue = truncateTo2(Number(player?.rewardAmount || 0));
             val = (
               <Box display="flex" alignItems="center" gap={0.5}>
-                <Typography component="span" style={{ color: '#72f238' }}>
+                <Typography component="span" style={{
+                  color: '#72f238', filter: 'drop-shadow(0 0 1px #72f238) drop-shadow(0 0 15px #72f23888)'
+                }}>
                   $ {formatCurrencyWithComma(truncatedValue.toFixed(2)) || '0.00'}
                 </Typography>
               </Box>
@@ -163,7 +187,7 @@ const useRaces = ({ type, t }) => {
                       el?.mapTo === 'user' ? player?.vipImageUrl : '/assets/images/svg-images/table-game-thumbanil.svg'
                     }
                     alt={el?.mapTo === 'user' ? 'Tier Image' : 'Game Thumbnail'}
-                    // style={{ width: '85%', height: '85%' }} // to be edited
+                  // style={{ width: '85%', height: '85%' }} // to be edited
                   />
                 )}
               </Box>
