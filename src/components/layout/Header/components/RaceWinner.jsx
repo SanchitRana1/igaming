@@ -1,5 +1,7 @@
 import React from 'react';
 import { Typography, Box } from '@mui/material';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 // import { useTranslation } from 'react-i18next';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
@@ -9,48 +11,78 @@ import { RaceWinnerModalWrapper } from '../style';
 import GoldCoinsIcons from '../../../../assets/icons/GoldCoinsIcons';
 import CupsIcons from '../../../../assets/icons/CupsIcons';
 import DataBaseIcons from '../../../../assets/icons/DataBaseIcons';
+import { getUpdateNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
 
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
-const RaceWinner = ({ open = false, onClose }) => {
-    // const { t } = useTranslation();
+const RaceWinner = ({ open = false, setOpen, data }) => {
+  // const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-    return (
-        <CustomModalDialog
-            open={open}
-            onClose={onClose}
-            fullWidth
-            maxWidth="sm"
-            dialogTitleContent={
-                <Box className="brand-logo-box">
-                    <img src={BrandLogo} alt="Brand Logo" />
-                </Box>
-            }
-            customModalDialog="welcombonus-modal-dialog"
-        >
-            <RaceWinnerModalWrapper>
-                <Box className="race-winner-wrap">
-                    <Box className="race-winner-box">
-                        <Box className="race-winner-banner-wrap">
-                            <Box className="race-winner-banner-box">
-                                <img src={`${imgPath}race-winner-bg.webp`} alt="Icon" />
-                            </Box>
-                        </Box>
+  const onHandleClose = () => {
+    if (data?.id) {
+      dispatch(
+        getUpdateNotificationStart({
+          notificationId: data.id,
+          isRead: true,
+        })
+      );
+    }
+    setOpen(false);
+  };
 
-                        <Box className="rw-rw-title-text-box">
-                            <Typography variant="h6" className="rw-title-text">
-                                Race Finished!
-                            </Typography>
-                            <Typography variant="body1" className="rw-para-text">
-                                You finished 12th and won $100
-                            </Typography>
-                            <Typography variant="body1" className="rw-place-text">
-                                You took 1st place!
-                            </Typography>
-                            <Typography variant="body1" className="rw-info-text">“Out of 2,450 players”</Typography>
-                        </Box>
+  const handleJoinNextRace = () => {
+    if (data?.id) {
+      dispatch(
+        getUpdateNotificationStart({
+          notificationId: data.id,
+          isRead: true,
+        })
+      );
+    }
+    navigate('/weekly-races');
+    setOpen(false);
+  };
 
-                        {/* <Box className="rw-list-text-wrap">
+  return (
+    <CustomModalDialog
+      open={open}
+      onClose={onHandleClose}
+      fullWidth
+      maxWidth="sm"
+      dialogTitleContent={
+        <Box className="brand-logo-box">
+          <img src={BrandLogo} alt="Brand Logo" />
+        </Box>
+      }
+      customModalDialog="welcombonus-modal-dialog"
+    >
+      <RaceWinnerModalWrapper>
+        <Box className="race-winner-wrap">
+          <Box className="race-winner-box">
+            <Box className="race-winner-banner-wrap">
+              <Box className="race-winner-banner-box">
+                <img src={`${imgPath}race-winner-bg.webp`} alt="Icon" />
+              </Box>
+            </Box>
+
+            <Box className="rw-rw-title-text-box">
+              <Typography variant="h6" className="rw-title-text">
+                Race Finished!
+              </Typography>
+              <Typography variant="body1" className="rw-para-text">
+                You finished 12th and won $100
+              </Typography>
+              <Typography variant="body1" className="rw-place-text">
+                You took 1st place!
+              </Typography>
+              <Typography variant="body1" className="rw-info-text">
+                &ldquo;Out of 2,450 players&rdquo;
+              </Typography>
+            </Box>
+
+            {/* <Box className="rw-list-text-wrap">
                             <Box className="list-text-box">
                                 <Typography component="span" className="label-text">
                                     Wagering Required:
@@ -79,44 +111,45 @@ const RaceWinner = ({ open = false, onClose }) => {
                             </Box>
                         </Box> */}
 
-                        {/* <TermsAndConditionsSection termsData={terms} noMargin /> */}
-                        <Box className="rw-key-rules-box">
-                            <Box className='key-rules-content'>
-                                <Box className='keyrules-items-wrap'>
-                                    <Typography variant="body1" className="key-rules-items">
-                                        <CupsIcons />Prize: <strong> $XXX</strong>
-                                    </Typography>
+            {/* <TermsAndConditionsSection termsData={terms} noMargin /> */}
+            <Box className="rw-key-rules-box">
+              <Box className="key-rules-content">
+                <Box className="keyrules-items-wrap">
+                  <Typography variant="body1" className="key-rules-items">
+                    <CupsIcons />
+                    Prize: <strong> $XXX</strong>
+                  </Typography>
 
-                                    <Typography variant="body1" className="key-rules-items">
-                                        <DataBaseIcons />Type: <strong> Cash</strong>
-                                    </Typography>
-                                </Box>
-
-                                <Box className='total-balance-box'>
-                                    <GoldCoinsIcons />
-                                    <Typography className='total-bal-title'>
-                                        <span className='total-title'>Total Wagered: <strong> $X,XXX</strong></span>
-                                    </Typography>
-                                </Box>
-                            </Box>
-                        </Box>
-
-                        <Box className="btn-box">
-                            <CustomButton
-                                fullWidth
-                                buttonType="primary"
-                                onClick={onClose}
-                            >Join Next Race
-                            </CustomButton>
-                        </Box>
-                        <Box className="bottom-text-box">
-                            <div className="link-text" >Next race is LIVE now</div>
-                        </Box>
-                    </Box>
+                  <Typography variant="body1" className="key-rules-items">
+                    <DataBaseIcons />
+                    Type: <strong> Cash</strong>
+                  </Typography>
                 </Box>
-            </RaceWinnerModalWrapper>
-        </CustomModalDialog>
-    );
+
+                <Box className="total-balance-box">
+                  <GoldCoinsIcons />
+                  <Typography className="total-bal-title">
+                    <span className="total-title">
+                      Total Wagered: <strong> $X,XXX</strong>
+                    </span>
+                  </Typography>
+                </Box>
+              </Box>
+            </Box>
+
+            <Box className="btn-box">
+              <CustomButton fullWidth buttonType="primary" onClick={handleJoinNextRace}>
+                Join Next Race
+              </CustomButton>
+            </Box>
+            <Box className="bottom-text-box">
+              <div className="link-text">Next race is LIVE now</div>
+            </Box>
+          </Box>
+        </Box>
+      </RaceWinnerModalWrapper>
+    </CustomModalDialog>
+  );
 };
 
 export default RaceWinner;
