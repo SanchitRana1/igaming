@@ -15,7 +15,7 @@ import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
 
 // eslint-disable-next-line no-unused-vars
-const HeaderWalletSection = ({ onDepositClick, handleRefundClick, handleRaceWinnerClick, handleVipLevelUpClick }) => {
+const HeaderWalletSection = ({ onDepositClick, handleRefundClick, handleVipLevelUpClick }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { provider } = useParams();
@@ -305,15 +305,10 @@ const HeaderWalletSection = ({ onDepositClick, handleRefundClick, handleRaceWinn
         </Box>
       )}
 
-      {!isMobileScreen && (<>
+      {!isMobileScreen && (
         <CustomButton buttonType="primary" onClick={onDepositClick}>
           {t('wallet')}
         </CustomButton>
-
-        <CustomButton buttonType="primary" onClick={handleRaceWinnerClick}>
-          race-winner-modal
-        </CustomButton>
-      </>
       )}
     </Box>
   );
