@@ -27,16 +27,23 @@ export const depositInitialValues = {
   amount: '',
 };
 
-export const depositFiatvalidationSchema = (t, selectedCurrency) => {
+export const depositFiatvalidationSchema = (t) => {
   const baseSchema = {
     currency: yup.string().required(t('currencyIsRequired')),
     amount: yup.number().required(t('amountIsRequired')).min(1, t('amountMustBeGreaterThan0')),
+    cardNumber: yup.string().required(t('cardNumberIsRequired')),
+    cvv: yup.string().required(t('cvvIsRequired')),
+    expiryMonth: yup
+      .string()
+      .required(t('expiryMonthIsRequired'))
+      .matches(/^(0?[1-9]|1[0-2])$/, t('expiryMonthMustBeBetween1And12')),
+    expiryYear: yup
+      .string()
+      .required(t('expiryYearIsRequired'))
+      .matches(/^\d{4}$/, t('expiryYearMustBe4Digits'))
+      .test('not-zero', t('expiryYearCannotBeZero'), (value) => value !== '0000'),
+    holderName: yup.string().required(t('cardHolderNameIsRequired')),
   };
-
-  // Only add method validation if NOT USD
-  if (selectedCurrency !== 'USD') {
-    baseSchema.method = yup.string().required(t('depositMethodIsRequired'));
-  }
 
   return yup.object().shape(baseSchema);
 };
