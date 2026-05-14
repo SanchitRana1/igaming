@@ -115,7 +115,6 @@ const GameContainer = () => {
         })
       );
     }
-    // console.log({categoriesGames?.length})
     if (categoriesGames?.length === 0) {
       dispatch(getProvidersGamesListStart({ gameId: Number(gameId) }));
     }
@@ -233,6 +232,7 @@ const GameContainer = () => {
           isDemo: mode || false,
           gameId: Number(gameId),
           selectedWalletCode: launchWallet?.Currency?.code,
+          slot: gameSubCategoryId === 54,
         })
       );
     }
@@ -259,7 +259,7 @@ const GameContainer = () => {
       // allow minigames with 0 balance
       if (activeWallet?.totalAmount < 0 && activeWallet?.amount < 0) {
         openErrorToaster({ message: t('insufficientBalance') });
-        navigate(-1);
+        // navigate(-1);
       } else {
         initGame(false);
       }
@@ -276,7 +276,7 @@ const GameContainer = () => {
   };
 
   const handleGamePlay = (mode) => {
-    if (gameId && !mode && !hasSufficientBalance()) {
+    if (gameId && !mode && !hasSufficientBalance() && gameSubCategoryId !== 54) {
       openErrorToaster({ message: t('insufficientBalance') });
       setShowConfirm(true);
       return;
