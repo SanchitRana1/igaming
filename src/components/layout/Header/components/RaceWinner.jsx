@@ -2,7 +2,7 @@ import React from 'react';
 import { Typography, Box } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-// import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
 // import LogoWhite2 from '../../../../../public/assets/images/stock-images/logo_white_2.webp';
@@ -12,11 +12,12 @@ import GoldCoinsIcons from '../../../../assets/icons/GoldCoinsIcons';
 import CupsIcons from '../../../../assets/icons/CupsIcons';
 import DataBaseIcons from '../../../../assets/icons/DataBaseIcons';
 import { getUpdateNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
+import { formatCurrencyComma } from '../../../../helpers/helper';
 
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
 const RaceWinner = ({ open = false, setOpen, data }) => {
-  // const { t } = useTranslation();
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -25,7 +26,7 @@ const RaceWinner = ({ open = false, setOpen, data }) => {
       dispatch(
         getUpdateNotificationStart({
           notificationId: data.id,
-          isRead: true,
+          isRead: false,
         })
       );
     }
@@ -37,7 +38,7 @@ const RaceWinner = ({ open = false, setOpen, data }) => {
       dispatch(
         getUpdateNotificationStart({
           notificationId: data.id,
-          isRead: true,
+          isRead: false,
         })
       );
     }
@@ -69,60 +70,30 @@ const RaceWinner = ({ open = false, setOpen, data }) => {
 
             <Box className="rw-rw-title-text-box">
               <Typography variant="h6" className="rw-title-text">
-                Race Finished!
+                {t('raceFinished')}
               </Typography>
               <Typography variant="body1" className="rw-para-text">
-                You finished 12th and won $100
+                {t('raceWinMessage', { rank: data?.rank || 3, amount: formatCurrencyComma(data?.amount || 2540) })}
               </Typography>
               <Typography variant="body1" className="rw-place-text">
-                You took 1st place!
+                {t('raceFirstPlaceMessage')}
               </Typography>
               <Typography variant="body1" className="rw-info-text">
-                &ldquo;Out of 2,450 players&rdquo;
+                {t('raceOutOfPlayers', { total: data?.totalPlayers || 2540 })}
               </Typography>
             </Box>
 
-            {/* <Box className="rw-list-text-wrap">
-                            <Box className="list-text-box">
-                                <Typography component="span" className="label-text">
-                                    Wagering Required:
-                                </Typography>
-                                <Typography component="span" className="detail-text">
-                                    $2,000
-                                </Typography>
-                            </Box>
-
-                            <Box className="list-text-box">
-                                <Typography variant="body1" className="rw-info-text">
-                                    <InfoIcon />You will see your progress after you start playing.
-                                </Typography>
-                            </Box>
-
-                            <Box className="list-text-box">
-                                <Typography variant="body1" className="rw-info-text">
-                                    <InfoIcon />Your funds are locked under bonus conditions.
-                                </Typography>
-                            </Box>
-
-                            <Box className="list-text-box">
-                                <Typography variant="body1" className="rw-info-text">
-                                    <InfoIcon />You must complete wagering before withdrawing.
-                                </Typography>
-                            </Box>
-                        </Box> */}
-
-            {/* <TermsAndConditionsSection termsData={terms} noMargin /> */}
             <Box className="rw-key-rules-box">
               <Box className="key-rules-content">
                 <Box className="keyrules-items-wrap">
                   <Typography variant="body1" className="key-rules-items">
                     <CupsIcons />
-                    Prize: <strong> $XXX</strong>
+                    {t('racePrize')}: <strong> $XXX</strong>
                   </Typography>
 
                   <Typography variant="body1" className="key-rules-items">
                     <DataBaseIcons />
-                    Type: <strong> Cash</strong>
+                    {t('type')}: <strong> {t('Cash')}</strong>
                   </Typography>
                 </Box>
 
@@ -130,7 +101,7 @@ const RaceWinner = ({ open = false, setOpen, data }) => {
                   <GoldCoinsIcons />
                   <Typography className="total-bal-title">
                     <span className="total-title">
-                      Total Wagered: <strong> $X,XXX</strong>
+                      {t('totalWagered')}: <strong> $X,XXX</strong>
                     </span>
                   </Typography>
                 </Box>
@@ -139,11 +110,11 @@ const RaceWinner = ({ open = false, setOpen, data }) => {
 
             <Box className="btn-box">
               <CustomButton fullWidth buttonType="primary" onClick={handleJoinNextRace}>
-                Join Next Race
+                {t('joinNextRace')}
               </CustomButton>
             </Box>
             <Box className="bottom-text-box">
-              <div className="link-text">Next race is LIVE now</div>
+              <div className="link-text">🔥 {t('nextRaceLiveNow')}</div>
             </Box>
           </Box>
         </Box>

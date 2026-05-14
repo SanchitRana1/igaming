@@ -1404,6 +1404,14 @@ const pl = {
   tierUpBonusMessage: 'Właśnie otrzymałeś Bonus za Awans Poziomu w wysokości',
   keepPlaying: 'Kontynuuj Grę',
   viewVipRewards: 'Zobacz Nagrody VIP',
+  // Race Winner Modal
+  raceFinished: 'Wyścig zakończony!',
+  raceWinMessage: 'Zająłeś #{{rank}} i wygrałeś {{amount}}',
+  raceFirstPlaceMessage: 'Zająłeś 1. miejsce!',
+  raceOutOfPlayers: '„Spośród {{total}} graczy”',
+  racePrize: 'Nagroda',
+  joinNextRace: 'Dołącz do następnego wyścigu',
+  nextRaceLiveNow: 'Następny wyścig trwa NA ŻYWO!',
 };
 
 export default pl;
