@@ -1403,6 +1403,14 @@ const en = {
   tierUpBonusMessage: 'You just received a Tier Up Bonus of',
   keepPlaying: 'Keep Playing',
   viewVipRewards: 'View VIP Rewards',
+  // Race Winner Modal
+  raceFinished: 'Race Finished!',
+  raceWinMessage: 'You finished #{{rank}} and won {{amount}} !',
+  raceFirstPlaceMessage: 'You took 1st place!',
+  raceOutOfPlayers: '“Out of {{total}} players”',
+  racePrize: 'Prize',
+  joinNextRace: 'Join Next Race',
+  nextRaceLiveNow: 'Next race is LIVE now !',
 };
 
 export default en;
