@@ -73,7 +73,10 @@ const useFiatDeposit = () => {
       value: currency,
       icon: currencyIconMap[currency] || undefined,
     }));
-    const localOnlyCurrencies = ['PAB', 'ECU'];
+    const localOnlyCurrencies = [
+      'USD',
+      // 'PAB', 'ECU'
+    ];
     localOnlyCurrencies.forEach((c) => {
       if (!providedOptions.find((opt) => opt.value === c)) {
         providedOptions.push({
@@ -153,11 +156,16 @@ const useFiatDeposit = () => {
       navigate('/account/profile');
       return;
     }
-    const payloadCurrency = values?.currency || selectedCurrency;
+    const payloadCurrency = values?.currencyCode || values?.currency || selectedCurrency;
     const mappedCurrency = currencyPayloadMap[payloadCurrency] || payloadCurrency;
     const payload = {
-      ...values,
-      currency: mappedCurrency,
+      amount: values?.amount,
+      currencyCode: mappedCurrency,
+      cardNumber: values?.cardNumber,
+      cvv: values?.cvv,
+      expiryMonth: values?.expiryMonth,
+      expiryYear: values?.expiryYear,
+      holderName: values?.holderName,
     };
 
     dispatch(depositFiatStart(payload));
