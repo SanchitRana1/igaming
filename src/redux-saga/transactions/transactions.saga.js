@@ -215,24 +215,23 @@ function* depositFiatWorker(action) {
   try {
     const data = yield getDepositFiatService(action?.payload);
     if (data) {
-      if (data?.payment_url) {
-        // window.open(data?.payment_url, '_blank');
-        yield put(
-          depositFiatSuccess({
-            data,
-          })
-        );
-        // openSuccessToaster({ message: data?.message || translateLanguage('depositrequestedsuccessfully') });
+      if (data?.redirect_url && typeof window !== 'undefined') {
+        window.open(data.redirect_url, '_blank', 'noopener,noreferrer');
       }
+      yield put(
+        depositFiatSuccess({
+          data,
+        })
+      );
+      return;
     }
-    if (data?.errors) {
-      // removeAuthToken();
-      yield put(depositFiatFailure());
-    }
+    // removeAuthToken();
+    yield put(depositFiatFailure());
   } catch (error) {
     // removeAuthToken();
     yield put(depositFiatFailure());
-    openErrorToaster({ message: error?.message || 'Something went wrong' });
+    const errorMessage = error?.description || 'Something went wrong';
+    openErrorToaster({ message: errorMessage });
   }
 }
 function* depositSolutionListFiatWorker(action) {
