@@ -27,20 +27,40 @@ export const depositInitialValues = {
   amount: '',
 };
 
-export const depositFiatvalidationSchema = (t) =>
-  yup.object().shape({
+export const depositFiatvalidationSchema = (t) => {
+  const baseSchema = {
     currency: yup.string().required(t('currencyIsRequired')),
-    method: yup.string().required(t('depositMethodIsRequired')),
     amount: yup.number().required(t('amountIsRequired')).min(1, t('amountMustBeGreaterThan0')),
-  });
+    cardNumber: yup.string().required(t('cardNumberIsRequired')),
+    cvv: yup.string().required(t('cvvIsRequired')),
+    expiryMonth: yup
+      .string()
+      .required(t('expiryMonthIsRequired'))
+      .matches(/^(0?[1-9]|1[0-2])$/, t('expiryMonthMustBeBetween1And12')),
+    expiryYear: yup
+      .string()
+      .required(t('expiryYearIsRequired'))
+      .matches(/^\d{4}$/, t('expiryYearMustBe4Digits'))
+      .test('not-zero', t('expiryYearCannotBeZero'), (value) => value !== '0000'),
+    holderName: yup.string().required(t('cardHolderNameIsRequired')),
+  };
 
-export const withdrawFiatValidationSchema = (t) =>
-  yup.object().shape({
+  return yup.object().shape(baseSchema);
+};
+
+export const withdrawFiatValidationSchema = (t, selectedCurrency) => {
+  const baseSchema = {
     currency: yup.string().required(t('currencyIsRequired')),
-    method: yup.string().required(t('depositMethodIsRequired')),
     amount: yup.number().required(t('amountIsRequired')).min(1, t('amountMustBeGreaterThan0')),
     cardPan: yup.string().required(t('cardNumberIsRequired')),
-  });
+  };
+
+  if (selectedCurrency !== 'USD') {
+    baseSchema.method = yup.string().required(t('depositMethodIsRequired'));
+  }
+
+  return yup.object().shape(baseSchema);
+};
 
 export const depositValidationSchema = (t) =>
   yup.object().shape({
