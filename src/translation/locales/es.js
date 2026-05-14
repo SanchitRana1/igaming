@@ -1410,6 +1410,14 @@ const es = {
   tierUpBonusMessage: 'Acabas de recibir un Bono por Subir de Nivel de',
   keepPlaying: 'Seguir Jugando',
   viewVipRewards: 'Ver Recompensas VIP',
+  // Race Winner Modal
+  raceFinished: '¡Carrera terminada!',
+  raceWinMessage: 'Terminaste en #{{rank}} y ganaste {{amount}}',
+  raceFirstPlaceMessage: '¡Obtuviste el 1er lugar!',
+  raceOutOfPlayers: '“De {{total}} jugadores”',
+  racePrize: 'Premio',
+  joinNextRace: 'Únete a la próxima carrera',
+  nextRaceLiveNow: '¡La próxima carrera está EN VIVO ahora!',
 };
 
 export default es;
