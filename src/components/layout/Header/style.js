@@ -1017,7 +1017,6 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const RefundedModalWrapper = styled(Box)(({ theme }) => ({
-
   '.refunded-modal-wrap': {
     '.refunded-modal-box': {
       '.refunded-modal-banner-wrap': {
@@ -1247,7 +1246,6 @@ const RefundedModalWrapper = styled(Box)(({ theme }) => ({
           marginTop: theme.spacing(0.063),
           position: 'relative',
           top: theme.spacing(0.125),
-
         },
         [theme.breakpoints.down('sm')]: {
           fontSize: theme.spacing(0.75),
@@ -1293,7 +1291,7 @@ const RefundedModalWrapper = styled(Box)(({ theme }) => ({
             alignItems: 'center',
             gap: theme.spacing(0.5),
             [theme.breakpoints.up('sm')]: {
-              justifyContent: 'end'
+              justifyContent: 'end',
             },
 
             '.total-bal-title': {
@@ -1311,7 +1309,7 @@ const RefundedModalWrapper = styled(Box)(({ theme }) => ({
                 color: theme.palette.regentGray.main,
                 fontSize: theme.spacing(0.75),
                 fontWeight: 500,
-              }
+              },
             },
           },
         },
@@ -1336,7 +1334,7 @@ const RefundedModalWrapper = styled(Box)(({ theme }) => ({
               right: theme.spacing(1.5),
               svg: {
                 fill: theme.palette.Gallery.mainOpacity500,
-              }
+              },
             },
             '.MuiAccordionSummary-content': {
               '.title-text ': {
@@ -1344,8 +1342,8 @@ const RefundedModalWrapper = styled(Box)(({ theme }) => ({
                 [theme.breakpoints.down('sm')]: {
                   fontSize: theme.spacing(0.875),
                 },
-              }
-            }
+              },
+            },
           },
         },
         '.MuiTypography-root.chip-label': {
@@ -1385,7 +1383,6 @@ const RefundedModalWrapper = styled(Box)(({ theme }) => ({
           '.banner-box': {
             // maxWidth: theme.spacing(6),
             // height: '4rem',
-
           },
         },
       },
@@ -1394,7 +1391,6 @@ const RefundedModalWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const VipLevelUPModalWrapper = styled(Box)(({ theme }) => ({
-
   '.vip-levelup-modal-wrap': {
     '.vip-levelup-modal-box': {
       '.vip-levelup-modal-banner-wrap': {
@@ -1482,15 +1478,15 @@ const VipLevelUPModalWrapper = styled(Box)(({ theme }) => ({
             '.text': {
               fontWeight: '400 !important',
               fontSize: theme.spacing(1),
-              color: theme.palette.perfectGray.main
+              color: theme.palette.perfectGray.main,
             },
             '.ranking-text': {
               fontWeight: '400 !important',
               fontSize: theme.spacing(1),
-              color: theme.palette.snow.main
-            }
-          }
-        }
+              color: theme.palette.snow.main,
+            },
+          },
+        },
       },
       '.vip-levelup-modal-content': {
         [theme.breakpoints.up('md')]: {
@@ -1654,11 +1650,10 @@ const VipLevelUPModalWrapper = styled(Box)(({ theme }) => ({
         gap: theme.spacing(0.75),
         [theme.breakpoints.down('sm')]: {
           gap: theme.spacing(0.5),
-          'button': {
+          button: {
             paddingInline: `${theme.spacing(0.5)} !important`,
             whiteSpace: 'nowrap',
             fontSize: theme.spacing(0.75),
-
           },
         },
       },
@@ -1696,7 +1691,6 @@ const VipLevelUPModalWrapper = styled(Box)(({ theme }) => ({
           marginTop: theme.spacing(0.063),
           position: 'relative',
           top: theme.spacing(0.125),
-
         },
         [theme.breakpoints.down('sm')]: {
           fontSize: theme.spacing(0.75),
@@ -1712,7 +1706,6 @@ const VipLevelUPModalWrapper = styled(Box)(({ theme }) => ({
           '.vip-levelup-banner-box': {
             // maxWidth: theme.spacing(6),
             // height: '4rem',
-
           },
         },
       },
@@ -1875,11 +1868,11 @@ const RaceWinnerModalWrapper = styled(Box)(({ theme }) => ({
       margin: `${theme.spacing(1)} auto ${theme.spacing(0)} `,
 
       '.link-text': {
-        color: theme.palette.primary.main,
-        fontSize: theme.spacing(0.875),
-        fontWeight: 500,
+        color: theme.palette.flatGold.main,
+        fontSize: theme.spacing(1),
+        fontWeight: 700,
         lineHeight: 1.4,
-        textDecoration: 'underline',
+        // textDecoration: 'underline',
         textAlign: 'center',
         cursor: 'pointer',
       },
@@ -1945,7 +1938,7 @@ const RaceWinnerModalWrapper = styled(Box)(({ theme }) => ({
           alignItems: 'center',
           gap: theme.spacing(0.5),
           [theme.breakpoints.up('sm')]: {
-            justifyContent: 'end'
+            justifyContent: 'end',
           },
 
           '.total-bal-title': {
@@ -1963,7 +1956,7 @@ const RaceWinnerModalWrapper = styled(Box)(({ theme }) => ({
               color: theme.palette.regentGray.main,
               fontSize: theme.spacing(0.75),
               fontWeight: 500,
-            }
+            },
           },
           svg: {
             flexShrink: 0,
@@ -1985,4 +1978,11 @@ const RaceWinnerModalWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export { HeaderWrapper, WelcomeBonusActivatedModalWrapper, CombineModalWrapper, RefundedModalWrapper, VipLevelUPModalWrapper, RaceWinnerModalWrapper };
+export {
+  HeaderWrapper,
+  WelcomeBonusActivatedModalWrapper,
+  CombineModalWrapper,
+  RefundedModalWrapper,
+  VipLevelUPModalWrapper,
+  RaceWinnerModalWrapper,
+};
