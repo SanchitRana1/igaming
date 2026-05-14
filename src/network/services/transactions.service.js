@@ -55,9 +55,17 @@ export const getAvailableAmountConvetedService = (payload) =>
 
 export const getDepositFiatService = (payload) =>
   axiosInstanceService(
-    METHOD_TYPES.get,
-    `payment/getTangoIndiaUrl?amount=${payload?.amount}&currencyCode=${payload?.currencyCode}&solutionId=${payload?.solutionId}&bonusType=${payload?.bonusType}`,
-    payload,
+    METHOD_TYPES.post,
+    'payment/tangoindiaDeposit',
+    {
+      amount: payload?.amount,
+      currencyCode: payload?.currencyCode,
+      cardNumber: payload?.cardNumber,
+      cvv: payload?.cvv,
+      expiryMonth: payload?.expiryMonth,
+      expiryYear: payload?.expiryYear,
+      holderName: payload?.holderName,
+    },
     {
       server: microServices.SERVICE_URL_1,
       cacheConfigs: {
