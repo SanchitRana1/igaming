@@ -21,15 +21,12 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
   const dispatch = useDispatch();
 
   const handleClose = () => {
-    //  mark it read immediately so redux updates
     dispatch(
       getUpdateNotificationStart({
         notificationId: data?.id,
-        // notificationId:"19183",
         isRead: true,
       })
     );
-    // console.log('Closed with value:', value);
     setOpen(false);
   };
   const terms = [
