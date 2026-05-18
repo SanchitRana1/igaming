@@ -1339,6 +1339,63 @@ const es = {
   },
   allNotifications: 'Todas las notificaciones',
   invalidBet: 'Valores de apuesta no válidos',
+  days: 'Días',
+  hours: 'Hora',
+  minutes: 'Min',
+  seconds: 'Seg',
+  enterAmountGreaterThanZero: 'Introduzca una cantidad mayor que 0.',
+
+  // Free Spin Modal
+  freeSpinsTitle: '¡Tienes giros gratis!',
+  freeSpinsDescription:
+    '¡Buenas noticias! Tienes giros gratis esperándote. Cumple con los requisitos y empieza a girar al instante.',
+  freeSpinsBannerText: 'Solo los <highlight>juegos seleccionados</highlight> son elegibles para giros gratis',
+  freeSpinsAvailableLabel: 'Giros gratis disponibles',
+  freeSpinsPerDay: 'Giros gratis disponibles (por día)',
+  freeSpinsValuePerSpinLabel: 'Valor por giro',
+  freeSpinsTotalValueLabel: 'Total de giros gratis disponibles',
+  freeSpinsInfoText: 'Realiza un depósito mínimo de $1 o más para activar tus giros gratis.',
+  promoCode: 'Código promocional',
+  spins: 'Giros',
+
+  // Refunded Bet Modal
+  betRefundedTitle: 'Apuesta reembolsada',
+  betRefundedMessage:
+    'Tu apuesta no pudo realizarse. El importe ha sido <br/> reembolsado. Por favor, inténtalo de nuevo.',
+  betRefundedInfo: 'El reembolso se ha iniciado y se acreditará en breve.',
+
+  // Race Banner
+  weeklyRaceDescription:
+    'Las carreras son competiciones de clasificación de 24 horas basadas en tus apuestas totales. Cuanto más juegues, más alto será tu puesto. Las clasificaciones se reinician todos los lunes a las 00:00 UTC y los mejores jugadores ganan premios.',
+  monthlyRaceDescription:
+    'Compite durante todo el mes clasificándote según tus apuestas totales. Cuanto más juegues, más alto subirás. Las carreras se reinician al final de cada mes, donde los mejores jugadores ganan premios exclusivos.',
+  wagerMultipliers: 'Multiplicadores de apuestas',
+  raceSportsBetsRule: 'Apuestas deportivas → 3x',
+  raceSlotsRule: 'Tragamonedas → 3x',
+  raceOriginalGamesRule: 'Juegos originales → 1x-3x (basado en la ventaja de la casa)',
+  raceLiveCasinoRule: 'Casino en vivo → 1x',
+  raceGameShowsRule: 'Concursos → 3x',
+
+  // Welcome Bonus
+  welcomeBonusActivated: 'Bono de Bienvenida activado',
+  welcomeBonusActivatedDesc: 'Tu depósito y bono se han combinado en tu Saldo de Bono',
+  welcomeBonusActivatedInfo:
+    'Tus fondos están bloqueados bajo las condiciones del bono. Debes completar las apuestas antes de retirarlos',
+  wageringRequired: 'Requisitos de apuesta:',
+  progressInfo: 'Verás tu progreso después de empezar a jugar.',
+  fundsLockedInfo: 'Tus fondos están bloqueados bajo las condiciones del bono.',
+  wageringBeforeWithdrawingInfo: 'Debes completar las apuestas antes de retirarlos.',
+  keyRules: 'Reglas clave',
+  maxBetInfo: 'Apuesta máxima: <strong>{{amount}}</strong>',
+  expiresInInfo: 'Expira en <strong>{{days}}</strong> días',
+  totalBalanceInfo: 'Saldo total: <strong> {{amount}} </strong> ',
+  initialDepositBonusInfo: 'Tu depósito inicial + Bono',
+  startPlaying: 'Comienza a jugar Jugando',
+  // Combine Modal
+  combineModalTitle: '¡Felicidades!',
+  combineModalSubtitle: 'Tiradas Gratis y Bono Activados',
+  combineModalInfo: 'Disfruta de tus tiradas gratis y bono-comienza a jugar ahora.',
+  eligibilityForFreeSpins: 'Elegibilidad para tiradas gratis',
 };
 
 export default es;

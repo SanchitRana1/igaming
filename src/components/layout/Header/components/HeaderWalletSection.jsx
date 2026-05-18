@@ -14,7 +14,8 @@ import CustomTabs from '../../../Common_UI/CustomTabs/CustomTabs';
 import CryptoIcon from '../../../../assets/icons/Crypto';
 import FiatIcon from '../../../../assets/icons/Fiat';
 
-const HeaderWalletSection = ({ onDepositClick }) => {
+// eslint-disable-next-line no-unused-vars
+const HeaderWalletSection = ({ onDepositClick, handleRefundClick }) => {
   const theme = useTheme();
   const isMobileScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { provider } = useParams();
