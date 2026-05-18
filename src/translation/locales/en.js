@@ -1332,6 +1332,62 @@ const en = {
 
   allNotifications: 'All Notifications',
   invalidBet: 'Invalid bet values',
+  days: 'Days',
+  hours: 'Hour',
+  minutes: 'Min',
+  seconds: 'Sec',
+  enterAmountGreaterThanZero: 'Please enter an amount greater than 0',
+
+  // Free Spin Modal
+  freeSpinsTitle: 'You’ve Got Free Spins!',
+  freeSpinsDescription:
+    'Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.',
+  freeSpinsBannerText: 'Only <highlight>selected games</highlight> are eligible for free spins',
+  freeSpinsAvailableLabel: 'Free Spins Available',
+  freeSpinsPerDay: 'Free Spins Available (per Day)',
+  freeSpinsValuePerSpinLabel: 'Value per Spin',
+  freeSpinsTotalValueLabel: 'Total Free Spin Available',
+  freeSpinsInfoText: 'Make a minimum deposit of $1 or more to activate your free spins.',
+  promoCode: 'Promocode',
+  spins: 'Spins',
+
+  // Refunded Bet Modal
+  betRefundedTitle: 'Bet Refunded',
+  betRefundedMessage: 'Your bet could not be placed. The amount has been <br/> refunded. Please try again.',
+  betRefundedInfo: 'Refund has been initiated and will be credited shortly.',
+
+  // Race Banner
+  weeklyRaceDescription:
+    'Races are 24-hour leaderboard competitions based on your total wagers. The more you play, the higher you rank. Leaderboards reset Every Monday at 00:00 UTC, and top players win prizes.',
+  monthlyRaceDescription:
+    'Compete all month long by ranking based on your total wagers. The more you play, the higher you climb. Races reset at the end of each month, where top players win exclusive prizes.',
+  wagerMultipliers: 'Wager Multipliers',
+  raceSportsBetsRule: 'Sports Bets → 3x',
+  raceSlotsRule: 'Slots → 3x',
+  raceOriginalGamesRule: 'Original Games → 1x-3x (Based on house edge)',
+  raceLiveCasinoRule: 'Live Casino → 1x',
+  raceGameShowsRule: 'Game Shows → 3x',
+
+  // Welcome Bonus
+  welcomeBonusActivated: 'Welcome Bonus Activated',
+  welcomeBonusActivatedDesc: 'Your deposit and bonus are now combined into your Bonus Balance',
+  welcomeBonusActivatedInfo:
+    'Your funds are locked under bonus conditions, You must complete wagering before withdrawing',
+  wageringRequired: 'Wagering Required:',
+  progressInfo: 'You will see your progress after you start playing.',
+  fundsLockedInfo: 'Your funds are locked under bonus conditions.',
+  wageringBeforeWithdrawingInfo: 'You must complete wagering before withdrawing.',
+  keyRules: 'Key Rules',
+  maxBetInfo: 'Max bet: <strong>{{amount}}</strong> ',
+  expiresInInfo: 'Expires in <strong>{{days}}</strong> days',
+  totalBalanceInfo: 'Total Balance: <strong> {{amount}} </strong> ',
+  initialDepositBonusInfo: 'Your Initial deposit + Bonus',
+  startPlaying: 'Start Playing',
+  // Combine Modal
+  combineModalTitle: 'Congratulations!',
+  combineModalSubtitle: 'Free Spins & Bonus Activated',
+  combineModalInfo: 'Enjoy your free spins and bonus-start playing now.',
+  eligibilityForFreeSpins: 'Eligibility for free spins',
 };
 
 export default en;
