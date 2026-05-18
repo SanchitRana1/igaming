@@ -61,7 +61,12 @@ function* singleEventMarketWorker(action) {
       ...action.payload,
       // ...(categoryId ? { marketCategoryId: categoryId } : {}),
     });
-    const { markets, marketIds } = marketTransformer(data?.matchesData?.matchMarkets || [], action.payload.page || 1);
+    const isMatch = data?.matchesData?.isMatch !== false;
+    const { markets, marketIds } = marketTransformer(
+      data?.matchesData?.matchMarkets || [],
+      action.payload.page || 1,
+      isMatch
+    );
     yield put(getSingleEventMarketSuccess({ markets, marketIds, teams: data?.matchesData?.teams }));
 
     // if (data) {

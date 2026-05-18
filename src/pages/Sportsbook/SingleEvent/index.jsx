@@ -37,12 +37,27 @@ const SingleEvent = () => {
   const matchId = urlParams.get('matchId');
   const fromTab = urlParams.get('fromTab');
   const isLive = urlParams.get('isLive');
+  const sportIdParam = urlParams.get('sportId');
+  const tournamentIdParam = urlParams.get('tournamentId');
+  const providerMatchIdParam = urlParams.get('providerMatchId');
   const singleEventLoading = useSelector((state) => state?.sportsbook?.singleEvent?.loading);
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
   const sportsBetsLoading = useSelector((state) => state?.sportsbook?.sportsBets?.loading);
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   // const singleEventMarket = useSelector((state) => state?.sportsbook?.singleEvent?.singleEventMarket);
   const allSports = useSelector((state) => state?.sportsbook?.sport?.allSports);
+
+  const isLiveParamMatch = isLive === 'true' || isLive === '1';
+  const isOutrightPage = String(fromTab) === '2';
+  const fallbackSingleEvent = matchId
+    ? {
+        matchId,
+        sportId: sportIdParam || null,
+        tournamentId: tournamentIdParam || null,
+        status: isLiveParamMatch ? '1' : '0',
+        providerMatchId: providerMatchIdParam || null,
+      }
+    : null;
 
   const isPageFullyLoaded =
     !singleEventLoading &&
@@ -103,33 +118,42 @@ const SingleEvent = () => {
   //   }
   // }, [singleEvent]);
   useEffect(() => {
-    if (singleEvent?.matchId && !marketLoading && marketCategories.length > 0) {
-      const isLiveMatch = singleEvent.status === '1';
-      const selectedCategoryId = fromTab === '2' ? 'All' : (marketCategories?.[0]?.marketCategoryId ?? null);
+    const shouldFetchMarkets = isOutrightPage || marketCategories.length > 0;
+    const resolvedMatchId = singleEvent?.matchId || matchId;
+    const resolvedSportId = singleEvent?.sportId || sportIdParam;
+    const resolvedTournamentId = singleEvent?.tournamentId || tournamentIdParam;
+
+    if (resolvedMatchId && !marketLoading && shouldFetchMarkets) {
+      const isLiveMatch = singleEvent?.status === '1' || isLiveParamMatch;
+      const selectedCategoryId = isOutrightPage ? 'All' : (marketCategories?.[0]?.marketCategoryId ?? null);
+
+      const payload = {
+        matchId: resolvedMatchId,
+        isLive: isLiveMatch,
+        categoryId: selectedCategoryId,
+        page: 1,
+        pageSize: 1000,
+      };
+
+      if (resolvedSportId) {
+        payload.sportId = resolvedSportId;
+      }
+
+      if (resolvedTournamentId) {
+        payload.tournamentId = resolvedTournamentId;
+      }
+
+      dispatch(getSingleEventMarketStart(payload));
 
       dispatch(
-        getSingleEventMarketStart({
-          matchId: singleEvent.matchId,
-          sportId: singleEvent.sportId,
-          tournamentId: singleEvent.tournamentId,
-          isLive: isLiveMatch,
+        selectMarketCategory({
           categoryId: selectedCategoryId,
-          page: 1,
-          pageSize: 1000,
+          isLive: isLiveMatch,
         })
       );
-
-      // Only select category if not "All"
-      if (fromTab !== 2) {
-        dispatch(
-          selectMarketCategory({
-            categoryId: selectedCategoryId,
-            isLive: isLiveMatch,
-          })
-        );
-      }
     }
-  }, [singleEvent, marketCategories, fromTab]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [singleEvent, marketCategories, fromTab, matchId, sportIdParam, tournamentIdParam, isLiveParamMatch]);
 
   useEffect(() => {
     if (isPageFullyLoaded && isInitialLoad) {
@@ -160,14 +184,26 @@ const SingleEvent = () => {
           mobileOnly={isMobile}
           items={
             isMobile
-              ? [
-                  {
-                    label:
-                      singleEvent?.teams?.length >= 2
-                        ? `${singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.en || 'Team 1'} vs ${singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.en || 'Team 2'}`
-                        : t('Match'),
-                  },
-                ]
+              ? isOutrightPage
+                ? singleEvent?.country?.countryId && singleEvent?.tournaments?.tournamentId
+                  ? [
+                      {
+                        label:
+                          singleEvent?.tournaments?.tournamentName?.[i18n.language] ||
+                          singleEvent?.tournaments?.tournamentName?.en ||
+                          t('Tournament'),
+                        href: `/sportsbook/${singleEvent?.sportId || ''}/${singleEvent?.country?.countryId || ''}/${singleEvent?.tournaments?.tournamentId || ''}`,
+                      },
+                    ]
+                  : []
+                : [
+                    {
+                      label:
+                        singleEvent?.teams?.length >= 2
+                          ? `${singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.en || 'Team 1'} vs ${singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.en || 'Team 2'}`
+                          : t('Match'),
+                    },
+                  ]
               : [
                   { label: t('home'), href: '/' },
                   { label: 'Sportsbook', href: '/sportsbook' },
@@ -197,12 +233,16 @@ const SingleEvent = () => {
                         },
                       ]
                     : []),
-                  {
-                    label:
-                      singleEvent?.teams?.length >= 2
-                        ? `${singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.en || 'Team 1'} vs ${singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.en || 'Team 2'}`
-                        : t('Match'),
-                  },
+                  ...(!isOutrightPage
+                    ? [
+                        {
+                          label:
+                            singleEvent?.teams?.length >= 2
+                              ? `${singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'home')?.team?.teamName?.en || 'Team 1'} vs ${singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.[i18n.language] || singleEvent.teams.find((team) => team.type === 'away')?.team?.teamName?.en || 'Team 2'}`
+                              : t('Match'),
+                        },
+                      ]
+                    : []),
                 ]
           }
         />
@@ -221,6 +261,7 @@ const SingleEvent = () => {
                     loading={singleEventLoading || marketLoading}
                     isInitialLoad={isInitialLoad}
                     fromTab={fromTab}
+                    fallbackSingleEvent={fallbackSingleEvent}
                   />
                 </Box>
               </Box>

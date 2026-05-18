@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import Match from '../../Home/Matches/Match';
+import PopperSearchContentMarkets from '../../Home/PopperSearchContent/components/PopperSearchContentMarkets';
+import PopperSearchContentWrapper from '../../Home/PopperSearchContent/style';
 import { getTournamentEventStart } from '../../../../redux-saga/sportsbook/sport/sport.redux';
 import CustomButton from '../../../../components/Common_UI/CustomButton/CustomButton';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
@@ -13,10 +15,11 @@ import ThreeDotLoader from '../../../../components/layout/Loader/ThreeDotLoader'
 
 const EARTH_FLAG_SRC = '/assets/images/stock-images/country-flags/earth-icon.svg';
 
-const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) => {
+const Matches = ({ matches = {}, loading = false, filterType, tab, sportId, sportName }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const currentLang = i18n.language.split('-')[0];
 
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
@@ -43,6 +46,28 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
     matches?.Country?.flagUrl;
   const countryDisplayName =
     matches?.countryName?.[i18n?.language || 'en'] || matches?.countryName?.en || matches?.countryName;
+  const sportDisplayName =
+    sportName || matches?.sportName?.[i18n?.language || 'en'] || matches?.sportName?.en || matches?.sportName;
+
+  const buildBreadcrumbItems = (tournament, match) => {
+    const tournamentName = tournament?.tournamentName?.[i18n?.language || 'en'] || tournament?.tournamentName?.en || '';
+    const countryId = matches?.countryId || matches?.country?.countryId;
+    const tournamentId = tournament?.tournamentId;
+
+    const outrightHref = match?.matchId
+      ? `/sportsbook/event?matchId=${match.matchId}&isLive=${`${match?.status}` === '1' && match?.isLive}&providerMatchId=${match?.providerMatchId || ''}&fromTab=2&sportId=${sportId || ''}&tournamentId=${tournamentId || ''}`
+      : `/sportsbook/${sportId}/${countryId || ''}/${tournamentId || ''}?tab=2`;
+
+    return [
+      { label: sportDisplayName || '', href: `/sportsbook/${sportId}?tab=1` },
+      { label: countryDisplayName || '', href: `/sportsbook/${sportId}/${countryId || ''}?tab=1` },
+      {
+        label: tournamentName,
+        href: `/sportsbook/${sportId}/${countryId || ''}/${tournamentId || ''}?tab=1`,
+      },
+      { label: t('sportsbook.outrights'), href: outrightHref },
+    ].filter((item) => item.label);
+  };
 
   const handleViewAllPage = (countryId, tournament) => {
     navigate(`/sportsbook/${sportId}/${countryId}/${tournament?.tournamentId}?tab=1`);
@@ -184,15 +209,77 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId }) =>
                               <ThreeDotLoader size={32} />
                             </Box>
                           ) : tournament?.matches?.length > 0 ? (
-                            <Match
-                              filterType={filterType}
-                              handleLoadMoreClick={() => {
-                                handleLoadMoreMatchesClick(tournament);
-                              }}
-                              matchArray={tournament?.matches}
-                              loadMoreButtonDisabled={Number(tournament.matchCount) <= tournament?.matches.length}
-                              loadMoreButtonLoading={tournament?.loadMoreBtnLoading}
-                            />
+                            tab === 2 ? (
+                              <PopperSearchContentWrapper className="popper-search-content-wrapper">
+                                {tournament.matches.map((match) => {
+                                  const tournamentName =
+                                    tournament?.tournamentName?.[i18n?.language || 'en'] ||
+                                    tournament?.tournamentName?.en ||
+                                    '';
+                                  const matchStatus =
+                                    match?.matchStatus?.[currentLang] ||
+                                    match?.matchStatus?.[i18n?.language] ||
+                                    match?.matchStatus?.en ||
+                                    '';
+                                  const rawMatchName =
+                                    typeof match?.matchName === 'string'
+                                      ? match?.matchName
+                                      : match?.matchName?.[i18n?.language] ||
+                                        match?.matchName?.[currentLang] ||
+                                        match?.matchName?.en ||
+                                        '';
+                                  const matchName = rawMatchName || tournamentName;
+
+                                  return (
+                                    <PopperSearchContentMarkets
+                                      key={match.id || match.matchId}
+                                      t={t}
+                                      matchDate={match?.matchDate}
+                                      teams={match?.teams}
+                                      matchId={match?.matchId}
+                                      isLive={`${match?.status}` === '1' && match?.isLive}
+                                      providerMatchId={match?.providerMatchId}
+                                      sportId={sportId}
+                                      tournamentId={tournament?.tournamentId}
+                                      matchTime={match?.matchTime}
+                                      matchStatus={matchStatus}
+                                      countryName={
+                                        match?.country?.countryName?.[i18n?.language] ||
+                                        match?.country?.countryName?.en ||
+                                        ''
+                                      }
+                                      matchScore={match?.score}
+                                      matchName={matchName}
+                                      breadcrumbsItems={buildBreadcrumbItems(tournament, match)}
+                                      maxBreadcrumbItems={4}
+                                    />
+                                  );
+                                })}
+                                {Number(tournament.matchCount) > tournament?.matches.length && (
+                                  <Box className="load-more-btn-box">
+                                    <CustomButton
+                                      buttonType="quaternary"
+                                      onClick={() => {
+                                        handleLoadMoreMatchesClick(tournament);
+                                      }}
+                                      disabled={tournament?.loadMoreBtnLoading}
+                                    >
+                                      {tournament?.loadMoreBtnLoading ? <ThreeDotLoader /> : t('loadMore')}
+                                    </CustomButton>
+                                  </Box>
+                                )}
+                              </PopperSearchContentWrapper>
+                            ) : (
+                              <Match
+                                filterType={filterType}
+                                handleLoadMoreClick={() => {
+                                  handleLoadMoreMatchesClick(tournament);
+                                }}
+                                matchArray={tournament?.matches}
+                                loadMoreButtonDisabled={Number(tournament.matchCount) <= tournament?.matches.length}
+                                loadMoreButtonLoading={tournament?.loadMoreBtnLoading}
+                              />
+                            )
                           ) : (
                             <DataNotFound label={t('noMatchesFound')} />
                           )
