@@ -31,7 +31,7 @@ import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/s
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
-import HeaderWrapper from './style';
+import { HeaderWrapper } from './style';
 import {
   getWaitlistStart,
   // getWaitlistDetailsStart,

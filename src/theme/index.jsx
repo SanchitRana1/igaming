@@ -201,9 +201,35 @@ const theme = createTheme({
       main: 'rgb(255, 183, 98)',
       mainOpacity: '255, 183, 98',
     },
-    gradient: {
-      sidebarBg: '',
+    flatGold: {
+      main: 'rgba(253, 182, 20, 1)',
     },
+    freshMint: {
+      main: 'rgba(141, 225, 165, 1)',
+    },
+    regentGray: {
+      main: 'rgba(138, 144, 162, 1)',
+    },
+    Gallery: {
+      mainOpacity: 'rgba(239, 239, 239, 1)',
+      mainOpacity500: 'rgba(239, 239, 239, 0.5)',
+    },
+    japaneseBlue: {
+      main: 'rgba(29, 55, 98, 1)',
+    },
+    perfectGray: {
+      main: 'rgba(162, 162, 162, 1)',
+    },
+    snow: {
+      main: 'rgba(255, 255, 255, 1)',
+    },
+    camouflageBlue: {
+      main: 'rgba(40, 76, 132, 1)',
+    },
+
+    // gradient: {
+    //   sidebarBg: '',
+    // },
   },
   typography: {
     fontFamily: ['Figtree', 'Rubik'].join(','),
