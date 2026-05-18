@@ -25,6 +25,8 @@ export const addOrRemoveToBetslip = (
   const resolvedSportId = match?.sportId;
   const sportIconFromStore = state?.sportsbook?.matches?.sportIconMap?.[String(resolvedSportId)];
   const sportIconUrl = sportIconFromStore || '';
+  const tournamentName =
+    match?.tournaments?.tournamentName || match?.tournamentName || match?.tournament?.tournamentName || null;
   const betDetails = {
     countryId: match?.countryId || match?.country?.countryId,
     sportId: resolvedSportId,
@@ -32,6 +34,7 @@ export const addOrRemoveToBetslip = (
     outcomeType: oddName || getTypeEn(odd?.type),
     specialBetValue: odd?.specialBetValue,
     tournamentId: match?.tournamentId,
+    tournamentName,
     odds: odd?.odd,
     providerOutcomeId: odd?.providerOutcomeId,
     marketId: oddMarket?.matchMarket?.marketId,
@@ -57,8 +60,9 @@ export const addOrRemoveToBetslip = (
     // Store raw multi-language data for language switching support
     homeTeamData: homeTeam?.team?.teamName || null,
     awayTeamData: awayTeam?.team?.teamName || null,
-    marketNameData: oddMarket?.matchMarket?.marketName || null,
+    marketNameData: oddMarket?.marketName || oddMarket?.matchMarket?.marketName || null,
     outcomeTypeData: odd?.marketOutcome?.outcomeName || odd?.type || null,
+    tournamentNameData: tournamentName,
   };
 
   const betslipState = state.sportsbook.betslip;

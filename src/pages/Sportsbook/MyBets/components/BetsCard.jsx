@@ -45,16 +45,32 @@ const BetsCard = ({
 
   const getSportName = (sport) => sport?.sportName?.[i18n.language] || sport?.sportName?.en || '';
 
-  const getMarketName = (market, outcome) =>
+  const isOutrightBet = (bet) => bet?.isOutrightBet ?? transaction?.isOutrightBet ?? bet?.Match?.isMatch === false;
+
+  const getMarketLabel = (bet) => {
+    const marketName = isOutrightBet(bet)
+      ? bet?.matchMarket?.marketName?.[i18n.language] || bet?.matchMarket?.marketName?.en
+      : bet?.Market?.marketName?.[i18n.language] || bet?.Market?.marketName?.en;
+
+    return formatMarketName(marketName, bet?.Market?.specifier?.[0], bet?.specialBetValue, [
+      { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
+      { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
+    ]);
+  };
+
+  const getTournamentName = (bet) =>
+    bet?.Tournament?.tournamentName?.[i18n.language] || bet?.Tournament?.tournamentName?.en || '';
+
+  const getOutcomeName = (bet) =>
     formatMarketName(
-      market?.marketName?.[i18n.language] || market?.marketName?.en,
-      market?.specifier?.[0],
-      outcome?.specialBetValue,
+      bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+      bet?.Market?.specifier?.[0],
+      bet?.outcome?.specialBetValue,
       [
-        { type: 'home', team: { ...market?.homeTeam, teamId: Number(market?.homeTeamId) } },
-        { type: 'away', team: { ...market?.awayTeam, teamId: Number(market?.awayTeamId) } },
+        { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
+        { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
       ]
-    );
+    ) || getTypeEn(bet?.outcome?.type || '');
 
   return (
     <BetsCardWrapper className="bets-card">
@@ -94,63 +110,81 @@ const BetsCard = ({
         </Box>
 
         {showAllBets ? (
-          transaction?.Bets?.map((bet, index) => (
-            <Box key={index} className="bet-wrap">
-              <Divider className="heading-text">{getMarketName(bet?.Market, bet)}</Divider>
+          transaction?.Bets?.map((bet, index) => {
+            const isOutright = isOutrightBet(bet);
+            const tournamentName = getTournamentName(bet);
+            const outcomeName = getOutcomeName(bet);
+            return (
+              <Box key={index} className="bet-wrap">
+                <Divider className="heading-text">{getMarketLabel(bet)}</Divider>
 
-              <Box className="icon">
-                {bet?.Sport?.iconUrl ? (
-                  <img src={bet?.Sport?.iconUrl} alt={t('betsDetails.sportIcon')} />
-                ) : (
-                  <DiamondIcon />
-                )}
+                <Box className="icon">
+                  {bet?.Sport?.iconUrl ? (
+                    <img src={bet?.Sport?.iconUrl} alt={t('betsDetails.sportIcon')} />
+                  ) : (
+                    <DiamondIcon />
+                  )}
+                  <Typography variant="h5" className="heading-text">
+                    {getSportName(bet?.Sport)}
+                  </Typography>
+                </Box>
+
                 <Typography variant="h5" className="heading-text">
-                  {getSportName(bet?.Sport)}
+                  {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(bet?.Match?.matchDate).format('h:mm A')}`}
                 </Typography>
-              </Box>
 
-              <Typography variant="h5" className="heading-text">
-                {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(bet?.Match?.matchDate).format('h:mm A')}`}
-              </Typography>
-
-              <Box className="cashout-teams-name-wrap">
-                <Box className="cashout-teams-name-box">
-                  <Box className="text-box" marginBottom={1} paddingBottom={0}>
-                    <Typography variant="h5" className="cashout-team-name">
-                      {getTeamName(bet?.homeTeam)} - {getTeamName(bet?.awayTeam)}
-                    </Typography>
-                  </Box>{' '}
-                  <Box className="text-box">
-                    <Typography variant="h5" className="cashout-team-name" sx={{ textTransform: 'capitalize' }}>
-                      {formatMarketName(
-                        bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
-                        bet?.Market?.specifier?.[0],
-                        bet?.outcome?.specialBetValue,
-                        [
-                          { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
-                          { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
-                        ]
-                      ) || getTypeEn(bet?.outcome?.type || '')}
-                    </Typography>
-                  </Box>
-                  {/* <Box className="text-box">
+                <Box className="cashout-teams-name-wrap">
+                  <Box className="cashout-teams-name-box">
+                    {isOutright ? (
+                      <>
+                        {tournamentName ? (
+                          <Box className="text-box" marginBottom={1} paddingBottom={0}>
+                            <Typography variant="h5" className="cashout-team-name">
+                              {tournamentName}
+                            </Typography>
+                          </Box>
+                        ) : null}
+                        {outcomeName ? (
+                          <Box className="text-box">
+                            <Typography variant="h5" className="cashout-team-name" sx={{ textTransform: 'capitalize' }}>
+                              {outcomeName}
+                            </Typography>
+                          </Box>
+                        ) : null}
+                      </>
+                    ) : (
+                      <>
+                        <Box className="text-box" marginBottom={1} paddingBottom={0}>
+                          <Typography variant="h5" className="cashout-team-name">
+                            {getTeamName(bet?.homeTeam)} - {getTeamName(bet?.awayTeam)}
+                          </Typography>
+                        </Box>{' '}
+                        <Box className="text-box">
+                          <Typography variant="h5" className="cashout-team-name" sx={{ textTransform: 'capitalize' }}>
+                            {outcomeName}
+                          </Typography>
+                        </Box>
+                      </>
+                    )}
+                    {/* <Box className="text-box">
                     <Typography variant="h5" className="cashout-team-name">
                       {getTeamName(bet?.awayTeam)}
                     </Typography>
                   </Box> */}
-                </Box>
-                {transaction?.betType !== 3 && (
-                  <Box className="cashout-scores-wrap">
-                    <Box className="cashout-score-box">
-                      <Typography variant="h6" className="score-text highlighted-score">
-                        {oddsConverter(bet?.price, selectedOddFormate)}
-                      </Typography>
-                    </Box>
                   </Box>
-                )}
+                  {transaction?.betType !== 3 && (
+                    <Box className="cashout-scores-wrap">
+                      <Box className="cashout-score-box">
+                        <Typography variant="h6" className="score-text highlighted-score">
+                          {oddsConverter(bet?.price, selectedOddFormate)}
+                        </Typography>
+                      </Box>
+                    </Box>
+                  )}
+                </Box>
               </Box>
-            </Box>
-          ))
+            );
+          })
         ) : (
           <Box className="cashout-teams-name-wrap">
             <Box className="cashout-teams-name-box">

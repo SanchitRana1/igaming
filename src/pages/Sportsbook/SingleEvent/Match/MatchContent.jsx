@@ -378,14 +378,12 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) =>
     ].filter(Boolean);
   return matchDetails?.currentState !== 'ended' ? (
     <>
-      {!isMobile && <ScoreCard matchDetails={matchDetails} />}
-      {isMobile && !liveTrackerSports.includes(singleEvent?.sportId) && <ScoreCard matchDetails={matchDetails} />}
+      {!showOnlyAllTab && !isMobile && <ScoreCard matchDetails={matchDetails} />}
+      {!showOnlyAllTab && isMobile && !liveTrackerSports.includes(singleEvent?.sportId) && (
+        <ScoreCard matchDetails={matchDetails} />
+      )}
 
-      {marketCategories.length === 0 && !marketLoading ? (
-        <Box mt={2}>
-          <DataNotFound label={t('noMarketsFound')} />
-        </Box>
-      ) : showOnlyAllTab ? (
+      {showOnlyAllTab ? (
         <div className="outright-markets-wrapper">
           <Markets
             singleEventMarket={matchMarket?.markets}
@@ -399,6 +397,10 @@ const MatchContent = ({ singleEvent, singleEventMarket, marketIds, fromTab }) =>
             categoryName="All"
           />
         </div>
+      ) : marketCategories.length === 0 && !marketLoading ? (
+        <Box mt={2}>
+          <DataNotFound label={t('noMarketsFound')} />
+        </Box>
       ) : (
         <CustomTabs
           tabs={linkGamesTab}
