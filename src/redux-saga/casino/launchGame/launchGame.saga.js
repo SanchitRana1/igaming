@@ -11,6 +11,7 @@ function* launchGameWatcher() {
 }
 
 function* launchGameWorker(action) {
+  const payload = action?.payload;
   try {
     // const currencyId = yield select((state) => state.user?.activeWallet?.currency?.id);
     const ip = yield call(getClientIp);
@@ -21,13 +22,17 @@ function* launchGameWorker(action) {
     }
     if (data.message) {
       yield put(launchGameFailure({ error: data.message }));
-      yield delay(1000);
-      yield put(navigateTo(-1));
+      if (payload?.selectedWalletCode === 'BONUS') {
+        yield delay(1000);
+        yield put(navigateTo(-1));
+      }
     }
   } catch (error) {
     notify('ERROR', error?.message);
-    yield delay(1000);
-    yield put(navigateTo(-1));
+    if (payload?.selectedWalletCode === 'BONUS') {
+      yield delay(1000);
+      yield put(navigateTo(-1));
+    }
     yield put(launchGameFailure());
   }
 }
