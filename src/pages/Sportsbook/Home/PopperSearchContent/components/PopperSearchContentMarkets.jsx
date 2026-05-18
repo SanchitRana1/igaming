@@ -7,6 +7,7 @@ import { Box, Typography } from '@mui/material';
 import CustomBreadcrumbs from '../../../../../components/Common_UI/CustomBreadcrumbs/CustomBreadcrumbs';
 import ChevronRightIcon from '../../../../../assets/icons/Chevron-Right';
 import { getEventTeams } from '../../../../../helpers/sportsBookHelper';
+import CustomButton from '../../../../../components/Common_UI/CustomButton/CustomButton';
 // import { Box, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -40,6 +41,7 @@ const PopperSearchContentMarkets = ({
   breadcrumbsItems,
   maxBreadcrumbItems = 3,
   onCardClick,
+  showMarketCount = false,
 }) => {
   const { homeTeamName, awayTeamName } = useMemo(() => getEventTeams(teams), [teams]);
   const displayHomeTeam = homeTeamName || homeTeam || matchName || '';
@@ -56,6 +58,7 @@ const PopperSearchContentMarkets = ({
   const location = useLocation();
   const params = new URLSearchParams(location.search);
   const fromTab = params.get('tab') || params.get('fromTab');
+  const marketCount = Number(marketsLength || 0);
 
   const onClick = () => {
     if (onCardClick) {
@@ -96,6 +99,20 @@ const PopperSearchContentMarkets = ({
               </Box>
             )}
           </Box>
+          {showMarketCount && marketsLength !== undefined && marketsLength !== null && (
+            <Box className="odds-markets-count-box">
+              <CustomButton
+                buttonType="secondary"
+                className="markets-count-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onClick();
+                }}
+              >
+                {marketCount === 0 ? marketCount : `+${marketCount}`}
+              </CustomButton>
+            </Box>
+          )}
         </Box>
         {isLive ? (
           <Box className="status-box">
@@ -138,6 +155,8 @@ PopperSearchContentMarkets.propTypes = {
   ).isRequired,
   maxBreadcrumbItems: PropTypes.number,
   onCardClick: PropTypes.func,
+  marketsLength: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  showMarketCount: PropTypes.bool,
 };
 
 PopperSearchContentMarkets.defaultProps = {
@@ -148,6 +167,8 @@ PopperSearchContentMarkets.defaultProps = {
   tournamentId: null,
   onCardClick: null,
   maxBreadcrumbItems: 3,
+  marketsLength: 0,
+  showMarketCount: false,
   // statusText: '',
 };
 
