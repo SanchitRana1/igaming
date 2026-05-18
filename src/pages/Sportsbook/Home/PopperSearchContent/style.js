@@ -111,6 +111,17 @@ const PopperSearchContentWrapper = styled(Box)(({ theme }) => ({
               },
             },
           },
+
+          '.odds-markets-count-box': {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+
+            '.markets-count-btn': {
+              minHeight: 'unset !important',
+              padding: `${theme.spacing(0.125, 0.375)} !important`,
+            },
+          },
         },
 
         '.status-text': {

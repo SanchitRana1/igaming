@@ -81,7 +81,7 @@ const ButtonWrapper = styled(Button)(({ theme }) => ({
     },
 
     '&:hover': {
-      backgroundColor: `${theme.palette.freshMint.main} !important`,
+      backgroundColor: `${theme.palette.secondary.dark} !important`,
     },
   },
 
