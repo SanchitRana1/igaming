@@ -1,0 +1,75 @@
+* {
+  font-family: 'Lexend', serif !important;
+  box-sizing: border-box;
+  color-scheme: dark;
+  padding: 0;
+  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primaryLight-500) var(--primaryMain-250);
+}
+
+// html {
+//   overscroll-behavior: none;
+//   padding-right: 0px !important;
+//   scrollbar-gutter: stable;
+// }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cetaceanBlue-1000) !important;
+  font-family: 'Lexend', serif !important;
+  color: var(--white-1000);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  user-select: none;
+}
+
+#veriffFrame {
+  color-scheme: light;
+}
+
+.test-green {
+  background-color: #00ff00 !important; /* Green background for testing */
+  border: 2px solid #008000; /* Green border */
+}
+
+.test-red {
+  background-color: #ff0000 !important; /* Red background for testing */
+  border: 2px solid #800000; /* Red border */
+}
+
+.support-btn {
+  width: 3rem;
+  height: 3rem;
+  background-color: rgb(0, 231, 219);
+  border: 0;
+  border-radius: 100%;
+  z-index: 100;
+  cursor: pointer;
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  transition: 200ms all ease-in-out;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: rgba(2, 27, 68, 1);
+  }
+
+  &:hover {
+    background-color: rgba(0, 231, 219, 0.692);
+  }
+
+  @media screen and (max-width: 769.98px) {
+    bottom: 5rem;
+  }
+}
+
+.intercom-namespace .intercom-messenger-frame {
+  right: 1rem !important;
+  bottom: 1rem !important;
+}

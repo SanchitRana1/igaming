@@ -1,0 +1,77 @@
+import React, { useEffect } from 'react';
+import { Grid, Stack, Typography } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
+import AccountContentCard from '@component/Common_UI/AccountContentCard/AccountContentCard';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
+import { getKycDataStart, getKycURLStart } from '@reduxSaga/kyc/kyc.redux';
+import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
+import { getKYCStatus } from '@utils/constants';
+import { useTranslation } from 'react-i18next';
+import { openErrorToaster } from '@network/interceptors/handlers/toaster.helpers';
+
+const VerifyDetails = ({ handleTabChange }) => {
+  const dispatch = useDispatch();
+  const { loading, kycData } = useSelector((state) => state.kyc);
+  const showVerifyButton = kycData.kycStatus === '0' || kycData.kycStatus === '3' || kycData.kycStatus === '4';
+  const { isLoggedIn } = useSelector((state) => state.auth);
+  const { userData } = useSelector((state) => state.profile);
+  const { t } = useTranslation();
+  const kycStatusTranslations = getKYCStatus(t);
+
+  useEffect(() => {
+    dispatch(getKycDataStart());
+  }, [dispatch]);
+
+  const handleKycVerification = () => {
+    if (isLoggedIn && !userData?.isProfileComplete) {
+      openErrorToaster({ message: t('completeProfile') });
+      handleTabChange('test', 0);
+      return;
+    }
+    if (showVerifyButton) {
+      dispatch(getKycURLStart({ dispatch }));
+    }
+  };
+
+  return (
+    <Stack spacing={{ us: 1, lg: 1.75, xl: 2.5 }}>
+      <AccountContentCard title={t('uploadIdentification')} subheader={t('uploadIdentificationSubheader')}>
+        <Grid container spacing={1.5}>
+          <Grid item lg={12} sm={12}>
+            <Typography variant="h5" className="kyc-message-text">
+              <Typography component="strong">{t('kyc')} : </Typography>
+              <Typography component="span" className="status-text">
+                {kycStatusTranslations?.[kycData.kycStatus] || ''}
+              </Typography>
+            </Typography>
+          </Grid>
+
+          {kycData.reason ? (
+            <Grid item lg={12} sm={12}>
+              <Typography variant="h5" className="kyc-message-text">
+                <Typography component="strong">{t('reason')} : </Typography>
+                <Typography component="span">{kycData.reason || ''}</Typography>
+              </Typography>
+            </Grid>
+          ) : null}
+
+          <Grid item lg={12} sm={12}>
+            {showVerifyButton ? (
+              <CustomButton disabled={loading} onClick={handleKycVerification} buttonType="primary">
+                {t('clickHereToCompleteKYC')}
+              </CustomButton>
+            ) : null}
+          </Grid>
+
+          {loading ? (
+            <Grid item lg={12} sm={12} justifyContent="center" textAlign="center">
+              <ThreeDotLoader />
+            </Grid>
+          ) : null}
+        </Grid>
+      </AccountContentCard>
+    </Stack>
+  );
+};
+
+export default VerifyDetails;

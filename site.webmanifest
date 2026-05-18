@@ -1,0 +1,43 @@
+{
+    "name": "Betski.com",
+    "short_name": "Betski",
+    "description": "Betski",
+    "id": "/",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#090a1d",
+    "theme_color": "#000000",
+    "icons": [
+        {
+            "src": "/favicon-16.png",
+            "sizes": "16x16",
+            "type": "image/png"
+        },
+        {
+            "src": "/favicon-32.png",
+            "sizes": "32x32",
+            "type": "image/png"
+        },
+        {
+            "src": "/favicon-144.png",
+            "sizes": "144x144",
+            "type": "image/png"
+        }
+    ],
+     "screenshots": [
+        {
+        "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/Screenshot from 2025-11-25 17-27-52.png",
+        "sizes": "388x842",
+        "type": "image/png",
+        "form_factor": "narrow",
+        "label": "Betski"
+        },
+        {
+        "src": "https://betski-prod-storage.s3.us-east-1.amazonaws.com/assets/images/svg-images/betskiBanner.png",
+        "sizes": "1840x1082",
+        "type": "image/png",
+        "form_factor": "wide",
+        "label": "Betski"
+        }
+    ]
+}
