@@ -20,15 +20,33 @@ const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
     const isMultiple = betType === 2;
     const totalOdds = Bets?.reduce((acc, b) => acc * (Number(b?.outcome?.odd || b?.price) || 1), 1);
 
+    const isOutright = betslip?.isOutrightBet ?? Bets?.[0]?.isOutrightBet ?? Bets?.[0]?.Match?.isMatch === false;
+    const tournamentName =
+      Bets?.[0]?.Tournament?.tournamentName?.[i18n?.language] ||
+      Bets?.[0]?.Tournament?.tournamentName?.en ||
+      Bets?.[0]?.tournamentName?.[i18n?.language] ||
+      Bets?.[0]?.tournamentName?.en ||
+      Bets?.[0]?.tournamentName ||
+      '';
+
     const homeName = Bets[0]?.homeTeam?.teamName?.[i18n?.language] || Bets[0]?.homeTeam?.teamName?.en || '';
     const awayName = Bets[0]?.awayTeam?.teamName?.[i18n?.language] || Bets[0]?.awayTeam?.teamName?.en || '';
+    const hasTeams = Boolean(homeName || awayName);
+    const fallbackMatchName = isMobile
+      ? hasTeams
+        ? `${getInitials(homeName)} ${t('betsDetails.vs')} ${getInitials(awayName)}`
+        : t('betsDetails.match')
+      : hasTeams
+        ? `${homeName} ${t('betsDetails.vs')} ${awayName}`
+        : t('betsDetails.match');
+    const matchName = isMultiple
+      ? t('betsDetails.multiple')
+      : isOutright && tournamentName
+        ? tournamentName
+        : fallbackMatchName;
 
     return {
-      matchName: isMultiple
-        ? t('betsDetails.multiple')
-        : isMobile
-          ? `${getInitials(homeName)} ${t('betsDetails.vs')} ${getInitials(awayName)}`
-          : `${homeName} ${t('betsDetails.vs')} ${awayName}`,
+      matchName,
       username: User?.userName || '',
       isPrivate: User?.isPrivate || false,
       stake,
@@ -39,6 +57,7 @@ const transformSimpleBets = (betslipList, isMobile, t, i18n) =>
       profileImage: '',
       isMultiple,
       possibleWinAmount,
+      isOutrightBet: isOutright,
       fullData: { User, stake, createdAt, Bets, betType },
     };
   });

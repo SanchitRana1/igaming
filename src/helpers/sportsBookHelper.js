@@ -1074,7 +1074,7 @@ export const buildOutcomeName = (outcome, outcomeName) => {
     providerId.includes('sr:winning_method');
 
   return {
-    en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : providerId,
+    en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : getTypeEn(outcome?.type) || providerId,
   };
 };
 

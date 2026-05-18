@@ -228,6 +228,7 @@ const Markets = ({
       cbOdds?.probablity ?? cbOdds?.probability ?? cbOdds?.data?.probablity ?? cbOdds?.data?.probability;
     const resolvedSportId = matchDetails?.sportId;
     const sportIconUrl = sportIconMap?.[String(resolvedSportId)];
+    const tournamentName = matchDetails?.tournaments?.tournamentName || null;
 
     const sgmBets = betslipBets.filter((b) => b.isSameGameMulti);
     const nonSgmBets = betslipBets.filter((b) => !b.isSameGameMulti);
@@ -257,6 +258,7 @@ const Markets = ({
           outcomeType: 'Custom Bet',
           specialBetValue: primarySel?.outcome?.specialBetValue,
           tournamentId: matchDetails?.tournamentId,
+          tournamentName,
           odds: combinedOdds,
           cbProbability: combinedProbability,
           providerOutcomeId: primarySel?.outcome?.providerOutcomeId,
@@ -286,6 +288,7 @@ const Markets = ({
           awayTeamData: awayTeam?.team?.teamName || null,
           marketNameData: primarySel?.rawMarketName || null,
           outcomeTypeData: null, // Custom bet doesn't need outcome type data
+          tournamentNameData: tournamentName,
         },
       })
     );

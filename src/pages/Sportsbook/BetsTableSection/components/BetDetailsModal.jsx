@@ -40,6 +40,15 @@ const BetDetailModal = ({ bet, onClose, betSlipId, showCurrencyBadge = false }) 
   const { currentBetInfoLoading, currentBetInfo } = useSelector((state) => state.sportsbook.betslip);
   const dispatch = useDispatch();
   const isSgm = currentBetInfo?.betType === 3;
+  const getSportName = (sport) => sport?.sportName?.[i18n.language] || sport?.sportName?.en || '';
+  const isOutrightBet = (betInfo) =>
+    betInfo?.isOutrightBet ??
+    currentBetInfo?.isOutrightBet ??
+    bet?.isOutrightBet ??
+    betInfo?.isOutright ??
+    currentBetInfo?.isOutright ??
+    bet?.isOutright ??
+    betInfo?.Match?.isMatch === false;
 
   const buildSgmBetDetails = () => {
     const primaryBet = currentBetInfo?.Bets?.[0];
@@ -338,63 +347,85 @@ const BetDetailModal = ({ bet, onClose, betSlipId, showCurrencyBadge = false }) 
                           </Box>
                         );
                       })()
-                    : currentBetInfo.Bets.map((subBet) => (
-                        <Box key={subBet.betId} className="card-body-inner">
-                          <Box className="teams-text-box">
-                            <Typography component="h6" className="teams-name-text">
-                              {subBet?.Sport?.iconUrl ? (
-                                <img src={subBet?.Sport?.iconUrl} alt="sport-icon" className="sport-icon" />
-                              ) : (
-                                <DotIcon />
-                              )}
+                    : currentBetInfo.Bets.map((subBet) => {
+                        const isOutright = isOutrightBet(subBet);
+                        const marketName = isOutright
+                          ? subBet?.matchMarket?.marketName?.[i18n?.language] || subBet?.matchMarket?.marketName?.en
+                          : subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en;
+                        const formattedMarket = formatMarketName(
+                          marketName,
+                          subBet?.Market?.specifier,
+                          subBet?.specialBetValue,
+                          [
+                            { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
+                            { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
+                          ]
+                        );
+                        const tournamentName =
+                          subBet?.Tournament?.tournamentName?.[i18n?.language] ||
+                          subBet?.Tournament?.tournamentName?.en ||
+                          subBet?.tournamentName?.[i18n?.language] ||
+                          subBet?.tournamentName?.en ||
+                          subBet?.tournamentName ||
+                          '';
+                        const outcomeName =
+                          formatMarketName(
+                            subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+                            subBet?.Market?.specifier?.[0],
+                            subBet?.outcome?.specialBetValue,
+                            [
+                              { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
+                              { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
+                            ]
+                          ) || getTypeEn(subBet?.outcome?.type || '');
+                        const homeTeamName =
+                          subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en || '';
+                        const awayTeamName =
+                          subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en || '';
+                        return (
+                          <Box key={subBet.betId} className="card-body-inner">
+                            <Box className="teams-text-box">
+                              <Typography component="h6" className="teams-name-text">
+                                {subBet?.Sport?.iconUrl ? (
+                                  <img src={subBet?.Sport?.iconUrl} alt="sport-icon" className="sport-icon" />
+                                ) : (
+                                  <DotIcon />
+                                )}
 
-                              <Typography component="span">
-                                {subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en} &{' '}
-                                <br />
-                                {subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en}
+                                <Typography component="span">
+                                  {isOutright ? (
+                                    tournamentName || getSportName(subBet?.Sport)
+                                  ) : (
+                                    <>
+                                      {homeTeamName} & <br />
+                                      {awayTeamName}
+                                    </>
+                                  )}
+                                </Typography>
                               </Typography>
-                            </Typography>
 
-                            <Typography component="span" className="label-text">
-                              {formatMarketName(
-                                subBet?.Market?.marketName?.[i18n?.language] || subBet?.Market?.marketName?.en,
-                                subBet?.Market?.specifier,
-                                subBet?.specialBetValue,
-                                [
-                                  { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
-                                  { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
-                                ]
+                              {formattedMarket && (
+                                <Typography component="span" className="label-text">
+                                  {formattedMarket}
+                                </Typography>
                               )}
-                            </Typography>
-                          </Box>
+                            </Box>
 
-                          <Typography component="span" className="date-time-text">
-                            {formattedDate(subBet?.Match?.matchDate)}
-                          </Typography>
+                            <Typography component="span" className="date-time-text">
+                              {formattedDate(subBet?.Match?.matchDate)}
+                            </Typography>
 
-                          <Box className="winner-team-box">
-                            <Typography variant="h6" className="winner-team-name">
-                              {/* {subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor1}'
-                              ? subBet?.homeTeam?.teamName?.[i18n?.language] || subBet?.homeTeam?.teamName?.en
-                              : subBet?.outcome?.marketOutcome?.outcomeName?.en === '{$competitor2}'
-                                ? subBet?.awayTeam?.teamName?.[i18n?.language] || subBet?.awayTeam?.teamName?.en
-                                : subBet?.outcome?.marketOutcome?.outcomeName?.en} */}
-                              {formatMarketName(
-                                subBet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
-                                subBet?.Market?.specifier?.[0],
-                                subBet?.outcome?.specialBetValue,
-                                [
-                                  { type: 'home', team: { ...subBet?.homeTeam, teamId: Number(subBet?.homeTeamId) } },
-                                  { type: 'away', team: { ...subBet?.awayTeam, teamId: Number(subBet?.awayTeamId) } },
-                                ]
-                              ) || getTypeEn(subBet?.outcome?.type || '')}
-                            </Typography>
-                            <Typography component="span" className="winner-team-odd-text">
-                              {subBet?.price?.toFixed(2)}
-                            </Typography>
+                            <Box className="winner-team-box">
+                              <Typography variant="h6" className="winner-team-name">
+                                {outcomeName}
+                              </Typography>
+                              <Typography component="span" className="winner-team-odd-text">
+                                {subBet?.price?.toFixed(2)}
+                              </Typography>
+                            </Box>
                           </Box>
-                        </Box>
-                      )))}
+                        );
+                      }))}
               </Box>
 
               <Box className="cashout-list-text-wrap">
