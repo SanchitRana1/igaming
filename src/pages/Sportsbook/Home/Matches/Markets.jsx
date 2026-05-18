@@ -10,7 +10,7 @@ const Markets = ({ match, betStatus, isLive, market, key, teamName, providerMatc
   const { t, i18n } = useTranslation();
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
 
-  const { is2Column, specifier } = checkIs2Column(market?.matchMarket?.specifier, market.outcome.length);
+  const { is2Column, specifier } = checkIs2Column(market?.matchMarket?.specifier, market?.outcome.length);
   const outcomes = getFormattedOutcomes(market?.outcome, is2Column, false, specifier);
   const outcomeSpecifier = market?.outcome?.[market.outcome.length - 1]?.specialBetValue || '';
   const marketName = formatMarketName(
