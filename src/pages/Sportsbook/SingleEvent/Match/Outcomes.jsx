@@ -39,14 +39,14 @@ const Outcomes = ({
   hasWinningMargin,
   isPlayerProp,
 }) => {
-  const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
-  // const teamName = teams || [];
+  const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
+  const teams = singleEvent?.teams || [];
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const flatOutcomes = outcomes?.flat() || [];
-  const homeTeamName = teams?.find((team) => team.type === 'home');
-  const awayTeamName = teams?.find((team) => team.type === 'away');
+  const homeTeamName = teams.find((team) => team.type === 'home');
+  const awayTeamName = teams.find((team) => team.type === 'away');
   // Replace placeholders in outcome names
   const flatOutcomesWithNames = flatOutcomes.map((outcome) => {
     let outcomeName = outcome?.marketOutcome?.outcomeName?.en || '';
@@ -149,7 +149,7 @@ const Outcomes = ({
 
   // ✅ Extract all names that match the format
   const selectOutcomes =
-    marketName === 'Halftime/fulltime' || rawMarketName.en === 'Halftime/fulltime'
+    marketName === 'Halftime/fulltime' || rawMarketName?.en === 'Halftime/fulltime'
       ? flatOutcomesWithNames
           .map((outcome) => outcome?.marketOutcome?.outcomeName?.en)
           .filter((name) => name && name.includes('/'))

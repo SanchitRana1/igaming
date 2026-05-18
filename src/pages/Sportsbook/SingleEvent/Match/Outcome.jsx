@@ -35,7 +35,7 @@ const Outcome = ({
   customLabel,
 }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
-  const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
+  const teams = singleEvent?.teams || [];
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teams,
     outcome,
