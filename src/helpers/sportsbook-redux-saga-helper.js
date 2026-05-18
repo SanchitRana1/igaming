@@ -502,7 +502,7 @@ export function makeConnection({
 //   return { tempMarkets, isMarketUpdated };
 // };
 
-export const marketTransformer = (matchMarkets, page) => {
+export const marketTransformer = (matchMarkets, page, isMatch = true) => {
   const rows = matchMarkets?.rows || [];
   const count = matchMarkets?.count || 0;
   const pageSize = matchMarkets?.pageSize || 4;
@@ -525,18 +525,24 @@ export const marketTransformer = (matchMarkets, page) => {
         isPlayerMarket = parsedMarketSpecifier.some((spec) => spec?.name === 'player' && spec?.type === 'string');
       }
     }
-    if (marketIdMap[marketId] && !isPlayerMarket) {
+
+    // For outrights (isMatch === false), never merge — each matchMarketId is a separate accordion
+    const shouldMerge = isMatch && marketIdMap[marketId] && !isPlayerMarket;
+
+    if (shouldMerge) {
       const existingKey = marketIdMap[marketId];
       // Merge outcomes
       tempMarket[existingKey].outcome = [...tempMarket[existingKey].outcome, ...outcome];
       // Add matchMarketId to array
       tempMarket[existingKey].matchMarketIds.push(matchMarketId);
     } else {
-      marketIdMap[marketId] = matchMarketId;
+      if (isMatch) {
+        marketIdMap[marketId] = matchMarketId;
+      }
       tempMarket[matchMarketId] = {
         ...market,
         outcome: [...outcome],
-        matchMarketIds: [matchMarketId], // 🆕 store all matchMarketIds for this marketId
+        matchMarketIds: [matchMarketId],
       };
       marketIds.push(matchMarketId);
     }
