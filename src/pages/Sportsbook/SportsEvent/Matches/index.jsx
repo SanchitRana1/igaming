@@ -236,6 +236,8 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId, spor
                                       t={t}
                                       matchDate={match?.matchDate}
                                       teams={match?.teams}
+                                      marketsLength={match?.totalMarket || 0}
+                                      showMarketCount
                                       matchId={match?.matchId}
                                       isLive={`${match?.status}` === '1' && match?.isLive}
                                       providerMatchId={match?.providerMatchId}
