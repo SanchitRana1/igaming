@@ -51,46 +51,50 @@ const CustomTable = ({
               ))}
             {loading === false &&
               (data.length > 0 ? (
-                data.map((row, index) => (
-                  <TableRow key={row} onClick={() => onRowClick && onRowClick(row, index)}>
-                    {/* {columns.map((column) => (
+                data.map((row, index) => {
+                  const rowKey = `row-${index}`;
+
+                  return (
+                    <TableRow key={rowKey} onClick={() => onRowClick && onRowClick(row, index)}>
+                      {/* {columns.map((column) => (
                       <TableCell key={column.id} align={column?.align || 'left'}>
                         {row[column.id] ?? '-'}
                       </TableCell>
                     ))} */}
-                    {columns.map((column, colIndex) => {
-                      const mapToLower = (column?.mapTo || '').toString().toLowerCase();
-                      const idLower = (column.id || '').toString().toLowerCase();
-                      const isPlayerCol =
-                        mapToLower === 'user' ||
-                        idLower === 'player' ||
-                        idLower.endsWith('.player') ||
-                        idLower.includes('.player');
+                      {columns.map((column, colIndex) => {
+                        const mapToLower = (column?.mapTo || '').toString().toLowerCase();
+                        const idLower = (column.id || '').toString().toLowerCase();
+                        const isPlayerCol =
+                          mapToLower === 'user' ||
+                          idLower === 'player' ||
+                          idLower.endsWith('.player') ||
+                          idLower.includes('.player');
 
-                      const cellKey = column.id || `col-${colIndex}`;
+                        const cellKey = column.id || `col-${colIndex}`;
 
-                      return (
-                        <TableCell
-                          key={cellKey}
-                          align={column?.align || 'left'}
-                          onClick={
-                            isPlayerCol
-                              ? (e) => {
-                                  e.stopPropagation();
-                                  if (onProfileClick) {
-                                    onProfileClick(index);
+                        return (
+                          <TableCell
+                            key={cellKey}
+                            align={column?.align || 'left'}
+                            onClick={
+                              isPlayerCol
+                                ? (e) => {
+                                    e.stopPropagation();
+                                    if (onProfileClick) {
+                                      onProfileClick(index);
+                                    }
                                   }
-                                }
-                              : undefined
-                          }
-                          style={isPlayerCol ? { cursor: 'pointer' } : {}}
-                        >
-                          {row[column.id] ?? '-'}
-                        </TableCell>
-                      );
-                    })}
-                  </TableRow>
-                ))
+                                : undefined
+                            }
+                            style={isPlayerCol ? { cursor: 'pointer' } : {}}
+                          >
+                            {row[column.id] ?? '-'}
+                          </TableCell>
+                        );
+                      })}
+                    </TableRow>
+                  );
+                })
               ) : (
                 <TableRow>
                   <TableCell colSpan={columns.length || 1} align="center" className="no-data-cell">

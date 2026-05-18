@@ -24,14 +24,15 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId
 
   const isActive = isOddActive(bets, outcome, isLive);
   const oddName = useMemo(
-    () =>
-      getOddName(
-        teamName,
-        outcome?.marketOutcome?.outcomeName?.en || getTypeEn(outcome?.type),
-        outcome?.specialBetValue,
-        is2Column,
-        gridView
-      ),
+    () => {
+      const outcomeNameEn = outcome?.marketOutcome?.outcomeName?.en || '';
+      const typeName = getTypeEn(outcome?.type);
+      // Prefer type names for outrights (isMatch === false); otherwise prefer outcome names.
+      const isOutright = match?.isMatch === false;
+      const baseName = isOutright ? typeName || outcomeNameEn : outcomeNameEn || typeName;
+      return getOddName(teamName, baseName, outcome?.specialBetValue, is2Column, gridView);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       i18n.language,
       is2Column,
@@ -40,6 +41,7 @@ const useOutcome = (teamName, outcome, is2Column, match, isLive, providerMatchId
       outcome?.type,
       teamName,
       gridView,
+      match?.isMatch,
     ]
   );
 

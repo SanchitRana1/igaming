@@ -79,6 +79,9 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   let marketName = getLocalizedText(outcome.marketNameData, outcome.marketName);
   marketName = replaceAllPlaceholders(marketName);
 
+  let tournamentName = getLocalizedText(outcome.tournamentNameData, outcome.tournamentName);
+  tournamentName = replaceAllPlaceholders(tournamentName);
+
   // For outcome type: prefer the already-formatted outcomeType over raw data
   // The outcomeType should already have all placeholders (hcp, total, etc.) replaced
   let outcomeType = outcome.outcomeType || getLocalizedText(outcome.outcomeTypeData, '');
@@ -86,6 +89,8 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   if (outcomeType.includes('{$competitor')) {
     outcomeType = replaceAllPlaceholders(outcomeType);
   }
+  const matchLabel = [homeTeam, awayTeam].filter(Boolean).join(' - ');
+  const headingText = matchLabel || tournamentName;
   useEffect(() => {
     if (timer.current) {
       clearTimeout(timer.current);
@@ -151,7 +156,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
             );
           }}
         >
-          {`${homeTeam || ''} - ${awayTeam || ''}`}
+          {headingText || ''}
         </Typography>
         <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome, isRecent)} className="close-btn">
           <CloseXIcon />
