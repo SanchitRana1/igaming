@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
@@ -39,7 +40,7 @@ const FreeSpinModal = ({ open, setOpen, data }) => {
       </CustomButton> */}
 
       <CustomModalDialog
-        open={open}
+        open={false}
         onClose={handleClose}
         fullWidth
         maxWidth="sm"

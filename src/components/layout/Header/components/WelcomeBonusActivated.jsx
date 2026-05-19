@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import { Typography, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
@@ -47,7 +48,7 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
 
   return (
     <CustomModalDialog
-      open={open}
+      open={false}
       onClose={handleClose}
       fullWidth
       maxWidth="sm"
