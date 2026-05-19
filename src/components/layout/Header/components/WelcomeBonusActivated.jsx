@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Typography, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
 // import LogoWhite2 from '../../../../../public/assets/images/stock-images/logo_white_2.webp';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
@@ -14,6 +14,12 @@ import CalendorIcons from '../../../../assets/icons/CalendorIcons';
 import GoldCoinsIcons from '../../../../assets/icons/GoldCoinsIcons';
 import { formatCurrencyComma, getDaysLeft } from '../../../../helpers/helper';
 import { getUpdateNotificationStart } from '../../../../redux-saga/notifications/notifications.redux';
+import {
+  setDefaultCurrencyStart,
+  updateActiveWallet,
+  updateWalletBalance,
+} from '../../../../redux-saga/user/user.redux';
+import { setLocalStorage } from '../../../../utils/storage';
 
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
@@ -23,6 +29,7 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
   const navigate = useNavigate();
   const { maxBet, amountToWager, totalAmount, expireDate } = data?.payload || {};
   const expiryDate = getDaysLeft(expireDate);
+  const { userWallets } = useSelector((state) => state.user);
 
   const handleClose = () => {
     dispatch(
@@ -44,6 +51,35 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
     navigate('/casino');
     setOpen(false);
   };
+
+  const handleCombineBonusWallet = () => {
+    const bonusWalletData = userWallets?.find(
+      (wallet) => (wallet?.Currency?.code || wallet?.currencyCode || '').toUpperCase() === 'BONUS'
+    );
+
+    if (!bonusWalletData) return;
+
+    dispatch(
+      setDefaultCurrencyStart({
+        isFiat: false,
+        currencyId: bonusWalletData?.Currency?.id,
+        toggleModal: false,
+      })
+    );
+
+    dispatch(updateWalletBalance(Number(bonusWalletData?.amount).toFixed(9)));
+
+    setLocalStorage('currency', bonusWalletData);
+    setLocalStorage('activeWallet', bonusWalletData);
+
+    dispatch(updateActiveWallet(bonusWalletData));
+  };
+
+  useEffect(() => {
+    if (!open) return;
+
+    handleCombineBonusWallet();
+  }, [open, userWallets]);
 
   return (
     <CustomModalDialog
