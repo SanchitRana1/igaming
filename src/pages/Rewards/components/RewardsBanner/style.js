@@ -8,7 +8,7 @@ const RewardsBannerWrapper = styled(Box)(({ theme }) => ({
       width: '100%',
       maxWidth: theme.layoutComponent.containerWidth,
       margin: `${theme.spacing(0)} auto`,
-
+      cursor: 'pointer',
       '.rewards-banner-box': {
         width: '100%',
         aspectRatio: '1220/300',

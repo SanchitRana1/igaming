@@ -455,11 +455,12 @@ const en = {
   // Navigation and Menu
   homeNav: 'Home',
   allPromotions: 'All Promotions',
-  weeklyRaces: 'Weekly Races',
+  weeklyRaces: 'Weekly Race',
   weekly: 'Weekly',
   monthly: 'Monthly',
-  monthlyRaces: 'Monthly Races',
+  monthlyRaces: 'Monthly Race',
   raceResetsIn: 'Race resets in:',
+  raceWillStartSoon: 'Race will start soon !',
 
   // VIP and Rewards
   rewards: 'Rewards',
@@ -746,9 +747,9 @@ const en = {
   betSlip: 'Bet Slip',
   betSlipSettingsTitle: 'Bet Slip Settings',
   oddsChangeSettings: 'Odds Change Settings',
-  acceptAllOddsChanges: 'Accept all odds changes',
-  acceptHigherOddsOnly: 'Accept only higher odds',
-  noOddsChangeAccepted: 'No odds change accepted',
+  acceptAllOddsChanges: 'Accept Any Odds',
+  acceptHigherOddsOnly: 'Accept Only Higher Odds',
+  noOddsChangeAccepted: 'No Odds Changes Accepted',
   emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
   betPlacedByUser: 'This bet was placed by {{userName}} on {{date}} at {{time}}.',
   noFavorites: 'You have no favorite games yet.',
@@ -1037,6 +1038,7 @@ const en = {
   liveCasinoRule: 'Live Casino: x 1',
   tableGamesRule: 'Table Games: x 3',
   gameShowsRule: 'Game Shows: x 3',
+
   // Two-Factor Authentication
   twoFactorAuthentication: 'Two-Factor Authentication',
   addExtraLayerOfSecurity: 'Add an extra layer of security to protect your account',
@@ -1259,11 +1261,11 @@ const en = {
 
     eligible1: 'Be <strong>18 years of age or older</strong>',
     eligible2: 'Create a Betski account for the first time',
-    eligible3: 'Make a <strong> first minimum deposit of USD $5</strong>',
+    eligible3: 'Make a <strong>first minimum deposit of {{amount}}</strong>',
     eligible4: 'Be located in an eligible jurisdiction',
 
     howItWorksTitle: 'How does the promotion work?',
-    how1: 'The user makes their first deposit of at least <strong>USD $5.</strong>',
+    how1: 'The user makes their first deposit of at least <strong>{{amount}}</strong>',
     how2: 'Once the deposit is confirmed, Betski will automatically credit a <strong>Free Bet equal to 100% of the deposited amount</strong>, up to a maximum of <strong>USD $100.</strong>',
     how3: 'Deposits below the minimum required amount do not activate the promotion.',
     how4: 'If the initial deposit exceeds USD $100, the Free Bet will still be capped at <strong>USD $100.</strong>',
@@ -1388,6 +1390,12 @@ const en = {
   combineModalSubtitle: 'Free Spins & Bonus Activated',
   combineModalInfo: 'Enjoy your free spins and bonus-start playing now.',
   eligibilityForFreeSpins: 'Eligibility for free spins',
+  // VIP Level Up Modal
+  levelUp: 'Level Up!',
+  newVipTierMessage: 'You’ve reached a new VIP Tier',
+  tierUpBonusMessage: 'You just received a Tier Up Bonus of',
+  keepPlaying: 'Keep Playing',
+  viewVipRewards: 'View VIP Rewards',
 };
 
 export default en;

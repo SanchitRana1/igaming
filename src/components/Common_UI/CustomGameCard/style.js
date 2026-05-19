@@ -136,26 +136,6 @@ const GameCardWrapper = styled(Box)(({ theme }) => ({
         },
       },
     },
-    // changes here
-    // '&:hover': {
-    //   transform: `translateY(${theme.spacing(-0.75)})`,
-
-    //   '.game-img-box': {
-    //     img: {
-    //       // transform: 'scale(1.15)',
-    //     },
-    //   },
-
-    //   '.game-card-overlay': {
-    //     opacity: 1,
-
-    //     '.play-btn': {
-    //       opacity: 1,
-    //       transform: 'translate(-50%, -50%) scale(1)',
-    //       transition: '1000ms all ease-in-out',
-    //     },
-    //   },
-    // },
 
     '@media (hover: hover) and (pointer: fine)': {
       '&:hover': {

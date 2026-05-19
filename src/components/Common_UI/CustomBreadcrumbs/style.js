@@ -111,6 +111,31 @@ const BreadcrumbsWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  '&.mobile-only': {
+    // width: '100%',
+    maxWidth: 'calc(100% - 40px)',
+    overflow: 'hidden',
+
+    '.breadcrumbs-box': {
+      overflow: 'hidden',
+
+      '.MuiBreadcrumbs-ol': {
+        flexWrap: 'nowrap',
+
+        'li.MuiBreadcrumbs-li': {
+          overflow: 'hidden',
+
+          '.MuiTypography-root': {
+            display: 'block',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          },
+        },
+      },
+    },
+  },
+
   [theme.breakpoints.down('md')]: {},
 }));
 

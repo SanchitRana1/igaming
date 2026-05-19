@@ -9,6 +9,8 @@ import HeartStrokeIcon from '../../../assets/icons/Heart-Stroke';
 import HeartFillIcon from '../../../assets/icons/Heart-Fill';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
+const imgPath = '/assets/images/stock-images/';
+
 const CustomGameCard = ({
   gameImgSrc,
   gameRankNumber,
@@ -57,7 +59,7 @@ const CustomGameCard = ({
       }}
     >
       <Box className="game-img-box">
-        <img src={gameImgSrc || '../../../../public/assets/images/stock-images/default-game-img.webp'} alt="Game" />
+        <img src={gameImgSrc || `${imgPath}default-game-img.webp`} alt="Game" />
 
         {gameRankNumber && (
           <Box className="game-rank-box">

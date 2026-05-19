@@ -28,16 +28,19 @@ import { getUserWalletsStart, updateWalletBalance } from '../../../redux-saga/us
 import { customGameId } from './constant';
 import { getRecentCasinoWinsStart, startLiveBetsPoll } from '../../../redux-saga/casino/casinoBets/casinoBets.redux';
 import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/sportsbook/sportsBets/sportsBets.redux';
+import { updateRecentBetsFromMts } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
-import { HeaderWrapper } from './style';
 import {
   getWaitlistStart,
   // getWaitlistDetailsStart,
   setChangeWaitlistStatus,
 } from '../../../redux-saga/auth/auth.redux';
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
+import { fetchActiveRacesConfigsStart } from '../../../redux-saga/races/races.redux';
+import { HeaderWrapper } from './style';
+// import FreeSpinModal from '../../Common_Sections/FreeSpinModal';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
 const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideNavbarOpen }) => {
@@ -126,6 +129,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     dispatch(getBannerListStart());
     dispatch(getWaitlistStart());
     dispatch(getRecentCasinoWinsStart());
+    dispatch(fetchActiveRacesConfigsStart());
   }, [dispatch, isLoggedIn]);
 
   useEffect(() => {
@@ -224,7 +228,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   // ---------------- SUBSCRIPTIONS ----------------
   const { socket: privateSocket } = useWebSocket(
     authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/private` : null,
-    () => {},
+    () => { },
     authToken
   );
 
@@ -276,11 +280,12 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     if (privateSocket && userData?.id) {
       const room = `mts_status:${userData.id}`;
       privateSocket.current.emit('joinroom', room);
-      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => {});
+      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => { });
       privateSocket.current.on(`mts_cashout_msg`, cashouthandler);
       privateSocket.current.on('mts_status', (data) => {
         if (data.mtsStatus === 'accepted') {
           openSuccessToaster({ message: data?.message?.[i18next.language] });
+          dispatch(updateRecentBetsFromMts(data));
         } else {
           setOpenRefundedModal(true);
           // openErrorToaster({ message: data?.message?.[i18next.language] });
@@ -295,7 +300,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
         privateSocket.current.off(`mts_cashout_msg:${userData.id}`);
       };
     }
-  }, [privateSocket, userData]);
+  }, [privateSocket, userData, dispatch]);
 
   return (
     <>
@@ -304,6 +309,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           <NavLink to="/" className="brand-logo-box" onClick={handleBrandLogoClick}>
             <img src={brandLogoImg} alt="Brand Logo" />
           </NavLink>
+
           {isLoggedIn ? (
             <>
               <HeaderWalletSection
@@ -315,6 +321,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
           ) : (
             <AuthSection />
           )}
+
           {!isWaitlist ? <AuthModel /> : <WaitingListAuthModel />}
         </Box>
       </HeaderWrapper>

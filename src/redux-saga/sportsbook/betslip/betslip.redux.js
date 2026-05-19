@@ -174,6 +174,36 @@ const betslipSlice = createSlice({
     clearRecentBets: (state) => {
       state.recentBets = [];
     },
+    updateRecentBetsFromMts: (state, action) => {
+      const { oddsChanged, updatedSelections, newMultiPrice } = action.payload || {};
+      if (!oddsChanged || !Array.isArray(updatedSelections) || updatedSelections.length === 0) return;
+
+      let hasUpdatedOdds = false;
+      state.recentBets = state.recentBets.map((bet) => {
+        const matchedSelection = updatedSelections.find(
+          (selection) =>
+            String(selection?.providerOutcomeId) === String(bet?.providerOutcomeId) ||
+            String(selection?.providerOutcomeId) === String(bet?.outcomeId) ||
+            String(selection?.betId) === String(bet?.betId)
+        );
+
+        if (!matchedSelection) return bet;
+
+        const nextOdds = Number(matchedSelection?.newOdds);
+        if (!Number.isFinite(nextOdds)) return bet;
+
+        hasUpdatedOdds = true;
+        return { ...bet, odds: nextOdds };
+      });
+
+      // Fallback for cases where MTS returns only aggregate multi price.
+      if (!hasUpdatedOdds && state.recentBets.length === 1) {
+        const nextOdds = Number(newMultiPrice);
+        if (Number.isFinite(nextOdds)) {
+          state.recentBets[0] = { ...state.recentBets[0], odds: nextOdds };
+        }
+      }
+    },
     setReuseClicked: (state, action) => {
       state.reuseClicked = !!action.payload;
     },
@@ -547,6 +577,7 @@ export const {
   getBetInfoFailure,
   clearBetPlacedSuccess,
   clearRecentBets,
+  updateRecentBetsFromMts,
   setReuseClicked,
   fetchBetslipSettingStart,
   fetchBetslipSettingSuccess,

@@ -66,7 +66,7 @@ const getAffiliatePageTextContent = (affiliateDetails = null, earnings = null) =
           </Box>
         </Box>
       ),
-      characterImgSrc: `${imgPath}affiliate-banner-character-img-02.webp`,
+      characterImgSrc: `${imgPath}affiliate-banner-character-img-03.webp`,
       bgImgSrc: `${imgPath}affiliate-banner-bg-img-01.webp`,
       btnText: t('viewCampaign'),
       bgCircle: 'var(--primaryMain-500)',
