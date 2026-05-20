@@ -1412,6 +1412,7 @@ const pl = {
   racePrize: 'Nagroda',
   joinNextRace: 'Dołącz do następnego wyścigu',
   nextRaceLiveNow: 'Następny wyścig trwa NA ŻYWO!',
+  bonusRestrictedGame: 'Ta gra jest ograniczona podczas korzystania z salda bonusowego.',
 };
 
 export default pl;
