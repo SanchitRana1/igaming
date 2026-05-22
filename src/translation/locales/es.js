@@ -1418,6 +1418,7 @@ const es = {
   racePrize: 'Premio',
   joinNextRace: 'Únete a la próxima carrera',
   nextRaceLiveNow: '¡La próxima carrera está EN VIVO ahora!',
+  bonusRestrictedGame: 'Este juego está restringido mientras se utiliza el saldo de bonificación.',
 };
 
 export default es;

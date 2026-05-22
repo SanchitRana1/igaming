@@ -1411,6 +1411,7 @@ const en = {
   racePrize: 'Prize',
   joinNextRace: 'Join Next Race',
   nextRaceLiveNow: 'Next race is LIVE now !',
+  bonusRestrictedGame: 'This game is restricted while using bonus balance.',
 };
 
 export default en;
