@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Typography, Box } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { Typography, Box, Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
@@ -20,6 +20,7 @@ import {
   updateWalletBalance,
 } from '../../../../redux-saga/user/user.redux';
 import { setLocalStorage } from '../../../../utils/storage';
+import { updateProfileStart } from '../../../../redux-saga/profile/profile.redux';
 
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
@@ -30,6 +31,18 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
   const { maxBet, amountToWager, totalAmount, expireDate } = data?.payload || {};
   const expiryDate = getDaysLeft(expireDate);
   const { userWallets } = useSelector((state) => state.user);
+  const { isUpdateProfileLoader } = useSelector((state) => state.profile || {});
+  const [selectedCurrency, setSelectedCurrency] = useState('USD');
+
+  const handleUpdateProfileCurrency = () => {
+    if (!selectedCurrency) return;
+    dispatch(
+      updateProfileStart({
+        currencyCode: selectedCurrency,
+        noMsg: true,
+      })
+    );
+  };
 
   const handleClose = () => {
     dispatch(
@@ -38,6 +51,7 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
         isRead: true,
       })
     );
+    handleUpdateProfileCurrency();
     setOpen(false);
   };
 
@@ -48,6 +62,7 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
         isRead: true,
       })
     );
+    handleUpdateProfileCurrency();
     navigate('/casino');
     setOpen(false);
   };
@@ -188,8 +203,27 @@ const WelcomeBonusActivated = ({ open, setOpen, data }) => {
               </Box>
             </Box>
 
+            {/* {userData && ( */}
+            <Box className="currency-select-box">
+              <Typography component="span" className="label-text">
+                {t('chooseCurrencyForBonuses') || 'Claim Bonus Currency'}
+              </Typography>
+              <FormControl>
+                <RadioGroup
+                  row
+                  value={selectedCurrency || 'USD'}
+                  onChange={(e) => setSelectedCurrency(e.target.value)}
+                  name="welcome-bonus-currency"
+                >
+                  <FormControlLabel value="USD" control={<Radio />} label="USD" disabled={isUpdateProfileLoader} />
+                  <FormControlLabel value="USDT" control={<Radio />} label="USDT" disabled={isUpdateProfileLoader} />
+                </RadioGroup>
+              </FormControl>
+            </Box>
+            {/* )} */}
+
             <Box className="btn-box">
-              <CustomButton fullWidth buttonType="primary" onClick={onclickPlayNow}>
+              <CustomButton fullWidth buttonType="primary" onClick={onclickPlayNow} disabled={isUpdateProfileLoader}>
                 {t('startPlaying')}
               </CustomButton>
             </Box>
