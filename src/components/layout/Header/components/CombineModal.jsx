@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Typography, Box } from '@mui/material';
+import { Typography, Box, Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material';
 import { Trans, useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import BrandLogo from '@stock-images/brand-logo-white.webp';
@@ -19,6 +19,7 @@ import {
   updateWalletBalance,
 } from '../../../../redux-saga/user/user.redux';
 import { setLocalStorage } from '../../../../utils/storage';
+import { updateProfileStart } from '../../../../redux-saga/profile/profile.redux';
 
 const imgPath = '/assets/images/stock-images/';
 /* eslint-disable arrow-body-style */
@@ -31,6 +32,18 @@ const CombineModal = ({ open, setOpen, data }) => {
   const { amountToWager, maxBet, expireDate, totalAmount, totalSpins } = payload || {};
   const expiryDate = getDaysLeft(expireDate);
   const { userWallets } = useSelector((state) => state.user);
+  const { isUpdateProfileLoader } = useSelector((state) => state.profile || {});
+  const [selectedCurrency, setSelectedCurrency] = useState('USD');
+
+  const handleUpdateProfileCurrency = () => {
+    if (!selectedCurrency) return;
+    dispatch(
+      updateProfileStart({
+        currencyCode: selectedCurrency,
+        noMsg: true,
+      })
+    );
+  };
 
   function updateNotificationRead() {
     dispatch(
@@ -43,6 +56,7 @@ const CombineModal = ({ open, setOpen, data }) => {
 
   const onClickGame = (game) => {
     updateNotificationRead();
+    handleUpdateProfileCurrency();
     navigate(`/casino/play-game/${game?.aggregatorName}/${game?.gameSubCategoryId}/${game?.gameId}`);
     setOpen(false);
   };
@@ -53,11 +67,13 @@ const CombineModal = ({ open, setOpen, data }) => {
 
   const handleClose = () => {
     updateNotificationRead();
+    handleUpdateProfileCurrency();
     setOpen(false);
   };
 
   const onClickPlayNow = () => {
     updateNotificationRead();
+    handleUpdateProfileCurrency();
     navigate('/casino');
     setOpen(false);
   };
@@ -250,7 +266,22 @@ const CombineModal = ({ open, setOpen, data }) => {
                 }
               />
             </Box>
-
+            <Box className="currency-select-box">
+              <Typography component="span" className="label-text">
+                {t('chooseCurrencyForBonuses') || 'Claim Bonus Currency'}
+              </Typography>
+              <FormControl>
+                <RadioGroup
+                  row
+                  value={selectedCurrency || 'USD'}
+                  onChange={(e) => setSelectedCurrency(e.target.value)}
+                  name="welcome-bonus-currency"
+                >
+                  <FormControlLabel value="USD" control={<Radio />} label="USD" disabled={isUpdateProfileLoader} />
+                  <FormControlLabel value="USDT" control={<Radio />} label="USDT" disabled={isUpdateProfileLoader} />
+                </RadioGroup>
+              </FormControl>
+            </Box>
             <Box className="btn-box">
               <CustomButton fullWidth buttonType="primary" onClick={onClickPlayNow}>
                 {t('startPlaying')}

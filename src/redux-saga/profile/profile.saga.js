@@ -71,13 +71,17 @@ export function* changePasswordWorker(action) {
 }
 
 export function* updateProfileWorker(action) {
-  const type = action.payload?.type;
+  const { type, noMsg } = action.payload;
   const modifiedPayload = { ...action.payload };
   delete modifiedPayload.type;
+  delete modifiedPayload.noMsg;
+  console.log({ noMsg });
   try {
     const result = yield updateUserProfileService(modifiedPayload);
     if (result) {
-      openSuccessToaster({ message: translateLanguage('profileUpdatedSuccessfully') });
+      if (!noMsg) {
+        openSuccessToaster({ message: translateLanguage('profileUpdatedSuccessfully') });
+      }
       yield put(updateProfileSuccess({ result, type }));
       yield put(fetchUserStart());
     }
