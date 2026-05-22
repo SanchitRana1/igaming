@@ -439,6 +439,60 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
         margin: `${theme.spacing(0.875)} auto ${theme.spacing(0.5)} `,
       },
 
+      '.currency-select-box': {
+        width: '100%',
+        backgroundColor: theme.palette.tertiary.main,
+        // backgroundColor: `rgba(${theme.palette.tertiary.mainOpacity}, 0.50)`,
+        borderRadius: theme.spacing(0.25),
+        padding: theme.spacing(1),
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.5),
+        marginTop: theme.spacing(1.25),
+        marginBottom: theme.spacing(0.875),
+        alignItems: 'center',
+
+        '.label-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          display: 'block',
+          marginBottom: theme.spacing(0.5),
+        },
+
+        '.MuiFormControl-root': {
+          width: '100%',
+          '.MuiRadioGroup-row': {
+            justifyContent: 'center',
+            gap: theme.spacing(2),
+
+            '.MuiFormControlLabel-root': {
+              '.MuiRadio-root': {
+                svg: {
+                  width: theme.spacing(1.25),
+                  height: theme.spacing(1.25),
+                  fill: theme.palette.coolGrey.main,
+                },
+
+                '&.Mui-checked': {
+                  svg: {
+                    fill: theme.palette.primary.main,
+                  },
+                },
+              },
+
+              '.MuiFormControlLabel-label': {
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.875),
+                fontWeight: 500,
+                lineHeight: 1.4,
+              },
+            },
+          },
+        },
+      },
+
       '.bottom-text-box': {
         width: '100%',
         display: 'flex',
@@ -744,6 +798,59 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
       '.btn-box': {
         width: '100%',
         margin: `${theme.spacing(0.875)} auto ${theme.spacing(0.5)} `,
+      },
+      '.currency-select-box': {
+        width: '100%',
+        backgroundColor: theme.palette.tertiary.main,
+        // backgroundColor: `rgba(${theme.palette.tertiary.mainOpacity}, 0.50)`,
+        borderRadius: theme.spacing(0.25),
+        padding: theme.spacing(1),
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.5),
+        marginTop: theme.spacing(1.25),
+        marginBottom: theme.spacing(0.875),
+        alignItems: 'center',
+
+        '.label-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1),
+          fontWeight: 600,
+          lineHeight: 1.4,
+          display: 'block',
+          marginBottom: theme.spacing(0.5),
+        },
+
+        '.MuiFormControl-root': {
+          width: '100%',
+          '.MuiRadioGroup-row': {
+            justifyContent: 'center',
+            gap: theme.spacing(2),
+
+            '.MuiFormControlLabel-root': {
+              '.MuiRadio-root': {
+                svg: {
+                  width: theme.spacing(1.25),
+                  height: theme.spacing(1.25),
+                  fill: theme.palette.coolGrey.main,
+                },
+
+                '&.Mui-checked': {
+                  svg: {
+                    fill: theme.palette.primary.main,
+                  },
+                },
+              },
+
+              '.MuiFormControlLabel-label': {
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.875),
+                fontWeight: 500,
+                lineHeight: 1.4,
+              },
+            },
+          },
+        },
       },
 
       '.bottom-text-box': {
