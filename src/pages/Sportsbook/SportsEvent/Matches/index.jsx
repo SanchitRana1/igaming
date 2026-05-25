@@ -55,7 +55,7 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId, spor
     const tournamentId = tournament?.tournamentId;
 
     const outrightHref = match?.matchId
-      ? `/sportsbook/event?matchId=${match.matchId}&isLive=${`${match?.status}` === '1' && match?.isLive}&providerMatchId=${match?.providerMatchId || ''}&fromTab=2&sportId=${sportId || ''}&tournamentId=${tournamentId || ''}`
+      ? `/sportsbook/event?matchId=${match.matchId}&isLive=${`${match?.status}` === '1' && match?.isLive}${match?.providerMatchId ? `&providerMatchId=${match.providerMatchId}` : ''}&fromTab=2&sportId=${sportId || ''}&tournamentId=${tournamentId || ''}`
       : `/sportsbook/${sportId}/${countryId || ''}/${tournamentId || ''}?tab=2`;
 
     return [
