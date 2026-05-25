@@ -1124,6 +1124,8 @@ const pl = {
   // Deposit Modal
   DepositCurrency: 'Waluta wpłaty',
   SelectCurrency: 'Wybierz walutę',
+  SelectMonth: 'Wybierz miesiąc',
+  SelectYear: 'Wybierz rok',
   Amount: 'Kwota',
   EnterValue: 'Wprowadź wartość',
   CardNumber: 'Numer karty',
@@ -1352,6 +1354,8 @@ const pl = {
   freeSpinsTitle: 'Masz darmowe spiny!',
   freeSpinsDescription:
     'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Spełnij wymagania i zacznij kręcić natychmiast.',
+  freeSpinsMinDepositDescription:
+    'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Aby je aktywować, dokonaj minimalnej wpłaty w wysokości <highlight>{{amount}}</highlight> i zacznij kręcić od razu.',
   freeSpinsBannerText: 'Tylko <highlight>wybrane gry</highlight> kwalifikują się do darmowych spinów',
   freeSpinsAvailableLabel: 'Dostępne darmowe spiny',
   freeSpinsPerDay: 'Dostępne darmowe spiny (dziennie)',
@@ -1413,6 +1417,11 @@ const pl = {
   joinNextRace: 'Dołącz do następnego wyścigu',
   nextRaceLiveNow: 'Następny wyścig trwa NA ŻYWO!',
   bonusRestrictedGame: 'Ta gra jest ograniczona podczas korzystania z salda bonusowego.',
+  cardHolderName: 'Imię i nazwisko właściciela karty',
+  cardNumber: 'Numer karty',
+  expiryMonth: 'Miesiąc ważności',
+  expiryYear: 'Rok ważności',
+  makeADeposit: 'Dokonaj wpłaty',
 };
 
 export default pl;

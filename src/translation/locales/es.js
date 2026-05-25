@@ -1131,6 +1131,8 @@ const es = {
   // Deposit Modal
   DepositCurrency: 'Moneda de depósito',
   SelectCurrency: 'Seleccionar moneda',
+  SelectMonth: 'Seleccionar mes',
+  SelectYear: 'Seleccionar año',
   Amount: 'Monto',
   EnterValue: 'Introducir valor',
   CardNumber: 'Número de tarjeta',
@@ -1357,6 +1359,8 @@ const es = {
   freeSpinsTitle: '¡Tienes giros gratis!',
   freeSpinsDescription:
     '¡Buenas noticias! Tienes giros gratis esperándote. Cumple con los requisitos y empieza a girar al instante.',
+  freeSpinsMinDepositDescription:
+    '¡Buenas noticias! Tienes giros gratis esperándote. Para activarlos, realiza un depósito mínimo de <highlight>{{amount}}</highlight> y comienza a girar al instante.',
   freeSpinsBannerText: 'Solo los <highlight>juegos seleccionados</highlight> son elegibles para giros gratis',
   freeSpinsAvailableLabel: 'Giros gratis disponibles',
   freeSpinsPerDay: 'Giros gratis disponibles (por día)',
@@ -1419,6 +1423,11 @@ const es = {
   joinNextRace: 'Únete a la próxima carrera',
   nextRaceLiveNow: '¡La próxima carrera está EN VIVO ahora!',
   bonusRestrictedGame: 'Este juego está restringido mientras se utiliza el saldo de bonificación.',
+  cardHolderName: 'Nombre del titular de la tarjeta',
+  cardNumber: 'Número de tarjeta',
+  expiryMonth: 'Mes de vencimiento',
+  expiryYear: 'Año de vencimiento',
+  makeADeposit: 'Hacer un depósito',
 };
 
 export default es;
