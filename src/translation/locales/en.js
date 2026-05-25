@@ -1119,6 +1119,8 @@ const en = {
   // Deposit Modal
   DepositCurrency: 'Deposit Currency',
   SelectCurrency: 'Select Currency',
+  SelectMonth: 'Select Month',
+  SelectYear: 'Select Year',
   Amount: 'Amount',
   EnterValue: 'Enter value',
   CardNumber: 'Card Number',
@@ -1351,6 +1353,8 @@ const en = {
   freeSpinsTitle: 'You’ve Got Free Spins!',
   freeSpinsDescription:
     'Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.',
+  freeSpinsMinDepositDescription:
+    'Good news! You have free spins waiting for you.\n\n To activate them, make a minimum deposit of <highlight>{{amount}}</highlight> and start spinning instantly.',
   freeSpinsBannerText: 'Only <highlight>selected games</highlight> are eligible for free spins',
   freeSpinsAvailableLabel: 'Free Spins Available',
   freeSpinsPerDay: 'Free Spins Available (per Day)',
@@ -1412,6 +1416,11 @@ const en = {
   joinNextRace: 'Join Next Race',
   nextRaceLiveNow: 'Next race is LIVE now !',
   bonusRestrictedGame: 'This game is restricted while using bonus balance.',
+  CVV: 'CVV',
+  expiryYear: 'Expiry Year',
+  expiryMonth: 'Expiry Month',
+  cardHolderName: 'Card Holder Name',
+  makeADeposit: 'Make a Deposit',
 };
 
 export default en;

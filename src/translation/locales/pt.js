@@ -1074,6 +1074,8 @@ const pt = {
   // Deposit Modal
   DepositCurrency: 'Moeda de Depósito',
   SelectCurrency: 'Selecionar Moeda',
+  SelectMonth: 'Selecionar Mês',
+  SelectYear: 'Selecionar Ano',
   Amount: 'Valor',
   EnterValue: 'Digite o valor',
   CardNumber: 'Número do cartão',
