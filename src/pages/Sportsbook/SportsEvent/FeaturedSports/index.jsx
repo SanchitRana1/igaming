@@ -31,9 +31,12 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
 
     const params = { all: false };
     if (sportId) params.sportId = sportId;
+    if (Number(tab) === 2) {
+      params.isMatch = false;
+    }
 
     dispatch(getFeaturedSportsEventStart(params));
-  }, [dispatch, sportId, initialEvents]);
+  }, [dispatch, sportId, initialEvents, tab]);
 
   const handleGridView = (viewType) => {
     dispatch(setGridView(viewType));
@@ -104,6 +107,9 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
     return '';
   }, [sportId, allSports, visibleEvents, i18n.language]);
 
+  const isOutrightsTab = Number(tab) === 2;
+  const headingText = isOutrightsTab ? 'Featured Outrights' : `Featured ${sportDisplayName}`;
+
   return (
     <SportsbookHomeWrapper>
       <Box className="sportsbook-home-page-wrap">
@@ -117,7 +123,7 @@ const FeaturedSports = ({ sportId = null, handleTournaments = () => {}, initialE
                       <StarCheckIcon />
                     </Box>
                     <Typography variant="h3" className="heading-text">
-                      Featured {` ${sportDisplayName}`}
+                      {headingText}
                     </Typography>
                   </Box>
                   <Box className="heading-btn-box">

@@ -100,6 +100,14 @@ const SingleEvent = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
+
+  useEffect(() => {
+    if (singleEvent?.providerMatchId && !providerMatchIdParam) {
+      const params = new URLSearchParams(window.location.search);
+      params.set('providerMatchId', singleEvent.providerMatchId);
+      window.history.replaceState(null, '', `${window.location.pathname}?${decodeURIComponent(params.toString())}`);
+    }
+  }, [singleEvent?.providerMatchId, providerMatchIdParam]);
   // useEffect(() => {
   //   if (singleEvent?.matchId && !marketLoading && environment === 'staging') {
   //     const isLiveMatch = singleEvent.status === '1';

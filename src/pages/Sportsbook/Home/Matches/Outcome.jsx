@@ -85,8 +85,16 @@ const Outcome = ({ t, outcome, is2Column, index, match, market, betStatus, isLiv
   //     </Typography>
   //   );
   // }
+  const isOutright = match?.isMatch === false;
+  const isOutcomeActive = outcome?.active === true || outcome?.active === 1 || outcome?.active === '1';
+  const isOutcomeAvailable = isOutcomeActive && betStatus && market?.status === 'active';
+
+  if (isOutright && !isOutcomeAvailable) {
+    return null;
+  }
+
   if (LockStatus) {
-    return outcome?.active && betStatus && market?.status === 'active' ? (
+    return isOutcomeAvailable ? (
       <CustomButton
         buttonType="quaternary"
         fullWidth
