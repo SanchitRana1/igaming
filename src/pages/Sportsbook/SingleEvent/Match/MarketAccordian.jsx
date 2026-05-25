@@ -35,12 +35,16 @@ const MarketAccordian = ({
   onSameGameToggle,
   isCbOddsLoading,
   availableSelectionMap,
+  isOutright,
+  isFirstMarket,
 }) => {
   const { t } = useTranslation();
   // const isOutcomesLocked = isAllOutcomesLocked(market?.outcome);
   const formattedOutcomes = getFormattedOutcomes(market.outcome, is2Column, true, specifier);
   const panelId = `panel_SportsbookMarkets_${index}`;
-  const [expandedPanels, setExpandedPanels] = useState([panelId]);
+  // For outrights: only the first market is expanded by default; the rest start collapsed
+  const defaultExpanded = isOutright ? (isFirstMarket ? [panelId] : []) : [panelId];
+  const [expandedPanels, setExpandedPanels] = useState(defaultExpanded);
   const LockStatus = import.meta.env.VITE_APP_LOCK_STATUS === 'true';
   const [gridView, setGridView] = React.useState(true);
   const [sliderView, setSliderView] = React.useState(true);

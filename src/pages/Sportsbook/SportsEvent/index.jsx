@@ -304,7 +304,7 @@ const SportEvent = () => {
 
             {!isMobile && !sportId && <ScoreCard />}
             {(isMobile || sportId) && !tournamentId && !countryId && (
-              <FeaturedSports sportId={sportId} handleTournaments={handleTournaments} />
+              <FeaturedSports sportId={sportId} handleTournaments={handleTournaments} tab={selectedCategory} />
             )}
 
             {tournamentId && !countryId ? (

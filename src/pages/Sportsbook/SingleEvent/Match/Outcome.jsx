@@ -120,6 +120,16 @@ const Outcome = ({
       )
     : false;
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const fromTab = urlParams.get('fromTab');
+  const isOutright = String(fromTab) === '2';
+  const isOutcomeActive = outcome?.active === true || outcome?.active === 1 || outcome?.active === '1';
+  const isOutcomeAvailable = isOutcomeActive && isMarketActive;
+
+  if (isOutright && !isOutcomeAvailable) {
+    return null;
+  }
+
   const normalizeOutcomeId = (id) => (id === undefined || id === null ? '' : String(id));
 
   // Step 1: Get providerMarketId from the market
