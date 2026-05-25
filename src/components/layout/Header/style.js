@@ -444,21 +444,21 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
         backgroundColor: theme.palette.tertiary.main,
         // backgroundColor: `rgba(${theme.palette.tertiary.mainOpacity}, 0.50)`,
         borderRadius: theme.spacing(0.25),
-        padding: theme.spacing(1),
+        padding: theme.spacing(0.5, 1),
         display: 'flex',
         flexDirection: 'column',
-        gap: theme.spacing(0.5),
-        marginTop: theme.spacing(1.25),
-        marginBottom: theme.spacing(0.875),
+        gap: theme.spacing(0.2),
+        marginTop: theme.spacing(0.65),
+        marginBottom: theme.spacing(0.25),
         alignItems: 'center',
 
         '.label-text': {
           color: theme.palette.white.main,
-          fontSize: theme.spacing(1),
-          fontWeight: 600,
-          lineHeight: 1.4,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.1,
           display: 'block',
-          marginBottom: theme.spacing(0.5),
+          // marginBottom: theme.spacing(0.5),
         },
 
         '.MuiFormControl-root': {
@@ -470,8 +470,8 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
             '.MuiFormControlLabel-root': {
               '.MuiRadio-root': {
                 svg: {
-                  width: theme.spacing(1.25),
-                  height: theme.spacing(1.25),
+                  width: theme.spacing(1),
+                  height: theme.spacing(1),
                   fill: theme.palette.coolGrey.main,
                 },
 
@@ -484,7 +484,7 @@ const WelcomeBonusActivatedModalWrapper = styled(Box)(({ theme }) => ({
 
               '.MuiFormControlLabel-label': {
                 color: theme.palette.white.main,
-                fontSize: theme.spacing(0.875),
+                fontSize: theme.spacing(0.775),
                 fontWeight: 500,
                 lineHeight: 1.4,
               },
@@ -804,21 +804,21 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
         backgroundColor: theme.palette.tertiary.main,
         // backgroundColor: `rgba(${theme.palette.tertiary.mainOpacity}, 0.50)`,
         borderRadius: theme.spacing(0.25),
-        padding: theme.spacing(1),
+        padding: theme.spacing(0.5, 1),
         display: 'flex',
         flexDirection: 'column',
-        gap: theme.spacing(0.5),
-        marginTop: theme.spacing(1.25),
-        marginBottom: theme.spacing(0.875),
+        gap: theme.spacing(0.2),
+        marginTop: theme.spacing(0.65),
+        marginBottom: theme.spacing(0.25),
         alignItems: 'center',
 
         '.label-text': {
           color: theme.palette.white.main,
-          fontSize: theme.spacing(1),
-          fontWeight: 600,
-          lineHeight: 1.4,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.1,
           display: 'block',
-          marginBottom: theme.spacing(0.5),
+          // marginBottom: theme.spacing(0.5),
         },
 
         '.MuiFormControl-root': {
@@ -830,8 +830,8 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
             '.MuiFormControlLabel-root': {
               '.MuiRadio-root': {
                 svg: {
-                  width: theme.spacing(1.25),
-                  height: theme.spacing(1.25),
+                  width: theme.spacing(1),
+                  height: theme.spacing(1),
                   fill: theme.palette.coolGrey.main,
                 },
 
@@ -844,7 +844,7 @@ const CombineModalWrapper = styled(Box)(({ theme }) => ({
 
               '.MuiFormControlLabel-label': {
                 color: theme.palette.white.main,
-                fontSize: theme.spacing(0.875),
+                fontSize: theme.spacing(0.775),
                 fontWeight: 500,
                 lineHeight: 1.4,
               },
