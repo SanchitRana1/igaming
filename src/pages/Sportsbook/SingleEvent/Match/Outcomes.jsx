@@ -44,6 +44,9 @@ const Outcomes = ({
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const urlParams = new URLSearchParams(window.location.search);
+  const fromTab = urlParams.get('fromTab');
+  const isOutright = String(fromTab) === '2';
   const flatOutcomes = outcomes?.flat() || [];
   const homeTeamName = teams.find((team) => team.type === 'home');
   const awayTeamName = teams.find((team) => team.type === 'away');
@@ -302,10 +305,20 @@ const Outcomes = ({
 
   const displayOutcomes = hasWinningMargin && gridView ? winningMarginOutcomes : resolvedOutcomes;
 
+  const visibleOutcomes = React.useMemo(() => {
+    if (!isOutright) return displayOutcomes;
+    const source = Array.isArray(displayOutcomes) ? displayOutcomes : [];
+    return source.filter((outcome) => {
+      if (!outcome) return false;
+      const isOutcomeActive = outcome.active === true || outcome.active === 1 || outcome.active === '1';
+      return isOutcomeActive;
+    });
+  }, [displayOutcomes, isOutright]);
+
   const thresholdOutcomeData = React.useMemo(() => {
     if (!isPlayerProp) return null;
 
-    const parsedOutcomes = (displayOutcomes || [])
+    const parsedOutcomes = (visibleOutcomes || [])
       .filter(Boolean)
       .map((outcome) => {
         const rawLabel = getTypeEn(outcome?.type) || outcome?.marketOutcome?.outcomeName?.en || '';
@@ -327,7 +340,7 @@ const Outcomes = ({
     if (playerSet.size !== 1) return null;
 
     return parsedOutcomes;
-  }, [displayOutcomes, isPlayerProp]);
+  }, [visibleOutcomes, isPlayerProp]);
 
   const [selectedThresholdIndex, setSelectedThresholdIndex] = useState(0);
 
@@ -482,8 +495,8 @@ const Outcomes = ({
             availableSelectionMap={availableSelectionMap}
           />
         ) : LockStatus ? (
-          displayOutcomes.length > 0 ? (
-            displayOutcomes.map((outcome, idx) =>
+          visibleOutcomes.length > 0 ? (
+            visibleOutcomes.map((outcome, idx) =>
               outcome ? (
                 <Outcome
                   key={outcome?.id || outcome?.outcomeId}
@@ -496,7 +509,7 @@ const Outcomes = ({
                   betStatus={betStatus}
                   isLive={isLive}
                   isMarketActive={isMarketActive}
-                  outcomeslength={displayOutcomes.length}
+                  outcomeslength={visibleOutcomes.length}
                   providerMatchId={providerMatchId}
                   gridView={gridView}
                   hasWinningMargin={hasWinningMargin}
@@ -510,15 +523,15 @@ const Outcomes = ({
                 <Box key={`empty-${idx}`} />
               )
             )
-          ) : (
+          ) : isOutright ? null : (
             Array.from({ length: 2 }).map((_, i) => (
               <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
                 {t('suspended')}
               </CustomButton>
             ))
           )
-        ) : displayOutcomes.length > 0 ? (
-          displayOutcomes.map((outcome, idx) =>
+        ) : visibleOutcomes.length > 0 ? (
+          visibleOutcomes.map((outcome, idx) =>
             outcome ? (
               <Outcome
                 key={outcome?.id || outcome?.outcomeId}
@@ -531,7 +544,7 @@ const Outcomes = ({
                 betStatus={betStatus}
                 isLive={isLive}
                 isMarketActive={isMarketActive}
-                outcomeslength={displayOutcomes.length}
+                outcomeslength={visibleOutcomes.length}
                 providerMatchId={providerMatchId}
                 gridView={gridView}
                 hasWinningMargin={hasWinningMargin}
@@ -545,7 +558,7 @@ const Outcomes = ({
               <Box key={`empty-${idx}`} />
             )
           )
-        ) : (
+        ) : isOutright ? null : (
           Array.from({ length: 2 }).map((_, i) => (
             <CustomButton key={i} buttonType="quaternary" disabled fullWidth className="locked-market-btn odds-btn">
               {t('suspended')}

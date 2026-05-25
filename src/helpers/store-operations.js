@@ -84,11 +84,13 @@ export const navigateToPage = (route = '', data = null, navigate = null, replace
   if (!route) return;
   let transformRoute = route;
   if (data) {
-    transformRoute += '?';
-    const dataKeys = Object.keys(data);
-    dataKeys.forEach((item, index) => {
-      transformRoute += `${item}=${data[item]}${index !== dataKeys.length - 1 ? '&' : ''}`;
-    });
+    const filteredEntries = Object.entries(data).filter(([, value]) => value !== undefined && value !== null);
+    if (filteredEntries.length > 0) {
+      transformRoute += '?';
+      filteredEntries.forEach(([key, value], index) => {
+        transformRoute += `${key}=${value}${index !== filteredEntries.length - 1 ? '&' : ''}`;
+      });
+    }
   }
   if (navigate) {
     navigate(transformRoute, replace ? { replace } : {});
