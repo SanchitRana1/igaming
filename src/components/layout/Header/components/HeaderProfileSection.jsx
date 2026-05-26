@@ -150,7 +150,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     //     // mark it read immediately so redux updates
     // dispatch(
     //   getUpdateNotificationStart({
-    //     notificationId: "19573",
+    //     notificationId: "1612",
     // // notificationId:"19183",
     //     isRead: false,
     //   })
@@ -181,6 +181,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
       RACE_WINNER: {
         setter: setOpenRaceWinnerModal,
         dataSetter: setRaceWinnerNotificationData,
+      },
+      FREE_SPIN_PENDING: {
+        setter: setOpenFreeSpins,
+        dataSetter: setFreeSpinNotificationData,
       },
     };
 
@@ -344,7 +348,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         onDepositClick={onDepositClick}
         data={freeBetNotificationData}
       />
-      <FreeSpinModal open={openFreeSpins} setOpen={setOpenFreeSpins} data={freeSpinNotificationData} />
+      <FreeSpinModal
+        open={openFreeSpins}
+        setOpen={setOpenFreeSpins}
+        data={freeSpinNotificationData}
+        onDepositClick={onDepositClick}
+      />
       <WelcomeBonusActivated
         open={openWelcomeBonus}
         setOpen={setOpenWelcomeBonus}
