@@ -11,11 +11,12 @@ import FreeSpinModalWrapper from './style';
 import { getUpdateNotificationStart } from '../../../redux-saga/notifications/notifications.redux';
 import { setDefaultCurrencyStart, updateActiveWallet, updateWalletBalance } from '../../../redux-saga/user/user.redux';
 import { setLocalStorage } from '../../../utils/storage';
+import CustomButton from '../../Common_UI/CustomButton/CustomButton';
 // import InfoIcon from '../../../assets/icons/Info';
 
 const imgPath = '/assets/images/stock-images/';
 
-const FreeSpinModal = ({ open, setOpen, data }) => {
+const FreeSpinModal = ({ open, setOpen, data, onDepositClick }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -100,7 +101,15 @@ const FreeSpinModal = ({ open, setOpen, data }) => {
                   {t('freeSpinsTitle')}
                 </Typography>
                 <Typography variant="body1" className="para-text">
-                  {t('freeSpinsDescription')}
+                  <Trans
+                    i18nKey={
+                      data?.type === 'FREE_SPIN_PENDING' ? 'freeSpinsMinDepositDescription' : 'freeSpinsDescription'
+                    }
+                    values={{ amount: `$${payload?.minDepositAmount}` }}
+                    components={{
+                      highlight: <Typography component="span" />,
+                    }}
+                  />
                 </Typography>
               </Box>
 
@@ -161,6 +170,21 @@ const FreeSpinModal = ({ open, setOpen, data }) => {
                   </Typography>
                 </Box>
               </Box>
+              {data?.type === 'FREE_SPIN_PENDING' && (
+                <Box className="btn-box">
+                  <CustomButton
+                    fullWidth
+                    buttonType="primary"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleClose();
+                      onDepositClick(e);
+                    }}
+                  >
+                    {t('makeADeposit')}
+                  </CustomButton>
+                </Box>
+              )}
 
               {/* <Box className="bottom-text-box">
                 <Typography variant="body1" className="info-text">
