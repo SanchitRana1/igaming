@@ -19,6 +19,10 @@ const FreeSpinModalWrapper = styled(Box)(({ theme }) => ({
           objectPosition: 'center',
         },
       },
+      '.btn-box': {
+        width: '100%',
+        margin: `${theme.spacing(1)} auto ${theme.spacing(1)} `,
+      },
 
       '.title-text-box': {
         textAlign: 'center',
@@ -34,9 +38,16 @@ const FreeSpinModalWrapper = styled(Box)(({ theme }) => ({
 
         '.para-text': {
           color: theme.palette.white.main,
-          fontSize: theme.spacing(0.875),
+          fontSize: theme.spacing(1),
           fontWeight: 400,
           lineHeight: 1.4,
+
+          span: {
+            color: theme.palette.sunglow.main,
+            fontSize: 'inherit',
+            fontWeight: 600,
+            lineHeight: 'inherit',
+          },
 
           '&.para-text-grey': {
             color: theme.palette.coolGrey.main,
