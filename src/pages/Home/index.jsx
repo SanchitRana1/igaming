@@ -25,10 +25,7 @@ import SportsbookGamesSliderSection from '../Sportsbook/Home/components/GamesSli
 import LandingWrapper from './style';
 // import RealLifePrizesSection from '../../components/Common_Sections/RealLifePrizesSection';
 // import { getTopLiveMatchesStart } from '../../redux-saga/sportsbook/matches/matches.redux';
-import {
-  setSelectedSport,
-  //  getSportsStart
-} from '../../redux-saga/sportsbook/sport/sport.redux';
+import { setSelectedSport, getSportsStart } from '../../redux-saga/sportsbook/sport/sport.redux';
 import sportsbookPageTabsTextContent from '../Sportsbook/Home/components/GamesTabContent/constant';
 import CustomGameCard from '../../components/Common_UI/CustomGameCard';
 import ThreeDotLoader from '../../components/layout/Loader/ThreeDotLoader';
@@ -117,7 +114,9 @@ const Landing = () => {
         })
       );
     }
-    // dispatch(getSportsStart());
+    if (sportsEnabled && !sports?.length && !sportsLoading) {
+      dispatch(getSportsStart());
+    }
 
     // if(to){
     // dispatch(
