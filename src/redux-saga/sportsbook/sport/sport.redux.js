@@ -17,6 +17,9 @@ const initialState = {
   allSports: [],
   allSidebarLoading: false,
   allSidebarSports: [],
+  homeMarketsLoading: false,
+  homeMarketsError: false,
+  homeMarkets: [],
 };
 
 const sportSlice = createSlice({
@@ -71,6 +74,19 @@ const sportSlice = createSlice({
     getSportsEventFailure: (state) => {
       state.isSportEventLoading = false;
       state.error = true;
+    },
+    getHomeMarketsStart: (state) => {
+      state.homeMarketsLoading = true;
+      state.homeMarketsError = false;
+    },
+    getHomeMarketsSuccess: (state, action) => {
+      state.homeMarketsLoading = false;
+      state.success = true;
+      state.homeMarkets = action.payload;
+    },
+    getHomeMarketsFailure: (state) => {
+      state.homeMarketsLoading = false;
+      state.homeMarketsError = true;
     },
     getFeaturedSportsEventStart: (state) => {
       state.isFeaturedSportEventLoading = true;
@@ -197,6 +213,9 @@ export const {
   getSingleTournamentEventSuccess,
   getSportsAllSidebarFailure,
   getSportsAllSidebarSuccess,
+  getHomeMarketsStart,
+  getHomeMarketsSuccess,
+  getHomeMarketsFailure,
   setSelectedSport,
 } = sportSlice.actions;
 
