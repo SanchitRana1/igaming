@@ -30,7 +30,10 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   const [hasSportIconError, setHasSportIconError] = useState(false);
   const { t } = useTranslation();
 
-  const fallbackSportIconUrl = sportIconMap?.[String(outcome?.sportId)] || '';
+  let fallbackSportIconUrl = sportIconMap?.[String(outcome?.sportId)] || '';
+  if (!fallbackSportIconUrl && (String(outcome?.sportId) === '176' || String(outcome?.sportId) === '1')) {
+    fallbackSportIconUrl = 'https://betski-stage-storage.s3.us-east-1.amazonaws.com/sports/pC0xhP21gT.svg';
+  }
   const sportIconUrl = !hasSportIconError ? outcome?.sportIconUrl || fallbackSportIconUrl : fallbackSportIconUrl;
 
   // Helper function to get text in current language

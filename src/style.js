@@ -62,6 +62,7 @@ const OddsButtonWrapper = styled(Box)(({ theme }) => ({
 
       '&.column-3': {
         gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+        padding: theme.spacing(0.5),
       },
 
       '.base-btn': {

@@ -396,6 +396,7 @@ const pl = {
   suspended: 'Zawieszone',
   oddChanged: 'Kurs zmieniony',
   loadMore: 'Załaduj więcej',
+  showLess: 'Pokaż mniej',
   loginToBet: 'Zaloguj się, aby postawić zakład',
   placeBet: 'Postaw zakład',
   MATCH_ENDED: 'Mecz zakończony',
