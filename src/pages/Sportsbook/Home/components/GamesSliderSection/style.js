@@ -1,7 +1,9 @@
 import { Box, styled } from '@mui/material';
 
-const GamesSliderWrapper = styled(Box)(({ theme }) => ({
-  margin: `${theme.spacing(2)} auto`,
+const GamesSliderWrapper = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'isSportsbookPage',
+})(({ theme, isSportsbookPage }) => ({
+  margin: `${theme.spacing(isSportsbookPage ? 1 : 2)} auto`,
 
   '.games-slider-section': {
     '.games-slider-wrap': {

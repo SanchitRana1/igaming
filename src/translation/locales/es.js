@@ -400,6 +400,7 @@ const es = {
   suspended: 'Suspendido',
   oddChanged: 'Cuota cambiada',
   loadMore: 'Cargar más',
+  showLess: 'Mostrar menos',
   loginToBet: 'Inicia sesión para apostar',
   placeBet: 'Hacer apuesta',
   MATCH_ENDED: 'El partido ha terminado',

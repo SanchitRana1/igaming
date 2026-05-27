@@ -397,6 +397,7 @@ const en = {
   suspended: 'Suspended',
   oddChanged: 'Odd Changed',
   loadMore: 'Load More',
+  showLess: 'Show Less',
   loginToBet: 'Login to place a bet',
   placeBet: 'Place Bet',
   MATCH_ENDED: 'Match has ended',

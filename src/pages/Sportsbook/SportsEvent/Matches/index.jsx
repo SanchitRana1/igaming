@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Box, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import CustomAccordion from '../../../../components/Common_UI/CustomAccordion/CustomAccordion';
 import Match from '../../Home/Matches/Match';
 import PopperSearchContentMarkets from '../../Home/PopperSearchContent/components/PopperSearchContentMarkets';
@@ -19,20 +19,34 @@ const Matches = ({ matches = {}, loading = false, filterType, tab, sportId, spor
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { tournamentId: routeTournamentId } = useParams();
   const currentLang = i18n.language.split('-')[0];
 
   const [expandedPanels, setExpandedPanels] = useState(() => {
     const initialState = {};
-    // Open the main country accordion by default
-    // initialState[`panel_country_${matches?.countryId}`] = true;
+    // Open the main country accordion by default if viewing a specific tournament
+    if (routeTournamentId) {
+      initialState[`panel_country_${matches?.countryId}`] = true;
+    }
 
-    // Open the first tournament accordion by default
+    // Open matching tournament accordion by default
     matches?.Tournaments?.forEach((tournament) => {
-      initialState[`panel_${tournament?.tournamentId}`] = false;
+      const panelId = `panel_${tournament?.tournamentId}`;
+      initialState[panelId] = routeTournamentId && String(tournament?.tournamentId) === String(routeTournamentId);
     });
 
     return initialState;
   });
+
+  useEffect(() => {
+    if (routeTournamentId) {
+      setExpandedPanels((prev) => ({
+        ...prev,
+        [`panel_country_${matches?.countryId}`]: true,
+        [`panel_${routeTournamentId}`]: true,
+      }));
+    }
+  }, [routeTournamentId, matches?.countryId]);
 
   const { tournamentLoading } = useSelector((state) => state.sportsbook.sport || {});
   const selectedMarketView = useSelector((state) => state.sportsbook.setting.selectedMarketView);
