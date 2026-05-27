@@ -7,7 +7,7 @@ const initialState = {
   tournaments: [],
   page: 1,
   count: 0,
-  totalPage: 0,
+  totalPages: 0,
   selectedTournaments: {},
   selectedSportId: null,
   isTournamentSelected: false,
@@ -26,15 +26,15 @@ const tournamentSlice = createSlice({
       state.loading = false;
       state.success = true;
       const count = action.payload?.data?.count || initialState.count;
-      const totalPage = action.payload?.data?.totalPage || initialState.totalPage;
-      state.totalPage = totalPage;
+      const totalPages = action.payload?.data?.totalPage || initialState.totalPages;
+      state.totalPages = totalPages;
       const rows =
         action.payload && action.payload.data && Array.isArray(action.payload.data.rows)
           ? action.payload.data.rows
           : [];
       state.tournaments = action.payload.page === 1 ? rows : [...state.tournaments, ...rows];
       state.count = count;
-      state.page = action.page;
+      state.page = action.payload.page;
     },
     getTournamentFailure: (state) => {
       state.loading = false;

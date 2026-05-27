@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import sportsbookPageTabsTextContent from './constant';
 // import SportsbookOdsSection from '../../../../../components/Common_Sections/SportsbookOdsSection';
 import GamesSliderSection from '../GamesSliderSection';
+import HomeMarketAccordion from '../HomeMarketAccordion';
 import CustomGameCard from '../../../../../components/Common_UI/CustomGameCard';
 import { setSelectedSport } from '../../../../../redux-saga/sportsbook/sport/sport.redux';
 import LiveMatches from '../../LiveMatches';
@@ -47,6 +48,7 @@ const LobbyTabContent = ({ searchText, onlyTopSports }) => {
 
   return (
     <>
+      {!onlyTopSports && <HomeMarketAccordion />}
       {!loading ? (
         <GamesSliderSection
           {...sportsbookPageTabsTextContent(t, onlyTopSports).sportsbookLobbyGamesContent[0]}
