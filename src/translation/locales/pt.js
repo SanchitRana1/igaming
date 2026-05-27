@@ -781,6 +781,7 @@ const pt = {
   leaderboard: 'Tabela de classificação',
   luckyBets: 'Apostas da Sorte',
   loadMore: 'Carregar Mais',
+  showLess: 'Mostrar menos',
   displayingGames: 'Exibindo {{count}} de {{totalCount}} jogos',
   // betDetails: 'Detalhes da Aposta',
   betId: 'ID da Aposta',

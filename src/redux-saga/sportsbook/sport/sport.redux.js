@@ -17,6 +17,9 @@ const initialState = {
   allSports: [],
   allSidebarLoading: false,
   allSidebarSports: [],
+  homeMarketsLoading: false,
+  homeMarketsError: false,
+  homeMarkets: [],
 };
 
 const sportSlice = createSlice({
@@ -71,6 +74,19 @@ const sportSlice = createSlice({
     getSportsEventFailure: (state) => {
       state.isSportEventLoading = false;
       state.error = true;
+    },
+    getHomeMarketsStart: (state) => {
+      state.homeMarketsLoading = true;
+      state.homeMarketsError = false;
+    },
+    getHomeMarketsSuccess: (state, action) => {
+      state.homeMarketsLoading = false;
+      state.success = true;
+      state.homeMarkets = action.payload;
+    },
+    getHomeMarketsFailure: (state) => {
+      state.homeMarketsLoading = false;
+      state.homeMarketsError = true;
     },
     getFeaturedSportsEventStart: (state) => {
       state.isFeaturedSportEventLoading = true;
@@ -135,10 +151,12 @@ const sportSlice = createSlice({
         [payloadTournamentId]: false,
       };
 
-      const updateTournamentsWithMatches = (events) =>
-        events.map((event) => {
+      const updateTournamentsWithMatches = (events) => {
+        let tournamentFound = false;
+        const updatedEvents = events.map((event) => {
           const updatedTournaments = event.Tournaments.map((tournament) => {
             if (tournament.tournamentId === payloadTournamentId) {
+              tournamentFound = true;
               const shouldReplace = action?.payload?.shouldReplace ?? currentPage <= 1;
               const existingMatches = tournament.matches || [];
               const nextMatches = shouldReplace
@@ -149,7 +167,6 @@ const sportSlice = createSlice({
               return {
                 ...tournament,
                 matches: nextMatches,
-                // matchCount: String(payloadMatches.length),
                 currentPage,
                 totalPage,
                 matchCount,
@@ -163,6 +180,44 @@ const sportSlice = createSlice({
             Tournaments: updatedTournaments,
           };
         });
+
+        if (!tournamentFound && payloadMatches.length > 0) {
+          const firstMatch = payloadMatches[0];
+          const matchCountry = firstMatch.country || firstMatch.Country;
+          const matchTournament = firstMatch.tournaments || firstMatch.Tournaments;
+
+          const newTournament = {
+            tournamentId: payloadTournamentId,
+            tournamentName: matchTournament?.tournamentName || { en: 'Tournament' },
+            matchCount: String(matchCount),
+            matches: payloadMatches,
+            currentPage,
+            totalPage,
+            loadMoreBtnLoading: false,
+          };
+
+          const existingCountryIndex = updatedEvents.findIndex(
+            (event) => String(event.countryId) === String(matchCountry?.countryId)
+          );
+
+          if (existingCountryIndex > -1) {
+            updatedEvents[existingCountryIndex] = {
+              ...updatedEvents[existingCountryIndex],
+              Tournaments: [...(updatedEvents[existingCountryIndex].Tournaments || []), newTournament],
+            };
+          } else {
+            updatedEvents.push({
+              countryId: matchCountry?.countryId,
+              countryName: matchCountry?.countryName || { en: 'Country' },
+              flagUrl:
+                matchCountry?.flagUrl || firstMatch.flagUrl || firstMatch.countryFlagUrl || firstMatch.countryFlag,
+              Tournaments: [newTournament],
+            });
+          }
+        }
+        return updatedEvents;
+      };
+
       state.sportsEvents = updateTournamentsWithMatches(state.sportsEvents);
       state.featuredSportsEvents = updateTournamentsWithMatches(state.featuredSportsEvents);
     },
@@ -197,6 +252,9 @@ export const {
   getSingleTournamentEventSuccess,
   getSportsAllSidebarFailure,
   getSportsAllSidebarSuccess,
+  getHomeMarketsStart,
+  getHomeMarketsSuccess,
+  getHomeMarketsFailure,
   setSelectedSport,
 } = sportSlice.actions;
 

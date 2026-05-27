@@ -38,15 +38,20 @@ const Outcomes = ({
   availableSelectionMap,
   hasWinningMargin,
   isPlayerProp,
+  isOutright: isOutrightOverride,
 }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
-  const teams = singleEvent?.teams || [];
+  const matchDetails = matches || singleEvent;
+  const teams = matchDetails?.teams || [];
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const urlParams = new URLSearchParams(window.location.search);
   const fromTab = urlParams.get('fromTab');
-  const isOutright = String(fromTab) === '2';
+  const isOutright =
+    typeof isOutrightOverride === 'boolean'
+      ? isOutrightOverride
+      : matchDetails?.isMatch === false || String(fromTab) === '2';
   const flatOutcomes = outcomes?.flat() || [];
   const homeTeamName = teams.find((team) => team.type === 'home');
   const awayTeamName = teams.find((team) => team.type === 'away');
@@ -518,6 +523,8 @@ const Outcomes = ({
                   onSameGameToggle={onSameGameToggle}
                   isCbOddsLoading={isCbOddsLoading}
                   availableSelectionMap={availableSelectionMap}
+                  match={matchDetails}
+                  isOutright={isOutright}
                 />
               ) : (
                 <Box key={`empty-${idx}`} />
@@ -553,6 +560,8 @@ const Outcomes = ({
                 onSameGameToggle={onSameGameToggle}
                 isCbOddsLoading={isCbOddsLoading}
                 availableSelectionMap={availableSelectionMap}
+                match={matchDetails}
+                isOutright={isOutright}
               />
             ) : (
               <Box key={`empty-${idx}`} />

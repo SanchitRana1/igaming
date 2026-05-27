@@ -18,6 +18,14 @@ export const getSportsService = () =>
       cache: true,
     },
   });
+
+export const getHomeMarketsService = () =>
+  axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-home-markets', {
+    server: microServices.SERVICE_URL_1,
+    cacheConfigs: {
+      cache: false,
+    },
+  });
 export const getSportsAllService = (data) =>
   axiosInstanceService(METHOD_TYPES.get, '/sport-book/get-sports', data, {
     server: microServices.SERVICE_URL_1,
