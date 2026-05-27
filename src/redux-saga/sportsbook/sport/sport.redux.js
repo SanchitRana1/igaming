@@ -151,10 +151,12 @@ const sportSlice = createSlice({
         [payloadTournamentId]: false,
       };
 
-      const updateTournamentsWithMatches = (events) =>
-        events.map((event) => {
+      const updateTournamentsWithMatches = (events) => {
+        let tournamentFound = false;
+        const updatedEvents = events.map((event) => {
           const updatedTournaments = event.Tournaments.map((tournament) => {
             if (tournament.tournamentId === payloadTournamentId) {
+              tournamentFound = true;
               const shouldReplace = action?.payload?.shouldReplace ?? currentPage <= 1;
               const existingMatches = tournament.matches || [];
               const nextMatches = shouldReplace
@@ -165,7 +167,6 @@ const sportSlice = createSlice({
               return {
                 ...tournament,
                 matches: nextMatches,
-                // matchCount: String(payloadMatches.length),
                 currentPage,
                 totalPage,
                 matchCount,
@@ -179,6 +180,44 @@ const sportSlice = createSlice({
             Tournaments: updatedTournaments,
           };
         });
+
+        if (!tournamentFound && payloadMatches.length > 0) {
+          const firstMatch = payloadMatches[0];
+          const matchCountry = firstMatch.country || firstMatch.Country;
+          const matchTournament = firstMatch.tournaments || firstMatch.Tournaments;
+
+          const newTournament = {
+            tournamentId: payloadTournamentId,
+            tournamentName: matchTournament?.tournamentName || { en: 'Tournament' },
+            matchCount: String(matchCount),
+            matches: payloadMatches,
+            currentPage,
+            totalPage,
+            loadMoreBtnLoading: false,
+          };
+
+          const existingCountryIndex = updatedEvents.findIndex(
+            (event) => String(event.countryId) === String(matchCountry?.countryId)
+          );
+
+          if (existingCountryIndex > -1) {
+            updatedEvents[existingCountryIndex] = {
+              ...updatedEvents[existingCountryIndex],
+              Tournaments: [...(updatedEvents[existingCountryIndex].Tournaments || []), newTournament],
+            };
+          } else {
+            updatedEvents.push({
+              countryId: matchCountry?.countryId,
+              countryName: matchCountry?.countryName || { en: 'Country' },
+              flagUrl:
+                matchCountry?.flagUrl || firstMatch.flagUrl || firstMatch.countryFlagUrl || firstMatch.countryFlag,
+              Tournaments: [newTournament],
+            });
+          }
+        }
+        return updatedEvents;
+      };
+
       state.sportsEvents = updateTournamentsWithMatches(state.sportsEvents);
       state.featuredSportsEvents = updateTournamentsWithMatches(state.featuredSportsEvents);
     },
