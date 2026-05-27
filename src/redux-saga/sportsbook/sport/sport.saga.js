@@ -8,6 +8,9 @@ import {
   getSportsEventStart,
   getSportsEventSuccess,
   getSportsEventFailure,
+  getHomeMarketsStart,
+  getHomeMarketsSuccess,
+  getHomeMarketsFailure,
   getSportsAllSuccess,
   getSportsAllFailure,
   getSportsAllStart,
@@ -21,6 +24,7 @@ import {
 } from './sport.redux';
 import { mergeSportIconMapFromSports } from '../matches/matches.redux';
 import {
+  getHomeMarketsService,
   getFeaturedSportsEventService,
   getSportsAllService,
   getSportsEventService,
@@ -33,6 +37,7 @@ function* sportWatcher() {
   yield takeEvery(getSportsAllStart.type, sportAllWorker);
 
   yield takeEvery(getSportsEventStart.type, sportEventWorker);
+  yield takeEvery(getHomeMarketsStart.type, homeMarketsWorker);
   yield takeEvery(getFeaturedSportsEventStart.type, faeturedSportEventWorker);
 
   yield takeEvery(getTournamentEventStart.type, getTournamentEventWorker);
@@ -43,6 +48,7 @@ function* sportWorker() {
     const data = yield getSportsService();
     if (data) {
       yield put(getSportsSuccess(data));
+      yield put(mergeSportIconMapFromSports(data));
     }
     if (!data) {
       // yield put(showErrorMessage({ msg: error.message }));
@@ -90,6 +96,19 @@ function* sportEventWorker(action) {
   } catch (error) {
     // yield put(showErrorMessage({ msg: error.message }));
     yield put(getSportsEventFailure());
+  }
+}
+
+function* homeMarketsWorker() {
+  try {
+    const data = yield getHomeMarketsService();
+    if (data) {
+      yield put(getHomeMarketsSuccess(data));
+      return;
+    }
+    yield put(getHomeMarketsFailure());
+  } catch (error) {
+    yield put(getHomeMarketsFailure());
   }
 }
 function* faeturedSportEventWorker(action) {
