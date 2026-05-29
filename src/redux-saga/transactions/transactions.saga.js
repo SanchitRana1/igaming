@@ -223,8 +223,11 @@ function* depositFiatWorker(action) {
           data,
         })
       );
+
+      openSuccessToaster({ message: data?.message || translateLanguage('Deposit Successful') });
       return;
     }
+
     // removeAuthToken();
     yield put(depositFiatFailure());
   } catch (error) {
@@ -243,7 +246,9 @@ function* depositSolutionListFiatWorker(action) {
           data,
         })
       );
+      // openSuccessToaster({ message: data?.message || translateLanguage('depositrequestedsuccessfully') });
     }
+
     if (data?.errors) {
       // removeAuthToken();
       yield put(depositSolutionListFiatFailure());

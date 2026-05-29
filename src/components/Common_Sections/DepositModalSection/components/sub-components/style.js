@@ -30,6 +30,18 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  '.amount-section': {
+    width: '100%',
+  },
+
+  '.payment-details-section': {
+    width: '100%',
+    borderTop: `1px solid ${theme.palette.policeBlue.main}`,
+    padding: theme.spacing(1.25, 0),
+    marginTop: theme.spacing(0.15),
+    gap: theme.spacing(1.2),
+  },
+
   '.multi-currencies-box': {
     width: '100%',
     display: 'flex',
