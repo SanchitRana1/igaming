@@ -2,12 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { Formik, Form } from 'formik';
 import {
-  //  useDispatch,
+  // useDispatch,
   useSelector,
 } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-// import CurrencyAccordion from '../child-components/CurrencyAccordion';
+import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 import useFiatDeposit from '../../hooks/useFiatDeposit';
 import { depositFiatvalidationSchema } from '../../schema';
@@ -22,19 +22,42 @@ import Verification from './Verification';
 //   PAB: 'USD',
 // };
 
+const monthOptions = Array.from({ length: 12 }, (_, i) => {
+  const month = String(i + 1).padStart(2, '0');
+  return { value: month, label: month };
+});
+
+const currentYear = new Date().getFullYear();
+const yearOptions = Array.from({ length: 11 }, (_, i) => {
+  const year = String(currentYear + i);
+  return { value: year, label: year };
+});
+
 const DepositFiat = ({ handleClose }) => {
   const { t } = useTranslation();
   const hasSubmitted = useRef(false);
+  // const {
+  //   currencyOptions,
+  //   selectedCurrency,
+  //   handleFiatDeposit,
+  //   // solutionList,
+  //   // isDepositSolutionListLoading,
+  //   handleCurrencyChange,
+  //   isDepositFiatLoading,
+  //   paymentURL,
+  //   // setBonusType,
+  // } = useFiatDeposit();
   const {
     currencyOptions,
     selectedCurrency,
     handleFiatDeposit,
-    // solutionList,
-    // isDepositSolutionListLoading,
+    solutionList,
+    isDepositSolutionListLoading,
     handleCurrencyChange,
+    selectedSolutionId,
+    setSelectedSolutionId,
     isDepositFiatLoading,
     paymentURL,
-    // setBonusType,
   } = useFiatDeposit();
 
   useEffect(() => {
@@ -48,11 +71,15 @@ const DepositFiat = ({ handleClose }) => {
   }, [isDepositFiatLoading, handleClose, paymentURL]);
 
   // Only show these two currencies in the deposit currency dropdown
-  const visibleCurrencyOptions = (currencyOptions || []).filter((cur) =>
-    [
-      'USD',
-      // 'PAB'
-    ].includes(cur.value)
+  const visibleCurrencyOptions = (currencyOptions || []).filter(
+    () => true
+    // [
+    //   'USD',
+    //   'EUR',
+    //   'MXN',
+    //   'PENU',
+    //   'CLP'
+    // ].includes(cur.value)
   );
 
   // const dispatch = useDispatch();
@@ -75,6 +102,7 @@ const DepositFiat = ({ handleClose }) => {
     expiryMonth: '',
     expiryYear: '',
     holderName: '',
+    method: selectedSolutionId || '',
   };
 
   const handleSubmit = (values) => {
@@ -86,10 +114,22 @@ const DepositFiat = ({ handleClose }) => {
       expiryMonth: values.expiryMonth,
       expiryYear: values.expiryYear,
       holderName: values.holderName,
+      solutionId: selectedSolutionId,
     };
     hasSubmitted.current = true;
     handleFiatDeposit(payload);
   };
+
+  // useEffect(() => {
+  //   if (!selectedCurrency) return;
+
+  //   dispatch(
+  //     depositSolutionListFiatStart({
+  //       currencyCode: selectedCurrency,
+  //       type: 'deposit',
+  //     })
+  //   );
+  // }, [dispatch, selectedCurrency]);
 
   return (
     <CommonStyleWrapper>
@@ -132,9 +172,16 @@ const DepositFiat = ({ handleClose }) => {
                         // only show USD and PAB as requested
                         menuItems={visibleCurrencyOptions}
                         defaultSelected={visibleCurrencyOptions.find((cur) => cur.value === values.currency)}
+                        // onSelect={(option) => {
+                        //   setFieldValue('currency', option.value);
+                        //   handleCurrencyChange(option.value);
+                        // }}
                         onSelect={(option) => {
                           setFieldValue('currency', option.value);
                           handleCurrencyChange(option.value);
+
+                          setSelectedSolutionId(null);
+                          setFieldValue('method', '');
                         }}
                       />
                       {touched.currency && errors.currency && (
@@ -142,6 +189,24 @@ const DepositFiat = ({ handleClose }) => {
                       )}
                     </Box>
                   </Grid>
+                  {!selectedSolutionId && (
+                    <Grid item xs={12}>
+                      <Box className="currency-dropdown-box">
+                        <Typography component="label" className="label-text">
+                          {t('DepositMethod')}
+                        </Typography>
+
+                        <CurrencyAccordion
+                          solutionList={solutionList}
+                          isLoading={isDepositSolutionListLoading}
+                          setSelectedSolutionId={(id) => {
+                            setSelectedSolutionId(id);
+                            setFieldValue('method', id);
+                          }}
+                        />
+                      </Box>
+                    </Grid>
+                  )}
                   {/* {environment !== 'production' && isNewUser && (
                     <Grid item us={12}>
                       <Box className="bonus-dropdown-box">
@@ -181,100 +246,114 @@ const DepositFiat = ({ handleClose }) => {
                     </Box>
                   </Grid> */}
 
-                  {/* Card Holder Name - full width */}
-                  <Grid item xs={12}>
-                    <Box className="currency-dropdown-box">
-                      <CustomTextField
-                        name="holderName"
-                        inputType="textField"
-                        inputLabel={t('Card Holder Name')}
-                        placeholder={t('EnterValue')}
-                        value={values.holderName}
-                        onChange={handleChange}
-                        required
-                        onBlur={handleBlur}
-                      />
-                    </Box>
-                  </Grid>
+                  {selectedSolutionId && (
+                    <>
+                      {/* Card Holder Name - full width */}
+                      <Grid item xs={12}>
+                        <Box className="currency-dropdown-box">
+                          <CustomTextField
+                            name="amount"
+                            inputType="numberField"
+                            inputLabel={t('Amount')}
+                            placeholder={t('Amount')}
+                            value={values.amount}
+                            onChange={handleChange}
+                            required
+                            onBlur={handleBlur}
+                          />
+                        </Box>
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Box className="payment-details-section">
+                          <Grid container spacing={1}>
+                            <Grid item xs={12}>
+                              <Box className="currency-dropdown-box">
+                                <CustomTextField
+                                  name="holderName"
+                                  inputType="textField"
+                                  inputLabel={t('cardHolderName')}
+                                  placeholder={t('cardHolderName')}
+                                  value={values.holderName}
+                                  onChange={handleChange}
+                                  required
+                                  onBlur={handleBlur}
+                                />
+                              </Box>
+                            </Grid>
 
-                  {/* Card Number - full width */}
-                  <Grid item xs={12}>
-                    <Box className="currency-dropdown-box">
-                      <CustomTextField
-                        name="cardNumber"
-                        inputType="numberField"
-                        inputLabel={t('Card Number')}
-                        placeholder={t('EnterValue')}
-                        value={values.cardNumber}
-                        onChange={handleChange}
-                        required
-                        onBlur={handleBlur}
-                      />
-                    </Box>
-                  </Grid>
+                            {/* Card Number - full width */}
+                            <Grid item xs={12}>
+                              <Box className="currency-dropdown-box">
+                                <CustomTextField
+                                  name="cardNumber"
+                                  inputType="numberField"
+                                  inputLabel={t('CardNumber')}
+                                  placeholder={t('CardNumber')}
+                                  value={values.cardNumber}
+                                  onChange={handleChange}
+                                  required
+                                  onBlur={handleBlur}
+                                />
+                              </Box>
+                            </Grid>
 
-                  {/* CVV & Expiry Month - side by side */}
-                  <Grid item xs={6}>
-                    <Box className="currency-dropdown-box">
-                      <CustomTextField
-                        name="cvv"
-                        inputType="passwordField"
-                        inputLabel={t('CVV')}
-                        placeholder={t('EnterValue')}
-                        value={values.cvv}
-                        onChange={(e) => {
-                          const digitsOnly = e.target.value.replace(/\D/g, '');
-                          setFieldValue('cvv', digitsOnly);
-                        }}
-                        required
-                        onBlur={handleBlur}
-                      />
-                    </Box>
-                  </Grid>
-                  <Grid item xs={6}>
-                    <Box className="currency-dropdown-box">
-                      <CustomTextField
-                        name="expiryMonth"
-                        inputType="numberField"
-                        inputLabel={t('Expiry Month')}
-                        placeholder={t('EnterValue')}
-                        value={values.expiryMonth}
-                        onChange={handleChange}
-                        required
-                        onBlur={handleBlur}
-                      />
-                    </Box>
-                  </Grid>
+                            {/* CVV & Expiry Month - side by side */}
+                            <Grid item xs={6}>
+                              <Box className="currency-dropdown-box">
+                                <CustomTextField
+                                  name="expiryMonth"
+                                  inputType="selectField"
+                                  inputLabel={t('expiryMonth')}
+                                  placeholder={t('expiryMonth')}
+                                  value={values.expiryMonth}
+                                  onChange={handleChange}
+                                  options={monthOptions}
+                                  required
+                                  onBlur={handleBlur}
+                                />
+                              </Box>
+                            </Grid>
 
-                  {/* Expiry Year & Amount - side by side */}
-                  <Grid item xs={6}>
-                    <Box className="currency-dropdown-box">
-                      <CustomTextField
-                        name="expiryYear"
-                        inputType="numberField"
-                        inputLabel={t('Expiry Year')}
-                        placeholder={t('EnterValue')}
-                        value={values.expiryYear}
-                        onChange={handleChange}
-                        required
-                        onBlur={handleBlur}
-                      />
-                    </Box>
-                  </Grid>
-                  <Grid item xs={6}>
-                    <Box className="currency-dropdown-box">
-                      <CustomTextField
-                        name="amount"
-                        inputType="numberField"
-                        inputLabel={t('Amount')}
-                        placeholder={t('EnterValue')}
-                        value={values.amount}
-                        onChange={handleChange}
-                        required
-                        onBlur={handleBlur}
-                      />
-                    </Box>
-                  </Grid>
+                            {/* Expiry Year & Amount - side by side */}
+                            <Grid item xs={6}>
+                              <Box className="currency-dropdown-box">
+                                <CustomTextField
+                                  name="expiryYear"
+                                  inputType="selectField"
+                                  inputLabel={t('expiryYear')}
+                                  placeholder={t('expiryYear')}
+                                  value={values.expiryYear}
+                                  onChange={handleChange}
+                                  options={yearOptions}
+                                  required
+                                  onBlur={handleBlur}
+                                />
+                              </Box>
+                            </Grid>
+
+                            {/* CVV & Expiry Month - side by side */}
+                            <Grid item xs={12}>
+                              <Box className="currency-dropdown-box">
+                                <CustomTextField
+                                  name="cvv"
+                                  inputType="passwordField"
+                                  inputLabel={t('CVV')}
+                                  placeholder={t('CVV')}
+                                  value={values.cvv}
+                                  onChange={(e) => {
+                                    const digitsOnly = e.target.value.replace(/\D/g, '');
+                                    setFieldValue('cvv', digitsOnly);
+                                  }}
+                                  required
+                                  onBlur={handleBlur}
+                                />
+                              </Box>
+                            </Grid>
+                          </Grid>
+                        </Box>
+                      </Grid>
+                    </>
+                  )}
 
                   {/* {(selectedSolutionId || values.currency === 'USD') && ( */}
                   <Grid item us={12}>

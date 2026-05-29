@@ -7,7 +7,7 @@ import {
 } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import CurrencyDropdown from '../child-components/CurrencyDropdown';
-// import CurrencyAccordion from '../child-components/CurrencyAccordion';
+import CurrencyAccordion from '../child-components/CurrencyAccordion';
 import { CommonStyleWrapper, DepositWrapper } from './style';
 // import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import { withdrawFiatValidationSchema } from '../../schema';
@@ -23,8 +23,8 @@ const WithDrawFiat = ({ handleClose }) => {
     currencyOptions,
     selectedCurrency,
     handleFiatDeposit,
-    // solutionList,
-    // isDepositSolutionListLoading,
+    solutionList,
+    isDepositSolutionListLoading,
     handleCurrencyChange,
     selectedSolutionId,
     setSelectedSolutionId,
@@ -32,10 +32,12 @@ const WithDrawFiat = ({ handleClose }) => {
     paymentURL,
   } = useFiatWithdraw();
 
-  const visibleCurrencyOptions = useMemo(
-    () => (currencyOptions || []).filter((cur) => ['USD', 'PAB'].includes(cur.value)),
-    [currencyOptions]
-  );
+  // const visibleCurrencyOptions = useMemo(
+  //   () => (currencyOptions || []).filter((cur) => ['USD', 'PAB'].includes(cur.value)),
+  //   [currencyOptions]
+  // );
+
+  const visibleCurrencyOptions = useMemo(() => currencyOptions || [], [currencyOptions]);
 
   // const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
@@ -51,6 +53,16 @@ const WithDrawFiat = ({ handleClose }) => {
   // useEffect(() => {
   //   dispatch(depositSolutionListFiatStart({ currencyCode: selectedCurrency || 'USD', type: 'withdraw' }));
   // }, [dispatch, selectedCurrency]);
+  // useEffect(() => {
+  //   if (!selectedCurrency) return;
+
+  //   dispatch(
+  //     depositSolutionListFiatStart({
+  //       currencyCode: selectedCurrency,
+  //       type: 'withdraw',
+  //     })
+  //   );
+  // }, [dispatch, selectedCurrency]);
 
   const initialValues = {
     currency: selectedCurrency || 'USD',
@@ -64,6 +76,7 @@ const WithDrawFiat = ({ handleClose }) => {
       currencyCode: values.currency,
       amount: values.amount,
       cardPan: values.cardPan,
+      solutionId: selectedSolutionId,
     };
     hasSubmitted.current = true;
     handleFiatDeposit(payload);
@@ -105,10 +118,20 @@ const WithDrawFiat = ({ handleClose }) => {
                         btnText={t('SelectCurrency')}
                         menuItems={visibleCurrencyOptions}
                         defaultSelected={visibleCurrencyOptions.find((cur) => cur.value === values.currency)}
+                        // onSelect={(option) => {
+                        //   setFieldValue('currency', option.value);
+                        //   handleCurrencyChange(option.value);
+                        //   setSelectedSolutionId(null);
+                        // }}
                         onSelect={(option) => {
                           setFieldValue('currency', option.value);
                           handleCurrencyChange(option.value);
+
                           setSelectedSolutionId(null);
+
+                          setFieldValue('method', '');
+                          setFieldValue('amount', '');
+                          setFieldValue('cardPan', '');
                         }}
                       />
                       {touched.currency && errors.currency && (
@@ -129,30 +152,37 @@ const WithDrawFiat = ({ handleClose }) => {
 
                   <Grid item us={12}>
                     <Box className="currency-dropdown-box">
-                      {/* {selectedSolutionId || values.currency === 'USD' ? ( */}
-                      <>
-                        <CustomTextField
-                          name="cardPan"
-                          inputType="textField"
-                          inputLabel={t('CardNumber')}
-                          placeholder={t('EnterCardNumber')}
-                          value={values.cardPan}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          required
-                        />
-                        <CustomTextField
-                          name="amount"
-                          inputType="textField"
-                          inputLabel={t('Amount')}
-                          placeholder={t('EnterValue')}
-                          value={values.amount}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          required
-                        />
-                      </>
-                      {/* ) : (
+                      {selectedSolutionId ? (
+                        // || values.currency === 'USD'
+                        <Box className="payment-details-section">
+                          <Grid container spacing={1}>
+                            <Grid item xs={12}>
+                              <CustomTextField
+                                name="cardPan"
+                                inputType="textField"
+                                inputLabel={t('CardNumber')}
+                                placeholder={t('EnterCardNumber')}
+                                value={values.cardPan}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                required
+                              />
+                            </Grid>
+                            <Grid item xs={12}>
+                              <CustomTextField
+                                name="amount"
+                                inputType="textField"
+                                inputLabel={t('Amount')}
+                                placeholder={t('Amount')}
+                                value={values.amount}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                required
+                              />
+                            </Grid>
+                          </Grid>
+                        </Box>
+                      ) : (
                         <>
                           <Typography component="label" className="label-text">
                             {t('WithdrawMethod')}
@@ -166,7 +196,7 @@ const WithDrawFiat = ({ handleClose }) => {
                             }}
                           />
                         </>
-                      )} */}
+                      )}
                     </Box>
                   </Grid>
 
