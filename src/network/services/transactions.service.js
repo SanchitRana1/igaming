@@ -65,6 +65,7 @@ export const getDepositFiatService = (payload) =>
       expiryMonth: payload?.expiryMonth,
       expiryYear: payload?.expiryYear,
       holderName: payload?.holderName,
+      solutionId: payload?.solutionId,
     },
     {
       server: microServices.SERVICE_URL_1,
@@ -86,7 +87,12 @@ export const getwithdrawFiatService = (payload) =>
   axiosInstanceService(
     METHOD_TYPES.post,
     'payment/monetixPayoutRequest',
-    { amount: payload?.amount, currencyCode: payload?.currencyCode, cardPan: payload?.cardPan },
+    {
+      amount: payload?.amount,
+      currencyCode: payload?.currencyCode,
+      cardPan: payload?.cardPan,
+      solutionId: payload?.solutionId,
+    },
     {
       server: microServices.SERVICE_URL_1,
       cacheConfigs: {
