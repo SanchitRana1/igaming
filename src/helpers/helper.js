@@ -713,3 +713,9 @@ export const getDaysLeft = (date = '') => {
 
   return daysLeft > 0 ? daysLeft : 0; // avoid negatives
 };
+
+export const formatCardNumber = (value) => {
+  const v = value.replace(/\D/g, '').slice(0, 19);
+  const matches = v.match(/\d{1,4}/g);
+  return matches ? matches.join(' ') : '';
+};
