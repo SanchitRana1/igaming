@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
+import { useLocation } from 'react-router-dom';
 import greenDotImage from '@stock-images/green-dot-img.webp';
 import GamesSliderWrapper from './style';
 import { NextButton, PrevButton, usePrevNextButtons } from './components/EmblaArrowButtons';
@@ -31,6 +32,7 @@ const cardAnimation = {
 const isIOS = typeof navigator !== 'undefined' && /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider = [] }) => {
+  const location = useLocation();
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
   });
@@ -50,7 +52,7 @@ const GamesSliderSection = ({ headingIcon, headingText, playingText, gamesSlider
   const SlideWrapper = isIOS ? 'div' : motion.div;
 
   return (
-    <GamesSliderWrapper className="games-slider-wrapper">
+    <GamesSliderWrapper className="games-slider-wrapper" isSportsbookPage={location.pathname.startsWith('/sportsbook')}>
       <Box className="games-slider-section">
         <Box className="games-slider-wrap">
           <Box className="games-slider-box">

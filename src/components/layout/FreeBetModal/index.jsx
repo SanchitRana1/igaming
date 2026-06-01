@@ -11,21 +11,21 @@ import { getUpdateNotificationStart } from '../../../redux-saga/notifications/no
 import TermsAndConditionsSection from '../../../pages/Promotions/components/TermsAndConditionsSection';
 import getFreeBetTermsContent from './constants';
 
+const imgPath = '/assets/images/stock-images/';
+
 const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
   const { t } = useTranslation();
-  const freeBetTermsContent = getFreeBetTermsContent(t);
+  // Extract amount from description if amount field is null
+  const minimumDepositAmount = data?.amount || data?.description?.match(/\$\s*[\d.]+/)?.[0] || '$10';
+  const freeBetTermsContent = getFreeBetTermsContent(t, minimumDepositAmount);
   const dispatch = useDispatch();
-
   const handleClose = () => {
-    //  mark it read immediately so redux updates
     dispatch(
       getUpdateNotificationStart({
         notificationId: data?.id,
-        // notificationId:"19183",
         isRead: true,
       })
     );
-    // console.log('Closed with value:', value);
     setOpen(false);
   };
   const terms = [
@@ -35,6 +35,7 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
       content: freeBetTermsContent,
     },
   ];
+
   return (
     <CustomModalDialog
       open={open}
@@ -53,11 +54,11 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
           <Box className="free-bet-box">
             <Box className="banner-wrap">
               <Box className="banner-box">
-                <img src="/assets/images/stock-images/free-bet-banner-character-img.webp" alt="Icon" />
+                <img src={`${imgPath}free-bet-banner-character-img.webp`} alt="Icon" />
               </Box>
             </Box>
 
-            <Box className="text-box">
+            <Box className="title-text-box">
               <Typography variant="h6" className="title-text">
                 {t('freeBetTitle')}
               </Typography>
@@ -81,7 +82,7 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
                   {t('freeBetActivationRequirementLabel')}
                 </Typography>
                 <Typography component="span" className="detail-text">
-                  {data?.description || t('freeBetActivationRequirementDetail', { amount: '$' })}
+                  {data?.description || t('freeBetActivationRequirementDetail', { amount: minimumDepositAmount })}
                   {/* {t('freeBetActivationRequirementDetail', { amount: '$' })} */}
                 </Typography>
               </Box>
@@ -102,6 +103,7 @@ const FreeBetModal = ({ open, setOpen, onDepositClick, data }) => {
             </Box>
 
             <TermsAndConditionsSection termsData={terms} noMargin />
+
             <Box className="bottom-text-box">
               {/* <div className="link-text" onClick={() => setShowTerms((prev) => !prev)}>
                 {t('termsAndConditions')}

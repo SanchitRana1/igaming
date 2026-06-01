@@ -20,6 +20,8 @@ const Market = ({
   onSameGameToggle,
   isCbOddsLoading,
   availableSelectionMap,
+  isOutright,
+  isFirstMarket,
 }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -143,6 +145,8 @@ const Market = ({
         onSameGameToggle={onSameGameToggle}
         isCbOddsLoading={isCbOddsLoading}
         availableSelectionMap={availableSelectionMap}
+        isOutright={isOutright}
+        isFirstMarket={isFirstMarket}
       />
     );
   });

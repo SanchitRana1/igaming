@@ -642,6 +642,7 @@ export const normalizeNotification = (raw) => {
       // isRead: raw.is_read ?? false,
       isRead: Boolean(raw.is_read) ?? false,
       type: data.type || 'PRIVATE',
+      payload: data.payload || null,
     };
   }
 
@@ -657,4 +658,58 @@ export const normalizeNotification = (raw) => {
     isRead: Boolean(raw.is_read) ?? false,
     type: 'GLOBAL',
   };
+};
+
+export const getTimeLeft = (endDate) => {
+  if (!endDate) return null;
+
+  // const now = new Date();
+  // const end = new Date(endDate);
+  const now = Date.now();
+  const end = new Date(endDate).getTime();
+  const diff = end - now;
+
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+
+  const totalSeconds = Math.floor(diff / 1000);
+
+  return {
+    days: Math.floor(totalSeconds / (24 * 60 * 60)),
+    hours: Math.floor((totalSeconds % (24 * 60 * 60)) / (60 * 60)),
+    minutes: Math.floor((totalSeconds % (60 * 60)) / 60),
+    seconds: totalSeconds % 60,
+  };
+};
+
+export const formatPrizePool = (value) => {
+  if (!value) return '0';
+  const num = Number(value);
+  if (Number.isNaN(num)) return value;
+  if (num >= 1000) {
+    return `${num / 1000}k`;
+  }
+
+  return num;
+};
+
+export const formatCurrencyComma = (value) => {
+  if (!value) return '';
+  // Remove all characters except numbers and decimal
+  const cleaned = value.toString().replace(/[^\d.]/g, '');
+  const [integerPart, decimalPart] = cleaned.split('.');
+  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return decimalPart ? `$ ${formattedInteger}.${decimalPart}` : `$ ${formattedInteger}`;
+};
+
+export const getDaysLeft = (date = '') => {
+  if (!date) return 0;
+
+  const now = dayjs.utc();
+  const target = dayjs.utc(date);
+
+  const daysLeft = Math.ceil(target.diff(now, 'day', true));
+
+  return daysLeft > 0 ? daysLeft : 0; // avoid negatives
 };

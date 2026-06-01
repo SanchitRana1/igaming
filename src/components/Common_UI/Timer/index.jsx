@@ -1,57 +1,47 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import TimerWrapper from './style';
 
-const Timer = ({ days, hours, minutes, seconds }) => {
-  console.log();
+const Timer = ({ days = 0, hours = 0, minutes = 0, seconds = 0 }) => {
+  const { t } = useTranslation();
+
+  const format = (val) => String(val).padStart(2, '0');
+
+  const timeUnits = [
+    {
+      value: days,
+      label: t('days').toLocaleUpperCase(),
+    },
+    {
+      value: hours,
+      label: t('hours').toLocaleUpperCase(),
+    },
+    {
+      value: minutes,
+      label: t('minutes').toLocaleUpperCase(),
+    },
+    {
+      value: seconds,
+      label: t('seconds').toLocaleUpperCase(),
+    },
+  ];
 
   return (
     <TimerWrapper className="timer-wrapper">
       <Box className="timer-wrap">
         <Box className="timer-box">
-          {days && (
-            <Box className="timer-digit-box">
+          {timeUnits.map((unit, index) => (
+            <Box key={index} className="timer-digit-box">
               <Typography variant="h5" className="digit-text">
-                {days}
+                {format(unit.value)}
               </Typography>
-              <Typography variant="h6" className="digit-label-text">
-                Days
-              </Typography>
-            </Box>
-          )}
 
-          {hours && (
-            <Box className="timer-digit-box">
-              <Typography variant="h5" className="digit-text">
-                {hours}
-              </Typography>
               <Typography variant="h6" className="digit-label-text">
-                Hour
+                {unit.label}
               </Typography>
             </Box>
-          )}
-
-          {minutes && (
-            <Box className="timer-digit-box">
-              <Typography variant="h5" className="digit-text">
-                {minutes}
-              </Typography>
-              <Typography variant="h6" className="digit-label-text">
-                Min.
-              </Typography>
-            </Box>
-          )}
-
-          {seconds && (
-            <Box className="timer-digit-box">
-              <Typography variant="h5" className="digit-text">
-                {seconds}
-              </Typography>
-              <Typography variant="h6" className="digit-label-text">
-                Sec.
-              </Typography>
-            </Box>
-          )}
+          ))}
         </Box>
       </Box>
     </TimerWrapper>

@@ -6,8 +6,7 @@ const DEFAULT_LIMIT = 10;
 
 const useLeaderboardService = () => {
   const dispatch = useDispatch();
-  const { userData } = useSelector((state) => state.user);
-
+  const { userData } = useSelector((state) => state.profile);
   const fetchLeaderboard = useCallback(
     ({ limit = DEFAULT_LIMIT, userId = userData?.id, filterValue } = {}) => {
       const payload = { limit };

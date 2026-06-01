@@ -31,7 +31,7 @@ import DepositCrypto from '../components/sub-components/DepositCrypto';
 import comingSoon from '../../../../../public/assets/images/stock-images/coming-soon.webp';
 import TabDisabled from '../components/TabDisabled';
 
-const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) => {
+const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions, claimingWelcomeBonus }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -77,6 +77,17 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
     deposit: null,
     withdraw: null,
   });
+  const depositBonusRef = useRef({
+    bonusType: '',
+    code: '',
+  });
+
+  const setDepositBonusSelection = useCallback((bonusType, code) => {
+    depositBonusRef.current = {
+      bonusType: bonusType || '',
+      code: code || '',
+    };
+  }, []);
 
   const currencyOptions =
     allCurrencyTypes
@@ -110,7 +121,14 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
   ];
 
   const linkTabPanels = [
-    { value: 0, content: restrictions?.deposit ? <TabDisabled /> : <DepositCrypto handleClose={handleClose} /> },
+    {
+      value: 0,
+      content: restrictions?.deposit ? (
+        <TabDisabled />
+      ) : (
+        <DepositCrypto handleClose={handleClose} claimingWelcomeBonus={claimingWelcomeBonus} />
+      ),
+    },
     { value: 1, content: restrictions?.withdraw ? <TabDisabled /> : <Withdraw handleClose={handleClose} /> },
     // { value: 2, content: <BuyCrypto handleClose={handleClose} /> },
     // To be completed
@@ -138,7 +156,15 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
 
     const currencyCode = values?.networkCode || values?.currencyCode;
     if (currencyCode) {
-      dispatch(depositStart({ mainCurrency: values?.currencyCode, currencyCode }));
+      const { bonusType, code } = depositBonusRef.current || {};
+      dispatch(
+        depositStart({
+          mainCurrency: values?.currencyCode,
+          currencyCode,
+          bonusType: bonusType || '',
+          code: code || '',
+        })
+      );
     }
   };
 
@@ -388,7 +414,15 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
       })
     );
     if (!skipGenerate) {
-      dispatch(depositStart({ mainCurrency: currencyCode, currencyCode: preferredNetwork?.value || currencyCode }));
+      const { bonusType, code } = depositBonusRef.current || {};
+      dispatch(
+        depositStart({
+          mainCurrency: currencyCode,
+          currencyCode: preferredNetwork?.value || currencyCode,
+          bonusType: bonusType || '',
+          code: code || '',
+        })
+      );
     }
 
     lastProcessedCurrency.current.deposit = cacheKey;
@@ -397,7 +431,15 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
   const handleNetworkCurrency = (currentCode, values, setFieldValue) => {
     if (!currentCode || currentCode === values?.networkCode) return;
     setFieldValue('networkCode', currentCode);
-    dispatch(depositStart({ mainCurrency: values?.currencyCode, currencyCode: currentCode }));
+    const { bonusType, code } = depositBonusRef.current || {};
+    dispatch(
+      depositStart({
+        mainCurrency: values?.currencyCode,
+        currencyCode: currentCode,
+        bonusType: bonusType || '',
+        code: code || '',
+      })
+    );
     dispatch(
       getTransactionLimitStart({ currencyCode: currentCode, type: 'deposit', mainCurrency: values?.currencyCode })
     );
@@ -405,7 +447,14 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
 
   const generateDepositAddress = (payload) => {
     if (!payload?.currencyCode || !payload?.mainCurrency) return;
-    dispatch(depositStart(payload));
+    const { bonusType, code } = depositBonusRef.current || {};
+    dispatch(
+      depositStart({
+        ...payload,
+        bonusType: payload?.bonusType ?? bonusType,
+        code: payload?.code ?? code,
+      })
+    );
   };
 
   const NumberFieldValidation = (event) => {
@@ -494,6 +543,7 @@ const usePaymentTransactionsHooks = ({ handleClose, currentRef, restrictions }) 
     withdrawRequestLoading,
     validateAddressLoading,
     generateDepositAddress,
+    setDepositBonusSelection,
   };
 };
 

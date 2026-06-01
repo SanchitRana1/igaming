@@ -17,6 +17,27 @@ const RaceTableWrapper = styled(Box)(({ theme }) => ({
       '.table-wrapper': {
         width: '100%',
 
+        '.game-cell': {
+          alignItems: 'center',
+          gap: theme.spacing(1),
+
+          '.img-box': {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+
+            img: {
+              width: theme.spacing(2),
+              height: theme.spacing(2),
+              objectFit: 'contain',
+            },
+
+            svg: {
+              width: theme.spacing(2),
+              height: theme.spacing(2),
+            },
+          },
+        },
         '.MuiTableContainer-root': {
           '.MuiTable-root': {
             '.MuiTableCell-root': {

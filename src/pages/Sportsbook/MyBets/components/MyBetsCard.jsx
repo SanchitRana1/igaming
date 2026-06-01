@@ -196,81 +196,84 @@ const MyBetsCard = ({
                   </Box>
                 );
               })()
-            : transaction?.Bets?.map((bet, index) => (
-                <Box className="card-body-content-wrap" key={index}>
-                  <Box
-                    className="card-body-content-box"
-                    onClick={() => handleMatchRedirect(bet)}
-                    sx={{ cursor: 'pointer', textTransform: 'capitalize' }}
-                  >
-                    <Box className="team-name-box">
-                      <Box className="icon-box">
-                        {bet?.Sport?.iconUrl ? <img src={bet?.Sport?.iconUrl} alt="Sport Icon" /> : <DotCircleIcon />}
+            : transaction?.Bets?.map((bet, index) => {
+                const isOutright = bet?.isOutrightBet ?? transaction?.isOutrightBet ?? bet?.Match?.isMatch === false;
+                const tournamentName =
+                  bet?.Tournament?.tournamentName?.[i18n?.language] || bet?.Tournament?.tournamentName?.en || '';
+                const marketNameLabel = isOutright
+                  ? bet?.matchMarket?.marketName?.[i18n?.language] || bet?.matchMarket?.marketName?.en || ''
+                  : bet?.Market?.marketName?.[i18n?.language] || bet?.Market?.marketName?.en || '';
+                const homeTeamName = bet?.homeTeam?.teamName?.[i18n?.language] || bet?.homeTeam?.teamName?.en || '';
+                const awayTeamName = bet?.awayTeam?.teamName?.[i18n?.language] || bet?.awayTeam?.teamName?.en || '';
+                const hasTeamNames = Boolean(homeTeamName || awayTeamName);
+                const matchLabel = `${homeTeamName}${homeTeamName && awayTeamName ? ' - ' : ''}${awayTeamName}`.trim();
+                const marketFallback =
+                  bet?.matchMarket?.marketName?.[i18n?.language] || bet?.matchMarket?.marketName?.en || '';
+                const headingText = isOutright
+                  ? tournamentName || marketFallback
+                  : hasTeamNames
+                    ? matchLabel
+                    : marketFallback;
+                return (
+                  <Box className="card-body-content-wrap" key={index}>
+                    <Box
+                      className="card-body-content-box"
+                      onClick={() => handleMatchRedirect(bet)}
+                      sx={{ cursor: 'pointer', textTransform: 'capitalize' }}
+                    >
+                      <Box className="team-name-box">
+                        <Box className="icon-box">
+                          {bet?.Sport?.iconUrl ? <img src={bet?.Sport?.iconUrl} alt="Sport Icon" /> : <DotCircleIcon />}
+                        </Box>
+                        <Typography variant="h5" className="team-name">
+                          {headingText}
+                        </Typography>
                       </Box>
-                      {(() => {
-                        const homeTeamName =
-                          bet?.homeTeam?.teamName?.[i18n?.language] || bet?.homeTeam?.teamName?.en || '';
-                        const awayTeamName =
-                          bet?.awayTeam?.teamName?.[i18n?.language] || bet?.awayTeam?.teamName?.en || '';
-                        const hasTeamNames = Boolean(homeTeamName || awayTeamName);
-                        const marketFallback =
-                          bet?.matchMarket?.marketName?.[i18n?.language] || bet?.matchMarket?.marketName?.en || '';
-                        return (
-                          <Typography variant="h5" className="team-name">
-                            {hasTeamNames
-                              ? `${homeTeamName}${homeTeamName && awayTeamName ? ' - ' : ''}${awayTeamName}`.trim()
-                              : marketFallback}
-                          </Typography>
-                        );
-                      })()}
-                    </Box>
 
-                    <Typography variant="h6" className="date-time-text">
-                      {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(bet?.Match?.matchDate).format('h:mm A')}`}
-                    </Typography>
+                      <Typography variant="h6" className="date-time-text">
+                        {`${dayjs(bet?.Match?.matchDate).format('MMM D, YYYY')} ${dayjs(bet?.Match?.matchDate).format(
+                          'h:mm A'
+                        )}`}
+                      </Typography>
 
-                    <Typography variant="h6" className="winner-text">
-                      {formatMarketName(
-                        bet?.Market?.marketName?.en,
-                        bet?.Market?.specifier?.[0],
-                        bet?.specialBetValue,
-                        [
+                      <Typography variant="h6" className="winner-text">
+                        {formatMarketName(marketNameLabel, bet?.Market?.specifier?.[0], bet?.specialBetValue, [
                           { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
                           { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
-                        ]
-                      )}
-                    </Typography>
-
-                    <Box className="winner-team-box">
-                      {!(transaction?.settlementStatus === 'in_game' || bet?.outcome?.isLive) && (
-                        <Box className="icon-box">
-                          {bet?.settlementStatus === 0 ? <CircleCrossIcon /> : <CircleCheckIcon />}
-                        </Box>
-                      )}
-                      <Typography variant="h5" className="winner-team-name">
-                        {formatMarketName(
-                          bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
-                          bet?.Market?.specifier?.[0],
-                          bet?.outcome?.specialBetValue,
-                          [
-                            { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
-                            { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
-                          ]
-                        ) || getTypeEn(bet?.outcome?.type || '')}
+                        ])}
                       </Typography>
 
-                      <Typography variant="h5" className="winner-odds-text">
-                        {oddsConverter(bet?.price, selectedOddFormate)}
-                      </Typography>
+                      <Box className="winner-team-box">
+                        {!(transaction?.settlementStatus === 'in_game' || bet?.outcome?.isLive) && (
+                          <Box className="icon-box">
+                            {bet?.settlementStatus === 0 ? <CircleCrossIcon /> : <CircleCheckIcon />}
+                          </Box>
+                        )}
+                        <Typography variant="h5" className="winner-team-name">
+                          {formatMarketName(
+                            bet?.outcome?.marketOutcome?.outcomeName?.[i18n?.language],
+                            bet?.Market?.specifier?.[0],
+                            bet?.outcome?.specialBetValue,
+                            [
+                              { type: 'home', team: { ...bet?.homeTeam, teamId: Number(bet?.homeTeamId) } },
+                              { type: 'away', team: { ...bet?.awayTeam, teamId: Number(bet?.awayTeamId) } },
+                            ]
+                          ) || getTypeEn(bet?.outcome?.type || '')}
+                        </Typography>
+
+                        <Typography variant="h5" className="winner-odds-text">
+                          {oddsConverter(bet?.price, selectedOddFormate)}
+                        </Typography>
+                      </Box>
+
+                      {/* <Typography commponent="span" className="score-text">
+                      {bet?.Match?.score ? bet?.Match?.score : '0 - 0'}
+                    </Typography> */}
                     </Box>
-
-                    {/* <Typography commponent="span" className="score-text">
-                    {bet?.Match?.score ? bet?.Match?.score : '0 - 0'}
-                  </Typography> */}
+                    {(transaction?.Bets ?? []).length - 1 === index && <DividerLogo />}
                   </Box>
-                  {(transaction?.Bets ?? []).length - 1 === index && <DividerLogo />}
-                </Box>
-              ))}
+                );
+              })}
         </Box>
       </Box>
       <Box className="card-footer">

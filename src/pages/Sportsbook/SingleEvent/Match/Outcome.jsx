@@ -33,14 +33,17 @@ const Outcome = ({
   availableSelectionMap,
   hasWinningMargin,
   customLabel,
+  match,
+  isOutright: isOutrightOverride,
 }) => {
   const singleEvent = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
-  const { teams } = useSelector((state) => state?.sportsbook?.singleEvent?.singleEvent);
+  const matchDetails = match || singleEvent;
+  const teams = matchDetails?.teams || [];
   const { isActive, oddName, isQuickBetLoading, quickBetError } = useOutcome(
     teams,
     outcome,
     is2Column,
-    singleEvent,
+    matchDetails,
     isLive,
     providerMatchId,
     gridView
@@ -120,6 +123,19 @@ const Outcome = ({
       )
     : false;
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const fromTab = urlParams.get('fromTab');
+  const isOutright =
+    typeof isOutrightOverride === 'boolean'
+      ? isOutrightOverride
+      : matchDetails?.isMatch === false || String(fromTab) === '2';
+  const isOutcomeActive = outcome?.active === true || outcome?.active === 1 || outcome?.active === '1';
+  const isOutcomeAvailable = isOutcomeActive && isMarketActive;
+
+  if (isOutright && !isOutcomeAvailable) {
+    return null;
+  }
+
   const normalizeOutcomeId = (id) => (id === undefined || id === null ? '' : String(id));
 
   // Step 1: Get providerMarketId from the market
@@ -182,7 +198,7 @@ const Outcome = ({
       odd: outcome?.odd,
       matchMarketId: outcome?.matchMarketId,
       outcomeId: outcome?.outcomeId,
-      matchId: singleEvent?.matchId,
+      matchId: matchDetails?.matchId,
       outcome,
       market,
       // Store raw multi-language data for language switching
@@ -193,7 +209,7 @@ const Outcome = ({
   };
 
   if (
-    SPORT_ID_DRAW_OUTCOME.includes(singleEvent?.sport?.providerSportId) &&
+    SPORT_ID_DRAW_OUTCOME.includes(matchDetails?.sport?.providerSportId) &&
     oddName === 'draw' &&
     market?.matchMarket?.providerMarketId === '1'
   ) {
@@ -216,7 +232,7 @@ const Outcome = ({
               ? handleSameGameClick()
               : addOrRemoveToBetslip(
                   outcome,
-                  singleEvent,
+                  matchDetails,
                   market,
                   getOddName(
                     teams,
@@ -237,7 +253,7 @@ const Outcome = ({
             : addOrRemoveToBetslip(
                 outcome,
 
-                singleEvent,
+                matchDetails,
                 market,
                 getOddName(
                   teams,

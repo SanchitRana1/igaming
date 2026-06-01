@@ -439,7 +439,7 @@ export const checkIs2Column = (marketSpecifier = '', outcomeLength = 0) => {
   if (!marketSpecifier) return { is2Column: false, parsedMarketSpecifier: '' };
   let is2Column = false;
   const parsedMarketSpecifier = getParsedJson(marketSpecifier) || null;
-  for (let specifierCount = 0; specifierCount < parsedMarketSpecifier.length; specifierCount += 1) {
+  for (let specifierCount = 0; specifierCount < parsedMarketSpecifier?.length; specifierCount += 1) {
     const specifier = parsedMarketSpecifier[specifierCount];
     if (specifier) {
       const specifierName = specifier?.name;
@@ -1074,7 +1074,7 @@ export const buildOutcomeName = (outcome, outcomeName) => {
     providerId.includes('sr:winning_method');
 
   return {
-    en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : providerId,
+    en: isPlayerOdd ? getTypeEn(outcome?.type) || providerId : getTypeEn(outcome?.type) || providerId,
   };
 };
 

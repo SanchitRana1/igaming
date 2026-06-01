@@ -20,13 +20,66 @@ import {
   updateBetslipSettingFailure,
   ODDS_CHANGE_MAP,
 } from './betslip.redux';
-import { placeBetService } from '../../../network/services/sportsbook.service';
+import {
+  placeBetService,
+  singleEventService,
+  getEventMarketService,
+} from '../../../network/services/sportsbook.service';
 import { formatPlaceBetData, validatePlaceBetData } from '../../../helpers/sportsbook-redux-saga-helper';
 import { getClientIp, notifyError } from '../../../helpers/helper';
 // import notify from '../../../helpers/notify.helpers';
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 import { getBetInfoService } from '../../../network/services/sportsBets.service';
 import { getBetslipSettingService, updateBetslipSettingService } from '../../../network/services/user.service';
+
+function* populateMissingBetFields(bets) {
+  const resolvedBets = [];
+  for (let count = 0; count < bets.length; count += 1) {
+    const bet = bets[count];
+    const updatedBet = { ...bet };
+    if (!updatedBet.countryId || !updatedBet.matchTime || !updatedBet.messageNumber) {
+      try {
+        const singleEventData = yield call(singleEventService, { matchId: bet.matchId, isLive: false });
+        if (singleEventData && singleEventData.matchesData) {
+          const md = singleEventData.matchesData;
+          if (!updatedBet.countryId) {
+            updatedBet.countryId = md.country?.countryId || '';
+          }
+          if (!updatedBet.matchTime) {
+            updatedBet.matchTime = md.matchDate || '';
+          }
+        }
+        const eventMarketsData = yield call(getEventMarketService, { matchId: bet.matchId });
+        if (eventMarketsData && eventMarketsData.matchesData && eventMarketsData.matchesData.matchMarkets) {
+          const rows = eventMarketsData.matchesData.matchMarkets.rows || [];
+          let foundMessageNumber = null;
+          for (let r = 0; r < rows.length; r += 1) {
+            const row = rows[r];
+            if (row.outcome) {
+              const matchedOutcome = row.outcome.find(
+                (o) =>
+                  String(o.outcomeId) === String(bet.outcomeId) ||
+                  String(o.providerOutcomeId) === String(bet.providerOutcomeId)
+              );
+              if (matchedOutcome && matchedOutcome.messageNumber) {
+                foundMessageNumber = matchedOutcome.messageNumber;
+                break;
+              }
+            }
+          }
+          if (foundMessageNumber) {
+            updatedBet.messageNumber = foundMessageNumber;
+          }
+        }
+      } catch (e) {
+        // eslint-disable-next-line no-console
+        console.error('Error fetching missing bet details: ', e);
+      }
+    }
+    resolvedBets.push(updatedBet);
+  }
+  return resolvedBets;
+}
 
 function* betslipWatcher() {
   yield takeEvery(placeBetStart.type, betslipWorker);
@@ -44,10 +97,11 @@ function* betslipWorker() {
       currState.sportsbook.betslip;
     const oddSettings = ODDS_CHANGE_MAP.toApi[oddsChangeSetting] || 'none';
     const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
-    validatePlaceBetData(bets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
+    const resolvedBets = yield call(populateMissingBetFields, bets);
+    validatePlaceBetData(resolvedBets, isCombo, comboStake, stakeError, potentialWin, limits, isConnectionActive);
     const currencyId = currState.user?.activeWallet?.Currency?.id;
     const formattedData = formatPlaceBetData(
-      bets,
+      resolvedBets,
       isCombo,
       comboStake,
       currencyId,
@@ -196,12 +250,13 @@ function* quickBetWorker(action) {
 
     const isConnectionActive = currState?.sportsbook?.setting?.isConnectionActive;
 
-    validatePlaceBetData(bets, isCombo, comboStake, '', potentialWin, limits, isConnectionActive);
+    const resolvedBets = yield call(populateMissingBetFields, bets);
+    validatePlaceBetData(resolvedBets, isCombo, comboStake, '', potentialWin, limits, isConnectionActive);
 
     const currencyId = currState.user?.activeWallet?.Currency?.id;
 
     const formattedData = formatPlaceBetData(
-      bets,
+      resolvedBets,
       isCombo,
       comboStake,
       currencyId,

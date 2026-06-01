@@ -32,6 +32,11 @@ import profileAnimation from '../../../../../public/assets/images/json-animation
 import { normalizeNotification } from '../../../../helpers/helper';
 import { isSportsbookEnabledForUser } from '../../../../helpers/sportsBookHelper';
 import FreeBetModal from '../../FreeBetModal';
+import FreeSpinModal from '../../../Common_Sections/FreeSpinModal';
+import WelcomeBonusActivated from './WelcomeBonusActivated';
+import VipLevelUPModal from './VipLevelUPModal';
+import CombineModal from './CombineModal';
+import RaceWinner from './RaceWinner';
 // import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
 const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
@@ -54,7 +59,15 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // normalizeNotification(raw, index)
   // );
   // const handledFreeBetIdsRef = useRef(new Set());
-  const lastShownFreeBetIdRef = useRef(null);
+  // const lastShownFreeBetIdRef = useRef(null);
+  const lastShownRef = useRef({
+    FREE_BET_MIN_DEPOSIT_REQUIRED: null,
+    FREE_SPINS_MIN_DEPOSIT_REQUIRED: null,
+    WELCOME_BONUS_ACTIVATED: null,
+    COMBINE_BONUS: null,
+    RACE_WINNER: null,
+  });
+
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
   const prevTierLevelRef = useRef(vipUser?.currentVipTier?.levelRank);
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
@@ -62,6 +75,16 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   // || process.env.NODE_ENV;
   const [openFreeBets, setOpenFreeBets] = useState(false);
   const [freeBetNotificationData, setFreeBetNotificationData] = useState(null);
+  const [openFreeSpins, setOpenFreeSpins] = useState(false);
+  const [freeSpinNotificationData, setFreeSpinNotificationData] = useState(null);
+  const [openWelcomeBonus, setOpenWelcomeBonus] = useState(false);
+  const [welcomeBonusNotificationData, setWelcomeBonusNotificationData] = useState(null);
+  const [openCombineModal, setOpenCombineModal] = useState(false);
+  const [combineNotificationData, setCombineNotificationData] = useState(null);
+  const [openVipLevelUpModal, setOpenVipLevelUpModal] = useState(false);
+  const [VipLevelUpNotificationData, setVipLevelUpNotificationData] = useState(null);
+  const [openRaceWinnerModal, setOpenRaceWinnerModal] = useState(false);
+  const [raceWinnerNotificationData, setRaceWinnerNotificationData] = useState(null);
   const notiArray = useMemo(
     () => (notificationData?.data || []).map(normalizeNotification),
     [notificationData?.data, t]
@@ -100,9 +123,6 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     }
   };
 
-  // notificaiton change here
-  // console.log({ notiArray })
-
   const handleClick = (event) => {
     if (location.pathname === '/notifications') {
       return;
@@ -127,28 +147,63 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   };
 
   useEffect(() => {
-    if (!notiArray?.length) return;
-    const latestFreeBetNotification = notiArray.find((n) => n.type === 'FREE_BET_MIN_DEPOSIT_REQUIRED' && !n.isRead);
-    // console.log({ latestFreeBetNotification, data: notificationData?.data });
-    if (!latestFreeBetNotification) return;
-    // if it's already being shown, do nothing
-    if (lastShownFreeBetIdRef.current === latestFreeBetNotification.id) {
-      return;
-    }
-    // mark this as the currently active one
-    lastShownFreeBetIdRef.current = latestFreeBetNotification.id;
-    // show modal with latest data
-    setFreeBetNotificationData(latestFreeBetNotification);
-    setOpenFreeBets(true);
-    // mark it read immediately so redux updates
+    //     // mark it read immediately so redux updates
     // dispatch(
     //   getUpdateNotificationStart({
-    //     notificationId: latestFreeBetNotification.id,
+    //     notificationId: "1612",
     // // notificationId:"19183",
-    //     isRead: true,
+    //     isRead: false,
     //   })
     // );
-  }, [notiArray, notificationData?.data]);
+    if (!notiArray?.length) return;
+
+    const BONUS_CONFIG = {
+      FREE_BET_MIN_DEPOSIT_REQUIRED: {
+        setter: setOpenFreeBets,
+        dataSetter: setFreeBetNotificationData,
+      },
+      FREE_SPIN_ASSIGNED: {
+        setter: setOpenFreeSpins,
+        dataSetter: setFreeSpinNotificationData,
+      },
+      WELCOME_BONUS_ACTIVATED: {
+        setter: setOpenWelcomeBonus,
+        dataSetter: setWelcomeBonusNotificationData,
+      },
+      WELCOME_FREESPIN_ACTIVATED: {
+        setter: setOpenCombineModal,
+        dataSetter: setCombineNotificationData,
+      },
+      USER_RANKED_UP: {
+        setter: setOpenVipLevelUpModal,
+        dataSetter: setVipLevelUpNotificationData,
+      },
+      RACE_WINNER: {
+        setter: setOpenRaceWinnerModal,
+        dataSetter: setRaceWinnerNotificationData,
+      },
+      FREE_SPIN_PENDING: {
+        setter: setOpenFreeSpins,
+        dataSetter: setFreeSpinNotificationData,
+      },
+    };
+
+    Object.entries(BONUS_CONFIG).forEach(([type, config]) => {
+      const notification = notiArray.find((n) => n.type === type && !n.isRead);
+
+      if (!notification) return;
+
+      // prevent duplicate modal
+      if (lastShownRef.current[type] === notification.id) return;
+
+      // store last shown
+      lastShownRef.current[type] = notification.id;
+
+      // open modal + set data
+      config.dataSetter(notification);
+      config.setter(true);
+    });
+  }, [notiArray]);
 
   return (
     <>
@@ -293,6 +348,20 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         onDepositClick={onDepositClick}
         data={freeBetNotificationData}
       />
+      <FreeSpinModal
+        open={openFreeSpins}
+        setOpen={setOpenFreeSpins}
+        data={freeSpinNotificationData}
+        onDepositClick={onDepositClick}
+      />
+      <WelcomeBonusActivated
+        open={openWelcomeBonus}
+        setOpen={setOpenWelcomeBonus}
+        data={welcomeBonusNotificationData}
+      />
+      <CombineModal open={openCombineModal} setOpen={setOpenCombineModal} data={combineNotificationData} />
+      <VipLevelUPModal open={openVipLevelUpModal} setOpen={setOpenVipLevelUpModal} data={VipLevelUpNotificationData} />
+      <RaceWinner open={openRaceWinnerModal} setOpen={setOpenRaceWinnerModal} data={raceWinnerNotificationData} />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
         onClose={() => setShowFreeSpinPopup(false)}

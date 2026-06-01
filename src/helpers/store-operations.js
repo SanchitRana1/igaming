@@ -23,20 +23,51 @@ export const addOrRemoveToBetslip = (
   const { awayTeam, homeTeam, homeTeamName, awayTeamName } = getEventTeams(match?.teams);
   const state = store.getState();
   const resolvedSportId = match?.sportId;
-  const sportIconFromStore = state?.sportsbook?.matches?.sportIconMap?.[String(resolvedSportId)];
+  let sportIconFromStore = state?.sportsbook?.matches?.sportIconMap?.[String(resolvedSportId)];
+  if (!sportIconFromStore && (String(resolvedSportId) === '176' || String(resolvedSportId) === '1')) {
+    sportIconFromStore = 'https://betski-stage-storage.s3.us-east-1.amazonaws.com/sports/pC0xhP21gT.svg';
+  }
   const sportIconUrl = sportIconFromStore || '';
+  const resolveFirstDefined = (...values) =>
+    values.find((value) => value !== undefined && value !== null && value !== '');
+  const tournamentName =
+    match?.tournaments?.tournamentName || match?.tournamentName || match?.tournament?.tournamentName || null;
+  const resolvedCountryId = resolveFirstDefined(match?.countryId, match?.country?.countryId, match?.Match?.countryId);
+  const resolvedMatchTime = resolveFirstDefined(
+    match?.matchDate,
+    match?.matchTime,
+    match?.startTime,
+    match?.Match?.matchDate
+  );
+  const resolvedMatchMarketId = resolveFirstDefined(
+    odd?.matchMarketId,
+    oddMarket?.matchMarketId,
+    oddMarket?.matchMarket?.marketId,
+    oddMarket?.marketId
+  );
+  const resolvedProviderMarketId = resolveFirstDefined(
+    oddMarket?.matchMarket?.providerMarketId,
+    oddMarket?.providerMarketId,
+    odd?.providerMarketId
+  );
+  const resolvedProviderMatchId = resolveFirstDefined(
+    providerMatchId,
+    match?.providerMatchId,
+    match?.Match?.providerMatchId
+  );
   const betDetails = {
-    countryId: match?.countryId || match?.country?.countryId,
+    countryId: resolvedCountryId,
     sportId: resolvedSportId,
     feedProvider: 1,
     outcomeType: oddName || getTypeEn(odd?.type),
     specialBetValue: odd?.specialBetValue,
     tournamentId: match?.tournamentId,
+    tournamentName,
     odds: odd?.odd,
     providerOutcomeId: odd?.providerOutcomeId,
     marketId: oddMarket?.matchMarket?.marketId,
     matchId: match?.matchId,
-    matchMarketId: odd?.matchMarketId,
+    matchMarketId: resolvedMatchMarketId,
     matchMarketIds: oddMarket?.matchMarketIds,
     homeTeamId: homeTeam?.team?.teamId,
     awayTeamId: awayTeam?.team?.teamId,
@@ -45,20 +76,21 @@ export const addOrRemoveToBetslip = (
     outcomeId: odd?.outcomeId,
     marketName,
     isLive,
-    providerMatchId,
-    matchTime: match?.matchDate,
+    providerMatchId: resolvedProviderMatchId,
+    matchTime: resolvedMatchTime,
     matchScoreResult: '',
     status: odd?.active,
     betStatus: match?.betStatus,
     marketStatus: oddMarket?.status,
     messageNumber: odd?.messageNumber,
-    providerMarketId: oddMarket?.matchMarket?.providerMarketId,
+    providerMarketId: resolvedProviderMarketId,
     sportIconUrl,
     // Store raw multi-language data for language switching support
     homeTeamData: homeTeam?.team?.teamName || null,
     awayTeamData: awayTeam?.team?.teamName || null,
-    marketNameData: oddMarket?.matchMarket?.marketName || null,
+    marketNameData: oddMarket?.marketName || oddMarket?.matchMarket?.marketName || null,
     outcomeTypeData: odd?.marketOutcome?.outcomeName || odd?.type || null,
+    tournamentNameData: tournamentName,
   };
 
   const betslipState = state.sportsbook.betslip;
@@ -80,11 +112,13 @@ export const navigateToPage = (route = '', data = null, navigate = null, replace
   if (!route) return;
   let transformRoute = route;
   if (data) {
-    transformRoute += '?';
-    const dataKeys = Object.keys(data);
-    dataKeys.forEach((item, index) => {
-      transformRoute += `${item}=${data[item]}${index !== dataKeys.length - 1 ? '&' : ''}`;
-    });
+    const filteredEntries = Object.entries(data).filter(([, value]) => value !== undefined && value !== null);
+    if (filteredEntries.length > 0) {
+      transformRoute += '?';
+      filteredEntries.forEach(([key, value], index) => {
+        transformRoute += `${key}=${value}${index !== filteredEntries.length - 1 ? '&' : ''}`;
+      });
+    }
   }
   if (navigate) {
     navigate(transformRoute, replace ? { replace } : {});
