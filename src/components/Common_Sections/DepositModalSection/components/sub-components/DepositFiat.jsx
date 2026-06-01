@@ -15,6 +15,7 @@ import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextFie
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 // import { depositSolutionListFiatStart } from '../../../../../redux-saga/transactions/transactions.redux';
 import Verification from './Verification';
+import { formatCardNumber } from '../../../../../helpers/helper';
 // import BonusDropdown from '../child-components/BonusDropdown';
 
 // const currencyPayloadMap = {
@@ -109,7 +110,7 @@ const DepositFiat = ({ handleClose }) => {
     const payload = {
       currencyCode: values.currency,
       amount: values.amount,
-      cardNumber: values.cardNumber,
+      cardNumber: values.cardNumber.replace(/\s/g, ''),
       cvv: values.cvv,
       expiryMonth: values.expiryMonth,
       expiryYear: values.expiryYear,
@@ -286,11 +287,14 @@ const DepositFiat = ({ handleClose }) => {
                               <Box className="currency-dropdown-box">
                                 <CustomTextField
                                   name="cardNumber"
-                                  inputType="numberField"
+                                  inputType="textField"
                                   inputLabel={t('CardNumber')}
                                   placeholder={t('CardNumber')}
                                   value={values.cardNumber}
-                                  onChange={handleChange}
+                                  onChange={(e) => {
+                                    const formatted = formatCardNumber(e.target.value);
+                                    setFieldValue('cardNumber', formatted);
+                                  }}
                                   required
                                   onBlur={handleBlur}
                                 />

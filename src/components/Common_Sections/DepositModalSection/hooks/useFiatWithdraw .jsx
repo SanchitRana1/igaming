@@ -240,6 +240,7 @@ const useFiatWithdraw = () => {
         ...values,
         currency: mappedCurrency,
         currencyCode: mappedCurrency,
+        cardPan: values?.cardPan?.replace(/\s/g, ''),
         method: selectedSolutionId || values?.method,
         solutionId: selectedSolutionId || values?.solutionId,
       })

@@ -233,7 +233,7 @@ function* depositFiatWorker(action) {
   } catch (error) {
     // removeAuthToken();
     yield put(depositFiatFailure());
-    const errorMessage = error?.description || 'Something went wrong';
+    const errorMessage = error?.description || error?.message || 'Something went wrong';
     openErrorToaster({ message: errorMessage });
   }
 }
