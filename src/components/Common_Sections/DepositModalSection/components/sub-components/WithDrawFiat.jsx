@@ -15,6 +15,7 @@ import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextFie
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
 import useFiatWithdraw from '../../hooks/useFiatWithdraw ';
 import Verification from './Verification';
+import { formatCardNumber } from '../../../../../helpers/helper';
 
 const WithDrawFiat = ({ handleClose }) => {
   const { t } = useTranslation();
@@ -75,7 +76,7 @@ const WithDrawFiat = ({ handleClose }) => {
     const payload = {
       currencyCode: values.currency,
       amount: values.amount,
-      cardPan: values.cardPan,
+      cardPan: values.cardPan.replace(/\s/g, ''),
       solutionId: selectedSolutionId,
     };
     hasSubmitted.current = true;
@@ -163,7 +164,10 @@ const WithDrawFiat = ({ handleClose }) => {
                                 inputLabel={t('CardNumber')}
                                 placeholder={t('EnterCardNumber')}
                                 value={values.cardPan}
-                                onChange={handleChange}
+                                onChange={(e) => {
+                                  const formatted = formatCardNumber(e.target.value);
+                                  setFieldValue('cardPan', formatted);
+                                }}
                                 onBlur={handleBlur}
                                 required
                               />
