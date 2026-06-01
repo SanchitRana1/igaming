@@ -113,7 +113,7 @@ const useFiatDeposit = () => {
     const effectiveCurrency = currencyPayloadMap[selectedCurrency] || selectedCurrency;
 
     // filter only by supported currencies
-    const filtered = solutionList.filter((solution) => solution?.supported_currencies?.includes(effectiveCurrency));
+    const filtered = solutionList?.filter((solution) => solution?.supported_currencies?.includes(effectiveCurrency));
 
     // add static Bank Transfer only for USD
     if (selectedCurrency === 'USD') {
@@ -209,7 +209,7 @@ const useFiatDeposit = () => {
     const payload = {
       amount: values?.amount,
       currencyCode: mappedCurrency,
-      cardNumber: values?.cardNumber,
+      cardNumber: values?.cardNumber?.replace(/\s/g, ''),
       cvv: values?.cvv,
       expiryMonth: values?.expiryMonth,
       expiryYear: values?.expiryYear,
