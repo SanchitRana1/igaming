@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
@@ -151,6 +151,21 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     }
   }, [isLoggedIn, dispatch]);
 
+  const debouncedFetchVipUser = useMemo(
+    () =>
+      debounce(() => {
+        dispatch(fetchVipUserStart());
+      }, 500),
+    [dispatch]
+  );
+
+  useEffect(
+    () => () => {
+      debouncedFetchVipUser.cancel();
+    },
+    [debouncedFetchVipUser]
+  );
+
   const handlePrivateSocketData = useCallback(
     (event, data) => {
       const currentGameId = gameIdRef.current;
@@ -189,13 +204,14 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
                 })
               );
             }
+            debouncedFetchVipUser();
           }
           break;
         default:
           break;
       }
     },
-    [dispatch, t]
+    [dispatch, t, debouncedFetchVipUser]
   );
 
   const handlePaymentStatus = useCallback((data) => {
@@ -209,9 +225,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   }, [userWallets]);
 
   useEffect(() => {
-    const debouncedFetchVipUser = debounce(() => {
-      dispatch(fetchVipUserStart());
-    }, 100);
     const messageHandler = (event) => {
       const { eventName, data } = event.data || {};
       if (eventName === 'BALANCE_UPDATED') {
@@ -223,7 +236,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       }
     };
     window.addEventListener('message', messageHandler);
-  }, [dispatch]);
+    return () => {
+      window.removeEventListener('message', messageHandler);
+    };
+  }, [dispatch, debouncedFetchVipUser]);
 
   useEffect(() => {
     dispatch(startLiveBetsPoll());
