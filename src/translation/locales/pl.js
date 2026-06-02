@@ -348,6 +348,13 @@ const pl = {
   amountMustBeGreaterThan0: 'Kwota musi być większa niż 0',
   currencyIsRequired: 'Waluta jest wymagana',
   depositMethodIsRequired: 'Metoda wpłaty jest wymagana',
+  cvvIsRequired: 'CVV jest wymagane',
+  expiryMonthIsRequired: 'Miesiąc ważności jest wymagany',
+  expiryYearIsRequired: 'Rok ważności jest wymagany',
+  expiryMonthMustBeBetween1And12: 'Miesiąc ważności musi być od 1 do 12',
+  expiryYearMustBe4Digits: 'Rok ważności musi mieć 4 cyfry',
+  expiryYearCannotBeZero: 'Rok ważności nie może być 0000',
+  cardHolderNameIsRequired: 'Imię i nazwisko posiadacza karty jest wymagane',
   usernameIsRequired: 'Nazwa użytkownika jest wymagana',
   passwordIsRequired: 'Hasło jest wymagane',
   selfExclusionTypeIsRequired: 'Typ samowykluczenia jest wymagany',
@@ -389,6 +396,7 @@ const pl = {
   suspended: 'Zawieszone',
   oddChanged: 'Kurs zmieniony',
   loadMore: 'Załaduj więcej',
+  showLess: 'Pokaż mniej',
   loginToBet: 'Zaloguj się, aby postawić zakład',
   placeBet: 'Postaw zakład',
   MATCH_ENDED: 'Mecz zakończony',
@@ -452,11 +460,12 @@ const pl = {
   // Navigation and Menu
   homeNav: 'Strona główna',
   allPromotions: 'Wszystkie promocje',
-  weeklyRaces: 'Cotygodniowe wyścigi',
+  weeklyRaces: 'Cotygodniowe wyścig',
   weekly: 'Tygodniowo',
   monthly: 'Miesięcznie',
-  monthlyRaces: 'Miesięczne wyścigi',
+  monthlyRaces: 'Miesięczne wyścig',
   raceResetsIn: 'Wyścig resetuje się za:',
+  raceWillStartSoon: 'Wyścig rozpocznie się wkrótce!',
 
   // VIP and Rewards
   rewards: 'Nagrody',
@@ -747,9 +756,9 @@ const pl = {
   betSlip: 'Kupon',
   betSlipSettingsTitle: 'Ustawienia kuponu',
   oddsChangeSettings: 'Ustawienia zmian kursów',
-  acceptAllOddsChanges: 'Akceptuj wszystkie zmiany kursów',
+  acceptAllOddsChanges: 'Akceptuj dowolne kursy',
   acceptHigherOddsOnly: 'Akceptuj tylko wyższe kursy',
-  noOddsChangeAccepted: 'Nie akceptuj zmian kursów',
+  noOddsChangeAccepted: 'Zmiany kursów nie są akceptowane',
   emptyBetSlipText: 'Kupon jest pusty, zacznij obstawiać teraz!',
   betPlacedByUser: 'Ten zakład został postawiony przez {{userName}} w dniu {{date}} o godzinie {{time}}.',
   noFavorites: 'Nie masz jeszcze ulubionych gier.',
@@ -1116,6 +1125,8 @@ const pl = {
   // Deposit Modal
   DepositCurrency: 'Waluta wpłaty',
   SelectCurrency: 'Wybierz walutę',
+  SelectMonth: 'Wybierz miesiąc',
+  SelectYear: 'Wybierz rok',
   Amount: 'Kwota',
   EnterValue: 'Wprowadź wartość',
   CardNumber: 'Numer karty',
@@ -1262,11 +1273,11 @@ const pl = {
 
     eligible1: 'Be <strong>18 years of age or older</strong>',
     eligible2: 'Create a Betski account for the first time',
-    eligible3: 'Make a <strong> first minimum deposit of USD $5</strong>',
+    eligible3: 'Make a <strong>first minimum deposit of {{amount}}</strong>',
     eligible4: 'Be located in an eligible jurisdiction',
 
     howItWorksTitle: 'How does the promotion work?',
-    how1: 'The user makes their first deposit of at least <strong>USD $5.</strong>',
+    how1: 'The user makes their first deposit of at least <strong>{{amount}}.</strong>',
     how2: 'Once the deposit is confirmed, Betski will automatically credit a <strong>Free Bet equal to 100% of the deposited amount</strong>, up to a maximum of <strong>USD $100.</strong>',
     how3: 'Deposits below the minimum required amount do not activate the promotion.',
     how4: 'If the initial deposit exceeds USD $100, the Free Bet will still be capped at <strong>USD $100.</strong>',
@@ -1344,6 +1355,8 @@ const pl = {
   freeSpinsTitle: 'Masz darmowe spiny!',
   freeSpinsDescription:
     'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Spełnij wymagania i zacznij kręcić natychmiast.',
+  freeSpinsMinDepositDescription:
+    'Dobra wiadomość! Czekają na Ciebie darmowe spiny. Aby je aktywować, dokonaj minimalnej wpłaty w wysokości <highlight>{{amount}}</highlight> i zacznij kręcić od razu.',
   freeSpinsBannerText: 'Tylko <highlight>wybrane gry</highlight> kwalifikują się do darmowych spinów',
   freeSpinsAvailableLabel: 'Dostępne darmowe spiny',
   freeSpinsPerDay: 'Dostępne darmowe spiny (dziennie)',
@@ -1390,6 +1403,26 @@ const pl = {
   combineModalSubtitle: 'Darmowe Spiny i Bonus Aktywowane',
   combineModalInfo: 'Ciesz się darmowymi spinami i bonusem - zacznij grać teraz.',
   eligibilityForFreeSpins: 'Kwalifikowalność do darmowych spinów',
+  // VIP Level Up Modal
+  levelUp: 'Awans Poziomu!',
+  newVipTierMessage: 'Osiągnąłeś nowy Poziom VIP',
+  tierUpBonusMessage: 'Właśnie otrzymałeś Bonus za Awans Poziomu w wysokości',
+  keepPlaying: 'Kontynuuj Grę',
+  viewVipRewards: 'Zobacz Nagrody VIP',
+  // Race Winner Modal
+  raceFinished: 'Wyścig zakończony!',
+  raceWinMessage: 'Zająłeś #{{rank}} i wygrałeś {{amount}}',
+  raceFirstPlaceMessage: 'Zająłeś 1. miejsce!',
+  raceOutOfPlayers: '„Spośród {{total}} graczy”',
+  racePrize: 'Nagroda',
+  joinNextRace: 'Dołącz do następnego wyścigu',
+  nextRaceLiveNow: 'Następny wyścig trwa NA ŻYWO!',
+  bonusRestrictedGame: 'Ta gra jest ograniczona podczas korzystania z salda bonusowego.',
+  cardHolderName: 'Imię i nazwisko właściciela karty',
+  cardNumber: 'Numer karty',
+  expiryMonth: 'Miesiąc ważności',
+  expiryYear: 'Rok ważności',
+  makeADeposit: 'Dokonaj wpłaty',
 };
 
 export default pl;

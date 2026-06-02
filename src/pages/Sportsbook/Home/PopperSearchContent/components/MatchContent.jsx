@@ -51,7 +51,6 @@ const MatchContent = ({ match, filterType, matchInfo }) => {
         i18n={i18n}
         matchDate={matchDetails?.matchDate}
         teams={matchDetails?.teams}
-        marketsLength={matchDetails?.totalMarket || 0}
         matchId={matchDetails?.matchId}
         sportId={matchDetails?.sportId}
         isFav={!!matchDetails?.favoriteMatch?.length}

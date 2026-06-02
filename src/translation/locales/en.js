@@ -349,6 +349,13 @@ const en = {
   amountMustBeGreaterThan0: 'Amount must be greater than 0',
   currencyIsRequired: 'Currency is required',
   depositMethodIsRequired: 'Deposit method is required',
+  cvvIsRequired: 'CVV is required',
+  expiryMonthIsRequired: 'Expiry Month is required',
+  expiryYearIsRequired: 'Expiry Year is required',
+  expiryMonthMustBeBetween1And12: 'Expiry Month must be between 1 and 12',
+  expiryYearMustBe4Digits: 'Expiry Year must be 4 digits',
+  expiryYearCannotBeZero: 'Expiry Year cannot be 0000',
+  cardHolderNameIsRequired: 'Card Holder Name is required',
   usernameIsRequired: 'Username is required',
   passwordIsRequired: 'Password is Required',
   selfExclusionTypeIsRequired: 'Self Exclusion type is Required',
@@ -390,6 +397,7 @@ const en = {
   suspended: 'Suspended',
   oddChanged: 'Odd Changed',
   loadMore: 'Load More',
+  showLess: 'Show Less',
   loginToBet: 'Login to place a bet',
   placeBet: 'Place Bet',
   MATCH_ENDED: 'Match has ended',
@@ -455,11 +463,12 @@ const en = {
   // Navigation and Menu
   homeNav: 'Home',
   allPromotions: 'All Promotions',
-  weeklyRaces: 'Weekly Races',
+  weeklyRaces: 'Weekly Race',
   weekly: 'Weekly',
   monthly: 'Monthly',
-  monthlyRaces: 'Monthly Races',
+  monthlyRaces: 'Monthly Race',
   raceResetsIn: 'Race resets in:',
+  raceWillStartSoon: 'Race will start soon !',
 
   // VIP and Rewards
   rewards: 'Rewards',
@@ -746,9 +755,9 @@ const en = {
   betSlip: 'Bet Slip',
   betSlipSettingsTitle: 'Bet Slip Settings',
   oddsChangeSettings: 'Odds Change Settings',
-  acceptAllOddsChanges: 'Accept all odds changes',
-  acceptHigherOddsOnly: 'Accept only higher odds',
-  noOddsChangeAccepted: 'No odds change accepted',
+  acceptAllOddsChanges: 'Accept Any Odds',
+  acceptHigherOddsOnly: 'Accept Only Higher Odds',
+  noOddsChangeAccepted: 'No Odds Changes Accepted',
   emptyBetSlipText: 'Bet Slip is Empty Start Betting Now!',
   betPlacedByUser: 'This bet was placed by {{userName}} on {{date}} at {{time}}.',
   noFavorites: 'You have no favorite games yet.',
@@ -1037,6 +1046,7 @@ const en = {
   liveCasinoRule: 'Live Casino: x 1',
   tableGamesRule: 'Table Games: x 3',
   gameShowsRule: 'Game Shows: x 3',
+
   // Two-Factor Authentication
   twoFactorAuthentication: 'Two-Factor Authentication',
   addExtraLayerOfSecurity: 'Add an extra layer of security to protect your account',
@@ -1110,6 +1120,8 @@ const en = {
   // Deposit Modal
   DepositCurrency: 'Deposit Currency',
   SelectCurrency: 'Select Currency',
+  SelectMonth: 'Select Month',
+  SelectYear: 'Select Year',
   Amount: 'Amount',
   EnterValue: 'Enter value',
   CardNumber: 'Card Number',
@@ -1259,11 +1271,11 @@ const en = {
 
     eligible1: 'Be <strong>18 years of age or older</strong>',
     eligible2: 'Create a Betski account for the first time',
-    eligible3: 'Make a <strong> first minimum deposit of USD $5</strong>',
+    eligible3: 'Make a <strong>first minimum deposit of {{amount}}</strong>',
     eligible4: 'Be located in an eligible jurisdiction',
 
     howItWorksTitle: 'How does the promotion work?',
-    how1: 'The user makes their first deposit of at least <strong>USD $5.</strong>',
+    how1: 'The user makes their first deposit of at least <strong>{{amount}}</strong>',
     how2: 'Once the deposit is confirmed, Betski will automatically credit a <strong>Free Bet equal to 100% of the deposited amount</strong>, up to a maximum of <strong>USD $100.</strong>',
     how3: 'Deposits below the minimum required amount do not activate the promotion.',
     how4: 'If the initial deposit exceeds USD $100, the Free Bet will still be capped at <strong>USD $100.</strong>',
@@ -1342,6 +1354,8 @@ const en = {
   freeSpinsTitle: 'You’ve Got Free Spins!',
   freeSpinsDescription:
     'Good news! You have free spins waiting for you. Complete the requirement and start spinning instantly.',
+  freeSpinsMinDepositDescription:
+    'Good news! You have free spins waiting for you.\n\n To activate them, make a minimum deposit of <highlight>{{amount}}</highlight> and start spinning instantly.',
   freeSpinsBannerText: 'Only <highlight>selected games</highlight> are eligible for free spins',
   freeSpinsAvailableLabel: 'Free Spins Available',
   freeSpinsPerDay: 'Free Spins Available (per Day)',
@@ -1388,6 +1402,26 @@ const en = {
   combineModalSubtitle: 'Free Spins & Bonus Activated',
   combineModalInfo: 'Enjoy your free spins and bonus-start playing now.',
   eligibilityForFreeSpins: 'Eligibility for free spins',
+  // VIP Level Up Modal
+  levelUp: 'Level Up!',
+  newVipTierMessage: 'You’ve reached a new VIP Tier',
+  tierUpBonusMessage: 'You just received a Tier Up Bonus of',
+  keepPlaying: 'Keep Playing',
+  viewVipRewards: 'View VIP Rewards',
+  // Race Winner Modal
+  raceFinished: 'Race Finished!',
+  raceWinMessage: 'You finished #{{rank}} and won {{amount}} !',
+  raceFirstPlaceMessage: 'You took 1st place!',
+  raceOutOfPlayers: '“Out of {{total}} players”',
+  racePrize: 'Prize',
+  joinNextRace: 'Join Next Race',
+  nextRaceLiveNow: 'Next race is LIVE now !',
+  bonusRestrictedGame: 'This game is restricted while using bonus balance.',
+  CVV: 'CVV',
+  expiryYear: 'Expiry Year',
+  expiryMonth: 'Expiry Month',
+  cardHolderName: 'Card Holder Name',
+  makeADeposit: 'Make a Deposit',
 };
 
 export default en;

@@ -30,7 +30,10 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   const [hasSportIconError, setHasSportIconError] = useState(false);
   const { t } = useTranslation();
 
-  const fallbackSportIconUrl = sportIconMap?.[String(outcome?.sportId)] || '';
+  let fallbackSportIconUrl = sportIconMap?.[String(outcome?.sportId)] || '';
+  if (!fallbackSportIconUrl && (String(outcome?.sportId) === '176' || String(outcome?.sportId) === '1')) {
+    fallbackSportIconUrl = 'https://betski-stage-storage.s3.us-east-1.amazonaws.com/sports/pC0xhP21gT.svg';
+  }
   const sportIconUrl = !hasSportIconError ? outcome?.sportIconUrl || fallbackSportIconUrl : fallbackSportIconUrl;
 
   // Helper function to get text in current language
@@ -79,6 +82,9 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   let marketName = getLocalizedText(outcome.marketNameData, outcome.marketName);
   marketName = replaceAllPlaceholders(marketName);
 
+  let tournamentName = getLocalizedText(outcome.tournamentNameData, outcome.tournamentName);
+  tournamentName = replaceAllPlaceholders(tournamentName);
+
   // For outcome type: prefer the already-formatted outcomeType over raw data
   // The outcomeType should already have all placeholders (hcp, total, etc.) replaced
   let outcomeType = outcome.outcomeType || getLocalizedText(outcome.outcomeTypeData, '');
@@ -86,6 +92,8 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
   if (outcomeType.includes('{$competitor')) {
     outcomeType = replaceAllPlaceholders(outcomeType);
   }
+  const matchLabel = [homeTeam, awayTeam].filter(Boolean).join(' - ');
+  const headingText = matchLabel || tournamentName;
   useEffect(() => {
     if (timer.current) {
       clearTimeout(timer.current);
@@ -151,7 +159,7 @@ const Bet = ({ outcome, tabValue, isCombo, outcomeIndex, isRecent }) => {
             );
           }}
         >
-          {`${homeTeam || ''} - ${awayTeam || ''}`}
+          {headingText || ''}
         </Typography>
         <CustomButtonIcon onClick={() => removeOdd(outcomeIndex, outcome, isRecent)} className="close-btn">
           <CloseXIcon />

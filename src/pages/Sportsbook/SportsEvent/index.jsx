@@ -40,6 +40,8 @@ const SportEvent = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const sportInfo = (allSports || []).find((sport) => String(sport.sportId) === String(sportId));
+  const sportDisplayName =
+    sportInfo?.sportName?.[i18n.language] || sportInfo?.sportName?.en || sportInfo?.sportName || '';
 
   const filterList = useMemo(
     () => [
@@ -56,16 +58,25 @@ const SportEvent = () => {
     }
   }, [allSports, dispatch]);
 
-  const [selectedCategory, setSelectedCategory] = useState(filterList[0].id);
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    const rawTab = params.get('tab');
+    const tabParam = rawTab ? Number(rawTab) : null;
+    const validTabs = new Set(filterList.map((item) => item.id));
+    return validTabs.has(tabParam) ? tabParam : filterList[0].id;
+  });
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    const tabParam = Number(params.get('tab'));
-    if (tabParam && tabParam !== selectedCategory) {
-      setSelectedCategory(tabParam);
+    const rawTab = params.get('tab');
+    const tabParam = rawTab ? Number(rawTab) : null;
+    const validTabs = new Set(filterList.map((item) => item.id));
+    const nextCategory = validTabs.has(tabParam) ? tabParam : filterList[0].id;
+    if (nextCategory !== selectedCategory) {
+      setSelectedCategory(nextCategory);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.search]);
+  }, [location.search, filterList, selectedCategory]);
 
   useEffect(() => {
     if (sportId) {
@@ -208,6 +219,7 @@ const SportEvent = () => {
                   tab={cat.id}
                   handleTournaments={handleTournaments}
                   sportId={sportId}
+                  sportName={sportDisplayName}
                 />
               ))
             ) : (
@@ -216,7 +228,7 @@ const SportEvent = () => {
           </Box>
         ),
       })),
-    [filterList, filteredEvents, isSportEventLoading, sportId, handleTournaments, t]
+    [filterList, filteredEvents, isSportEventLoading, sportId, sportDisplayName, handleTournaments, t]
   );
 
   const breadcrumbItems = useMemo(() => {
@@ -283,12 +295,16 @@ const SportEvent = () => {
               <CustomButtonIcon buttonType="tertiary" onClick={handleBackButton}>
                 <ArrowLeftIcon />
               </CustomButtonIcon>
-              <CustomBreadcrumbs maxItems={5} items={breadcrumbItems} />
+              <CustomBreadcrumbs
+                maxItems={isMobile ? 1 : 5}
+                mobileOnly={isMobile}
+                items={isMobile ? [breadcrumbItems[breadcrumbItems.length - 1]] : breadcrumbItems}
+              />
             </BackButtonWrapper>
 
             {!isMobile && !sportId && <ScoreCard />}
             {(isMobile || sportId) && !tournamentId && !countryId && (
-              <FeaturedSports sportId={sportId} handleTournaments={handleTournaments} />
+              <FeaturedSports sportId={sportId} handleTournaments={handleTournaments} tab={selectedCategory} />
             )}
 
             {tournamentId && !countryId ? (

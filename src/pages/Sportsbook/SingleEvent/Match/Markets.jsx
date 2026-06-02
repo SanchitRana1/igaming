@@ -76,12 +76,23 @@ const Markets = ({
   };
 
   const { homeTeamName: htn, awayTeamName: atn } = getEventTeams(matchDetails?.teams);
+  const urlParams = new URLSearchParams(window.location.search);
+  const fromTab = urlParams.get('fromTab');
+  const isOutright = String(fromTab) === '2';
+
   marketIds?.forEach((marketId) => {
     const market = singleEventMarket?.[marketId];
     if (!market) return;
 
     const filteredOutcomes = filterOutcomesByCustomBet(market?.outcome);
     if (!filteredOutcomes || filteredOutcomes.length === 0) return;
+
+    if (isOutright) {
+      const hasAnyActiveOutcome = filteredOutcomes.some(
+        (o) => o?.active === true || o?.active === 1 || o?.active === '1'
+      );
+      if (!hasAnyActiveOutcome) return;
+    }
 
     const isTeamBasedPlayerMarket =
       filteredOutcomes.some((o) => o?.team) && !notHasTeamPlayerProps.includes(matchDetails?.sportId);
@@ -228,6 +239,7 @@ const Markets = ({
       cbOdds?.probablity ?? cbOdds?.probability ?? cbOdds?.data?.probablity ?? cbOdds?.data?.probability;
     const resolvedSportId = matchDetails?.sportId;
     const sportIconUrl = sportIconMap?.[String(resolvedSportId)];
+    const tournamentName = matchDetails?.tournaments?.tournamentName || null;
 
     const sgmBets = betslipBets.filter((b) => b.isSameGameMulti);
     const nonSgmBets = betslipBets.filter((b) => !b.isSameGameMulti);
@@ -257,6 +269,7 @@ const Markets = ({
           outcomeType: 'Custom Bet',
           specialBetValue: primarySel?.outcome?.specialBetValue,
           tournamentId: matchDetails?.tournamentId,
+          tournamentName,
           odds: combinedOdds,
           cbProbability: combinedProbability,
           providerOutcomeId: primarySel?.outcome?.providerOutcomeId,
@@ -286,6 +299,7 @@ const Markets = ({
           awayTeamData: awayTeam?.team?.teamName || null,
           marketNameData: primarySel?.rawMarketName || null,
           outcomeTypeData: null, // Custom bet doesn't need outcome type data
+          tournamentNameData: tournamentName,
         },
       })
     );
@@ -396,14 +410,17 @@ const Markets = ({
   /** ------------------------------------------------------
    *  Render all segments in API ordering
    * ------------------------------------------------------ */
-  const renderOrderedSegments = () =>
-    orderedSegments.map((segment, idx) => {
+  const renderOrderedSegments = () => {
+    let firstNormalMarketRendered = false;
+    return orderedSegments.map((segment, idx) => {
       if (segment.type === 'team') {
         return renderTeamAccordion(segment.teamName);
       }
       // normal market
       const m = segment.market;
       if (!m?.outcome?.length) return null;
+      const isFirstMarket = !firstNormalMarketRendered;
+      firstNormalMarketRendered = true;
       return (
         <Market
           key={m.matchMarketId || idx}
@@ -418,9 +435,12 @@ const Markets = ({
           onSameGameToggle={handleToggleSameGameSelection}
           isCbOddsLoading={cbOddsLoading}
           availableSelectionMap={availableSelectionMap}
+          isOutright={isOutright}
+          isFirstMarket={isFirstMarket}
         />
       );
     });
+  };
 
   if (marketLoading) {
     return (

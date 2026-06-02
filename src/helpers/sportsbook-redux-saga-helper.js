@@ -101,27 +101,32 @@ export const formatPlaceBetData = (
     return Number(convertedValue.toFixed(9));
   };
 
-  const formatSelection = (bet = {}) => ({
-    matchId: bet?.matchId,
-    matchMarketId: bet?.matchMarketId,
-    outcomeType: bet?.outcomeType,
-    specialBetValue: bet?.specialBetValue || '',
-    providerOutcomeId: `${bet?.providerOutcomeId ?? ''}`,
-    odd: Number(bet?.odds ?? bet?.odd ?? 0),
-    sportId: `${bet?.sportId ?? ''}`,
-    countryId: `${bet?.countryId ?? ''}`,
-    isLive: !!bet?.isLive,
-    feedProvider: `${bet?.feedProvider ?? '1'}`,
-    tournamentId: `${bet?.tournamentId ?? ''}`,
-    homeTeamId: `${bet?.homeTeamId ?? ''}`,
-    awayTeamId: `${bet?.awayTeamId ?? ''}`,
-    homeTeam: `${bet?.homeTeam ?? ''}`,
-    awayTeam: `${bet?.awayTeam ?? ''}`,
-    matchTime: bet?.matchTime,
-    matchScoreResult: bet?.matchScoreResult ?? '',
-    messageNumber: bet?.messageNumber,
-    providerMarketId: bet?.providerMarketId,
-  });
+  const formatSelection = (bet = {}) => {
+    const rawMatchMarketId = bet?.matchMarketId;
+    const matchMarketId =
+      rawMatchMarketId && !Number.isNaN(Number(rawMatchMarketId)) ? Number(rawMatchMarketId) : rawMatchMarketId;
+    return {
+      matchId: bet?.matchId,
+      matchMarketId,
+      outcomeType: bet?.outcomeType,
+      specialBetValue: bet?.specialBetValue || '',
+      providerOutcomeId: `${bet?.providerOutcomeId ?? ''}`,
+      odd: Number(bet?.odds ?? bet?.odd ?? 0),
+      sportId: `${bet?.sportId ?? ''}`,
+      countryId: `${bet?.countryId ?? bet?.country?.countryId ?? bet?.Match?.countryId ?? ''}`,
+      isLive: !!bet?.isLive,
+      feedProvider: `${bet?.feedProvider ?? '1'}`,
+      tournamentId: `${bet?.tournamentId ?? ''}`,
+      homeTeamId: `${bet?.homeTeamId ?? ''}`,
+      awayTeamId: `${bet?.awayTeamId ?? ''}`,
+      homeTeam: `${bet?.homeTeam ?? ''}`,
+      awayTeam: `${bet?.awayTeam ?? ''}`,
+      matchTime: bet?.matchTime || bet?.matchDate || bet?.Match?.matchDate || bet?.match?.matchDate,
+      matchScoreResult: bet?.matchScoreResult ?? '',
+      messageNumber: bet?.messageNumber,
+      providerMarketId: bet?.providerMarketId,
+    };
+  };
 
   const buildSelections = (bet = {}) => {
     if (!bet.status && !bet.betStatus) {
@@ -129,27 +134,34 @@ export const formatPlaceBetData = (
     }
 
     if (bet?.isSameGameMulti && Array.isArray(bet?.cbLegs) && bet.cbLegs.length) {
-      return bet.cbLegs.map((leg) => ({
-        matchId: bet?.matchId,
-        matchMarketId: leg?.matchMarketId ?? bet?.matchMarketId,
-        outcomeType: leg?.outcomeName || bet?.outcomeType,
-        specialBetValue: leg?.specialBetValue || leg?.outcome?.specialBetValue || bet?.specialBetValue || '',
-        providerOutcomeId: `${leg?.providerOutcomeId ?? leg?.outcome?.providerOutcomeId ?? bet?.providerOutcomeId ?? ''}`,
-        odd: Number(leg?.odd ?? leg?.odds ?? bet?.odds ?? bet?.odd ?? 0),
-        sportId: `${bet?.sportId ?? ''}`,
-        countryId: `${bet?.countryId ?? ''}`,
-        isLive: !!bet?.isLive,
-        feedProvider: `${bet?.feedProvider ?? '1'}`,
-        tournamentId: `${bet?.tournamentId ?? ''}`,
-        homeTeamId: `${bet?.homeTeamId ?? ''}`,
-        awayTeamId: `${bet?.awayTeamId ?? ''}`,
-        homeTeam: `${bet?.homeTeam ?? ''}`,
-        awayTeam: `${bet?.awayTeam ?? ''}`,
-        matchTime: bet?.matchTime,
-        matchScoreResult: bet?.matchScoreResult ?? '',
-        messageNumber: leg?.messageNumber ?? bet?.messageNumber,
-        providerMarketId: leg?.providerMarketId ?? bet?.providerMarketId,
-      }));
+      return bet.cbLegs.map((leg) => {
+        const rawLegMatchMarketId = leg?.matchMarketId ?? bet?.matchMarketId;
+        const legMatchMarketId =
+          rawLegMatchMarketId && !Number.isNaN(Number(rawLegMatchMarketId))
+            ? Number(rawLegMatchMarketId)
+            : rawLegMatchMarketId;
+        return {
+          matchId: bet?.matchId,
+          matchMarketId: legMatchMarketId,
+          outcomeType: leg?.outcomeName || bet?.outcomeType,
+          specialBetValue: leg?.specialBetValue || leg?.outcome?.specialBetValue || bet?.specialBetValue || '',
+          providerOutcomeId: `${leg?.providerOutcomeId ?? leg?.outcome?.providerOutcomeId ?? bet?.providerOutcomeId ?? ''}`,
+          odd: Number(leg?.odd ?? leg?.odds ?? bet?.odds ?? bet?.odd ?? 0),
+          sportId: `${bet?.sportId ?? ''}`,
+          countryId: `${bet?.countryId ?? ''}`,
+          isLive: !!bet?.isLive,
+          feedProvider: `${bet?.feedProvider ?? '1'}`,
+          tournamentId: `${bet?.tournamentId ?? ''}`,
+          homeTeamId: `${bet?.homeTeamId ?? ''}`,
+          awayTeamId: `${bet?.awayTeamId ?? ''}`,
+          homeTeam: `${bet?.homeTeam ?? ''}`,
+          awayTeam: `${bet?.awayTeam ?? ''}`,
+          matchTime: bet?.matchTime,
+          matchScoreResult: bet?.matchScoreResult ?? '',
+          messageNumber: leg?.messageNumber ?? bet?.messageNumber,
+          providerMarketId: leg?.providerMarketId ?? bet?.providerMarketId,
+        };
+      });
     }
 
     return [formatSelection(bet)];
@@ -502,7 +514,7 @@ export function makeConnection({
 //   return { tempMarkets, isMarketUpdated };
 // };
 
-export const marketTransformer = (matchMarkets, page) => {
+export const marketTransformer = (matchMarkets, page, isMatch = true) => {
   const rows = matchMarkets?.rows || [];
   const count = matchMarkets?.count || 0;
   const pageSize = matchMarkets?.pageSize || 4;
@@ -525,18 +537,24 @@ export const marketTransformer = (matchMarkets, page) => {
         isPlayerMarket = parsedMarketSpecifier.some((spec) => spec?.name === 'player' && spec?.type === 'string');
       }
     }
-    if (marketIdMap[marketId] && !isPlayerMarket) {
+
+    // For outrights (isMatch === false), never merge — each matchMarketId is a separate accordion
+    const shouldMerge = isMatch && marketIdMap[marketId] && !isPlayerMarket;
+
+    if (shouldMerge) {
       const existingKey = marketIdMap[marketId];
       // Merge outcomes
       tempMarket[existingKey].outcome = [...tempMarket[existingKey].outcome, ...outcome];
       // Add matchMarketId to array
       tempMarket[existingKey].matchMarketIds.push(matchMarketId);
     } else {
-      marketIdMap[marketId] = matchMarketId;
+      if (isMatch) {
+        marketIdMap[marketId] = matchMarketId;
+      }
       tempMarket[matchMarketId] = {
         ...market,
         outcome: [...outcome],
-        matchMarketIds: [matchMarketId], // 🆕 store all matchMarketIds for this marketId
+        matchMarketIds: [matchMarketId],
       };
       marketIds.push(matchMarketId);
     }
@@ -775,9 +793,10 @@ export const getCryptoAndFiatWallets = (walletsData) => {
   if (walletsData?.length) {
     walletsData.forEach((item) => {
       if (item?.Currency?.type === 'fiat') {
-        // if (item?.defaultUserCurrency) {
         activeFiatWallet = item;
-        // }
+        if (item?.defaultUserCurrency) {
+          activeWallet = item;
+        }
         fiatWallets.push(item);
       } else {
         if (wallet && item?.Currency?.code === wallet?.Currency?.code) {

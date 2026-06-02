@@ -19,7 +19,7 @@ import { CommonStyleWrapper, DepositWrapper } from './style';
 import { openSuccessToaster } from '../../../../../network/interceptors/handlers/toaster.helpers';
 import { copyToClipboard, formatCurrency } from '../../../../../helpers/helper';
 
-const DepositCrypto = ({ handleClose }) => {
+const DepositCrypto = ({ handleClose, claimingWelcomeBonus }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -39,6 +39,7 @@ const DepositCrypto = ({ handleClose }) => {
     handleCurrency,
     handleNetworkCurrency,
     generateDepositAddress,
+    setDepositBonusSelection,
     userData,
   } = usePaymentTransactionsHooks({ getCoutry: getCountry, handleClose, currentRef: 'deposit' });
 
@@ -53,6 +54,7 @@ const DepositCrypto = ({ handleClose }) => {
       networkOptions?.find((item) => item.value && item.label.toLowerCase().includes('sol'))?.value ||
       networkOptions?.[0]?.value ||
       '',
+    bonusType: isNewUser && claimingWelcomeBonus ? 'welcome' : '',
     // networkCode: '',
   };
 
@@ -75,7 +77,11 @@ const DepositCrypto = ({ handleClose }) => {
     if (currencyOptions?.length > 0 && !hasInitialized.current && depositCurrency === 'SOL') {
       hasInitialized.current = true;
       const mockSetFieldValue = async () => {};
-      const mockValues = { currencyCode: 'SOL', networkCode: '' };
+      const mockValues = {
+        currencyCode: 'SOL',
+        networkCode: '',
+        bonusType: isNewUser && claimingWelcomeBonus ? 'welcome' : '',
+      };
       handleCurrencyRef.current('SOL', mockValues, mockSetFieldValue, { skipGenerate: false });
     }
   }, [currencyOptions, depositCurrency]);
@@ -220,6 +226,7 @@ const DepositCrypto = ({ handleClose }) => {
                       </Typography>
 
                       <BonusDropdown
+                        claimingWelcomeBonus={claimingWelcomeBonus}
                         btnText={t('SelectBonus')}
                         menuItems={currencyOptions}
                         defaultSelected={null}
@@ -230,14 +237,15 @@ const DepositCrypto = ({ handleClose }) => {
                         }}
                         isNewUser={isNewUser}
                         showPromocode={showPromocode}
-                        onApplyBonus={(bonusType, code) =>
+                        onApplyBonus={(bonusType, code) => {
+                          setDepositBonusSelection(bonusType, code);
                           generateDepositAddress({
                             mainCurrency: values?.currencyCode,
                             currencyCode: values?.networkCode || values?.currencyCode,
                             bonusType,
                             code,
-                          })
-                        }
+                          });
+                        }}
                       />
                     </Box>
                   </Grid>

@@ -781,6 +781,7 @@ const pt = {
   leaderboard: 'Tabela de classificação',
   luckyBets: 'Apostas da Sorte',
   loadMore: 'Carregar Mais',
+  showLess: 'Mostrar menos',
   displayingGames: 'Exibindo {{count}} de {{totalCount}} jogos',
   // betDetails: 'Detalhes da Aposta',
   betId: 'ID da Aposta',
@@ -1074,6 +1075,8 @@ const pt = {
   // Deposit Modal
   DepositCurrency: 'Moeda de Depósito',
   SelectCurrency: 'Selecionar Moeda',
+  SelectMonth: 'Selecionar Mês',
+  SelectYear: 'Selecionar Ano',
   Amount: 'Valor',
   EnterValue: 'Digite o valor',
   CardNumber: 'Número do cartão',
