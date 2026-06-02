@@ -2115,7 +2115,7 @@ const BonusClaimModalWrapper = styled(Box)(({ theme }) => ({
           alignItems: 'center',
           img: {
             width: '100%',
-            maxWidth: theme.spacing(12),
+            maxWidth: theme.spacing(7.25),
             height: 'auto',
             objectFit: 'contain',
             [theme.breakpoints.down('md')]: {
