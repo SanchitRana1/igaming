@@ -10,7 +10,7 @@ import { addToFavGamesStart } from '../../../redux-saga/casino/allGames/allGames
 import { openErrorToaster } from '../../../network/interceptors/handlers/toaster.helpers';
 
 // const useLandingHooks = (t) => {
-  const useLandingHooks = (t, setOpenDepositModal) => {
+const useLandingHooks = (t, setOpenDepositModal) => {
   const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const { isLoggedIn } = useSelector((state) => state.auth);
   const { banners, loading } = useSelector((state) => state.banner);
@@ -93,7 +93,8 @@ import { openErrorToaster } from '../../../network/interceptors/handlers/toaster
   // Handle game play navigation
   const onGamePlayRedirect = useCallback(
     (game) => {
-      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
+      // const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
+      const isBonusCurrencyRestricted = false;
       if (isLoggedIn) {
         if (game?.casinoGameId && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
