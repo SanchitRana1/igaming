@@ -79,7 +79,7 @@ const promoBannerTextContent = () => ({
       // },
       {
         bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-002.webp`),
-        redirectUrl: '/promotions/nba-overtime',
+        redirectUrl: '/sportsbook/176/5/18625',
       },
       {
         // labelText: 'Promo',
@@ -90,7 +90,8 @@ const promoBannerTextContent = () => ({
         // cardContentImg: `${imgPath}promo-sportsbook-img-01.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-01.webp`,
         bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-sports-promo-banner-img-001.webp`),
-        redirectUrl: '/affiliate',
+        redirectUrl:
+          '/sportsbook/event?matchId=261275&isLive=false&fromTab=2&sportId=176&tournamentId=18625&providerMatchId=sr:season:101177',
       },
       {
         // labelText: 'Promo',
