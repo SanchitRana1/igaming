@@ -147,7 +147,8 @@ const Home = () => {
 
   const onGamePlayRedirect = useCallback(
     (game) => {
-      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
+      // const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
+      const isBonusCurrencyRestricted = false;
       if (isLoggedIn) {
         if (game?.casinoGameId && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
