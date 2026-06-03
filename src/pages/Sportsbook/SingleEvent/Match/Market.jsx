@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import MarketAccordian from './MarketAccordian';
 import Outcomes from './Outcomes';
@@ -152,4 +152,4 @@ const Market = ({
   });
 };
 
-export default Market;
+export default memo(Market);
