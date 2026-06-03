@@ -24,6 +24,7 @@ const FreeSpinModal = ({ open, setOpen, data, onDepositClick }) => {
   const { payload } = data || {};
 
   function updateNotificationRead() {
+    if (!data?.id) return;
     dispatch(
       getUpdateNotificationStart({
         notificationId: data?.id,
