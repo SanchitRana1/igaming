@@ -33,6 +33,8 @@ const WithDrawFiat = ({ handleClose }) => {
     paymentURL,
   } = useFiatWithdraw();
 
+  const { userWallets } = useSelector((state) => state.user);
+
   // const visibleCurrencyOptions = useMemo(
   //   () => (currencyOptions || []).filter((cur) => ['USD', 'PAB'].includes(cur.value)),
   //   [currencyOptions]
@@ -106,114 +108,142 @@ const WithDrawFiat = ({ handleClose }) => {
             validationSchema={withdrawFiatValidationSchema(t, selectedCurrency)}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => (
-              <Form>
-                <Grid container spacing={1}>
-                  {/* Currency Dropdown */}
-                  <Grid item us={12}>
-                    <Box className="currency-dropdown-box">
-                      <Typography component="label" className="label-text">
-                        {t('WithdrawCurrency')}
-                      </Typography>
-                      <CurrencyDropdown
-                        btnText={t('SelectCurrency')}
-                        menuItems={visibleCurrencyOptions}
-                        defaultSelected={visibleCurrencyOptions.find((cur) => cur.value === values.currency)}
-                        // onSelect={(option) => {
-                        //   setFieldValue('currency', option.value);
-                        //   handleCurrencyChange(option.value);
-                        //   setSelectedSolutionId(null);
-                        // }}
-                        onSelect={(option) => {
-                          setFieldValue('currency', option.value);
-                          handleCurrencyChange(option.value);
+            {({ values, errors, touched, setFieldValue, handleChange, handleBlur }) => {
+              const selectedWallet = (userWallets || []).find((w) => w?.Currency?.code === values.currency);
+              const availableAmount = selectedWallet?.amount || 0;
+              const selectedOption = visibleCurrencyOptions.find((cur) => cur.value === values.currency);
+              const currencyIcon = selectedWallet?.Currency?.symbol || selectedOption?.icon;
 
-                          setSelectedSolutionId(null);
-
-                          setFieldValue('method', '');
-                          setFieldValue('amount', '');
-                          setFieldValue('cardPan', '');
-                        }}
-                      />
-                      {touched.currency && errors.currency && (
-                        <Typography className="error-text">{errors.currency}</Typography>
-                      )}
-                    </Box>
-                  </Grid>
-
-                  {/* <Grid item us={12}>
-                    <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
-                      <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Bonus" />
-                      <Typography variant="body1" className="text">
-                        Get extra <Typography component="span">100%</Typography> bonus on minimum of{' '}
-                        <Typography component="span">₹1,048.25</Typography> deposit.
-                      </Typography>
-                    </Box>
-                  </Grid> */}
-
-                  <Grid item us={12}>
-                    <Box className="currency-dropdown-box">
-                      {selectedSolutionId ? (
-                        // || values.currency === 'USD'
-                        <Box className="payment-details-section">
-                          <Grid container spacing={1}>
-                            <Grid item xs={12}>
-                              <CustomTextField
-                                name="cardPan"
-                                inputType="textField"
-                                inputLabel={t('CardNumber')}
-                                placeholder={t('EnterCardNumber')}
-                                value={values.cardPan}
-                                onChange={(e) => {
-                                  const formatted = formatCardNumber(e.target.value);
-                                  setFieldValue('cardPan', formatted);
-                                }}
-                                onBlur={handleBlur}
-                                required
-                              />
-                            </Grid>
-                            <Grid item xs={12}>
-                              <CustomTextField
-                                name="amount"
-                                inputType="textField"
-                                inputLabel={t('Amount')}
-                                placeholder={t('Amount')}
-                                value={values.amount}
-                                onChange={handleChange}
-                                onBlur={handleBlur}
-                                required
-                              />
-                            </Grid>
-                          </Grid>
-                        </Box>
-                      ) : (
-                        <>
-                          <Typography component="label" className="label-text">
-                            {t('WithdrawMethod')}
-                          </Typography>
-                          <CurrencyAccordion
-                            solutionList={solutionList}
-                            isLoading={isDepositSolutionListLoading}
-                            setSelectedSolutionId={(id) => {
-                              setSelectedSolutionId(id);
-                              setFieldValue('method', id);
-                            }}
-                          />
-                        </>
-                      )}
-                    </Box>
-                  </Grid>
-
-                  {(selectedSolutionId || values.currency === 'USD') && (
+              return (
+                <Form>
+                  <Grid container spacing={1}>
+                    {/* Currency Dropdown */}
                     <Grid item us={12}>
-                      <CustomButton buttonType="primary" type="submit" disabled={isWithDrawFiatLoading} fullWidth>
-                        {isWithDrawFiatLoading ? t('Processing') : t('ContinueToWithdraw')}
-                      </CustomButton>
+                      <Box className="currency-dropdown-box">
+                        <Typography component="label" className="label-text">
+                          {t('WithdrawCurrency')}
+                        </Typography>
+                        <CurrencyDropdown
+                          btnText={t('SelectCurrency')}
+                          menuItems={visibleCurrencyOptions}
+                          defaultSelected={visibleCurrencyOptions.find((cur) => cur.value === values.currency)}
+                          // onSelect={(option) => {
+                          //   setFieldValue('currency', option.value);
+                          //   handleCurrencyChange(option.value);
+                          //   setSelectedSolutionId(null);
+                          // }}
+                          onSelect={(option) => {
+                            setFieldValue('currency', option.value);
+                            handleCurrencyChange(option.value);
+
+                            setSelectedSolutionId(null);
+
+                            setFieldValue('method', '');
+                            setFieldValue('amount', '');
+                            setFieldValue('cardPan', '');
+                          }}
+                        />
+                        {touched.currency && errors.currency && (
+                          <Typography className="error-text">{errors.currency}</Typography>
+                        )}
+
+                        <Box className="balance-info-box">
+                          <Typography className="balance-label">{t('balance')}:</Typography>
+                          <Typography className="balance-amount-wrap">
+                            {currencyIcon && <img src={currencyIcon} alt="icon" />}
+                            {Number(availableAmount).toFixed(2)}
+                          </Typography>
+                        </Box>
+                      </Box>
                     </Grid>
-                  )}
-                </Grid>
-              </Form>
-            )}
+
+                    {/* <Grid item us={12}>
+                      <Box className="note-text-box warning-box" sx={{ alignItems: 'center !important' }}>
+                        <img src="/assets/images/stock-images/promotion-bg-icon.webp" alt="Bonus" />
+                        <Typography variant="body1" className="text">
+                          Get extra <Typography component="span">100%</Typography> bonus on minimum of{' '}
+                          <Typography component="span">₹1,048.25</Typography> deposit.
+                        </Typography>
+                      </Box>
+                    </Grid> */}
+
+                    <Grid item us={12}>
+                      <Box className="currency-dropdown-box">
+                        {selectedSolutionId ? (
+                          // || values.currency === 'USD'
+                          <Box className="payment-details-section">
+                            <Grid container spacing={1}>
+                              <Grid item xs={12}>
+                                <CustomTextField
+                                  name="cardPan"
+                                  inputType="textField"
+                                  inputLabel={t('CardNumber')}
+                                  placeholder={t('EnterCardNumber')}
+                                  value={values.cardPan}
+                                  onChange={(e) => {
+                                    const formatted = formatCardNumber(e.target.value);
+                                    setFieldValue('cardPan', formatted);
+                                  }}
+                                  onBlur={handleBlur}
+                                  required
+                                />
+                              </Grid>
+                              <Grid item xs={12}>
+                                <CustomTextField
+                                  name="amount"
+                                  inputType="numberField"
+                                  inputLabel={t('Amount')}
+                                  placeholder={t('Amount')}
+                                  value={values.amount}
+                                  onChange={handleChange}
+                                  onBlur={handleBlur}
+                                  required
+                                />
+                              </Grid>
+                              <Grid item xs={12}>
+                                <Box className="withdrawal-fee-box">
+                                  <Typography className="fee-label">{t('WithdrawalFee')}:</Typography>
+                                  <Typography className="fee-amount-wrap">
+                                    {currencyIcon && <img src={currencyIcon} alt="icon" />}
+                                    {values.amount &&
+                                    !Number.isNaN(Number(values.amount)) &&
+                                    parseFloat(values.amount) > 0
+                                      ? (parseFloat(values.amount) * 0.05).toFixed(2)
+                                      : '0.00'}
+                                  </Typography>
+                                </Box>
+                              </Grid>
+                            </Grid>
+                          </Box>
+                        ) : (
+                          <>
+                            <Typography component="label" className="label-text">
+                              {t('WithdrawMethod')}
+                            </Typography>
+                            <CurrencyAccordion
+                              solutionList={solutionList}
+                              isLoading={isDepositSolutionListLoading}
+                              setSelectedSolutionId={(id) => {
+                                setSelectedSolutionId(id);
+                                setFieldValue('method', id);
+                              }}
+                            />
+                          </>
+                        )}
+                      </Box>
+                    </Grid>
+
+                    {(selectedSolutionId || values.currency === 'USD') && (
+                      <Grid item us={12}>
+                        <CustomButton buttonType="primary" type="submit" disabled={isWithDrawFiatLoading} fullWidth>
+                          {isWithDrawFiatLoading ? t('Processing') : t('ContinueToWithdraw')}
+                        </CustomButton>
+                      </Grid>
+                    )}
+                  </Grid>
+                </Form>
+              );
+            }}
           </Formik>
         )}
       </DepositWrapper>
