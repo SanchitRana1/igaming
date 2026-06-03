@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Typography, Box } from '@mui/material';
@@ -23,35 +23,36 @@ const VipLevelUPModal = ({ open = false, setOpen, data }) => {
   // const minWagerAmount = (Number(vipUser?.nextVipTier?.minWagerAmount) || 0).toFixed(2);
   // const totalWagerAmount = (Number(vipUser?.totalWagerAmount) || 0).toFixed(2);
   // const formattedProgress = Number(vipUser?.progress || 0) > 100 ? '100.00' : Number(vipUser?.progress || 0).toFixed(2);
-  const handlePlayNowClick = () => {
+  const updateNotificationRead = useCallback(() => {
+    if (!data?.id) return;
     dispatch(
       getUpdateNotificationStart({
         notificationId: data?.id,
         isRead: true,
       })
     );
+  }, [dispatch, data?.id]);
+
+  const handlePlayNowClick = () => {
+    if (data?.id) {
+      updateNotificationRead();
+    }
     navigate('/casino');
     setOpen(false);
   };
 
   const handleViewVipClick = () => {
-    dispatch(
-      getUpdateNotificationStart({
-        notificationId: data?.id,
-        isRead: true,
-      })
-    );
+    if (data?.id) {
+      updateNotificationRead();
+    }
     navigate('/vip');
     setOpen(false);
   };
 
   const onHandleClose = () => {
-    dispatch(
-      getUpdateNotificationStart({
-        notificationId: data?.id,
-        isRead: true,
-      })
-    );
+    if (data?.id) {
+      updateNotificationRead();
+    }
     setOpen(false);
   };
 
