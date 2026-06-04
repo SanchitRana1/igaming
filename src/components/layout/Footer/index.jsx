@@ -11,8 +11,9 @@ import CustomTextField from '../../Common_UI/CustomTextField/CustomTextField';
 import useLanguageSelectorHooks from '../SideNavbar/hooks/useLanguageSelectorHooks';
 import { defaultLanguage } from '../LanguageSelector/constant';
 import useOddFormatorSelectorHooks from '../SideNavbar/hooks/useOddFormatorSelectorHooks ';
-import footerIcon from '../../../../public/assets/images/svg-images/footer18+.svg';
 import FooterWrapper from './style';
+
+const footerIcon = '/assets/images/svg-images/footer18+.svg';
 
 const Footer = () => {
   const theme = useTheme();
