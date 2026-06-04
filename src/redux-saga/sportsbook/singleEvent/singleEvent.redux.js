@@ -24,8 +24,26 @@ const singleEventSlice = createSlice({
   name: 'singleEvent',
   initialState,
   reducers: {
+    // getSingleEventStart: (state) => {
+    //   state.loading = true;
+    //   state.success = false;
+    // },
     getSingleEventStart: (state) => {
       state.loading = true;
+      state.success = false;
+      state.error = false;
+      state.singleEvent = null;
+      state.singleEventMarket = {};
+      state.marketCategories = [];
+      state.selectedMarketCategory = 0;
+
+      state.marketIds = [];
+      state.teams = null;
+      state.singleMarketTotalPage = 1;
+      state.singleMarketCurrentPage = 1;
+      state.cbOdds = null;
+      state.cbOddsLoading = false;
+      state.cbOddsError = false;
     },
     getSingleEventSuccess: (state, action) => {
       state.loading = false;
@@ -38,9 +56,21 @@ const singleEventSlice = createSlice({
       state.error = true;
     },
 
+    // closeSingleEventSocket: (state) => {
+    //   state.singleEvent = null;
+    //   state.singleEventMarket = {};
+    //   state.marketIds = [];
+    //   state.teams = null;
+    //   state.cbOdds = initialState.cbOdds;
+    //   state.cbOddsLoading = initialState.cbOddsLoading;
+    //   state.cbOddsError = initialState.cbOddsError;
+    // },
+
     closeSingleEventSocket: (state) => {
       state.singleEvent = null;
       state.singleEventMarket = {};
+      state.marketCategories = [];
+      state.selectedMarketCategory = 0;
       state.marketIds = [];
       state.teams = null;
       state.cbOdds = initialState.cbOdds;
