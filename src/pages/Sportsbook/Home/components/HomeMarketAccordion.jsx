@@ -40,7 +40,9 @@ const HomeMarketAccordion = () => {
 
   const activeOutcomes = useMemo(() => {
     const outcomes = homeMarket?.outcomes || [];
-    return outcomes.filter((outcome) => outcome?.active === true || outcome?.active === 1 || outcome?.active === '1');
+    // TEMP: Disable active-only filtering for outrights to test performance impact.
+    // return outcomes.filter((outcome) => outcome?.active === true || outcome?.active === 1 || outcome?.active === '1');
+    return outcomes;
   }, [homeMarket]);
 
   const visibleOutcomes = useMemo(() => {
