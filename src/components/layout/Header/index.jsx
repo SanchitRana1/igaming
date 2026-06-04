@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
@@ -20,6 +20,7 @@ import HeaderWalletSection from './components/HeaderWalletSection';
 import HeaderProfileSection from './components/HeaderProfileSection';
 import AuthModel from './components/AuthModel';
 import RefundedModal from './components/RefundedModal';
+import VipLevelUPModal from './components/VipLevelUPModal';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './components/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -70,6 +71,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const [openRefundedModal, setOpenRefundedModal] = useState(false);
   const handleOpenRefundedModal = () => setOpenRefundedModal(true);
   const handleCloseRefundedModal = () => setOpenRefundedModal(false);
+
+  const [openVipLevelUPModal, setOpenVipLevelUPModal] = useState(false);
+  const handleOpenVipLevelUPModal = () => setOpenVipLevelUPModal(true);
+  const handleCloseVipLevelUPModal = () => setOpenVipLevelUPModal(false);
 
   const handleBrandLogoClick = useCallback(
     (event) => {
@@ -146,6 +151,21 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     }
   }, [isLoggedIn, dispatch]);
 
+  const debouncedFetchVipUser = useMemo(
+    () =>
+      debounce(() => {
+        dispatch(fetchVipUserStart());
+      }, 500),
+    [dispatch]
+  );
+
+  useEffect(
+    () => () => {
+      debouncedFetchVipUser.cancel();
+    },
+    [debouncedFetchVipUser]
+  );
+
   const handlePrivateSocketData = useCallback(
     (event, data) => {
       const currentGameId = gameIdRef.current;
@@ -184,13 +204,14 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
                 })
               );
             }
+            debouncedFetchVipUser();
           }
           break;
         default:
           break;
       }
     },
-    [dispatch, t]
+    [dispatch, t, debouncedFetchVipUser]
   );
 
   const handlePaymentStatus = useCallback((data) => {
@@ -204,9 +225,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   }, [userWallets]);
 
   useEffect(() => {
-    const debouncedFetchVipUser = debounce(() => {
-      dispatch(fetchVipUserStart());
-    }, 100);
     const messageHandler = (event) => {
       const { eventName, data } = event.data || {};
       if (eventName === 'BALANCE_UPDATED') {
@@ -218,7 +236,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       }
     };
     window.addEventListener('message', messageHandler);
-  }, [dispatch]);
+    return () => {
+      window.removeEventListener('message', messageHandler);
+    };
+  }, [dispatch, debouncedFetchVipUser]);
 
   useEffect(() => {
     dispatch(startLiveBetsPoll());
@@ -315,6 +336,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
               <HeaderWalletSection
                 onDepositClick={handleOpenDepositModal}
                 handleRefundClick={handleOpenRefundedModal}
+                handleVipLevelUpClick={handleOpenVipLevelUPModal}
               />
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
@@ -337,6 +359,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
       <RefundedModal open={openRefundedModal} onClose={handleCloseRefundedModal} />
+      <VipLevelUPModal open={openVipLevelUPModal} onClose={handleCloseVipLevelUPModal} />
     </>
   );
 };
