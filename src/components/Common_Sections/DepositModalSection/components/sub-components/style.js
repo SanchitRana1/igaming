@@ -30,6 +30,18 @@ const CommonStyleWrapper = styled(Box)(({ theme }) => ({
     },
   },
 
+  '.amount-section': {
+    width: '100%',
+  },
+
+  '.payment-details-section': {
+    width: '100%',
+    borderTop: `1px solid ${theme.palette.policeBlue.main}`,
+    padding: theme.spacing(1.25, 0),
+    marginTop: theme.spacing(0.15),
+    gap: theme.spacing(1.2),
+  },
+
   '.multi-currencies-box': {
     width: '100%',
     display: 'flex',
@@ -645,6 +657,65 @@ const BuyCryptoWrapper = styled(Box)(({ theme }) => ({
 
 const DepositWrapper = styled(Box)(({ theme }) => ({
   padding: theme.spacing(0),
+
+  '.balance-info-box': {
+    marginTop: theme.spacing(0.5),
+    display: 'flex',
+    gap: theme.spacing(0.5),
+    alignItems: 'center',
+
+    '.balance-label': {
+      color: theme.palette.coolGrey.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 500,
+    },
+
+    '.balance-amount-wrap': {
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 600,
+      display: 'flex',
+      alignItems: 'center',
+      gap: theme.spacing(0.25),
+
+      img: {
+        width: theme.spacing(0.875),
+        height: theme.spacing(0.875),
+        objectFit: 'contain',
+      },
+    },
+  },
+
+  '.withdrawal-fee-box': {
+    paddingLeft: theme.spacing(0.125),
+    paddingTop: 0,
+    display: 'flex',
+    gap: theme.spacing(0.5),
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.03)',
+    borderRadius: theme.spacing(0.5),
+
+    '.fee-label': {
+      color: theme.palette.coolGrey.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 500,
+    },
+
+    '.fee-amount-wrap': {
+      color: theme.palette.white.main,
+      fontSize: theme.spacing(0.875),
+      fontWeight: 600,
+      display: 'flex',
+      alignItems: 'center',
+      gap: theme.spacing(0.25),
+
+      img: {
+        width: theme.spacing(0.875),
+        height: theme.spacing(0.875),
+        objectFit: 'contain',
+      },
+    },
+  },
 }));
 
 const WithdrawWrapper = styled(Box)(({ theme }) => ({

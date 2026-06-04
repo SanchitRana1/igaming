@@ -94,7 +94,7 @@ const transactionSlice = createSlice({
     },
     depositSolutionListFiatSuccess: (state, action) => {
       state.isDepositSolutionListLoading = false;
-      state.solutionList = action?.payload?.data?.data || [];
+      state.solutionList = action?.payload?.data || [];
     },
     depositSolutionListFiatFailure: (state) => {
       state.isDepositSolutionListLoading = false;
