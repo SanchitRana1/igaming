@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { useEffect, useMemo, useState } from 'react';
 import { Box, CircularProgress, Divider, Typography } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector, useStore } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Market from './Market';
 import DataNotFound from '../../../../components/Common_UI/DataNotFound/DataNotFound';
@@ -34,9 +34,9 @@ const Markets = ({
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const store = useStore();
   const marketLoading = useSelector((state) => state?.sportsbook?.singleEvent?.marketLoading);
   const isLoadingMoreMarkets = useSelector((state) => state.sportsbook.singleEvent.isLoadingMoreMarkets);
-  const betslipBets = useSelector((state) => state?.sportsbook?.betslip?.bets || []);
   const isQuickBetOn = useSelector((state) => state?.sportsbook?.betslip?.quickBet);
   const sportIconMap = useSelector((state) => state?.sportsbook?.matches?.sportIconMap || {});
   const cbOdds = useSelector((state) => state?.sportsbook?.singleEvent?.cbOdds);
@@ -87,12 +87,13 @@ const Markets = ({
     const filteredOutcomes = filterOutcomesByCustomBet(market?.outcome);
     if (!filteredOutcomes || filteredOutcomes.length === 0) return;
 
-    if (isOutright) {
-      const hasAnyActiveOutcome = filteredOutcomes.some(
-        (o) => o?.active === true || o?.active === 1 || o?.active === '1'
-      );
-      if (!hasAnyActiveOutcome) return;
-    }
+    // TEMP: Disable outright market hiding when all outcomes are inactive.
+    // if (isOutright) {
+    //   const hasAnyActiveOutcome = filteredOutcomes.some(
+    //     (o) => o?.active === true || o?.active === 1 || o?.active === '1'
+    //   );
+    //   if (!hasAnyActiveOutcome) return;
+    // }
 
     const isTeamBasedPlayerMarket =
       filteredOutcomes.some((o) => o?.team) && !notHasTeamPlayerProps.includes(matchDetails?.sportId);
@@ -241,6 +242,7 @@ const Markets = ({
     const sportIconUrl = sportIconMap?.[String(resolvedSportId)];
     const tournamentName = matchDetails?.tournaments?.tournamentName || null;
 
+    const betslipBets = store.getState()?.sportsbook?.betslip?.bets || [];
     const sgmBets = betslipBets.filter((b) => b.isSameGameMulti);
     const nonSgmBets = betslipBets.filter((b) => !b.isSameGameMulti);
     dispatch(clearOdds());
