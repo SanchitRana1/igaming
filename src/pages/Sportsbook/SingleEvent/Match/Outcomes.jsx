@@ -310,15 +310,19 @@ const Outcomes = ({
 
   const displayOutcomes = hasWinningMargin && gridView ? winningMarginOutcomes : resolvedOutcomes;
 
-  const visibleOutcomes = React.useMemo(() => {
-    if (!isOutright) return displayOutcomes;
-    const source = Array.isArray(displayOutcomes) ? displayOutcomes : [];
-    return source.filter((outcome) => {
-      if (!outcome) return false;
-      const isOutcomeActive = outcome.active === true || outcome.active === 1 || outcome.active === '1';
-      return isOutcomeActive;
-    });
-  }, [displayOutcomes, isOutright]);
+  const visibleOutcomes = React.useMemo(
+    () =>
+      // TEMP: Disable active-only filtering for outrights to test performance impact.
+      // if (!isOutright) return displayOutcomes;
+      // const source = Array.isArray(displayOutcomes) ? displayOutcomes : [];
+      // return source.filter((outcome) => {
+      //   if (!outcome) return false;
+      //   const isOutcomeActive = outcome.active === true || outcome.active === 1 || outcome.active === '1';
+      //   return isOutcomeActive;
+      // });
+      displayOutcomes,
+    [displayOutcomes, isOutright]
+  );
 
   const thresholdOutcomeData = React.useMemo(() => {
     if (!isPlayerProp) return null;
