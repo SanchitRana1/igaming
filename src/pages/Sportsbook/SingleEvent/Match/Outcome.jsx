@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable react-refresh/only-export-components */
 import React, { memo, useEffect, useRef } from 'react';
 import { Typography, useMediaQuery, useTheme } from '@mui/material';
@@ -132,9 +133,10 @@ const Outcome = ({
   const isOutcomeActive = outcome?.active === true || outcome?.active === 1 || outcome?.active === '1';
   const isOutcomeAvailable = isOutcomeActive && isMarketActive;
 
-  if (isOutright && !isOutcomeAvailable) {
-    return null;
-  }
+  // TEMP: Disable outrights hiding when outcome/market is inactive.
+  // if (isOutright && !isOutcomeAvailable) {
+  //   return null;
+  // }
 
   const normalizeOutcomeId = (id) => (id === undefined || id === null ? '' : String(id));
 
