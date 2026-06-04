@@ -78,7 +78,7 @@ const promoBannerTextContent = () => ({
       //   redirectUrl: '/promotions/betski-champions',
       // },
       {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-002.webp`),
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-0022.webp`),
         redirectUrl: '/sportsbook/176/5/18625',
       },
       {
@@ -89,7 +89,7 @@ const promoBannerTextContent = () => ({
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-sportsbook-img-01.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-01.webp`,
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-sports-promo-banner-img-001.webp`),
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-sports-promo-banner-img-0011.webp`),
         redirectUrl:
           '/sportsbook/event?matchId=261275&isLive=false&fromTab=2&sportId=176&tournamentId=18625&providerMatchId=sr:season:101177',
       },
@@ -101,7 +101,7 @@ const promoBannerTextContent = () => ({
         // btnText: 'Play Now',
         // cardContentImg: `${imgPath}promo-sportsbook-img-02.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-02.webp`,
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-2.webp`),
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-22.webp`),
         redirectUrl: '/promotions/bet500get500',
       },
       {
