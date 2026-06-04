@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
+import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -9,18 +10,18 @@ import {
   prependNotification,
 } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
-import brandLogoImg from '@stock-images/brand-logo-white-1.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import { debounce } from 'lodash';
 import i18next from 'i18next';
+import GiftBoxIcon from '@assets/icons/Gift-Box';
 import AuthSection from './components/AuthSection';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './components/HeaderWalletSection';
 import HeaderProfileSection from './components/HeaderProfileSection';
 import AuthModel from './components/AuthModel';
 import RefundedModal from './components/RefundedModal';
-import VipLevelUPModal from './components/VipLevelUPModal';
+import BonusClaimModal from './components/BonusClaimModal';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './components/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -41,6 +42,8 @@ import {
 import { getProviderListStart } from '../../../redux-saga/casino/allGames/allGames.redux';
 import { fetchActiveRacesConfigsStart } from '../../../redux-saga/races/races.redux';
 import { HeaderWrapper } from './style';
+
+const brandLogoImg = '/assets/images/stock-images/brand-logo-white-1.webp';
 // import FreeSpinModal from '../../Common_Sections/FreeSpinModal';
 // import { getUserNotificationStart, prependNotification } from '../../../redux-saga/notifications/notifications.redux';
 
@@ -72,9 +75,8 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const handleOpenRefundedModal = () => setOpenRefundedModal(true);
   const handleCloseRefundedModal = () => setOpenRefundedModal(false);
 
-  const [openVipLevelUPModal, setOpenVipLevelUPModal] = useState(false);
-  const handleOpenVipLevelUPModal = () => setOpenVipLevelUPModal(true);
-  const handleCloseVipLevelUPModal = () => setOpenVipLevelUPModal(false);
+  const [openBonusClaimModal, setOpenBonusClaimModal] = useState(false);
+  const handleOpenBonusClaimModal = () => setOpenBonusClaimModal(true);
 
   const handleBrandLogoClick = useCallback(
     (event) => {
@@ -124,7 +126,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     if (providerList?.length === 0) {
       dispatch(getProviderListStart());
     }
-  }, []);
+  }, [dispatch, providerList?.length]);
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -143,7 +145,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
         dispatch(setChangeWaitlistStatus(false));
       }
     }
-  }, [dispatch, userData, isLoggedIn]);
+  }, [dispatch, userData, isLoggedIn, waitListUserName]);
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -249,7 +251,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   // ---------------- SUBSCRIPTIONS ----------------
   const { socket: privateSocket } = useWebSocket(
     authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/private` : null,
-    () => { },
+    () => {},
     authToken
   );
 
@@ -298,12 +300,13 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   // ---------------- JOIN MTS ROOM ----------------
   // eslint-disable-next-line consistent-return
   useEffect(() => {
-    if (privateSocket && userData?.id) {
+    if (privateSocket?.current && userData?.id) {
+      const socket = privateSocket.current;
       const room = `mts_status:${userData.id}`;
-      privateSocket.current.emit('joinroom', room);
-      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => { });
-      privateSocket.current.on(`mts_cashout_msg`, cashouthandler);
-      privateSocket.current.on('mts_status', (data) => {
+      socket.emit('joinroom', room);
+      socket.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => {});
+      socket.on(`mts_cashout_msg`, cashouthandler);
+      socket.on('mts_status', (data) => {
         if (data.mtsStatus === 'accepted') {
           openSuccessToaster({ message: data?.message?.[i18next.language] });
           dispatch(updateRecentBetsFromMts(data));
@@ -315,10 +318,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
       });
 
       return () => {
-        privateSocket.current.emit('leaveroom', room);
-        privateSocket.current.off(room);
-        privateSocket.current.emit('leaveroom', `mts_cashout_msg:${userData.id}`);
-        privateSocket.current.off(`mts_cashout_msg:${userData.id}`);
+        socket.emit('leaveroom', room);
+        socket.off(room);
+        socket.emit('leaveroom', `mts_cashout_msg:${userData.id}`);
+        socket.off(`mts_cashout_msg:${userData.id}`);
       };
     }
   }, [privateSocket, userData, dispatch]);
@@ -333,11 +336,15 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
           {isLoggedIn ? (
             <>
-              <HeaderWalletSection
-                onDepositClick={handleOpenDepositModal}
-                handleRefundClick={handleOpenRefundedModal}
-                handleVipLevelUpClick={handleOpenVipLevelUPModal}
-              />
+              <Box className="header-btn-box">
+                <CustomButton buttonType="primary" onClick={handleOpenBonusClaimModal} startIcon={<GiftBoxIcon />}>
+                  {t('Bonus')}
+                </CustomButton>
+                <HeaderWalletSection
+                  onDepositClick={handleOpenDepositModal}
+                  handleRefundClick={handleOpenRefundedModal}
+                />
+              </Box>
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
           ) : (
@@ -359,7 +366,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
       <RefundedModal open={openRefundedModal} onClose={handleCloseRefundedModal} />
-      <VipLevelUPModal open={openVipLevelUPModal} onClose={handleCloseVipLevelUPModal} />
+      <BonusClaimModal open={openBonusClaimModal} setOpen={setOpenBonusClaimModal} />
     </>
   );
 };
