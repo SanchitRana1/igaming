@@ -102,7 +102,7 @@ const promoBannerTextContent = () => ({
         // cardContentImg: `${imgPath}promo-sportsbook-img-02.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-02.webp`,
         bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-2.webp`),
-        redirectUrl: '/promotions/vip-milestone',
+        redirectUrl: '/promotions/bet500get500',
       },
       {
         // labelText: 'Promo',
