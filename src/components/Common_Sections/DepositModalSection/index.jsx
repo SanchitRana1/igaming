@@ -1,15 +1,15 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Box } from '@mui/material';
+// import { Box } from '@mui/material';
 import DepositModalWrapper from './style';
 import CustomModalDialog from '../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomTabs from '../../Common_UI/CustomTabs/CustomTabs';
 import CryptoTabContent from './components/CryptoTabContent';
-// import FiatTabContent from './components/FiatTabContent';
+import FiatTabContent from './components/FiatTabContent';
 import TipTabContent from './components/TipTabContent';
 import TabDisabled from './components/TabDisabled';
-import comingSoon from '../../../../public/assets/images/stock-images/coming-soon.webp';
+// import comingSoon from '../../../../public/assets/images/stock-images/coming-soon.webp';
 
 const DepositModal = ({ open, onClose, claimingWelcomeBonus }) => {
   const { userData } = useSelector((state) => state?.profile);
@@ -40,10 +40,7 @@ const DepositModal = ({ open, onClose, claimingWelcomeBonus }) => {
         userData && userData?.playerAccountRestrictionData?.payment?.fiat ? (
           <TabDisabled />
         ) : (
-          <Box display="flex" alignItems="center" justifyContent="center">
-            <img src={comingSoon} alt="coming-soon" />
-          </Box>
-          // <FiatTabContent handleClose={onClose} restrictions={userData?.playerAccountRestrictionData} />
+          <FiatTabContent handleClose={onClose} restrictions={userData?.playerAccountRestrictionData} />
         ),
     },
     { value: 2, content: <TipTabContent handleClose={onClose} /> },
