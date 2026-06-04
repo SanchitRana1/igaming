@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Typography, Box, Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material';
 import { Trans, useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -45,14 +45,15 @@ const CombineModal = ({ open, setOpen, data }) => {
     );
   };
 
-  function updateNotificationRead() {
+  const updateNotificationRead = useCallback(() => {
+    if (!data?.id) return;
     dispatch(
       getUpdateNotificationStart({
         notificationId: data?.id,
         isRead: true,
       })
     );
-  }
+  }, [dispatch, data?.id]);
 
   const onClickGame = (game) => {
     updateNotificationRead();
@@ -99,6 +100,12 @@ const CombineModal = ({ open, setOpen, data }) => {
     setLocalStorage('activeWallet', bonusWalletData);
 
     dispatch(updateActiveWallet(bonusWalletData));
+  };
+
+  const handleTermsAndCondition = () => {
+    updateNotificationRead();
+    setOpen(false);
+    navigate('/cms/welcome-bonus-terms-conditions');
   };
 
   useEffect(() => {
@@ -288,7 +295,20 @@ const CombineModal = ({ open, setOpen, data }) => {
               </CustomButton>
             </Box>
             <Box className="bottom-text-box">
-              <div className="link-text">{t('termsAndConditions')}</div>
+              {/* <div className="link-text">{t('termsAndConditions')}</div> */}
+              <div
+                className="link-text"
+                onClick={handleTermsAndCondition}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    handleTermsAndCondition();
+                  }
+                }}
+              >
+                {t('termsAndConditions')}
+              </div>
             </Box>
           </Box>
         </Box>
