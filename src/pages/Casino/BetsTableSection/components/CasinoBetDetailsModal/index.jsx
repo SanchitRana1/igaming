@@ -22,7 +22,7 @@ import CasinoBetDetailsModalWrapper from './style';
 import i18n from '../../../../../translation';
 
 const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
-  const environment = import.meta.env.VITE_APP_ENVIRONMENT;
+  // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
   const betIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('bet'));
   const betObj = betIndex !== -1 ? bet?.betInfo?.[betIndex] || null : null;
   const winIndex = bet?.betInfo?.findIndex((obj) => obj.actionType?.toLowerCase().includes('win'));
@@ -42,7 +42,8 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
   };
   const onGamePlayRedirect = useCallback(
     (game) => {
-      const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
+      // const isBonusCurrencyRestricted = activeWallet?.Currency?.code === 'BONUS' && environment === 'production';
+      const isBonusCurrencyRestricted = false;
       if (isLoggedIn) {
         if (game?.casinogameid && (activeWallet?.Currency?.code === 'FREE_BET' || isBonusCurrencyRestricted)) {
           openErrorToaster({
@@ -58,7 +59,8 @@ const CasinoBetDetailsModal = ({ open, onClose, bet }) => {
 
       openErrorToaster({ message: t('loginFirstPlay') });
     },
-    [isLoggedIn, navigate, activeWallet, environment]
+    [isLoggedIn, navigate, activeWallet]
+    // , environment
   );
   return (
     <CustomModalDialog
