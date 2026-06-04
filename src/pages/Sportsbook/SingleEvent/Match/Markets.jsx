@@ -87,12 +87,13 @@ const Markets = ({
     const filteredOutcomes = filterOutcomesByCustomBet(market?.outcome);
     if (!filteredOutcomes || filteredOutcomes.length === 0) return;
 
-    if (isOutright) {
-      const hasAnyActiveOutcome = filteredOutcomes.some(
-        (o) => o?.active === true || o?.active === 1 || o?.active === '1'
-      );
-      if (!hasAnyActiveOutcome) return;
-    }
+    // TEMP: Disable outright market hiding when all outcomes are inactive.
+    // if (isOutright) {
+    //   const hasAnyActiveOutcome = filteredOutcomes.some(
+    //     (o) => o?.active === true || o?.active === 1 || o?.active === '1'
+    //   );
+    //   if (!hasAnyActiveOutcome) return;
+    // }
 
     const isTeamBasedPlayerMarket =
       filteredOutcomes.some((o) => o?.team) && !notHasTeamPlayerProps.includes(matchDetails?.sportId);
