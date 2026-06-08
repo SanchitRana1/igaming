@@ -68,6 +68,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     COMBINE_BONUS: null,
     RACE_WINNER: null,
     CASH_BONUS_ACTIVATED: null,
+    CASH_BONUS_PENDING: null,
   });
 
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
@@ -188,6 +189,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
         dataSetter: setFreeSpinNotificationData,
       },
       CASH_BONUS_ACTIVATED: {
+        setter: setOpenBonusClaim,
+        dataSetter: setBonusClaimNotificationData,
+      },
+      CASH_BONUS_PENDING: {
         setter: setOpenBonusClaim,
         dataSetter: setBonusClaimNotificationData,
       },
@@ -367,7 +372,12 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
       <CombineModal open={openCombineModal} setOpen={setOpenCombineModal} data={combineNotificationData} />
       <VipLevelUPModal open={openVipLevelUpModal} setOpen={setOpenVipLevelUpModal} data={VipLevelUpNotificationData} />
       <RaceWinner open={openRaceWinnerModal} setOpen={setOpenRaceWinnerModal} data={raceWinnerNotificationData} />
-      <BonusClaimModal open={openBonusClaim} setOpen={setOpenBonusClaim} data={bonusClaimNotificationData} />
+      <BonusClaimModal
+        open={openBonusClaim}
+        setOpen={setOpenBonusClaim}
+        data={bonusClaimNotificationData}
+        onDepositClick={onDepositClick}
+      />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
         onClose={() => setShowFreeSpinPopup(false)}
