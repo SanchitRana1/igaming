@@ -27,7 +27,7 @@ const promoBannerTextContent = () => ({
         redirectUrl: environment === 'production' ? 'view-all/73' : 'view-all/56',
       },
       {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-sports-promo-banner-img-001.webp`),
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-0011.webp`),
         redirectUrl: '/affiliate',
       },
       {
@@ -55,7 +55,7 @@ const promoBannerTextContent = () => ({
       // },
       {
         // bannerImg: `${imgPath}new-casino-promo-banner-img-004-${lang}.webp`,
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-004.webp`),
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-04.webp`),
         redirectUrl: '/vip',
       },
       {
@@ -67,6 +67,11 @@ const promoBannerTextContent = () => ({
         // bannerImg: `${imgPath}new-casino-promo-banner-img-006-${lang}.webp`,
         bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-006.webp`),
         redirectUrl: '/vip',
+      },
+      {
+        // bannerImg: `${imgPath}new-casino-promo-banner-img-006-${lang}.webp`,
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-009.webp`),
+        redirectUrl: '/rewards',
       },
     ],
   },
@@ -113,7 +118,7 @@ const promoBannerTextContent = () => ({
         // cardContentImg: `${imgPath}promo-sportsbook-img-03.webp`,
         // bannerImg: `${imgPath}sports-promo-banner-img-03.webp`,
         // bannerImg: `${imgPath}new-sports-promo-banner-img-001-${lang}.webp`,
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-sports-promo-banner-img-001.webp`),
+        bannerImg: getLocalizedImageSrc(`${imgPath}3x-banner.webp`),
         redirectUrl: '/promotions',
       },
     ],
