@@ -3,7 +3,7 @@ import { Typography, Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-// import InfoIcon from '@assets/icons/Info';
+import InfoIcon from '@assets/icons/Info';
 import { getUpdateNotificationStart } from '@reduxSaga/notifications/notifications.redux';
 import { setDefaultCurrencyStart, updateActiveWallet, updateWalletBalance } from '@reduxSaga/user/user.redux';
 import { setLocalStorage } from '@utils/storage';
@@ -14,11 +14,25 @@ import { BonusClaimModalWrapper } from '../style';
 const BrandLogo = '/assets/images/stock-images/brand-logo-white.webp';
 const MoneyImg = '/assets/images/stock-images/earnings-claimed-money-img.webp';
 
-const BonusClaimModal = ({ open = false, setOpen, data }) => {
-  const { t } = useTranslation();
+const BonusClaimModal = ({ open = false, setOpen, data, onDepositClick }) => {
+  const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { userWallets } = useSelector((state) => state.user);
+
+  const isPending = data?.type === 'CASH_BONUS_PENDING';
+  const currentLang = i18n.resolvedLanguage || i18n.language || 'en';
+  const messageData =
+    data?.messages?.[currentLang] ||
+    data?.payload?.messages?.[currentLang] ||
+    data?.messages?.en ||
+    data?.payload?.messages?.en;
+
+  const titleText = messageData?.title || data?.title || (isPending ? t('cashBonusPending') : t('cashBonusClaimed'));
+  const descriptionText =
+    messageData?.description ||
+    data?.description ||
+    (isPending ? t('cashBonusPendingDesc', { amount: data?.payload?.minDepositAmount || 10 }) : '');
 
   const updateNotificationRead = useCallback(() => {
     if (!data?.id) return;
@@ -37,7 +51,13 @@ const BonusClaimModal = ({ open = false, setOpen, data }) => {
 
   const handleStartPlaying = () => {
     updateNotificationRead();
-    navigate('/casino');
+    if (isPending) {
+      if (onDepositClick) {
+        onDepositClick();
+      }
+    } else {
+      navigate('/casino');
+    }
     setOpen(false);
   };
 
@@ -66,10 +86,10 @@ const BonusClaimModal = ({ open = false, setOpen, data }) => {
 
   useEffect(() => {
     if (!open) return;
-    if (data) {
+    if (data && !isPending) {
       handleCombineBonusWallet();
     }
-  }, [open, data, handleCombineBonusWallet]);
+  }, [open, data, isPending, handleCombineBonusWallet]);
 
   return (
     <CustomModalDialog
@@ -95,50 +115,79 @@ const BonusClaimModal = ({ open = false, setOpen, data }) => {
 
             <Box className="title-text-box">
               <Typography variant="h6" className="title-text">
-                {data?.title || t('Cash Bonus Claimed')}
+                {titleText}
               </Typography>
+              {isPending && descriptionText && (
+                <Typography
+                  sx={{
+                    mt: 1.5,
+                    color: 'regentGray.main',
+                    fontSize: '0.875rem',
+                    fontWeight: 400,
+                    lineHeight: 1.4,
+                    textAlign: 'center',
+                  }}
+                >
+                  {descriptionText}
+                </Typography>
+              )}
             </Box>
 
             <Box className="bonus-amount-box">
               <Box className="amount-item">
-                <Typography className="label">{t('Bonus Amount')}</Typography>
+                <Typography className="label">{t('bonusAmount')}</Typography>
                 <Box className="value-row">
-                  {t('Bonus value:')} <span className="value">${data?.payload?.amount || 5} Bonus</span>
+                  {t('bonusValue')} <span className="value">${data?.payload?.amount || 5} Bonus</span>
                 </Box>
               </Box>
               <Box className="amount-item" sx={{ textAlign: 'right' }}>
                 <Box className="value-row" sx={{ justifyContent: 'flex-end', marginTop: 'auto' }}>
-                  {t('Currency type:')} <span className="value">{data?.payload?.currencyCode || 'Bonus'}</span>
+                  {t('currencyType')} <span className="value">{data?.payload?.currencyCode || 'Bonus'}</span>
                 </Box>
               </Box>
             </Box>
 
             <Box className="rollover-requirement-box">
-              <Typography className="rollover-title">{t('Rollover Requirement')}</Typography>
+              <Typography className="rollover-title">{t('rolloverRequirement')}</Typography>
               <Box className="requirement-grid">
                 <Box className="requirement-item">
-                  <Typography className="item-label">{t('Bonus')}</Typography>
+                  <Typography className="item-label">{t('bonus')}</Typography>
                   <Typography className="item-value">${data?.payload?.amount || 5}</Typography>
                 </Box>
                 <Box className="requirement-item">
-                  <Typography className="item-label">{t('Rollover')}</Typography>
+                  <Typography className="item-label">{t('rollover')}</Typography>
                   <Typography className="item-value">{data?.payload?.rollover || 15}x</Typography>
                 </Box>
                 <Box className="requirement-item">
-                  <Typography className="item-label">{t('Required Wagering')}</Typography>
-                  <Typography className="item-value">${data?.payload?.amountToWager || 0}</Typography>
+                  <Typography className="item-label">
+                    {isPending ? t('requiredDeposit') : t('requiredWagering')}
+                  </Typography>
+                  <Typography className="item-value">
+                    ${isPending ? data?.payload?.minDepositAmount || 0 : data?.payload?.amountToWager || 0}
+                  </Typography>
                 </Box>
               </Box>
             </Box>
 
+            {isPending && (
+              <Box className="info-text-row">
+                <InfoIcon />
+                <Typography variant="body2">
+                  {t('makeMinDepositToActivateBonus', {
+                    amount: data?.payload?.minDepositAmount || 10,
+                  })}
+                </Typography>
+              </Box>
+            )}
+
             <Box className="btn-box">
               <CustomButton fullWidth buttonType="primary" onClick={handleStartPlaying}>
-                {t('Start Playing')}
+                {isPending ? t('completeDeposit') : t('startPlaying')}
               </CustomButton>
             </Box>
 
             <Box className="terms-link-box">
-              <Typography className="terms-link">{t('Terms & conditions')}</Typography>
+              <Typography className="terms-link">{t('termsAndConditions')}</Typography>
             </Box>
           </Box>
         </Box>
