@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { fetchCountryStart, fetchUserStart, updateProfileStart } from '@reduxSaga/profile/profile.redux';
-import { addressSchema, emailSchema, personalDetailsSchema, phoneNumberSchema } from '../schema';
+import { addressSchema, emailSchema, personalDetailsSchema, phoneNumberSchema, verificationSchema } from '../schema';
 import formsTypes, { genderList } from '../constant';
 import { sendVerifyEmailStart } from '../../../redux-saga/auth/auth.redux';
 
@@ -69,6 +69,7 @@ const useProfileHooks = () => {
   const renderPhoneNumberSchema = useMemo(() => phoneNumberSchema(t), [t]);
   const renderEmailSchema = useMemo(() => emailSchema(t), [t]);
   const renderAddressSchema = useMemo(() => addressSchema(t), [t]);
+  const renderVerificationSchema = useMemo(() => verificationSchema(t), [t]);
   const renderCountryData = useMemo(() => {
     const excludedCountryCodes = [
       'IQ',
@@ -143,6 +144,7 @@ const useProfileHooks = () => {
     renderPhoneNumberSchema,
     renderEmailSchema,
     renderAddressSchema,
+    renderVerificationSchema,
     sendVerifyEmailLoader,
     sendVerifyEmailSuccess,
   };
