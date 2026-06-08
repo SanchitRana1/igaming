@@ -98,7 +98,7 @@ export const addressSchema = (t) =>
       .required(t('isRequired', { name: t('city') })),
     zipCode: yup
       .string()
-      .matches(/^[A-Za-z0-9\s-]{3,10}$/, t('invalidFormat', { name: t('zipCode') }))
+      .matches(/^[A-Za-z0-9\s-]{3,10}$/, t('invalid Format', { name: t('zipCode') }))
       .required(t('isRequired', { name: t('zipCode') })),
     countryCode: yup.string().required(t('isRequired', { name: t('countryCode') })),
   });
@@ -127,4 +127,58 @@ export const phoneNumberSchema = (t) =>
       .required(t('isRequired', { name: t('phoneNumber') }))
       .matches(/^\+?[0-9\s\-().]{7,20}$/, t('invalidPhoneNumber')),
     countryCode: yup.string().required(t('isRequired', { name: t('countryCode') })),
+  });
+
+export const verificationSchema = (t) =>
+  yup.object().shape({
+    firstName: yup
+      .string()
+      .trim()
+      .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('firstName') }))
+      .min(3, t('minCharactersAllow', { number: 3 }))
+      .max(50, t('maxCharactersAllow', { number: 50 }))
+      .required(t('isRequired', { name: t('firstName') })),
+
+    lastName: yup
+      .string()
+      .trim()
+      .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('lastName') }))
+      .min(3, t('minCharactersAllow', { number: 3 }))
+      .max(50, t('maxCharactersAllow', { number: 50 }))
+      .required(t('isRequired', { name: t('lastName') })),
+
+    dateOfBirth: yup
+      .date()
+      .required(t('isRequired', { name: t('dateOfBirth') }))
+      .min(new Date('1950-01-01'), t('Date must be after 01/01/1950', { date: '01/01/1950' }))
+      .max(
+        new Date(
+          new Date().setFullYear(new Date().getFullYear() - 18, new Date().getMonth(), new Date().getDate() + 1)
+        ),
+        t('minAge', { age: 18 })
+      ),
+
+    address: yup
+      .string()
+      .trim()
+      .max(150, t('maxCharactersAllow', { number: 150 }))
+      .required(t('isRequired', { name: t('address') })),
+
+    city: yup
+      .string()
+      .max(100, t('maxCharactersAllow', { number: 100 }))
+      .matches(/^[A-Za-z\s]+$/, t('onlyLettersAllowed', { name: t('city') }))
+      .required(t('isRequired', { name: t('city') })),
+
+    zipCode: yup
+      .string()
+      .matches(/^[A-Za-z0-9\s-]{3,10}$/, t('invalid Format', { name: t('zipCode') }))
+      .required(t('isRequired', { name: t('zipCode') })),
+
+    countryCode: yup.string().required(t('isRequired', { name: t('countryCode') })),
+
+    phone: yup
+      .string()
+      .required(t('isRequired', { name: t('phoneNumber') }))
+      .matches(/^\+?[0-9\s\-().]{7,20}$/, t('invalidPhoneNumber')),
   });
