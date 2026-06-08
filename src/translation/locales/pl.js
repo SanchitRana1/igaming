@@ -1423,6 +1423,23 @@ const pl = {
   expiryMonth: 'Miesiąc ważności',
   expiryYear: 'Rok ważności',
   makeADeposit: 'Dokonaj wpłaty',
+  cashBonusClaimed: 'Bonus gotówkowy odebrany',
+  cashBonusPending: 'Bonus gotówkowy oczekujący',
+  bonusAmount: 'Kwota bonusu',
+  bonusValue: 'Wartość bonusu:',
+  currencyType: 'Typ waluty:',
+  rolloverRequirement: 'Wymóg obrotu',
+  bonus: 'Bonus',
+  rollover: 'Obrót',
+  requiredWagering: 'Wymagany obrót',
+  requiredDeposit: 'Wymagany depozyt',
+  completeDeposit: 'Zakończ depozyt',
+  makeMinDepositToActivateBonus: 'Dokonaj minimalnego depozytu w wysokości $'.concat(
+    '{{amount}}, aby aktywować ten bonus.'
+  ),
+  cashBonusPendingDesc: 'Masz oczekujący bonus gotówkowy. Dokonaj minimalnego depozytu w wysokości $'.concat(
+    '{{amount}}, aby go otrzymać.'
+  ),
 };
 
 export default pl;
