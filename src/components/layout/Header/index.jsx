@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
-import CustomButton from '@component/Common_UI/CustomButton/CustomButton';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -14,14 +13,12 @@ import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import { debounce } from 'lodash';
 import i18next from 'i18next';
-import GiftBoxIcon from '@assets/icons/Gift-Box';
 import AuthSection from './components/AuthSection';
 import useAuthHooks from './hooks/useAuthHooks';
 import HeaderWalletSection from './components/HeaderWalletSection';
 import HeaderProfileSection from './components/HeaderProfileSection';
 import AuthModel from './components/AuthModel';
 import RefundedModal from './components/RefundedModal';
-import BonusClaimModal from './components/BonusClaimModal';
 import useWebSocket from '../../../socket/hooks/useWebSocket';
 import MobileBottomNavbar from './components/MobileBottomNavbar/MobileBottomNavbar';
 import { openErrorToaster, openSuccessToaster } from '../../../network/interceptors/handlers/toaster.helpers';
@@ -74,9 +71,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const [openRefundedModal, setOpenRefundedModal] = useState(false);
   const handleOpenRefundedModal = () => setOpenRefundedModal(true);
   const handleCloseRefundedModal = () => setOpenRefundedModal(false);
-
-  const [openBonusClaimModal, setOpenBonusClaimModal] = useState(false);
-  const handleOpenBonusClaimModal = () => setOpenBonusClaimModal(true);
 
   const handleBrandLogoClick = useCallback(
     (event) => {
@@ -336,15 +330,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
           {isLoggedIn ? (
             <>
-              <Box className="header-btn-box">
-                <CustomButton buttonType="primary" onClick={handleOpenBonusClaimModal} startIcon={<GiftBoxIcon />}>
-                  {t('Bonus')}
-                </CustomButton>
-                <HeaderWalletSection
-                  onDepositClick={handleOpenDepositModal}
-                  handleRefundClick={handleOpenRefundedModal}
-                />
-              </Box>
+              <HeaderWalletSection
+                onDepositClick={handleOpenDepositModal}
+                handleRefundClick={handleOpenRefundedModal}
+              />
               <HeaderProfileSection onBetSlipToggle={onBetSlipToggle} onDepositClick={handleOpenDepositModal} />
             </>
           ) : (
@@ -366,7 +355,6 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
 
       <DepositModal open={openDepositModal} onClose={handleCloseDepositModal} />
       <RefundedModal open={openRefundedModal} onClose={handleCloseRefundedModal} />
-      <BonusClaimModal open={openBonusClaimModal} setOpen={setOpenBonusClaimModal} />
     </>
   );
 };

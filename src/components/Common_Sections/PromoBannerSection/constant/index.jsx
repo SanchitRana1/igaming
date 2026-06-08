@@ -27,7 +27,7 @@ const promoBannerTextContent = () => ({
         redirectUrl: environment === 'production' ? 'view-all/73' : 'view-all/56',
       },
       {
-        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-0011.webp`),
+        bannerImg: getLocalizedImageSrc(`${imgPath}new-casino-promo-banner-img-009.webp`),
         redirectUrl: '/affiliate',
       },
       {
