@@ -37,6 +37,7 @@ import WelcomeBonusActivated from './WelcomeBonusActivated';
 import VipLevelUPModal from './VipLevelUPModal';
 import CombineModal from './CombineModal';
 import RaceWinner from './RaceWinner';
+import BonusClaimModal from './BonusClaimModal';
 // import FreeBonusModal from '../../../Common_UI/FreeBetsSpinsModal';
 
 const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
@@ -66,6 +67,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
     WELCOME_BONUS_ACTIVATED: null,
     COMBINE_BONUS: null,
     RACE_WINNER: null,
+    CASH_BONUS_ACTIVATED: null,
   });
 
   const [showProfileAnimation, setShowProfileAnimation] = useState(false);
@@ -85,10 +87,9 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   const [VipLevelUpNotificationData, setVipLevelUpNotificationData] = useState(null);
   const [openRaceWinnerModal, setOpenRaceWinnerModal] = useState(false);
   const [raceWinnerNotificationData, setRaceWinnerNotificationData] = useState(null);
-  const notiArray = useMemo(
-    () => (notificationData?.data || []).map(normalizeNotification),
-    [notificationData?.data, t]
-  );
+  const [openBonusClaim, setOpenBonusClaim] = useState(false);
+  const [bonusClaimNotificationData, setBonusClaimNotificationData] = useState(null);
+  const notiArray = useMemo(() => (notificationData?.data || []).map(normalizeNotification), [notificationData?.data]);
 
   useEffect(() => {
     const prevTierLevel = prevTierLevelRef.current;
@@ -185,6 +186,10 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
       FREE_SPIN_PENDING: {
         setter: setOpenFreeSpins,
         dataSetter: setFreeSpinNotificationData,
+      },
+      CASH_BONUS_ACTIVATED: {
+        setter: setOpenBonusClaim,
+        dataSetter: setBonusClaimNotificationData,
       },
     };
 
@@ -362,6 +367,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
       <CombineModal open={openCombineModal} setOpen={setOpenCombineModal} data={combineNotificationData} />
       <VipLevelUPModal open={openVipLevelUpModal} setOpen={setOpenVipLevelUpModal} data={VipLevelUpNotificationData} />
       <RaceWinner open={openRaceWinnerModal} setOpen={setOpenRaceWinnerModal} data={raceWinnerNotificationData} />
+      <BonusClaimModal open={openBonusClaim} setOpen={setOpenBonusClaim} data={bonusClaimNotificationData} />
       {/* <FreeBonusModal
         open={showFreeSpinPopup}
         onClose={() => setShowFreeSpinPopup(false)}
