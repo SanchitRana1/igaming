@@ -61,6 +61,13 @@ const HeaderWrapper = styled(Box)(({ theme }) => ({
       gap: theme.spacing(0.5),
     },
 
+    '.header-btn-box': {
+      display: 'flex',
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+      gap: theme.spacing(0.5),
+    },
+
     '.header-profile-wrap': {
       display: 'flex',
       justifyContent: 'flex-end',
@@ -2180,6 +2187,181 @@ const RaceWinnerModalWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
+const BonusClaimModalWrapper = styled(Box)(({ theme }) => ({
+  '.bonus-claim-wrap': {
+    '.bonus-claim-box': {
+      '.bonus-claim-banner-wrap': {
+        width: '100%',
+        backgroundImage: 'url("/assets/images/stock-images/welcome-modal-bg-img.webp")',
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        borderRadius: theme.spacing(0.75),
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        margin: theme.spacing(0, 0, 1.25),
+        aspectRatio: '504 / 185',
+
+        '.bonus-claim-banner-box': {
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          img: {
+            width: '100%',
+            maxWidth: theme.spacing(12),
+            height: 'auto',
+            objectFit: 'contain',
+            [theme.breakpoints.down('md')]: {
+              maxWidth: theme.spacing(6),
+            },
+          },
+        },
+      },
+
+      '.title-text-box': {
+        textAlign: 'center',
+        margin: theme.spacing(0.75, 0, 1.5),
+        [theme.breakpoints.down('md')]: {
+          margin: theme.spacing(0.5, 0, 1),
+        },
+        '.title-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1.25),
+          fontWeight: 700,
+          lineHeight: 1.2,
+          [theme.breakpoints.down('md')]: {
+            fontSize: theme.spacing(1),
+          },
+        },
+      },
+
+      '.bonus-amount-box': {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end',
+        marginBottom: theme.spacing(1),
+        '.amount-item': {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: theme.spacing(0.625),
+          '.label': {
+            color: theme.palette.white.main,
+            fontSize: theme.spacing(1),
+            fontWeight: 600,
+            [theme.breakpoints.down('md')]: {
+              fontSize: theme.spacing(0.875),
+            },
+          },
+          '.value-row': {
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(0.5),
+            color: theme.palette.regentGray.main,
+            fontSize: theme.spacing(0.75),
+            fontWeight: 400,
+            '.value': {
+              color: theme.palette.white.main,
+              fontWeight: 600,
+            },
+          },
+        },
+      },
+
+      '.rollover-requirement-box': {
+        backgroundColor: theme.palette.tertiary.main,
+        borderRadius: theme.spacing(0.25),
+        padding: theme.spacing(0.675, 0.75),
+        marginBottom: theme.spacing(0.875),
+        '.rollover-title': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(1),
+          fontWeight: 600,
+          marginBottom: theme.spacing(0.875),
+          [theme.breakpoints.down('md')]: {
+            fontSize: theme.spacing(0.875),
+            marginBottom: theme.spacing(0.5),
+          },
+        },
+        '.requirement-grid': {
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: theme.spacing(1.375),
+          [theme.breakpoints.down('md')]: {
+            gap: theme.spacing(1),
+          },
+          '.requirement-item': {
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: theme.spacing(0.625),
+            borderLeft: `1px solid rgba(${theme.palette.white.mainOpacity}, 0.1)`,
+            paddingLeft: theme.spacing(1.375),
+            [theme.breakpoints.down('md')]: {
+              paddingLeft: theme.spacing(1),
+            },
+
+            '&:first-of-type': {
+              borderLeft: 'none',
+              paddingLeft: 0,
+            },
+            '.item-label': {
+              color: theme.palette.regentGray.main,
+              fontSize: theme.spacing(0.875),
+              fontWeight: 400,
+              [theme.breakpoints.down('md')]: {
+                fontSize: theme.spacing(0.75),
+              },
+            },
+            '.item-value': {
+              color: theme.palette.white.main,
+              fontSize: theme.spacing(0.75),
+              fontWeight: 600,
+            },
+          },
+        },
+      },
+
+      '.info-text-row': {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: theme.spacing(0.5),
+        color: theme.palette.regentGray.main,
+        fontSize: theme.spacing(0.875),
+        fontWeight: 500,
+        marginBottom: theme.spacing(0.875),
+        svg: {
+          width: theme.spacing(0.875),
+          height: theme.spacing(0.875),
+          fill: theme.palette.regentGray.main,
+          flexShrink: 0,
+        },
+        [theme.breakpoints.down('md')]: {
+          fontSize: theme.spacing(0.75),
+        },
+      },
+
+      '.btn-box': {
+        width: '100%',
+        marginBottom: theme.spacing(0.75),
+      },
+
+      '.terms-link-box': {
+        textAlign: 'center',
+        '.terms-link': {
+          color: theme.palette.primary.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          textDecoration: 'underline',
+          cursor: 'pointer',
+        },
+      },
+    },
+  },
+}));
+
 export {
   HeaderWrapper,
   WelcomeBonusActivatedModalWrapper,
@@ -2187,4 +2369,5 @@ export {
   RefundedModalWrapper,
   VipLevelUPModalWrapper,
   RaceWinnerModalWrapper,
+  BonusClaimModalWrapper,
 };

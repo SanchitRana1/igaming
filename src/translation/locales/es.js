@@ -1429,6 +1429,21 @@ const es = {
   expiryMonth: 'Mes de vencimiento',
   expiryYear: 'Año de vencimiento',
   makeADeposit: 'Hacer un depósito',
+  cashBonusClaimed: 'Bono en efectivo reclamado',
+  cashBonusPending: 'Bono en efectivo pendiente',
+  bonusAmount: 'Monto del bono',
+  bonusValue: 'Valor del bono:',
+  currencyType: 'Tipo de moneda:',
+  rolloverRequirement: 'Requisito de rollover',
+  bonus: 'Bono',
+  rollover: 'Rollover',
+  requiredWagering: 'Apuestas requeridas',
+  requiredDeposit: 'Depósito requerido',
+  completeDeposit: 'Completar depósito',
+  makeMinDepositToActivateBonus: 'Realiza un depósito mínimo de $'.concat('{{amount}} para activar este bono.'),
+  cashBonusPendingDesc: 'Tienes un bono en efectivo pendiente. Completa un depósito mínimo de $'.concat(
+    '{{amount}} para recibirlo.'
+  ),
 };
 
 export default es;

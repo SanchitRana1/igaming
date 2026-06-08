@@ -1422,6 +1422,21 @@ const en = {
   expiryMonth: 'Expiry Month',
   cardHolderName: 'Card Holder Name',
   makeADeposit: 'Make a Deposit',
+  cashBonusClaimed: 'Cash Bonus Claimed',
+  cashBonusPending: 'Cash Bonus Pending',
+  bonusAmount: 'Bonus Amount',
+  bonusValue: 'Bonus value:',
+  currencyType: 'Currency type:',
+  rolloverRequirement: 'Rollover Requirement',
+  bonus: 'Bonus',
+  rollover: 'Rollover',
+  requiredWagering: 'Required Wagering',
+  requiredDeposit: 'Required Deposit',
+  completeDeposit: 'Complete Deposit',
+  makeMinDepositToActivateBonus: 'Make a minimum deposit of $'.concat('{{amount}} to activate this bonus.'),
+  cashBonusPendingDesc: 'You have a pending Cash Bonus. Complete a minimum deposit of $'.concat(
+    '{{amount}} to receive it.'
+  ),
 };
 
 export default en;
