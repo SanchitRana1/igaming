@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import ThreeDotLoader from '@component/layout/Loader/ThreeDotLoader';
-// import { Formik, Form } from 'formik';
+import { Formik } from 'formik';
 import CustomAccordion from '../../../../Common_UI/CustomAccordion/CustomAccordion';
 import CustomTextField from '../../../../Common_UI/CustomTextField/CustomTextField';
 import CustomButton from '../../../../Common_UI/CustomButton/CustomButton';
@@ -24,6 +24,8 @@ const Verification = () => {
     userData,
     handleProfileSubmit,
     updateProfileLoader,
+    renderVerificationSchema,
+    renderEmailSchema,
   } = useProfileHooks();
 
   const [formData, setFormData] = useState({
@@ -57,12 +59,12 @@ const Verification = () => {
     }
   }, [userData]);
 
-  const handleChangeDetails = (field, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
-  };
+  // const handleChangeDetails = (field, value) => {
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     [field]: value,
+  //   }));
+  // };
 
   const handleAccordionChange = (panelId) => (event, isExpanded) => {
     setExpandedPanel(isExpanded ? panelId : false);
@@ -97,34 +99,44 @@ const Verification = () => {
             </>
           }
           accordionContent={
-            <Grid container spacing={1}>
-              <Grid item us={12}>
-                <CustomTextField
-                  name="email"
-                  inputType="textField"
-                  inputLabel={t('email')}
-                  value={formData?.email}
-                  placeholder={t('enterEmail')}
-                  required
-                  onChange={(e) => handleChangeDetails('email', e.target.value)}
-                  // onChange={onChange}
-                  // onBlur={onBlur}
-                  disabled={userData?.emailVerified}
-                />
-              </Grid>
+            <Formik
+              enableReinitialize
+              initialValues={{ email: formData?.email }}
+              validationSchema={renderEmailSchema}
+              onSubmit={(values) => {
+                handleEmailVerify(values);
+              }}
+            >
+              {({ values, handleChange, handleBlur, handleSubmit }) => (
+                <Grid container spacing={1}>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="email"
+                      inputType="textField"
+                      inputLabel={t('email')}
+                      value={values?.email}
+                      placeholder={t('enterEmail')}
+                      required
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      disabled={userData?.emailVerified}
+                    />
+                  </Grid>
 
-              <Grid item us={12}>
-                <CustomButton
-                  buttonType={userData?.emailVerified ? 'secondary' : 'primary'}
-                  fullWidth
-                  type="submit"
-                  onClick={() => handleEmailVerify(formData?.email)}
-                  disabled={userData?.emailVerified || sendVerifyEmailLoader}
-                >
-                  {sendVerifyEmailLoader ? <ThreeDotLoader /> : t('SendVerificationEmail')}
-                </CustomButton>
-              </Grid>
-            </Grid>
+                  <Grid item us={12}>
+                    <CustomButton
+                      buttonType={userData?.emailVerified ? 'secondary' : 'primary'}
+                      fullWidth
+                      type="submit"
+                      onClick={handleSubmit}
+                      disabled={userData?.emailVerified || sendVerifyEmailLoader}
+                    >
+                      {sendVerifyEmailLoader ? <ThreeDotLoader /> : t('SendVerificationEmail')}
+                    </CustomButton>
+                  </Grid>
+                </Grid>
+              )}
+            </Formik>
           }
         />
 
@@ -145,36 +157,43 @@ const Verification = () => {
             </>
           }
           accordionContent={
-            <Grid container spacing={1}>
-              <Grid item us={12}>
-                <CustomTextField
-                  name="firstName"
-                  inputType="textField"
-                  inputLabel={t('firstName')}
-                  placeholder={t('enterFirstName')}
-                  required
-                  value={formData?.firstName}
-                  onChange={(e) => handleChangeDetails('firstName', e.target.value)}
-                  // onChange={onChange}
-                  // onBlur={onBlur}
-                />
-              </Grid>
+            <Formik
+              enableReinitialize
+              initialValues={formData}
+              validationSchema={renderVerificationSchema}
+              onSubmit={(values) => {
+                handleProfileSubmit(values, formsTypes?.personalDetails);
+              }}
+            >
+              {({ values, handleChange, handleBlur, setFieldValue, handleSubmit }) => (
+                <Grid container spacing={1}>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="firstName"
+                      inputType="textField"
+                      inputLabel={t('firstName')}
+                      placeholder={t('enterFirstName')}
+                      required
+                      value={values?.firstName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                    />
+                  </Grid>
 
-              <Grid item us={12}>
-                <CustomTextField
-                  name="lastName"
-                  inputType="textField"
-                  inputLabel={t('lastName')}
-                  value={formData?.lastName}
-                  onChange={(e) => handleChangeDetails('lastName', e.target.value)}
-                  placeholder={t('enterLastName')}
-                  required
-                  // onChange={onChange}
-                  // onBlur={onBlur}
-                />
-              </Grid>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="lastName"
+                      inputType="textField"
+                      inputLabel={t('lastName')}
+                      value={values?.lastName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder={t('enterLastName')}
+                      required
+                    />
+                  </Grid>
 
-              {/* <Grid item us={12}>
+                  {/* <Grid item us={12}>
                 <CustomTextField
                   inputType="selectField"
                   inputLabel={t('gender')}
@@ -188,131 +207,105 @@ const Verification = () => {
                 />
               </Grid> */}
 
-              <Grid item us={12}>
-                <CustomTextField
-                  name="dateOfBirth"
-                  inputType="dateField"
-                  inputLabel={t('dateOfBirth')}
-                  value={formData?.dateOfBirth ? dayjs(formData.dateOfBirth) : null}
-                  onChange={(date) => {
-                    handleChangeDetails('dateOfBirth', date ? date?.toISOString() : '');
-                  }}
-                  placeholder={t('enterText', { name: t('dateOfBirth') })}
-                  required
-                  minDate={dayjs().subtract(100, 'year')}
-                  maxDate={dayjs().subtract(18, 'year')}
-                />
-              </Grid>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="dateOfBirth"
+                      inputType="dateField"
+                      inputLabel={t('dateOfBirth')}
+                      value={values?.dateOfBirth ? dayjs(values.dateOfBirth) : null}
+                      onChange={(date) => {
+                        setFieldValue('dateOfBirth', date ? date?.toISOString() : '');
+                      }}
+                      onBlur={handleBlur}
+                      placeholder={t('enterText', { name: t('dateOfBirth') })}
+                      required
+                      minDate={dayjs().subtract(100, 'year')}
+                      maxDate={dayjs().subtract(18, 'year')}
+                    />
+                  </Grid>
 
-              <Grid item us={12}>
-                <CustomTextField
-                  name="address"
-                  inputType="textField"
-                  inputLabel={t('address')}
-                  // value={userData?.address}
-                  value={formData?.address}
-                  onChange={(e) => handleChangeDetails('address', e.target.value)}
-                  placeholder={t('enterAddress')}
-                  required
-                  // onChange={onChange}
-                  // onBlur={onBlur}
-                />
-              </Grid>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="address"
+                      inputType="textField"
+                      inputLabel={t('address')}
+                      value={values?.address}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder={t('enterAddress')}
+                      required
+                    />
+                  </Grid>
 
-              <Grid item us={12}>
-                <CustomTextField
-                  name="zipCode"
-                  inputType="textField"
-                  inputLabel={t('postalCode')}
-                  // value={userData?.zipCode}
-                  value={formData?.zipCode}
-                  onChange={(e) => handleChangeDetails('zipCode', e.target.value)}
-                  placeholder={t('enterPostalCode')}
-                  onKeyDown={NumberFieldValidation}
-                  required
-                  // onChange={onChange}
-                  // onBlur={onBlur}
-                />
-              </Grid>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="zipCode"
+                      inputType="textField"
+                      inputLabel={t('postalCode')}
+                      value={values?.zipCode}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder={t('enterPostalCode')}
+                      onKeyDown={NumberFieldValidation}
+                      required
+                    />
+                  </Grid>
 
-              <Grid item us={12}>
-                <CustomTextField
-                  name="city"
-                  inputType="textField"
-                  inputLabel={t('city')}
-                  // value={userData?.city}
-                  value={formData?.city}
-                  onChange={(e) => handleChangeDetails('city', e.target.value)}
-                  placeholder={t('enterCity')}
-                  required
-                  // onChange={onChange}
-                  // onBlur={onBlur}
-                />
-              </Grid>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="city"
+                      inputType="textField"
+                      inputLabel={t('city')}
+                      value={values?.city}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder={t('enterCity')}
+                      required
+                    />
+                  </Grid>
 
-              <Grid item us={12}>
-                <CustomTextField
-                  name="countryCode"
-                  inputType="selectField"
-                  inputLabel={t('countryCode')}
-                  // value={selectedCountry}
-                  // onChange={(e) => setSelectedCountry(e.target.value)}
-                  value={formData?.countryCode}
-                  onChange={(e) => handleChangeDetails('countryCode', e.target.value)}
-                  placeholder={t('chooseACountry')}
-                  required
-                  options={renderCountryData}
-                />
-                {/* <CustomTextField
-                  inputType="selectField"
-                  value={userData?.countryCode}
-                  // onChange={handleChange}
-                  name="countryCode"
-                  options={renderCountryData}
-                  inputLabel="Country"
-                  required
-                /> */}
-              </Grid>
-              <Grid item us={12}>
-                <CustomTextField
-                  inputType="textField"
-                  placeholder={t('enterText', { name: t('phoneNumber') })}
-                  inputLabel={t('phoneNumber')}
-                  name="phone"
-                  value={formData?.phone}
-                  onChange={(e) => handleChangeDetails('phone', e.target.value)}
-                  onKeyDown={NumberFieldValidation}
-                  // onBlur={handleBlur}
-                  required
-                />
-              </Grid>
+                  <Grid item us={12}>
+                    <CustomTextField
+                      name="countryCode"
+                      inputType="selectField"
+                      inputLabel={t('countryCode')}
+                      value={values?.countryCode}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder={t('chooseACountry')}
+                      required
+                      options={renderCountryData}
+                    />
+                  </Grid>
 
-              {/* <Grid item us={12}>
-                <CustomTextField
-                  name="occupation"
-                  inputType="textField"
-                  inputLabel="Occupation"
-                  // value={value}
-                  placeholder="Enter occupation"
-                  required
-                // onChange={onChange}
-                // onBlur={onBlur}
-                />
-              </Grid> */}
+                  <Grid item us={12}>
+                    <CustomTextField
+                      inputType="textField"
+                      placeholder={t('enterText', { name: t('phoneNumber') })}
+                      inputLabel={t('phoneNumber')}
+                      name="phone"
+                      value={values?.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      onKeyDown={NumberFieldValidation}
+                      required
+                    />
+                  </Grid>
 
-              <Grid item us={12}>
-                <CustomButton
-                  buttonType={userData?.isProfileComplete ? 'secondary' : 'primary'}
-                  onClick={() => handleProfileSubmit(formData, formsTypes?.personalDetails)}
-                  fullWidth
-                  type="submit"
-                  disabled={userData?.isProfileComplete}
-                >
-                  {/* {isProfileComplete ? "verified" : "Submit"} */}
-                  {updateProfileLoader?.[formsTypes?.personalDetails] ? <ThreeDotLoader /> : t('submit')}
-                </CustomButton>
-              </Grid>
-            </Grid>
+                  <Grid item us={12}>
+                    <CustomButton
+                      buttonType={userData?.isProfileComplete ? 'secondary' : 'primary'}
+                      onClick={handleSubmit}
+                      fullWidth
+                      type="submit"
+                      disabled={userData?.isProfileComplete}
+                    >
+                      {updateProfileLoader?.[formsTypes?.personalDetails] ? <ThreeDotLoader /> : t('submit')}
+                    </CustomButton>
+                  </Grid>
+                </Grid>
+              )}
+            </Formik>
           }
         />
       </VerificationWrapper>
