@@ -1440,6 +1440,8 @@ const pl = {
   cashBonusPendingDesc: 'Masz oczekujący bonus gotówkowy. Dokonaj minimalnego depozytu w wysokości $'.concat(
     '{{amount}}, aby go otrzymać.'
   ),
+  pendingRolloverBalance: 'Oczekujący obrót bonusem',
+  noPendingRollover: 'Brak oczekującego obrotu bonusem',
 };
 
 export default pl;
