@@ -2362,6 +2362,50 @@ const BonusClaimModalWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
+const PendingRolloverTooltipWrapper = styled(Box)(({ theme }) => ({
+  padding: theme.spacing(0.5),
+  minWidth: theme.spacing(10),
+
+  '.tooltip-title': {
+    fontWeight: 600,
+    marginBottom: theme.spacing(1),
+    color: theme.palette.white.main,
+    borderBottom: `1px solid rgba(255, 255, 255, 0.1)`,
+    paddingBottom: theme.spacing(0.5),
+    textAlign: 'left',
+  },
+
+  '.tooltip-loader': {
+    color: theme.palette.white.main,
+    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(1),
+    display: 'block',
+    marginLeft: 'auto',
+    marginRight: 'auto',
+  },
+
+  '.tooltip-row': {
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: theme.spacing(1),
+    marginBottom: theme.spacing(0.5),
+  },
+
+  '.tooltip-row-label': {
+    color: 'rgba(255, 255, 255, 0.7)',
+    fontWeight: 'bold',
+  },
+
+  '.tooltip-row-value': {
+    fontWeight: 'bold',
+    color: theme.palette.secondary.main,
+  },
+
+  '.tooltip-empty': {
+    color: 'rgba(255, 255, 255, 0.5)',
+  },
+}));
+
 export {
   HeaderWrapper,
   WelcomeBonusActivatedModalWrapper,
@@ -2370,4 +2414,5 @@ export {
   VipLevelUPModalWrapper,
   RaceWinnerModalWrapper,
   BonusClaimModalWrapper,
+  PendingRolloverTooltipWrapper,
 };

@@ -44,7 +44,10 @@ const WithDrawFiat = ({ handleClose }) => {
 
   // const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
-  const { isProfileComplete, emailVerified } = userData || {};
+  const {
+    isProfileComplete,
+    // emailVerified
+  } = userData || {};
 
   useEffect(() => {
     if (hasSubmitted.current && !isWithDrawFiatLoading) {
@@ -88,7 +91,8 @@ const WithDrawFiat = ({ handleClose }) => {
   return (
     <CommonStyleWrapper>
       <DepositWrapper>
-        {(userData && !isProfileComplete) || !emailVerified ? (
+        {/* {(userData && !isProfileComplete) || !emailVerified ? ( */}
+        {userData && !isProfileComplete ? (
           <Verification />
         ) : paymentURL ? (
           <Box sx={{ width: '100%', minHeight: '400px', height: '70vh', maxHeight: '600px', border: 'none' }}>
