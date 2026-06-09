@@ -1444,6 +1444,8 @@ const es = {
   cashBonusPendingDesc: 'Tienes un bono en efectivo pendiente. Completa un depósito mínimo de $'.concat(
     '{{amount}} para recibirlo.'
   ),
+  pendingRolloverBalance: 'Balance de reinversión pendiente',
+  noPendingRollover: 'Sin balance de reinversión pendiente',
 };
 
 export default es;
