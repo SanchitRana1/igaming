@@ -1,5 +1,5 @@
-import React, { useEffect, useCallback } from 'react';
-import { Typography, Box } from '@mui/material';
+import React, { useEffect, useCallback, useState } from 'react';
+import { Typography, Box, FormControl, RadioGroup, FormControlLabel, Radio } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -10,6 +10,7 @@ import { setLocalStorage } from '@utils/storage';
 import CustomModalDialog from '../../../Common_UI/CustomModalDialog/CustomModalDialog';
 import CustomButton from '../../../Common_UI/CustomButton/CustomButton';
 import { BonusClaimModalWrapper } from '../style';
+import { updateProfileStart } from '../../../../redux-saga/profile/profile.redux';
 
 const BrandLogo = '/assets/images/stock-images/brand-logo-white.webp';
 const MoneyImg = '/assets/images/stock-images/earnings-claimed-money-img.webp';
@@ -19,6 +20,7 @@ const BonusClaimModal = ({ open = false, setOpen, data, onDepositClick }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { userWallets } = useSelector((state) => state.user);
+  const { isUpdateProfileLoader } = useSelector((state) => state.profile || {});
 
   const isPending = data?.type === 'CASH_BONUS_PENDING';
   const currentLang = i18n.resolvedLanguage || i18n.language || 'en';
@@ -28,6 +30,17 @@ const BonusClaimModal = ({ open = false, setOpen, data, onDepositClick }) => {
     data?.messages?.en ||
     data?.payload?.messages?.en;
 
+  const [selectedCurrency, setSelectedCurrency] = useState('USD');
+
+  const handleUpdateProfileCurrency = () => {
+    if (!selectedCurrency) return;
+    dispatch(
+      updateProfileStart({
+        currencyCode: selectedCurrency,
+        noMsg: true,
+      })
+    );
+  };
   const titleText = messageData?.title || data?.title || (isPending ? t('cashBonusPending') : t('cashBonusClaimed'));
   const descriptionText =
     messageData?.description ||
@@ -46,6 +59,9 @@ const BonusClaimModal = ({ open = false, setOpen, data, onDepositClick }) => {
 
   const handleClose = () => {
     updateNotificationRead();
+    if (!isPending) {
+      handleUpdateProfileCurrency();
+    }
     setOpen(false);
   };
 
@@ -56,6 +72,7 @@ const BonusClaimModal = ({ open = false, setOpen, data, onDepositClick }) => {
         onDepositClick();
       }
     } else {
+      handleUpdateProfileCurrency();
       navigate('/casino');
     }
     setOpen(false);
@@ -177,6 +194,24 @@ const BonusClaimModal = ({ open = false, setOpen, data, onDepositClick }) => {
                     amount: data?.payload?.minDepositAmount || 10,
                   })}
                 </Typography>
+              </Box>
+            )}
+            {!isPending && (
+              <Box className="currency-select-box">
+                <Typography component="span" className="label-text">
+                  {t('chooseCurrencyForBonuses') || 'Claim Bonus Currency'}
+                </Typography>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    value={selectedCurrency || 'USD'}
+                    onChange={(e) => setSelectedCurrency(e.target.value)}
+                    name="welcome-bonus-currency"
+                  >
+                    <FormControlLabel value="USD" control={<Radio />} label="USD" disabled={isUpdateProfileLoader} />
+                    <FormControlLabel value="USDT" control={<Radio />} label="USDT" disabled={isUpdateProfileLoader} />
+                  </RadioGroup>
+                </FormControl>
               </Box>
             )}
 
