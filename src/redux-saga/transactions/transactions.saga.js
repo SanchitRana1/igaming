@@ -336,9 +336,9 @@ function* userBonusTransactionWorker(action) {
   }
 }
 
-function* userBonusWageringTransactionWorker() {
+function* userBonusWageringTransactionWorker(action) {
   try {
-    const response = yield call(getBonusWageringTransaction);
+    const response = yield call(getBonusWageringTransaction, action.payload);
 
     if (response) {
       yield put(
