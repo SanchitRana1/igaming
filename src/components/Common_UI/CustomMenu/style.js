@@ -480,6 +480,26 @@ const MenuWrapper = styled(Menu)(({ theme }) => ({
               },
             },
 
+            '.info-icon-box': {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              zIndex: 10,
+              marginLeft: theme.spacing(0.25),
+
+              '.info-icon': {
+                width: theme.spacing(1),
+                height: theme.spacing(1),
+                fill: theme.palette.coolGrey.main,
+                transition: 'fill 200ms ease-in-out',
+
+                '&:hover': {
+                  fill: theme.palette.white.main,
+                },
+              },
+            },
+
             '&:hover': {
               backgroundColor: theme.palette.indigo.main,
             },

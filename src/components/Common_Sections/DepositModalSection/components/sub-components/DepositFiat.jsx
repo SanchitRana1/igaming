@@ -86,7 +86,10 @@ const DepositFiat = ({ handleClose }) => {
   // const dispatch = useDispatch();
   const { userData } = useSelector((state) => state.profile);
   // const environment = import.meta.env.VITE_APP_ENVIRONMENT;
-  const { isProfileComplete, emailVerified } = userData || {};
+  const {
+    isProfileComplete,
+    // emailVerified
+  } = userData || {};
   // const isNewUser = !!userData?.newUser;
   // const referredCode = userData?.referId;
   // const showPromocode = referredCode == null;
@@ -135,7 +138,8 @@ const DepositFiat = ({ handleClose }) => {
   return (
     <CommonStyleWrapper>
       <DepositWrapper>
-        {(userData && !isProfileComplete) || !emailVerified ? (
+        {/* {(userData && !isProfileComplete) || !emailVerified ? ( */}
+        {userData && !isProfileComplete ? (
           <Verification />
         ) : paymentURL ? (
           <Box sx={{ width: '100%', minHeight: '400px', height: '70vh', maxHeight: '600px', border: 'none' }}>

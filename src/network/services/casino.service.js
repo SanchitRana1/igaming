@@ -82,15 +82,11 @@ export const getBonusTransaction = (data) =>
     server: microServices.SERVICE_URL_1,
   });
 
-export const getBonusWageringTransaction = () =>
-  axiosInstanceService(
-    METHOD_TYPES.get,
-    '/bonus/getWageringBonus',
-    {},
-    {
-      server: microServices.SERVICE_URL_1,
-    }
-  );
+export const getBonusWageringTransaction = (data) =>
+  axiosInstanceService(METHOD_TYPES.get, '/bonus/getWageringBonus', data, {
+    params: data,
+    server: microServices.SERVICE_URL_1,
+  });
 
 export const getCasinoProviderService = () =>
   axiosInstanceService(METHOD_TYPES.get, '/casino/provider', {
