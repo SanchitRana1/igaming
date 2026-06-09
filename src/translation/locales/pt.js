@@ -1155,6 +1155,8 @@ const pt = {
   betRefundedTitle: 'Aposta reembolsada',
   betRefundedMessage: 'Sua aposta não pôde ser realizada. O valor foi <br/> reembolsado. Tente novamente.',
   betRefundedInfo: 'O reembolso foi iniciado e será creditado em breve.',
+  pendingRolloverBalance: 'Saldo de rollover pendente',
+  noPendingRollover: 'Sem saldo de rollover pendente',
 };
 
 export default pt;

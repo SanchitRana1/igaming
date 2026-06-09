@@ -1437,6 +1437,8 @@ const en = {
   cashBonusPendingDesc: 'You have a pending Cash Bonus. Complete a minimum deposit of $'.concat(
     '{{amount}} to receive it.'
   ),
+  pendingRolloverBalance: 'Pending Rollover Balance',
+  noPendingRollover: 'No pending rollover balance',
 };
 
 export default en;
