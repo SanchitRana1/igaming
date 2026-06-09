@@ -55,28 +55,29 @@ const CombineModal = ({ open, setOpen, data }) => {
     );
   }, [dispatch, data?.id]);
 
-  const onClickGame = (game) => {
-    updateNotificationRead();
-    handleUpdateProfileCurrency();
-    navigate(`/casino/play-game/${game?.aggregatorName}/${game?.gameSubCategoryId}/${game?.gameId}`);
-    setOpen(false);
-  };
-
-  const handleChange = (panel) => (event, isExpanded) => {
-    setExpanded(isExpanded ? panel : false);
-  };
-
   const handleClose = () => {
     updateNotificationRead();
     handleUpdateProfileCurrency();
     setOpen(false);
   };
 
+  const onClickGame = (game) => {
+    // updateNotificationRead();
+    // handleUpdateProfileCurrency();
+    // setOpen(false);
+    handleClose();
+    navigate(`/casino/play-game/${game?.aggregatorName}/${game?.gameSubCategoryId}/${game?.gameId}`);
+  };
   const onClickPlayNow = () => {
-    updateNotificationRead();
-    handleUpdateProfileCurrency();
+    // updateNotificationRead();
+    // handleUpdateProfileCurrency();
+    // setOpen(false);
+    handleClose();
     navigate('/casino');
-    setOpen(false);
+  };
+
+  const handleChange = (panel) => (event, isExpanded) => {
+    setExpanded(isExpanded ? panel : false);
   };
 
   const handleCombineBonusWallet = () => {
@@ -103,8 +104,9 @@ const CombineModal = ({ open, setOpen, data }) => {
   };
 
   const handleTermsAndCondition = () => {
-    updateNotificationRead();
-    setOpen(false);
+    // updateNotificationRead();
+    // setOpen(false);
+    handleClose();
     navigate('/cms/welcome-bonus-terms-conditions');
   };
 
