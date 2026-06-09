@@ -224,7 +224,7 @@ function* depositFiatWorker(action) {
         })
       );
 
-      openSuccessToaster({ message: data?.message || translateLanguage('Deposit Successful') });
+      // openSuccessToaster({ message: data?.message || translateLanguage('Deposit Successful') });
       return;
     }
 
@@ -233,8 +233,8 @@ function* depositFiatWorker(action) {
   } catch (error) {
     // removeAuthToken();
     yield put(depositFiatFailure());
-    const errorMessage = error?.description || error?.message || 'Something went wrong';
-    openErrorToaster({ message: errorMessage });
+    // const errorMessage = error?.description || error?.message || 'Something went wrong';
+    // openErrorToaster({ message: errorMessage });
   }
 }
 function* depositSolutionListFiatWorker(action) {
@@ -336,9 +336,9 @@ function* userBonusTransactionWorker(action) {
   }
 }
 
-function* userBonusWageringTransactionWorker() {
+function* userBonusWageringTransactionWorker(action) {
   try {
-    const response = yield call(getBonusWageringTransaction);
+    const response = yield call(getBonusWageringTransaction, action.payload);
 
     if (response) {
       yield put(

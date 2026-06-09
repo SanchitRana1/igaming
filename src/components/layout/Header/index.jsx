@@ -210,6 +210,13 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     [dispatch, t, debouncedFetchVipUser]
   );
 
+  // const handlePaymentStatus = useCallback((event, data) => {
+  //   if (data?.status === 'success') {
+  //     openSuccessToaster({ message: data?.message });
+  //   } else {
+  //     openErrorToaster({ message: data?.message });
+  //   }
+  // }, []);
   const handlePaymentStatus = useCallback((data) => {
     if (data.message !== null) {
       openErrorToaster({ message: data?.message });
