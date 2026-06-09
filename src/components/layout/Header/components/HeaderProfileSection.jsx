@@ -88,7 +88,7 @@ const HeaderProfileSection = ({ onBetSlipToggle, onDepositClick }) => {
   const [VipLevelUpNotificationData, setVipLevelUpNotificationData] = useState(null);
   const [openRaceWinnerModal, setOpenRaceWinnerModal] = useState(false);
   const [raceWinnerNotificationData, setRaceWinnerNotificationData] = useState(null);
-  const [openBonusClaim, setOpenBonusClaim] = useState(true);
+  const [openBonusClaim, setOpenBonusClaim] = useState(false);
   const [bonusClaimNotificationData, setBonusClaimNotificationData] = useState(null);
   const notiArray = useMemo(() => (notificationData?.data || []).map(normalizeNotification), [notificationData?.data]);
 
