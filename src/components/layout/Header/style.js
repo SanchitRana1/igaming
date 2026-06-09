@@ -2219,6 +2219,59 @@ const BonusClaimModalWrapper = styled(Box)(({ theme }) => ({
           },
         },
       },
+      '.currency-select-box': {
+        width: '100%',
+        backgroundColor: theme.palette.tertiary.main,
+        // backgroundColor: `rgba(${theme.palette.tertiary.mainOpacity}, 0.50)`,
+        borderRadius: theme.spacing(0.25),
+        padding: theme.spacing(0.5, 1),
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(0.2),
+        marginTop: theme.spacing(0.65),
+        marginBottom: theme.spacing(0.25),
+        alignItems: 'center',
+
+        '.label-text': {
+          color: theme.palette.white.main,
+          fontSize: theme.spacing(0.875),
+          fontWeight: 500,
+          lineHeight: 1.1,
+          display: 'block',
+          // marginBottom: theme.spacing(0.5),
+        },
+
+        '.MuiFormControl-root': {
+          width: '100%',
+          '.MuiRadioGroup-row': {
+            justifyContent: 'center',
+            gap: theme.spacing(2),
+
+            '.MuiFormControlLabel-root': {
+              '.MuiRadio-root': {
+                svg: {
+                  width: theme.spacing(1),
+                  height: theme.spacing(1),
+                  fill: theme.palette.coolGrey.main,
+                },
+
+                '&.Mui-checked': {
+                  svg: {
+                    fill: theme.palette.primary.main,
+                  },
+                },
+              },
+
+              '.MuiFormControlLabel-label': {
+                color: theme.palette.white.main,
+                fontSize: theme.spacing(0.775),
+                fontWeight: 500,
+                lineHeight: 1.4,
+              },
+            },
+          },
+        },
+      },
 
       '.title-text-box': {
         textAlign: 'center',
@@ -2362,6 +2415,50 @@ const BonusClaimModalWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
+const PendingRolloverTooltipWrapper = styled(Box)(({ theme }) => ({
+  padding: theme.spacing(0.5),
+  minWidth: theme.spacing(10),
+
+  '.tooltip-title': {
+    fontWeight: 600,
+    marginBottom: theme.spacing(1),
+    color: theme.palette.white.main,
+    borderBottom: `1px solid rgba(255, 255, 255, 0.1)`,
+    paddingBottom: theme.spacing(0.5),
+    textAlign: 'left',
+  },
+
+  '.tooltip-loader': {
+    color: theme.palette.white.main,
+    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(1),
+    display: 'block',
+    marginLeft: 'auto',
+    marginRight: 'auto',
+  },
+
+  '.tooltip-row': {
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: theme.spacing(1),
+    marginBottom: theme.spacing(0.5),
+  },
+
+  '.tooltip-row-label': {
+    color: 'rgba(255, 255, 255, 0.7)',
+    fontWeight: 'bold',
+  },
+
+  '.tooltip-row-value': {
+    fontWeight: 'bold',
+    color: theme.palette.secondary.main,
+  },
+
+  '.tooltip-empty': {
+    color: 'rgba(255, 255, 255, 0.5)',
+  },
+}));
+
 export {
   HeaderWrapper,
   WelcomeBonusActivatedModalWrapper,
@@ -2370,4 +2467,5 @@ export {
   VipLevelUPModalWrapper,
   RaceWinnerModalWrapper,
   BonusClaimModalWrapper,
+  PendingRolloverTooltipWrapper,
 };
