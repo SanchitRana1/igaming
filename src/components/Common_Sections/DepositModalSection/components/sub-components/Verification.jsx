@@ -18,14 +18,14 @@ const Verification = () => {
     renderCountryData,
     // renderGenderList,
     NumberFieldValidation,
-    handleEmailVerify,
-    sendVerifyEmailLoader,
+    // handleEmailVerify,
+    // sendVerifyEmailLoader,
     t,
     userData,
     handleProfileSubmit,
     updateProfileLoader,
     renderVerificationSchema,
-    renderEmailSchema,
+    // renderEmailSchema,
   } = useProfileHooks();
 
   const [formData, setFormData] = useState({
@@ -83,7 +83,7 @@ const Verification = () => {
             </Typography>
           </Box>
         </Box>
-        <CustomAccordion
+        {/* <CustomAccordion
           panelId="panel1"
           expanded={expandedPanel === 'panel1'}
           onChange={handleAccordionChange('panel1')}
@@ -138,7 +138,7 @@ const Verification = () => {
               )}
             </Formik>
           }
-        />
+        /> */}
 
         <CustomAccordion
           panelId="panel2"
