@@ -53,8 +53,9 @@ const UISlice = createSlice({
     toggleBetslipSettings: (state) => {
       state.openBetslipSettings = !state.openBetslipSettings;
     },
-    toggleWithdrawDepositModal: (state) => {
-      state.isWithdrawDepositModalOpen = !state.isWithdrawDepositModalOpen;
+    toggleWithdrawDepositModal: (state, action) => {
+      state.isWithdrawDepositModalOpen =
+        action?.payload !== undefined ? action.payload : !state.isWithdrawDepositModalOpen;
     },
     toggleFiatModal: (state) => {
       state.isFiatModalOpen = !state.isFiatModalOpen;

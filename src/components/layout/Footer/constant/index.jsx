@@ -7,7 +7,7 @@ import TwitterXIcon from '@assets/icons/Twitter-X';
 import TelegramIcon from '@assets/icons/Telegram';
 import DiscordIcon from '@assets/icons/Discord';
 // import brandLogo from '@stock-images/brand-logo.webp';
-import brandLogo from '@stock-images/brand-logo-white-1.webp';
+import brandLogo from '@stock-images/brand-logo-white-fifa.webp';
 
 const footerTextContent = {
   footerLinksContent: [

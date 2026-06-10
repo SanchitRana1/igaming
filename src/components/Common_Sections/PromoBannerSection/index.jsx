@@ -1,20 +1,34 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import Autoplay from 'embla-carousel-autoplay';
 import PromoBannerWrapper from './style';
 import CustomButton from '../../Common_UI/CustomButton/CustomButton';
+import { toggleWithdrawDepositModal } from '../../../redux-saga/UI/UI.redux';
+import { setModalContent, setOpenAuthPopup } from '../../../redux-saga/auth/auth.redux';
 
 const PromoBannerSection = ({ cardContent = [] }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { isLoggedIn } = useSelector((state) => state.auth);
 
   const wheelGesturePlugin = WheelGesturesPlugin({
     forceWheelAxis: 'x',
   });
 
-  const handleBannerClick = (redirectUrl) => {
+  const handleBannerClick = (redirectUrl, bannerImg) => {
+    if (bannerImg.includes('card-payment')) {
+      if (isLoggedIn) {
+        dispatch(toggleWithdrawDepositModal(true));
+      } else {
+        dispatch(setModalContent('Login'));
+        dispatch(setOpenAuthPopup(true));
+      }
+      return;
+    }
     if (redirectUrl) {
       navigate(redirectUrl);
     }
@@ -75,7 +89,7 @@ const PromoBannerSection = ({ cardContent = [] }) => {
                           {card.cardContentImg && (
                             <Box
                               className="img-box"
-                              onClick={() => handleBannerClick(card.redirectUrl)}
+                              onClick={() => handleBannerClick(card.redirectUrl, card.cardContentImg)}
                               style={{ cursor: card.redirectUrl ? 'pointer' : 'default' }}
                             >
                               <img src={card.cardContentImg} alt={card.titleText || 'Promo Banner'} />
@@ -85,7 +99,7 @@ const PromoBannerSection = ({ cardContent = [] }) => {
                           {card.bannerImg && (
                             <Box
                               className="banner-img-box"
-                              onClick={() => handleBannerClick(card.redirectUrl)}
+                              onClick={() => handleBannerClick(card.redirectUrl, card.bannerImg)}
                               style={{ cursor: card.redirectUrl ? 'pointer' : 'default' }}
                             >
                               <img
