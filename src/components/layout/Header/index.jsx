@@ -9,7 +9,7 @@ import {
   prependNotification,
 } from '@reduxSaga/notifications/notifications.redux';
 import { getAuthToken } from '@utils/tokenOps';
-import brandLogoImg from '@stock-images/brand-logo-white-1.webp';
+import brandLogoImg from '@stock-images/brand-logo-white-fifa.webp';
 import { fetchUserStart } from '@reduxSaga/profile/profile.redux';
 import config from '@config/app.config';
 import { debounce } from 'lodash';
@@ -32,6 +32,7 @@ import { removeNewBetBtWS, startLiveSportsBetsPoll } from '../../../redux-saga/s
 import { updateRecentBetsFromMts } from '../../../redux-saga/sportsbook/betslip/betslip.redux';
 import DepositModal from '../../Common_Sections/DepositModalSection';
 import { fetchVipUserStart } from '../../../redux-saga/vip/vip.redux';
+import { toggleWithdrawDepositModal } from '../../../redux-saga/UI/UI.redux';
 import WaitingListAuthModel from './components/WaitingListAuthModel';
 import {
   getWaitlistStart,
@@ -64,9 +65,10 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   const { providerList } = useSelector((state) => state.casino.allGames);
   const IntercomId = import.meta.env.VITE_APP_INTERCOM_APP_ID;
 
-  const [openDepositModal, setOpenDepositModal] = useState(false);
-  const handleOpenDepositModal = () => setOpenDepositModal(true);
-  const handleCloseDepositModal = () => setOpenDepositModal(false);
+  const { isWithdrawDepositModalOpen } = useSelector((state) => state.UI);
+  const openDepositModal = isWithdrawDepositModalOpen;
+  const handleOpenDepositModal = () => dispatch(toggleWithdrawDepositModal(true));
+  const handleCloseDepositModal = () => dispatch(toggleWithdrawDepositModal(false));
 
   const [openRefundedModal, setOpenRefundedModal] = useState(false);
   const handleOpenRefundedModal = () => setOpenRefundedModal(true);
@@ -249,7 +251,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
   // ---------------- SUBSCRIPTIONS ----------------
   const { socket: privateSocket } = useWebSocket(
     authToken && userData?.id ? `${config.SOCKET.BACKEND_SOCKET_URL}/private` : null,
-    () => { },
+    () => {},
     authToken
   );
 
@@ -301,7 +303,7 @@ const Header = ({ className, onBetSlipToggle, handleClickSideNavbarOpen, isSideN
     if (privateSocket && userData?.id) {
       const room = `mts_status:${userData.id}`;
       privateSocket.current.emit('joinroom', room);
-      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => { });
+      privateSocket.current.emit('joinroom', `mts_cashout_msg:${userData.id}`, {}, () => {});
       privateSocket.current.on(`mts_cashout_msg`, cashouthandler);
       privateSocket.current.on('mts_status', (data) => {
         if (data.mtsStatus === 'accepted') {

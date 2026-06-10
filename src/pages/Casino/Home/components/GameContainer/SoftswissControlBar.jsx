@@ -46,7 +46,12 @@ const SoftswissControlBar = ({
     </Box>
 
     <Box className="brand-logo" aria-hidden="true">
-      <Box component="img" src="/assets/images/stock-images/brand-logo-white-1.webp" alt="Betski logo" loading="lazy" />
+      <Box
+        component="img"
+        src="/assets/images/stock-images/brand-logo-white-fifa.webp"
+        alt="Betski logo"
+        loading="lazy"
+      />
     </Box>
 
     <Box className="control-toggle">
